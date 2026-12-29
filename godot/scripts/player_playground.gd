@@ -69,7 +69,7 @@ func _build_ui() -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
 	_label(heading, "CYBERSAND  /  PLAYER PLAYGROUND", 29, Color("e8f3fa"))
-	_label(heading, "Seven ways to get somewhere. Some of them sensible.", 16, Color("91a8ba"))
+	_label(heading, "Eight ways to get somewhere. Some of them sensible.", 16, Color("91a8ba"))
 	_button(header, "Reset  ·  R", _restart)
 	_pause_button = _button(header, "Pause  ·  P", _toggle_pause)
 	_button(header, "Camera  ·  F", _toggle_camera)
@@ -108,7 +108,7 @@ func _build_ui() -> void:
 	right.add_child(progress)
 	_timing = _label(progress, "", 19, Color("a3e8f4"))
 	_timing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_label(progress, "1–7 select   ·   TAB next   ·   F zoom", 14, Color("91a8ba"))
+	_label(progress, "1–8 select   ·   TAB next   ·   F zoom", 14, Color("91a8ba"))
 	_canvas = Control.new()
 	_canvas.custom_minimum_size = Vector2(512, 256)
 	_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -229,7 +229,7 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if key >= KEY_1 and key <= KEY_7:
+		if key >= KEY_1 and key <= KEY_8:
 			select_preset(int(key - KEY_1))
 			get_viewport().set_input_as_handled()
 			return

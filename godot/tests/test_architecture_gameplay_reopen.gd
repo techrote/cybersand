@@ -60,7 +60,8 @@ func reopen(previous: Dictionary) -> void:
 		var tick:=int(observed.get("tick",-1))
 		if tick<=last_tick: await process_frame; continue
 		last_tick=tick
-		if tick-actor_begin>=90: break
+		# A software renderer may draw fewer than 30 frames in 90 ticks; frame rate is not the claim here.
+		if tick-actor_begin>=90 and samples.size()>=30: break
 		var command:=ActorSession.make_command(observed,int(observed.get("last_sequence",-1))+1,Witness.action(observed,target),12)
 		var accepted: bool=wb.submit_actor_policy(actor_id,command)
 		accepted_all=accepted_all and accepted

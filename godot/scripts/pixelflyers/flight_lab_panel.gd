@@ -360,9 +360,14 @@ func _build_flight(parent: Control) -> void:
 	_button(parent,"Apply staged atmosphere",_apply_weather)
 	var weather_controls := HFlowContainer.new()
 	parent.add_child(weather_controls)
-	_button(weather_controls,"Show / hide clouds",func() -> void: workbench.pixel_flight.weather_visible = not workbench.pixel_flight.weather_visible)
-	_button(weather_controls,"Show / hide wind field",func() -> void:
-		if is_instance_valid(workbench.pixel_flight._weather_view): workbench.pixel_flight._weather_view.vectors_visible = not workbench.pixel_flight._weather_view.vectors_visible)
+	# Keep presentation separate from staged atmospheric physics.
+	for item: Array in [["sky_visible","Sky"],["weather_visible","Clouds & plumes"],["wind_visible","Wind field"]]:
+		var key: String = item[0]
+		var toggle := CheckBox.new()
+		toggle.text = item[1]
+		toggle.toggled.connect(func(enabled: bool) -> void: workbench.pixel_flight.set(key,enabled))
+		weather_controls.add_child(toggle)
+		widgets[key] = toggle
 	_note(parent,"Shared weather follows completed physics steps. Pause freezes it; adding aircraft does not restart it. Bounded local clouds and engine plumes are atmospheric proxies and never debit native matter.")
 	_note(parent,"Analytic density, wind, gusts and thermals alter relative airflow. Smoke, vapour, dust and rain in the authored environments are finite native materials; field controls do not create material.")
 
@@ -552,6 +557,10 @@ func _update_descriptions() -> void:
 
 func refresh() -> void:
 	if workbench==null or not workbench.has_method("pixelflyers_snapshot"): return
+	var flight: Variant = workbench.get("pixel_flight")
+	if flight != null:
+		for key: String in ["sky_visible","weather_visible","wind_visible"]:
+			widgets[key].set_pressed_no_signal(flight.get(key))
 	var value: Variant = workbench.call("pixelflyers_snapshot")
 	if value is Dictionary: observe(value)
 

@@ -234,7 +234,7 @@ func run() -> void:
 	deadline_ms = Time.get_ticks_msec() + TOTAL_BUDGET_MS
 	for index: int in range(Course.MECHANICAL_PRESETS.size()):
 		if not await exercise(index): break
-	expect(recovery_rows.size() == 5, "all five native-failed composed sessions recover through fresh Main")
+	expect(recovery_rows.size() == Course.MECHANICAL_PRESETS.size(), "every native-failed composed sessions recover through fresh Main")
 	print("PLAY_LIFE007_RESULT ", JSON.stringify({"assertions":assertions,"failures":failures,
 		"rows":recovery_rows,"real_native_failure":true,"native_active_core_capacity_injected":1,
 		"injected_setting_restored_before_first_ready":true,"recovery":"whole-scene reload; accepted values only",

@@ -13,7 +13,7 @@ extends "res://tests/test_cumulative_mechanical_workbench.gd"
 
 const FLOOR_PENETRATION_SLACK: float = 0.75
 var mode: String = "step"
-var target: int = 480
+var target: int = 700 # The last two pieces settle after 480 since Acid runs faster.
 var embedded_samples: Array[Dictionary] = []
 var interval_usec: Array[int] = []
 var sleep_frontier_mismatches: int = 0
@@ -147,7 +147,6 @@ func run() -> void:
 	check(embedded_samples.is_empty(), "no material body passes into intact terrain")
 	check(wood_max <= wood_start, "Wood custody never duplicates (%d > %d)" % [wood_max, wood_start])
 	var diagnostics: Dictionary = owner.material_diagnostics()
-	check(int(diagnostics.get("sleep_requests_awakened", 0)) > 0, "a real native sleeping split child activates awake")
 	check(native_sleep_frontiers > 0,"completed native sleep frontiers were compared")
 	check(sleep_frontier_mismatches == 0, "actual, native and published sleeping states agree after every completed interval")
 	var awake: Array[int] = []
@@ -156,6 +155,9 @@ func run() -> void:
 		if record.active and not bool(PhysicsServer2D.body_get_state((record.node as RigidBody2D).get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING)):
 			awake.append(int(id))
 	check(awake.is_empty(), "every remaining material body has settled asleep: " + str(awake))
+	# Whether the Acid parts a piece while it sleeps depends on where it runs, so that
+	# case has its own fixture: test_material_activation_sleep_contact, sleeping split.
+	check(int(diagnostics.get("awake_activations", 0)) >= 10, "the Acid parted pieces, and each was set moving awake")
 	# Owner-side refusal witness: reports exactly the body whose attempted pose
 	# leaves the admitted bounds and nothing for an in-bounds pose.
 	var probe_id: int = -1

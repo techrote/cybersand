@@ -7,8 +7,19 @@
 #include <godot_cpp/variant/vector2i.hpp>
 #include <memory>
 #include <thread>
+#include <vector>
 
 namespace godot {
+
+// Synchronous lifetime, overlapping work. The coordinator is exclusively
+// borrowed until join. The caller can only prepare detached identity values.
+struct ShardMotionLane {
+    virtual void submit_motion(cybersand::object_shard::Coordinator&,
+        std::span<const cybersand::object_shard::PoseSample>) = 0;
+    virtual cybersand::object_shard::Result join_motion() = 0;
+protected:
+    ~ShardMotionLane() = default;
+};
 
 // Standalone Lab boundary: one exclusive native owner, copied values only.
 // Neither Godot RIDs nor mutable World storage cross this interface.
@@ -54,19 +65,35 @@ private:
     bool failed_{};
     String failure_;
     Dictionary reabsorption_receipt_;
+    // One session-local export, detached from the native terrain and callers.
+    std::vector<cybersand::object_shard::TerrainChunk> terrain_values_;
+    // Goes up with every grid that differs from the last; each tile's says when it last changed.
+    std::uint64_t terrain_version_{};
+    std::size_t terrain_rectangles_{};
+    std::vector<std::uint64_t> terrain_row_versions_;
+    std::uint64_t terrain_session_{}, terrain_incarnation_{};
+    Array terrain_export_;
+    void fill_carriers(std::span<const cybersand::object_shard::Shard> shards, bool lists);
+    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen = false, bool changes_only = false);
+    std::uint64_t terrain_epoch_ = 0; // Of the tiles last exported; 0 when none were.
+    [[nodiscard]] Array export_terrain(std::uint64_t epoch, std::span<const cybersand::object_shard::TerrainChunk> chunks,
+        std::uint64_t session, std::uint64_t incarnation);
     struct CarrierCache {
         cybersand::object_shard::Handle handle{};
         std::uint64_t material_revision{};
         Dictionary values;
     };
     std::array<CarrierCache, cybersand::object_shard::OwnerReadback::kBodySlots> carrier_cache_{};
+    using RowKey = std::array<std::uint64_t, 20>;
+    struct RowCache { RowKey key{}; Dictionary row; };
+    std::array<RowCache, cybersand::object_shard::OwnerReadback::kBodySlots> sync_rows_{}, presentation_rows_{};
     [[nodiscard]] bool owned() const noexcept;
     [[nodiscard]] Dictionary refusal(const char* reason) const;
     [[nodiscard]] Dictionary result(const cybersand::object_shard::Result& value) const;
     [[nodiscard]] Dictionary fail(const char* reason);
     [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step,
         const String& constraint_policy = String(), const Array& owner_ids = Array(),
-        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {});
+        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {}, ShardMotionLane* lane = nullptr);
 };
 
 } // namespace godot

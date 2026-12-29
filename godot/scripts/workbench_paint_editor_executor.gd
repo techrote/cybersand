@@ -7,6 +7,8 @@ extends RefCounted
 const MAX_CELLS: int = 262144
 const SLICE_CELLS: int = 4096
 const MAX_GUARDS: int = 64
+const MATERIAL_CAPACITY: int = 512 # Matches native kMaterialCapacity, one policy flag per ID.
+const MATERIAL_COUNT := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT
 
 var command: Dictionary = {}
 var status: String = "idle"
@@ -34,13 +36,13 @@ var _native_slice_calls: int = 0
 
 
 static func native_materials() -> PackedInt32Array:
-	# Compiled interaction inspection validates the complete byte domain. Tool
+	# Compiled interaction inspection validates the declared material domain. Tool
 	# slots, appearance tables and the shadow catalogue grant no native authority.
 	var result := PackedInt32Array()
 	if not ClassDB.class_exists(&"CyberDemoBridge"): return result
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	if bridge == null or not bridge.has_method(&"inspect_interaction"): return result
-	for id: int in range(256):
+	for id: int in range(MATERIAL_COUNT):
 		var row: Dictionary = bridge.inspect_interaction(id, id, 0)
 		if row.get("ok", false): result.append(id)
 	return result
@@ -65,8 +67,8 @@ static func request_error(request: Dictionary) -> String:
 		if not guard is Rect2i or guard.size.x < 0 or guard.size.y < 0:
 			return "Invalid protection rectangle."
 	if request.has("source_allowed") and (not request.source_allowed is PackedInt32Array \
-		or request.source_allowed.size() > 256):
-		return "Source material policy must contain at most 256 native IDs."
+		or request.source_allowed.size() > MATERIAL_CAPACITY):
+		return "Source material policy must contain at most %d native IDs." % MATERIAL_CAPACITY
 	if request.kind == "capture":
 		if request.has("cells") or request.has("expected_before"):
 			return "Capture accepts only its bounded rectangle, not edit payloads."
@@ -104,10 +106,10 @@ func begin(request: Dictionary, extent: Vector2i, materials: PackedInt32Array) -
 	count = _region.size.x * _region.size.y if request.kind == "capture" else _cells.size() / 3
 	_before.resize(count)
 	_after.resize(count)
-	_allowed.resize(256)
+	_allowed.resize(MATERIAL_CAPACITY)
 	_allowed.fill(0)
 	for id: int in materials:
-		if id >= 0 and id < 256: _allowed[id] = 1
+		if id >= 0 and id < MATERIAL_COUNT: _allowed[id] = 1
 	_revision = int(request.expected_revision)
 	_started_usec = Time.get_ticks_usec()
 	status = "capturing" if request.kind == "capture" else "validating"
@@ -116,6 +118,12 @@ func begin(request: Dictionary, extent: Vector2i, materials: PackedInt32Array) -
 func progress() -> Dictionary:
 	return {"status": status, "operation_id": int(command.get("operation_id",0)), "checked": checked, "applied": applied,
 		"changed": changed, "requested_cells": count, "slices": slices}
+
+
+# Stored material with its authored look, where the runtime has looks.
+func _stored(world: Variant, point: Vector2i) -> int:
+	return int(world.stored_paint_value_at(point.x,point.y)) if world.has_method(&"stored_paint_value_at") \
+		else int(world.stored_material_at(point.x,point.y))
 
 
 func _point(index: int) -> Vector2i:
@@ -195,10 +203,12 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 				var material: int = _cells[checked * 3 + 2]
 				if not bool(context.get("erase_allowed" if material == 0 else "paint_allowed", false)):
 					return _finish("refused", "The installed scenario does not allow this painting tool.", context)
-				if material < 0 or material >= 256 or _allowed[material] == 0:
+				var base := CyberMaterialFinish.material_of(material)
+				if not CyberMaterialFinish.valid_value(material) or base >= MATERIAL_COUNT or _allowed[base] == 0 \
+						or (material != base and not world.has_method(&"stored_paint_value_at")):
 					return _finish("refused", "Material is not supported by the loaded native runtime.", context)
-			var before: int = int(world.stored_material_at(point.x, point.y))
-			if not _source_allowed.is_empty() and before not in _source_allowed:
+			var before: int = _stored(world,point)
+			if not _source_allowed.is_empty() and CyberMaterialFinish.material_of(before) not in _source_allowed:
 				return _finish("refused", "Source material is protected by this caller's policy.", context)
 			if not _expected.is_empty() and before != _expected[checked]:
 				return _finish("refused", "Undo source material changed; operation was not applied.", context)
@@ -214,14 +224,14 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 			var point: Vector2i = _point(applied)
 			failure = _protection_error(world, point)
 			if not failure.is_empty(): return _finish("invalidated", failure, context)
-			var before: int = int(world.stored_material_at(point.x, point.y))
+			var before: int = _stored(world,point)
 			if before != _before[applied]:
 				return _finish("invalidated", "A source cell changed after preflight.", context)
 			var desired: int = _cells[applied * 3 + 2]
 			if not bool(context.get("erase_allowed" if desired == 0 else "paint_allowed", false)):
 				return _finish("invalidated", "The installed scenario changed its painting permission.", context)
 			if before != desired: world.emit_disc(point.x, point.y, 0, desired)
-			var actual: int = int(world.stored_material_at(point.x, point.y))
+			var actual: int = _stored(world,point)
 			_after[applied] = actual
 			applied += 1
 			if actual != before: changed += 1

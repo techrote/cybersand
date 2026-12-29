@@ -1,0 +1,58 @@
+{
+ "wd_free_t1": {
+  "jam": 1,
+  "segments": 8,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ],
+  "transit_at_fork": 1
+ },
+ "wd_free_t0": {
+  "jam": 1,
+  "segments": 8,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ],
+  "transit_at_fork": 0
+ },
+ "wd_free_stock": {
+  "jam": 1,
+  "segments": 8,
+  "post_intervals": 16,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_relocations": true,
+  "trace_rubble": true,
+  "withdraw_at": 4,
+  "coupling": 1,
+  "trace_rubble_region": [
+   236,
+   140,
+   276,
+   240
+  ]
+ }
+}

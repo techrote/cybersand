@@ -3,6 +3,7 @@ extends RefCounted
 ## Ordinary Workbench adapter for copied native observations and bounded writes.
 ## It never stores a Play World reference or consumes the worker's result slot.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Provenance = preload("res://scripts/depth/strata_authoring_provenance.gd")
 const Module = preload("res://scripts/depth/strata_native_module.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
@@ -83,6 +84,8 @@ func authoring_plane_state(id: String) -> Dictionary:
 	else:
 		error = controller.layer_owner.edit_error(id)
 		if controller._publication_errors.has(id): error = "The committed plane has stale pixels; save and reopen before another edit."
+	if controller.enabled() and controller.presenter.play_preview:
+		error = "Restore layers before construction."
 	allowed = allowed and error.is_empty()
 	var permission := {"plane":id, "visible":visible, "locked":row.locked,
 		"paint":allowed and bool(worker.get("paint_allowed", true)) if id == "play" else allowed,
@@ -277,6 +280,11 @@ func _new_preview() -> bool:
 		"output_image":null, "source_image":null, "mask_image":null, "zero_writes":true}
 	if not controller.enabled():
 		_fail_preview("Enable Strata in Layers before importing or composing native geometry.")
+		return false
+	# Native construction plans address a 2048-wide grid. Reject before a
+	# module key can alias a different row or an import can stage a proposal.
+	if controller.wb.applied.has("extent") and Panorama.admits(Setup.extent_of(controller.wb.applied)):
+		_fail_preview("Import, Compose and Harvest need a canvas up to 2048 per side. Use Paint or Patterns on Panorama.")
 		return false
 	if controller.wb.busy():
 		_fail_preview("Wait for the ordinary Workbench transaction before preparing a native preview.")
@@ -587,10 +595,13 @@ func _build_composite_preview() -> void:
 		for y: int in size.y:
 			for x: int in size.x:
 				var point := bounds.position + Vector2i(x, y) * stride
-				var material := int(round(source.get_pixelv(point).r * 255.0)) if source != null and Rect2i(Vector2i.ZERO, source.get_size()).has_point(point) else 0
+				var material := 0
+				if source != null and Rect2i(Vector2i.ZERO, source.get_size()).has_point(point):
+					var pixel := source.get_pixelv(point)
+					material = pixel.r8 | (pixel.b8 << 8)
 				for projection: Dictionary in local:
 					var region: Rect2i = Module.rectangle(projection.region)
-					if region.has_point(point): material = projection.after[(point.y - region.position.y) * region.size.x + point.x - region.position.x]
+					if region.has_point(point): material = CyberMaterialFinish.material_of(projection.after[(point.y - region.position.y) * region.size.x + point.x - region.position.x])
 				if material == 0: continue
 				if not colours.has(material): colours[material] = Codec._colour(material)
 				var colour: Color = colours[material]
@@ -671,7 +682,7 @@ func _step_harvest() -> void:
 		return
 	for index: int in materials.size():
 		var local := tile.position - region.position + Vector2i(index % tile.size.x, index / tile.size.x)
-		job.cells.encode_u16((local.y * region.size.x + local.x) * 2, materials[index])
+		job.cells.encode_u16((local.y * region.size.x + local.x) * 2, CyberMaterialFinish.material_of(materials[index]))
 	_preview.processed = int(_preview.processed) + materials.size()
 	job.index = int(job.index) + 1
 

@@ -263,13 +263,16 @@ func run() -> void:
 		"real viewport mouse entry opens the integrated selector")
 	await process_frame
 	desktop.playable_session_panel.hide()
-	for index: int in Course.MECHANICAL_PRESETS.size():
+	# Odd presets pick keyboard only. The device checks below need a session a gamepad may drive, so an even one goes last.
+	var order: Array = range(Course.MECHANICAL_PRESETS.size())
+	if int(order[-1]) % 2 == 1: order.push_front(order.pop_back())
+	for index: int in order:
 		if not ready: break
 		ready = await exercise_selection(index, worker)
 	if ready: ready = await exercise_focus_and_devices()
 	if ready: ready = await exercise_refusals()
-	expect(ready and accepted_sessions == 5 and native_refusals == 1,
-		"all five composed real sessions plus actual refusal complete")
+	expect(ready and accepted_sessions == Course.MECHANICAL_PRESETS.size() and native_refusals == 1,
+		"all composed real sessions plus actual refusal complete")
 	var final_session = desktop.physical_actor_session
 	await close_cycle(desktop, worker, final_session, "UI005: ")
 	print("PLAY_UI005_RESULT ", JSON.stringify({"assertions":assertions, "failures":failures,

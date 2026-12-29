@@ -19,7 +19,7 @@ src=$HOME/khyber-native-build/$label
 rm -rf "$src"; mkdir -p "$src" "$out"
 tar -x -C "$src" -f "$archive"
 cd "$src"
-files="godot/native_extension/cyber_native_cell_world.cpp godot/native_extension/cyber_world_generator.cpp godot/native_extension/material_baseline_file.cpp godot/native_extension/persistent_area_storage.cpp godot/native_extension/register_types.cpp native/src/world.cpp native/src/world_generation.cpp native/src/generation_fields.cpp native/src/generation_typed_fields.cpp native/src/generation_spatial.cpp native/src/generation_grammar.cpp native/src/generation_planes.cpp native/src/render_snapshot.cpp native/src/settled_world_discovery.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp"
+files="godot/native_extension/cyber_native_cell_world.cpp godot/native_extension/cyber_world_generator.cpp godot/native_extension/material_baseline_file.cpp godot/native_extension/persistent_area_storage.cpp godot/native_extension/register_types.cpp native/src/world.cpp native/src/world_generation.cpp native/src/generation_fields.cpp native/src/generation_typed_fields.cpp native/src/generation_spatial.cpp native/src/generation_grammar.cpp native/src/generation_planes.cpp native/src/generation_places.cpp native/src/render_snapshot.cpp native/src/settled_world_discovery.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp"
 $CXX --version | head -1 > "$out/build.log"
 echo "label $label" >> "$out/build.log"
 $CXX -std=c++20 -O3 -DNDEBUG -DWINDOWS_ENABLED -shared -pthread -Wno-c++11-narrowing \

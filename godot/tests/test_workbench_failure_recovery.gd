@@ -74,6 +74,12 @@ func run() -> void:
 	invalid.liquid_policy = [1]
 	check(not old.workbench_restart(invalid) and not old._playable_recovery_queued and ui.applied == retained,
 		"invalid replacement cannot tear down the authored recovery setup")
+	if "--interactive-native-hold" in OS.get_cmdline_user_args() and errors.is_empty():
+		# Evaluator-only. Capacity was lowered only on the retired owner.
+		root.title = "CyberSand  /  Phase 3  /  Native capacity fault  /  Restore start to recover"
+		print("PHASE3_INTERACTIVE_NATIVE ",old.latest_snapshot.last_tick_error)
+		return
+
 	check(ui.reset_selected(),"Reset rebuilds the failed setup")
 	if not check(await wait_for(func(): return (not is_instance_id_valid(old_id) and current_scene != null
 			and current_scene.shared_workbench != null and not current_scene.shared_workbench.applied.is_empty())),

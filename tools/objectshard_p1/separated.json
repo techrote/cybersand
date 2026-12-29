@@ -1,0 +1,76 @@
+{
+  "quarter_P_2_1": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 8,
+    "fork_index": 21,
+    "drive": [
+      0,
+      -3744
+    ],
+    "coupling_at_fork": 1,
+    "loaded": true,
+    "brick_w": 8,
+    "extra_grains": [
+      [
+        252,
+        164
+      ],
+      [
+        253,
+        164
+      ]
+    ],
+    "mirror": false,
+    "drive_offset": [
+      3,
+      0
+    ],
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ],
+    "withdraw_at": 0
+  },
+  "quarter_M_2_1": {
+    "jam": 1,
+    "segments": 8,
+    "post_intervals": 8,
+    "fork_index": 21,
+    "drive": [
+      0,
+      -3744
+    ],
+    "coupling_at_fork": 1,
+    "loaded": true,
+    "brick_w": 8,
+    "extra_grains": [
+      [
+        252,
+        164
+      ],
+      [
+        253,
+        164
+      ]
+    ],
+    "mirror": true,
+    "drive_offset": [
+      3,
+      0
+    ],
+    "trace_relocations": true,
+    "trace_rubble": true,
+    "trace_rubble_region": [
+      236,
+      140,
+      276,
+      240
+    ],
+    "withdraw_at": 0
+  }
+}

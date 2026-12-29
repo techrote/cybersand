@@ -35,6 +35,12 @@ func _init() -> void:
 	folder_button.text = "Open containing folder"
 	folder_button.pressed.connect(open_containing_folder)
 	actions.add_child(folder_button)
+	var fold := Button.new()
+	fold.text = "Hide"
+	fold.tooltip_text = "Hide this receipt. The next save or export shows it again."
+	fold.pressed.connect(hide)
+	actions.add_child(fold)
+
 	action_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	action_status.hide()
 	add_child(action_status)

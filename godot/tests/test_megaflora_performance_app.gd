@@ -91,6 +91,12 @@ func literal_step(phase: String, require_rest: bool = false) -> bool:
 			"literal native rest tick: "+str(row.tick))
 	return true
 
+# Growing the forest is preparation: 32,768 identical ticks that only waited for a 60 Hz
+# clock. Every measured response after it still runs at the ordinary rate.
+const GROWTH_HZ := 240
+func pace(hz: int) -> void:
+	worker.set_engine_lab_pixel_pacing(hz,worker._engine_lab_sample_wake)
+
 func play_window(phase: String, ticks: int, timeout_seconds: int) -> bool:
 	var first := int(worker.paint_state().tick)
 	var began := Time.get_ticks_usec()
@@ -195,6 +201,8 @@ func damage_and_recover() -> bool:
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-after-cut",true): return false
 	progress_observation("recovered-screenshot",true)
+	# A completed step is published just before the owner reports itself paused again.
+	if not await pause_ack(): return false
 	return await laboratory_screenshot("performance-recovered")
 
 func live_edit_and_reopen() -> bool:
@@ -240,13 +248,19 @@ func live_edit_and_reopen() -> bool:
 
 func exercise() -> bool:
 	if not await install_fixture(): return false
-	if not await play_window("growth",int(fixture.minimum_growth_ticks),1800): return false
+	pace(GROWTH_HZ)
+	var grown: bool = await play_window("growth",int(fixture.minimum_growth_ticks),1800)
+	pace(60)
+	measurements.back().requested_hz = GROWTH_HZ
+	if not grown: return false
 	progress_observation("mature-census",true)
 	performance.mature_census = await flora_census(Vector2i(2048,1024))
 	if not check(performance.mature_census.get("megaflora_cells",0)>performance.seed_census.get("megaflora_cells",0),"original seeds develop into a real forest"): return false
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-before-cut",true): return false
 	progress_observation("settled-screenshot",true)
+	# A completed step is published just before the owner reports itself paused again.
+	if not await pause_ack(): return false
 	if not await laboratory_screenshot("performance-settled"): return false
 	if not await damage_and_recover(): return false
 	return await live_edit_and_reopen()

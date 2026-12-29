@@ -103,8 +103,8 @@ func run() -> void:
 	expect(bool(checked.get("ok", false)), "authored course validates")
 	expect(Catalogue.PLAYER_COURSE_ID in Catalogue.ids(),
 		"existing MicroScenario picker exposes the authored player course")
-	expect(Course.MECHANICAL_PRESETS.size() == 5,
-		"exactly five SetP mechanical presets, not either material swarm")
+	expect(Course.MECHANICAL_PRESETS.size() == 6,
+		"exactly six SetP mechanical presets, not either material swarm")
 	expect(Catalogue.definition(Catalogue.PLAYER_COURSE_ID, 1).is_empty(),
 		"unspecified procedural seed is refused without replacing the authored course")
 	if not checked.get("ok", false):

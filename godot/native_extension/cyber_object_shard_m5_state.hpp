@@ -56,9 +56,9 @@ struct ObjectShardM5State {
             cybersand::object_shard::PoseSample before{};
             std::uint64_t object{},resource{};
         };
-        std::array<FullSupportWake,16> full_wakes{};
+        std::array<FullSupportWake,cybersand::object_shard::OwnerReadback::kBodySlots> full_wakes{};
         // Preserve conservative-cohort identity checks independently of wake selection.
-        std::array<FullSupportWake,16> full_nonwake_witnesses{};
+        std::array<FullSupportWake,cybersand::object_shard::OwnerReadback::kBodySlots> full_nonwake_witnesses{};
         std::uint32_t full_nonwake_count{};
         std::array<cybersand::object_shard::MicrofragmentObservation,
             cybersand::object_shard::kMicrofragmentSlots> compact_wakes{};

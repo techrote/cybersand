@@ -13,7 +13,7 @@ namespace m5_debris {
 constexpr int Q=256, speed_cap=2048, gravity=9;
 struct Cell {
     std::uint16_t a=0; std::int16_t temperature=200;
-    std::uint8_t material=0,b=0;
+    std::uint16_t material=0; std::uint8_t b=0;
     friend bool operator==(const Cell&,const Cell&)=default;
 };
 inline int mass(Cell c) noexcept {

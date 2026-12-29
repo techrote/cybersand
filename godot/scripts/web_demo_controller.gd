@@ -674,6 +674,7 @@ func _ready() -> void:
 	world_shader.set_shader_parameter("previous_world_texture", previous_texture)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
 	world_shader.set_shader_parameter("material_program_lut", material_appearance_program)
+	world_shader.set_shader_parameter("finish_lut", ImageTexture.create_from_image(CyberMaterialFinish.create_image()))
 	world_shader.set_shader_parameter("material_lut_size", Vector2(CyberMaterialAppearanceLut.ATLAS_WIDTH, CyberMaterialAppearanceLut.ATLAS_HEIGHT))
 	setup_glow_pipeline()
 	set_quality(1)

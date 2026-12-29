@@ -1,5 +1,7 @@
 extends RefCounted
 
+const MAX_CATALOGUE_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
+
 # Authored values only. Runtime module memory, RNG state, leases and physical
 # state never enter a profile or an ordinary Workbench save.
 const Modules = preload("res://scripts/ambient/ambient_modules.gd")
@@ -86,10 +88,10 @@ static func material_ids(profile: Dictionary) -> Array:
 
 
 static func _material(value: Variant, admitted: Array) -> bool:
-	# Accepted native/include/cybersand/material.hpp: stable IDs 0..131, unused
+	# Accepted native/include/cybersand/material.hpp: allocated IDs, unused
 	# slot 10. Empty (0) is not a material attraction target. The live editor
 	# additionally supplies IDs from inspect_material_catalogue, never colours.
-	return _integer(value, 1, 131) and int(value) != 10 \
+	return _integer(value, 1, MAX_CATALOGUE_MATERIAL_ID) and int(value) != 10 \
 		and (admitted.is_empty() or int(value) in admitted)
 
 

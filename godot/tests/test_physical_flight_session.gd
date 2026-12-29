@@ -55,9 +55,9 @@ func velocity() -> Vector2:
 
 
 func test_topology() -> void:
-	expect(Catalog.RIG_IDS.size() == 46 and Catalog.SET_IDS[-1] == &"set4LY"
+	expect(Catalog.RIG_IDS.size() == 47 and Catalog.SET_IDS[-1] == &"set4LY"
 		and Catalog.rigs_in_set(&"set4LY") == Profile.IDS,
-		"4LY selection is appended without renumbering the retained 46 actor identities/sets")
+		"4LY selection is appended without renumbering the retained 47 actor identities/sets")
 	for model: StringName in Profile.IDS:
 		var base: Dictionary = Catalog.entry(model)
 		var loadout: Dictionary = Loadouts.entry(model)

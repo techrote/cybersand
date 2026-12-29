@@ -30,12 +30,16 @@ struct MutationJournalTestAccess {
     }
 };
 struct CoordinatorTestAccess {
+    static void force_support_reaction_mode_for_desync_test(Coordinator& c,std::uint8_t mode) {
+        c.support_reaction_mode_=mode;
+    }
     static std::uint64_t micro_domain_scans(const Coordinator& c) { return c.micro_domain_full_scans_; }
     static std::uint64_t micro_domain_hits(const Coordinator& c) { return c.micro_domain_cache_hits_; }
     static Bounds acid_scan_bounds(const Coordinator& coordinator) { return coordinator.acid_scan_bounds(); }
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
     static BodyView* body(Coordinator& coordinator,Handle handle) { return coordinator.body(handle); }
+    static RestCertificate& rest_certificate(Coordinator& coordinator,std::size_t i) { return coordinator.rest_certificates_[i]; }
     static std::span<const Exposure> exposures(const Coordinator& coordinator) { return coordinator.exposures_; }
     static std::uint64_t next_exposure(const Coordinator& coordinator) { return coordinator.next_exposure_; }
     static auto remove_exposure_capacity(Coordinator& coordinator) {
@@ -602,6 +606,81 @@ void disjoint_shapes_can_share_a_raster_cell() {
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 2);
 }
 
+// Single-worker chunk geometry can leave a short final activity block.
+// An offset strain block may also include cells from four different chunks.
+void partial_chunk_strain_and_still_mask() {
+    WorldConfig config;
+    config.backend=SimulationBackend::SerialInPlace;config.worker_threads=1;
+    config.chunk_size=30;config.activity_block_size=16;
+    World world(config);
+    const RectI64 region{1,1,64,64};
+    world.reserve_region(region);world.set_simulation_region(region);
+    world.configure_transient_obstacles(region,true);
+    world.set(30,26,Material::RedBrick);world.set(26,30,Material::Sand);
+    world.set(30,30,Material::Acid);
+    std::array<Material,64> cells{};
+    const auto verify=[&](float extra) {
+        const auto weight=world.strain_block(25,25,cells);
+        float loose=0;
+        for (int j=0;j<8;++j) for (int i=0;i<8;++i) {
+            const auto expected=world.stored_material(25+i,25+j);
+            CHECK(cells[static_cast<std::size_t>(j*8+i)]==expected);
+            loose+=kStrain.loose[static_cast<std::uint16_t>(expected)];
+        }
+        CHECK(weight==loose+extra);
+    };
+    verify(0.F); // Top-left chunk is still empty.
+    world.set(26,26,Material::SteelPlate);
+    const std::array mask{World::TransientCompositionCell{29,29,2}};
+    const std::array<std::uint8_t,1> still{1};
+    for (int pass=0;pass<2;++pass) {
+        const auto receipt=world.compose_transient_obstacles({},mask,2,true,still);
+        CHECK(world.transient_composition_current(receipt));
+        CHECK(world.transient_obstacle_at(29,29)==2);
+        verify(1.F);
+    }
+    CHECK(world.transient_composition_current(world.compose_transient_obstacles({},{},2,true)));
+    CHECK(!world.transient_obstacle_at(29,29));
+    verify(0.F);
+}
+
+// Two disjoint pieces share a carrier at the edge of a 64-bit mask word.
+// Moving the earlier owner away must expose the other, with unrelated words
+// untouched. Returning must restore the original owner in slot order.
+void sparse_mask_keeps_overlapping_owners() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    World owner(wc);
+    const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+    (void)owner.tick();
+    Coordinator c(owner,small_config());
+    for (int x:{62,64,96}) {
+        const int side=x==96 ? 4 : 1;
+        for (int y=30;y<30+side;++y) for (int i=x;i<x+side;++i)
+            CHECK(c.edit(i,y,{Material::SteelPlate}).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    }
+    const auto a=owner.transient_obstacle_at(62,30),b=owner.transient_obstacle_at(64,30);
+    const auto remote=owner.transient_obstacle_at(96,30);
+    CHECK(a && b && a<b && remote>b);
+    const auto initial=c.metrics().raster_patch_passes;
+    bool first=true;
+    for (const auto dx:{.25,-.25,.25}) {
+        auto poses=next_poses(c);
+        CHECK(poses.size()==3);
+        if (poses.size()!=3) return;
+        poses[0].x+=dx;
+        if (first) {poses[1].x-=.25;first=false;}
+        CHECK(c.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(owner.transient_obstacle_at(63,30)==(dx>0. ? a : b));
+        CHECK(owner.transient_obstacle_at(64,30)==b && owner.transient_obstacle_at(96,30)==remote);
+    }
+    CHECK(c.metrics().raster_patch_passes>=initial+3U);
+    check_population_balance(c);
+}
+
 void one_mutation_discovers_every_disconnected_component() {
     Coordinator coordinator(small_config());
     for (const auto point : std::array<std::array<int, 2>, 4>{{{30, 30}, {29, 30}, {31, 30}, {30, 29}}})
@@ -906,7 +985,7 @@ void lava_wood_ownership_continuity() {
             phased?"phased-wave":"serial",detached?"detached":"grounded",falling?"falling":"trapped",
             static_cast<int>(temperature),static_cast<unsigned long long>(selected),static_cast<unsigned>(actual.state_b),
             static_cast<unsigned>(source.material),static_cast<int>(source.temperature));
-        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==64 && actual.temperature==900);
+        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==material_lifecycle::fuel_profile(Material::Wood).burn && actual.temperature==900);
         CHECK(source.material==Material::Lava && source.temperature==temperature);
         CHECK(owned_population(c,Material::Lava)==before_lava && before_lava==1);
         CHECK(owned_population(c,Material::Wood)==before_wood && before_wood==1);
@@ -983,7 +1062,7 @@ void simultaneous_lava_and_acid_preserve_owner_transactions() {
                     static_cast<std::size_t>(x-bounds.x);
                 survivor=shard->payload(at);
             }
-            CHECK(survivor==Payload(Material::Wood,71,64,900));
+            CHECK(survivor==Payload(Material::Wood,71,material_lifecycle::fuel_profile(Material::Wood).burn,900));
         }
         if(detached)CHECK(c.accounting().external_ignitions==1);
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1177,7 +1256,7 @@ void lava_observation_fences_and_inert_controls() {
         const bool ignited=control==Control::Fresh || control==Control::SourceRetired;
         const auto actual=shard->payload(cell);
         CHECK(actual.material==material.material && actual.state_a==71 && actual.temperature==900);
-        CHECK(actual.state_b==(ignited?64:0));
+        CHECK(actual.state_b==(ignited?material_lifecycle::fuel_profile(Material::Wood).burn:0));
         CHECK(c.accounting().external_ignitions==(ignited?1U:0U));
         CHECK(owned_population(c,Material::Lava)==(control==Control::SourceRetired?0U:1U));
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1218,10 +1297,13 @@ void burning_world_capture_continues_while_sleeping_and_moving() {
     constexpr std::size_t cell = 4; // Centre of the tight one-cell payload plus port ring.
     CHECK(shard->payload(cell) == captured);
     auto expected = captured;
-    for (unsigned i = 0; i < 12 && expected.material != Material::Empty; ++i) {
+    for (unsigned i = 0; i < 12 && expected.material == Material::Wood; ++i) {
         const auto next_tick = coordinator.world().completed_tick_index() + 1;
-        const auto transition = chemistry::combustible(expected.material, expected.state_a,
+        auto transition = chemistry::combustible(expected.material, expected.state_a,
             expected.state_b, chemistry::lane_due(next_tick, x, y, 2, 191), false);
+        // The last step is terrain's own: one cell in eight leaves Ash, by the same draw.
+        if (transition.write && transition.material == Material::Empty &&
+            chemistry::random(next_tick, x, y, 15) < chemistry::fuel_profile(Material::Wood).ash) transition.material = Material::Ash;
         if (transition.write) expected = {transition.material, transition.state_a, transition.state_b, expected.temperature};
         auto poses = next_poses(coordinator);
         CHECK(poses.size() == 1);
@@ -1233,7 +1315,7 @@ void burning_world_capture_continues_while_sleeping_and_moving() {
         CHECK(shard->bounds() == stable_bounds); // Motion does not reseed logical lanes.
         install_geometry(coordinator);
     }
-    CHECK(expected.material == Material::Empty);
+    CHECK(expected.material == Material::Empty || expected.material == Material::Ash);
     CHECK(shard->counts().structural == 0);
     CHECK(coordinator.accounting().destroyed[static_cast<std::uint8_t>(Material::Wood)] == 1);
     CHECK(coordinator.accounting().created[static_cast<std::uint8_t>(Material::Smoke)] == 0);
@@ -1262,24 +1344,25 @@ void blocked_product_lifetime_and_draining_inventory() {
     for (std::size_t at = 0; at < shard->area(); ++at) if (shard->role(at) == Role::Product) product = at;
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
-    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == 32);
+    constexpr unsigned life = material_lifecycle::kWoodFireLifetime;
+    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == life);
     CHECK(shard->schedule(product).birth_tick == coordinator.world().completed_tick_index());
     CHECK(shard->schedule(product).next_due_tick > shard->schedule(product).birth_tick);
     const auto birth = shard->schedule(product).birth_tick;
     const auto incarnation = shard->schedule(product).incarnation;
-    for (unsigned tick = 1; tick <= 32; ++tick) {
+    for (unsigned tick = 1; tick <= life; ++tick) {
         sleeping_step(coordinator);
         CHECK(shard->counts().products == 1);
         CHECK(shard->occupied(product) && !shard->structural(product));
         CHECK(coordinator.world().completed_tick_index() == birth + tick);
-        if (tick < 32) {
+        if (tick < life) {
             CHECK(shard->payload(product).material == Material::Fire);
-            CHECK(shard->payload(product).state_a == 32 - tick);
+            CHECK(shard->payload(product).state_a == life - tick);
             CHECK(shard->schedule(product).incarnation == incarnation);
         }
     }
     CHECK(shard->payload(product).material == Material::Smoke);
-    CHECK(shard->payload(product).state_a == material_definition(Material::Smoke).initial_state_a);
+    CHECK(shard->payload(product).state_a == material_lifecycle::kSpentFlameSmoke);
     CHECK(shard->schedule(product).incarnation != incarnation);
     CHECK(shard->counts().structural == 0 && shard->phase() == Phase::Draining);
     CHECK(shard->owns_inventory() && shard->counts().products == 1);
@@ -1353,7 +1436,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
     const auto payload = shard->payload(product);
-    CHECK(payload.material == Material::Fire && payload.state_a == 32);
+    CHECK(payload.material == Material::Fire && payload.state_a == material_lifecycle::kWoodFireLifetime);
     const auto bounds = shard->bounds();
     const auto wx = bounds.x + product % bounds.width, wy = bounds.y + product / bounds.width;
     CHECK(coordinator.edit(wx, wy, {Material::Wall, 0, 0, 200}).outcome == Outcome::Accepted);
@@ -1381,7 +1464,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     auto altered = delivered; --altered.expected.state_a;
     CHECK(coordinator.emit(altered).outcome == Outcome::Stale);
     bool world_smoke = false;
-    for (unsigned tick = 0; tick < 40 && !world_smoke; ++tick) {
+    for (unsigned tick = 0; tick < material_lifecycle::kWoodFireLifetime + 8U && !world_smoke; ++tick) {
         sleeping_step(coordinator);
         world_smoke = world_population(coordinator, Material::Smoke) != 0;
     }
@@ -1811,7 +1894,9 @@ void historical_water_exposure_survives_geometry_and_rejects_replacement() {
         } else {
             CHECK(shard->payload(target).state_b == 0);
             CHECK(shard->payload(target).state_a == 177 && shard->payload(target).temperature == 520);
-            CHECK(shard->schedule(target).incarnation == incarnation);
+            // Ten steps from the end it had burnt far enough to stay as char, like a beam in place.
+            CHECK(shard->payload(target).material == Material::CharredTimber);
+            CHECK(shard->schedule(target).incarnation != incarnation);
             CHECK(coordinator.accounting().extinguished == 1 && coordinator.accounting().consumed_exposures == 1);
             CHECK(coordinator.world().quantity_ledger().water_visible == quantity);
             bool current_water = false;
@@ -1904,7 +1989,12 @@ void three_independent_burning_owners() {
         static_cast<std::uint8_t>(3 + 2 * i));
     CHECK(handles[0].id != handles[1].id && handles[1].id != handles[2].id);
     for (unsigned tick = 0; tick < 16; ++tick) sleeping_step(coordinator);
+    // With no transfer budget Ash cannot leave, so it is all that may remain; it then crumbles.
+    const auto ash = coordinator.accounting().created[static_cast<std::uint8_t>(Material::Ash)];
+    CHECK(ash <= 3 && coordinator.registry().inventory_counts().total() == ash);
+    if (ash != 0) for (unsigned tick = 0; tick < 640; ++tick) sleeping_step(coordinator);
     CHECK(coordinator.registry().inventory_counts().total() == 0);
+    CHECK(coordinator.accounting().expired[static_cast<std::uint8_t>(Material::Ash)] == ash);
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 3);
     CHECK(coordinator.accounting().destroyed[static_cast<std::uint8_t>(Material::Wood)] == 3);
     CHECK(coordinator.accounting().created[static_cast<std::uint8_t>(Material::Fire)] == 0);
@@ -2409,6 +2499,34 @@ void m4_conservative_contact_keeps_native_terrain_live() {
 
 std::vector<ShardEditRequest> batch_witnesses(Coordinator& coordinator,Handle handle);
 
+void layered_blast_retains_load_paths() {
+    using M = Material;
+    Coordinator c(small_config());
+    const auto session=c.m4_owner_readback().session;
+    const auto strike=[&](int x,ShardAction action) {
+        const std::array<WorldEditTarget,1> cells{{
+            {x,10,c.inspect_world(x,10),c.world_witness(x,10)}}};
+        const auto result=c.act_on_world_batch(session,c.next_transaction(),
+            c.world_material_revision(),cells,action);
+        CHECK(result.result.outcome==Outcome::Accepted && result.stats.changed_cells==1);
+        check_population_balance(c);
+        return c.inspect_world(x,10).material;
+    };
+    CHECK(c.edit(10,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(11,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(12,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(c.edit(13,10,{M::JacketCable}).outcome==Outcome::Accepted);
+    CHECK(c.edit(14,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(strike(10,ShardAction::Crumble)==M::BareMesh);
+    CHECK(strike(11,ShardAction::Crumble)==M::Stone);
+    CHECK(strike(12,ShardAction::Crumble)==M::RetainedGlass);
+    CHECK(strike(13,ShardAction::Crumble)==M::CableCore);
+    CHECK(strike(14,ShardAction::Erase)==M::Empty);
+    CHECK(strike(10,ShardAction::Crumble)==M::Rust);
+    CHECK(strike(12,ShardAction::Crumble)==M::Cullet);
+    CHECK(strike(13,ShardAction::Crumble)==M::AlloyFilings);
+}
+
 void m5_witnessed_world_support_withdrawal_preserves_ordinary_custody() {
     const auto exercise=[](Coordinator& coordinator) {
         CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
@@ -2565,6 +2683,802 @@ void m4_native_hard_retirement_preserves_stationary_edit_custody() {
     CHECK(owner.stored_material(31,30)==Material::Empty);
     CHECK(owner.transient_obstacle_at(31,30)>=Coordinator::kFirstMutableBodyId);
     CHECK(owned_population(attached,Material::Wood)==0 && owned_population(attached,Material::SteelPlate)==3);
+    check_population_balance(attached);
+}
+
+// An actor's conservative mask may cover the member it stands on. That contact
+// must not keep a cut member from coming loose, and the shared cell keeps one
+// owner on each side: the actor in the composed mask, the piece in inventory.
+void member_comes_loose_under_a_standing_actor() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    CHECK(attached.edit(20,30,{Material::Wood}).outcome==Outcome::Accepted);
+    const std::array<World::TransientCompositionCell,2> actor{{{20,29,1},{20,30,1}}};
+    CHECK(attached.set_immutable_occupancy(actor).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(20,30)==1);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    CHECK(owner.stored_material(20,30)==Material::Empty && owner.transient_obstacle_at(20,30)==1);
+    // Resting under the actor for several segments reuses the accepted plan.
+    const auto before=attached.metrics().plan_reuses;
+    for (int i=0;i<3;++i) CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+    CHECK(attached.metrics().plan_reuses>=before+2);
+    CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(20,30)>1);
+    check_population_balance(attached);
+}
+
+// A settled piece at any angle goes back to the World cell for cell. It stays
+// where it was laid although nothing ties it down, liquid in its way moves into
+// the cells its body gives up, and losing its support frees the whole piece.
+void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
+    for (const double lean:{0.,.12,-.21,.33,.6,1.5707963267948966+.18}) for (const bool wet:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        bool authored=true;
+        for (int y=20;y<26;++y) for (int x=40;x<64;++x)
+            authored=attached.edit(x,y,{x<52 ? Material::Wood : Material::RedBrick,static_cast<std::uint16_t>((x*7+y)%200),0,static_cast<std::int16_t>(200+x-y)}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        // Two alternating brick finishes. The state's low bit follows each
+        // exact cell through rotation and displacement independently of paint.
+        for (int y=20;y<26;++y) for (int x=52;x<64;++x)
+            CHECK(owner.set_finish(x,y,static_cast<std::uint8_t>(50U+(owner.stored_state_a(x,y)&1U))));
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        CHECK(owner.stored_finish(52,20)==0U);
+        // Turn it in bounded steps, then build the ground up to it: living wood is
+        // hard but never cohesive, so nothing here can tie the piece down.
+        for (int step=0;step<16;++step) {
+            auto poses=next_poses(attached);poses[0].rotation+=lean/16;poses[0].y+=1.;
+            CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        auto rest=next_poses(attached);rest[0].vx=rest[0].vy=rest[0].angular_velocity=0;
+        CHECK(attached.accept_motion(rest).outcome==Outcome::Accepted);
+        std::array<int,128> floor{};floor.fill(0);
+        for (int x=0;x<128;++x) for (int y=0;y<95;++y) if (owner.transient_obstacle_at(x,y)) floor[x]=y+1;
+        for (int x=0;x<128;++x) if (floor[x]) for (int y=floor[x];y<96;++y)
+            authored=attached.edit(x,y,{Material::GiantRedwood}).outcome==Outcome::Accepted && authored;
+        if (wet) for (int y=20;y<90;++y) for (int x=34;x<100;++x)
+            if (!owner.transient_obstacle_at(x,y) && owner.stored_material(x,y)==Material::Empty)
+                authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto wood=owned_population(attached,Material::Wood),brick=owned_population(attached,Material::RedBrick);
+        const auto water=owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)];
+        const auto shown=attached.m4_owner_readback().bodies[0].pose;
+        const auto staged=attached.act_on_shard(batch_witnesses(attached,loose.shard).front(),ShardAction::Lay);
+        CHECK(staged.outcome==Outcome::Accepted);
+        if (staged.outcome!=Outcome::Accepted) {std::fprintf(stderr,"Lay %g %d refused: %s\n",lean,wet,staged.detail);continue;}
+        const auto ack=[&](AckKind kind) {
+            const auto view=attached.snapshot(false).reabsorption;
+            return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+        };
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0 && !attached.paused());
+        CHECK(attached.metrics().laid_bodies==1 && attached.metrics().laid_cells==144);
+        CHECK(world_population(attached,Material::Wood)==wood && world_population(attached,Material::RedBrick)==brick);
+        CHECK(owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)]==water);
+        if (!wet) CHECK(attached.metrics().laid_displaced==0);
+        // Every cell lies within its own turned square, two cells of play at most.
+        const auto c=std::cos(shown.rotation),n=std::sin(shown.rotation);
+        double furthest=0;
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const auto m=owner.stored_material(x,y);
+            if (m!=Material::Wood && m!=Material::RedBrick) continue;
+            CHECK(owner.stored_finish(x,y)==(m==Material::RedBrick ? 50U+(owner.stored_state_a(x,y)&1U) : 0U));
+            const auto dx=x+.5-shown.x,dy=y+.5-shown.y,lx=c*dx+n*dy,ly=-n*dx+c*dy;
+            furthest=std::max({furthest,-lx,lx-26.,-ly,ly-8.});
+        }
+        CHECK(furthest<4.5);
+        // Nothing ties it down, and still it waits.
+        for (int i=0;i<4;++i) CHECK(discover(attached).outcome!=Outcome::Accepted);
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0);
+        // Take one cell out of it: what is left is one loose piece again.
+        int cut_x=-1,cut_y=-1;
+        for (int y=0;y<96 && cut_x<0;++y) for (int x=0;x<128 && cut_x<0;++x)
+            if (owner.stored_material(x,y)==Material::Wood || owner.stored_material(x,y)==Material::RedBrick) {cut_x=x;cut_y=y;}
+        CHECK(attached.edit(cut_x,cut_y,empty()).outcome==Outcome::Accepted);
+        const auto woken=discover(attached);
+        CHECK(woken.outcome==Outcome::Accepted);
+        check_population_balance(attached);
+    }
+}
+
+// A scrap becomes powder where it is, moving or not, one cell for one, and the
+// books show what turned into what. A real piece is refused.
+// A floor crushed between two others: with the limit raised it is ground up where
+// it lies although its neighbours' masks cover its edges, one grain a cell.
+void crushed_floor_becomes_rubble_between_its_neighbours() {
+    for (const bool allowed:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        if (allowed) attached.set_crumble_limit(4096);
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        bool authored=true;
+        const auto slab=[&](int y,int h,Material m) {for (int j=y;j<y+h;++j) for (int x=40;x<88;++x) authored=attached.edit(x,j,{m}).outcome==Outcome::Accepted && authored;};
+        slab(30,4,Material::Concrete);slab(36,3,Material::RedBrick);slab(48,3,Material::RedBrick);slab(53,4,Material::Concrete);
+        for (int y=39;y<48;++y) for (int x:{40,41,42,85,86,87}) authored=attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted && authored;
+        for (int y=43;y<48;++y) for (int x=50;x<80;++x) authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        std::vector<Handle> bodies;
+        for (int i=0;i<3;++i) {const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;bodies.push_back(loose.shard);}
+        Handle room{};std::uint32_t cells=0;
+        for (const auto handle:bodies) if (const auto n=attached.registry().find(handle)->counts().total();n>cells) {cells=n;room=handle;}
+        // Press the neighbours against it, leaning, so all three share carriers.
+        for (int step=0;step<4;++step) {
+            auto poses=next_poses(attached);
+            for (auto& pose:poses) {
+                const bool middle=pose.shard==room,above=!middle && pose.y<34;
+                pose.rotation+=.004;if (!middle) pose.y+=above ? .55 : -.55;
+            }
+            CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        const auto water=owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)];
+        const auto staged=attached.act_on_shard(batch_witnesses(attached,room).front(),ShardAction::Crumble);
+        if (!allowed) {CHECK(staged.outcome==Outcome::Unsupported && !attached.paused());continue;}
+        CHECK(staged.outcome==Outcome::Accepted);
+        if (staged.outcome!=Outcome::Accepted) {std::fprintf(stderr,"Crush refused: %s\n",staged.detail);continue;}
+        const auto ack=[&](AckKind kind) {
+            const auto view=attached.snapshot(false).reabsorption;
+            return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+        };
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==2 && attached.metrics().crumbled_cells==cells);
+        CHECK(world_population(attached,Material::Stone)==48*6 && world_population(attached,Material::Rust)==54);
+        CHECK(owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)]==water);
+        // No grain under a neighbour, and none further than the reach from the floor.
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const auto m=owner.stored_material(x,y);
+            if (m==Material::Stone || m==Material::Rust) CHECK(owner.transient_obstacle_at(x,y)==0 && x>=26 && x<102 && y>=22 && y<65);
+        }
+        check_population_balance(attached);
+        for (int i=0;i<12;++i) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+        }
+        CHECK(world_population(attached,Material::Stone)==48*6);
+    }
+}
+
+// The World cells a piece covers are found row by row from its clearance map.
+// They must be exactly those the square-by-square overlap test names, for a
+// ragged piece with holes at every angle, also when its material changes.
+void drawn_cells_are_exactly_the_overlapped_ones() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    // Full rows and one full column hold it together; the rest has holes, and
+    // two solid blocks give the clearance something to be deep in.
+    const auto part=[](int x,int y) {
+        return y%5==0 || x==0 || (x>=4 && x<13 && y<9) || (x>=20 && y>7) || ((x*x*3+y*7+x*y)%4!=0 && (y%5==1 || y%5==4));
+    };
+    for (int y=0;y<16;++y) for (int x=0;x<30;++x) if (part(x,y))
+        authored=attached.edit(48+x,38+y,{Material::Concrete}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    std::uint32_t random=24;const auto roll=[&] {random=random*1664525U+1013904223U;return static_cast<double>(random>>8)/16777216.;};
+    unsigned wrong=0,covered=0,refused=0;
+    for (int step=0;step<320;++step) {
+        if (step%40==39) { // Lose some cells: the map has to follow.
+            auto cells=batch_witnesses(attached,loose.shard);cells.resize(1);
+            CHECK(attached.act_on_shard_batch(cells,ShardAction::Erase).result.outcome==Outcome::Accepted);
+            install_geometry(attached);
+        }
+        const auto* shard=attached.registry().find(loose.shard);
+        auto poses=next_poses(attached);auto& pose=poses[0];
+        const auto w=shard->bounds().width,h=shard->bounds().height;
+        // Quarter turns land exactly on the grid; the others never do.
+        if (step<8) pose.x+=step%2 ? .5 : 1.;
+        else if (step<40) pose.rotation+=1.5707963267948966/16;
+        else {pose.rotation+=.17*roll()-.03;pose.x+=roll()-.5;pose.y+=roll()-.5;}
+        // Keep the middle of the piece in the middle of the World.
+        const auto c=std::cos(pose.rotation),n=std::sin(pose.rotation);
+        const auto mx=pose.x+c*w*.5-n*h*.5,my=pose.y+n*w*.5+c*h*.5;
+        if (step>=8) {pose.x+=std::clamp(64.-mx,-.5,.5);pose.y+=std::clamp(48.-my,-.5,.5);}
+        if (attached.accept_motion(poses).outcome!=Outcome::Accepted) {++refused;continue;}
+        const auto shown=attached.m4_owner_readback().bodies[0].pose;
+        std::array<std::uint8_t,128*96> expected{};
+        const auto half=(std::abs(std::cos(shown.rotation))+std::abs(std::sin(shown.rotation)))*.5+.5;
+        const auto cs=std::cos(shown.rotation),sn=std::sin(shown.rotation);
+        for (std::size_t at=0;at<shard->area();++at) if (shard->structural(at)) {
+            const auto lx=static_cast<double>(at%w)+.5,ly=static_cast<double>(at/w)+.5;
+            const auto cx=shown.x+cs*lx-sn*ly,cy=shown.y+sn*lx+cs*ly;
+            for (int y=static_cast<int>(cy)-2;y<=static_cast<int>(cy)+2;++y) for (int x=static_cast<int>(cx)-2;x<=static_cast<int>(cx)+2;++x) {
+                const auto dx=x+.5-cx,dy=y+.5-cy;
+                if (std::abs(dx)<half && std::abs(dy)<half && std::abs(dx*cs+dy*sn)<half && std::abs(-dx*sn+dy*cs)<half)
+                    expected[static_cast<std::size_t>(y*128+x)]=1;
+            }
+        }
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const bool drawn=owner.transient_obstacle_at(x,y)!=0;
+            covered+=drawn;wrong+=drawn!=(expected[static_cast<std::size_t>(y*128+x)]!=0);
+        }
+    }
+    CHECK(wrong==0);CHECK(refused==0 && covered>60000);
+    if (wrong || refused || covered<=60000) std::fprintf(stderr,"Drawn cells: %u wrong, %u moves refused, %u covered\n",wrong,refused,covered);
+    check_population_balance(attached);
+}
+
+// Two small losses on successive chemistry turns. The first has a path
+// around it. The second severs a one-cell joint while the first is pending.
+void last_joint_interrupts_coalesced_geometry() {
+    for (const bool together:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());attached.set_geometry_pace(8,together);
+        for (int y=40;y<46;++y) for (int x=40;x<65;++x) if (x!=52 || y==42)
+            CHECK(attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+        auto* shard=CoordinatorTestAccess::registry(attached).find(loose.shard);
+        const auto bounds=shard->bounds();
+        const auto revision=shard->geometry().revision;
+        const auto bite=[&](int x,int y) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);
+            (void)owner.tick();
+            // Exercise the same live write as Acid at the owner boundary,
+            // without depending on which neighbour the reactant selects.
+            const auto at=static_cast<std::size_t>((y-bounds.y)*bounds.width+x-bounds.x);
+            CHECK(shard->structural(at));
+            CHECK(shard->set_cell(at,{},Role::Empty,owner.completed_tick_index())==Outcome::Accepted);
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        };
+        bite(44,42);
+        CHECK(shard->geometry_dirty() && shard->geometry().revision==revision && !attached.paused());
+        bite(52,42);
+        CHECK(!shard->geometry_dirty() && shard->geometry().revision==revision+1 && attached.paused());
+        CHECK(shard->geometry().split_pending && shard->geometry().islands==2);
+        install_geometry(attached);
+        CHECK(attached.prepare_next().outcome==Outcome::Accepted);
+    }
+}
+
+// A piece in two islands with no body slot free stays one piece until there is.
+// Losing a few more cells meanwhile must not turn its overdue split into a fault.
+void overdue_split_waits_while_losses_share_a_shape() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    auto config=small_config();config.limits.max_shards=1;
+    Coordinator attached(owner,config);attached.set_geometry_pace(8);
+    bool authored=true;
+    for (int y=40;y<46;++y) for (int x=40;x<64;++x) authored=attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    for (int x=36;x<68;++x) for (int y:{37,38,48,49}) authored=attached.edit(x,y,{Material::BasaltColumns}).outcome==Outcome::Accepted && authored;
+    for (int y=39;y<48;++y) for (int x=38;x<66;++x) if (!owner.transient_obstacle_at(x,y) && owner.stored_material(x,y)==Material::Empty)
+        authored=attached.edit(x,y,{Material::Acid,255,0,200}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    auto cells=batch_witnesses(attached,loose.shard);
+    const auto width=attached.registry().find(loose.shard)->bounds().width;
+    std::erase_if(cells,[&](const auto& cell) {return cell.cell%width!=12;});
+    CHECK(cells.size()==6 && attached.act_on_shard_batch(cells,ShardAction::Erase).result.outcome==Outcome::Accepted);
+    install_geometry(attached);
+    CHECK(attached.registry().find(loose.shard)->geometry().split_pending);
+    unsigned refused=0;
+    for (int tick=0;tick<60;++tick) {
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        install_geometry(attached);
+        refused+=attached.prepare_next().outcome==Outcome::Fenced;
+    }
+    CHECK(refused==0 && !attached.paused());
+    CHECK(attached.registry().find(loose.shard)->counts().structural<138); // The Acid did eat into it.
+    check_population_balance(attached);
+}
+
+// A sealed vessel full to the brim, moved by a third of a cell, covers a row of its own
+// contents. By default that stops it; with venting on a rim escapes, once, and is booked.
+void a_brim_full_vessel_moves_only_if_it_may_vent() {
+    for (const auto inside:{Material::Sand,Material::Water,Material::Oil}) for (const bool vent:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        const auto amount=static_cast<std::uint16_t>(inside==Material::Water ? owner.config().water_experiment_policy.maximum() : 0);
+        auto config=small_config();config.limits.max_area=16'384;
+        Coordinator attached(owner,config);attached.set_keep_sides(true);attached.set_vent(vent);
+        bool authored=true;
+        for (int y=6;y<82;++y) for (int x=20;x<108;++x) { // Walls too thick to seep through.
+            const bool shell=x<34 || x>=94 || y<20 || y>=68;
+            authored=attached.edit(x,y,shell ? Payload{Material::SteelPlate} : Payload{inside,amount,0,200}).outcome==Outcome::Accepted && authored;
+        }
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        const auto held=[&] {return owner.quantity_ledger().material_cells[static_cast<std::size_t>(inside)];};
+        const auto before=held();CHECK(before==60*48);
+        auto poses=next_poses(attached);poses[0].y+=.35;
+        CHECK((attached.accept_motion(poses).outcome==Outcome::Accepted)==vent);
+        if (!vent) {CHECK(held()==before);continue;}
+        const auto once=before-held();CHECK(once>0 && once<=60);CHECK(attached.metrics().vented_cells==once);
+        for (int i=0;i<12;++i) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            poses=next_poses(attached);poses[0].y+=.35;CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        CHECK(before-held()<=200);
+        check_population_balance(attached);
+    }
+}
+
+// Large pieces are painted, planned for and composed on the World's idle workers. What
+// comes of it must not depend on how many there are, nor on pieces lying still between moves.
+void large_pieces_fall_alike_on_one_worker_and_many() {
+    std::array<std::unique_ptr<World>,2> owners;std::array<std::unique_ptr<Coordinator>,2> held;
+    for (std::size_t n=0;n<2;++n) {
+        WorldConfig wc;wc.backend=SimulationBackend::PhasedInPlace;wc.worker_threads=n==0 ? 1U : 4U;wc.parallel_job_threshold=1;
+        wc.maximum_chunk_count=256;wc.active_chunk_capacity=256;wc.wave_flow.enabled=true;
+        auto& owner=*(owners[n]=std::make_unique<World>(wc));
+        owner.reserve_region({-64,-64,640,512});owner.reserve_temperature_region({-64,-64,640,512});
+        owner.set_simulation_region(RectI64{0,0,512,384});owner.configure_transient_obstacles({0,0,512,384},true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,512,384};config.limits.max_shards=8;config.limits.max_area=65'536;config.limits.max_total_area=131'072;
+        auto& attached=*(held[n]=std::make_unique<Coordinator>(owner,config));
+        attached.set_keep_sides(true);attached.set_vent(true);
+        bool authored=true;
+        const auto put=[&](int x,int y,int w,int h,Payload m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,m).outcome==Outcome::Accepted && authored;};
+        put(0,376,512,8,{Material::Wall});put(0,200,8,176,{Material::Wall});put(504,200,8,176,{Material::Wall});
+        const auto full=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        put(8,300,496,76,{Material::Water,full,0,200});
+        put(180,250,20,30,{Material::Sand});
+        put(20,40,220,120,{Material::SteelPlate});put(270,30,200,130,{Material::Concrete});
+        CHECK(authored);
+        for (int part=0;part<2;++part) {const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));}
+        CHECK(next_poses(attached).size()==2);
+    }
+    for (int tick=0;tick<90;++tick) {
+        for (auto& attached:held) {
+            auto poses=next_poses(*attached);
+            if (tick<30 || (tick>=50 && tick<70)) for (std::size_t i=0;i<poses.size();++i) { // Twenty turns of lying still in between.
+                poses[i].y+=2.5;poses[i].x+=i==0 ? .2 : -.15;poses[i].rotation+=i==0 ? .004 : -.003;
+            }
+            CHECK(attached->accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        for (std::size_t n=0;n<2;++n) {
+            CHECK(held[n]->begin_owner_world_tick().outcome==Outcome::Accepted);(void)owners[n]->tick();
+            CHECK(held[n]->after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+        CHECK(owners[0]->physical_state_hash()==owners[1]->physical_state_hash());
+        CHECK(owners[0]->quantity_ledger().material_cells==owners[1]->quantity_ledger().material_cells);
+        bool same=true;
+        for (int y=0;y<384;y+=3) for (int x=0;x<512;x+=3) same=same && owners[0]->transient_obstacle_at(x,y)==owners[1]->transient_obstacle_at(x,y);
+        CHECK(same);
+    }
+    CHECK(held[0]->metrics().relocated_cells>0 && held[0]->metrics().relocated_cells==held[1]->metrics().relocated_cells);
+    CHECK(held[0]->metrics().vented_cells==held[1]->metrics().vented_cells);
+    for (auto& attached:held) check_population_balance(*attached);
+}
+
+// Water beside a piece that has not moved comes to rest and is no longer solved, though the
+// piece is put on the canvas anew every turn. Moving it by a cell stirs the Water again.
+void a_still_piece_lets_water_rest() {
+    WorldConfig wc;wc.wave_flow.enabled=true;wc.wave_flow.sleep_after=30;
+    World owner(wc);
+    owner.reserve_region({-64,-64,320,256});owner.reserve_temperature_region({-64,-64,320,256});
+    owner.set_simulation_region(RectI64{0,0,192,128});owner.configure_transient_obstacles({0,0,192,128},true);
+    (void)owner.tick();
+    auto config=small_config();config.world_bounds={0,0,192,128};
+    Coordinator attached(owner,config);attached.set_vent(true);
+    bool authored=true;
+    const auto full=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+    const auto put=[&](int x,int y,int w,int h,Payload m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,m).outcome==Outcome::Accepted && authored;};
+    put(0,120,192,8,{Material::Wall});put(0,60,6,60,{Material::Wall});put(186,60,6,60,{Material::Wall});
+    put(6,100,180,20,{Material::Water,full,0,200});put(80,70,16,8,{Material::SteelPlate});
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
+    const auto run=[&](int ticks,double by) {
+        for (int i=0;i<ticks;++i) {
+            auto poses=next_poses(attached);poses[0].y+=by;CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+    };
+    CHECK(owner.set_wave_settling(60));
+    run(26,1.0); // Down into the Water.
+    CHECK(owner.wave_flow_diagnostics().last_solved_chunks>0);
+    run(2500,0.0);
+    CHECK(owner.wave_flow_diagnostics().last_solved_chunks==0);
+    CHECK(owner.transient_obstacle_at(84,98)!=0);
+    run(1,1.0);
+    CHECK(owner.wave_flow_diagnostics().last_solved_chunks>0);
+    check_population_balance(attached);
+}
+
+// But Lava resting against it goes on burning it. Nothing else keeps that Lava awake.
+void a_still_piece_still_burns() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,{m}).outcome==Outcome::Accepted && authored;};
+    put(30,40,12,6,Material::Wood);
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
+    put(20,46,40,2,Material::Wall);put(24,42,2,4,Material::Wall);put(26,42,4,4,Material::Lava); // Pressed against its side.
+    CHECK(authored);
+    int turns=0;
+    while (attached.accounting().external_ignitions==0 && turns<1200) {
+        CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);++turns;
+    }
+    CHECK(attached.accounting().external_ignitions>0);
+}
+
+// Without the rule that everything hard may come loose, a bracket holds as fixed ground does,
+// and what rests on it falls alone once it is cut free. With it the bracket comes too.
+void older_maps_keep_their_fixed_materials() {
+    for (const bool every:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) owner.set(i,j,m);};
+        put(20,20,4,18,Material::WroughtIron);put(44,20,4,18,Material::WroughtIron); // Drawn hanging in the air.
+        put(24,30,20,3,Material::SteelPlate);
+        (void)owner.tick();
+        auto config=small_config();config.every_solid=every;
+        Coordinator attached(owner,config);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
+        CHECK(attached.registry().find(loose.shard)->bounds().width==(every ? 30 : 22)); // With a margin of a cell.
+        CHECK((owner.stored_material(21,25)==Material::WroughtIron)==!every);
+    }
+}
+
+// A search with a share takes several turns for something large, and finds the same part.
+void a_long_search_is_shared_out() {
+    for (const std::uint32_t share:{0U,600U}) {
+        World owner;
+        owner.reserve_region({-32,-32,256,192});owner.reserve_temperature_region({-32,-32,256,192});
+        owner.set_simulation_region(RectI64{0,0,192,128});owner.configure_transient_obstacles({0,0,192,128},true);
+        for (int y=8;y<100;++y) for (int x=40;x<140;++x) owner.set(x,y,Material::Concrete);
+        for (int y=100;y<128;++y) for (int x=88;x<92;++x) owner.set(x,y,Material::Concrete); // Its one leg.
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,192,128};config.limits.max_area=16384;
+        Coordinator attached(owner,config);
+        attached.set_geometry_pace(8,true);attached.set_survey_share(share);
+        for (int k=0;k<40 && attached.prepare_next().outcome==Outcome::Busy;++k) attached.survey_ahead();
+        for (int x=88;x<92;++x) CHECK(attached.edit(x,110,empty()).outcome==Outcome::Accepted);
+        int turns=0,waited=0;Result found{Outcome::Busy};
+        while (found.outcome!=Outcome::Accepted && turns<60) {
+            found=attached.prepare_next();
+            if (found.outcome==Outcome::Accepted) break;
+            waited+=std::string_view(found.detail).starts_with("Survey waits for the World");
+            ++turns;CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);attached.survey_ahead();
+        }
+        if (found.outcome!=Outcome::Accepted) {CHECK(false);continue;}
+        CHECK(turns<20 && (share==0 ? waited==0 : waited!=0));
+        CHECK(attached.registry().find(found.shard)->counts().structural==100U*92U+4U*10U);
+    }
+}
+
+// Finding room for what a piece pushes aside may cost only so much. Where matter may be lost
+// for want of room the rest is lost then; anywhere else the motion is refused, as it was.
+void a_search_that_costs_too_much_ends() {
+    for (const bool vent:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        auto config=small_config();config.limits.max_area=16'384;config.relocation_probe_budget=400;
+        Coordinator attached(owner,config);attached.set_keep_sides(true);attached.set_vent(vent);
+        bool authored=true;
+        for (int y=6;y<82;++y) for (int x=20;x<108;++x) {
+            const bool shell=x<34 || x>=94 || y<20 || y>=68;
+            authored=attached.edit(x,y,shell ? Payload{Material::SteelPlate} : Payload{Material::Oil,0,0,200}).outcome==Outcome::Accepted && authored;
+        }
+        const auto loose=discover(attached);CHECK(authored && loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        auto poses=next_poses(attached);poses[0].y+=.35;
+        CHECK((attached.accept_motion(poses).outcome==Outcome::Accepted)==vent);
+        if (vent) {CHECK(attached.metrics().vented_cells>0);check_population_balance(attached);}
+    }
+}
+
+// Powder that catches fire quickly in one place is a burst there; a single spark is none,
+// and without a limit nothing is counted at all.
+void what_burns_too_fast_bursts() {
+    for (const float at:{0.F,60.F}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());attached.set_burst(at);
+        const auto turn=[&] {CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);};
+        CHECK(attached.edit(10,10,{Material::Gunpowder}).outcome==Outcome::Accepted);
+        CHECK(attached.edit(10,10,{Material::Fire,40,0,200}).outcome==Outcome::Accepted);
+        CHECK(attached.take_bursts().empty());
+        for (int y=70;y<76;++y) for (int x=80;x<88;++x) CHECK(attached.edit(x,y,{Material::Gunpowder}).outcome==Outcome::Accepted);
+        for (int y=70;y<76;++y) for (int x=80;x<88;++x) CHECK(attached.edit(x,y,{Material::Fire,40,0,200}).outcome==Outcome::Accepted);
+        const auto hot=attached.take_bursts();
+        CHECK(hot.empty()==(at==0.F));
+        if (!hot.empty()) CHECK(hot.front().x>=78 && hot.front().x<90 && hot.front().y>=68 && hot.front().y<78 && hot.front().heat>=60.F);
+        turn();CHECK(attached.take_bursts().empty());
+    }
+}
+
+// Glass that set in mid-air and a plug of lagging used to be fixed ground that had to
+// be looked for. They are loose parts like any other now, so nothing is left to name,
+// and what stands on the ground or grows is still not one.
+void crumbs_on_nothing_are_loose_parts() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,{m}).outcome==Outcome::Accepted && authored;};
+    put(0,80,128,4,Material::Wall);
+    put(20,20,1,1,Material::Glass);            // A drop.
+    put(62,30,6,3,Material::Insulation);       // A plug, across a tile edge.
+    put(40,79,2,1,Material::Glass);            // Stands on the ground.
+    put(90,20,8,8,Material::GiantRedwood);     // Alive: it stays.
+    put(100,50,3,2,Material::Concrete);        // A piece, not a crumb.
+    put(20,60,1,1,Material::Glass);put(21,61,1,1,Material::Concrete); // Touches a piece at a corner.
+    CHECK(authored);
+    CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+    CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+    CHECK(attached.loose_specks(24).empty());
+    (void)discover(attached);
+    const auto census=attached.snapshot(false).admission;
+    // The drop, the plug, the piece, and the two that only meet at a corner.
+    CHECK(census.census_complete && census.eligible==5 && census.components==6 && census.unknown_boundary==1);
+}
+
+// Growth whose room has gone falls as a patch. Growth that still holds on stays, and
+// so does growth in front of an anchor layer.
+void unattached_growth_falls_and_rooted_growth_stays() {
+    for (const int way:{0,1,2}) { // Off, falls, clings to a layer behind the left half.
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.set_simulation_region(RectI64{0,0,128,96});
+        const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) owner.set(i,j,m);};
+        put(0,80,128,4,Material::Wall);put(80,20,20,3,Material::Wall);
+        put(20,20,9,4,Material::Plant);   // In the air, in front of the layer.
+        put(104,20,9,4,Material::Plant);  // In the air, with nothing behind it.
+        put(84,23,9,4,Material::Plant);   // Hangs from a ledge.
+        put(50,76,9,4,Material::Plant);   // Stands on the ground.
+        CHECK(owner.growth_fall()==0U);
+        if (way>0) CHECK(owner.set_growth_fall(6));
+        std::vector<std::uint8_t> layer(128U*96U);
+        for (std::size_t at=0;at<layer.size();++at) layer[at]=at%128U<64U;
+        CHECK(!owner.set_growth_anchor({0,0,64,96},layer));
+        if (way==2) CHECK(owner.set_growth_anchor({0,0,128,96},layer));
+        for (int i=0;i<40;++i) (void)owner.tick();
+        const auto count=[&](int x,int y,int w,int h) {int n=0;for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) n+=owner.stored_material(i,j)==Material::Plant;return n;};
+        CHECK(way==1 ? count(16,16,18,40)==0 && count(16,70,18,10)>=30 : count(16,16,18,12)>=30);
+        CHECK(way!=0 ? count(100,16,18,40)==0 && count(100,70,18,10)>=30 : count(100,16,18,12)>=30);
+        CHECK(count(80,23,18,8)>=30 && count(46,72,18,8)>=30);
+    }
+}
+
+// Crushed masonry runs like a powder. Stone that was built keeps standing.
+void crushed_stone_slumps_and_built_stone_stands() {
+    for (const auto state:{std::uint8_t{0},material_mechanical::kStoneRubble}) {
+        World owner;
+        owner.reserve_region({0,0,96,64});owner.set_simulation_region(RectI64{0,0,96,64});
+        for (int x=0;x<96;++x) owner.set(x,60,Material::Wall);
+        for (int y=36;y<60;++y) for (int x=46;x<49;++x) CHECK(owner.set_cell_state(x,y,Material::Stone,0,state));
+        for (int i=0;i<120;++i) (void)owner.tick();
+        int wide=0,tall=0,count=0;
+        for (int x=0;x<96;++x) {int n=0;for (int y=0;y<60;++y) n+=owner.stored_material(x,y)==Material::Stone;count+=n;wide+=n>0;tall=std::max(tall,n);}
+        CHECK(count==72);
+        CHECK(state==0 ? wide==3 && tall==24 : wide>=9 && tall<=12);
+    }
+}
+
+// A closed chamber half full of Lava falls faster than Lava does, and sways. What
+// is in it stays in it, and what lies outside is pushed aside, not let in.
+void a_falling_chamber_keeps_its_liquid() {
+    for (const bool keep:{false,true}) for (const auto liquid:{Material::Lava,Material::Oil,Material::Sand}) {
+        World owner;
+        owner.reserve_region({-32,-32,320,448});owner.reserve_temperature_region({-32,-32,320,448});
+        owner.set_simulation_region(RectI64{0,0,256,384});owner.configure_transient_obstacles({0,0,256,384},true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,256,384};
+        Coordinator attached(owner,config);attached.set_keep_sides(keep);
+        bool authored=true;
+        for (int y=20;y<56;++y) for (int x=100;x<148;++x) {
+            const bool wall=y<23 || y>=53 || x<103 || x>=145;
+            if (wall) authored=attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted && authored;
+            else if (y>=34) authored=attached.edit(x,y,{liquid}).outcome==Outcome::Accepted && authored;
+        }
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+        const auto all=world_population(attached,liquid);CHECK(all==42*19);
+        std::uint64_t escaped=0;
+        for (int turn=0;turn<60;++turn) {
+            for (int part=0;part<2;++part) {
+                auto poses=next_poses(attached);
+                poses[0].y+=std::min(2.6,.05*turn);poses[0].x+=turn%30<15 ? .5 : -.5;poses[0].rotation+=turn%40<20 ? .006 : -.006;
+                CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+            }
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            const auto pose=attached.m4_owner_readback().bodies[0].pose;const auto frame=contact::frame({pose.x,pose.y,pose.rotation});
+            escaped=0;
+            for (int y=0;y<384;++y) for (int x=0;x<256;++x) if (owner.stored_material(x,y)==liquid) {
+                const auto local=contact::to_local(frame,{x+.5,y+.5});
+                escaped+=local.x<1 || local.y<1 || local.x>=47 || local.y>=35;
+            }
+        }
+        CHECK(world_population(attached,liquid)==all);
+        if ((escaped==0)!=keep) std::printf("CHAMBER keep=%d liquid=%d escaped=%d sided=%d crowded=%d\n",int(keep),int(liquid),int(escaped),int(attached.metrics().sided_relocations),int(attached.metrics().crowded_relocations));
+        CHECK(keep ? escaped==0 : escaped>0);
+        if (keep) CHECK(attached.metrics().sided_relocations>200 && attached.metrics().crowded_relocations==0);
+    }
+}
+
+// Pieces are drawn into the mask by the World's idle workers. One or many, the
+// mask, the cells moved aside for it and every receipt are the same.
+void workers_draw_the_same_mask() {
+    std::array<std::uint64_t,2> marks{};
+    for (std::size_t run=0;run<2;++run) {
+        WorldConfig setup;setup.worker_threads=run==0 ? 1U : 4U;
+        World owner(setup);
+        owner.reserve_region({-32,-32,576,448});owner.reserve_temperature_region({-32,-32,576,448});
+        owner.set_simulation_region(RectI64{0,0,512,384});owner.configure_transient_obstacles({0,0,512,384},true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,512,384};config.limits.max_shards=8;config.limits.max_total_area=32768;
+        Coordinator attached(owner,config);
+        bool authored=true;
+        for (int n=0;n<8;++n) for (int y=0;y<30;++y) for (int x=0;x<100;++x)
+            authored=attached.edit(20+(n%4)*120+x,60+(n/4)*120+y,{Material::Concrete}).outcome==Outcome::Accepted && authored;
+        for (int y=40;y<340;y+=3) for (int x=4;x<508;x+=3) if (owner.stored_material(x,y)==Material::Empty)
+            authored=attached.edit(x,y,{Material::Sand}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        for (int n=0;n<8;++n) {const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;}
+        std::uint64_t mark=1469598103934665603ULL;
+        const auto note=[&](std::uint64_t value) {mark=(mark^value)*1099511628211ULL;};
+        for (int step=0;step<12;++step) {
+            auto poses=next_poses(attached);
+            for (std::size_t i=0;i<poses.size();++i) {poses[i].rotation+=.02+.003*static_cast<double>(i);poses[i].y+=.4;}
+            CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            for (int y=0;y<384;++y) for (int x=0;x<512;++x) note(owner.transient_obstacle_at(x,y)*256ULL+static_cast<std::uint64_t>(owner.stored_material(x,y)));
+            note(attached.metrics().relocated_cells);
+        }
+        CHECK(attached.metrics().relocated_cells>100);
+        marks[run]=mark;
+    }
+    CHECK(marks[0]==marks[1]);
+}
+
+void only_a_scrap_crumbles_and_every_cell_is_booked() {
+    for (const bool large:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        const std::array<Material,4> made{Material::Concrete,Material::PaintedSteel,Material::DarkGlass,Material::Wood};
+        const std::array<Material,4> left{Material::Stone,Material::Rust,Material::Cullet,Material::Ash};
+        bool authored=true;
+        for (int y=30;y<(large ? 40 : 32);++y) for (int x=40;x<48;++x)
+            authored=attached.edit(x,y,{made[static_cast<std::size_t>(x-40)/2],0,0,320}).outcome==Outcome::Accepted && authored;
+        for (int y=26;y<48;++y) for (int x=36;x<52;++x) if (owner.stored_material(x,y)==Material::Empty)
+            authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        auto poses=next_poses(attached);poses[0].rotation+=.2;poses[0].y+=.6;poses[0].vy=90;
+        CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        const auto water=owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)];
+        const auto staged=attached.act_on_shard(batch_witnesses(attached,loose.shard).front(),ShardAction::Crumble);
+        if (large) {CHECK(staged.outcome==Outcome::Unsupported && !attached.paused());continue;}
+        CHECK(staged.outcome==Outcome::Accepted);
+        if (staged.outcome!=Outcome::Accepted) continue;
+        const auto ack=[&](AckKind kind) {
+            const auto view=attached.snapshot(false).reabsorption;
+            return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+        };
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0 && attached.metrics().crumbled_cells==16);
+        for (std::size_t i=0;i<made.size();++i) CHECK(world_population(attached,made[i])==0 && world_population(attached,left[i])==4);
+        CHECK(owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)]==water);
+        check_population_balance(attached);
+        CHECK(discover(attached).outcome!=Outcome::Accepted);
+        for (int i=0;i<20;++i) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+        CHECK(world_population(attached,Material::Stone)==4 && world_population(attached,Material::Rust)==4);
+    }
+}
+
+// A broken pane leaves many parts too small to be pieces. They turn to rubble together, a
+// large one beside them does not, and every cell is accounted for.
+void shards_too_small_for_a_body_go_at_once() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());attached.set_shed_limit(12);
+    bool authored=true;
+    for (int k=0;k<30;++k) for (int y=0;y<2;++y) for (int x=0;x<3;++x)
+        authored=attached.edit(6+(k%10)*6+x,8+(k/10)*6+y,{Material::Glass,0,0,200}).outcome==Outcome::Accepted && authored;
+    for (int y=60;y<70;++y) for (int x=30;x<60;++x) authored=attached.edit(x,y,{Material::Concrete,0,0,200}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto large=discover(attached);CHECK(large.outcome==Outcome::Accepted && large.shard.id!=0); // The largest comes first, as ever.
+    if (large.outcome!=Outcome::Accepted || !activate(attached,large.shard)) return;
+    CHECK(world_population(attached,Material::Glass)==180);
+    const auto shed=discover(attached);
+    CHECK(shed.outcome==Outcome::Accepted && shed.shard.id==0 && world_population(attached,Material::Glass)==0);
+    CHECK(attached.metrics().shed_islands==30 && attached.metrics().shed_cells==180);
+    CHECK(attached.registry().find(large.shard)->counts().structural==300);
+    check_population_balance(attached);
+    CHECK(discover(attached).outcome!=Outcome::Accepted);
+}
+
+// A blast takes what is solid of a loose piece within its reach, turned as the piece is,
+// and turns it to rubble cell for cell. Nothing else of the piece changes, and nothing is lost.
+void a_blast_breaks_what_is_already_loose() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    for (int y=30;y<40;++y) for (int x=30;x<70;++x) authored=attached.edit(x,y,{Material::Concrete,0,0,320}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    auto poses=next_poses(attached);poses[0].rotation+=.1;
+    CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+    const auto pose=attached.m4_owner_readback().bodies[0].pose;
+    const auto* shard=attached.registry().find(loose.shard);const auto bounds=shard->bounds();
+    CHECK(attached.blast_pieces(pose.x-60,pose.y-60,5)==0 && attached.blast_pieces(pose.x,pose.y,0)==0);
+    // The middle of the slab, wherever its turned frame has put it.
+    const double lx=bounds.width/2.,ly=bounds.height/2.,cs=std::cos(pose.rotation),sn=std::sin(pose.rotation);
+    std::uint32_t expected=0;
+    for (std::uint32_t cell=0;cell<shard->area();++cell) {
+        const auto dx=cell%bounds.width+.5-lx,dy=cell/bounds.width+.5-ly;expected+=shard->structural(cell) && dx*dx+dy*dy<=8.*8.;
+    }
+    const auto broken=attached.blast_pieces(pose.x+cs*lx-sn*ly,pose.y+sn*lx+cs*ly,8);
+    CHECK(expected>120 && broken==expected && shard->counts().structural==400U-broken && shard->counts().products==broken);
+    CHECK(shard->geometry().islands==2 && attached.m4_owner_readback().bodies[0].geometry_pending);
+    CHECK(attached.blast_pieces(pose.x+cs*lx-sn*ly,pose.y+sn*lx+cs*ly,12)==0); // Physics has yet to take the first.
+    CHECK(world_population(attached,Material::Concrete)==0);
+    check_population_balance(attached);
+    install_geometry(attached);
+    for (int i=0;i<40;++i) {
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+    }
     check_population_balance(attached);
 }
 
@@ -2794,6 +3708,11 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 
 #include "test_object_shard_native_contact.inc"
 #include "test_object_shard_contact_arrest.inc"
+#include "test_object_shard_support_reaction.inc"
+#include "test_object_shard_shared_wedge.inc"
+#include "test_object_shard_supported_rest.inc"
+#include "test_object_shard_rubble_coupling.inc"
+#include "test_object_shard_displacement_block.inc"
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     World world;
@@ -2999,9 +3918,13 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
         if (!limited_work) {
             for (int y=0;y<96;++y) for (int x=0;x<128;++x)
                 authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
-            // An Empty destination exists, but lies beyond the declared 64-cell
-            // attached search radius. The solver may not teleport to it.
+            // An Empty destination exists, but beyond the 64-cell seepage radius
+            // and inside a closed box. The solver may not teleport to it.
             authored=attached.edit(100,30,empty()).outcome==Outcome::Accepted && authored;
+            // The liquid is not connected to it either: a push through the
+            // liquid may reach any distance, but never through a wall.
+            for (int y=29;y<32;++y) for (int x=99;x<102;++x) if (x!=100 || y!=30)
+                authored=attached.edit(x,y,{Material::Wall}).outcome==Outcome::Accepted && authored;
         }
         for (int y=30;y<33;++y) for (int x=30;x<33;++x)
             authored=attached.edit(x,y,{Material::Wood,47,0,231}).outcome==Outcome::Accepted && authored;
@@ -3070,6 +3993,85 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
     CHECK(retained.x==original.x && retained.y==original.y && retained.pose_serial==original.pose_serial);
     CHECK(standalone.metrics().relocated_cells==0 && !standalone.world().has_failed());
     check_population_balance(standalone);
+}
+
+// A body resting on the floor of a deep tank shifts by a fraction of a cell. It
+// newly covers a column of liquid whose only room is the surface, further away
+// than the seepage radius. The liquid it pushes is connected to that surface,
+// so the surface rises and nothing else changes. Two liquids keep their order.
+void deep_liquid_rises_when_a_sunk_body_shifts() {
+    struct Case {Material lower,upper;int split;bool closed;};
+    for (const auto& c:{Case{Material::Water,Material::Water,0,false},Case{Material::Oil,Material::Oil,0,false},
+            Case{Material::Acid,Material::Acid,0,false},Case{Material::Water,Material::Oil,60,false},
+            Case{Material::Water,Material::Water,0,true}}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);
+        const RectI64 domain{0,0,128,160};
+        owner.reserve_region({-32,-32,192,224});owner.reserve_temperature_region({-32,-32,192,224});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,128,160};
+        Coordinator attached(owner,config);
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        const auto fill=[&](int x,int y,Material m) {
+            return attached.edit(x,y,{m,static_cast<std::uint16_t>(m==Material::Water ? amount : m==Material::Wall ? 0 : 255),0,200}).outcome==Outcome::Accepted;
+        };
+        bool authored=true;
+        for (int y=0;y<160;++y) for (const int x:{0,127}) authored=fill(x,y,Material::Wall) && authored;
+        for (int x=1;x<127;++x) authored=fill(x,159,Material::Wall) && authored;
+        if (c.closed) for (int x=1;x<127;++x) authored=fill(x,39,Material::Wall) && authored;
+        for (int y=40;y<159;++y) for (int x=1;x<127;++x) if (x<50 || x>=62 || y<150)
+            authored=fill(x,y,y<c.split ? c.upper : c.lower) && authored;
+        for (int y=150;y<158;++y) for (int x=50;x<62;++x) authored=fill(x,y,Material::Wall) && authored;
+        CHECK(authored);
+        // The tank is Wall too, so only the loose block may be discovered.
+        const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted) continue;
+        CHECK(activate(attached,prepared.shard));
+        const auto before=owner.quantity_ledger();
+        const auto surface=[&](Material m) {
+            int cells=0;for (int y=0;y<40;++y) for (int x=1;x<127;++x) cells+=owner.stored_material(x,y)==m;return cells;
+        };
+        // The boundary may bulge. A heavier cell on top of a lighter one means
+        // that a parcel jumped through the layer above it.
+        const auto inverted=[&]() {
+            int cells=0;for (int y=0;y<158;++y) for (int x=1;x<127;++x)
+                cells+=owner.stored_material(x,y)==c.lower && owner.stored_material(x,y+1)==c.upper;
+            return cells;
+        };
+        auto poses=next_poses(attached);poses[0].x+=.25;poses[0].y+=.25;
+        const auto result=attached.accept_motion(poses);
+        if (c.closed) {
+            // No way out at all: refused before anything moves, and cheaply.
+            CHECK(result.outcome==Outcome::DestinationUnavailable);
+            const auto refused=attached.motion_diagnostic();
+            CHECK(refused.recoverable && refused.precommit_refusal && !refused.material_committed);
+            CHECK(std::string_view(refused.predicate)=="no_destination_within_radius");
+            CHECK(refused.relocation_probes<80'000);
+            CHECK(owner.quantity_ledger().material_cells==before.material_cells);
+            check_population_balance(attached);
+            continue;
+        }
+        CHECK(result.outcome==Outcome::Accepted);
+        if (result.outcome!=Outcome::Accepted) {
+            std::fprintf(stderr,"Deep liquid %d refused: %s at %lld,%lld\n",static_cast<int>(c.lower),
+                attached.motion_diagnostic().predicate,static_cast<long long>(attached.motion_diagnostic().source_x),
+                static_cast<long long>(attached.motion_diagnostic().source_y));
+            continue;
+        }
+        const auto after=owner.quantity_ledger();
+        CHECK(after.material_cells==before.material_cells && after.water_visible==before.water_visible &&
+            after.water_overfill==before.water_overfill);
+        const auto& metrics=attached.metrics();
+        CHECK(metrics.relief_searches>0 && metrics.relief_relocations>0 && metrics.relocation_probes<80'000);
+        CHECK(surface(c.split ? c.upper : c.lower)>0);
+        if (c.split) {
+            // Water pushed from below stays below: oil rises, one layer each.
+            CHECK(surface(c.lower)==0 && inverted()==0);
+            CHECK(metrics.relief_relocations>=2);
+        }
+        check_population_balance(attached);
+    }
 }
 
 // These are native transactions supplied with explicit pose samples, not Rapier
@@ -3487,17 +4489,16 @@ void m4_vacancy_pool_keeps_the_exact_radius_boundary() {
         const auto previous=attached.m4_owner_readback().bodies[0].pose;
         auto motion=next_poses(attached);motion[0].y+=1;
         const auto result=attached.accept_motion(motion);
-        CHECK(result.outcome==(height==64 ? Outcome::Accepted : Outcome::DestinationUnavailable));
-        if (height==64) {
-            CHECK(attached.metrics().relocated_vacated_cells==3);
-            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Water);
-        } else {
-            CHECK(attached.motion_diagnostic().recoverable && attached.motion_diagnostic().occupancy_unchanged);
-            CHECK(attached.world_material_revision()==revision && attached.metrics().relocated_cells==0);
-            const auto retained=attached.m4_owner_readback().bodies[0].pose;
-            CHECK(retained.y==previous.y && retained.pose_serial==previous.pose_serial);
-            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Empty);
-        }
+        // The pool itself never reaches past 64 cells. One cell further, the
+        // water in front of the body still flows round it into its wake,
+        // because the two are connected; only the way it got there differs.
+        CHECK(result.outcome==Outcome::Accepted);
+        CHECK(attached.world_material_revision()!=revision && attached.metrics().relocated_cells==3);
+        CHECK(attached.metrics().relocated_vacated_cells==(height==64 ? 3U : 0U));
+        CHECK(attached.metrics().relief_relocations==(height==64 ? 0U : 3U));
+        for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Water);
+        const auto moved=attached.m4_owner_readback().bodies[0].pose;
+        CHECK(moved.y==previous.y+1 && moved.pose_serial==motion[0].pose_serial);
         const auto ledger=owner.quantity_ledger();
         CHECK(ledger.material_cells==baseline.material_cells && ledger.water_visible==baseline.water_visible);
         check_population_balance(attached);
@@ -4698,6 +5699,20 @@ int main() {
     m5_contact_arrest_capacity_refusal_rolls_back();
     m5_contact_arrest_requires_proven_support();
     m5_contact_arrest_rewinds_a_compact_owner();
+    m5_support_reaction_sidecar();
+    m5_shared_wedge_excitation();
+    m5_shared_wedge_resting_partner();
+    m5_supported_rest_certificates();
+    m5_supported_rest_identity();
+    m5_supported_rest_post_validation_rollback();
+    m5_supported_rest_movable_support_with_delivery();
+    m5_supported_rest_delivery_transition();
+    m5_supported_rest_deliver_preflight();
+    m5_supported_rest_awake_refusal_rollback();
+    m5_rubble_pair_coupling();
+    m5_rubble_chain_alignment();
+    m5_rubble_slide_arrest();
+    m5_rubble_coupling_refusals();
     m5_contact_admission_thresholds_are_bounded();
     m5_extreme_solver_velocity_refuses_before_quantization();
     m5_compact_swept_claim_response_retains_exact_frontier();
@@ -4706,6 +5721,12 @@ int main() {
     m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
+    deep_liquid_rises_when_a_sunk_body_shifts();
+    two_sweeps_retry_the_same_mixed_placement();
+    displacement_block_stops_a_sealed_owner_and_nothing_else();
+    displacement_block_leaves_free_owners_moving_and_carries_followers();
+    displacement_block_bounds_its_search_and_repeats_exactly();
+    displacement_block_covers_the_region_edge_the_envelope_and_the_probe_budget();
     m4_dense_refusal_boundary_is_repeatable_and_conservative();
     m4_dense_displacement_reuses_vacated_cells_within_the_same_budget();
     m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure();
@@ -4713,9 +5734,32 @@ int main() {
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_conservative_contact_keeps_native_terrain_live();
+    layered_blast_retains_load_paths();
     m5_witnessed_world_support_withdrawal_preserves_ordinary_custody();
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();
+    member_comes_loose_under_a_standing_actor();
+    settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
+    crumbs_on_nothing_are_loose_parts();
+    a_brim_full_vessel_moves_only_if_it_may_vent();
+    large_pieces_fall_alike_on_one_worker_and_many();
+    a_still_piece_lets_water_rest();
+    a_still_piece_still_burns();
+    older_maps_keep_their_fixed_materials();
+    a_long_search_is_shared_out();
+    a_search_that_costs_too_much_ends();
+    what_burns_too_fast_bursts();
+    unattached_growth_falls_and_rooted_growth_stays();
+    crushed_stone_slumps_and_built_stone_stands();
+    a_falling_chamber_keeps_its_liquid();
+    workers_draw_the_same_mask();
+    only_a_scrap_crumbles_and_every_cell_is_booked();
+    a_blast_breaks_what_is_already_loose();
+    shards_too_small_for_a_body_go_at_once();
+    crushed_floor_becomes_rubble_between_its_neighbours();
+    drawn_cells_are_exactly_the_overlapped_ones();
+    overdue_split_waits_while_losses_share_a_shape();
+    last_joint_interrupts_coalesced_geometry();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();
@@ -4749,6 +5793,8 @@ int main() {
     capacities_epoch_wrap_and_three_owners();
     pose_refusal_keeps_pose_and_mask_coherent();
     disjoint_shapes_can_share_a_raster_cell();
+    sparse_mask_keeps_overlapping_owners();
+    partial_chunk_strain_and_still_mask();
     one_mutation_discovers_every_disconnected_component();
     burning_world_capture_continues_while_sleeping_and_moving();
     blocked_product_lifetime_and_draining_inventory();

@@ -567,5 +567,31 @@ class ArchitectureFocusTests(unittest.TestCase):
                     subject.select_architecture_cases(cases, arm)
 
 
+class DesktopPointerTests(unittest.TestCase):
+    class Api:
+        def __init__(self): self.at, self.calls = (10, 20), []
+        def GetCursorPos(self, reference):
+            reference._obj.x, reference._obj.y = self.at
+            return 1
+        def SetCursorPos(self, x, y):
+            self.calls.append((x, y)); self.at = (x, y)
+            return 1
+
+    def test_only_a_moved_pointer_returns_to_the_shard_start(self):
+        api = self.Api()
+        pointer = subject.DesktopPointer(api)
+        pointer.restore("still")
+        self.assertEqual(api.calls, [])
+        api.at = (300, 400)
+        pointer.restore("warps")
+        self.assertEqual((api.calls, api.at), ([(10, 20)], (10, 20)))
+
+    def test_local_runs_never_touch_the_pointer(self):
+        with mock.patch.dict(subject.os.environ, {"GITHUB_ACTIONS": ""}):
+            pointer = subject.DesktopPointer()
+        self.assertIsNone(pointer.api)
+        pointer.restore("local")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -126,7 +126,8 @@ void continuation_and_slices(const std::string& output) {
     }
     require_same(*reference,*one);
     require(reference->stored_material(65,60)==Material::Wall,"explicit placed mark lost");
-    require(reference->stored_material(51,400)==Material::Empty,"explicit Empty edit resurrected");
+    // Fire now reaches this erased cell, so flame, Smoke or Ash may pass through it.
+    require(reference->stored_material(51,400)!=Material::Wood,"explicit Empty edit resurrected");
     require(maximum_workers>1,"configured workers did not perform actual parallel fixture work");
     std::cout<<"GEN006_NATIVE_CONTINUATION_PASS initial_tick="<<saved.completed_tick
         <<" completed_tick="<<reference->completed_tick_index()<<" slice_sizes=1,8,32 configured_workers=1,4 observed_workers="

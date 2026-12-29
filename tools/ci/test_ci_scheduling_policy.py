@@ -116,12 +116,12 @@ class SchedulingPolicyTests(unittest.TestCase):
         workflow = next(w for w in report['workflows'] if w['file'].endswith('/gdextension.yml'))
         selected = [j for j in workflow['jobs'] if j['id'] in {'linux-regression', 'windows-regression'}]
         self.assertEqual(len(selected), 2)
-        self.assertEqual(sum(j['runner_slots_upper_bound'] for j in selected), 40)
+        self.assertEqual(sum(j['runner_slots_upper_bound'] for j in selected), 39)
         self.assertEqual({j['runs_on'] for j in selected}, {'ubuntu-24.04', 'windows-2022'})
         self.assertEqual(check(report), [])
         for job in selected:
             original = job['strategy']['max-parallel']
-            job['strategy']['max-parallel'] = '21'
+            job['strategy']['max-parallel'] = str(int(original) + 1)
             self.assertTrue(check(report))
             job['strategy']['max-parallel'] = original
         for filename, job_id in [('example.yml', 'linux-regression'), ('gdextension.yml', 'unrelated')]:

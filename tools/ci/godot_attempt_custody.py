@@ -188,7 +188,6 @@ def shard_attempt(custody, path, root, index, attempt):
 
 def verify_plan(custody_path, plan_path, *, platform, source, run_id, attempt, shard_count):
     import godot_job_plan
-    import run_godot_regressions as runner
     import execution_telemetry
     import execution_policy
 
@@ -233,7 +232,6 @@ def verify_plan(custody_path, plan_path, *, platform, source, run_id, attempt, s
     checkout = execution_telemetry.source_identity(execution_policy.ROOT)
     require(checkout["commit"] == source and checkout["tracked_delta_sha256"] is None,
             "Coverage checkout source differs")
-    cases = runner.discover_cases()
     for name, value in plan.items():
         require(isinstance(value, dict), "Invalid execution plan platform")
         identity = value.get("source", {})
@@ -241,8 +239,7 @@ def verify_plan(custody_path, plan_path, *, platform, source, run_id, attempt, s
                 identity.get("tracked_delta_sha256") is None and identity.get("run_id") == run_id and
                 identity.get("run_attempt") == custody["plan"]["producer_attempt"],
                 "Execution plan source/run/producer attempt mismatch")
-        derived = godot_job_plan.plan([case for case in cases if name == "linux" or
-                   runner.architecture_context.windows_applicable(case)], platform=name)
+        derived = godot_job_plan.platform_plan(name)
         require({k: v for k, v in value.items() if k != "source"} ==
                 {k: v for k, v in derived.items() if k != "source"},
                 "Execution plan differs from independently derived source plan")

@@ -363,7 +363,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
             const auto witness=world_->stored_mutation_witness(x,y);
             if(!witness.available())return refuse("original_debris_witness_unavailable");
             requests.push_back({{x,y},{actual.state_a,actual.temperature,
-                static_cast<std::uint8_t>(actual.material),actual.state_b},v,witness});
+                static_cast<std::uint16_t>(actual.material),actual.state_b},v,witness});
         }
         auto staged=std::make_unique<ObjectShardM5State>();
         staged->debris=std::make_unique<m5_debris::world_v2::Lane>(*world_,proof.session,
@@ -507,7 +507,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
         if(dynamic)launch.reserve(candidate.capture.atoms.size());
         if(dynamic)for(const auto& a:candidate.capture.atoms){
             const m5_debris::Cell cell{a.payload.state_a,a.payload.temperature,
-                static_cast<std::uint8_t>(a.payload.material),a.payload.state_b};
+                static_cast<std::uint16_t>(a.payload.material),a.payload.state_b};
             if(!m5_debris::admissible(cell))return refuse("native_motion_payload_unsupported");
             const auto& pose=candidate.parent_pose;const auto& mass=candidate.parent_mass;
             const double cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
@@ -730,7 +730,7 @@ Dictionary CyberNativeCellWorld::object_shard_m5_action(const String& operation,
                 // Unit conversion: cell units/s -> q256 per native interval.
                 const auto velocity=s.launch_velocities.at(i);
                 const m5_debris::Cell payload{a.payload.state_a,a.payload.temperature,
-                    static_cast<std::uint8_t>(a.payload.material),a.payload.state_b};
+                    static_cast<std::uint16_t>(a.payload.material),a.payload.state_b};
                 const auto admitted=s.debris->adopt_material(world_->material_audition_world_id(),
                     world_->completed_tick_index(),{x,y},payload,velocity);
                 Dictionary item=s.native_credit[static_cast<std::int64_t>(i)];

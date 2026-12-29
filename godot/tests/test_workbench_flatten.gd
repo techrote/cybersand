@@ -5,6 +5,7 @@ extends SceneTree
 ## supplementary graphical evidence. The API gate was red on accepted main.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Generated = preload("res://scripts/workbench_generated_map.gd")
+const Baseline = preload("res://scripts/workbench_material_baseline.gd")
 const SaveName := "gen008-flatten-acceptance"
 const Expectation := "user://gen008-flatten-expectation.json"
 const ExpectedPlane := "user://gen008-flatten-expected.u16le"
@@ -130,7 +131,7 @@ func capture(label: String) -> Dictionary:
 	var released: Dictionary = worker.material_capture_finish(token,false)
 	check(bool(released.get("ok",false)),"read-only native capture lease released: "+label)
 	var bytes: PackedByteArray = packet.get("cells",PackedByteArray())
-	check(bytes.size()==side*side*2 and packet.get("extent")==Vector2i(side,side),"complete two-byte row-major plane: "+label)
+	check(bytes.size()==side*side*3 and packet.get("extent")==Vector2i(side,side),"complete three-byte row-major plane: "+label)
 	check(packet.get("sha256")==digest(bytes),"independent native plane integrity: "+label)
 	witnesses.append({"label":label,"sha256":digest(bytes),"bytes":bytes.size(),
 		"generation":packet.get("generation"),"native_generation":packet.get("native_generation"),
@@ -426,8 +427,8 @@ func flatten_checked(label: String,playing: bool = false) -> bool:
 	check(bench.applied.edits.is_empty() and bench._generated_active.is_empty(),"old construction and generator reconstruction inputs are discarded")
 	check(editor._undo_stack.is_empty() and editor._redo_stack.is_empty(),"all pre-Flatten Undo/Redo entries retire together")
 	var baseline: Dictionary = bench._material_baseline
-	return check(baseline.get("schema")==1 and baseline.get("extent")==Vector2i(side,side) \
-		and baseline.cells.size()==side*side*2 and baseline.sha256==digest(baseline.cells),"adopted standalone canonical uint16LE plane is complete and integral")
+	return check(baseline.get("schema")==Baseline.VERSION and baseline.get("extent")==Vector2i(side,side) \
+		and baseline.cells.size()==side*side*3 and baseline.sha256==digest(baseline.cells),"adopted standalone canonical uint16LE and finish plane is complete and integral")
 
 func author() -> void:
 	# This reserved fixture is the only named file removed by the test. The
@@ -464,8 +465,8 @@ func author() -> void:
 	if not check(not after.is_empty() and after.cells==evolved.cells and bench._material_baseline.cells==evolved.cells,
 		"every native material ID before/after Flatten and the adopted baseline is identical"): return
 	check(not FileAccess.file_exists(Setup._path(SaveName)),"Flatten itself does not Save")
-	check(after.cells.decode_u16(((side-4)*side+side-1)*2)==131 \
-		and after.cells.decode_u16((side-3)*side*2)==0,"maximum supported material and Empty preserve row-boundary LE16 encoding")
+	check(after.cells.decode_u16(((side-4)*side+side-1)*3)==131 \
+		and after.cells.decode_u16((side-3)*side*3)==0,"maximum supported material and Empty preserve row-boundary LE16 encoding")
 	var late: Dictionary = worker.art_queue(PackedInt32Array([76,72]),58,AuthorRegion,[],old_epoch)
 	check(late.get("status")=="refused","pre-Flatten agent generation cannot replay after baseline adoption")
 	late=worker.paint_queue({"kind":"capture","region":Rect2i(76,72,1,1),
@@ -490,7 +491,7 @@ func author() -> void:
 	if not await reverse("undo"): return
 	check(await small_capture(Rect2i(90,90,1,1))==PackedInt32Array([131]),"agent Undo preserves the earlier post-Flatten human edit")
 	if not await reverse("undo"): return
-	check(await small_capture(Rect2i(90,90,1,1))==PackedInt32Array([int(bench._material_baseline.cells.decode_u16((90*side+90)*2))]),"manual Undo returns to flattened baseline")
+	check(await small_capture(Rect2i(90,90,1,1))==PackedInt32Array([int(bench._material_baseline.cells.decode_u16((90*side+90)*3))]),"manual Undo returns to flattened baseline")
 	if not await reverse("redo") or not await reverse("redo"): return
 	if not await human(Vector2i(80,80),0): return
 	if side==512 and not detached_failure_fences(): return
@@ -534,7 +535,7 @@ func reopen() -> void:
 	if not check(expected.author_instance!=process_instance and int(expected.side)==side,"fresh process and exact expected extent"): return
 	if not check(expected.source_identity==source_identity,"author and reopen use identical tested source and native runtime"): return
 	var bytes := FileAccess.get_file_as_bytes(ExpectedPlane)
-	if not check(bytes.size()==side*side*2 and digest(bytes)==expected.material_sha256,"independent expectation has complete canonical material bytes"): return
+	if not check(bytes.size()==side*side*3 and digest(bytes)==expected.material_sha256,"independent expectation has complete canonical material bytes"): return
 	var started := Time.get_ticks_usec()
 	bench._name.text=SaveName
 	if not check(bench.load_setup(),"normal Load accepts standalone material baseline"): return
@@ -546,8 +547,8 @@ func reopen() -> void:
 		var differences: Array = []
 		var count := 0
 		for index: int in side*side:
-			var expected_id := int(bytes.decode_u16(index*2))
-			var actual_id := int(actual.cells.decode_u16(index*2))
+			var expected_id := int(bytes.decode_u16(index*3))
+			var actual_id := int(actual.cells.decode_u16(index*3))
 			if actual_id!=expected_id:
 				count+=1
 				if differences.size()<32: differences.append([index%side,index/side,expected_id,actual_id])
@@ -609,7 +610,7 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	print("FLATTEN_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"phase":"reopen" if reopening else "author",
-		"completed":completed,"side":side,"workers":workers,"canonical_bytes":side*side*2,"measurements":measurements,
+		"completed":completed,"side":side,"workers":workers,"canonical_bytes":side*side*3,"measurements":measurements,
 		"phases":phases,"native_material_witnesses":witnesses,"source_identity":source_identity,
 		"process_instance":process_instance,"pid":OS.get_process_id(),"elapsed_usec":Time.get_ticks_usec()-start_usec}))
 	quit(0 if failures.is_empty() else 1)

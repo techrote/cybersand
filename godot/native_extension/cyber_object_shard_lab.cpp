@@ -9,6 +9,7 @@
 #include <godot_cpp/variant/rect2i.hpp>
 #include <godot_cpp/variant/transform2d.hpp>
 #include <algorithm>
+#include <bit>
 #include <charconv>
 #include <cmath>
 #include <limits>
@@ -236,14 +237,26 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(composed_overlap_cells); COPY_METRIC(composed_reuses); COPY_METRIC(fragments); COPY_METRIC(fragment_refusals); COPY_METRIC(reabsorptions);
     COPY_METRIC(batch_edits); COPY_METRIC(batch_requested_cells); COPY_METRIC(batch_changed_cells); COPY_METRIC(batch_geometry_rebuilds);
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
-    COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings);
+    COPY_METRIC(relief_searches); COPY_METRIC(relief_cells); COPY_METRIC(relief_relocations); COPY_METRIC(sided_relocations); COPY_METRIC(vented_cells); COPY_METRIC(shed_islands); COPY_METRIC(shed_cells); COPY_METRIC(rubble_lost); COPY_METRIC(shattered_specks); COPY_METRIC(crowded_relocations); COPY_METRIC(laid_bodies); COPY_METRIC(laid_cells); COPY_METRIC(laid_displaced); COPY_METRIC(crumbled_bodies); COPY_METRIC(crumbled_cells); COPY_METRIC(geometry_deferrals); COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings); COPY_METRIC(support_reactions_delivered); COPY_METRIC(support_reactions_reverted);
+    COPY_METRIC(shared_wedge_excitations); COPY_METRIC(shared_wedge_retained); COPY_METRIC(shared_wedge_compositions); COPY_METRIC(shared_wedge_energy_refusals);
     COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
     COPY_METRIC(relocated_vacated_cells);
+    COPY_METRIC(displacement_blocks); COPY_METRIC(displacement_block_followers); COPY_METRIC(displacement_block_persistent); COPY_METRIC(displacement_block_fallbacks); COPY_METRIC(displacement_block_latched);
     COPY_METRIC(overlap_scratch_cleared_cells); COPY_METRIC(overlap_scratch_dense_fallbacks);
     COPY_METRIC(sweep_samples); COPY_METRIC(world_ns); COPY_METRIC(chemistry_ns);
-    COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns);
+    COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns); COPY_METRIC(raster_replays); COPY_METRIC(plan_reuses);
     COPY_METRIC(discovery_ns); COPY_METRIC(terrain_ns); COPY_METRIC(exchange_ns); COPY_METRIC(relocation_ns);
+    COPY_METRIC(raster_generate_ns); COPY_METRIC(raster_replay_ns); COPY_METRIC(material_scan_ns);
+    COPY_METRIC(destination_ns); COPY_METRIC(compose_ns); COPY_METRIC(swift_ns); COPY_METRIC(head_flow_ns);
+    COPY_METRIC(growth_ns); COPY_METRIC(wake_cover); COPY_METRIC(wake_overlap); COPY_METRIC(wake_unchanged);
+    COPY_METRIC(wake_sweep); COPY_METRIC(wake_contact); COPY_METRIC(mask_blocks_read); COPY_METRIC(mask_blocks_skipped);
+    COPY_METRIC(terrain_scan_ns); COPY_METRIC(terrain_build_ns); COPY_METRIC(terrain_claim_ns);
+    COPY_METRIC(terrain_rebuilt); COPY_METRIC(terrain_tiles_checked); COPY_METRIC(terrain_deferred);
+    COPY_METRIC(raster_patch_words); COPY_METRIC(raster_patch_passes); COPY_METRIC(raster_paint_cells);
+    COPY_METRIC(capture_prepare_ns); COPY_METRIC(capture_seed_ns); COPY_METRIC(capture_geometry_ns);
+    COPY_METRIC(capture_validate_ns); COPY_METRIC(capture_debit_ns);
+    COPY_METRIC(frontier_finalized); COPY_METRIC(frontier_work);
     COPY_METRIC(snapshot_ns); COPY_METRIC(maximum_pause_ns); COPY_METRIC(maximum_geometry_age);
     COPY_METRIC(maximum_geometry_wait_ns);
     COPY_METRIC(maximum_product_age); COPY_METRIC(coordinator_bytes); COPY_METRIC(world_bytes);
@@ -380,7 +393,9 @@ Dictionary CyberObjectShardLab::attach_owner_world(cybersand::World& world, os::
 Dictionary CyberObjectShardLab::after_owner_tick() {
     if (!owned() || !coordinator_->same_world_attached(coordinator_->world()))
         return refusal("SameWorldOwnerRequired");
-    return result(coordinator_->after_owner_world_tick());
+    const auto closed=coordinator_->after_owner_world_tick();
+    if (closed.outcome==os::Outcome::Accepted && coordinator_->survey_share()!=0) coordinator_->survey_ahead();
+    coordinator_->strain_tick();return result(closed);
 }
 
 Dictionary CyberObjectShardLab::reset(std::int64_t scenario, std::int64_t seed) {
@@ -410,7 +425,7 @@ Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const Strin
 
 Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step,
         const String& constraint_policy, const Array& owner_ids,
-        std::span<const os::MicrofragmentObservation> micro) {
+        std::span<const os::MicrofragmentObservation> micro, ShardMotionLane* lane) {
     if (!owned()) return refusal("Fenced");
     if (poses.size() > static_cast<std::int64_t>(coordinator_->config().limits.max_shards) ||
         poses.size() > static_cast<std::int64_t>(os::OwnerReadback::kBodySlots)) return refusal("PoseCapacity");
@@ -445,7 +460,28 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
     }
     try {
         const auto samples = std::span(copied.data(), static_cast<std::size_t>(poses.size()));
-        const auto applied = !micro.empty() ? coordinator_->accept_motion_with_micro(samples,micro) :
+        Array identities;
+        auto build_identities = [&] {
+            for (const auto& pose : samples) {
+                Dictionary identity;
+                identity["session"] = static_cast<std::int64_t>(pose.shard.session);
+                identity["id"] = static_cast<std::int64_t>(pose.shard.id);
+                identity["generation"] = static_cast<std::int64_t>(pose.shard.generation);
+                identity["body_generation"] = static_cast<std::int64_t>(pose.body_generation);
+                identity["geometry_revision"] = static_cast<std::int64_t>(pose.geometry_revision);
+                identity["pose_serial"] = static_cast<std::int64_t>(pose.pose_serial);
+                identities.push_back(identity);
+            }
+        };
+        // No Godot callback or owner access between submission and join.
+        // Keep even the exceptional path inside the lifetime of copied[].
+        if (lane) {
+            if (semantic_step || !micro.empty() || !constraint_policy.is_empty()) return refusal("MotionLaneScope");
+            lane->submit_motion(*coordinator_, samples);
+            try { build_identities(); }
+            catch (...) { lane->join_motion(); throw; }
+        }
+        const auto applied = lane ? lane->join_motion() : !micro.empty() ? coordinator_->accept_motion_with_micro(samples,micro) :
             semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
             coordinator_->accept_motion(samples) : coordinator_->constrain_motion(samples,
                 constraint_policy=="previous_native_pose" ? os::MotionConstraintPolicy::PreviousNativePose :
@@ -475,17 +511,8 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
                 receipt["contact_history"]=history;
                 receipt["constraint_policy"]=constraint_policy;
             }
-            Array identities;
-            if (applied.outcome == os::Outcome::Accepted) for (const auto& pose : samples) {
-                Dictionary identity;
-                identity["session"] = static_cast<std::int64_t>(pose.shard.session);
-                identity["id"] = static_cast<std::int64_t>(pose.shard.id);
-                identity["generation"] = static_cast<std::int64_t>(pose.shard.generation);
-                identity["body_generation"] = static_cast<std::int64_t>(pose.body_generation);
-                identity["geometry_revision"] = static_cast<std::int64_t>(pose.geometry_revision);
-                identity["pose_serial"] = static_cast<std::int64_t>(pose.pose_serial);
-                identities.push_back(identity);
-            }
+            if (!lane && applied.outcome == os::Outcome::Accepted) build_identities();
+            if (lane && applied.outcome != os::Outcome::Accepted) identities.clear();
             receipt["accepted_pose_serials"] = identities;
             // An intermediate M4 transport receipt may omit the full material
             // presentation only when Main can independently compare every
@@ -588,6 +615,8 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
     else if (operation=="ignite") action=os::ShardAction::Ignite;
     else if (operation=="inspect") action=os::ShardAction::Inspect;
     else if (operation=="reabsorb") action=os::ShardAction::Reabsorb;
+    else if (operation=="lay") action=os::ShardAction::Lay;
+    else if (operation=="crumble") action=os::ShardAction::Crumble;
     else return refusal("UnsupportedAction");
     Dictionary target,receipt;
     if (request.has("targets") || request.has("terrain_cells")) {
@@ -617,7 +646,7 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
     for (const auto* key:{"session","world_generation","transport_generation","owner_epoch",
         "shard_session","world_incarnation","action_id","port_generation","operation","position"})
         receipt[key]=request.get(key,Variant());
-    if (action==os::ShardAction::Reabsorb) {
+    if (!request.has("terrain_cells") && (action==os::ShardAction::Reabsorb || action==os::ShardAction::Lay || action==os::ShardAction::Crumble)) {
         receipt["staged"]=receipt.get("ok",false);receipt["applied"]=false;
         if (static_cast<bool>(receipt.get("ok",false))) reabsorption_receipt_=receipt.duplicate(true);
     }
@@ -625,7 +654,8 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
 }
 
 Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request,os::ShardAction action) {
-    if (action!=os::ShardAction::Erase && action!=os::ShardAction::Ignite) return refusal("UnsupportedAction");
+    if (action!=os::ShardAction::Erase && action!=os::ShardAction::Ignite &&
+        (action!=os::ShardAction::Crumble || !request.has("terrain_cells"))) return refusal("UnsupportedAction");
     os::EditSelection selection;
     if (!read_selection(request,selection)) return refusal("InvalidBatchSelection");
     const Variant domain=request.get("domain",String());
@@ -695,6 +725,13 @@ Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request
             if (request.get("target",Variant()).get_type()!=Variant::DICTIONARY ||
                 targets[0].get_type()!=Variant::DICTIONARY || request["target"]!=targets[0])
                 return refusal("InvalidBatchFirstTarget");
+            // A turned body has cells that no World cell centre falls in, so the
+            // visible picker can never name them. A caller editing the body
+            // itself may state its local cells. Every pose, geometry, material
+            // and incarnation witness below still applies to each one.
+            const Variant local_value=request.get("local_cells",false);
+            if (local_value.get_type()!=Variant::BOOL) return refusal("InvalidBatchTargets");
+            const bool local_cells=local_value;
             std::vector<os::ShardEditRequest> copied;
             copied.reserve(static_cast<std::size_t>(targets.size()));
             for (int64_t at=0;at<targets.size();++at) {
@@ -720,7 +757,10 @@ Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request
                 // the documented foreground order in the Workbench overlay.
                 const Vector2i position=target["position"];
                 const auto visible=foreground(position);
-                if (!visible.structural || visible.owner!=parsed.shard.id || visible.cell!=parsed.cell) return refusal("Stale");
+                if (local_cells) {
+                    const auto* owner=coordinator_->registry().find(parsed.shard);
+                    if (!owner || parsed.cell>=owner->area() || !owner->structural(parsed.cell)) return refusal("Stale");
+                } else if (!visible.structural || visible.owner!=parsed.shard.id || visible.cell!=parsed.cell) return refusal("Stale");
                 copied.push_back(parsed);
             }
             const auto applied=coordinator_->act_on_shard_batch(copied,action,selection);
@@ -776,8 +816,9 @@ Dictionary CyberObjectShardLab::acknowledge(const Dictionary& receipt) {
         !field(receipt, "geometry_revision", ack.geometry_revision) || !field(receipt, "mask_digest", ack.mask_digest) ||
         !field(receipt, "shape_digest", ack.shape_digest)) return refusal("InvalidAcknowledgementIdentity");
     const Array rows = receipt.get("chunks", Array());
-    if (rows.size() > 256) return refusal("TerrainReceiptCapacity");
-    std::array<os::TerrainReceipt, 256> terrain{};
+    // One 64 by 64 tile each: the whole of the largest World.
+    if (rows.size() > static_cast<std::int64_t>(os::kMaximumAttachedCells / 4096U)) return refusal("TerrainReceiptCapacity");
+    std::vector<os::TerrainReceipt> terrain(static_cast<std::size_t>(rows.size()));
     for (std::int64_t index = 0; index < rows.size(); ++index) {
         if (rows[index].get_type() != Variant::DICTIONARY) return refusal("InvalidTerrainReceipt");
         const Dictionary row = rows[index];
@@ -817,14 +858,145 @@ Dictionary CyberObjectShardLab::cancel(std::int64_t transaction) {
     catch (const std::exception& error) { return fail(error.what()); }
 }
 
+Array CyberObjectShardLab::export_terrain(std::uint64_t epoch, std::span<const os::TerrainChunk> chunks,
+        std::uint64_t session, std::uint64_t incarnation) {
+    // Only the conversion to Variants is reusable. Compare the actual ordered
+    // rectangles too, even for a matching digest. Never retain a coordinator span.
+    const bool same_grid = terrain_session_ == session && terrain_incarnation_ == incarnation &&
+        terrain_values_.size() == chunks.size();
+    // The one place a tile is made anew counts it, so an equal count is an equal grid.
+    if (same_grid && epoch != 0U && epoch == terrain_epoch_) return terrain_export_;
+    terrain_epoch_ = epoch;
+    if (same_grid && std::equal(chunks.begin(), chunks.end(), terrain_values_.begin(),
+            [](const auto& a, const auto& b) {
+                return a.identity == b.identity && a.x == b.x && a.y == b.y && a.rectangles == b.rectangles;
+            })) return terrain_export_;
+
+    // A held synchronization view must survive later edits and replacement.
+    Array next;
+    next.resize(static_cast<int64_t>(chunks.size()));
+    terrain_values_.resize(chunks.size());
+    ++terrain_version_; terrain_rectangles_ = 0;
+    if (!same_grid) terrain_row_versions_.assign(chunks.size(), terrain_version_);
+    for (std::size_t i = 0; i < chunks.size(); ++i) {
+        const auto& chunk = chunks[i];
+        auto& old = terrain_values_[i];
+        terrain_rectangles_ += chunk.rectangles.size();
+        if (same_grid && old.identity == chunk.identity && old.x == chunk.x && old.y == chunk.y &&
+                old.rectangles == chunk.rectangles) {
+            next[static_cast<int64_t>(i)] = static_cast<const Array&>(terrain_export_)[static_cast<int64_t>(i)];
+            continue;
+        }
+        terrain_row_versions_[i] = terrain_version_;
+        Dictionary row = terrain_identity(chunk.identity);
+        row["session"] = static_cast<std::int64_t>(session);
+        PackedInt32Array rectangles;
+        rectangles.resize(static_cast<int64_t>(4 * chunk.rectangles.size()));
+        auto* dst = rectangles.ptrw();
+        for (const auto& rect : chunk.rectangles) {
+            *dst++ = static_cast<std::int32_t>(chunk.x + rect.x);
+            *dst++ = static_cast<std::int32_t>(chunk.y + rect.y);
+            *dst++ = rect.width;
+            *dst++ = rect.height;
+        }
+        row["rectangles"] = rectangles;
+        row.make_read_only();
+        next[static_cast<int64_t>(i)] = row;
+        old = chunk;
+    }
+    terrain_session_ = session;
+    terrain_incarnation_ = incarnation;
+    next.make_read_only();
+    terrain_export_ = next;
+    return terrain_export_;
+}
+
 Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence) {
+    return snapshot_impl(include_world, full_evidence, false);
+}
+
+// A piece's row has some forty keys and is made for every piece every turn. Each
+// key is made once and kept for the life of the library.
+#define ROW_KEY(name) ([]() -> const Variant& { static const Variant* const key = new Variant(String(#name)); return *key; }())
+
+// Everything a snapshot reads cell by cell: each piece's payload digest, and the
+// per-cell lists of the pieces that changed. Godot storage is made and stored by
+// the owner; the World's idle workers only fill plain memory, a piece each.
+void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool lists) {
+    struct Job {
+        const os::Shard* shard; std::size_t slot; bool lists;
+        PackedByteArray pixels, render;
+        PackedInt32Array materials, states_a, states_b, temperature, roles, incarnations;
+        std::uint8_t *to_pixel, *to_render;
+        std::int32_t *to_material, *to_a, *to_b, *to_temperature, *to_role, *to_incarnation;
+    };
+    struct Work { std::vector<Job> jobs; decltype(coordinator_->world().config().water_experiment_policy) policy; };
+    Work work{{}, coordinator_->world().config().water_experiment_policy};
+    work.jobs.reserve(shards.size());
+    std::size_t cells = 0;
+    for (std::size_t slot = 0; slot < shards.size(); ++slot) {
+        const auto& shard = shards[slot];
+        if (shard.phase() == os::Phase::Empty || shard.phase() == os::Phase::Retired) continue;
+        const auto& cached = carrier_cache_[slot];
+        const bool stale = lists && (cached.handle != shard.handle() || cached.material_revision != shard.material_revision());
+        if (!stale && !shard.payload_digest_due()) continue;
+        Job job{}; job.shard = &shard; job.slot = slot; job.lists = stale;
+        if (stale) {
+            const auto area = static_cast<std::int64_t>(shard.area());
+            job.materials.resize(area); job.pixels.resize(area * 4); job.render.resize(area * 4);
+            for (auto* list : {&job.states_a, &job.states_b, &job.temperature, &job.roles, &job.incarnations}) list->resize(area);
+            job.to_material = job.materials.ptrw(); job.to_pixel = job.pixels.ptrw(); job.to_render = job.render.ptrw();
+            job.to_a = job.states_a.ptrw(); job.to_b = job.states_b.ptrw(); job.to_temperature = job.temperature.ptrw();
+            job.to_role = job.roles.ptrw(); job.to_incarnation = job.incarnations.ptrw();
+        }
+        cells += shard.area();
+        work.jobs.push_back(std::move(job));
+    }
+    if (work.jobs.empty()) return;
+    const auto fill = [](void* context, std::size_t index) noexcept {
+        const auto& all = *static_cast<const Work*>(context); const auto& job = all.jobs[index]; const auto& shard = *job.shard;
+        (void)shard.payload_digest();
+        if (!job.lists) return;
+        for (std::size_t at = 0; at < shard.area(); ++at) {
+            const auto cell = shard.payload(at);
+            const auto id = static_cast<std::uint16_t>(cell.material);
+            job.to_material[at] = id;
+            // The ordinary palette consumes material + projected visual
+            // condition. Reuse that read-only contract for owned cells;
+            // raw state_a is not a universal condition channel.
+            job.to_render[at * 4] = static_cast<std::uint8_t>(id & 255U);
+            job.to_render[at * 4 + 1] = cybersand::project_visual_state(cell.material, cell.state_a, cell.state_b, all.policy);
+            job.to_render[at * 4 + 2] = static_cast<std::uint8_t>(id >> 8U);
+            job.to_render[at * 4 + 3] = 255U;
+            job.to_a[at] = cell.state_a; job.to_b[at] = cell.state_b;
+            job.to_temperature[at] = cell.temperature; job.to_role[at] = static_cast<std::int32_t>(shard.role(at));
+            job.to_incarnation[at] = static_cast<std::int32_t>(shard.schedule(at).incarnation);
+            rgba(job.to_pixel + at * 4, cell.material, cell.state_b, true);
+        }
+    };
+    constexpr std::size_t kWorthSharing = 8192;
+    if (work.jobs.size() < 2 || cells < kWorthSharing || !coordinator_->world().run_owner_tasks(work.jobs.size(), &work, fill))
+        for (std::size_t index = 0; index < work.jobs.size(); ++index) fill(&work, index);
+    for (const auto& job : work.jobs) if (job.lists) {
+        Dictionary carriers;
+        carriers["materials"] = job.materials; carriers["rgba"] = job.pixels; carriers["render_cells"] = job.render;
+        carriers["states_a"] = job.states_a; carriers["states_b"] = job.states_b; carriers["temperature"] = job.temperature;
+        carriers["roles"] = job.roles; carriers["incarnations"] = job.incarnations;
+        carrier_cache_[job.slot] = {job.shard->handle(), job.shard->material_revision(), carriers};
+    }
+}
+
+Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen, bool changes_only) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
         // A synchronization projection is only an export optimization. Native
         // snapshot construction and every fresh authoritative observation still
-        // run. Aggregate pause/quarantine forces complete payload evidence.
-        full_evidence = full_evidence || include_world || source.paused || source.quarantined;
+        // run. Aggregate pause/quarantine forces complete payload evidence, but for
+        // the owner's own reads between the steps of admitting a piece: a crack makes
+        // a dozen of those, and copying every cell of every piece each time was most
+        // of its hitch. Transfer custody asks for complete evidence by itself.
+        full_evidence = full_evidence || include_world || source.quarantined || (source.paused && !shared_grid);
         Dictionary output;
         output["ok"] = !source.quarantined;
         output["session"] = static_cast<std::int64_t>(source.session);
@@ -835,7 +1007,8 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
         output["paused"] = source.paused; output["quarantined"] = source.quarantined;
         output["last_result"] = result(source.last_result);
         output["admission"] = admission_value(source.admission);
-        PackedByteArray materials, pixels;
+        PackedInt32Array materials;
+        PackedByteArray pixels;
         materials.resize(source.world_materials.size()); pixels.resize(source.world_materials.size() * 4);
         // The coordinator just read every stored material in this snapshot.
         // Only Wood uses additional state for this lab's colour. Keep both
@@ -861,20 +1034,11 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
                 world_counts.push_back(static_cast<std::int64_t>(count));
             output["world_material_counts"]=world_counts;
         }
-        Array chunks;
-        for (const auto& chunk : source.terrain_chunks) {
-            Dictionary row = terrain_identity(chunk.identity);
-            row["session"] = static_cast<std::int64_t>(source.session);
-            PackedInt32Array rectangles;
-            for (const auto& rect : chunk.rectangles) {
-                rectangles.push_back(static_cast<std::int32_t>(chunk.x + rect.x));
-                rectangles.push_back(static_cast<std::int32_t>(chunk.y + rect.y));
-                rectangles.push_back(rect.width); rectangles.push_back(rect.height);
-            }
-            row["rectangles"] = rectangles;
-            chunks.push_back(row);
-        }
-        output["terrain_chunks"] = chunks;
+        const Array grid = export_terrain(source.terrain_epoch, source.terrain_chunks, source.session, source.world_incarnation);
+        // Public evidence, including every pending custody barrier, remains
+        // independently editable. Only the private sync uses frozen containers.
+        output["terrain_version"] = static_cast<std::int64_t>(terrain_version_); output["terrain_rectangles"] = static_cast<std::int64_t>(terrain_rectangles_);
+        output["terrain_chunks"] = frozen || (shared_grid && !full_evidence) ? grid : grid.duplicate(true);
         Dictionary promotion;
         promotion["present"] = source.promotion.present;
         if (source.promotion.present) {
@@ -911,6 +1075,12 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
         output["reabsorption"]=reabsorption;
         Array shards;
         if (source.shards.size()>carrier_cache_.size()) return fail("CarrierSnapshotCapacity");
+        // Ordinary physics needs a complete list of owners for retirement,
+        // but full rows only for operations awaiting a receipt. A moving
+        // pose alone otherwise recreates every row on every busy turn.
+        changes_only = changes_only && shared_grid && !full_evidence && !frozen;
+        PackedInt64Array retained;
+        if (!changes_only) fill_carriers(source.shards, full_evidence);
         std::size_t slot=0;
         for (const auto& shard : source.shards) {
             auto& cached=carrier_cache_[slot++];
@@ -918,104 +1088,103 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
             const auto handle = shard.handle();
             const os::BodyView* body = nullptr;
             for (const auto& candidate : source.bodies) if (candidate.shard == handle) { body = &candidate; break; }
+            if (changes_only) {
+                if (shard.owns_inventory()) retained.push_back(static_cast<std::int64_t>(handle.id));
+                if (!(body && body->geometry_pending) &&
+                    !(source.promotion.present && source.promotion.shard == handle) &&
+                    !(source.reabsorption.present && source.reabsorption.shard == handle)) continue;
+            }
             const auto bounds = shard.bounds();
             const auto& geometry = shard.geometry();
+            // Within one synchronization most pieces are read several times and
+            // change once. Every value below comes from these words, so an equal
+            // key is an equal row. Only frozen rows are ever shared.
+            const RowKey key{handle.session, handle.id, handle.generation, static_cast<std::uint64_t>(shard.phase()) | (shard.owns_inventory() ? 256U : 0U),
+                body ? body->transaction : source.promotion.transaction, body ? body->body_generation + 1U : 0U,
+                body ? body->pose.pose_serial : 0U, std::bit_cast<std::uint64_t>(body ? body->pose.x : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.y : 0.0),
+                std::bit_cast<std::uint64_t>(body ? body->pose.rotation : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.vx : 0.0),
+                std::bit_cast<std::uint64_t>(body ? body->pose.vy : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.angular_velocity : 0.0),
+                body ? body->source_parent.id : 0U,
+                !body ? 0U : (body->pose.sleeping ? 1U : 0U) | (body->fragment_deferred ? 2U : 0U) | (body->has_body ? 4U : 0U) | (body->geometry_pending ? 8U : 0U) |
+                    (body->ingress_fenced ? 16U : 0U) | (body->pocket_open ? 32U + (std::uint64_t{body->pocket_cell} << 8U) : 0U),
+                shard.material_revision(), shard.topology_revision(), geometry.revision, shard.applied_physics_revision(), shard.payload_digest()};
+            auto& kept = (frozen ? presentation_rows_ : sync_rows_)[slot - 1];
+            const bool share = frozen || (shared_grid && !full_evidence);
+            if (share && kept.key == key && !kept.row.is_empty()) { shards.push_back(kept.row); continue; }
             Dictionary row;
-            row["session"] = static_cast<std::int64_t>(handle.session);
-            row["id"] = static_cast<std::int64_t>(handle.id); row["generation"] = static_cast<std::int64_t>(handle.generation);
-            row["transaction"] = static_cast<std::int64_t>(body ? body->transaction : source.promotion.transaction);
-            row["lifecycle"] = os::phase_name(shard.phase()); row["owns_inventory"] = shard.owns_inventory();
-            row["origin_x"] = bounds.x; row["origin_y"] = bounds.y;
-            row["width"] = bounds.width; row["height"] = bounds.height;
-            row["body_generation"] = static_cast<std::int64_t>(body && body->body_generation ? body->body_generation : handle.generation);
-            row["pose_serial"] = static_cast<std::int64_t>(body ? body->pose.pose_serial : 0);
+            row[ROW_KEY(session)] = static_cast<std::int64_t>(handle.session);
+            row[ROW_KEY(id)] = static_cast<std::int64_t>(handle.id); row[ROW_KEY(generation)] = static_cast<std::int64_t>(handle.generation);
+            row[ROW_KEY(transaction)] = static_cast<std::int64_t>(body ? body->transaction : source.promotion.transaction);
+            row[ROW_KEY(lifecycle)] = os::phase_name(shard.phase()); row[ROW_KEY(owns_inventory)] = shard.owns_inventory();
+            row[ROW_KEY(origin_x)] = bounds.x; row[ROW_KEY(origin_y)] = bounds.y;
+            row[ROW_KEY(width)] = bounds.width; row[ROW_KEY(height)] = bounds.height;
+            row[ROW_KEY(body_generation)] = static_cast<std::int64_t>(body && body->body_generation ? body->body_generation : handle.generation);
+            row[ROW_KEY(pose_serial)] = static_cast<std::int64_t>(body ? body->pose.pose_serial : 0);
             // A draining domain keeps its last physical release anchor after
             // its RID retires. Capture coordinates never regain pose authority.
-            row["position_x"] = body ? body->pose.x : static_cast<double>(bounds.x);
-            row["position_y"] = body ? body->pose.y : static_cast<double>(bounds.y);
-            row["rotation"] = body ? body->pose.rotation : 0.0;
-            row["vx"] = body ? body->pose.vx : 0.0;
-            row["vy"] = body ? body->pose.vy : 0.0;
-            row["angular_velocity"] = body ? body->pose.angular_velocity : 0.0;
-            row["sleeping"] = body && body->pose.sleeping;
-            row["fragment"] = body && body->source_parent.id != 0;
-            row["fragment_deferred"] = body && body->fragment_deferred;
-            row["source_parent_id"] = static_cast<std::int64_t>(body ? body->source_parent.id : 0);
-            row["has_body"] = body && body->has_body;
-            row["geometry_pending"] = body && body->geometry_pending;
-            row["ingress_fenced"] = body && body->ingress_fenced;
-            row["material_revision"] = static_cast<std::int64_t>(shard.material_revision());
-            row["topology_revision"] = static_cast<std::int64_t>(shard.topology_revision());
-            row["geometry_revision"] = static_cast<std::int64_t>(geometry.revision);
-            row["applied_physics_revision"] = static_cast<std::int64_t>(shard.applied_physics_revision());
-            row["payload_digest"] = number(shard.payload_digest());
-            row["geometry_digest"] = number(geometry.shape_digest);
-            row["mask_digest"] = number(geometry.mask_digest); row["shape_digest"] = number(geometry.shape_digest);
-            row["mass"] = geometry.mass.mass; row["com_x"] = geometry.mass.com_x; row["com_y"] = geometry.mass.com_y;
-            row["inertia"] = geometry.mass.inertia; row["split_pending"] = geometry.split_pending;
+            row[ROW_KEY(position_x)] = body ? body->pose.x : static_cast<double>(bounds.x);
+            row[ROW_KEY(position_y)] = body ? body->pose.y : static_cast<double>(bounds.y);
+            row[ROW_KEY(rotation)] = body ? body->pose.rotation : 0.0;
+            row[ROW_KEY(vx)] = body ? body->pose.vx : 0.0;
+            row[ROW_KEY(vy)] = body ? body->pose.vy : 0.0;
+            row[ROW_KEY(angular_velocity)] = body ? body->pose.angular_velocity : 0.0;
+            row[ROW_KEY(sleeping)] = body && body->pose.sleeping;
+            row[ROW_KEY(fragment)] = body && body->source_parent.id != 0;
+            row[ROW_KEY(fragment_deferred)] = body && body->fragment_deferred;
+            row[ROW_KEY(source_parent_id)] = static_cast<std::int64_t>(body ? body->source_parent.id : 0);
+            row[ROW_KEY(has_body)] = body && body->has_body;
+            row[ROW_KEY(geometry_pending)] = body && body->geometry_pending;
+            row[ROW_KEY(ingress_fenced)] = body && body->ingress_fenced;
+            row[ROW_KEY(material_revision)] = static_cast<std::int64_t>(shard.material_revision());
+            row[ROW_KEY(topology_revision)] = static_cast<std::int64_t>(shard.topology_revision());
+            row[ROW_KEY(geometry_revision)] = static_cast<std::int64_t>(geometry.revision);
+            row[ROW_KEY(applied_physics_revision)] = static_cast<std::int64_t>(shard.applied_physics_revision());
+            row[ROW_KEY(payload_digest)] = number(shard.payload_digest());
+            row[ROW_KEY(geometry_digest)] = number(geometry.shape_digest);
+            row[ROW_KEY(mask_digest)] = number(geometry.mask_digest); row[ROW_KEY(shape_digest)] = number(geometry.shape_digest);
+            row[ROW_KEY(mass)] = geometry.mass.mass; row[ROW_KEY(com_x)] = geometry.mass.com_x; row[ROW_KEY(com_y)] = geometry.mass.com_y;
+            row[ROW_KEY(inertia)] = geometry.mass.inertia; row[ROW_KEY(split_pending)] = geometry.split_pending;
             const auto motion=os::contact::motion_domain(shard);
-            row["motion_contract"]="material-com-reference-v1";
-            row["motion_reference_x"]=motion.reference.x;row["motion_reference_y"]=motion.reference.y;
-            row["motion_radius"]=motion.valid ? motion.radius : 0.0;
-            row["motion_rotation_radius"]=motion.valid ? motion.rotation_radius : 0.0;
-            row["motion_material_revision"]=static_cast<std::int64_t>(shard.material_revision());
-            row["motion_geometry_revision"]=static_cast<std::int64_t>(geometry.revision);
-            row["islands"] = geometry.islands;
+            row[ROW_KEY(motion_contract)]="material-com-reference-v1";
+            row[ROW_KEY(motion_reference_x)]=motion.reference.x;row[ROW_KEY(motion_reference_y)]=motion.reference.y;
+            row[ROW_KEY(motion_radius)]=motion.valid ? motion.radius : 0.0;
+            row[ROW_KEY(motion_rotation_radius)]=motion.valid ? motion.rotation_radius : 0.0;
+            row[ROW_KEY(motion_material_revision)]=static_cast<std::int64_t>(shard.material_revision());
+            row[ROW_KEY(motion_geometry_revision)]=static_cast<std::int64_t>(geometry.revision);
+            row[ROW_KEY(islands)] = geometry.islands;
             const auto counts = shard.counts();
-            row["structural"] = counts.structural; row["products"] = counts.products; row["cargo"] = counts.cargo;
+            row[ROW_KEY(structural)] = counts.structural; row[ROW_KEY(products)] = counts.products; row[ROW_KEY(cargo)] = counts.cargo;
             if (body && body->pocket_open) {
                 const auto opening = os::contact::pocket_opening(shard, body->pocket_cell);
                 if (opening.outcome == os::Outcome::Accepted)
-                    row["pocket"] = Rect2i(opening.min_x, opening.row, opening.max_x - opening.min_x, 1);
+                    row[ROW_KEY(pocket)] = Rect2i(opening.min_x, opening.row, opening.max_x - opening.min_x, 1);
             }
             PackedInt32Array rectangles;
+            rectangles.resize(static_cast<std::int64_t>(geometry.shapes.size() * 4));
+            auto* rectangle = rectangles.ptrw();
             for (const auto& rect : geometry.shapes) {
-                rectangles.push_back(rect.x); rectangles.push_back(rect.y);
-                rectangles.push_back(rect.width); rectangles.push_back(rect.height);
+                *rectangle++ = rect.x; *rectangle++ = rect.y; *rectangle++ = rect.width; *rectangle++ = rect.height;
             }
-            row["rectangles"] = rectangles;
+            row[ROW_KEY(rectangles)] = rectangles;
             if (full_evidence) {
-                if (cached.handle!=handle || cached.material_revision!=shard.material_revision()) {
-                PackedInt32Array states_a, states_b, temperature, roles, incarnations;
-                PackedByteArray cell_materials, cell_pixels, render_cells;
-                cell_materials.resize(shard.area()); cell_pixels.resize(shard.area() * 4);
-                render_cells.resize(shard.area() * 2);
-                for (std::size_t index = 0; index < shard.area(); ++index) {
-                    const auto cell = shard.payload(index);
-                    cell_materials.ptrw()[index] = static_cast<std::uint8_t>(cell.material);
-                    // The ordinary palette consumes material + projected visual
-                    // condition. Reuse that read-only contract for owned cells;
-                    // raw state_a is not a universal condition channel.
-                    render_cells.ptrw()[index * 2] = static_cast<std::uint8_t>(cell.material);
-                    render_cells.ptrw()[index * 2 + 1] = cybersand::project_visual_state(
-                        cell.material, cell.state_a, cell.state_b,
-                        coordinator_->world().config().water_experiment_policy);
-                    states_a.push_back(cell.state_a); states_b.push_back(cell.state_b);
-                    temperature.push_back(cell.temperature); roles.push_back(static_cast<std::int32_t>(shard.role(index)));
-                    incarnations.push_back(static_cast<std::int32_t>(shard.schedule(index).incarnation));
-                    rgba(cell_pixels.ptrw() + index * 4, cell.material, cell.state_b, true);
-                }
-                Dictionary carriers;
-                carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
-                carriers["render_cells"] = render_cells;
-                carriers["states_a"] = states_a; carriers["states_b"] = states_b; carriers["temperature"] = temperature;
-                carriers["roles"] = roles; carriers["incarnations"] = incarnations;
-                cached={handle,shard.material_revision(),carriers};
-                }
                 // Variant-held packed arrays can retain the same mutable wrapper
                 // across Dictionary publication. Copy each carrier at this public
                 // boundary: caller fill()/resize() must not poison the native cache
                 // or a separately completed material observation.
-                for (const char* name : {"materials", "rgba", "render_cells"})
+                if (frozen) {row.merge(cached.values);} else {
+                for (const char* name : {"rgba", "render_cells"})
                     row[name] = PackedByteArray(cached.values[name]).duplicate();
-                for (const char* name : {"states_a", "states_b", "temperature", "roles", "incarnations"})
+                for (const char* name : {"materials", "states_a", "states_b", "temperature", "roles", "incarnations"})
                     row[name] = PackedInt32Array(cached.values[name]).duplicate();
+                }
             }
+            if (share) { row.make_read_only(); kept.key = key; kept.row = row; }
             shards.push_back(row);
         }
         output["shards"] = shards;
-        if (!full_evidence) {
-            output["evidence_scope"] = "synchronization";
+        if (changes_only) output["retained_ids"] = retained;
+        if (!full_evidence || frozen) {
+            output["evidence_scope"] = frozen ? "presentation" : "synchronization";
             return output;
         }
         Dictionary accounting;

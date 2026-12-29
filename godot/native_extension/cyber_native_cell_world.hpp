@@ -1,5 +1,7 @@
 #pragma once
 
+#include "cybersand/layer_wear.hpp"
+#include "cybersand/layer_ownership.hpp"
 #include "cybersand/render_snapshot.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
@@ -67,6 +69,8 @@ public:
     // access or simulation work. Empty result means no usable certificate.
     [[nodiscard]] static PackedInt32Array presentation_particle_bounds(
         const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
+    // Every material that can be part of a loose piece, in order of its number.
+    [[nodiscard]] static PackedInt32Array structural_materials();
     [[nodiscard]] static PackedByteArray presentation_material_domain(
         const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
 
@@ -79,18 +83,42 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_bind(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request, int mode = 0);
     [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses, const Array& compact=Array());
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
+    [[nodiscard]] bool mechanical_async_submit(const Dictionary& request);
+    [[nodiscard]] bool mechanical_async_ready() const;
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
-    [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds, std::int64_t compact_slots=4);
+    [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds, std::int64_t compact_slots=4, std::int64_t body_slots=16);
     [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
+    [[nodiscard]] Dictionary object_shard_metrics() const;
+    void set_wave_task_timings(bool enabled);
+    [[nodiscard]] Dictionary object_shard_sync_snapshot();
+    [[nodiscard]] Dictionary object_shard_pending_snapshot();
+    [[nodiscard]] Dictionary object_shard_presentation_snapshot();
+    // Cells of each named material in the World now, from its own ledger.
+    [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;
+    [[nodiscard]] Array object_shard_loose_specks(int limit) const;
+    [[nodiscard]] int object_shard_blast_pieces(const Vector2& at, float radius);
+    // Main-thread reads of the physics server itself, shape by shape.
+    [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
+    [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
+    [[nodiscard]] static PackedByteArray material_patch_pixels(
+        const PackedByteArray& before, const PackedByteArray& payload,
+        const PackedInt32Array& rectangles, std::int32_t width);
+    [[nodiscard]] static PackedByteArray material_span_pack(
+        const PackedByteArray& pixels, const PackedByteArray& retained,
+        const PackedInt32Array& rectangles, std::int32_t width, std::int32_t channels);
+    [[nodiscard]] static Array body_configuration(const RID& body, Object* node);
+    [[nodiscard]] static Dictionary terrain_changes(const Array& chunks, const Array& standing, int maximum);
+    [[nodiscard]] static Dictionary roster_read(const Array& members, const RID& space, const Dictionary& known, std::int64_t maximum_shapes);
+    [[nodiscard]] static PackedInt32Array pile_contacts(const PackedFloat32Array& boxes, const PackedFloat32Array& fixed, double reach);
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
@@ -123,11 +151,67 @@ public:
     [[nodiscard]] Dictionary object_shard_set_debris_sleep_load(int mode);
     [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
+    [[nodiscard]] bool object_shard_set_geometry_pace(int ticks, bool together = false);
+    [[nodiscard]] bool object_shard_keep_sides(bool enabled);
+    [[nodiscard]] bool object_shard_set_vent(bool enabled);
+    [[nodiscard]] PackedInt64Array object_shard_answers() const;
+    [[nodiscard]] bool object_shard_set_motion_share(int steps);
+    [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
+    bool object_shard_set_strength(bool on);
+    // For the next attachment: whatever is drawn stands until it is touched.
+    void object_shard_drawing_stands(bool on) {drawing_stands_=on;}
+    bool drawing_stands_=false;
+    PackedInt32Array object_shard_fractures(int most);
+    [[nodiscard]] Array object_shard_fixed_cells(const Array& cells) const;
+    [[nodiscard]] bool object_shard_set_survey_share(std::int64_t cells);
+    [[nodiscard]] PackedInt32Array object_shard_terrain_since(std::int64_t version) const;
+    [[nodiscard]] static PackedInt32Array cover_lost(const PackedInt32Array& before, const PackedInt32Array& after, const Transform2D& pose, const PackedFloat32Array& boxes);
+    [[nodiscard]] static bool outline_match(const RID& body, const PackedFloat32Array& placed);
+    static PackedFloat32Array outline_install(const RID& body, const PackedFloat32Array& placed, const PackedInt32Array& rectangles);
+    static PackedInt32Array cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles);
+    static void cover_drop(const RID& body);
+    void object_shard_strike(Vector2 at, double weight);
+    [[nodiscard]] bool object_shard_set_burst(double heat);
+    [[nodiscard]] PackedInt32Array object_shard_bursts(int most);
+    // Back walls: how the drawn layers behind Play wear as Play breaks. A slot a layer.
+    [[nodiscard]] bool layer_ownership_begin(const Vector2i& extent, const PackedInt32Array& keep, const PackedInt32Array& rooms);
+    [[nodiscard]] Dictionary layer_ownership_map(const Array& rows);
+    void layer_ownership_end();
+    [[nodiscard]] bool layer_wear_begin(int slot, const Vector2i& extent, const PackedByteArray& layer, const PackedInt32Array& keep, const Array& behind);
+    void layer_wear_hit(const Vector2& at, double radius);
+    [[nodiscard]] Array layer_wear_step(int slot, int most);
+    void layer_wear_end();
+    Dictionary object_shard_strain() const;
+    double object_shard_strain_at(Vector2i at) const;
+    [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
+    [[nodiscard]] bool set_head_flow(int material, int readiness);
+    [[nodiscard]] bool set_growth_fall(int every_ticks);
+    [[nodiscard]] bool set_wave_settling(int after_ticks);
+    [[nodiscard]] bool set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells);
+    [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
+    [[nodiscard]] bool object_shard_set_shed_limit(int cells);
+    [[nodiscard]] bool object_shard_set_crumble_limit(int cells);
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
+    [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
+    [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
+    // OBJECTSHARD-SHARED-WEDGE-001: 0 off (default), 1 on.
+    [[nodiscard]] Dictionary object_shard_set_shared_wedge(int mode);
+    // OBJECTSHARD-SUPPORTED-REST-001: 0 off (default), 1 rest certificates.
+    [[nodiscard]] Dictionary object_shard_set_supported_rest(int mode);
+    [[nodiscard]] Dictionary object_shard_supported_rest_status(bool full = false) const;
+    [[nodiscard]] Dictionary object_shard_sealed_weight_shadow_pair(const Dictionary& identity, std::int64_t cargo, std::int64_t receiver) const;
+    [[nodiscard]] Dictionary object_shard_shared_wedge_status() const;
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001: 0 off (default), 1 rubble pair exchange.
+    [[nodiscard]] Dictionary object_shard_set_rubble_coupling(int mode);
+    [[nodiscard]] Dictionary object_shard_rubble_coupling_status(bool full = false) const;
+    [[nodiscard]] Dictionary object_shard_set_rubble_transit(int mode, double segment_seconds);
+    [[nodiscard]] Dictionary object_shard_rubble_transit_status(bool full = false) const;
     // Exact compact frontier for an opt-in contact arrest: the resource's actual
     // transform and the native observation serial it belongs to.
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
+    [[nodiscard]] bool published_failure() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
                    std::int64_t radius, std::int64_t material_id,
@@ -148,6 +232,12 @@ public:
     // Authoritative stored identity, without the transient rigid-body overlay.
     // Editing callers must still check rigid_body_id_at before mutating a cell.
     [[nodiscard]] std::int64_t stored_material_at(std::int64_t x, std::int64_t y) const;
+    // Material ID with the authored look in the next byte; equal to the ID for a plain cell.
+    [[nodiscard]] std::int64_t stored_paint_value_at(std::int64_t x, std::int64_t y) const;
+    [[nodiscard]] std::int64_t get_finish_revision() const;
+    [[nodiscard]] PackedByteArray copy_finish_plane() const;
+    PackedByteArray refresh_finish_plane();
+    void count_physics(bool on);
     // Exclusive owner only. Copies at most 4096 stored IDs after the same
     // ordered protection checks as PAINT; no native storage escapes.
     [[nodiscard]] Dictionary capture_stored_material_slice(Rect2i region,
@@ -161,11 +251,15 @@ public:
     [[nodiscard]] std::int64_t character_disturb_granular(
         Vector2 origin, Vector2 size, double impact_speed);
     [[nodiscard]] PackedByteArray get_cells() const;
-    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false);
+    [[nodiscard]] PackedInt32Array get_cells16() const;
+    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false, bool wide = false);
     [[nodiscard]] PackedInt32Array get_hard_surface_rectangles() const;
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
 
     void set_interest_center(Vector2i world_cell);
+    std::int64_t set_workbench_regions(const Array& regions);
+    [[nodiscard]] std::int64_t applied_workbench_cells() const;
+    [[nodiscard]] bool applied_workbench_cell(Vector2i point) const;
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
                                std::int64_t horizontal_buffer,
                                std::int64_t vertical_buffer);
@@ -261,6 +355,11 @@ public:
     [[nodiscard]] Dictionary get_liquid_construction_attempt() const;
     // Isolated fresh-world experiment API. Called only by the exclusive owner.
     bool diagnostic_reset(const Dictionary& options);
+    // Ordinary Workbench, at a completed boundary on its exclusive owner.
+    // Uses the existing cell authority; no diagnostic reset or second World.
+    [[nodiscard]] bool prepare_workbench_tracked_terrain();
+    [[nodiscard]] PackedByteArray workbench_track_surface_crop(Vector2i origin, Vector2i size) const;
+    [[nodiscard]] PackedInt32Array workbench_track_surface_crop16(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
@@ -303,7 +402,8 @@ protected:
 
 private:
     [[nodiscard]] Dictionary object_shard_attach_impl(Rect2i bounds,
-        std::optional<cybersand::object_shard::OriginalInitialFixture> original, std::int64_t compact_slots=4);
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original, std::int64_t compact_slots=4,
+        std::int64_t body_slots=16);
     CyberNativeCellWorld(bool gameplay_water, bool wetting, std::uint8_t mechanisms, bool profiles);
     // The demo adapter exchanges owned byte arrays, never native pointers.
     // Both adapters must be called by the same exclusive tick-boundary owner.
@@ -315,6 +415,13 @@ private:
     struct MechanicalMaterialOwner {
         std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
     };
+    struct SegmentFrontier {
+        std::array<cybersand::object_shard::PoseSample, cybersand::object_shard::OwnerReadback::kBodySlots> poses{};
+        std::size_t count{};
+        std::uint64_t revision{};
+        bool operator==(const SegmentFrontier&) const = default;
+    };
+    [[nodiscard]] bool segment_frontier(SegmentFrontier&) const;
     struct MechanicalInterval {
         MechanicalPhase phase{MechanicalPhase::Idle};
         std::thread::id owner{};
@@ -329,6 +436,8 @@ private:
         bool bound{}, material_effects_committed{}, occupancy_committed{}, internal_operation{}, committing_tick{};
         bool material_frontier_recorded{};
         Array prepared_cohort;
+        SegmentFrontier frontier;
+        bool parallel_segment{}, dispatch_motion{};
         String fault;
     };
     MechanicalInterval mechanical_{};
@@ -340,7 +449,7 @@ private:
     [[nodiscard]] bool mechanical_base_matches(const Dictionary& request) const;
     [[nodiscard]] Dictionary mechanical_identity(bool prepared) const;
     [[nodiscard]] Dictionary mechanical_readback() const;
-    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
+    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason, bool full = true) const;
     [[nodiscard]] Dictionary mechanical_hold(const char* reason);
     [[nodiscard]] Dictionary object_shard_m5_readback(bool full, bool include_motion) const;
 
@@ -396,8 +505,16 @@ private:
     // 1 for every other material and for non-Wave Worlds.
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
+    struct StructuresWorker;
+    std::unique_ptr<StructuresWorker> structures_worker_;
+    bool structures_in_flight_{};
+    bool collect_structures();
+    bool mechanical_interval_due(const Dictionary& request) const;
     std::unique_ptr<cybersand::World> world_;
     std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    [[nodiscard]] bool tracked_terrain_access(bool write) const noexcept;
+    [[nodiscard]] bool tracked_cargo_loaded() const noexcept;
+    void retire_tracked_terrain() noexcept;
     std::unique_ptr<cybersand::terramechanics::TerrainLab> terramechanics_;
     std::uint64_t terramechanics_world_id_ = 0;
     std::int64_t terramechanics_last_tick_ = -1;
@@ -435,10 +552,10 @@ private:
         double last_impulse{}, last_moment{};
     } sleep_load_stats_{};
     // Covers NativeBoundary::maximum_owners (static_assert in object_shard_m5_sleep_load.inc).
-    std::array<SleepLoadApplied, 64> sleep_load_applied_{};
+    std::array<SleepLoadApplied, cybersand::object_shard::OwnerReadback::kBodySlots+cybersand::object_shard::kMicrofragmentSlots> sleep_load_applied_{};
     std::size_t sleep_load_applied_count_{};
     struct SleepLoadAnchor { RID resource; std::uint16_t mask{}; Transform2D transform; };
-    std::array<SleepLoadAnchor, 64> sleep_load_anchors_{};
+    std::array<SleepLoadAnchor, cybersand::object_shard::OwnerReadback::kBodySlots+cybersand::object_shard::kMicrofragmentSlots> sleep_load_anchors_{};
     std::size_t sleep_load_anchor_count_{};
     [[nodiscard]] bool object_shard_m5_debris_edit_boundary();
     void object_shard_m5_stage_sleep_load_impulses();
@@ -451,6 +568,8 @@ private:
     [[nodiscard]] bool object_shard_m5_sleep_load_receipt_current(
         const m5_debris::world_v2::SleepLoadReceipt& receipt) const;
     Ref<CyberObjectShardLab> shard_lab_;
+    cybersand::LayerOwnership layer_ownership_;
+    std::array<cybersand::LayerWear, 3> layer_wear_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.
     [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
@@ -498,6 +617,7 @@ private:
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
+    PackedByteArray finish_plane_; // As refresh_finish_plane last gave it out.
     mutable PackedInt32Array hard_surface_rectangles_;
     mutable PackedInt32Array hard_surface_chunk_rectangles_;
     // Incremental chunk packet: the hard-surface mask behind the last packet
@@ -603,6 +723,8 @@ private:
         PixelboatFloodConfig flood{};
         // Aircraft cargo/COM changes are separate from boat-owned flooding.
         bool material_geometry = false;
+        // Workbench tools borrow neither the boat nor the aircraft mass law.
+        bool tracked_bucket = false, tracked_foot = false;
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -634,6 +756,10 @@ private:
         }
     };
     struct Workbench {
+        // The commit caller publishes the native owner. A shared Structures
+        // lease can later borrow the read-only support crop on its own thread.
+        std::thread::id owner_thread{};
+        bool tracked_terrain = false;
         String response;
         bool pressure_voyages = false;
         WorkbenchSample sample;
@@ -693,8 +819,30 @@ private:
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
-    Dictionary workbench_body_result(std::size_t id) const;
-    Dictionary workbench_hydromechanics(std::size_t id) const;
+    struct HullResult {
+        cybersand::hydro::Result result{};
+        double low_forward{}, high_forward{}, low_down{}, high_down{}, propulsor{};
+        cybersand::hydro::Vec propulsor_flow{};
+        int row_count{};
+        unsigned unknown_gauges{}, one_sided_rows{}, narrow_cavity_gauges{};
+        bool submerged_support_enclosure{};
+    };
+    // Large rosters retain the ordinary owner calculation. No truncation.
+    struct HullJob {
+        std::array<WorkbenchBody, 33> owners{};
+        std::array<BodyState, 129> proxies{};
+        std::array<std::uint16_t, 129> owner_of{};
+        std::array<HullResult, 33> output{};
+        std::size_t owners_end{}, proxies_end{};
+        int width{}, height{};
+        std::int64_t count{}, usec{};
+    };
+    static HullResult sample_hull(const cybersand::World& world, int width, int height,
+        std::size_t id, const WorkbenchBody& owner, std::span<const BodyState> bodies,
+        std::span<const std::uint16_t> owner_of);
+    Dictionary coupling_results(const HullJob* job) const;
+    Dictionary workbench_body_result(std::size_t id, const HullJob* job) const;
+    Dictionary workbench_hydromechanics(std::size_t id, const HullJob* job) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};
@@ -785,7 +933,7 @@ private:
     void retain_previous_body_states() noexcept;
     static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
         bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
-    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const cybersand::World& world, Vector2i extent);
     // The same packed tiles from World::copy_hard_surface_bits rows.
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.

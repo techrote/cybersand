@@ -138,7 +138,16 @@ void discovery_budget_is_resumable() {
     std::printf("400-cell component with 32-work budget: %s (%s)\n", outcome_name(prepared.outcome), prepared.detail);
     CHECK(prepared.outcome == Outcome::Accepted);
     if (prepared.outcome == Outcome::Accepted) {
-        CHECK(coordinator.registry().find(prepared.shard)->counts().structural == 400);
+        const auto* shard = coordinator.registry().find(prepared.shard);
+        CHECK(shard->counts().structural == 400);
+        // The first observer of the batched seed must already see its exact
+        // surface, including the empty carrier ring around the 20 by 20 slab.
+        for (std::size_t i = 0; i < shard->area(); ++i) {
+            const auto x = i % shard->bounds().width, y = i / shard->bounds().width;
+            const bool surface = x >= 1 && x <= 20 && y >= 1 && y <= 20 &&
+                (x == 1 || x == 20 || y == 1 || y == 20);
+            CHECK(shard->surface(i) == surface);
+        }
         CHECK(activate(coordinator, prepared.shard));
     }
 }
@@ -456,7 +465,338 @@ void pending_relevant_work_stays_with_world_without_blocking_unrelated_component
     CHECK(coordinator.registry().inventory_counts().structural==9);
 }
 }
+// A part tied to the edge loses and gains surface cells without a new search. After every
+// batch the catalogue must be the one a full search finds, and both must agree
+// with a plain flood fill of the image: same parts, sizes, bounds and reasons.
+void lost_surface_cells_leave_the_same_catalogue() {
+    constexpr std::uint32_t W=160,H=96;
+    std::mt19937 random(24);
+    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0,sliced=0;
+    for (int scene=0;scene<6;++scene) {
+        std::vector<std::uint8_t> solid(W*H);
+        const auto fill=[&](unsigned x,unsigned y,unsigned w,unsigned h) {for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) solid[j*W+i]=1;};
+        fill(0,84,W,12);fill(20,20,6,64);fill(60,20,6,64);fill(100,20,6,64);
+        for (unsigned y=20;y<84;y+=16) fill(16,y,96,3);
+        fill(130,60,20,6);fill(130,40,4,4); // Two that hang free.
+        const Limits limits{16,16384,65536,512};
+        ComponentDiscovery quick({0,0,W,H},limits,true),full({0,0,W,H},limits,true);
+        const auto material=[&](std::uint32_t at) {return solid[at] ? Material::Concrete : Material::Empty;};
+        for (std::uint32_t at=0;at<W*H;++at) if (solid[at]) {quick.invalidate(at);full.invalidate(at);}
+        const auto settle=[&] {
+            while (!quick.complete()) quick_work+=quick.advance(4096,0,material);
+            while (!full.complete()) full_work+=full.advance(4096,0,material);
+        };
+        settle();
+        for (int round=0;round<120;++round) {
+            std::vector<std::uint32_t> lost;
+            const auto take=[&](std::uint32_t at) {if (solid[at]) {solid[at]=0;lost.push_back(at);}};
+            if (round%5==4) { // A slot through whatever is there, as a cut makes.
+                const auto x=random()%(W-8),y=random()%(H-8);const bool down=random()%2;
+                for (unsigned i=0;i<8;++i) for (unsigned j=0;j<2;++j) take(down ? (y+i)*W+x+j : (y+j)*W+x+i);
+            } else for (int tries=0;tries<400 && lost.size()<14;++tries) { // Surface cells, as acid takes them.
+                const auto x=1+random()%(W-2),y=1+random()%(H-2),at=y*W+x;
+                if (solid[at] && (!solid[at-1] || !solid[at+1] || !solid[at-W] || !solid[at+W] || random()%40==0)) take(at);
+            }
+            // Lava that sets and roots that grow: cells on a surface, a few in the open.
+            if (scene%2) for (int tries=0;tries<400 && lost.size()<24;++tries) {
+                const auto x=1+random()%(W-2),y=1+random()%(H-2),at=y*W+x;
+                if (solid[at] || std::find(lost.begin(),lost.end(),at)!=lost.end()) continue;
+                if (solid[at-1] || solid[at+1] || solid[at-W] || solid[at+W] || random()%60==0) {solid[at]=1;lost.push_back(at);}
+            }
+            std::shuffle(lost.begin(),lost.end(),random);
+            const auto tell=[&](std::uint32_t at) {
+                const bool here=solid[at]!=0;
+                quick.structure_changed(at,here);
+                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.change(at,here);
+            };
+            for (const auto at:lost) tell(at);
+            if (scene>=3) { // A few cells at a time, and the World goes on losing some meanwhile.
+                std::vector<std::uint32_t> waiting;
+                for (int slices=0;!quick.complete() || !waiting.empty();++slices) {
+                    if (!quick.settling()) {for (const auto at:waiting) tell(at);waiting.clear();}
+                    const auto spent=quick.advance(1U+static_cast<std::uint32_t>(random()%97U),0,material);
+                    quick_work+=spent;CHECK(spent<=97U);sliced+=quick.settling();
+                    if (slices<40 && random()%3==0) {
+                        const auto at=static_cast<std::uint32_t>(random()%(W*H));
+                        if (solid[at]) {solid[at]=0;lost.push_back(at);waiting.push_back(at);}
+                    }
+                }
+            }
+            for (const auto at:lost) {full.structure_changed(at,solid[at]!=0);full.invalidate(at);}
+            settle();
+            const auto listed=[](const ComponentDiscovery& from) {
+                std::vector<std::array<std::uint32_t,7>> out;
+                for (const auto root:from.roots()) {const auto& c=from.candidate(root);out.push_back({c.canonical,c.cells,c.min_x,c.min_y,c.max_x,c.max_y,static_cast<std::uint32_t>(c.reason)});}
+                std::sort(out.begin(),out.end());return out;
+            };
+            // What stands may share a number, so only its cells are compared, below.
+            const auto loose=[&](const ComponentDiscovery& from) {
+                auto rows=listed(from);std::erase_if(rows,[](const auto& row) {return row[6]==static_cast<std::uint32_t>(AdmissionReason::UnknownBoundary);});return rows;
+            };
+            CHECK(loose(quick)==loose(full));
+            std::uint32_t standing=0,counted=0,wrong=0;
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason==AdmissionReason::UnknownBoundary) counted+=quick.candidate(root).cells;
+            std::vector<std::array<std::uint32_t,2>> found,reference;
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason!=AdmissionReason::UnknownBoundary) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
+            std::sort(found.begin(),found.end());
+            std::vector<std::uint8_t> seen(W*H);std::vector<std::uint32_t> open;
+            for (std::uint32_t start=0;start<W*H;++start) if (solid[start] && !seen[start]) {
+                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;bool edge=false;std::vector<std::uint32_t> whole;
+                while (!open.empty()) {
+                    const auto at=open.back();open.pop_back();++cells;whole.push_back(at);
+                    edge=edge || at%W==0 || at%W+1==W || at<W || at+W>=W*H;
+                    const auto visit=[&](std::uint32_t next) {if (solid[next] && !seen[next]) {seen[next]=1;open.push_back(next);}};
+                    if (at%W) visit(at-1);
+                    if (at%W+1<W) visit(at+1);
+                    if (at>=W) visit(at-W);
+                    if (at+W<W*H) visit(at+W);
+                }
+                for (const auto at:whole) {const auto part=quick.part_of(at);wrong+=part==ComponentDiscovery::kNone || (quick.candidate(part).reason==AdmissionReason::UnknownBoundary)!=edge;}
+                if (edge) standing+=cells; else reference.push_back({start,cells});
+            }
+            for (std::uint32_t at=0;at<W*H;++at) wrong+=!solid[at] && quick.part_of(at)!=ComponentDiscovery::kNone;
+            CHECK(found==reference);CHECK(wrong==0);CHECK(standing==counted);
+        }
+        peeled+=quick.peeled_cells();grafted+=quick.grafted_cells();
+    }
+    std::printf("Surface cells: %llu lost and %llu gained without a search; %llu cells walked instead of %llu\n",static_cast<unsigned long long>(peeled),static_cast<unsigned long long>(grafted),
+        static_cast<unsigned long long>(quick_work),static_cast<unsigned long long>(full_work));
+    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U && sliced>1000);
+}
+
+// A part too large for one piece parts where the least of it is crossed: here the bridge.
+void an_oversize_part_comes_apart_at_its_thinnest() {
+    constexpr std::uint32_t W=400,H=120;
+    std::vector<std::uint8_t> solid(W*H);
+    for (unsigned y=20;y<100;++y) for (unsigned x=20;x<380;++x) if (x<170 || x>=230 || (y>=50 && y<56)) solid[y*W+x]=1;
+    ComponentDiscovery found({0,0,W,H},Limits{16,16384,65536,512},true);
+    const auto material=[&](std::uint32_t at) {return solid[at] ? Material::Concrete : Material::Empty;};
+    for (std::uint32_t at=0;at<W*H;++at) if (solid[at]) found.change(at,true);
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==1 && found.candidate(found.roots()[0]).reason==AdmissionReason::ComponentCells);
+    std::vector<std::uint32_t> cells;found.seams(found.roots()[0],200,cells);
+    CHECK(cells.size()==12);
+    for (const auto at:cells) {CHECK(at%W>=170 && at%W<230 && at/W>=50 && at/W<56);solid[at]=0;found.structure_changed(at,false);if (!found.peel(at)) found.change(at,false);}
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==2);
+    for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
+}
+
+// Six rooms share one horizontal deck. Each suspended machine depends
+// on its own strut. Remove one strut, then the seven floor supports.
+void several_rooms_release_only_their_unsupported_cells() {
+    constexpr unsigned W=640,H=224;
+    ComponentDiscovery survey({0,0,W,H},{16,65536,131072,512},true);
+    std::vector<Material> image(W*H,Material::Empty);
+    const auto paint=[&](unsigned x,unsigned y,unsigned w,unsigned h,Material m) {
+        for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) {
+            const auto at=j*W+i;
+            image[at]=m;
+            const bool solid=m!=Material::Empty;
+            survey.structure_changed(at,solid);
+            if (!(solid ? survey.graft(at,[&](auto n){return image[n]!=Material::Empty;}) : survey.peel(at)))
+                survey.change(at,solid);
+        }
+    };
+    const auto settle=[&] {
+        const auto before=survey.visited_cells();
+        while (!survey.complete()) (void)survey.advance(37,0,[&](auto at){return image[at];});
+        return survey.visited_cells()-before;
+    };
+    paint(32,48,580,4,Material::SteelPlate);
+    for (unsigned i=0;i<=6;++i) paint(32+96*i,52,4,H-52,Material::Concrete);
+    for (unsigned i=0;i<6;++i) {
+        paint(80+96*i,52,4,12,Material::Concrete);
+        paint(72+96*i,64,20,4,Material::SteelPlate);
+    }
+    (void)settle();
+    paint(80,52,4,1,Material::Empty);
+    const auto local=settle();
+    CHECK(local<=130); // Walk the broken machine, stop on the still-supported deck.
+    const auto& first=survey.candidate(survey.part_of(64*W+72));
+    CHECK(first.reason==AdmissionReason::Ready && first.cells==124);
+    for (unsigned i=1;i<6;++i)
+        CHECK(survey.candidate(survey.part_of(64*W+72+96*i)).reason==AdmissionReason::UnknownBoundary);
+    for (unsigned i=0;i<=6;++i) paint(32+96*i,80,4,1,Material::Empty);
+    const auto failure=settle();
+    const auto& span=survey.candidate(survey.part_of(48*W+32));
+    CHECK(span.reason==AdmissionReason::Ready && span.cells==580*4+7*4*28+5*128);
+    CHECK(survey.part_of(48*W+32)==survey.part_of(64*W+72+96*5));
+    std::printf("Six rooms: breach %llu visits, span %llu visits\n",
+        static_cast<unsigned long long>(local),static_cast<unsigned long long>(failure));
+}
+
+// A deck crosses six chunk boundaries. Taking its far foot proves the value
+// of the other post; taking that post later invalidates the proof immediately.
+void standing_posts_do_not_hide_a_cut() {
+    constexpr std::uint32_t W = 512, H = 768;
+    ComponentDiscovery survey({0,0,W,H},{16,262144,524288,512},true);
+    std::vector<Material> image(W*H,Material::Empty);
+    const auto read = [&](std::uint32_t at) { return image[at]; };
+    const auto paint = [&](unsigned x, unsigned y, unsigned w, unsigned h, Material m) {
+        for (auto j=y; j<y+h; ++j) for (auto i=x; i<x+w; ++i) {
+            const auto at = j*W+i;
+            image[at]=m;
+            const bool solid = m != Material::Empty;
+            survey.structure_changed(at,solid);
+            if (!(solid ? survey.graft(at,[&](std::uint32_t n) {return image[n]!=Material::Empty;}) : survey.peel(at)))
+                survey.change(at,solid);
+        }
+    };
+    const auto settle = [&] {
+        const auto before = survey.visited_cells();
+        while (!survey.complete()) (void)survey.advance(83,0,read);
+        return survey.visited_cells()-before;
+    };
+    paint(48,48,400,4,Material::SteelPlate);
+    paint(48,52,4,H-52,Material::Concrete);
+    paint(444,52,4,H-52,Material::Concrete);
+    (void)settle();
+    paint(48,64,4,1,Material::Empty);
+    const auto visited = settle();
+    CHECK(visited < 100); // Stop where the low stub meets the deck and its live post.
+    CHECK(survey.candidate(survey.part_of(48*W+48)).reason == AdmissionReason::UnknownBoundary);
+    paint(444,64,4,1,Material::Empty);
+    (void)settle();
+    const auto& loose = survey.candidate(survey.part_of(48*W+48));
+    CHECK(loose.reason == AdmissionReason::Ready && loose.cells == 400*4+2*4*12);
+    CHECK(survey.part_of(48*W+48) == survey.part_of(48*W+447));
+    std::printf("Supported deck walk: %llu visits\n",static_cast<unsigned long long>(visited));
+
+    // Restore a post and cut the deck itself. Move that gap over a chunk
+    // boundary in a single mutation batch. The live post only certifies
+    // cells on its own side of the *current* gap.
+    paint(444,64,4,1,Material::Concrete);
+    (void)settle();
+    CHECK(survey.candidate(survey.part_of(48*W+48)).reason==AdmissionReason::UnknownBoundary);
+    paint(255,48,1,4,Material::Empty);
+    (void)settle();
+    for (unsigned gap:{255U,256U}) {
+        if (gap==256U) {
+            paint(255,48,1,4,Material::SteelPlate);
+            paint(256,48,1,4,Material::Empty);
+            (void)settle();
+        }
+        const auto& free=survey.candidate(survey.part_of(48*W+48));
+        CHECK(free.reason==AdmissionReason::Ready && free.cells==(gap-48)*4+4*12);
+        CHECK(survey.candidate(survey.part_of(48*W+gap+1)).reason==AdmissionReason::UnknownBoundary);
+    }
+}
+
+// A full-width run in tile 64, beside two partial boundaries. Another
+// edit, or a returning claim, may not force a scan of the other 71 tiles.
+void terrain_claim_and_row_order() {
+    World world;
+    world.reserve_region({-32,-32,608,544});
+    world.reserve_temperature_region({-32,-32,608,544});
+    world.set_simulation_region(RectI64{0,0,544,480});
+    world.configure_transient_obstacles({0,0,544,480},true);
+    (void)world.tick();
+    auto settings=config();settings.world_bounds={0,0,544,480};
+    Coordinator c(world,settings);
+    const auto initial=c.metrics().terrain_tiles_checked;
+    rectangle(c,64,448,64,4,Material::RedBrick);
+    rectangle(c,64,453,64,2,Material::RedBrick);
+    rectangle(c,542,478,2,2,Material::RedBrick);
+    const auto grid=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-initial==2);
+    CHECK(grid.size()==72);
+    if (grid.size()!=72) return;
+    const std::vector<Rect> initial_cover{{0,0,64,4},{0,5,64,2}};
+    CHECK(grid[64].rectangles==initial_cover);
+    CHECK((grid[71].rectangles==std::vector<Rect>{{30,30,2,2}}));
+    const auto digest=grid[64].identity.digest;
+    const auto other=grid[71].identity.revision;
+    const auto before=c.metrics().terrain_tiles_checked;
+    const auto claim=[&](int x) {
+        return ProtectedMotionClaim{x,449,c.inspect_world(x,449),static_cast<std::uint64_t>(x),
+            0,0,0,world.stored_mutation_witness(x,449),true};
+    };
+    const std::array claims{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    const auto restored=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-before==3); // Install, verify live claims, remove.
+    CHECK(restored[64].rectangles==initial_cover && restored[64].identity.digest==digest);
+    CHECK(restored[71].identity.revision==other);
+
+    // A payload can change without any hardness or coordinate change.
+    // Revoke only its exclusion, then accept a new claim at the same site.
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    const auto revision=world.hard_surface_revision();
+    world.set_temperature(64,449,350);
+    CHECK(world.hard_surface_revision()==revision);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{0,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Stale);
+    const std::array renewed{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    world.set_temperature(127,449,351);
+    world.set_temperature(127,449,200);
+    CHECK(c.inspect_world(127,449)==renewed[1].payload);
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Stale);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    CHECK(c.snapshot(false).terrain_chunks[64].identity.digest==digest);
+}
+
+// A perforated slab crosses chunk and wake-block edges. Serial and pooled
+// preparation must agree down to the surface cells and the live World debit.
+void large_release_is_one_exact_carrier() {
+    std::uint64_t payload{},shape{};
+    for (const auto workers:{1U,3U}) {
+        WorldConfig wc;wc.worker_threads=workers;
+        World world(wc);
+        world.reserve_region({-32,-32,288,224});
+        world.reserve_temperature_region({-32,-32,288,224});
+        world.set_simulation_region(RectI64{0,0,224,160});
+        world.configure_transient_obstacles({0,0,224,160},true);
+        (void)world.tick();
+        auto settings=config();settings.world_bounds={0,0,224,160};
+        settings.limits={3,32768,32768,512};
+        Coordinator c(world,settings);
+        const auto filled=[](int x,int y) {
+            return x>=11 && x<207 && y>=19 && y<131 && !(x>=61 && x<132 && y>=34 && y<83);
+        };
+        rectangle(c,11,19,196,15);
+        rectangle(c,11,34,50,49);
+        rectangle(c,132,34,75,49);
+        rectangle(c,11,83,196,48);
+        const auto revision=world.hard_surface_revision();
+        const auto ready=await_preparation(c);
+        CHECK(ready.outcome==Outcome::Accepted);
+        if (ready.outcome!=Outcome::Accepted) return;
+        const auto* slab=c.registry().find(ready.shard);
+        const auto& geometry=slab->geometry();
+        CHECK(geometry.islands==1 && !geometry.split_pending);
+        constexpr auto count=196*112-71*49;
+        CHECK(geometry.mass.mass==count);
+        if (workers==1) {payload=slab->payload_digest();shape=geometry.shape_digest;}
+        CHECK(payload==slab->payload_digest() && shape==geometry.shape_digest);
+        CHECK(activate(c,ready.shard));
+        CHECK(world.hard_surface_revision()==revision+count);
+        for (int y=18;y<=131;++y) for (int x=10;x<=207;++x) {
+            const auto local=(y-18)*198+x-10;
+            CHECK(c.inspect_world(x,y).material==Material::Empty);
+            CHECK(slab->structural(local)==filled(x,y));
+            CHECK(slab->surface(local)==(filled(x,y) &&
+                !(filled(x-1,y) && filled(x+1,y) && filled(x,y-1) && filled(x,y+1))));
+        }
+    }
+}
+
 int main() {
+    large_release_is_one_exact_carrier();
+    terrain_claim_and_row_order();
+    several_rooms_release_only_their_unsupported_cells();
+    standing_posts_do_not_hide_a_cut();
+    an_oversize_part_comes_apart_at_its_thinnest();
+    lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();
     discovery_budget_is_resumable();
     ordinary_irregular_edits_match_independent_connectivity();

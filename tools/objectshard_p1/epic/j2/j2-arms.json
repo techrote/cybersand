@@ -1,0 +1,222 @@
+{
+ "lift_off": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 40,
+  "drive": [
+   0.0,
+   -22464.0
+  ],
+  "drive_from": 2,
+  "shared_probe": true
+ },
+ "kick_off": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 6,
+  "drive": [
+   0.0,
+   0.0
+  ],
+  "kick_cargo": 30.0,
+  "shared_probe": true
+ },
+ "wd_off": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 16,
+  "withdraw_at": 4,
+  "drive": [
+   0.0,
+   22464.0
+  ],
+  "drive_from": 4,
+  "trace_relocations": true,
+  "shared_probe": true
+ },
+ "lift_chips": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 40,
+  "drive": [
+   0.0,
+   -22464.0
+  ],
+  "drive_from": 2,
+  "inertial_chips": true,
+  "material_grip": true,
+  "shared_probe": true
+ },
+ "kick_chips": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 6,
+  "drive": [
+   0.0,
+   0.0
+  ],
+  "kick_cargo": 30.0,
+  "inertial_chips": true,
+  "material_grip": true,
+  "shared_probe": true
+ },
+ "wd_chips": {
+  "jam": 1,
+  "segments": 8,
+  "fork_index": 18,
+  "loaded": true,
+  "brick_w": 8,
+  "trace_rubble": true,
+  "chip_source": [
+   [
+    251,
+    144,
+    3,
+    3
+   ],
+   [
+    255,
+    144,
+    3,
+    3
+   ],
+   [
+    254,
+    145,
+    1,
+    1
+   ]
+  ],
+  "post_intervals": 16,
+  "withdraw_at": 4,
+  "drive": [
+   0.0,
+   22464.0
+  ],
+  "drive_from": 4,
+  "trace_relocations": true,
+  "inertial_chips": true,
+  "material_grip": true,
+  "shared_probe": true
+ }
+}

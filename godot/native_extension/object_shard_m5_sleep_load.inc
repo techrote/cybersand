@@ -19,7 +19,8 @@
 //         so a settled owner may fall asleep under its load, and Rapier applies
 //         the load again the moment anything wakes that owner.
 // Off keeps the #1051 behaviour (sleepers load nothing).
-static_assert(ObjectShardM5State::NativeBoundary::maximum_owners <= 64);
+static_assert(ObjectShardM5State::NativeBoundary::maximum_owners <=
+    cybersand::object_shard::OwnerReadback::kBodySlots + cybersand::object_shard::kMicrofragmentSlots);
 
 namespace {
 // Omitted gravity of one sleeping original_60_ballistic carrier per native
@@ -160,7 +161,7 @@ void CyberNativeCellWorld::object_shard_m5_apply_sleep_load() {
     auto* server=PhysicsServer2D::get_singleton();if(!server)return;
     const auto& boundary=object_shard_m5_->native_boundary;
     const double delta=mechanical_.interval_delta>0.0 ? mechanical_.interval_delta : 1.0/60.0;
-    std::array<bool,64> seen{};
+    std::array<bool,std::tuple_size_v<decltype(sleep_load_applied_)>> seen{};
     for(const auto& row:receipt.rows) {
         std::size_t index=boundary.owner_count;
         for(std::size_t i=0;i<boundary.owner_count;++i)if(boundary.owners[i].mask==row.mask){index=i;break;}

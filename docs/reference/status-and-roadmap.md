@@ -4,11 +4,163 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-29
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Busy Worlds · Windows candidate
+
+[Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083
+at 2e2cc89f35. This adds observation checks to the measured d27811353e
+without changing that runtime. The Windows evaluator retains Pass II, the first
+draft, the #1082 merge and the current candidate. Main and DevRig results
+are separate and identify which build ran. Compact views keep ordinary
+uploads. The default large RGBA8 Vulkan path has a direct two-image check.
+The blank ANGLE Workbench can prove both wide images empty at launch.
+Active Wave Flow columns can carry head through a full lower run.
+The existing rest tables test cold fixed surfaces against live neighbours.
+There is no new solver, quality setting, material rule, body limit, save
+field or authored seam.
+
+## Destruction at Scale · Windows candidate
+
+The [second comparison](../operations/destruction-at-scale.md) starts at
+90865a1845 and retains merged #1082. Breakable now patches shared mask words
+and terrain tiles, reuses unchanged strength routes and still rechecks active
+material under resting slabs. The Vulkan composition pass can skip empty haze
+neighbourhoods. Changes to structural connections can still rebuild the graph.
+DevRig qualification remains open. The following 28 December measurements
+and follow-ups describe the predecessor.
+
+## Materials, reactions and light draft · 28 December 2026
+
+The [guide](../operations/materials-reactions-light.md) covers new endings for fire, smoke, steam, lava and acid, eleven
+appended stocks (329 slots), eighteen finishes, placed lights with their own shadows, backdrop sheets, picture settings and
+four map variants. The Last City 5 acid cascade takes 52.6 ms a turn late in the fall, 83.0 ms on main. On a GTX
+1650 SUPER the same fall takes 106.9 ms a turn, 89.2 with simple outlines and 142.0 on main. The
+[329-slot successor](../audits/2026-12-28-reaction-source-transition.md), run receipt and published libraries match this
+source. Carried forward as separate work: reusing one light's shadow at a time, and cheaper rubble that nothing touches.
+
+## Material District draft · 27 December 2026
+
+[Draft 1079](https://github.com/techrote/cybersand/pull/1079) depends on
+One Workbench, including the Wideworld correction at `9d5657f308`.
+[Play the evaluator](../operations/material-district.md) to compare the
+[reaction changes](../operations/reaction-quality.md), edit Saltline with
+[GEN and PAINT](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline)
+and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
+Current on this branch, the desktop default is lit Vulkan Forward+.
+Compatibility remains selectable. Stockworks adds 64 gameplay materials
+and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
+keeps existing IDs. Kiln Annex adds eight thermal and repair materials,
+bringing the catalogue to 310 slots. Six [L and XL starts](../operations/material-district.md#compare-classic-l-and-xl)
+add a construction kit with five new stocks, three damage products and 27 independent
+finishes. The catalogue now has 318 slots, with ID 10 reserved. Compare a
+broken heat link with a water-cooled bay. Select a footprint and adopt
+a welder or sluice in your own map. [Parts + art](../systems/workbench-direct-art-batches.md)
+also accepts bounded proposals from the configured provider.
+The Windows and Linux libraries at 03ac349da2 are development builds.
+[Desktop verification](../operations/local-build-and-validation.md#district-windows-preview)
+distinguishes these from a qualified runtime pair. The installed manifests
+record the exact build and qualification scope. Independent play and
+adoption by main remain open. No release or Web renderer migration.
+
+## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
+
+On main through #1074, #1075 and #1076, with qualified Windows and Linux runtimes. The
+[handoff](../operations/handoff-2026-12-26.md) names the commits, the checks, the
+editable sources and what is open. The [Windows Workbench branch](../architecture/workbench-interoperability.md#from-maps-to-test-copy)
+adds unified discovery, authored pilot IDs, smaller Kettle edits, support
+inspection and two playable examples. Foreground activation, cold-open
+latency and platform qualification remain open.
+
+## Phase 12 pilot controls — 22 December 2026
+
+The local Windows [Helm strip](../architecture/workbench-interoperability.md#helm-and-toggle-hold)
+adds optional direction latching, release, PAINT and a local command trace.
+Ordinary controls remain the default. The existing production provenance
+gap for Windows and Linux is still open.
+
+## Wideworld expedition — 21 December 2026
+
+The local Windows [night post candidate](../architecture/workbench-interoperability.md#the-moon-is-overdue)
+joins Fieldwork, optional powered crossings and delivery, and editable radio
+messages in one twelve-step Workbench course. The check behind each stamp
+uses the shared session. Live progress is disposable. Production publication,
+default promotion and cross-platform qualification remain outstanding.
+
+## Continuous Workbench integration — 20 December 2026
+
+The separate [Phase 4 desktop candidate](../architecture/workbench-interoperability.md#pilot-by-instance)
+adds an opt-in installed-instance selector, Twin Scouts, Bucket exchange,
+controller hand-back protection and terrain-section preflight. The
+default Pilot catalogue and authored-start formats remain unchanged.
+
+
+**Current on the isolated desktop candidate through Wideworld (phase 12).**
+
+[Playbook and Lockflight](../architecture/workbench-interoperability.md#lockflight-and-playbook)
+combine material destruction, a floating deck, a tracked vehicle and
+aircraft on the same authored map. Shared bearing measurements now capture
+earlier segments of accepted turns. The local [pace comparison](../architecture/workbench-interoperability.md#comparing-pace-on-the-windows-evaluator)
+adds direct launches with explicit worker counts, immediate completion feedback
+and Studio directions that wrap. Its Structures successor reuses immutable
+terrain exports and repeated interior activity wakes while retaining live
+Rapier checks. Whole remains mandatory during Structures.
+The opt-in [Windows Structures worker](../architecture/workbench-interoperability.md#dedicated-structures-worker)
+overlaps native cellular and post-tick service with the last completed
+presentation. Live Rapier stays on the main thread. Sustained simultaneous
+60 Hz gameplay and rendering remain unproven.
+The [independent Workbench experiment](../architecture/workbench-interoperability.md#independent-workbench-presentation)
+extends worker service to hull sampling, tests ordinary actor handoff and
+offers optional interpolation of accepted poses. The separate Rapier owner
+is a headless prototype. Live playable integration remains on Main.
+
+The local [Wideworld Studio return loop](../architecture/workbench-interoperability.md#reopen-a-course-in-playbook)
+adds My starts to Playbook, protects an unfinished Course step and restores
+the authored controller after a ferry handoff. See that route for the
+Air Mail and layered Meridian regression commands.
+
+The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)
+separates raw solver motion from acknowledged steps, fences stale document
+adoption and recovers held sessions through the existing authored start.
+Shared Structures still requires explicit opt-in. Runtime admission is separate.
+
+
+[Signal Reach independent interest](../architecture/workbench-interoperability.md#signal-reach-independent-interest)
+is a local opt-in experiment on the same Wideworld canvas. Whole remains
+the default. Native pause and re-entry are distinct from area time debt.
+
+
+[One World and its regression ladder](../architecture/workbench-interoperability.md)
+cover the shared Structures lease, tracked roster, mixed authored starts,
+ferry, flight deck, crane, fracture and chemical cascade, ordered course
+actions and a serial regression runner. A shared mechanical session on
+a bounded single-plane canvas has different constraints from the ordinary
+worker. Equipment, scale and pacing still have documented limits. Studio adds reversible layer inspection, decorative stamps, an isolated
+playtest and separate material studies. Wideworld tests the eight-stop
+canvas with a shared camera and actor simulation region. Ridgeline tests
+off-thread generation and prepared reads on an actor-free strip. Independent
+GEN006 areas retain their existing catch-up clock. Desktop proof only.
+
+**Current local Windows candidate.** [Scene composition and cast kits](../architecture/workbench-interoperability.md#scene-composition-and-cast-kits) add a model browser, placement masks, per-instance inspection, tuning and reusable cast groups to Studio. Gameplay and authoring share one World. Test play uses a disposable copy of the authored start.
+
+The local [Drive view and Tideworks harbour](../architecture/workbench-interoperability.md#drive-and-load-transfer) combine landing, deck carriage, towing and cargo work and expose the existing Structures path in Studio.
+The [Dispatch course editor](../architecture/workbench-interoperability.md#dispatch-and-the-on-map-course-editor) adds on-map stages and physically observed Board, Carry, Tow and Lift goals in the same candidate.
+[Runs and playtest return](../architecture/workbench-interoperability.md#runs-and-returning-a-playtest) provide optional play measurements, path comparisons and stage results in the editor.
+[Desk and Find](../architecture/workbench-interoperability.md#desk-and-find) offer compact navigation, contextual control search, favourites and saved layouts in the local Windows candidate.
+[Patterns and Copperlight](../architecture/workbench-interoperability.md#patterns-and-copperlight) integrate reusable material motifs, decorative recipe review and two layered vehicle courses in that same candidate.
+[Meridian and Fieldwork](../architecture/workbench-interoperability.md#meridian-and-fieldwork) add an opt-in Windows panorama, editable material goals and reversible trials in the same Workbench.
+
+
+
+
+
+
+**Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
+
 
 Experimental M5 dense relocation now indexes planned claims and validates
 handoff destinations using bounded scratch storage. See the
@@ -93,6 +245,7 @@ Native debris uses [exact settlement shortcuts](../operations/m5-tower-continuat
 Repeated waits on the same peer skip cycle scans while retaining commit order.
 The Workshop also offers experimental [Debris sleep](../operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default).
 It starts off. Sleeping native rubble retains custody but, by default, stops transmitting weight.
+The [P1 contact trials](../operations/objectshard-p1-contact-trials.md) cover opt-in level carriage, signed kick, mirrored torque, guided withdrawal and the straight packing comparison. Ordinary coupling remains off.
 The Draft [Sleeping weight](../operations/objectshard-sleep-load-001.md) option (2026-12-17,
 OBJECTSHARD-M5-SLEEP-LOAD-TRANSMISSION-001, opt-in) restores weight and moment through a
 native omitted-gravity ledger, delivered as the awake contact impulse (Wake) or a held
@@ -1908,10 +2061,11 @@ It is an aesthetic showcase; existing physics programmes retain their own gates.
 |---|---|
 | Cellular authority and platform owners | Native World; asynchronous desktop GDScript owner, synchronous Web callbacks with optional internal pool; [threading](../architecture/simulation-tick-and-threading.md) |
 | Scheduler and storage | Sparse chunks, phased in-place jobs, explicit capacities and activity sleep; [chunk/tile model](../architecture/chunk-tile-and-buffer-model.md), [storage](../systems/world-storage-and-interest-region.md) |
+| GEN Places | Schema-5 site planner: one plan of ground, rock, water, earthworks and buildings on four editable layers, native and opt-in from the Workbench; [contract](../systems/gen-places.md). What is built is an open catalogue of modules and rules that a recipe can extend; [modules](../systems/gen-places-modules.md) |
 | Procedural generation candidates | Opt-in Strata, Flow Network and District Grammar; theme/brush/override/module recipes plus bounded scalar fields, masked context guidance and aggregate materials; copied chunk proposals and explicit fresh-chunk admission; [generation contract](../systems/procedural-world-generation.md), [field/modifier contract](../systems/procedural-generation-fields-and-modifiers.md) |
 | Materials | Bounded adapted kernels, mass-conserving native Water, discrete fallback and secondary interaction lanes; 51 MAT-002 building materials (IDs 81–131) with combustion and 42 versioned pair reactions. The [Draft/HOLD Renaissance successor](../systems/material-renaissance.md) appends 29 materials at IDs 132–160 with separately scoped qualification. [Materials](../systems/materials-and-rule-kernels.md), [building catalogue](../systems/building-material-catalogue.md), [Water](../systems/water-design.md) and the historical [MAT-002 review](../audits/2026-10-19-mat002-review-and-validation.md) retain their respective contracts and evidence. |
 | Field storage and events | Optional temperature storage and bounded explosions; no general heat/pressure/wind solver; [field roadmap](../systems/smoke-heat-pressure-roadmap.md) |
-| Bodies and character | Main-thread Rapier, 64-ID rectangular native coupling, static terrain packets, 46 articulated [physical actors](../systems/physical-actor-rigs.md), shared keyboard/demo/policy control and usables; SetP circles retain conservative square native masks; sampled and single-hull references remain available |
+| Bodies and character | Main-thread Rapier, 64-ID rectangular native coupling, static terrain packets, 47 articulated [physical actors](../systems/physical-actor-rigs.md), shared keyboard/demo/policy control and usables; SetP circles retain conservative square native masks; sampled and single-hull references remain available |
 | Human movement playground | Seven [player presets](../systems/player-control-playground.md), keyboard/gamepad sampler, acrobat chains and separate leased native Sand/Water fields; course checkpoints and focused tests are not human feel or route-completion acceptance |
 | Assisted physical free flight | Internal [4LY single-chassis family](../systems/physical-free-flight.md), strict two-output velocity profile, bounded goal-blind assistance and passive revocation; initial Trainer conformance numbers only, with normal selection and differentiated handling owned by 4LY-002 |
 | Actor control and battle experiments | Separate physical Thunderbowl v2 plus retained sampled [Thunderbowl v1](../systems/thunderbowl-control-reference.md); physical wire control does not silently inherit sampled metal/NCA/message semantics; trained policies and general actor damage remain Planned |

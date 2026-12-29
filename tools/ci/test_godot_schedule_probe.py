@@ -39,13 +39,14 @@ class ProbeTests(unittest.TestCase):
         return result
 
     def test_same_32_original_cases_and_independent_process_plan(self):
+        production = probe.runner.scheduling.MAX_CASES_PER_SHARD
         with tempfile.TemporaryDirectory() as directory:
             for capacity in (16, 32):
                 root = Path(directory) / str(capacity); root.mkdir()
                 report = self.report(root, capacity)
                 self.assertEqual(probe.validate_terminal(report, root), 32)
                 self.assertEqual(sum(len(g["results"]) for g in report["groups"]), 32 + 32 // capacity)
-                self.assertEqual(probe.runner.scheduling.MAX_CASES_PER_SHARD, 32)
+                self.assertEqual(probe.runner.scheduling.MAX_CASES_PER_SHARD, production)
 
     def test_missing_duplicate_or_modified_original_scope_rejected(self):
         for change in ("missing", "duplicate", "deadline", "flags", "display"):

@@ -13,6 +13,7 @@ from unittest.mock import patch
 import compatibility as guard
 import botanical_successor as botanical
 import botanical_optimizations
+import expansion_successor
 import mechanical_consumers
 
 
@@ -89,7 +90,8 @@ class BotanicalSourceBoundary(unittest.TestCase):
         for name in (guard.MEGAFLORA_INPUTS | {str(guard.LOCK), "native/include/cybersand/world.hpp", "native/src/world_wave.inc"}
                      | botanical_optimizations.ADDED_PATHS | mechanical_consumers.PATHS):
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((guard.ROOT / name).read_bytes())
+            # This boundary belongs to the 198-slot source; the working tree has moved on.
+            target.write_bytes((expansion_successor.predecessor_root(guard.ROOT) / name).read_bytes())
         self.route = copy.deepcopy(botanical.SUCCESSOR)
         self.patcher = patch.object(botanical, "SUCCESSOR", self.route)
         self.patcher.start(); self.addCleanup(self.patcher.stop)
@@ -183,7 +185,7 @@ class DevelopmentMechanicalReaderBoundary(unittest.TestCase):
         for name in (*mechanical_consumers.PATHS, guard.NATIVE_CAPABILITY_CONSUMER):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes((guard.ROOT / name).read_bytes())
+            path.write_bytes((expansion_successor.predecessor_root(guard.ROOT) / name).read_bytes())
         self.optimization = {
             "mission": botanical_optimizations.DEVELOPMENT_BASELINE_MISSION,
             "source_commit": "ae8c4270592be3157af1d0d78b543e71eb26a4e8",

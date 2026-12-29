@@ -107,6 +107,9 @@ func run() -> void:
 			for item: Dictionary in retained.observations: values[item.id] = item.value
 			expect(values["sand-retained"] == 384,"Non-reacting granular control lost cells")
 			expect(values["salt-final"] == 0 and values["brine-final"] == 768,"Declared Salt/Brine species quantities changed")
-			expect(values["stone-120"] == 384 and values["steam-120"] == 384,"Quench did not expose current products")
+			# A crust keeps the Water off the melt below it, and a piece with nothing under it falls as Stone rubble. Every
+			# Lava cell is one of the three.
+			expect(values["crust-120"] > 0 and values["melt-120"] > 0 and values["crust-120"]+values["melt-120"]+values["rubble-120"] == 384
+				and values["steam-120"] > 0,"Quench did not expose current products")
 	print("MICROSCENARIO_MATERIALS_LAB: %d assertions; %d failures" % [assertions,failures])
 	quit(1 if failures else 0)

@@ -422,7 +422,7 @@ func _request_capture(action: String) -> bool:
 	if bench.paint_editor.recovery_required(): return _say("Resolve the partial paint edit before construction.")
 	if bench._stream.button_pressed: return _say("Stop the powder stream before construction.")
 	_source_fence=_fence();_source_history=_history()
-	var admitted: Dictionary=bench.host.simulation_worker.material_capture_request(int(state.generation),2048*2048*2)
+	var admitted: Dictionary=bench.host.simulation_worker.material_capture_request(int(state.generation),2048*2048*3)
 	if not admitted.get("ok",false): return _say(str(admitted.get("reason","Native capture refused.")))
 	_capture_token=int(admitted.token);_capture_action=action;_started=Time.get_ticks_msec();phase="capture"
 	status="Capturing paused native materials for "+action+"…";_refresh();return true

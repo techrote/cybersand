@@ -51,7 +51,8 @@ def rows_from_json(path: Path, run_id: str, attempt: str) -> list[dict]:
         raise ValueError(f"Invalid results array: {path}")
     result = []
     for row in rows:
-        if row.get("role") != "case" or not row.get("name", "").startswith(PREFIXES):
+        # A reused row already belongs to the attempt that executed it.
+        if "reused_from_attempt" in row or row.get("role") != "case" or not row.get("name", "").startswith(PREFIXES):
             continue
         result.append({
             "run_id": identity.get("run_id") or payload.get("run_id") or run_id,
@@ -78,6 +79,8 @@ START = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z) Running (\w+),
 TIMEOUT = re.compile(r"\bTIMEOUT(?: \([a-z_]+\))? after (\d+(?:\.\d+)?)s")
 OUTCOME = re.compile(r"^(\w+) (passed|timeout|failed|skipped);")
 SKIP = re.compile(r"\bskipped\b|^\s*SKIP\b", re.IGNORECASE)
+# Same single exception as run_godot_regressions.skip_notice; this reducer stays import-free.
+CELL_RECEIPT = re.compile(r'"written":\s*\d+,\s*"skipped":\s*\d+')
 
 
 def historical_log_rows(path: Path, platform: str, run_id: str, attempt: str) -> list[dict]:
@@ -120,7 +123,7 @@ def historical_log_rows(path: Path, platform: str, run_id: str, attempt: str) ->
                 ):
                     active["status"] = "failed"
                 elif active["status"] != "failed":
-                    if SKIP.search(message):
+                    if SKIP.search(CELL_RECEIPT.sub("", message)):
                         active["status"] = "skipped"
                     elif active["status"] == "unknown" and outcome and outcome.group(1) == active["test"] and outcome.group(2) == "passed":
                         active["status"] = "passed"

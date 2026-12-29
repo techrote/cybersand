@@ -83,13 +83,13 @@ func run() -> void:
 	# that exact sample as a catalogue-transition control and add today's refusal.
 	case("admitted FuelGas outside seed component", Vector2i(2, 2), Vector2i.ZERO,
 		Vector2i(64, 64), special, Vector2i(512, 512))
-	for invalid_id: int in [198,255,256,65536,2147483647,-2147483648]:
+	for invalid_id: int in [235,255,256,65536,2147483647,-2147483648]:
 		special[4095] = invalid_id
 		case("out of range material %d" % invalid_id, Vector2i(2, 2), Vector2i.ZERO,
 			Vector2i(64, 64), special, Vector2i(512, 512))
 	# Check each admitted native identity independently of the script/native
 	# differential comparison, including Empty and every new botanical tissue.
-	for material_id: int in range(198):
+	for material_id: int in range(235):
 		if material_id == 10: continue
 		var isolated := grid(3,3,2 if material_id == 1 else 1)
 		isolated[4] = material_id
@@ -102,7 +102,7 @@ func run() -> void:
 		case("catalogue %d" % material_id,Vector2i.ONE,Vector2i.ZERO,
 			Vector2i(3,3),isolated,Vector2i(512,512),1)
 	var large_sample := grid(3,3,1)
-	large_sample[4] = 197
+	large_sample[4] = 234
 	for canvas: Vector2i in [Vector2i(2048,2048),Vector2i(4096,2048),
 		Vector2i(8192,1024),Vector2i(1024,8192)]:
 		case("admitted canvas %s" % canvas,canvas-Vector2i(2,2),

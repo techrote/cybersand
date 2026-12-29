@@ -80,10 +80,10 @@ void cold_countdown_survives_sleep() {
 }
 
 void unchanged_heat_and_rest() {
-    for (auto heat : {Material::MoltenGlass,Material::Lava})
+    for (auto heat : {Material::Lava})
         for (auto initial : {std::uint16_t{0},std::uint16_t{7},std::uint16_t{180}}) {
             World w(config()); room(w,8,8,2); molten(w,8,8,initial);
-            if (heat==Material::MoltenGlass) molten(w,9,8,180); else w.set(9,8,heat);
+            w.set(9,8,heat);
             ticks(w,32);
             require(w.stored_material(8,8)==Material::MoltenGlass && w.stored_state_a(8,8)==180,
                 "visible heat must retain the existing 180 reset law");
@@ -92,6 +92,14 @@ void unchanged_heat_and_rest() {
             w.set(9,8,Material::Wall); ticks(w,728);
             require(w.stored_material(8,8)==Material::Glass,"removing heat failed to restart cooling");
         }
+    // Melt no longer keeps melt hot: an unheated pool sets from its skin inwards, while
+    // Lava still holds melt it reaches through other melt, until the Lava goes.
+    World pool(config()); room(pool,8,8,2); molten(pool,8,8,180); molten(pool,9,8,180); ticks(pool,728);
+    require(pool.stored_material(8,8)==Material::Glass && pool.stored_material(9,8)==Material::Glass,"unheated pair never set");
+    World held(config()); room(held,8,8,3); molten(held,8,8,180); molten(held,9,8,180); held.set(10,8,Material::Lava); ticks(held,1600);
+    require(held.stored_material(8,8)==Material::MoltenGlass && held.stored_state_a(8,8)==180,"Lava stopped heating through melt");
+    held.set(10,8,Material::Wall); ticks(held,1000);
+    require(held.stored_material(8,8)==Material::Glass && held.stored_material(9,8)==Material::Glass,"melt outlived its heat source");
     for (auto temp : {std::int16_t{-300},std::int16_t{20000}}) {
         World w(config()); room(w,8,8); molten(w,8,8,4); w.set_temperature(8,8,temp); ticks(w,20);
         require(w.stored_material(8,8)==Material::Glass,"stored temperature changed thermal law");

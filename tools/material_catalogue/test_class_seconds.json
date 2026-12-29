@@ -1,0 +1,22 @@
+{
+ "note": "Seconds per test class from a complete Linux run with six processes. Balance only; never a limit.",
+ "seconds": {
+  "test_botanical_optimizations.OptimizationCustody": 19,
+  "test_botanical_successor.BotanicalSourceBoundary": 14,
+  "test_catalogue_successor.CatalogueSuccessorGuards": 5,
+  "test_compatibility.CompatibilityGuards": 7,
+  "test_compatibility.ReviewedTransitionGuards": 8,
+  "test_compiler.CatalogueTests": 6,
+  "test_expansion_successor.SourceBoundary": 8,
+  "test_lab.LabTests": 124,
+  "test_laboratory_successor.LaboratorySuccessorGuards": 9,
+  "test_megaflora_successor.MegafloraSuccessorGuards": 15,
+  "test_native_capability_guard.NativeCapabilityGuardTests": 5,
+  "test_native_parity_schema.CompiledNativeSchemaTests": 22,
+  "test_process_owner.ProcessOwnerTests": 6,
+  "test_reaction_effects.NativeReactionEffectsTests": 195,
+  "test_reaction_effects.ReactionEffectsValidationTests": 11,
+  "test_world_candidate.NativeWorldCandidateTests": 206,
+  "test_world_case.WorldCaseTests": 28
+ }
+}

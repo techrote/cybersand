@@ -98,6 +98,7 @@ func request_save(path: String) -> bool:
 	if owner == null or owner.wb == null: return false
 	var wb: Control = owner.wb
 	if wb.busy() or owner.pending(): return _fail("Finish the current owner transaction before saving.")
+	if not wb.host.simulation_worker.workbench_scope_whole(): return _fail("Apply Whole canvas in Details before a live voyage save.")
 	if owner._first_boat() <= 0: return _fail("Select a Pixelboats vessel before saving a voyage.")
 	var applied_wave: Dictionary = wb.host.tower_context.get("wave_flow",{})
 	if bool(applied_wave.get("enabled",false)) and int(applied_wave.get("hybrid",{}).get("enabled",0))==1:

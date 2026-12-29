@@ -179,6 +179,7 @@ with validation in [`Generator::compile`](../../native/src/world_generation.cpp)
 The workbench offers narrower slider ranges for some controls while its JSON
 editor accepts the validated native range. No general World configuration,
 residency or replay serialization follows from saving a generation recipe.
+The `places` object of a schema-5 recipe is listed in [GEN Places](../systems/gen-places.md#how-does-it-combine-with-the-rest-of-gen). Its `catalogue` document is described in [GEN Places modules](../systems/gen-places-modules.md).
 
 GEN-002 optionally adds up to 64 fields, 32 aggregates and 64 modifiers. The scalar
 graph caps depth at 16 and declared operations at 4096 per sample. Aggregates
@@ -845,7 +846,7 @@ selected program's `absent_families`, including retained31↔30 publications.
 The separate `baseline010-compact` policy keeps that same exact-domain mapping
 and ownership proof. Only selected program30 uses the source-sealed `compact-v1`
 construction. Its actual generated SHA-256 is
-`ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3`;
+`75142bf938c29315169fa4a82488b137b82cd5ec8d164f55f48471ad12289ce7`;
 readback adds `program_construction` and `program_sha256` for that construction.
 Unknown construction metadata, source changes or unsupported masks refuse.
 The canonical shader, program7 and all earlier constructors remain unchanged.
@@ -984,7 +985,7 @@ for field bounds, material-response ownership and traversal semantics.
 
 ## Exploratory actor selection
 
-**Current desktop:** F5 exposes all 46 articulated Rapier rigs, 29 sampled rigs,
+**Current desktop:** F5 exposes all 47 articulated Rapier rigs, 29 sampled rigs,
 the sampled baseline and the two retained single-body hull trials in the ordinary
 sandbox and five authored exploratory maps. Physical sessions admit at most eight
 actors and 64 parts, with up to eight rigs in a set comparison. Sampled session

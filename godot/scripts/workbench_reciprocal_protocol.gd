@@ -20,18 +20,22 @@ const PARAMETERS := ["variation","irregularity","clutter","destruction","branchi
 # The suffix is Makefile.reciprocal's hash of its complete C++/header inputs.
 # A changed definition requires a separately qualified bridge; source labels or
 # a successful child exit do not authorize a different Gentek or larger budget.
-const NATIVE_DEFINITION := "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840"
+const NATIVE_DEFINITION := "958544e9fd9d2afebe41e88f208fa7354af1e1cd1e726e32260334c943194f30"
 # Saved evidence admits only the exact definition/schema pairs emitted by
 # these reviewed serializers. It never authorizes current transport or Apply.
 const SAVED_SWARM004_DEFINITION := "57ff699bf5c9833a2a5e2198ff2ef0b07cfd051069013776e6427f1e9d6694ec"
 const HISTORICAL_DEFINITION_SCHEMAS := {
+	"000d39ee6603614358c474718edec9dcbad05d9d26e3a3618dfd5b4394eaab52":[5,6],
+	"837b043a150214272969696ffa68ec3352388838da62a762bf047a4aaa3d337b":[5,6],
+	"0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189":[5,6],
 	"06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf":[5,6],
 	SAVED_SWARM004_DEFINITION:[5],
 	"12a4816dab749a9c872a4d531836db8ec6a170aab31576d70086efa80eeb3b6b":[5],
 	"fe62e15412459c22c6f81e479fa1ff2917d7359d747581c9891b83fbf2f75618":[5],
 	"217bfa716e61198f5b3849f2ae14c30e85bc9f623fc1d05438c59df2296ce7f7":[5],
 	"afbae85af2c44f1e539a154fbee622a3ee7533a6caab9ad1f9c5190a8e5803e4":[5,6],
-	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0":[5,6]}
+	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0":[5,6],
+	"d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840":[5,6]}
 const NATIVE_IDENTITIES := {
 	"frame":{"gentek":"FRAMEWEAVER","version":0,"fixture":"workbench_territory",
 		"definition":"frameweaver.frontier-growth-v0."+NATIVE_DEFINITION},
@@ -225,7 +229,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 	if size.x < 1 or size.y < 1 or size.x > MAX_WIDTH or size.y > MAX_HEIGHT \
 		or not Rect2i(Vector2i.ZERO,extent).encloses(Rect2i(origin,size)):
 		return fail("Activation territory must fit the native canvas within 256×128 cells.")
-	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*2:
+	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*3:
 		return fail("Native source capture has incomplete material cells.")
 	if request.profile not in PROFILES or not integer(request.seed,0,2147483647) \
 		or not integer(request.rounds,0,4) or not integer(request.shared_extent,0,13) \
@@ -273,7 +277,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 		for x: int in size.x:
 			var at := y*size.x+x
 			var world := origin+Vector2i(x,y)
-			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*2)
+			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*3)
 			if not material(id): return fail("Source contains an unsupported native material ID.")
 			context[at] = id
 			protected[at] = 1 if request.protected.has(world) else 0

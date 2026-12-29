@@ -8,6 +8,8 @@ const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
 const MaterialAircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
 const AircraftCatalogue = preload("res://scripts/pixelflyers/catalogue.gd")
+const TrackedRig = preload("res://scripts/pixeltanks/workbench_tracked_rig.gd")
+const TrackEnvironment = preload("res://scripts/pixeltanks/workbench_track_environment.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
 # Delayed wrenches remain usable during smooth COM motion, but large loading
@@ -40,6 +42,13 @@ var _last_snapshot: int = -1
 var last_application: Dictionary = {}
 var _hydro_rigs: Array = []
 var _hydromechanical_observations: Array[Dictionary] = []
+var _track_sections := PackedInt32Array()
+var _track_frames: Dictionary = {}
+var _track_queries: Dictionary = {}
+var _track_step: int = -1
+var _track_generation: int = -1
+var _track_tick: int = -1
+var _track_revision: int = -1
 var production_owned_requested: bool = false
 var _configuring_instances: bool = false
 
@@ -55,7 +64,53 @@ func production_owner_active() -> bool:
 	return production_owned_requested and is_initialized()
 
 
+# Retain the original body and sample identities during a paused handoff.
+# The native material participant becomes the sole stepper and terrain owner.
+var _shared_space: bool = false
+var _shared_step: int = 0
+var _shared_generation: int = 0
+
+func transfer_identity() -> Dictionary:
+	if not _on_owner_thread() or _stepping or not _initialized or _shared_space \
+			or not _space.is_valid() or _lease_space_id != _space.get_id() or not _live_members() \
+			or _members.is_empty() or _members.size() != _body_rids.size() or not _terrain_unreleased.is_empty() \
+			or pending_hard_surface_chunks() != 0 or not _hard_surface_install_failure.is_empty() \
+			or int(Engine.get_main_loop().get_meta(LEASES_META,{}).get(_lease_space_id,-1)) != _generation:
+		return {}
+	return {"session":_session,"epoch":_epoch,"members":_members.size(),"serial":_serial,
+		"space":_space.get_id(),"proxies":_geometry.size()/4}
+
+func transfer_to_structures(identity: Dictionary) -> bool:
+	if identity.is_empty() or transfer_identity()!=identity: return false
+	_destroy_hard_surface_collider()
+	if not _terrain_unreleased.is_empty(): return false
+	_release_space_lease_if_retired()
+	_shared_space = true
+	_clear_track_observations()
+	return true
+
+func observe_shared_step(owner: RefCounted, final: bool = true) -> bool:
+	if not _on_owner_thread() or not _initialized or not _shared_space or _stepping or not _live_members() \
+			or owner._space != _space or owner._lease_space_id != _space.get_id() \
+			or owner.manual_step_count()!=_shared_step+1 \
+			or int(Engine.get_main_loop().get_meta(LEASES_META,{}).get(_space.get_id(),-1)) != owner.generation() \
+			or (_shared_generation!=0 and owner.generation()!=_shared_generation): return false
+	_shared_generation = owner.generation()
+	_shared_step += 1
+	if final: _manual_step_count += 1
+	refresh_all_states()
+	return true
+
+func can_advance() -> Dictionary:
+	if _shared_space: return {"accepted":false,"reason":"material_owner_active"}
+	return super.can_advance()
+
+func step_compatibility() -> Dictionary:
+	if _shared_space: return {"accepted":false,"reason":"material_owner_active"}
+	return super.step_compatibility()
+
 func step() -> void:
+	if _shared_space: return
 	if production_owned_requested:
 		super.step()
 	else:
@@ -83,6 +138,7 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 	var members: Array[Dictionary] = []
 	var rects: Array = []
 	var hydro_rigs: Array = []
+	var track_sections := PackedInt32Array()
 	var geometry := PackedFloat64Array()
 	var actor_offsets := PackedInt32Array()
 	var actor_counts := PackedInt32Array()
@@ -154,6 +210,27 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 			if not is_instance_valid(rig) or rig.is_queued_for_deletion(): return ERR_INVALID_DATA
 			var physical_definition: Dictionary = authored if authored is Dictionary else {}
 			var hydro: Variant = AircraftCatalogue.record(str(physical_definition.get("id",""))).get("hydromechanics",null) if material_geometry else options.get("hydromechanics",physical_definition.get("hydromechanics",null))
+			if rig is TrackedRig:
+				# Only real drive sections can request a terrain observation.
+				# Equipment and the original sampled Scout keep their own guards.
+				var spec: Dictionary = physical_definition.vehicle
+				var virtual_section: bool = spec.track_architecture == "raycast_virtual" and part < int(spec.section_count)
+				if virtual_section:
+					if track_sections.size() >= TrackEnvironment.MAX_SECTIONS: return ERR_OUT_OF_MEMORY
+					track_sections.append(body_index)
+				elif physical_definition.has("tracked_equipment"):
+					match str(physical_definition.parts[part].id):
+						"bucket": members[-1]["tracked_bucket"] = true
+						"blade": members[-1]["tracked_blade"] = true
+						"left_foot", "right_foot": members[-1]["tracked_foot"] = true
+				# Like PixelTanks' dedicated bridge, bind the authored propulsor
+				# to the chassis alone. Vehicle profile owns this declaration.
+				hydro = spec.get("hydromechanics") if virtual_section and part == 0 else null
+				if hydro != null:
+					var mount: Variant = physical_definition.get("propulsor_mount")
+					if not hydro is Dictionary or hydro.size() != 3 or not mount is Vector2 \
+							or not mount.is_finite() or absf(mount.x) > 128.0 or absf(mount.y) > 128.0:
+						return ERR_INVALID_DATA
 			if hydro != null:
 				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
 				members[-1]["hydromechanics"] = hydro.duplicate(true)
@@ -185,6 +262,7 @@ func _prepare_instance_roster(definitions: Array, rigs: Array, epoch: int) -> Er
 	_members = members
 	_rects = rects
 	_hydro_rigs = hydro_rigs
+	_track_sections = track_sections
 	_geometry = geometry
 	_actor_body_offsets = actor_offsets
 	_actor_body_counts = actor_counts
@@ -271,7 +349,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		# history. Never alter the authoritative PhysicsServer pose or momentum.
 		var pose:=Transform2D(actual_pose.get_rotation(),actual_pose.origin)
 		display_poses.append(pose)
-		var changing_mass: bool = bool(_members[slot].get("dynamic_mass",false)) or bool(_members[slot].get("material_geometry",false))
+		var changing_mass: bool = bool(_members[slot].get("dynamic_mass",false)) or bool(_members[slot].get("material_geometry",false)) or _members[slot].has("tracked_bucket")
 		var local_com: Vector2 = _bodies[slot].center_of_mass if changing_mass and _bodies[slot].center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
 		var com: Vector2 = pose * local_com
 		# Frozen provisional bodies have zero inverse mass. Read the authored
@@ -311,7 +389,9 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 			proxy_id += 1
 	_serial = serial
 	_history[serial % _history.size()] = {"serial":serial, "bodies":history, "step":manual_step_count()}
-	return {"session":_session, "epoch":_epoch, "states":states, "geometry":geometry, "bodies":bodies, "display_poses":display_poses}
+	var packet := {"session":_session, "epoch":_epoch, "states":states, "geometry":geometry, "bodies":bodies, "display_poses":display_poses}
+	if not _track_sections.is_empty(): packet["track_sections"] = _track_sections.duplicate()
+	return packet
 
 
 # Copied sample geometry for comparing a published result with the actual
@@ -328,6 +408,7 @@ func display_pose(slot: int, frame: Dictionary) -> Transform2D:
 
 
 func retire_provisional_samples() -> void:
+	_clear_track_observations()
 	for slot: int in range(_history.size()): _history[slot] = {}
 
 
@@ -351,7 +432,13 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0: return _refuse("retired")
 	if not _live_members(): return _refuse("retired_body")
 	if packet.get("epoch") != _epoch or packet.get("session") != _session or packet.get("response") != _response: return _refuse("owner_or_response")
-	if not packet.get("valid",false): return _refuse("native_refusal")
+	if not _track_sections.is_empty() and snapshot_serial > _last_snapshot:
+		_clear_track_observations()
+
+	if not packet.get("valid",false):
+		if not _track_sections.is_empty() and packet.get("reason","") == "tracked_surface_unavailable":
+			return _refuse("tracked_surface_unavailable")
+		return _refuse("native_refusal")
 	if snapshot_serial <= _last_snapshot: return _refuse("duplicate_snapshot")
 	var rows: Variant = packet.get("rows")
 	if not rows is Array or rows.size() != _members.size(): return _refuse("layout")
@@ -412,7 +499,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if sample.com != row.com or sample.gravity != row.get("gravity") or sample.external_drive != row.get("external_drive") or not is_equal_approx(sample.mass, float(row.get("mass",-1))) or not is_equal_approx(sample.inertia,float(row.get("inertia",-1))): return _refuse("sample_properties")
 		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
 		if direct == null: return _refuse("retired")
-		var dynamic_mass: bool = bool(member.get("dynamic_mass",false)) or bool(member.get("material_geometry",false))
+		var dynamic_mass: bool = bool(member.get("dynamic_mass",false)) or bool(member.get("material_geometry",false)) or member.has("tracked_bucket")
 		var current_mass: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_MASS))
 		var current_inertia: float = float(PhysicsServer2D.body_get_param(_body_rids[slot], PhysicsServer2D.BODY_PARAM_INERTIA))
 		if (PhysicsServer2D.body_get_mode(_body_rids[slot]) != sample.mode
@@ -457,8 +544,18 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
+	# Shared Structures has only one publication frontier. No peer may
+	# spend a wrench or accept a flood receipt on a refused shared turn.
+	if _shared_space:
+		for action: Dictionary in actions:
+			if action.has("refusal"):
+				last_application.bodies = actions
+				return _refuse("body %s: %s" % [action.id,action.refusal])
+
 	_last_snapshot = snapshot_serial
 	_last_results_applied = 0
+	var surfaces: Variant = packet.get("track_surfaces")
+	if surfaces is Dictionary and not _track_sections.is_empty(): _track_step = manual_step_count()
 	# Owned Water changes independently of whether an old force is still safe.
 	# Delivery is staged until the whole packet validates, and revision-deduped
 	# by the rig. Never lose mass accounting behind a wrench freshness guard.
@@ -471,14 +568,53 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var slot: int = action.id - 1
 		_accepted_samples[slot] = action.sample
 		_apply(slot, action)
+		if _track_step >= 0 and _track_sections.has(slot):
+			var record: Dictionary = _history[int(action.sample) % _history.size()]
+			var frame: Variant = surfaces.get(slot)
+			if TrackEnvironment.matches(frame,_members[slot],record.bodies[slot].pose,packet,action.sample) \
+					and (_track_generation < 0 or frame.world_generation == _track_generation) \
+					and frame.tick >= _track_tick and frame.revision >= _track_revision:
+				_track_frames[slot] = frame
+				_track_generation = frame.world_generation
+				_track_tick = frame.tick
+				_track_revision = frame.revision
 		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
 			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics,int(_members[slot].part_index))
+			if _hydro_rigs[slot] is TrackedRig:
+				var receipt: Dictionary = action.hydromechanics.duplicate()
+				receipt.merge({"sample":action.sample,"session":_session,"accepted":true},true)
+				_hydro_rigs[slot].water_drive(receipt)
 		_hydromechanical_observations[slot] = {"sample":action.sample,"snapshot":snapshot_serial,
 			"age":action.age,"response_scale":float(action.dynamic_properties_scale)/(1.0+float(action.age)*0.25),
 			"fixed_delta":fixed_delta(),"native":action.hydromechanics.duplicate(true)} if not action.hydromechanics.is_empty() else {}
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
+
+
+func _clear_track_observations() -> void:
+	_track_frames.clear()
+	_track_queries.clear()
+	_track_step = -1
+
+
+func track_probe(from: Vector2, to: Vector2, actor_slot: int) -> Dictionary:
+	if not _on_owner_thread() or not _initialized or _track_step != manual_step_count(): return {}
+	var start := actor_body_index(actor_slot)
+	if start < 0 or not _track_frames.has(start): return {}
+	# A Centipede borrows the same callable for the two independent
+	# suspension sections. Both rows must belong to the same accepted pose.
+	var paired: bool = actor_body_count(actor_slot) > 1 and _track_sections.has(start + 1)
+	if paired and not _track_frames.has(start + 1): return {}
+	var calls := int(_track_queries.get(actor_slot,0))
+	if calls >= TrackEnvironment.RAYS_PER_SECTION * (2 if paired else 1): return {}
+	_track_queries[actor_slot] = calls + 1
+	var frame: Dictionary = _track_frames[start]
+	if paired:
+		var rear: Dictionary = _track_frames[start + 1]
+		if rear.sample != frame.sample or rear.tick != frame.tick or rear.revision != frame.revision: return {}
+		if from.distance_squared_to(rear.pose.origin) < from.distance_squared_to(frame.pose.origin): frame = rear
+	return TrackEnvironment.probe(frame,from,to)
 
 
 func _valid_flood_receipt(value: Variant) -> bool:
@@ -520,11 +656,26 @@ func _apply(slot: int, action: Dictionary) -> void:
 		_last_results_applied += 1
 
 
+func shutdown_compatibility() -> void:
+	if not _shared_space: super.shutdown_compatibility()
+
 func shutdown() -> void:
+	if not _on_owner_thread(): return
+	if _shared_space:
+		# The owner alone may reactivate the space on shutdown.
+		_initialized = false
+		_shared_space = false
+		_shared_step = 0
+		_shared_generation = 0
 	_session = 0
 	_history.clear()
 	_members.clear()
 	_hydro_rigs.clear()
+	_track_sections.clear()
+	_clear_track_observations()
+	_track_generation = -1
+	_track_tick = -1
+	_track_revision = -1
 	_hydromechanical_observations.clear()
 	_rects.clear()
 	_geometry.clear()

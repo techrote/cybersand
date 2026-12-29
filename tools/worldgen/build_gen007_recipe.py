@@ -172,7 +172,7 @@ exhibits = [
  ('brine-retort',23,3,24,'Salt + falling Water → Brine'),
  ('snow-lens',105,6,3,'Packed Snow + Fire → meltwater'),
  ('clay-kiln',103,8,48,'Raw Clay + falling Lava → Terracotta Tile'),
- ('geothermal-well',8,3,13,'Lava + falling Water → Stone'),
+ ('geothermal-well',8,3,318,'Lava + falling Water → Lava Crust'),
 ]
 for name, substrate, feed, product, title in exhibits:
     # The paired vessels occupy the inter-gallery gap, outside the variable

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-29
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -28,6 +28,23 @@ historical implementation evidence; the [Astra takeover record](../audits/2026-1
 and PR #631 ledger own resulting-source qualification. The
 [original evidence](../audits/2026-11-15-wave-mt-001-wave-flow.md) is historical:
 its timings and platform results do not qualify a later #618 candidate.
+
+## How does a live pool avoid a second vertical solve at depth?
+
+The gather in [world_wave.inc](../../native/src/world_wave.inc) proves
+a continuous full Water run ending at a supported bottom on this pass.
+The upper `active_rows + 1` full rows stay in the ordinary law. At least
+16 more must remain before using the shorter path. No mass can enter
+the full bottom. Propagate each row’s exact capped head, full flag,
+saturation and wet state, including across chunks. Lateral transfers
+still evaluate actual faces. Overfill that exhausts the band retries the
+whole column. No row is certified across turns by this proof.
+
+A partial strip, body in the column, full-solve reference, Hybrid or
+bulk pressure pocket uses the existing path. There is no saved state
+or additional public control. See the
+[protected source transition](../audits/2026-12-29-active-water-source-transition.md)
+and the [live breach evidence](../operations/destruction-at-scale.md).
 
 ## What it is, in one paragraph
 
@@ -459,6 +476,19 @@ timing, participant counts and allocation capacities are excluded. This Wave
 identity also excludes the redundant Empty/zero-derived cache: its certificate
 can only replace reads/writes of values already determined by hashed actual
 cells, head and meta. Original clean/dry/sleep/flux state remains hashed exactly.
+The exact-rest certificate is excluded for the same reason. After two solves
+that changed no cell and left every flux at zero, a chunk column between
+equally still columns is not solved again until it is woken, a body enters
+or leaves it, the settling rule changes, or its solved neighbourhood, selected
+bounds or body mask change. A neighbour left out as dry air counts as still,
+except below, where it decides what is a floor. Its sleep counter and
+the round still advance, so the hash matches a World that solved everything.
+Gas pockets, a wake peak of zero, the hybrid without spill, and chunks too small
+for its drain slot keep the full solve. `rest equals the full solve` in
+`test_wave_flow.cpp` runs both side by side through edits, bodies, regions and
+settings. `set_wave_full_solve` is the comparison's switch. Compile `world.cpp`
+with `CYBERSAND_WAVE_VERIFY_REST` to solve rested columns anyway and terminate
+if one changes.
 Hash version alone does not establish persistence support; the cumulative
 CYPS6 route below has its own validation. The Wave identity deliberately binds
 resident solver chunks; legacy complete hashes keep
@@ -557,7 +587,7 @@ the World is quarantined as failed, rather than wrapping the value.
 | Other materials | Sand keeps its sinking law. Water wakes other materials where it arrives or leaves. Oil can exchange with Water directly above it. |
 | Body masks | Solid to Water; Water under a mask is frozen, as today |
 | Body contacts | Recorded when Water rests on a body or leans on its side, through the existing `record_transient_contact` |
-| Water's own per-cell kernel | Bulk Wave owns Water motion. Oil schedules the vertical Water–Oil density exchange. Water-initiated pair chemistry and other Water-initiated density exchanges remain unsupported. Nonzero coherence is explicitly refused. |
+| Water's own per-cell kernel | Bulk Wave owns Water motion. Oil schedules the vertical Water–Oil density exchange. Nine passive solids offer their authored Water rule from their own side; other Water-initiated chemistry and density exchanges remain unsupported. Nonzero coherence is explicitly refused. |
 | Floating rigid bodies | Wave supplies no upward body force. |
 
 ### Oil floating on Wave Water
@@ -597,10 +627,12 @@ Workbench can keep reading spray and stepping the World after this reaction.
   Without spill, a tall exposed face can stand almost vertical for thousands of
   ticks (the "waterwall").
 - **Water-owned material interactions are limited.** Sand can sink and active
-  non-Water kernels can initiate their established reactions. Parked Water does
-  not initiate erosion, corrosion or dissolution of passive hard materials;
-  the BareIron regression records this intentional limit. It must not be
-  advertised as complete material-interaction parity.
+  non-Water kernels can initiate their established reactions. Chalk, adobe, raw
+  clay, rock salt, gypsum, quicklime, rammed earth, bare iron and sugar glass offer
+  their Water rule themselves, only for Water, from the ordinary scheduler. The
+  result does not depend on worker count, and Water that only wets a solid keeps
+  its mass and is no quantity event. See the
+  [reaction quality pass](../operations/reaction-quality.md).
 - **General application replay and coherent emission remain unavailable.**
   The admitted native CYPS6 checkpoint retains running Wave state; ordinary
   authored reconstruction still starts fresh flux and is a different operation.
@@ -858,6 +890,15 @@ caps that remove the teeth also starve communicating vessels and are left off;
 falling Water's sideways transport is diffusive (donor-cell), so a nappe spreads
 into spray rather than staying a sharp sheet. Trapped gas is not part of this
 candidate. See the evidence record.
+
+## Row windows in the column pass (24 December 2026)
+
+The column pass now walks only the rows around liquid in each chunk column and
+refreshes the rest in one pass. Results are unchanged: a randomized differential
+(`native/tests/test_wave_windows.cpp`) and the flow, column, mask, hybrid, spill and
+body-boundary suites print the same rows before and after. Wave Flow Water can also
+borrow [head flow](quick-liquids.md) to find its level about seven times sooner; that
+is off unless a scene asks for it.
 
 ## Cumulative 010A launch fidelity (12 December 2026)
 

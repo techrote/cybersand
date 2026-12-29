@@ -47,12 +47,13 @@ enum MaterialClass : std::uint8_t {
 
 // A set of materials: explicit members plus whole classes.
 struct MaterialSet {
-    std::array<std::uint64_t, 4> bits{};  // 256 material ids
+    std::array<std::uint64_t, kMaterialCapacity / 64> bits{};
     std::uint8_t classes = 0U;
     constexpr bool operator==(const MaterialSet&) const = default;
 
     constexpr MaterialSet& add(Material m) noexcept {
         const auto id = static_cast<unsigned>(m);
+        if (id >= kMaterialCapacity) return *this;
         bits[id >> 6U] |= std::uint64_t{1} << (id & 63U);
         return *this;
     }
@@ -61,7 +62,8 @@ struct MaterialSet {
         return *this;
     }
     [[nodiscard]] constexpr bool empty() const noexcept {
-        return classes == 0U && bits[0] == 0U && bits[1] == 0U && bits[2] == 0U && bits[3] == 0U;
+        for (const auto word : bits) if (word != 0U) return false;
+        return classes == 0U;
     }
 };
 

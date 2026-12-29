@@ -76,7 +76,7 @@ uniform sampler2D current_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D previous_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D material_lut : source_color, filter_nearest, repeat_disable;
 uniform sampler2D material_program_lut : filter_nearest, repeat_disable;
-uniform vec2 material_lut_size = vec2(64.0, 256.0);
+uniform vec2 material_lut_size = vec2(64.0, 512.0);
 uniform float condition_projection_enabled = 0.0;
 // 0 preserves the reference stable dither, 1 selects fixed four-level
 // coverage, and 2 adds deterministic local interface orientation.
@@ -208,11 +208,17 @@ vec2 corrosion_field(vec2 pixel, float up_bias) {
 	return vec2(coverage, deep);
 }
 
+// Normalised R and B encode the two ID bytes. RG8 and R8 have a zero
+// blue channel. No indirection or extra texture read for either width.
+vec2 unpack_material(vec4 cell) {
+	return vec2(cell.r + cell.b * 256.0,cell.g);
+}
+
 vec2 reference_current_cell(vec2 world_uv) {
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
-	if (palette_side_write_enabled) return textureLod(palette_cache_texture, world_uv, 0.0).rg;
+	if (palette_side_write_enabled) return unpack_material(textureLod(palette_cache_texture, world_uv, 0.0));
 #endif
-	return textureLod(current_world_texture, world_uv, 0.0).rg;
+	return unpack_material(textureLod(current_world_texture, world_uv, 0.0));
 }
 
 int reference_current_material_id(vec2 pixel) {
@@ -226,8 +232,8 @@ int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	// Relief reads the same snapshot as the material being shaded, so the old
 	// side of a crossfade keeps its own neighbourhood. Same four reads.
 	float stored = previous_snapshot
-		? textureLod(previous_world_texture, world_uv, 0.0).r
-		: textureLod(current_world_texture, world_uv, 0.0).r;
+		? unpack_material(textureLod(previous_world_texture, world_uv, 0.0)).r
+		: unpack_material(textureLod(current_world_texture, world_uv, 0.0)).r;
 	return int(floor(stored * 255.0 + 0.5));
 }
 
@@ -340,7 +346,7 @@ bool is_water_like(int id) {
 
 bool is_fuel(int id) {
 	return id == 7 || id == 11 || id == 16 || id == 27 || id == 46 || id == 47 || id == 26
-		|| (id >= 81 && id <= 97);
+		|| (id >= 81 && id <= 97) || id == 243;
 }
 
 // Volume, edge and contact shading from the shared neighbour IDs plus, for
@@ -485,16 +491,29 @@ BuildGeometry default_build_geometry(vec2 pixel) {
 	return g;
 }
 
-vec4 apply_burn(vec4 colour, vec2 pixel, float condition) {
-	if (condition <= 0.02) return colour;
+// condition is the native burn countdown, so a cell starts at its fuel's full span
+// and falls to zero: a bright front when it catches, then ember cracks in char.
+// Spans mirror fuel_profile().burn in material_lifecycle.hpp.
+float fuel_burn_span(int id) {
+	if (id == 243) return 240.0;
+	if (id == 47 || id == 86 || id == 89 || (id >= 92 && id <= 94)) return 72.0;
+	if (id == 90 || id == 91 || id == 97) return 120.0;
+	if ((id >= 83 && id <= 85) || id == 95 || id == 96 || id == 136) return 240.0;
+	return 200.0;
+}
+
+vec4 apply_burn(vec4 colour, int id, vec2 pixel, float condition) {
+	if (condition <= 0.002) return colour;
 	float t = presentation_time();
+	float spent = 1.0 - clamp(condition * 255.0 / fuel_burn_span(id), 0.0, 1.0);
 	float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-	float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
+	float cracks = 1.0 - smoothstep(0.02, 0.11, vein);
 	float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-	float burn = smoothstep(0.02, 0.6, condition);
+	float front = 1.0 - smoothstep(0.08, 0.42, spent);
+	float charred = smoothstep(0.05, 0.55, spent);
 	vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-	colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-	colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
+	colour.rgb = mix(colour.rgb, char_colour, 0.30 + charred * 0.58);
+	colour.rgb = mix(colour.rgb, heat_ramp(0.34 + pulse * 0.50), max(cracks * pulse * (1.0 - spent * 0.55), front * (0.45 + 0.35 * pulse)));
 	return colour;
 }
 
@@ -1359,7 +1378,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	}
 	// End exact id bucket dispatch.
 #endif
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, id, pixel, condition);
 	return colour;
 }
 
@@ -1386,7 +1405,7 @@ vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float conditi
 		float ribbon = value_noise(pixel / vec2(5.0, 9.0) + vec2(t * wet * 0.04, 0.0));
 		colour.rgb *= 0.86 + ribbon * 0.20;
 		colour.rgb += vec3(0.16, 0.10, 0.025) * smoothstep(0.62, 0.82, ribbon) * (0.35 + wet * 0.65);
-		if (id == 136) colour = apply_burn(colour, pixel, condition);
+		if (id == 136) colour = apply_burn(colour, id, pixel, condition);
 	} else if (id == 137) {
 		float pore = cheap_hash(floor(pixel / 2.0) + vec2(37.0, 8.0));
 		colour.rgb *= 0.82 + pore * 0.16;
@@ -1573,6 +1592,17 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+	// Stone is broken rock, never coursed masonry (owner direction 2026-12-24).
+	// Crushed by a collapse (state 2) it is fine mixed debris; otherwise coarser spall.
+	if (material_id == 13) {
+		bool crushed = condition > 0.0059;
+		float bit = cheap_hash(pixel + vec2(17.0, 5.0));
+		float lump = cheap_hash(floor((pixel + vec2(1.0, 0.0)) / (crushed ? 3.0 : 5.0)) + vec2(41.0, 9.0));
+		float broad = value_noise(pixel / 9.0 + vec2(3.0, 11.0));
+		vec3 rubble = mix(vec3(0.25, 0.24, 0.235), vec3(0.56, 0.545, 0.52), crushed ? bit * 0.55 + lump * 0.45 : bit * 0.22 + lump * 0.38 + broad * 0.40);
+		if (crushed && condition < 0.0098) rubble = mix(rubble, vec3(0.42, 0.23, 0.17), step(0.91, bit) * 0.8);
+		colour.rgb = rubble * (1.0 - step(bit, crushed ? 0.10 : 0.05) * 0.45);
+	} else
 	if (material_id >= 167 && material_id <= 197) {
 		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
 	} else
@@ -1644,16 +1674,8 @@ vec4 apply_material_flair(
 		float knot = step(0.978, cheap_hash(floor(pixel / vec2(9.0, 4.0))));
 		colour.rgb *= 0.76 + grain * 0.34;
 		colour.rgb *= mix(1.0, 0.54 + triangle_wave(pixel.x / 3.0) * 0.18, knot);
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -1663,16 +1685,8 @@ vec4 apply_material_flair(
 		float fibre = triangle_wave((pixel.x + pixel.y * 1.65) / 3.0);
 		float course = cheap_hash(floor(pixel / vec2(5.0, 3.0)));
 		colour.rgb *= 0.72 + fibre * 0.28 + course * 0.15;
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -2757,9 +2771,9 @@ int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample;
 	if (previous_snapshot) {
-		cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+		cell_sample = unpack_material(textureLod(previous_world_texture, world_uv, 0.0));
 	} else {
-		cell_sample = textureLod(current_world_texture, world_uv, 0.0).rg;
+		cell_sample = unpack_material(textureLod(current_world_texture, world_uv, 0.0));
 	}
 	int material_id = int(floor(cell_sample.r * 255.0 + 0.5));
 #if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
@@ -3442,10 +3456,309 @@ vec4 apply_structured_fill(
 	colour = colour;
 	}
 	}
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, material_id, pixel, condition);
 	return colour;
 }
 
+
+// Authored finishes. finish_texture holds one look number per cell and is replaced only
+// when a look is painted or lost; finish_lut holds each look. A number is used only where
+// its own base material is still showing, so a converted cell shows its product's look.
+uniform bool finish_enabled = false;
+uniform sampler2D finish_texture : filter_nearest, repeat_disable;
+uniform sampler2D finish_lut : filter_nearest, repeat_disable;
+const int FIRST_STATE_LOOK = 198;
+const int LAST_STATE_LOOK = 328;            // unallocated IDs above it keep the magenta error colour
+
+vec4 look_texel(int row, int texel) {
+	return texelFetch(finish_lut, ivec2(texel, row), 0);
+}
+
+// The row to draw this cell with, or 0 for the original material programme.
+int look_row(vec2 pixel, int material_id) {
+	if (finish_enabled) {
+		vec2 cell = (clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0)) + vec2(0.5)) / world_size_px;
+		int look = int(floor(textureLod(finish_texture, cell, 0.0).r * 255.0 + 0.5));
+		if (look != 0 && int(look_texel(look, 4).g + 0.5) == material_id) return look;
+	}
+	return material_id >= FIRST_STATE_LOOK && material_id <= LAST_STATE_LOOK ? material_id : 0;
+}
+
+// Surface tone, -1 dark to 1 light. Everything is world-anchored and cell-sized.
+float look_surface(int pattern, vec2 p, float size, float rough) {
+	float broad = (fbm3(p / max(size * 1.7, 2.0)) - 0.5) * 2.0 * rough;
+	if (pattern == 1) {
+		float pit = cheap_hash(p + vec2(3.0, 11.0));
+		return broad - step(0.94, pit) * 0.75 + step(pit, 0.03) * 0.45;
+	}
+	if (pattern == 2) {
+		float lane = floor(p.y / size), row = mod(p.y, size);
+		float butt = mod(p.x + cheap_hash(vec2(lane, 5.0)) * 40.0, 34.0);
+		float grain = value_noise(vec2(p.x / 9.0, p.y * 1.3 + lane * 7.0)) - 0.5;
+		return (cheap_hash(vec2(lane, floor((p.x + cheap_hash(vec2(lane, 5.0)) * 40.0) / 34.0))) - 0.5) * 0.7 + grain * 0.8
+			- (row < 1.0 || butt < 1.0 ? 0.9 : 0.0) + (row >= 1.0 && row < 2.0 ? 0.25 : 0.0);
+	}
+	if (pattern == 3) {
+		vec2 q = mod(p, vec2(size * 1.5, size));
+		float seam = q.x < 1.0 || q.y < 1.0 ? -0.95 : 0.0;
+		float bevel = seam == 0.0 && (q.x < 2.0 || q.y < 2.0) ? 0.55 : 0.0;
+		vec2 corner = min(q, vec2(size * 1.5, size) - q + vec2(1.0));
+		float rivet = corner.x == 3.0 && corner.y == 3.0 ? 0.7 : 0.0;
+		return seam + bevel + rivet + broad * 0.5;
+	}
+	if (pattern == 4) {
+		float along = p.x * 0.5 + p.y + (value_noise(p / 11.0) - 0.5) * 5.0;
+		float band = floor(along / size);
+		float stroke = mod(along, size);
+		float present = step(0.45, cheap_hash(vec2(band, floor((p.x - p.y * 0.5) / (size * 2.5)))));
+		return broad * 0.6 + present * (stroke < 1.0 ? 0.9 : stroke < 2.0 ? -0.7 : 0.0);
+	}
+	if (pattern == 5) {
+		float high = max(floor(size * 0.5), 3.0), row = floor(p.y / high);
+		float x = p.x + mod(row, 2.0) * floor(size * 0.5);
+		float joint = mod(p.y, high) < 1.0 || mod(x, size) < 1.0 ? 1.0 : 0.0;
+		return joint > 0.5 ? -0.85 : (cheap_hash(vec2(floor(x / size), row)) - 0.5) * 1.1 + broad * 0.5
+			+ (mod(p.y, high) < 2.0 ? 0.3 : 0.0);
+	}
+	if (pattern == 6) {
+		// Nearest and second-nearest site: flat faces, each lit by its own tilt.
+		vec2 grid = floor(p / size), best = vec2(0.0);
+		float first = 1e6, second = 1e6;
+		for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+			vec2 g = grid + vec2(float(x), float(y));
+			vec2 site = (g + vec2(cheap_hash(g), cheap_hash(g + vec2(19.0, 7.0)))) * size;
+			float d = abs(p.x - site.x) + abs(p.y - site.y) * 1.25;
+			if (d < first) { second = first; first = d; best = g; } else if (d < second) { second = d; }
+		}
+		vec2 tilt = vec2(cheap_hash(best + vec2(2.0, 5.0)), cheap_hash(best + vec2(31.0, 3.0))) * 2.0 - vec2(1.0);
+		return dot(tilt, vec2(-0.55, -0.8)) - (second - first < 1.2 ? 0.55 : 0.0) + broad * 0.25;
+	}
+	if (pattern == 7) return triangle_wave((p.x + p.y * 0.35) / size) * 1.6 - 0.8 + broad * 0.4;
+	if (pattern == 8) {
+		vec2 g = floor(p / size), q = mod(p, vec2(size));
+		float leaf = cheap_hash(g);
+		return (leaf - 0.5) * 1.3 + (q.x + q.y < size * 0.7 ? 0.45 : -0.2) + broad * 0.7;
+	}
+	if (pattern == 9) {
+		float peel = fbm3(p / size + vec2(7.0));
+		float below = fbm3((p + vec2(0.0, 1.0)) / size + vec2(7.0));
+		return peel > 0.57 ? -1.0 : below > 0.57 ? 0.9 : broad * 0.5 + 0.15;
+	}
+	if (pattern == 10) {
+		float row = mod(p.y, size * 2.0);
+		return broad * 0.4 + (row < 1.0 ? 1.0 : row < 3.0 ? 0.7 : row < 4.0 ? -0.8 : 0.0);
+	}
+	if (pattern == 11) return mod(p.x, 2.0) + mod(p.y, 2.0) < 0.5 ? -1.0 : (mod(p.x, size) < 1.0 ? 0.7 : 0.1);
+	if (pattern == 12) return mod(p.y, size) < 1.0 ? -0.95 : mod(p.y, size) < 2.0 ? 0.8 : 0.0;
+	if (pattern == 13) {
+		vec2 q = mod(p, vec2(size));
+		return q.x < 1.0 || q.y < 1.0 ? -0.6 : q.x == floor(size * 0.5) && q.y == floor(size * 0.5) ? 1.0 : broad * 0.3;
+	}
+	// Grain and streaks follow the stock. No panel joints on thin sheets.
+	if (pattern == 14) return broad + (value_noise(vec2(p.x / size, p.y)) - 0.5) * 0.52;
+	if (pattern == 15) {
+		float t = mod(p.y / size, 1.0);
+		return 0.59 * cos((t - 0.26) * 6.283185) + 0.46 * exp(-abs(t - 0.18) * 32.0) + broad;
+	}
+	if (pattern == 16) {
+		float glint = mod((p.x + p.y * 0.47) / size, 1.0);
+		return broad + (glint < 0.09 ? 0.64 : glint > 0.12 && glint < 0.145 ? 0.88 : -0.1);
+	}
+	if (pattern == 17) {
+		float grit = cheap_hash(p);
+		return broad + (grit < 0.16 ? -0.87 : grit > 0.91 ? 0.86 : grit - 0.55);
+	}
+	if (pattern == 18) {
+		float groove = p.x + 3.5 * value_noise(p / vec2(size, 18.0));
+		return broad + (value_noise(vec2(groove * 1.4, p.y / 12.0)) - 0.55) * 1.6;
+	}
+	if (pattern == 19) return broad + (value_noise(p / vec2(3.0, 2.0)) - 0.5) * 1.35 + 0.4 * (cheap_hash(p) - 0.5);
+	if (pattern == 20) return broad - 0.76 * smoothstep(0.48, 0.76, value_noise(p / vec2(4.0, 31.0))) + 0.31 * cheap_hash(p);
+	if (pattern == 21) return sin(p.y / size + 2.8 * value_noise(p / 24.0)) * 0.79 + broad;
+	if (pattern == 22) {
+		// Alternate the pitch on adjacent rows to break up long stair runs.
+		vec2 q = mod(p,vec2(size));
+		float diagonal = mod(floor(p.y / size),2.0) < 1.0 ? q.x : size - q.x;
+		float d = abs(diagonal - q.y);
+		return broad + (q.y < 1.0 || q.y >= size - 1.0 ? 0.0 : d < 1.0 ? 0.95 : d < 2.0 ? -0.84 : 0.0);
+	}
+	if (pattern == 23) {
+		vec2 q = mod(p,vec2(size*1.5,size));
+		float hole = length(vec2(min(q.x,size*1.5-q.x)-3.0,mod(q.y,7.0)-3.0));
+		return broad + (min(q.x,q.y)<1.0 ? -0.9 : min(q.x,q.y)<2.0 ? 0.59 : hole<0.9 ? 1.0 : hole<1.6 ? -0.66 : 0.0);
+	}
+	if (pattern == 24) {
+		float offset = mod(floor(p.y/size),2.0)*size*1.5;
+		float u = mod(p.x+offset,size*3.0);
+		float joint = min(min(u,abs(u-size)),mod(p.y,size));
+		return broad + (joint<1.0 ? 0.81 : joint<2.0 ? -0.62 : u<size ? -0.28 : 0.07);
+	}
+	if (pattern == 25) {
+		float offset = mod(floor(p.y/size),2.0)*size;
+		float u = mod(p.x+offset,2.0*size)-size;
+		float d = mod(p.y+u*u/(size*2.3),size);
+		return broad + (d<1.0 ? -0.91 : d<2.0 ? 0.92 : d/size-0.52);
+	}
+	// The wall, the service seam and the back of the building all keep
+	// their own world registration. No material simulation on rear planes.
+	if (pattern == 26 || pattern == 27) {
+		float chip = cheap_hash(floor((p + 0.5 * broad) / 2.0));
+		float stone = broad + (chip - 0.5) * 1.19 + 0.43 * (cheap_hash(p) - 0.5);
+		if (pattern == 26) return stone;
+		float cavity = value_noise(p / vec2(size * 1.2, size * 0.58)) + stone * 0.09;
+		if (cavity < 0.55) return stone * 0.48;
+		if (cavity < 0.60) return 0.76 + stone * 0.3;
+		float iron = min(mod(p.x, 5.0), mod(p.y, 6.0));
+		return iron < 1.0 ? 0.92 + stone * 0.2 : -0.93 + stone * 0.34;
+	}
+	if (pattern == 28) {
+		float row = floor(p.y / size);
+		vec2 grout = mod(p + vec2(row * size, 0.0), vec2(size * 2.0, size));
+		float wear = cheap_hash(p) * rough;
+		if (min(grout.x, grout.y) < 1.0) return -0.98;
+		if (wear > 0.45) return -0.79;
+		float enamel = cheap_hash(vec2(floor(p.x / (size * 2.0) + row * 0.5), row));
+		return broad + enamel * 0.62 - 0.24 + (grout.y < 2.0 ? 0.62 : 0.0);
+	}
+	if (pattern == 29) {
+		float flute = mod(p.x, size);
+		float stain = rough * (value_noise(p / vec2(3.0, 27.0)) - 0.5);
+		return broad + stain + (flute < 1.0 ? -0.94 : flute < 2.0 ? 0.83 : flute < size * 0.63 ? 0.13 : -0.29);
+	}
+	if (pattern == 30) {
+		float run = value_noise(p / vec2(3.2, 34.0));
+		float strip = mod(p.x + p.y * 0.55, size);
+		return broad + (strip < 3.0 ? 0.54 : strip < 6.0 ? 0.22 : -0.02) - smoothstep(0.45, 0.79, run) * 0.73;
+	}
+	if (pattern == 31) {
+		float clip = mod(p.x, size * 4.0);
+		float wire = mod(p.y, size);
+		return broad + (clip < 2.0 ? -0.92 : wire < 1.0 ? -0.74 : wire < 2.0 ? 0.68 : 0.05);
+	}
+	if (pattern == 32) {
+		float lap = mod(p.x + floor(p.y / size) * 3.0, size * 2.0);
+		return broad + (lap < 1.0 ? -1.0 : lap < 2.0 ? 0.86 : lap < 4.0 ? 0.26 : -0.12);
+	}
+	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
+}
+
+// Crumbling keeps the stock ID, never its coating. Sample the current palette
+// without borrowing any of the parent's glow, charge or transparency.
+vec4 rubble_tint(vec4 colour, int id, float condition, vec2 pixel) {
+	int parent = int(round(condition * 255.0));
+	if (parent <= 2 || parent == 10 || parent > LAST_STATE_LOOK) return colour;
+	float grain = cheap_hash(pixel + vec2(49.0, 13.0));
+	vec3 stock = textureLod(material_lut, vec2(grain, (float(parent) + 0.5) / material_lut_size.y), 0.0).rgb;
+	if (id == 213) {
+		// Broken panes have pale cleavage lines and a smaller, coloured core.
+		if (parent == 254) stock = vec3(0.43,0.57,0.78);
+		colour.rgb = mix(colour.rgb, stock, 0.55 + 0.36 * grain);
+		if (grain > 0.86) colour.rgb = mix(colour.rgb,vec3(0.89,0.99,1.0),0.60);
+	}
+	else if (id == 235 || id == 29) {
+		// A broken painted plate exposes cool steel. Rusted stock stays oxidised.
+		if (parent == 63 || parent == 67) stock = vec3(0.49, 0.55, 0.6);
+		colour.rgb = mix(colour.rgb, stock, id == 235 ? 0.88 : 0.68);
+		colour.rgb *= 0.66 + grain * 0.60;
+		if (id == 235 && grain > 0.88) colour.rgb = mix(colour.rgb,vec3(1.0),0.35);
+		if (id == 235 && parent == 118) colour.rgb *= vec3(1.16,1.05,0.67);
+	} else {
+		colour.rgb = mix(colour.rgb, stock * (0.79 + grain * 0.48), id == 134 ? 0.81 : 0.64);
+	}
+	return colour;
+}
+
+vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 near, bool previous_snapshot) {
+	vec4 dark = look_texel(row, 0), mid = look_texel(row, 1), light = look_texel(row, 2);
+	vec4 surface = look_texel(row, 3);
+	int edge = int(look_texel(row, 4).r + 0.5);
+	float tone = look_surface(int(surface.x + 0.5), pixel, surface.y, surface.w) * surface.z;
+	vec4 open = vec4(boundary_strength(material_id, near.x), boundary_strength(material_id, near.y),
+		boundary_strength(material_id, near.z), boundary_strength(material_id, near.w));
+	float lit = max(open.x, open.z * 0.7), shaded = max(open.y, open.w * 0.7);
+	if (edge == 1) tone += lit * 0.75 - shaded * 0.75;
+	else if (edge == 2) tone += max(lit, shaded) * step(0.38, value_noise(pixel / 2.6)) * 1.25;
+	else if (edge == 3) tone = max(lit, shaded) > 0.3 ? -1.0 : tone;
+	else if (edge == 4) tone += open.x * 0.45 - shaded * 0.9 - (fbm3(vec2(pixel.x / 3.0, pixel.y / 14.0)) - 0.35) * 0.7;
+	vec4 colour = tone < 0.0 ? mix(mid, dark, clamp(-tone, 0.0, 1.0)) : mix(mid, light, clamp(tone, 0.0, 1.0));
+	if (edge == 5) {
+		// A bright line outside and a dark one inside: one of them shows on any background.
+		bool outer = max(max(open.x, open.y), max(open.z, open.w)) > 0.0;
+		bool inner = !outer && (sampled_material_id(pixel + vec2(0.0, -2.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(0.0, 2.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(-2.0, 0.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(2.0, 0.0), previous_snapshot) != material_id);
+		if (outer) colour = vec4(light.rgb, 0.96);
+		else if (inner) colour = vec4(dark.rgb, 0.88);
+	}
+	// Live state sits on top of every look: burn, charge, damp or heat stays readable.
+	vec4 range = look_texel(row, 6);
+	if (range.y > range.x) {
+		vec4 live = look_texel(row, 5);
+		float amount = clamp((condition * 255.0 - range.x) / (range.y - range.x), 0.0, 1.0);
+		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
+		colour.rgb += live.rgb * live.a * amount * 0.55;
+	}
+	if (material_id >= 318) {
+		if (material_id == 325) {
+			// Powered Louvre: the slats turn and gaps open between them.
+			float gap = step(mod(pixel.y, 4.0) + 0.5, condition * 3.0);
+			colour.rgb *= mix(1.0, 0.42, gap);
+			colour.a = mix(1.0, 0.16, gap);
+		} else if (material_id == 326) {
+			// Shade Glass: nearly clear when idle, almost black when driven.
+			colour.rgb *= mix(1.0, 0.30, condition);
+			colour.a = mix(0.50, 0.97, condition);
+		}
+		return colour;
+	}
+	if (material_id >= 310) {
+		if (material_id == 310 && row == material_id) colour.a = 0.62;
+		if (material_id == 315) colour.a = 0.81;
+		if (material_id == 312 || material_id == 314) {
+			float burn = smoothstep(0.08, 0.88, condition + tone * 0.1);
+			colour.rgb = mix(colour.rgb, vec3(0.113, 0.058, 0.042), burn);
+			colour.rgb += vec3(1.23, 0.32, 0.02) * smoothstep(0.77, 0.98, condition);
+		} else if (material_id == 317) {
+			colour.rgb += vec3(0.28, 0.92, 1.28) * smoothstep(0.0, 0.62, condition);
+		} else if (material_id == 313 || material_id == 316) {
+			vec3 deposit = material_id == 313 ? vec3(0.54, 0.91, 0.84) : vec3(0.43, 0.14, 0.03);
+			colour.rgb = mix(colour.rgb, deposit * (1.0 + tone * 0.26), condition * 0.87);
+		} else if (condition > 0.0) {
+			colour.rgb = mix(colour.rgb, vec3(1.17, 0.37, 0.13), condition * 0.91);
+		}
+		return colour;
+	}
+	if (material_id >= 302 && material_id <= 309) {
+		// The state texture is an observation of physical charge, moisture
+		// and firing. A finish only changes the dry face underneath.
+		if (material_id == 304) {
+			float scorch = smoothstep(0.06,0.9,condition + tone * 0.12);
+			colour.rgb = mix(colour.rgb,vec3(0.09,0.055,0.042),scorch);
+		} else if (material_id == 302 || material_id == 303 || material_id == 308) {
+			float glow = smoothstep(0.0,0.96,condition);
+			colour.rgb = mix(colour.rgb,vec3(1.28,0.28,0.055)*(1.0 + tone*0.26),glow);
+			colour.rgb += vec3(0.4,0.47,0.13)*smoothstep(0.75,1.0,condition);
+		} else {
+			vec3 wet = material_id == 306 ? vec3(0.36,0.92,0.75) : vec3(0.09,0.41,0.73);
+			colour.rgb = mix(colour.rgb,wet*(1.0+tone*0.25),condition*0.81);
+		}
+		return colour;
+	}
+	if (material_id >= 254) {
+		float phase = condition * 3.0;
+		vec3 live = material_id >= 286 ? vec3(0.38,1.0,0.89) : material_id >= 278 ? vec3(0.66,0.98,0.27) : vec3(1.0,0.47,0.12);
+		return vec4(mix(colour.rgb,live*(1.0+tone*0.2),phase*0.29),colour.a);
+	}
+	if (material_id == 242 && condition > 0.8) colour.rgb = vec3(1.0,0.39,0.08)*(1.0+tone*0.35);
+	if ((material_id == 250 || material_id == 252) && condition > 0.1 && condition < 0.3)
+		colour.rgb = vec3(0.18,0.16,0.21)*(1.0+tone*0.32);
+	if (material_id == 213 || material_id == 235) return rubble_tint(colour, material_id, condition, pixel);
+	if (material_id == 237 && condition > 0.0 && condition < 0.8)
+		colour.rgb = condition > 0.4 ? vec3(1.0, 0.61, 0.14) : vec3(0.16, 0.21, 0.23);
+	if (is_fuel(material_id)) colour = apply_burn(colour, material_id, pixel, condition);
+	return colour;
+}
 
 // Catalogue colour and program response, before any procedural finish.
 vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, out int flair) {
@@ -3456,7 +3769,7 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 		(float(material_id) + 0.5) / material_lut_size.y
 	);
 	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
-	float program_v = (float(material_id) + 0.5) / 256.0;
+	float program_v = (float(material_id) + 0.5) / float(textureSize(material_program_lut,0).y);
 	vec4 tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
 	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
 	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
@@ -3483,6 +3796,15 @@ vec4 material_colour(
 	, bool c006a_neighbours_ready, ivec4 c006a_neighbours
 #endif
 ) {
+	int look = look_row(world_pixel, material_id);
+	if (look != 0) {
+		ivec4 near = ivec4(
+			sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot));
+		return look_colour(look, material_id, condition, world_pixel, near, previous_snapshot);
+	}
 	int flair;
 	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
 	// Renaissance finishes (including Megaflora) use only their own cell,
@@ -3543,6 +3865,13 @@ vec4 material_colour(
 	if (!local_finish_only) {
 		colour = apply_neighbour_relief(colour, material_id, neighbours);
 	}
+	// The cooling clock advances only on exposed spills on cold stock.
+	if (material_id == 8 && condition > 0.0) {
+		float crust = smoothstep(0.10, 0.63, condition + 0.12 * (value_noise(world_pixel * 0.35) - 0.5));
+		colour.rgb = mix(colour.rgb, vec3(0.27, 0.12, 0.10), crust * 0.92);
+	}
+	if (material_id == 13 || material_id == 29 || material_id == 134)
+		colour = rubble_tint(colour, material_id, condition, world_pixel);
 	// The same snapshot-local tint serves direct, cached and previous finishes.
 	return apply_absorption_tint(colour, material_id, condition);
 }
@@ -3709,7 +4038,7 @@ void fragment() {
 	// Its caller-selected filtering remains unchanged; named presentation
 	// samplers below use explicit level zero because none enable mip filtering.
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
-	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
+	vec2 cell_sample = unpack_material(texture(TEXTURE, world_uv));
 	bool cached = palette_cache_enabled && !palette_cache_write_enabled
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
 		&& !palette_side_write_enabled
@@ -3751,7 +4080,7 @@ void fragment() {
 		&& all(lessThan(side_pixel, palette_side_logical_size_px));
 	bool finish_needed = true;
 	if (palette_side_write_enabled && palette_side_previous_pass && palette_side_prune_enabled) {
-		int current_stored_id = int(floor(textureLod(palette_cache_texture, world_uv, 0.0).r * 255.0 + 0.5));
+		int current_stored_id = int(floor(unpack_material(textureLod(palette_cache_texture, world_uv, 0.0)).r * 255.0 + 0.5));
 		// Only Water can project a stored identity into Empty. Keep its full
 		// previous finish; all other IDs retain the exact original predicate.
 		if (stored_material_id != 3 && current_stored_id != 3) {
@@ -3792,7 +4121,7 @@ void fragment() {
 		&& snapshot_blend != 1.0
 #endif
 	) {
-		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+		vec2 previous_cell_sample = unpack_material(textureLod(previous_world_texture, world_uv, 0.0));
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
 #if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)

@@ -5,6 +5,7 @@ extends SceneTree
 # XDG_DATA_HOME to verify reconstruction through the existing generator dialog.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
 const SAVE_NAME := "paint001-generated-acceptance"
 const EXPECTED_PATH := "user://paint001-generated-native-expectation.json"
 const AUTHORED_REGION := Rect2i(40, 40, 120, 110)
@@ -177,7 +178,7 @@ func author() -> void:
 		0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]), "erase removes original generated terrain")
 	var actual: PackedInt32Array = await capture(AUTHORED_REGION)
 	if not check(actual.size() == AUTHORED_REGION.get_area(), "all authored cells captured natively"): return
-	var expected_start: PackedByteArray = source.cells.duplicate()
+	var expected_start := PackedInt32Array(Array(source.cells))
 	for y: int in range(AUTHORED_REGION.size.y):
 		for x: int in range(AUTHORED_REGION.size.x):
 			expected_start[(AUTHORED_REGION.position.y + y) * 512 + AUTHORED_REGION.position.x + x] = actual[y * AUTHORED_REGION.size.x + x]
@@ -196,8 +197,8 @@ func author() -> void:
 	var expectation: Dictionary = {"generation": saved.generation, "actors": saved.setup.actors,
 		"selected": saved.setup.selected, "liquid_policy": saved.setup.liquid_policy,
 		"response": saved.setup.response, "rule_radius": saved.setup.rule_radius,
-		"edits": saved.setup.edits, "prepared_sha256": Store.digest(expected_start),
-		"native_region": Marshalls.raw_to_base64(PackedByteArray(Array(actual)))}
+		"edits": saved.setup.edits, "prepared_sha256": Store.digest(Prepared.encode(expected_start)),
+		"native_region": Marshalls.raw_to_base64(Prepared.encode(actual))}
 	var file := FileAccess.open(EXPECTED_PATH, FileAccess.WRITE)
 	if not check(file != null, "independent native expectation file opened"): return
 	file.store_string(JSON.stringify(expectation))
@@ -237,7 +238,7 @@ func reopen() -> void:
 	check(receipt.get("generated_source_sha256") == expected.generation.sha256,
 		"native prepared receipt preserves original generator source identity")
 	var actual: PackedInt32Array = await capture(AUTHORED_REGION)
-	check(PackedByteArray(Array(actual)) == Marshalls.base64_to_raw(expected.native_region),
+	check(Prepared.encode(actual) == Marshalls.base64_to_raw(expected.native_region),
 		"fresh-process native readback preserves every authored region cell")
 	check(json_equivalent(bench.applied.actors, expected.actors) and bench.applied.selected == expected.selected
 		and not bench.body_state(1).is_empty(), "fresh-process actor placement and selected real flyer preserved")

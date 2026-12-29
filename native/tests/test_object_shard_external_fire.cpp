@@ -119,7 +119,8 @@ void authentic_historical_contact_and_segment_clock() {
     CHECK(c.step(poses(c)).outcome==Outcome::Accepted);
     const auto* shard=c.registry().find(h);CHECK(shard!=nullptr);if(!shard)return;
     CHECK(shard->payload(cell).material==Material::Wood);
-    CHECK(shard->payload(cell).state_b==239 || shard->payload(cell).state_b==240);
+    constexpr auto burn=material_lifecycle::fuel_profile(Material::Wood).burn;
+    CHECK(shard->payload(cell).state_b==burn-1 || shard->payload(cell).state_b==burn);
     CHECK(shard->payload(cell).state_a==71 && shard->payload(cell).temperature==470);
     CHECK(c.accounting().external_ignitions==1);
     CHECK(c.accounting().consumed_exposures==1);
@@ -246,7 +247,16 @@ void spent_external_opportunity_does_not_repeat_in_world() {
     CHECK(newborn_fire==c.accounting().emitted[static_cast<std::uint8_t>(Material::Fire)]);
     inventory_balance(c);
     CHECK(c.reset(0,12).outcome==Outcome::Accepted);
-    advance_to(c,212);
+    // Terrain Wood takes a flame at its own rate: pick a tick on the same source lane
+    // at which this flame samples upwards and the Wood accepts.
+    std::uint64_t before=212;
+    for (;;before+=material_lifecycle::kFireContactPeriod) {
+        const auto sampled=material_lifecycle::kNeighbours[material_lifecycle::random(before+1,48,12,10)%8];
+        if (sampled.x==0 && sampled.y==-1 && material_lifecycle::offer_fire(Material::Wood,71,0,
+                material_lifecycle::random(before+1,48,11,13)).lights) break;
+    }
+    CHECK(material_lifecycle::lane_due(before+1,48,12,material_lifecycle::kFireContactPeriod,10));
+    advance_to(c,before);
     CHECK(c.edit(48,12,{Material::Fire,32,0,650}).outcome==Outcome::Accepted);
     CHECK(c.edit(48,11,{Material::Wood,71,0,470}).outcome==Outcome::Accepted);
     CHECK(c.step().outcome==Outcome::Accepted);

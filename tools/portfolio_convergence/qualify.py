@@ -40,7 +40,7 @@ SCOPES = ("godot", "native", "tools", "third_party", "materials", "examples/worl
           "docs/decisions", "docs/operations/cybersand-codex-development-handover.md")
 READERS = {
     "test_window_placement": ("WINDOW_PLACEMENT_RESULT", 32),
-    "test_play_ui005_session_selection": ("PLAY_UI005_RESULT", 95),
+    "test_play_ui005_session_selection": ("PLAY_UI005_RESULT", 110),
     "test_live_scenario_receipts": ("LIVE_SCENARIO_RECEIPTS:", 80),
     "test_live_scenario_adoption": ("LIVE_SCENARIO_ADOPTION:", 13),
     "test_microscenario_workbench_lifecycle": ("MICROSCENARIO_WORKBENCH_LIFECYCLE:", 26),

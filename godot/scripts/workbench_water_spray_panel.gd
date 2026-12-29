@@ -5,6 +5,8 @@ extends RefCounted
 # new World and Apply rebuilds it while retaining cells. Retained Wave face
 # momentum is intentionally reset on every rebuild.
 
+signal water_chosen
+
 var host: Control
 var _requested: Dictionary = {}
 var _had_ballistic := false
@@ -197,6 +199,9 @@ const WATER_PROFILES := [
 # stages it at HYBRID_SMOOTH_SLOT so plugholes pour straight and calm.
 const HYBRID_SLOT_KEY := "workbench_wave_hybrid_slot"
 const HYBRID_SMOOTH_SLOT := 8
+const HYBRID_DEEP_CAP_KEY := "workbench_wave_hybrid_compress_deep"
+const HYBRID_DEEP_CAP_STOCK := 65535
+const HYBRID_DEEP_CAP_ANTI_SPIKE := 4
 # WAVEFLOW-HYBRID-HYDRODYNAMICS-004 (#1015): gameplay Wave with the hybrid
 # transport and every supplementary release off (no throws, sheet shedding,
 # full-face or parcel conversion). Ballistic Water is off so all discharge is native.
@@ -505,6 +510,8 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 	_max_over_ledge.tooltip_text = "Stage a falling sheet with outward spray and a brief crest overhang. Apply installs the bundle."
 	var fast := _button(row,"Fast lip drain",stage_fast_lip_drain)
 	fast.tooltip_text = "Stage Claude’s Fast Lip reference: gameplay Wave, coast 256, 3 rounds, throw speed 512 and 1024 throws per tick. Apply installs a native 32768-slot pool."
+	var anti_spike := _button(row,"Stage Hybrid anti-spike trial",stage_hybrid_anti_spike)
+	anti_spike.tooltip_text = "Opt-in Smooth Drains with a deep-Water inflow cap. Suppresses long spikes in flooded scenes, but connected pools may level more slowly. Apply or Load to use it. Stage an ordinary Water profile to turn it off."
 	var explanation := Label.new()
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	explanation.text = "Max over-ledge stages the spill controls below. Gameplay default stages both Wave and spill. Other Wave presets affect only Wave tuning."
@@ -575,6 +582,7 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 # Claude #922's original order: stage gameplay, then all four overrides,
 # then enable Wave/FreeMass. The gallery delegates to this same path.
 func stage_fast_lip_drain() -> void:
+	_chose()
 	if not host.pending_microscenario_apply.is_empty():
 		_comparison_refused("Wait for the current solver application before staging Fast Lip.")
 		return
@@ -606,6 +614,8 @@ func _stage_hybrid_slot(value: int) -> void:
 
 # Stage the #1015 hybrid on top of the gameplay Wave preset.
 func stage_wave_hybrid(slot: int = 0) -> void:
+	_chose()
+	host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
 	for i: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
 	for key: String in WAVE_HYBRID:
@@ -621,6 +631,13 @@ func stage_wave_hybrid(slot: int = 0) -> void:
 	_sync_studio_solver()
 	_fallback_message = "Wave Hybrid staged (native discharge, no parcels%s). Apply solver / tuning to use it." % (", drain slot %d" % slot if slot > 0 else "")
 	_wave_notice.text = _fallback_message
+
+func stage_hybrid_anti_spike() -> bool:
+	if not stage_water_profile(13): return false
+	host.workbench_water_options[HYBRID_DEEP_CAP_KEY] = HYBRID_DEEP_CAP_ANTI_SPIKE
+	_fallback_message = "Hybrid anti-spike trial staged (Smooth Drains, deep cap 4). Apply or Load / reset. Native World unchanged."
+	_wave_notice.text = _fallback_message
+	return true
 
 func _stage_max_over_ledge() -> void:
 	_stage_spill_bundle(MAX_OVER_LEDGE)
@@ -643,8 +660,9 @@ func _set_spill(key: String, on: bool) -> void:
 		for dependent: String in ["workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_hybrid"]:
 			host.workbench_water_options[dependent] = false
 			_spill_toggles[dependent].set_pressed_no_signal(false)
-	# Native refuses hybrid tuning without the hybrid: never leave the slot staged.
+	# Native refuses Hybrid tuning without the Hybrid.
 	if not _option_on("workbench_wave_hybrid"):
+		host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
 		host.workbench_water_options.erase(HYBRID_SLOT_KEY)
 		if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(0)
 	if key == "workbench_wave_hybrid" and on:
@@ -748,7 +766,9 @@ func _revert_wave() -> void:
 	var hybrid: Variant = wave.get("hybrid",{})
 	if not hybrid is Dictionary or not hybrid.get("enabled") is int or int(hybrid.enabled) not in [0,1] \
 			or (hybrid.has("slot") and (not hybrid.slot is int or int(hybrid.slot)<0 or int(hybrid.slot)>32)) \
-			or (int(hybrid.enabled)==1 and not hybrid.has("slot")):
+			or (int(hybrid.enabled)==1 and (not hybrid.has("slot") \
+			or not hybrid.get("compress_deep") is int or int(hybrid.compress_deep)<1 \
+			or int(hybrid.compress_deep)>HYBRID_DEEP_CAP_STOCK)):
 		_wave_notice.text = "Native Hybrid readback is incomplete; requested values were not changed. Rebuild the source-matched runtime."
 		return
 	var values := {}
@@ -793,6 +813,9 @@ func _revert_wave() -> void:
 	host.workbench_water_options.erase(HYBRID_SLOT_KEY)
 	if int(hybrid.get("enabled",0)) == 1 and int(hybrid.get("slot",0)) > 0:
 		host.workbench_water_options[HYBRID_SLOT_KEY] = int(hybrid.slot)
+	host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
+	if int(hybrid.enabled) == 1 and int(hybrid.compress_deep) != HYBRID_DEEP_CAP_STOCK:
+		host.workbench_water_options[HYBRID_DEEP_CAP_KEY] = int(hybrid.compress_deep)
 	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
 	if context.get("liquid_solver_policy",{}).has("envelope"):
 		_workbench._liquids.requested_policy = PackedInt32Array(context.liquid_solver_policy.envelope)
@@ -859,7 +882,12 @@ func _install_comparison(scene_id: String) -> bool:
 	_wave_notice.text = _fallback_message
 	return true
 
+# Somebody picks a water here. A map that only borrowed one then has nothing to give back.
+func _chose() -> void:
+	if host.pending_microscenario_apply.is_empty(): water_chosen.emit()
+
 func _set_wave(on: bool) -> void:
+	_chose()
 	if not host.pending_microscenario_apply.is_empty():
 		_wave.set_pressed_no_signal(_option_on("workbench_wave_flow"))
 		_wave_notice.text = "Wait for the current solver application before changing the requested solver."
@@ -927,6 +955,7 @@ func _requested_water_family() -> String:
 
 # An explicit family in Advanced is also a staged Water law selection.
 func stage_advanced_water_family() -> void:
+	_chose()
 	if not _option_on("workbench_wave_flow"): return
 	host.workbench_water_options.workbench_wave_flow = false
 	_wave.set_pressed_no_signal(false)
@@ -936,6 +965,7 @@ func stage_advanced_water_family() -> void:
 	_sync_studio_solver()
 
 func _choose_studio_solver(index: int) -> void:
+	_chose()
 	var admitted := false
 	match index:
 		0: admitted = _stage_solver("freemass_v1","reference")
@@ -991,6 +1021,8 @@ func _update_wave_controls() -> void:
 	_wave_preset.disabled = not enabled
 	if _max_over_ledge != null: _max_over_ledge.disabled = not enabled
 	var spill_on := enabled and _option_on("workbench_wave_spill")
+	if not (spill_on and _option_on("workbench_wave_hybrid")):
+		host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
 	for toggle: CheckButton in _spill_toggles.values(): toggle.disabled = not enabled
 	_spill_toggles.workbench_wave_spill_full_face.disabled = not (spill_on and _option_on("workbench_wave_spill_parcels"))
 	if _hybrid_slot != null: _hybrid_slot.editable = spill_on and _option_on("workbench_wave_hybrid")
@@ -1030,6 +1062,7 @@ func adopt_marine_construction(accepted: Dictionary) -> void:
 		for key: String in controls:
 			if accepted.has(key): controls[key].set_value_no_signal(accepted[key])
 	if not accepted.has(HYBRID_SLOT_KEY): host.workbench_water_options.erase(HYBRID_SLOT_KEY)
+	if not accepted.has(HYBRID_DEEP_CAP_KEY): host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
 	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
 	for key: String in _spill_toggles:
 		if accepted.has(key): _spill_toggles[key].set_pressed_no_signal(accepted[key])
@@ -1057,6 +1090,7 @@ func _set_pf_pour_rate(rate: int) -> void:
 # Stage an entire profile rather than depending on the previous transport toggle history.
 # Gas policy, worker pool, other liquid assignments and authored cells are not replaced.
 func stage_water_profile(index: int) -> bool:
+	_chose()
 	if index < 0 or index >= WATER_PROFILES.size():
 		return _comparison_refused("Choose an available Water profile before staging.")
 	if not host.pending_microscenario_apply.is_empty():
@@ -1366,6 +1400,12 @@ func _refresh_spill(wave: Dictionary, wave_requested: bool, changes: Array[Strin
 		_hybrid_slot_applied.modulate = Color(1.0,0.76,0.38) if slot_different else Color(0.72,0.90,0.80)
 		if slot_different: changes.append("Drain slot")
 		actual_values.append("Drain slot: requested %d; %s" % [requested_slot,_hybrid_slot_applied.text])
+		var native_cap: Variant = hybrid.get("compress_deep")
+		var requested_cap := int(host.workbench_water_options.get(HYBRID_DEEP_CAP_KEY,HYBRID_DEEP_CAP_STOCK))
+		if requested_cap != HYBRID_DEEP_CAP_STOCK or (int(hybrid.get("enabled",0)) == 1 and native_cap is int and int(native_cap) != HYBRID_DEEP_CAP_STOCK):
+			actual_values.append("Hybrid deep cap: requested %d; native %s" % [requested_cap,str(native_cap) if native_cap is int else "unavailable"])
+			if wave_requested and _option_on("workbench_wave_hybrid") and (not native_cap is int or int(native_cap) != requested_cap):
+				changes.append("Hybrid deep cap")
 	if not bool(spill.enabled):
 		_spill_status.text = "Waterwall spill OFF"
 		return

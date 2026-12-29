@@ -30,6 +30,17 @@ FULL_WORKFLOW = ROOT / ".github/workflows/cumulative-foundation-full-002.yml"
 ORIGINAL_SUITES = ("tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan")
 
 
+
+def serial_command(command, label):
+    """The original command, before its compiler runs or registered cases could overlap."""
+    result = [part for part in command if part not in native_policy.CASES]
+    if "--output-sync=target" in result:
+        index = result.index("--output-sync=target")
+        # World generation already grouped output, with two jobs instead of four.
+        result[index - 1:index + 1] = ["-j2", "--output-sync=target"] if label.startswith("worldgen") else []
+    return result
+
+
 class NativeShellTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="native-watchdog-control-")
@@ -110,7 +121,7 @@ class NativeShellTests(unittest.TestCase):
 
     def test_all_twenty_policy_invocations_and_environments_are_preserved(self):
         count = 0
-        for suite in ORIGINAL_SUITES:
+        for suite in (*ORIGINAL_SUITES, "worldgen-sanitize"):
             expected = gate.COMMANDS[suite]
             with self.subTest(suite=suite):
                 result, rows = self.execute(suite)
@@ -137,14 +148,17 @@ class NativeShellTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["timeout_seconds"], execution_policy.watchdog_seconds("native_case_seconds"))
 
-    def test_only_two_worldgen_commands_group_output_under_the_same_two_job_cap(self):
-        grouped = [(suite, label) for suite, commands in gate.COMMANDS.items()
-                   for label, _, command in commands if "--output-sync=target" in command]
-        self.assertEqual(grouped, [("worldgen", "worldgen-test"), ("worldgen", "worldgen-sanitize")])
-        for label, _, command in gate.COMMANDS["worldgen"]:
-            if label in {"worldgen-test", "worldgen-sanitize"}:
-                self.assertEqual(command[command.index("make"):],
-                                 ["make", "-j2", "--output-sync=target", label])
+    def test_every_overlapping_build_groups_output_under_the_four_job_cap(self):
+        grouped = {(suite, label): command for suite, commands in gate.COMMANDS.items()
+                   for label, _, command in commands if "--output-sync=target" in command}
+        self.assertEqual(set(grouped), {("tsan", "build-tests-tsan"), ("native-normal", "build-tests"),
+                                        ("asan-ubsan", "build-tests-sanitized"),
+                                        ("soliding-asan", "build-soliding-sanitized"),
+                                        ("worldgen", "worldgen-test"), ("worldgen-sanitize", "worldgen-sanitize")})
+        for command in grouped.values():
+            start = command.index("make")
+            self.assertEqual(command[start + 1:start + 3], ["-j4", "--output-sync=target"])
+            self.assertFalse(any(part.startswith("-") for part in command[start + 3:]))
 
     def test_each_original_command_preserves_error_and_timeout_exit(self):
         for suite, commands in gate.COMMANDS.items():
@@ -203,8 +217,18 @@ class NativeShellTests(unittest.TestCase):
 class NativePolicyTests(unittest.TestCase):
     def test_additive_family_preserves_exact_original_commands_and_all_budgets(self):
         policy = execution_policy.validate_policy(json.loads(execution_policy.POLICY_PATH.read_text()))
-        inventory = native_policy.budget_inventory(policy)["families"]
+        # World generation's sanitizer command moved to its own job. Joined again, the
+        # family's commands, order and budgets must be the original ones.
+        joined = {suite: list(commands) for suite, commands in native_policy.COMMANDS.items()}
+        joined["worldgen"] += joined.pop("worldgen-sanitize")
+        with mock.patch.dict(native_policy.COMMANDS, joined, clear=True):
+            inventory = native_policy.budget_inventory(policy)["families"]
         original = {suite: inventory[suite] for suite in ORIGINAL_SUITES}
+        # Overlap is scheduling. Without it, every program, argument, sanitizer
+        # environment and budget must still be the original one.
+        for row in original.values():
+            for command in row["commands"]:
+                command["command"] = serial_command(command["command"], command["label"])
         # Captured before the additive family from d2dc919f; covers all command
         # arguments, sanitizer environments, child/family and hosted budgets.
         fingerprint = hashlib.sha256(json.dumps(original, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -257,7 +281,7 @@ class NativePolicyTests(unittest.TestCase):
     def test_physics_parent_funds_all_twenty_dispatch_waves_and_build(self):
         policy = execution_policy.identity()
         values = policy["watchdogs"]
-        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 158)
+        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 160)
         self.assertEqual(native_policy.PHYSICS_DISPATCH_WORKERS, 8)
         self.assertEqual(native_policy.budget_inventory(policy)["physics_dispatch_waves"], 20)
         self.assertGreaterEqual(native_policy.command_timeout_seconds("worldgen", "physics-characterisation-sanitize", policy),
@@ -311,11 +335,14 @@ class NativeCliWatchdogTests(unittest.TestCase):
         self.assertEqual(list(self.cli.BUILDING_IDS), list(range(81, 132)))
         self.assertEqual(len(self.cli.INVALID_IDS), 24)
         self.assertEqual(len(self.cli.BUILDING_IDS) * 2 + 4 + len(self.cli.INVALID_IDS) * 2, 154)
-        self.assertEqual(self.cli.EXPANDED_CONTROLS, (132, 197))
-        self.assertEqual(self.cli.MATERIAL_COUNT, 198)
-        self.assertIn("198", self.cli.INVALID_IDS)
+        self.assertNotIn("319", self.cli.INVALID_IDS)
+        self.assertEqual(self.cli.EXPANDED_CONTROLS, (132, 319, 328))
+        self.assertEqual(self.cli.MATERIAL_COUNT, 329)
+        self.assertIn("329", self.cli.INVALID_IDS)
+        for allocated in ("238", "255", "256", "257"):
+            self.assertNotIn(allocated, self.cli.INVALID_IDS)
         self.assertNotIn("132", self.cli.INVALID_IDS)
-        self.assertEqual(len(self.cli.invocation_plan()), 158)
+        self.assertEqual(len(self.cli.invocation_plan()), 160)
         completed = subprocess.CompletedProcess([], 0, stdout="original\n", stderr="")
         with mock.patch.object(self.cli.subprocess, "run", return_value=completed) as process:
             self.case.invoke("sample", 81, 1)
@@ -385,7 +412,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         with mock.patch.object(self.cli, "execute_invocation", side_effect=execute):
             results = self.cli.dispatch_invocations(self.case.executable, self.case.output, plan)
         expected = [item["name"] for item in plan]
-        self.assertEqual(len(started), 158)
+        self.assertEqual(len(started), 160)
         self.assertEqual(set(started), set(expected))
         self.assertEqual([row["name"] for row in results], expected)
         self.assertEqual(state["peak"], 8)
@@ -398,7 +425,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         executable.chmod(0o755)
         plan = self.cli.invocation_plan()
         results = self.cli.dispatch_invocations(executable, self.case.output, plan)
-        self.assertEqual(len(results), 158)
+        self.assertEqual(len(results), 160)
         for item, result in zip(plan, results):
             self.assertEqual(result["returncode"], 0)
             self.assertEqual(result["name"], item["name"])

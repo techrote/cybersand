@@ -27,4 +27,5 @@ func _initialize() -> void:
 	print("MIG001_CATALOGUE allocated=",catalogue.get("allocated_slots",-1),
 		" paint_ids=",paint.size()," nonempty=",paint.size()-1,
 		" sha256=",FileAccess.get_sha256(output))
-	quit(0 if catalogue.get("allocated_slots",0)==198 and paint.size()==197 and 10 not in paint else 1)
+	var expected := preload("res://tests/district_catalogue.gd").expected_paint_palette()
+	quit(0 if catalogue.get("allocated_slots",0)==329 and catalogue.get("materials",[]).size()==329 and paint==expected else 1)

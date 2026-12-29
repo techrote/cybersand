@@ -67,17 +67,23 @@ func stalled_completion(combined: bool) -> void:
 	check(waits.any(func(row: Dictionary) -> bool: return row.status == "timeout" \
 		and int(row.sleeps) > 0 and int(row.polls) > 0),
 		mode + " actual Main exhausts a bounded wait while native authority is unavailable")
-	var admission_start_usec: int = held_started_usec if combined else int(held.physics_handoff_usec)
+	# A serial names a publication, not a completion: one completion can be published again,
+	# and a frame already under way may admit an earlier one some milliseconds into the hold.
+	# Native is held, so whatever it finished after the hold began would be made up; and what
+	# it finished before may be taken once.
 	var admissions: Array = host.admissions.filter(func(row: Dictionary) -> bool:
-		return int(row.time_usec) >= admission_start_usec \
-			and int(row.time_usec) <= hold_released_usec)
-	check(admissions.size() == (0 if combined else 1),
+		return int(row.time_usec) >= held_started_usec and int(row.time_usec) <= hold_released_usec)
+	check(admissions.all(func(row: Dictionary) -> bool: return int(row.native_completed_usec) < held_started_usec),
 		mode + " no additional physical completion is fabricated by expired waits")
-	if not combined and admissions.size() == 1:
-		check(admissions[0].completed_sample == held.completed_sample \
-			and admissions[0].pending_chunks == 0 \
-			and admissions[0].required_revision == admissions[0].installed_revision,
-			"early admission retains exact sample and complete required native terrain")
+	var of_sample := func(row: Dictionary) -> Array: return host.admissions.filter(func(other: Dictionary) -> bool:
+		return other.epoch == row.epoch and other.completed_sample == row.completed_sample and int(other.time_usec) <= hold_released_usec)
+	check(admissions.all(func(row: Dictionary) -> bool: return of_sample.call(row).size() == 1),
+		mode + " no completion is admitted twice while native is held")
+	if not combined:
+		var taken: Array = of_sample.call(held)
+		if check(taken.size() == 1,"early completion is admitted once before the hold is released"):
+			check(taken[0].pending_chunks == 0 and taken[0].required_revision == taken[0].installed_revision,
+				"early admission retains exact sample and complete required native terrain")
 	observations.append({"mode":mode + "-rendezvous", "real_catchup_waits":waits.size(),
 		"waits":waits, "physical_admissions_during_hold":admissions.size(),
 		"completion_sample":held.full_completed_sample,

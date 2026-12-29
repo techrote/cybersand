@@ -7,6 +7,7 @@ const Map = preload("res://scripts/exhibition/deepworks_map.gd")
 const Runtime = preload("res://scripts/exhibition/deepworks_runtime.gd")
 const Cell = preload("res://scripts/cell_world.gd")
 const TICKS: int = 360
+const SLOTS: int = preload("res://scripts/material_appearance_lut.gd").MATERIAL_COUNT
 const PLANES: Array[String] = ["play", "scripted"]
 
 var assertions: int = 0
@@ -74,14 +75,16 @@ func _observe(runtime: CyberDeepworksRuntime, recipe: Dictionary, tick: int) -> 
 	for plane: String in PLANES:
 		var packet: Dictionary = runtime.snapshot_layer(plane, true)
 		var cells: PackedByteArray = packet.get("cells", PackedByteArray())
-		_expect(not bool(packet.get("failed", false)) and cells.size() == 2097152,
-			"Complete copied %s RG8 packet at tick %d" % [plane, tick])
-		if cells.size() != 2097152:
+		# Two bytes a cell, or four once a stock from the second page, such as Lava Crust, is in the plane.
+		var stride: int = int(packet.get("channels", 0))
+		var complete: bool = not bool(packet.get("failed", false)) and stride in [2, 4] and cells.size() == 1048576 * stride
+		_expect(complete, "Complete copied %s packet at tick %d" % [plane, tick])
+		if not complete:
 			continue
 		for exhibit: Dictionary in recipe["exhibits"]:
 			if exhibit["layer"] != plane:
 				continue
-			var scan: Dictionary = _scan(exhibit, cells)
+			var scan: Dictionary = _scan(exhibit, cells, stride)
 			if tick == 0:
 				records[exhibit["id"]] = {
 					"title": exhibit["title"], "layer": plane,
@@ -95,7 +98,7 @@ func _observe(runtime: CyberDeepworksRuntime, recipe: Dictionary, tick: int) -> 
 				}
 				continue
 			var record: Dictionary = records[exhibit["id"]]
-			for material: int in range(132):
+			for material: int in range(SLOTS):
 				record["maximum"][material] = maxi(record["maximum"][material], scan["counts"][material])
 				record["minimum"][material] = mini(record["minimum"][material], scan["counts"][material])
 				record["lower_maximum"][material] = maxi(record["lower_maximum"][material], scan["lower"][material])
@@ -104,28 +107,29 @@ func _observe(runtime: CyberDeepworksRuntime, recipe: Dictionary, tick: int) -> 
 			record["final_mean_y"] = scan["mean_y"]
 
 
-func _scan(exhibit: Dictionary, cells: PackedByteArray) -> Dictionary:
+func _scan(exhibit: Dictionary, cells: PackedByteArray, stride: int) -> Dictionary:
 	var counts := PackedInt32Array()
 	var lower := PackedInt32Array()
 	var sum_y := PackedInt32Array()
 	var mean_y := PackedFloat32Array()
-	counts.resize(132)
-	lower.resize(132)
-	sum_y.resize(132)
-	mean_y.resize(132)
+	counts.resize(SLOTS)
+	lower.resize(SLOTS)
+	sum_y.resize(SLOTS)
+	mean_y.resize(SLOTS)
 	var rect: Rect2i = exhibit["observation"]
 	var district_y: int = (int(exhibit["district"]) >> 2) * 256
 	for y: int in range(rect.position.y, rect.end.y):
 		for x: int in range(rect.position.x, rect.end.x):
-			var material: int = cells[(y * 1024 + x) * 2]
-			if material >= 132 or material == 10:
+			var at: int = (y * 1024 + x) * stride
+			var material: int = cells[at] | (cells[at + 2] << 8 if stride == 4 else 0)
+			if material >= SLOTS or material == 10:
 				_expect(false, "Invalid native material in copied exhibit packet")
 				continue
 			counts[material] += 1
 			sum_y[material] += y - district_y
 			if y - district_y >= 143:
 				lower[material] += 1
-	for material: int in range(132):
+	for material: int in range(SLOTS):
 		mean_y[material] = float(sum_y[material]) / float(counts[material]) if counts[material] > 0 else -1.0
 	return {"counts": counts, "lower": lower, "mean_y": mean_y}
 

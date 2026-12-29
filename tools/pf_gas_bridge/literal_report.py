@@ -4,7 +4,7 @@ import itertools
 import json
 from pathlib import Path
 
-from bridge import compare_same_domain, require, verify_policy
+from bridge import compare_work, require, verify_policy
 
 
 def write_literal_report(directory: Path) -> dict:
@@ -21,8 +21,8 @@ def write_literal_report(directory: Path) -> dict:
         require(set(records) == {"historical", "pre", "candidate"}, "incomplete native source roles")
         for label, record in records.items():
             require(all(record[name] == value for name, value in case.items()), "native case readback differs")
-            verify_policy(record, historical=label == "historical", gas=case["gas"], variant=case["variant"])
-        compare_same_domain(records["pre"], records["candidate"])
+            verify_policy(record, role=label, gas=case["gas"], variant=case["variant"])
+        compare_work(records["pre"], records["candidate"])
         left, right = records["historical"]["hashes"], records["candidate"]["hashes"]
         first = next((i for i, (a, b) in enumerate(zip(left, right)) if a != b), None)
         if first is None:
@@ -34,7 +34,7 @@ def write_literal_report(directory: Path) -> dict:
     require(observed == expected, "incomplete original literal matrix")
     result = {"historical_literal_status": "FAIL" if refusals else "PASS",
               "literal_cases": len(observed), "refusals": refusals,
-              "literal_passes": literal_passes, "same_catalogue_literal_status": "PASS",
+              "literal_passes": literal_passes, "pre_integration_work_status": "PASS",
               "interpretation": "Historical literal failure retained. Acceptance additionally requires every captured byte to match after the sole registered policy identity substitution."}
     (directory / "historical-literal-comparison.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result

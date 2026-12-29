@@ -43,7 +43,10 @@ class LegacySaveRefusalRegistration(unittest.TestCase):
         self.assertEqual(before.count(marker), 1)
         self.assertNotIn(refusal, before)
         self.assertEqual(after, before.replace(marker, marker + refusal))
-        self.assertEqual(source("HEAD").count(marker + refusal), 1)
+        # A later refusal for multi-region coverage may stand before this one; serialization may not.
+        head = source("HEAD")
+        self.assertEqual((head.count(marker), head.count(refusal)), (1, 1))
+        self.assertNotIn(b"return", head[head.index(marker) + len(marker):head.index(refusal)])
         self.assertEqual(guard.sha(before), row["from_lf_sha256"])
         self.assertEqual(guard.sha(after), row["to_lf_sha256"])
 

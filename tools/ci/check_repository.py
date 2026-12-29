@@ -43,6 +43,18 @@ def digest(data):
 def verify_runtime(root, manifest):
     errors = []
     platform = manifest.get("validated_platform", "runtime")
+    # A development record needs the full two-platform build and compiler
+    # checks in addition to ordinary retained byte verification below. It
+    # cannot supply an application qualification or a publication claim.
+    if manifest.get("schema") == "cybersand.stockworks.desktop-development.v1" or manifest.get("kind") == "desktop-development":
+        directory = str(Path(__file__).resolve().parents[1] / "rapier_production")
+        if directory not in sys.path:
+            sys.path.insert(0, directory)
+        import development_pair
+        try:
+            development_pair.verify(root, manifest, platform)
+        except (KeyError, ValueError, TypeError, OSError, subprocess.SubprocessError) as error:
+            errors.append(f"{platform} development source binding: {error}")
     inputs = manifest.get("source_inputs")
     if not isinstance(inputs, dict) or not inputs:
         return [platform + " provenance requires a nonempty source_inputs object"]
@@ -129,13 +141,20 @@ def check(root, require_materialized=False, *, operation_deadline=None):
         errors.extend(verify_rapier_overrides(root, rapier))
         if not any(a.get("name") == "godot-cpp" and a.get("version") == GODOT_CPP for a in native["artifacts"]):
             errors.append("current godot-cpp dependency differs from the approved pin")
+        development = set()
         for manifest_name in ("runtime-provenance.json", "runtime-provenance.linux.json"):
             manifest = load("godot/addons/cybersand_native/" + manifest_name)
+            platform = "linux" if manifest_name.endswith(".linux.json") else "windows"
+            if manifest.get("kind") == "desktop-development":
+                development.add(platform)
+                if manifest.get("validated_platform") != platform:
+                    errors.append("Mismatched native development record for " + platform)
             if is_production_provenance(manifest):
-                platform = "linux" if manifest_name.endswith(".linux.json") else "windows"
                 errors.extend(verify_production_provenance(root, manifest, platform, "native"))
             else:
                 errors.extend(verify_runtime(root, manifest))
+        if development and development != {"windows", "linux"}:
+            errors.append("Both native desktop development records are required")
         if (root / "godot/scripts/workbench_reciprocal_protocol.gd").is_file():
             errors.extend(check_swarm_runtime(root, require_materialized)["errors"])
         tracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "godot/addons", "godot/tools"], text=True, timeout=remaining()).splitlines()

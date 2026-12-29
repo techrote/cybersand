@@ -5,12 +5,18 @@ extends Control
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const MAX_PREVIEW_CELLS: int = 16384
+const MAX_TRUE_CELLS: int = 65536      # the finished picture costs one texture, however many cells the stamp has
 const MAX_MATERIAL_SPANS: int = 16384
 const PREVIEW := Color(0.35, 0.85, 1.0, 0.36)
 const EDGE := Color(0.6, 0.92, 1.0, 0.95)
 const ERASE := Color(1.0, 0.38, 0.35, 0.32)
 const SELECTION := Color(1.0, 0.8, 0.3, 0.95)
 
+const TruePreview = preload("res://scripts/workbench_true_preview.gd")
+var true_preview := TruePreview.new()
+var _dab: Dictionary = {}
+var _dab_key: Array = []
+var _true_wanted := false
 var editor: Control
 var _content := Rect2()
 var _camera := Vector2.ZERO
@@ -22,6 +28,7 @@ var _line_bounds_only: bool = false
 var _clipboard: Dictionary = {}
 var _clipboard_spans: Array[Dictionary] = []
 var _clipboard_bounds_only: bool = false
+var _clipboard_skip_empty := false
 var _stroke_seen: int = 0
 var _stroke_radius: int = -1
 var _stroke_first := Vector2i(-1, -1)
@@ -47,6 +54,60 @@ func _process(_delta: float) -> void:
 	# All expensive previews are cached. A redraw reflects pan/zoom and clears
 	# cancellation immediately, including a cancelled drag over another panel.
 	queue_redraw()
+	_true_wanted = _true_picture()
+
+
+func _exit_tree() -> void:
+	true_preview.end()
+
+
+# Paused, on Play, nothing in flight: show the finished picture itself instead of a tint over the old one.
+func _true_picture() -> bool:
+	if editor == null or not is_instance_valid(editor) or editor.host == null or not true_preview.on or not editor.paint_mode_active() \
+			or not editor.host.paused or editor.busy() or not is_visible_in_tree() or not _on_play():
+		true_preview.end()
+		return false
+	var tool: String = editor.tool_name()
+	var cursor: Vector2i = editor.cursor
+	var area: Vector2i = editor.extent()
+	var clip: Dictionary = {}
+	var at := cursor
+	var skip := false
+	var art := false
+	if is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		clip = editor.shelf.clip()
+		at = clip.get("at",cursor)
+	elif is_instance_valid(editor.review) and editor.review.visible:
+		clip = editor.review.clip()
+		at = clip.get("at",cursor)
+		art = not clip.is_empty()
+	elif tool == "GEN brush" and is_instance_valid(editor.gen_brush):
+		clip = editor.gen_brush.clip()
+		at = clip.get("at",cursor)
+	elif cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
+		if tool == "Paste" and not editor.dragging and editor.clipboard.has("size"):
+			if editor.clipboard.materials.size() <= MAX_TRUE_CELLS and cursor.x+editor.clipboard.size.x <= area.x and cursor.y+editor.clipboard.size.y <= area.y:
+				clip = editor.clipboard
+				skip = editor._transparent_paste.button_pressed
+		elif tool in ["Brush","Line","Taper Line"] and (tool != "Brush" or not editor.dragging):
+			var from: Vector2i = editor.anchor if editor.dragging else cursor
+			var key: Array = [from,cursor,editor.radius(),area,tool,editor.paint_value()]
+			if key != _dab_key:
+				_dab_key = key
+				_dab = {}
+				if _reasonable_preview(from,cursor,editor.radius()):
+					var plan: Dictionary = Shapes.line(from,cursor,editor.radius(),area,MAX_PREVIEW_CELLS,tool == "Taper Line")
+					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.paint_value())
+			clip = _dab
+			at = clip.get("at",cursor)
+	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,
+		clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision],
+		art,editor.host.glow_composite_shader if art else null)
+
+
+func _on_play() -> bool:
+	var layers: Variant = editor.bench.strata
+	return not is_instance_valid(layers) or not layers.enabled() or layers.active_layer() == "play"
 
 
 func invalidate() -> void:
@@ -74,6 +135,17 @@ func _draw() -> void:
 	_camera = host.presentation_camera_origin()
 	_scale = _content.size / Vector2(view_size)
 	_extent = editor.extent()
+	if _on_play() and is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		editor.shelf.clip()
+		editor.shelf.guide(self,_true_wanted)
+		return
+	if _on_play() and is_instance_valid(editor.review) and editor.review.visible:
+		if editor.review.guide(self,_true_wanted):
+			_reset_stroke()
+			return
+	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
+		if _on_play(): editor.gen_brush.draw_guide(self,_true_wanted)
+		return
 	var selection: Rect2i = editor.selection
 	if selection.has_area():
 		_draw_region(selection, Color(SELECTION, 0.05), SELECTION)
@@ -83,6 +155,8 @@ func _draw() -> void:
 			_reset_stroke()
 		return
 	var tool: String = editor.tool_name()
+	# A right drag submits an eraser stroke even when Paste is selected.
+	if tool == "Paste" and editor.dragging and editor.drag_erase: tool = "Brush"
 	var erasing: bool = tool == "Eraser" or editor.drag_erase
 	var tint: Color = ERASE if erasing else PREVIEW
 	var edge: Color = Color(1.0, 0.6, 0.5, 0.95) if erasing else EDGE
@@ -138,6 +212,11 @@ func _screen_region(region: Rect2i) -> Rect2:
 	return Rect2(_point(Vector2(bounded.position)), Vector2(bounded.size) * _scale).intersection(_content)
 
 
+func draw_join(area: Rect2i, picture: ImageTexture, gaps: Array) -> void:
+	var rect := Rect2(_point(Vector2(area.position)),Vector2(area.size)*_scale)
+	preload("res://scripts/workbench_art_fit.gd").draw(self,rect,_content,picture,gaps)
+
+
 func _draw_region(region: Rect2i, fill: Color, edge: Color = Color.TRANSPARENT) -> void:
 	var screen: Rect2 = _screen_region(region)
 	if not screen.has_area():
@@ -189,8 +268,8 @@ func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge
 		_draw_region(_line_bounds(a, b, radius), Color.TRANSPARENT, edge)
 		_note(b, "bounds preview")
 		return
-	for span: Rect2i in _line_spans:
-		_draw_region(span, tint)
+	if not (_true_wanted and tint == PREVIEW):
+		for span: Rect2i in _line_spans: _draw_region(span, tint)
 	if a == b:
 		_draw_region(Rect2i(b, Vector2i.ONE), Color.TRANSPARENT, edge)
 
@@ -290,11 +369,11 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 		_draw_region(region,Color.TRANSPARENT,edge)
 		_note(to,"bounds preview · %d cells max" % region.get_area())
 		return
-	var key: Array = [tool,from,to,radius,_extent,editor.material_id,p.duplicate(),selection]
+	var key: Array = [tool,from,to,radius,_extent,editor.paint_value(),p.duplicate(),selection]
 	if key!=_procedural_key or not is_same(_procedural_clip,clip):
 		_procedural_key=key
 		_procedural_clip=clip
-		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.material_id),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
+		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.paint_value()),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
 		_procedural_spans.clear()
 		if _procedural_plan.get("accepted",false):
 			var cells: PackedInt32Array = _procedural_plan.cells
@@ -319,13 +398,14 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 	_note(to,"%d cells" % int(_procedural_plan.count))
 
 
-func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
+func _cache_paste(clipboard: Dictionary, skip_empty: bool) -> bool:
 	var stamp_size: Vector2i = clipboard.get("size", Vector2i.ZERO)
 	var materials: PackedInt32Array = clipboard.get("materials", PackedInt32Array())
-	if stamp_size.x <= 0 or stamp_size.y <= 0 or materials.size() != stamp_size.x * stamp_size.y:
-		return
-	if not is_same(_clipboard, clipboard):
+	if stamp_size.x <= 0 or stamp_size.y <= 0 or materials.size() != stamp_size.x * stamp_size.y or materials.size() > Shapes.MAX_CELLS:
+		return false
+	if not is_same(_clipboard, clipboard) or _clipboard_skip_empty != skip_empty:
 		_clipboard = clipboard
+		_clipboard_skip_empty = skip_empty
 		_clipboard_spans.clear()
 		_clipboard_bounds_only = false
 		for y: int in range(stamp_size.y):
@@ -336,6 +416,7 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 				x += 1
 				while x < stamp_size.x and materials[y * stamp_size.x + x] == material_id:
 					x += 1
+				if skip_empty and material_id == 0: continue
 				if _clipboard_spans.size() >= MAX_MATERIAL_SPANS:
 					_clipboard_bounds_only = true
 					break
@@ -343,9 +424,16 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 			if _clipboard_bounds_only:
 				_clipboard_spans.clear()
 				break
+	return true
+
+
+func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
+	if not _cache_paste(clipboard, editor._transparent_paste.button_pressed): return
+	var stamp_size: Vector2i = clipboard.size
 	var valid: bool = cursor.x + stamp_size.x <= _extent.x and cursor.y + stamp_size.y <= _extent.y
-	var edge: Color = EDGE if valid else Color(1.0, 0.35, 0.3, 0.95)
-	if not _clipboard_bounds_only:
+	var blank := _clipboard_skip_empty and not _clipboard_bounds_only and _clipboard_spans.is_empty()
+	var edge: Color = EDGE if valid and not blank else Color(1.0, 0.35, 0.3, 0.95)
+	if not _clipboard_bounds_only and not _true_wanted:
 		for span: Dictionary in _clipboard_spans:
 			var region: Rect2i = span.region
 			region.position += cursor
@@ -353,8 +441,12 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 	_draw_region(Rect2i(cursor, stamp_size), Color.TRANSPARENT, edge)
 	if not valid:
 		_note(cursor, "paste exceeds world")
+	elif blank:
+		_note(cursor, "only Empty · nothing to paste")
 	elif _clipboard_bounds_only:
-		_note(cursor, "bounds preview")
+		_note(cursor, "bounds only · skip Empty" if _clipboard_skip_empty else "bounds preview")
+	elif _clipboard_skip_empty:
+		_note(cursor, "skip Empty")
 
 
 func _material_tint(material_id: int) -> Color:

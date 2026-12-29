@@ -133,21 +133,29 @@ void blocked_dry_inhibited_and_dormant() {
         World w(configuration()); prepare(w);
         rect(w, 63, 63, 3, 3, Material::Wall);
         require(w.set_cell_state(64, 64, m, 8, 0), "blocked root");
-        ticks(w, 48);
-        require(w.stored_state_a(64, 64) == 0U && count(w, m) == 1U, "blocked growth did not terminate");
+        // Vine, kelp, creeper and climber wait asleep with their energy. Coral sets
+        // hard at once; unfed mycelium starves slowly.
+        const bool waits = m != Material::LumenCoral && m != Material::Mycelium;
+        ticks(w, m == Material::Mycelium ? 1200 : 48);
+        require(w.stored_state_a(64, 64) == (waits ? 8U : 0U) && count(w, m) == 1U, "blocked growth policy changed");
         const auto frozen = w.content_hash(); ticks(w, 128);
         require(w.content_hash() == frozen, "blocked mature material was not stable");
     }
     World dry(configuration()); prepare(dry);
     require(dry.set_cell_state(64, 64, Material::TideKelp, 8, 0), "dry kelp");
     ticks(dry, 48);
-    require(count(dry, Material::TideKelp) == 1U && dry.stored_state_a(64, 64) == 0,
+    require(count(dry, Material::TideKelp) == 1U && dry.stored_state_a(64, 64) == 8,
             "isolated dry TideKelp escaped environmental limit");
+    rect(dry, 63, 65, 4, 1, Material::Wall); dry.set(66, 64, Material::Wall);
+    dry.set(65, 64, Material::Water); ticks(dry, 48);
+    require(count(dry, Material::TideKelp) > 1U, "watered TideKelp did not wake with its energy");
     World inhibited(configuration()); prepare(inhibited);
     require(inhibited.set_cell_state(64, 64, Material::BranchVine, 8, 0), "inhibited root");
     inhibited.set(65, 64, Material::InhibitorCell); ticks(inhibited, 48);
     require(count(inhibited, Material::BranchVine) == 1U &&
-            inhibited.stored_state_a(64, 64) == 0, "inhibitor did not exhaust local attempts");
+            inhibited.stored_state_a(64, 64) == 8, "inhibited root grew or lost its energy");
+    inhibited.set(65, 64, Material::Empty); ticks(inhibited, 48);
+    require(count(inhibited, Material::BranchVine) > 1U, "released root did not grow");
 
     // Enclosed quiet poison cannot supply unrelated activity to hide starvation.
     // Multiple coordinates exercise every four-tick phase; masked controls stay exact.

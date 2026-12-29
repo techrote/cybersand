@@ -9,7 +9,7 @@ const WORKBENCH_ID := "workbench/blank"
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const WORKBENCH_MAX_SIDE := 8192
 const WORKBENCH_MAX_CELLS := 8192 * 1024
-const MATERIAL_COUNT: int = 198
+const MATERIAL_COUNT: int = 329
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
 const WORKBENCH_MAX_RECORDS: int = 32768
@@ -112,7 +112,7 @@ static func validate(value: Variant) -> Dictionary:
 	if not transport.get("ok", false): return _error("Transport profile rejected")
 
 	var rectangles: Variant = _records(value.rectangles, 5, 8 * extent.x * extent.y,extent,
-		WORKBENCH_MAX_RECORDS if workbench else MAX_RECORDS)
+		WORKBENCH_MAX_RECORDS if workbench else MAX_RECORDS,workbench)
 	var fills: Variant = _records(value.partial_water_fills, 6, extent.x * extent.y,extent)
 	if rectangles == null or fills == null:
 		return _error("Invalid setup rectangle/fill or setup capacity exceeded")
@@ -240,7 +240,7 @@ static func _presentation(value: Variant, extent: Vector2i = Vector2i(SIDE,SIDE)
 		"profile":str(value.profile), "regions":regions}
 
 static func _records(value: Variant, stride: int, area_limit: int, extent: Vector2i,
-		record_limit: int = MAX_RECORDS) -> Variant:
+		record_limit: int = MAX_RECORDS, authored: bool = false) -> Variant:
 	if not value is Array or value.size() % stride != 0 or value.size() / stride > record_limit:
 		return null
 	var result: Array[int] = []
@@ -249,9 +249,15 @@ static func _records(value: Variant, stride: int, area_limit: int, extent: Vecto
 		if not _region(value.slice(offset, offset + 4),extent): return null
 		area += int(value[offset + 2]) * int(value[offset + 3])
 		if area > area_limit: return null
-		if not _integer(value[offset + 4], 0, MATERIAL_COUNT - 1 if stride == 5 else 255): return null
-		if stride == 5 and int(value[offset + 4]) == 10: return null
-		if stride == 6 and not _integer(value[offset + 5], 0, 12): return null
+		if stride == 5:
+			# Only Workbench construction carries a typed 16-bit paint value.
+			# Scheduled events and ordinary experiment rectangles remain IDs.
+			if not _integer(value[offset+4],0,0xffffff if authored else MATERIAL_COUNT-1): return null
+			var paint := int(value[offset+4])
+			var material := CyberMaterialFinish.material_of(paint)
+			if material >= MATERIAL_COUNT or material == 10: return null
+			if authored and not CyberMaterialFinish.valid_value(paint): return null
+		elif not _integer(value[offset+4],0,255) or not _integer(value[offset+5],0,12): return null
 		for index: int in range(stride): result.append(int(value[offset + index]))
 	return result
 

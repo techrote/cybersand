@@ -35,14 +35,15 @@ SCENES = [
 ]
 
 
-def census(values):
-    require(isinstance(values, list) and len(values) == 256, "Complete 256-slot observation required")
+def census(values, width=256):
+    require(isinstance(values, list) and len(values) == width, "Incomplete material census")
     result = [integer(v, "material census", 0, 1 << 31) for v in values]
     require(result[0] == result[10] == 0, "Empty/reserved identity claims material custody")
     return result
 
 
 def observe(row, catalogue_slots):
+    width = 512 if catalogue_slots in (318, 329) else 256
     tick = integer(row["tick"], "native frontier", 1, 1 << 40)
     integer(row["physics_step"], "selected frontier", 0, 1 << 40)
     # Godot exposes RefCounted ObjectIDs through signed Variant integers. Keep
@@ -54,7 +55,7 @@ def observe(row, catalogue_slots):
     space = digest_value(row["space_id"])
     require(-(1 << 63) <= native_id < (1 << 63) and native_id != 0 and space > 0,
             "Missing actual World/selected-space identity")
-    total, native = census(row["counts"]), census(row["world_counts"])
+    total, native = census(row["counts"], width), census(row["world_counts"], width)
     scan = row["world_scan"]
     require(scan["origin"] == [0,0] and scan["extent"] == [512,256] and scan["failed"] is False and
             scan["completed_tick"] == scan["attempted_tick"] == tick and
@@ -63,23 +64,23 @@ def observe(row, catalogue_slots):
     scanned = [integer(value, "stored World catalogue count", 0, 512*256) for value in scan["counts"]]
     require(sum(scanned) == 512*256 and scanned[10] == 0, "Independent actual World scan omits cells or reuses reserved identity")
     scanned[0] = 0
-    scanned.extend([0] * (256-len(scanned)))
+    scanned.extend([0] * (width-len(scanned)))
     resident = row["resident_scan"]
     require(resident.get("ok") is True and resident["schema"] == "resident-material-census-v1" and
             resident["outcome"] == "CompleteResidentMaterialCensus" and resident["tick"] == tick and
             resident["maximum_cells"] == 2097152 and 0 < resident["scanned_cells"] <= resident["maximum_cells"] and
             resident["scanned_cells"] == integer(resident["resident_chunks"], "actual resident chunks", 1, 128) * 128 * 128,
             "Independent resident World census is incomplete, stale or outside its bounded scan")
-    stored, outside = census(resident["material_counts"]), census(resident["outside_viewport_counts"])
+    stored, outside = census(resident["material_counts"], width), census(resident["outside_viewport_counts"], width)
     require(stored == native and [a+b for a, b in zip(scanned, outside)] == stored,
             "Published native census does not close independent inside/outside resident material")
     accounting = row["accounting"]
-    ledger = [0] * 256
+    ledger = [0] * width
     for name, sign in (("setup_created", 1), ("authored_created", 1), ("authored_destroyed", -1),
                        ("world_tick_delta", 1), ("created", 1), ("destroyed", -1), ("expired", -1), ("reset_disposed", -1)):
         values = accounting[name]
-        require(isinstance(values, list) and len(values) == 256, "Incomplete actual native reaction/authoring ledger")
-        for material in range(1, 256):
+        require(isinstance(values, list) and len(values) == width, "Incomplete actual native reaction/authoring ledger")
+        for material in range(1, width):
             value = integer(values[material], "actual accounting counter", -(1 << 40) if name == "world_tick_delta" else 0, 1 << 40)
             ledger[material] += sign * value
     require(ledger == total, "Complete actual material inventory does not close native reaction and authoring accounting")
@@ -291,7 +292,7 @@ def live_rendered_timing(scene, capture):
     expected_before = scene.get("after_support", scene["initial"])["counts"].copy()
     if scene["key"] == "acid-undercut":
         expected_before[12] += 3
-    require(census(before["counts"]) == expected_before and
+    require(census(before["counts"], len(expected_before)) == expected_before and
             all(before[key] == scene["initial"][key] for key in ("tick", "physics_step", "native_instance_id")) and
             all(after[key] == scene["final"][key] for key in ("tick", "physics_step", "native_instance_id", "counts")),
             "Live rendering is not bound to the registered actual source/final material frontiers")
@@ -408,13 +409,57 @@ def view_controls(report, first_scene):
             "world_extent": [512, 256], "owner_resolution_acceptance": "NOT_RUN"}
 
 
+def acid_control(row, initial, final, slots):
+    """Reconcile the sealed inlets independently of gallery motion qualification."""
+    require(row["reagent_queue"].get("accepted") is True and row["reagent_queue"]["queued_cells"] == 3 and
+            row["reagent_repeat_refusal"].get("accepted") is False, "Native Acid source/occupied-inlet refusal missing")
+    require(len(native_cells(row["reagent_readback"], 12)) == 3 and
+            all(cell["actual"]["state_a"] == 255 and cell["actual"]["state_b"] == 0
+                and cell["actual"]["temperature"] == 200 for cell in row["reagent_readback"]),
+            "Acid charge payload changed")
+    expected = initial["counts"].copy()
+    expected[12] += 3
+    losses = []
+    for material in (7, 43, 62):
+        loss = initial["counts"][material] - final["counts"][material]
+        require(integer(row["observed_corrosion_losses"][str(material)], "recorded corrosion", 0, 99) == loss,
+                "Actual independent material corrosion missing or inconsistent")
+        require(row["final"]["accounting"]["destroyed"][material] - row["initial"]["accounting"]["destroyed"][material] == loss,
+                "Chemical material sink is not attributed to the native reaction")
+        expected[material] -= loss
+        losses.append(loss)
+    require(final["counts"] == expected and len(final["bodies"]) > len(initial["bodies"]), "Chemical severance failed material census or continuing fragment admission")
+    acid = row["final"]["acid"]
+    require(len(acid) == 3 and len({tuple(a["position"]) for a in acid}) == 3 and
+            all(a["actual"]["owner"] == "World" and a["actual"]["material"] == 12 for a in acid),
+            "Complete direct native Acid inventory missing")
+    if slots in (318, 329):
+        # The three inlets are independent. A total alone could hide
+        # a debit transferred to the steel bay that stayed intact.
+        require(native_cells(row["reagent_readback"], 12) == {(99, 167), (243, 167), (387, 167)},
+                "Wrong Acid inlet placement")
+        require(losses == [2, 1, 0], "Expected two Wood losses, one RedBrick and intact SteelPlate")
+        ordered = sorted(acid, key=lambda cell: cell["position"][0])
+        for cell, inlet, loss, cost in zip(ordered, (99, 243, 387), losses, (24, 44, 128)):
+            # The three inlet centres are 144 cells apart.
+            require(abs(cell["position"][0]-inlet) < 72 and
+                    integer(cell["actual"]["state_a"], "Acid strength", 1, 255) == 255 - cost*loss,
+                    "Substrate debit or surviving Acid bay changed")
+    else:
+        require(all(loss > 0 for loss in losses) and
+                sum(integer(a["actual"]["state_a"], "Acid strength", 0, 255) for a in acid) == 765 - 24 * sum(losses),
+                "Existing native Acid strength debit does not account for material dissolution")
+
+
 def reduce_report(report):
     require(report.get("schema") == "cybersand.m5.gallery.actual-engine.v1" and
             report.get("ok") is True and report.get("failures") == [] and report.get("retired") is True,
             "Actual gallery execution failed or did not retire")
     require(report.get("canonical_405_matched_cases") == "NOT_RUN", "Gallery launders original trajectory qualification")
     catalogue = report["native_catalogue"]
-    slots = integer(catalogue["allocated_slots"], "actual loaded catalogue allocation", 11, 256)
+    slots = integer(catalogue["allocated_slots"], "actual loaded catalogue allocation", 11, 318)
+    require(slots <= 256 or slots in (318, 329), "Unregistered wide gallery catalogue")
+    width = 512 if slots in (318, 329) else 256
     require(catalogue["schema_version"] == 1 and len(catalogue["materials"]) == slots and
             [material["id"] for material in catalogue["materials"]] == list(range(slots)) and
             catalogue["materials"][10]["valid"] is False, "Actual loaded material identities or reserved slot changed")
@@ -456,7 +501,10 @@ def reduce_report(report):
             numerical_differences.extend({"scene": key, "phase": phase, **difference} for difference in observed["raw_motion_differences"])
         require(initial["identity"] not in worlds and initial["identity"] == final["identity"], "Gallery reused or replaced an active World")
         worlds.add(initial["identity"])
-        expected = [authored.get(i, 0) for i in range(256)]
+        if slots in (318, 329) and environment == "acid":
+            # Each cantilever has a 9x12 weight, a 7x7 arm and a three-cell neck.
+            authored = {1: 3878, 7: 160, 43: 160, 62: 160}
+        expected = [authored.get(i, 0) for i in range(width)]
         require(initial["counts"] == expected and len(initial["bodies"]) == population, "Authored scene exact input population changed")
         require(row["authored_receipt"].get("accepted") is True and row["authored_receipt"]["key"] == key,
                 "No actual scene authoring receipt")
@@ -481,29 +529,7 @@ def reduce_report(report):
             refusal = row["support_repeat_refusal"]
             require(refusal.get("accepted") is False and refusal["reason"] == "marked_support_changed", "Stale marker can erase replacement matter")
         if environment == "acid":
-            require(row["reagent_queue"].get("accepted") is True and row["reagent_queue"]["queued_cells"] == 3 and
-                    row["reagent_repeat_refusal"].get("accepted") is False, "Native Acid source/occupied-inlet refusal missing")
-            require(len(native_cells(row["reagent_readback"], 12)) == 3 and
-                    all(cell["actual"]["state_a"] == 255 and cell["actual"]["state_b"] == 0
-                        and cell["actual"]["temperature"] == 200 for cell in row["reagent_readback"]),
-                    "Acid charge payload changed")
-            expected[12] += 3
-            total_loss = 0
-            for material in (7, 43, 62):
-                loss = initial["counts"][material] - final["counts"][material]
-                require(0 < loss <= 99 and integer(row["observed_corrosion_losses"][str(material)], "recorded corrosion", 0, 99) == loss,
-                        "Actual independent material corrosion missing or inconsistent")
-                require(row["final"]["accounting"]["destroyed"][material] - row["initial"]["accounting"]["destroyed"][material] == loss,
-                        "Chemical material sink is not attributed to the native reaction")
-                expected[material] -= loss
-                total_loss += loss
-            require(final["counts"] == expected and len(final["bodies"]) > population, "Chemical severance failed material census or continuing fragment admission")
-            acid = row["final"]["acid"]
-            require(len(acid) == 3 and len({tuple(a["position"]) for a in acid}) == 3 and
-                    all(a["actual"]["owner"] == "World" and a["actual"]["material"] == 12 for a in acid),
-                    "Complete direct native Acid inventory missing")
-            require(sum(integer(a["actual"]["state_a"], "Acid strength", 0, 255) for a in acid) == 765 - 24 * total_loss,
-                    "Existing native Acid strength debit does not account for material dissolution")
+            acid_control(row, initial, final, slots)
         elif environment == "thermal":
             require(final["counts"][7] == 1956 and len(final["bodies"]) == 9 and
                     row["final"]["accounting"]["destroyed"][7] - row["initial"]["accounting"]["destroyed"][7] == 3,
@@ -580,7 +606,7 @@ def reduce_report(report):
             and tools["tool_readback"][2]["actual"]["temperature"] == 1200, "Environmental authoring payload changed")
     inspections = tools["native_inspection"]
     require(len(inspections) == 3, "Missing direct native environmental inspection")
-    authored_tools = census(tools["initial"]["counts"])
+    authored_tools = census(tools["initial"]["counts"], width)
     authored_tools[1] += 15
     authored_tools[3] += 1
     authored_tools[8] += 1
@@ -594,7 +620,7 @@ def reduce_report(report):
         require(inspection["direct"] == observed["native_readback"] == direct["actual"] and
                 all(payload[key] == direct["actual"][key] for key in ("material", "state_a", "state_b", "temperature")) and
                 payload["material_name"] == direct["actual"]["material_name"], "Native inspector misreports material state")
-        require(census(inspection["before"]) == census(inspection["after"]) == authored_tools,
+        require(census(inspection["before"], width) == census(inspection["after"], width) == authored_tools,
                 "Material inspection alters actual native/coherent inventory")
     ignited, retained, continued = (read_observation(tools[k]) for k in ("ignited", "after_stateful_refusal", "thermal_after"))
     require(ignited["identity"] == retained["identity"] == continued["identity"] and
@@ -628,9 +654,9 @@ def reduce_report(report):
             and inspected["payload"]["material"] == 43 and inspected["payload"]["temperature"] == 200
             and inspected["payload"]["state_a"] == inspected["payload"]["state_b"] == 0
             and compact["stored_inspection"] == inspected, "Returned compact inspection aliases retained material state")
-    expected_compact = [0] * 256
+    expected_compact = [0] * width
     expected_compact[1], expected_compact[43] = 2048, 815
-    require(census(compact["before"]) == census(compact["after"]) == expected_compact,
+    require(census(compact["before"], width) == census(compact["after"], width) == expected_compact,
             "Compact inspection changes the complete material census")
     require(compact["rendered_rgba"] == compact["native_full_pixel_rgba"] == catalogue["materials"][43]["rgba"],
             "Compact material display changes the native ambient colour during representation transfer")
@@ -639,7 +665,7 @@ def reduce_report(report):
             "Authored thermal state refusal population changed")
     for item in refused_states:
         require(item["receipt"].get("accepted") is False and item["receipt"]["reason"] == "invalid_authored_recipe"
-                and item["receipt"]["errors"] and census(item["before"]) == census(item["after"]) == expected_compact
+                and item["receipt"]["errors"] and census(item["before"], width) == census(item["after"], width) == expected_compact
                 and item["tick_before"] == item["tick_after"] == compact["observation"]["tick"]
                 and item["native_instance_id"] == compact["observation"]["native_instance_id"],
                 "Invalid authored state writes material, advances time or replaces the World")

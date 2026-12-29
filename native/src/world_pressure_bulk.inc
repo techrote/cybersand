@@ -91,7 +91,7 @@ struct World::PressureBulkState {
     std::vector<std::size_t> by_row;               // slot indices sorted by (y, x)
     std::vector<Task> column_tasks, row_tasks;
     std::vector<std::size_t> column_parity[2];     // column task indices by chunk-x parity
-    std::vector<std::uint64_t> changed, live, covered, airborne, dropping, chasm; // per slot x words
+    std::vector<std::uint64_t> changed, live, covered, airborne, dropping; // per slot x words
     std::vector<RowScratch> scratch;               // per row task
     struct RunEnd { std::size_t slot = 0; std::int32_t ly = -1; };  // ly < 0: no open run
     std::vector<std::vector<RunEnd>> runs;         // per column task: compaction write cell per x
@@ -133,7 +133,6 @@ void World::reserve_pressure_bulk() {
     state.covered.reserve(config_.maximum_chunk_count * state.words);
     state.airborne.reserve(config_.maximum_chunk_count * state.words);
     state.dropping.reserve(config_.maximum_chunk_count * state.words);
-    state.chasm.reserve(config_.maximum_chunk_count * state.words);
 }
 
 bool World::pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept {
@@ -224,7 +223,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
     state.covered.assign(slot_count * words, 0U);
     state.airborne.assign(slot_count * words, 0U);
     state.dropping.assign(slot_count * words, 0U);
-    state.chasm.assign(slot_count * words, 0U);
     // Processable blocks: active and inside the selected cores.
     for (auto& slot : state.slots) {
         if (!slot.chunk->active) continue;
@@ -335,6 +333,15 @@ void World::advance_pressure_bulk(TickStats& stats) {
                               std::int64_t before, std::int64_t after, std::int64_t before_over = 0,
                               std::int64_t after_over = 0) {
         set_mass_into(*slot.chunk, slot, slot_index, at, before, after, before_over, after_over);
+    };
+
+    // Most rows of most chunks hold no Water: one quick look at a row's materials
+    // spares every per-cell question about it.
+    const auto wet_row = [&](const Chunk& chunk, std::int32_t ly) {
+        const auto* cells = chunk.cells.data() + static_cast<std::size_t>(ly) * stride;
+        unsigned any = 0;
+        for (std::int32_t lx = 0; lx < size; ++lx) any |= cells[lx].material_value() == Material::Water ? 1U : 0U;
+        return any != 0U;
     };
 
     // ---- Pass 1: columns. ----
@@ -452,6 +459,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
                 return true;
             };
             for (std::int32_t ly = size; ly-- > 0;) {
+                if (!wet_row(*slot.chunk, ly)) { std::fill(blob.begin(), blob.end(), 0); continue; }
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
                     auto& peel = blob[static_cast<std::size_t>(lx)];
@@ -681,6 +689,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
             if (slot.processable == 0U) continue;
             const auto origin_y = slot.coord.y * size;
             for (std::int32_t ly = size; ly-- > 0;) {
+                if (!wet_row(*slot.chunk, ly)) continue;
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
                     const Ref self{&slot, slot_index, at};
@@ -769,6 +778,7 @@ void World::advance_pressure_bulk(TickStats& stats) {
             const Chunk* upper = k > 0 && state.slots[slot_index - 1].coord.y + 1 == slot.coord.y
                 ? state.slots[slot_index - 1].chunk : find_chunk({slot.coord.x, slot.coord.y - 1});
             for (std::int32_t ly = 0; ly < size; ++ly) {
+                if (!wet_row(*slot.chunk, ly)) continue;
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
                         if (slot.chunk->cells[at].material_value() != Material::Water) continue;
@@ -805,7 +815,12 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         !masked(bx, by) ? 1 : 0;
                 }
             }
+            bool wet = wet_row(*slot.chunk, size - 1);
             for (std::int32_t ly = size; ly-- > 0;) {
+                // A dry row only says what lies under the row above it.
+                const bool dry = !wet, wet_above = ly > 0 && wet_row(*slot.chunk, ly - 1);
+                wet = wet_above;
+                if (dry && ly > 0 && !wet_above) continue;
                 for (std::int32_t lx = 0; lx < size; ++lx) {
                     const auto at = static_cast<std::size_t>(ly) * stride + static_cast<std::size_t>(lx);
                     auto& state_below = below[static_cast<std::size_t>(lx)];
@@ -816,8 +831,6 @@ void World::advance_pressure_bulk(TickStats& stats) {
                         state_below = state_below != 0 ? 2 : 0;
                         if (state_below == 2) bit_set(state.airborne, slot_index, at);
                     } else {
-                        // Chasm: open Empty over open Empty (a drop beside a lip).
-                        if (material == Material::Empty && !body && state_below == 1) bit_set(state.chasm, slot_index, at);
                         state_below = material == Material::Empty && !body ? 1 : 0;
                     }
                 }

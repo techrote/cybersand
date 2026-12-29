@@ -72,7 +72,7 @@ func test_mechanical_presets() -> void:
 		expect(int(first.part_count) >= 1 and int(first.part_count) <= 8, "mechanical preset respects eight-part capacity")
 		expect(runtime.render_parts().size() == int(first.part_count), "rendered player parts are actual collision bodies")
 		var start: Vector2 = first.position
-		var movement: Vector2 = Vector2.RIGHT if id == &"acrobat" else Vector2.UP
+		var movement: Vector2 = Vector2.RIGHT if id in [&"acrobat", &"gyrocube"] else Vector2.UP
 		for tick: int in range(45):
 			expect(runtime.submit_action({"move": movement, "effort": 1.0}), "human movement admitted for " + str(id))
 			runtime.step()
@@ -356,7 +356,7 @@ func test_playground_ui() -> void:
 	scene.set_physics_process(false)
 	await process_frame
 	scene._notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_IN)
-	expect(scene._buttons.size() == 7 and scene.runtime.active(), "real player scene builds all seven choices")
+	expect(scene._buttons.size() == 8 and scene.runtime.active(), "real player scene builds all eight choices")
 	var ids: Array = [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"] if physical_only else Course.PRESETS
 	for id: StringName in ids:
 		var index: int = Course.PRESETS.find(id)

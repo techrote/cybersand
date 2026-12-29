@@ -137,6 +137,7 @@ func _thermal_bytes() -> PackedByteArray:
 	_put(bytes, 10, 8, 0, 0, 0, 32767)
 	_put(bytes, 11, 8, 3, 255, 7, -1234)
 	_put(bytes, 12, 8, 3, 0, 0, 2718)
+	_put(bytes, 13, 8, 255) # Sand Cast is valid at the upper edge of a CYSD byte.
 	return bytes
 
 func _thermal_payload() -> void:
@@ -170,6 +171,7 @@ func _thermal_payload() -> void:
 		_cell(world, Vector2i(10, 8), 0, 0, 0, 32767)
 		_cell(world, Vector2i(11, 8), 3, 255, 7, -1234)
 		_cell(world, Vector2i(12, 8), 0, 0, 0, 2718)
+		_cell(world, Vector2i(13, 8), 255, 0, 0, 200)
 		expect(bridge.export_level(world) == expected_export, "all1,048,576 exported tuples match input except documented Water-zero canonicalization")
 		payload_hashes.append(receipt.prepared_payload_hash)
 		expect(not bridge.commit_liquid_world(world, token), "installed thermal token cannot replay")
@@ -242,7 +244,8 @@ func _refusals_atomicity() -> void:
 	var invalid: PackedByteArray = valid.duplicate()
 	invalid.append(0)
 	_refuse(world, invalid, defaults, "long payload")
-	for lanes: Array in [[255, 0, 0], [0, 1, 0], [0, 0, 1]]:
+	# ID 10 is the permanent reserved hole in the legacy material byte.
+	for lanes: Array in [[10, 0, 0], [0, 1, 0], [0, 0, 1]]:
 		invalid = valid.duplicate()
 		_put(invalid, 30, 31, lanes[0], lanes[1], lanes[2])
 		_refuse(world, invalid, defaults, "invalid material or noncanonical Empty " + str(lanes))

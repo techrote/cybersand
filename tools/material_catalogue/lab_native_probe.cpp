@@ -50,8 +50,8 @@ cybersand::MaterialDefinition descriptor(std::size_t id) {
 }
 
 struct PairDifference {
-    unsigned source = 0;
-    unsigned target = 0;
+    std::size_t source = 0;
+    std::size_t target = 0;
     unsigned example_roll = 0;
     unsigned different_rolls = 0;
 };
@@ -72,23 +72,24 @@ struct Comparison {
 Comparison compare(std::span<const cybersand::PairInteractionRule> candidate_rules) {
     // Unique directed queries in either sparse set include removed domains,
     // self-pairs and separately authored opposite Ordered rules exactly once.
-    std::array<bool, 65536> queries{};
+    constexpr std::size_t stride = shadow::kMaterialDefinitions.size();
+    std::array<bool, stride * stride> queries{};
     const auto include = [&queries](std::span<const cybersand::PairInteractionRule> rows) {
         for (const auto& rule : rows) {
             const auto first = static_cast<unsigned>(rule.first);
             const auto second = static_cast<unsigned>(rule.second);
-            queries[first * 256U + second] = true;
+            queries[first * stride + second] = true;
             if (rule.match != cybersand::InteractionMatchKind::Ordered)
-                queries[second * 256U + first] = true;
+                queries[second * stride + first] = true;
         }
     };
     include(candidate_rules);
     include(InteractionRules::pair_rules());
     Comparison result{};
-    for (unsigned pair = 0; pair < queries.size(); ++pair) {
+    for (std::size_t pair = 0; pair < queries.size(); ++pair) {
         if (!queries[pair]) continue;
         ++result.queried_pairs;
-        PairDifference change{pair / 256U, pair % 256U, 0U, 0U};
+        PairDifference change{pair / stride, pair % stride, 0U, 0U};
         for (unsigned roll = 0; roll < 256U; ++roll) {
             const auto source = static_cast<Material>(change.source);
             const auto target = static_cast<Material>(change.target);
@@ -164,31 +165,33 @@ void print_comparison(const Comparison& result, std::span<const cybersand::PairI
     std::cout << "]}";
 }
 
-unsigned number(const char* value) {
+unsigned number(const char* value, unsigned maximum) {
     char* end = nullptr;
     const auto result = std::strtoul(value, &end, 10);
-    if (end == value || *end != '\0' || result > 255U) std::exit(3);
+    if (end == value || *end != '\0' || result > maximum) std::exit(3);
     return static_cast<unsigned>(result);
 }
 }  // namespace
 
 int main(int argc, char** argv) {
     if (argc != 5) return 3;
-    const auto candidate_id = number(argv[1]);
-    const auto source_id = number(argv[2]);
-    const auto target_id = number(argv[3]);
-    const auto roll = number(argv[4]);
+    const auto candidate_id = number(argv[1], 329U);
+    const auto source_id = number(argv[2], 328U);
+    const auto target_id = number(argv[3], 328U);
+    const auto roll = number(argv[4], 255U);
     require(candidate_id < shadow::kMaterialDefinitions.size(), "Candidate descriptor is absent");
-    require(cybersand::kMaterialDefinitions.size() == 198U, "Production registry changed");
-    require(!cybersand::valid_material(10U) && !cybersand::valid_material(198U), "Reserved/new production identities changed");
-    require(cybersand::valid_material(167U) && cybersand::valid_material(197U), "Megaflora production identity missing");
+    require(cybersand::kMaterialDefinitions.size() == 329U, "Production registry changed");
+    require(!cybersand::valid_material(10U) && !cybersand::valid_material(329U), "Reserved/new production identities changed");
+    require(cybersand::valid_material(167U) && cybersand::valid_material(234U) && cybersand::valid_material(237U) &&
+            cybersand::valid_material(238U) && cybersand::valid_material(256U) && cybersand::valid_material(301U) &&
+            cybersand::valid_material(302U) && cybersand::valid_material(309U) && cybersand::valid_material(310U) && cybersand::valid_material(317U) && cybersand::valid_material(318U) && cybersand::valid_material(328U), "Appended production identity missing");
     const auto compiled = descriptor(candidate_id);
     const auto& cap = shadow::kCapabilities[candidate_id];
     require(compiled.valid && cap.valid, "Candidate validity was not compiled");
     require(compiled.density == shadow::kMaterialDefinitions[candidate_id].density, "Native descriptor conversion lost density");
     require(compiled.rgba == shadow::kMaterialDefinitions[candidate_id].rgba, "Native descriptor conversion lost appearance bytes");
     require(shadow::kVisualStateSources[candidate_id] <= 2U, "Unsupported visual projection");
-    if (candidate_id == 198U) {
+    if (candidate_id == 329U) {
         require(!cap.hard_surface, "Synthetic powder inherited a hard-surface identity");
         require(compiled.kernel == cybersand::RuleKernel::Sand && compiled.state == cybersand::MaterialState::Powder,
                 "Synthetic fixture changed its qualified mechanism");

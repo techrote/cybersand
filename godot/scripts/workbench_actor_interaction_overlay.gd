@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func _draw() -> void:
 	if interaction == null or interaction.bench == null: return
-	var proposed: Dictionary = interaction.placement
+	var proposed: Dictionary = interaction.placement if interaction.stamp_preview.is_empty() else interaction.stamp_preview
 	if not proposed.is_empty():
 		var color := Color("7debc0") if proposed.get("valid",false) else Color("ff6c7a")
 		for part: Dictionary in proposed.get("polygons",[]):

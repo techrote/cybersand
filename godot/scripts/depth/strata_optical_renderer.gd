@@ -42,6 +42,11 @@ func register_plane(id: String, drawable: TextureRect) -> void:
 	_classic[id] = drawable.material
 
 
+func classic_haze(id: String) -> float:
+	var value: Variant = _classic[id].get_shader_parameter("haze") if _classic.has(id) else null
+	return float(value) if value != null else 0.0
+
+
 func set_classic_haze(id: String, value: float) -> void:
 	if not _classic.has(id): return
 	_classic[id].set_shader_parameter("haze", value)
@@ -99,7 +104,7 @@ func advance(delta: float) -> void:
 
 
 func sync_view(extent: Vector2i, origin: Vector2, view_size: Vector2,
-		parallax_strength: float, play_material: ShaderMaterial, actor_bounds: Array[Rect2] = []) -> void:
+		parallax_strength: float, play_material: ShaderMaterial, actor_bounds: Array[Rect2] = [], offsets: Dictionary = {}) -> void:
 	if not active() or not _needs_play_mask(): return
 	var texture: Variant = play_material.get_shader_parameter("current_world_texture") if play_material != null else null
 	var player_rect := Vector4(-4096.0, -4096.0, 0.0, 0.0)
@@ -120,7 +125,8 @@ func sync_view(extent: Vector2i, origin: Vector2, view_size: Vector2,
 	for id: String in REAR_IDS:
 		if not _using_optics(id): continue
 		var depth := float(_planes.get(id, {}).get("depth", 0.0))
-		_uniform(id, "play_offset", camera_delta * depth * parallax_strength * parallax_scale(id))
+		# The presenter passes the offset it really drew with, already on a whole screen pixel.
+		_uniform(id, "play_offset", offsets.get(id, camera_delta * depth * parallax_strength * parallax_scale(id)))
 		_uniform(id, "play_mask_available", texture is Texture2D)
 		if texture is Texture2D: _uniform(id, "play_cells", texture)
 		_uniform(id, "player_rectangle", player_rect)

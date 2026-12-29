@@ -152,15 +152,16 @@ inline constexpr std::string_view kBuildingMaterialPassId = "int.pass.mat002-bui
 inline constexpr std::size_t kCurrentOraclePairRuleCount = 14U;
 
 inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{
-    {"int.pair.lava-water.quench.v1",
+    {"int.pair.lava-water.crust.v2",
      interaction_channel_bit(InteractionChannel::ThermalPhase) |
          interaction_channel_bit(InteractionChannel::ChemicalConversionProducts) |
          interaction_channel_bit(InteractionChannel::AuthoritativeEmissionsByproducts),
      InteractionTriggerKind::PairContact, InteractionMatchKind::UnorderedRolePreserving,
-     Material::Lava, Material::Water, Material::Stone, Material::Steam, 255,
+     Material::Lava, Material::Water, Material::LavaCrust, Material::Steam, 255,
      "replace both participants; preserve role-specific products",
      interaction_revalidation_bit(InteractionRevalidationTag::WaterContact) |
-         interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact)},
+         interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact),
+     2U, "int.pair.lava-water.quench.v1"},
     {"int.pair.fire-water.extinguish.v1",
      interaction_channel_bit(InteractionChannel::ThermalPhase) |
          interaction_channel_bit(InteractionChannel::Combustion) |
@@ -755,7 +756,7 @@ struct SpecializedInteractionRule {
     std::string_view tuning_pass_id = "int.pass.current-oracle";
 };
 
-inline constexpr std::array<SpecializedInteractionRule, 19> kSpecializedInteractionRules{{
+inline constexpr std::array<SpecializedInteractionRule, 20> kSpecializedInteractionRules{{
     {"int.kernel.steam.condense.v1", interaction_channel_bit(InteractionChannel::ThermalPhase),
      InteractionTriggerKind::IntrinsicState, Material::Steam, RuleKernel::Steam,
      "native/src/world.cpp::RuleKernel::Steam", "lifetime expiry converts Steam to Water",
@@ -868,6 +869,15 @@ inline constexpr std::array<SpecializedInteractionRule, 19> kSpecializedInteract
      InteractionTriggerKind::IntrinsicState, Material::Foam, RuleKernel::Foam,
      "native/src/world.cpp::RuleKernel::Foam", "bounded intrinsic lifetime/disappearance",
      interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact)},
+    // The one appended family that makes or takes Water: Hearthstone boils and thaws,
+    // Chill Stone condenses, Desalt Reed clears Brine. Each cell is accounted here.
+    {"int.kernel.expansion.water-phase.v1",
+     interaction_channel_bit(InteractionChannel::ThermalPhase) |
+         interaction_channel_bit(InteractionChannel::ChemicalConversionProducts),
+     InteractionTriggerKind::NeighbourhoodContext, Material::Hearthstone, RuleKernel::Expansion,
+     "native/src/world_expansion_kernels.inc", "stored heat, stored cold and reeds converting Water, Steam, Ice and Brine",
+     interaction_revalidation_bit(InteractionRevalidationTag::WaterContact) |
+         interaction_revalidation_bit(InteractionRevalidationTag::ThermalCadence)},
 }};
 
 struct InteractionCoverageEntry {
@@ -1159,15 +1169,15 @@ public:
         return {};
     }
 
-    // Derived, never authored: one 256-bit partner set per material lets the
+    // Derived, never authored: one bounded partner set per material lets the
     // production resolver reject non-reacting neighbours without scanning
     // every rule. It is rebuilt from kPairInteractionRules at compile time.
-    using PartnerSet = std::array<std::uint64_t, 4>;
-    [[nodiscard]] static constexpr std::array<PartnerSet, 256> build_partner_sets() noexcept {
-        std::array<PartnerSet, 256> sets{};
+    using PartnerSet = std::array<std::uint64_t, kMaterialCapacity / 64>;
+    [[nodiscard]] static constexpr std::array<PartnerSet, kMaterialCapacity> build_partner_sets() noexcept {
+        std::array<PartnerSet, kMaterialCapacity> sets{};
         for (const auto& rule : kPairInteractionRules) {
-            const auto a = static_cast<std::uint8_t>(rule.first);
-            const auto b = static_cast<std::uint8_t>(rule.second);
+            const auto a = static_cast<std::uint16_t>(rule.first);
+            const auto b = static_cast<std::uint16_t>(rule.second);
             sets[a][b >> 6U] |= std::uint64_t{1} << (b & 63U);
             if (rule.match != InteractionMatchKind::Ordered) {
                 sets[b][a >> 6U] |= std::uint64_t{1} << (a & 63U);
@@ -1175,19 +1185,19 @@ public:
         }
         return sets;
     }
-    [[nodiscard]] static constexpr std::array<bool, 256> build_participants() noexcept {
-        std::array<bool, 256> participants{};
+    [[nodiscard]] static constexpr std::array<bool, kMaterialCapacity> build_participants() noexcept {
+        std::array<bool, kMaterialCapacity> participants{};
         for (const auto& rule : kPairInteractionRules) {
-            participants[static_cast<std::uint8_t>(rule.first)] = true;
-            participants[static_cast<std::uint8_t>(rule.second)] = true;
+            participants[static_cast<std::uint16_t>(rule.first)] = true;
+            participants[static_cast<std::uint16_t>(rule.second)] = true;
         }
         return participants;
     }
     [[nodiscard]] static constexpr bool may_pair(Material source, Material target) noexcept {
         constexpr auto sets = build_partner_sets();
-        const auto s = static_cast<std::uint8_t>(source);
-        const auto t = static_cast<std::uint8_t>(target);
-        return ((sets[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
+        const auto s = static_cast<std::uint16_t>(source);
+        const auto t = static_cast<std::uint16_t>(target);
+        return s < kMaterialCapacity && t < kMaterialCapacity && ((sets[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
     }
 
     [[nodiscard]] static constexpr PairInteractionMatch match_pair(
@@ -1224,7 +1234,7 @@ public:
 
     [[nodiscard]] static constexpr bool has_pair_rule(Material material) noexcept {
         constexpr auto participants = build_participants();
-        return participants[static_cast<std::uint8_t>(material)];
+        return static_cast<std::size_t>(material) < participants.size() && participants[static_cast<std::size_t>(material)];
     }
 };
 
@@ -1316,7 +1326,7 @@ public:
 }
 
 static_assert(kPairInteractionRules.size() == 56U);
-static_assert(kSpecializedInteractionRules.size() == 19U);
+static_assert(kSpecializedInteractionRules.size() == 20U);
 static_assert(kInteractionLayerKinds.size() == 5U);
 static_assert(InteractionRules::layer_precedence(InteractionLayerKind::ChannelDefault) <
               InteractionRules::layer_precedence(InteractionLayerKind::FamilyDefault));

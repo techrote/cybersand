@@ -29,7 +29,7 @@ func check_adapter() -> void:
 		return
 	expect(str(accepted.fingerprint).length() == 16, "Fingerprint is not a lossless hex identity")
 	var catalogue: Dictionary = generator.get_catalogue()
-	expect(catalogue.candidates.size() == 3 and catalogue.modules.size() >= 3, "Native candidate/module catalogue missing")
+	expect(catalogue.candidates.size() == 4 and catalogue.modules.size() >= 3, "Native candidate/module catalogue missing")
 	var oracle: Dictionary = generator.generate_chunk(Vector2i(-2, -1))
 	expect(oracle.ok and oracle.cells.size() == 1024, "Signed native chunk request failed")
 	var borrowed: Dictionary = generator.get_configuration()
@@ -50,7 +50,7 @@ func check_adapter() -> void:
 		{"seed": -1},
 		{"parameters": {"feature_scales": 64}},
 		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": 10}]},
-		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": 255}]},
+		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": Workbench.Palette.MATERIAL_COUNT}]},
 		{"modules": [{"id": "unknown", "module": "not-a-module", "bounds": [0, 0, 64, 64]}]},
 	]
 	for invalid: Dictionary in invalid_profiles:

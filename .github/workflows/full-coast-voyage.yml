@@ -1,0 +1,74 @@
+name: Full coast voyage (after merge)
+
+# Pull requests sail the same coast as three overlapping legs, at the same time.
+# This keeps the original uninterrupted voyage on both platforms without anyone
+# waiting for it: the committed runtime is used, so it needs no build.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-coast-voyage-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    name: uninterrupted voyage (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Sail the whole coast once
+        run: |
+          set -euo pipefail
+          git lfs pull --include "godot/addons/**/bin/*"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          python3 tools/ci/run_one_godot_case.py --godot "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" \
+            --case test_pixelboats_large_world --output build/voyage
+      - name: Retain the voyage evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-coast-voyage-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/voyage/
+          if-no-files-found: warn
+          retention-days: 30
+
+  windows:
+    name: uninterrupted voyage (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Allow long Windows paths
+        run: git config --global core.longpaths true
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Sail the whole coast once
+        run: |
+          set -euo pipefail
+          git lfs pull --include "godot/addons/**/bin/*"
+          curl --fail --location --retry 3 --output build-godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python -c "import sys; sys.path.insert(0,'tools/ci'); import hashlib, run_windows_godot_regressions as w; assert hashlib.sha512(open('build-godot.zip','rb').read()).hexdigest()==w.GODOT_SHA512"
+          python -m zipfile -e build-godot.zip build/godot
+          python tools/ci/run_one_godot_case.py --godot "$PWD/build/godot/Godot_v4.7-stable_win64_console.exe" \
+            --case test_pixelboats_large_world --output build/voyage
+      - name: Retain the voyage evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-coast-voyage-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/voyage/
+          if-no-files-found: warn
+          retention-days: 30

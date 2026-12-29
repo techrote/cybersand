@@ -1,9 +1,12 @@
 #pragma once
 
 #include "cybersand/material.hpp"
+#include "cybersand/material_rules.hpp"
 #include "cybersand/object_shard.hpp"
 #include <algorithm>
+#include <array>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <span>
 #include <stdexcept>
@@ -22,7 +25,7 @@ public:
           revisions_(checked_area(width, height)),
           materials_(revisions_.size(), Material::Empty),
           queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()),
-          lava_(revisions_.size()) {}
+          lava_(revisions_.size()), tiles_((static_cast<std::size_t>((width + 63U) / 64U) * ((height + 63U) / 64U) + 63U) / 64U, UINT64_MAX) {}
 
     void observe(std::int64_t x, std::int64_t y, Material material) noexcept {
         if (!contains(x, y)) return;
@@ -32,23 +35,21 @@ public:
             return;
         }
         revisions_[at] = ++revision_;
-        if (materials_[at] != material) {
-            const auto previous = topology_class(materials_[at]);
-            materials_[at] = material;
-            // Fire/Smoke/Sand motion is still payload-observed, but it cannot
-            // create a Wood bond or remove a scenery anchor. Such movement
-            // must not invalidate an otherwise unchanged structural census.
-            if (previous == topology_class(material)) return;
-            if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
-            ++topology_revision_;
-            if (!queued_[at]) {
-                // One bit and one slot per admitted coordinate: no overflow
-                // can be hidden by dropping an invalidation.
-                if (count_ == queue_.size()) { exhausted_ = true; return; }
-                queued_[at] = 1;
-                queue_[(head_ + count_) % queue_.size()] = static_cast<std::uint32_t>(at);
-                ++count_;
-            }
+        if (materials_[at] != material) changed(at, x, y, material);
+    }
+    // The same for `count` cells of one row, which a worker's job may have written. They
+    // share one number: a witness is only ever compared with one of the same cell.
+    template<class MaterialAt>
+    void observe_row(std::int64_t x, std::int64_t y, std::int64_t count, MaterialAt material_at) noexcept {
+        const auto from = std::max(x, x_), to = std::min(x + count, x_ + static_cast<std::int64_t>(width_));
+        if (from >= to || !contains(from, y)) return;
+        if (revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
+        const auto at = index(from, y);
+        const auto cells = static_cast<std::size_t>(to - from);
+        std::fill_n(revisions_.begin() + static_cast<std::ptrdiff_t>(at), cells, ++revision_);
+        for (std::size_t i = 0; i < cells; ++i) {
+            const Material material = material_at(from - x + static_cast<std::int64_t>(i));
+            if (materials_[at + i] != material) changed(at + i, from + static_cast<std::int64_t>(i), y, material);
         }
     }
     [[nodiscard]] bool pop(std::int64_t& x, std::int64_t& y) noexcept {
@@ -77,6 +78,7 @@ public:
         else ++incarnation_;
         if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) exhausted_ = true;
         else ++topology_revision_;
+        std::fill(tiles_.begin(), tiles_.end(), UINT64_MAX);
         for (std::size_t i = 0; i < revisions_.size(); ++i) {
             if (revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; break; }
             revisions_[i] = ++revision_;
@@ -86,6 +88,35 @@ public:
                 ++count_;
             }
         }
+    }
+    // What burns so fast that it breaks things. Every cell of gas, vapour, dust or powder
+    // that catches fire adds to the heat of its place; the heat fades within some turns, so a
+    // flame that creeps along never gets there. 0 for no bursts at all.
+    struct Burst { std::int64_t x{}, y{}; float heat{}; };
+    void set_burst(float at) { burst_at_ = at; heat_.assign(at == 0.F ? 0U : heat_columns() * ((height_ + 31U) / 32U), {}); }
+    // Once a turn: the places hot enough, hottest first, which start again from nothing.
+    void take_bursts(std::vector<Burst>& out) {
+        out.clear();
+        for (std::size_t i = 0; i < heat_.size(); ++i) {
+            auto& h = heat_[i];
+            if (h.sum <= 0.F) continue;
+            if (h.sum >= burst_at_) { out.push_back({x_ + static_cast<std::int64_t>(h.x / h.sum), y_ + static_cast<std::int64_t>(h.y / h.sum), h.sum}); h = {}; continue; }
+            h.sum *= 0.85F; h.x *= 0.85F; h.y *= 0.85F;
+            if (h.sum < 0.5F) h = {};
+        }
+        std::stable_sort(out.begin(), out.end(), [](const Burst& a, const Burst& b) { return a.heat > b.heat; });
+    }
+    [[nodiscard]] static constexpr float burst_heat(Material material) noexcept {
+        switch (material) {
+        case Material::Gunpowder: return 3.F;
+        case Material::FuelGas: case Material::FlammableVapour: case Material::Dust: return 1.F;
+        default: return 0.F;
+        }
+    }
+    // One bit per 64 by 64 tile that gained or lost hard cells.
+    [[nodiscard]] std::uint64_t take_tiles(std::size_t word) noexcept {
+        if (word >= tiles_.size()) return UINT64_MAX;
+        const auto bits = tiles_[word]; tiles_[word] = 0; return bits;
     }
     void reset_empty() noexcept {
         std::fill(materials_.begin(),materials_.end(),Material::Empty);
@@ -174,24 +205,78 @@ public:
         auto& slot=lava_[index(x,y)];const auto value=slot;slot=0;return value;
     }
     void end_lava_tick() noexcept {lava_tick_=0;}
+    // First column in [x,end) of one row whose slot holds an observation, or end.
+    // Almost every slot is empty, so read eight at a time. Order is unchanged.
+    [[nodiscard]] std::int64_t next_acid(std::int64_t x,std::int64_t end,std::int64_t y) const noexcept {
+        return next_observed(acid_,x,end,y);
+    }
+    [[nodiscard]] std::int64_t next_lava(std::int64_t x,std::int64_t end,std::int64_t y) const noexcept {
+        return next_observed(lava_,x,end,y);
+    }
     void end_owner_chemistry_tick() noexcept {end_acid_tick();end_lava_tick();}
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
             materials_.capacity() * sizeof(Material) + queued_.capacity() +
-            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity();
+            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity() + tiles_.capacity() * sizeof(std::uint64_t);
     }
 private:
+    struct Heat { float sum{}, x{}, y{}; };
+    [[nodiscard]] std::size_t heat_columns() const noexcept { return (width_ + 31U) / 32U; }
+    void note_burst(std::int64_t x, std::int64_t y, Material fuel) noexcept {
+        const auto heat = burst_heat(fuel);
+        if (heat == 0.F) return;
+        const auto lx = static_cast<std::size_t>(x - x_), ly = static_cast<std::size_t>(y - y_);
+        auto& h = heat_[ly / 32U * heat_columns() + lx / 32U];
+        h.sum += heat; h.x += heat * static_cast<float>(lx); h.y += heat * static_cast<float>(ly);
+    }
+    float burst_at_{};
+    std::vector<Heat> heat_;
     friend struct MutationJournalTestAccess;
+    static bool hard(Material material) noexcept {
+        static const auto table = [] {
+            std::array<bool, kMaterialCapacity> t{};
+            for (std::size_t m = 0; m < kMaterialDefinitions.size(); ++m) t[m] = MaterialRules::is_hard_surface(static_cast<Material>(m));
+            return t;
+        }();
+        return table[static_cast<std::uint16_t>(material)];
+    }
+    [[nodiscard]] std::size_t tile(std::size_t at) const noexcept {
+        return at / width_ / 64U * ((width_ + 63U) / 64U) + at % width_ / 64U;
+    }
+    void changed(std::size_t at, std::int64_t x, std::int64_t y, Material material) noexcept {
+        if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
+        const auto previous = topology_class(materials_[at]);
+        if (hard(materials_[at]) != hard(material)) {
+            const auto index = tile(at);
+            tiles_[index / 64U] |= std::uint64_t{1} << (index % 64U);
+        }
+        materials_[at] = material;
+        // Fire/Smoke/Sand motion is still payload-observed, but it cannot
+        // create a Wood bond or remove a scenery anchor. Such movement
+        // must not invalidate an otherwise unchanged structural census.
+        if (previous == topology_class(material)) return;
+        if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
+        ++topology_revision_;
+        if (!queued_[at]) {
+            // One bit and one slot per admitted coordinate: no overflow
+            // can be hidden by dropping an invalidation.
+            if (count_ == queue_.size()) { exhausted_ = true; return; }
+            queued_[at] = 1;
+            queue_[(head_ + count_) % queue_.size()] = static_cast<std::uint32_t>(at);
+            ++count_;
+        }
+    }
     static std::uint8_t topology_class(Material material) noexcept {
         if (material == Material::Wood) return 1;
         if (material == Material::RedBrick) return 2;
         if (material == Material::Wall) return 3;
-        if (structural_material_supported(material)) return 4;
+        if (structural_material_supported(material)) return drawn_loose(material) ? 4 : 5; // Older maps hold the second kind still.
         return 0;
     }
     static std::size_t checked_area(std::uint32_t width, std::uint32_t height) {
-        if (width == 0 || height == 0 || width > 1024 || height > 1024 ||
-            static_cast<std::uint64_t>(width) * height > 1048576)
+        if (width == 0 || height == 0 || width > static_cast<std::uint32_t>(kMaximumAttachedSide) ||
+            height > static_cast<std::uint32_t>(kMaximumAttachedSide) ||
+            static_cast<std::uint64_t>(width) * height > kMaximumAttachedCells)
             throw std::invalid_argument("ObjectShard mutation window exceeds admitted bound");
         return static_cast<std::size_t>(width) * height;
     }
@@ -199,6 +284,21 @@ private:
         return x >= x_ && y >= y_ &&
             static_cast<std::uint64_t>(x) - static_cast<std::uint64_t>(x_) < width_ &&
             static_cast<std::uint64_t>(y) - static_cast<std::uint64_t>(y_) < height_;
+    }
+    [[nodiscard]] std::int64_t next_observed(const std::vector<std::uint8_t>& slots,std::int64_t x,
+                                             std::int64_t end,std::int64_t y) const noexcept {
+        if (y<y_ || static_cast<std::uint64_t>(y)-static_cast<std::uint64_t>(y_)>=height_) return end;
+        x=std::max(x,x_);
+        const auto last=std::min(end,x_+static_cast<std::int64_t>(width_));
+        if (x>=last) return end;
+        const auto* slot=slots.data()+index(x,y);
+        while (last-x>=8) {
+            std::uint64_t word;std::memcpy(&word,slot,sizeof word);
+            if (word!=0) break;
+            x+=8;slot+=8;
+        }
+        for (;x<last;++x,++slot) if (*slot!=0) return x;
+        return end;
     }
     [[nodiscard]] std::size_t index(std::int64_t x, std::int64_t y) const noexcept {
         return static_cast<std::size_t>(y - y_) * width_ + static_cast<std::size_t>(x - x_);
@@ -219,6 +319,7 @@ private:
     std::vector<std::uint8_t> lava_;
     std::uint64_t lava_tick_{};
     std::uint16_t lava_first_mutable_id_{1};
+    std::vector<std::uint64_t> tiles_;
     std::size_t head_{}, count_{};
 };
 

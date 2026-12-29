@@ -52,7 +52,15 @@ void quantity_validate_seed(const QuantityConstructionSeed& seed) {
 }
 
 template<class Writer> void quantity_write(Writer& out, const QuantityLedgerSnapshot& value) {
-    out.put(value.schema_version);
+    // Preserve the original 256 counters and schema tag byte-for-byte if
+    // nothing above slot 255 has ever been prepared or remains on the map.
+    constexpr std::size_t legacy = 256;
+    const auto high = [](const auto& counts) {
+        return std::any_of(counts.begin() + 256, counts.end(), [](auto n) { return n != 0U; });
+    };
+    const bool wide = high(value.material_cells) || high(value.prepared_material_cells);
+    const auto slots = wide ? kQuantityMaterialSlots : legacy;
+    out.put(static_cast<std::uint16_t>(value.schema_version | (wide ? 0x8000U : 0U)));
     out.put(value.mass_bits);
     out.put(value.baseline_water);
     out.put(value.water_visible);
@@ -64,8 +72,8 @@ template<class Writer> void quantity_write(Writer& out, const QuantityLedgerSnap
     flow(value.kinds); flow(value.pair_rules);
     for (const auto count : value.pair_events) out.put(count);
     flow(value.kernel_rules);
-    for (const auto count : value.material_cells) out.put(count);
-    for (const auto count : value.prepared_material_cells) out.put(count);
+    for (std::size_t i = 0; i < slots; ++i) out.put(value.material_cells[i]);
+    for (std::size_t i = 0; i < slots; ++i) out.put(value.prepared_material_cells[i]);
     out.put(static_cast<std::uint8_t>(value.construction.has_value()));
     if (value.construction) {
         const auto& seed = *value.construction;
@@ -84,7 +92,9 @@ template<class Writer> void quantity_write(Writer& out, const QuantityLedgerSnap
 
 template<class Reader> QuantityLedgerSnapshot quantity_read(Reader& in) {
     QuantityLedgerSnapshot value;
-    value.schema_version = in.template get<std::uint16_t>();
+    const auto wire = in.template get<std::uint16_t>();
+    const std::size_t slots = (wire & 0x8000U) != 0U ? kQuantityMaterialSlots : 256U;
+    value.schema_version = static_cast<std::uint16_t>(wire & 0x7fffU);
     if (value.schema_version != kQuantityLedgerSchemaVersion &&
         value.schema_version != kQuantityLedgerBallisticSchemaVersion)
         throw std::invalid_argument("unknown quantity accounting schema");
@@ -103,8 +113,8 @@ template<class Reader> QuantityLedgerSnapshot quantity_read(Reader& in) {
     flow(value.kinds); flow(value.pair_rules);
     for (auto& count : value.pair_events) count = in.template get<std::uint64_t>();
     flow(value.kernel_rules);
-    for (auto& count : value.material_cells) count = in.template get<std::uint64_t>();
-    for (auto& count : value.prepared_material_cells) count = in.template get<std::uint64_t>();
+    for (std::size_t i = 0; i < slots; ++i) value.material_cells[i] = in.template get<std::uint64_t>();
+    for (std::size_t i = 0; i < slots; ++i) value.prepared_material_cells[i] = in.template get<std::uint64_t>();
     const auto present = in.template get<std::uint8_t>();
     if (present > 1U) throw std::invalid_argument("invalid quantity construction shape");
     if (present != 0U) {
@@ -173,7 +183,7 @@ StoredMaterialCensus World::material_census(RectI64 region, std::size_t maximum_
         for (std::size_t at = 0; at < chunk->cells.size(); ++at) {
             const auto material = chunk->cells[at].material_value();
             if (material == Material::Empty) continue;
-            const auto slot = static_cast<std::uint8_t>(material);
+            const auto slot = static_cast<std::uint16_t>(material);
             ++result.material_cells[slot];
             const auto x = base_x + static_cast<std::int64_t>(at % edge);
             const auto y = base_y + static_cast<std::int64_t>(at / edge);
@@ -256,8 +266,8 @@ void World::record_quantity_transition(Material before, std::uint16_t before_vis
             static_cast<std::int64_t>(new_overfill) - old_overfill);
         const bool remove_cell = before != after && before != Material::Empty;
         const bool add_cell = before != after && after != Material::Empty;
-        const auto before_slot = static_cast<std::uint8_t>(before);
-        const auto after_slot = static_cast<std::uint8_t>(after);
+        const auto before_slot = static_cast<std::uint16_t>(before);
+        const auto after_slot = static_cast<std::uint16_t>(after);
         const auto before_count = remove_cell
             ? quantity_apply(quantity_.material_cells[before_slot], -1) : 0U;
         const auto after_count = add_cell
@@ -312,9 +322,9 @@ void World::record_quantity_transition(Material before, std::uint16_t before_vis
     quantity_delta_add(delta.overfill, static_cast<std::int64_t>(new_overfill) - old_overfill, delta.overflow);
     if (before != after) {
         if (before != Material::Empty)
-            quantity_delta_add(delta.material_cells[static_cast<std::uint8_t>(before)], -1, delta.overflow);
+            quantity_delta_add(delta.material_cells[static_cast<std::uint16_t>(before)], -1, delta.overflow);
         if (after != Material::Empty)
-            quantity_delta_add(delta.material_cells[static_cast<std::uint8_t>(after)], 1, delta.overflow);
+            quantity_delta_add(delta.material_cells[static_cast<std::uint16_t>(after)], 1, delta.overflow);
     }
     try {
         if (flow.produced != 0U || flow.consumed != 0U) {
@@ -416,12 +426,15 @@ void World::validate_quantity_ledger(bool scan_authority) const {
     for (std::size_t i = 0; i < kSpecializedInteractionRules.size(); ++i) {
         const auto kernel = kSpecializedInteractionRules[i].kernel;
         const bool produces = kernel == RuleKernel::Steam || kernel == RuleKernel::Lava ||
-            kernel == RuleKernel::Ice || kernel == RuleKernel::Cloner || kernel == RuleKernel::Rocket;
+            kernel == RuleKernel::Ice || kernel == RuleKernel::Cloner || kernel == RuleKernel::Rocket ||
+            kernel == RuleKernel::Expansion;
         const bool consumes = kernel == RuleKernel::Metal || kernel == RuleKernel::Ice ||
-            kernel == RuleKernel::Acid || kernel == RuleKernel::Plant;
+            kernel == RuleKernel::Acid || kernel == RuleKernel::Plant || kernel == RuleKernel::Expansion;
         const auto& flow = quantity_.kernel_rules[i];
+        // Steam gives back the part of a cell it was boiled from, by itself or on a cold fin.
+        const bool part_cells = kernel == RuleKernel::Steam || kernel == RuleKernel::Expansion;
         if ((!produces && flow.produced != 0U) || (!consumes && flow.consumed != 0U) ||
-            flow.produced % maximum != 0U)
+            (!part_cells && flow.produced % maximum != 0U))
             throw std::invalid_argument("quantity kernel has an impossible Water role or quantum");
     }
     for (std::size_t i = 0; i < kPairInteractionRules.size(); ++i) {
@@ -434,7 +447,10 @@ void World::validate_quantity_ledger(bool scan_authority) const {
         const auto output_each = outputs * maximum;
         if (output_each != 0U && events > std::numeric_limits<std::uint64_t>::max() / output_each)
             throw std::invalid_argument("quantity reaction product count overflow");
-        if (quantity_.pair_rules[i].produced != events * output_each)
+        const bool condenses = (rule.first == Material::Steam && rule.first_product == Material::Water) ||
+                               (rule.second == Material::Steam && rule.second_product == Material::Water);
+        if (condenses ? quantity_.pair_rules[i].produced > events * output_each || quantity_.pair_rules[i].produced < events
+                      : quantity_.pair_rules[i].produced != events * output_each)
             throw std::invalid_argument("quantity reaction product total inconsistent");
         if (inputs == 0U) {
             if (quantity_.pair_rules[i].consumed != 0U)
@@ -495,7 +511,7 @@ void World::validate_quantity_ledger(bool scan_authority) const {
         (void)coord;
         for (std::size_t i = 0; i < chunk->cells.size(); ++i) {
             const auto material = chunk->cells[i].material_value();
-            if (material != Material::Empty) ++cells[static_cast<std::uint8_t>(material)];
+            if (material != Material::Empty) ++cells[static_cast<std::uint16_t>(material)];
             if (material != Material::Water) continue;
             visible = quantity_add(visible, chunk->cells[i].state_a_value());
             if (chunk->pressure != nullptr) overfill = quantity_add(overfill, chunk->pressure->cells[i].overfill);

@@ -27,10 +27,15 @@ struct PrecisionStorage {
     static constexpr Word material_mask = 65535;
     static constexpr Word a_mask = Word{65535} << 16;
     static constexpr Word b_mask = Word{255} << 32;
+    // Authored look of this cell (material_finish.hpp). Presentation only: no kernel reads it,
+    // no hash includes it, and for_material starts every new identity at its default look.
+    static constexpr Word finish_mask = Word{255} << 40;
     static constexpr Word epoch_mask = Word{255} << 56;
     constexpr Material material_value() const noexcept { return static_cast<Material>(bits & material_mask); }
     constexpr std::uint16_t state_a_value() const noexcept { return static_cast<std::uint16_t>((bits & a_mask) >> 16); }
     constexpr std::uint8_t state_b_value() const noexcept { return static_cast<std::uint8_t>((bits >> 32) & delay_mask()); }
+    constexpr std::uint8_t finish_value() const noexcept { return static_cast<std::uint8_t>(bits >> 40); }
+    constexpr void set_finish(std::uint8_t v) noexcept { bits = (bits & ~finish_mask) | (Word{v} << 40); }
     constexpr std::uint8_t epoch_value() const noexcept { return static_cast<std::uint8_t>(bits >> 56); }
     constexpr Word delay_mask() const noexcept { return material_value() == Material::Water ? ((Word{1} << CYBERSAND_DELAY_BITS)-1) : 255; }
     constexpr void set_material(Material v) noexcept { bits = (bits & ~material_mask) | static_cast<Word>(v); }

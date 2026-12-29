@@ -117,6 +117,7 @@ command=(
     "$project_root/native/src/generation_spatial.cpp"
     "$project_root/native/src/generation_grammar.cpp"
     "$project_root/native/src/generation_planes.cpp"
+    "$project_root/native/src/generation_places.cpp"
     "$project_root/native/src/render_snapshot.cpp"
     "$project_root/native/src/settled_world_discovery.cpp"
     "$project_root/native/src/object_shard.cpp"

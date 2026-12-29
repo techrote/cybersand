@@ -28,7 +28,7 @@ from compiler_cache import build_exporter
 ROOT = Path(__file__).resolve().parents[2]
 GENERATION_SOURCES = ["world_generation.cpp", "generation_fields.cpp",
     "generation_typed_fields.cpp", "generation_spatial.cpp", "generation_grammar.cpp",
-    "generation_planes.cpp"]
+    "generation_planes.cpp", "generation_places.cpp"]
 EXPORTER = "tools/architecture/rosework_gatehouse_export.cpp"
 PALETTE = "godot/scripts/material_appearance_lut.gd"
 ORIGINAL_SHOWCASE_PARENT = "615828b28337f85e4663e03ba479616db4ddf764"

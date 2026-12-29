@@ -27,6 +27,21 @@ func gallery_native_catalogue() -> Dictionary:
 	return gallery_catalogue
 
 
+# Brick and steel take a bite in two stages. The first only marks the cell, for half its cost.
+func gallery_marked(material: int) -> int:
+	var marked := 0
+	for shard: Dictionary in workshop._owner.material_snapshot().shards:
+		if not shard.owns_inventory: continue
+		for index: int in shard.materials.size():
+			if int(shard.materials[index]) == material and int(shard.states_a[index]) == 192: marked += 1
+	var cells: PackedByteArray = workshop._world.diagnostic_snapshot(Vector2i.ZERO,workshop._extent,false).cells
+	for cell: int in cells.size():
+		if int(cells[cell]) == material:
+			var at := Vector2i(cell%workshop._extent.x,cell/workshop._extent.x)
+			if int(workshop._world.object_shard_inspect_cell(at).get("state_a",0)) == 192: marked += 1
+	return marked
+
+
 func gallery_observation() -> Dictionary:
 	var frame: Dictionary = workshop._owner.material_snapshot()
 	# Read actual stored native cells independently of the convenience snapshot
@@ -289,7 +304,10 @@ func gallery_case(index: int) -> void:
 		var strength: int = 0
 		for acid: Dictionary in record.final.acid:
 			strength += int(acid.actual.state_a)
-		check(record.final.acid.size()==3 and strength==3*255-24*total_loss,"actual Acid charge debit exactly accounts for structural dissolution")
+		var marked := {43:gallery_marked(43),62:gallery_marked(62)}
+		record["marked_by_acid"] = marked
+		var spent: int = 24*int(losses[7])+22*(2*int(losses[43])+int(marked[43]))+64*(2*int(losses[62])+int(marked[62]))
+		check(record.final.acid.size()==3 and strength==3*255-spent,"actual Acid charge debit exactly accounts for structural dissolution")
 	elif key=="timber-workshop":
 		var wood_loss: int = int(initial.counts[7])-int(record.final.counts[7])
 		check(wood_loss==3 and int(record.final.accounting.destroyed[7])-int(initial.accounting.destroyed[7])==wood_loss,

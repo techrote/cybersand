@@ -70,6 +70,9 @@ struct Observation {
 }
 
 [[nodiscard]] inline bool selected(const World& world, std::int64_t x, std::int64_t y) noexcept {
+    // Island requests are core aligned. Keep raw cell clipping for legacy
+    // single rectangles, including sub-core bounds.
+    if (world.has_simulation_regions()) return world.simulation_includes_cell(x, y);
     const auto region = world.simulation_region();
     return !region || (x >= region->x && y >= region->y &&
         x <= region->x + (region->width - 1) && y <= region->y + (region->height - 1));

@@ -37,7 +37,7 @@ enum class RegionRefusal : std::uint8_t {
     SpatialIndexCapacity, DependencyCapacity, MemberCapacity, ManifestCapacity
 };
 struct RegionComponentKey {
-    std::uint8_t material{};
+    std::uint16_t material{};
     std::uint16_t state_a{};
     std::uint8_t state_b{};
     std::int16_t temperature{};

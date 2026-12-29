@@ -117,7 +117,7 @@ func _run_ticks(runtime: CyberSemanticPlaneRuntime, plane: String, observed: Dic
 		if not result.get("ok",false): return {}
 		if tick % 2 == 0:
 			var packet: Dictionary = runtime.snapshot_layer(plane,true)
-			_expect(not packet.get("failed",false) and packet.get("cells",PackedByteArray()).size() == 2097152,"Complete independent native observation")
+			_expect(not packet.get("failed",false) and packet.get("cells",PackedByteArray()).size() in [2097152,4194304],"Complete independent native observation")
 			if packet.get("failed",false): return {}
 			for record: Dictionary in observed.values():
 				if record.plane != plane: continue
@@ -170,10 +170,13 @@ func _run_control(original: Dictionary, label: String, positive: Dictionary) -> 
 
 func _scan(bytes: PackedByteArray, bounds: Rect2i, product: int, feed: int, substrate: int) -> Dictionary:
 	var result: Dictionary = {"product":0,"feed":0,"substrate":0,"transport":0}
-	if bytes.size() != 2097152: return result
+	# Two bytes a cell, or four once a stock from the second page, such as Lava Crust, is in the plane.
+	var stride: int = bytes.size()/1048576
+	if stride not in [2,4] or bytes.size() != 1048576*stride: return result
 	for y: int in range(bounds.position.y,bounds.end.y):
 		for x: int in range(bounds.position.x,bounds.end.x):
-			var material: int = bytes[(y*1024+x)*2]
+			var at: int = (y*1024+x)*stride
+			var material: int = bytes[at] | (bytes[at+2] << 8 if stride == 4 else 0)
 			if material == product: result.product += 1
 			if material == feed:
 				result.feed += 1

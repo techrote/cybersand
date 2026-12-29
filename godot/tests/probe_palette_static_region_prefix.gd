@@ -54,7 +54,7 @@ func run() -> void:
 	lut=Appearance.create_texture()
 	lut_image=lut.get_image()
 	program_image=Appearance.create_program_image()
-	program=owner.create_program_texture(program_image)
+	if not bind_program():return
 	direct=target()
 	cached=target()
 	cache.initialize(cached.viewport)

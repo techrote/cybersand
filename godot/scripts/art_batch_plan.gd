@@ -2,6 +2,13 @@ extends RefCounted
 ## Lazy exact geometry; only a native-sized chunk is materialized at a time.
 const SHAPES := ["rectangle","disc","line","pixels","polyline","polygon","airbrush"]
 const Setup = preload("res://scripts/workbench_setup.gd")
+const MATERIAL_COUNT := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT
+
+# Geometry knows the serialized catalogue. Only the worker grants native
+# permission, together with the author's explicitly selected destination IDs.
+static func valid_material(id: int) -> bool:
+	return id >= 0 and id < MATERIAL_COUNT and id != 10
+
 var operations: Array = []
 var index := 0
 var cursor := 0
@@ -13,7 +20,7 @@ func configure(value: Variant, bounds: Rect2i) -> bool:
 	for raw: Variant in value:
 		if not raw is Dictionary or raw.get("shape") not in SHAPES: error = "Unknown shape. Choose a shape from Tools."; return false
 		var op: Dictionary = raw.duplicate(true)
-		if not integer(op.get("material")) or int(op.material) not in Setup.MATERIALS: error = "Use a material ID from the workbench paint palette."; return false
+		if not integer(op.get("material")) or not valid_material(int(op.material)): error = "Use a material ID from the workbench paint palette."; return false
 		op.material = int(op.material)
 		var keys: Array = ["x","y","radius"] if op.shape in ["disc","airbrush"] else ["x0","y0","x1","y1"]
 		if op.shape in ["pixels","polyline","polygon"]:
@@ -98,6 +105,17 @@ func make_line(op: Dictionary) -> void:
 var pending := PackedInt32Array()
 var pending_material := -1
 var pending_since := 0
+# Preview alone requests operation boundaries. Material grouping, deadlines
+# and the direct executor's native chunk format remain unchanged.
+var trace_operations := false
+var _spans := PackedInt32Array()
+
+func _chunk(points: PackedInt32Array, material: int) -> Dictionary:
+	var result := {"points":points,"material":material}
+	if trace_operations:
+		result.spans = _spans
+		_spans = PackedInt32Array()
+	return result
 
 func exhausted() -> bool:
 	return index >= operations.size() and pending.is_empty()
@@ -117,6 +135,9 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 		if op.shape == "airbrush" and op.density == 0.0:
 			index += 1
 			continue
+		if trace_operations and (_spans.is_empty() or _spans[-1] != index):
+			_spans.append(points.size())
+			_spans.append(index)
 		var total := 0
 		var width := 0
 		match op.shape:
@@ -154,7 +175,7 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 					if started-pending_since >= 33000:
 						pending = PackedInt32Array()
 						pending_since = 0
-						return {"points":points,"material":material}
+						return _chunk(points,material)
 				pending = points
 				pending_material = material
 				return {}
@@ -209,4 +230,4 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 	pending = PackedInt32Array()
 	pending_since = 0
 	if points.is_empty(): return {}
-	return {"points":points,"material":material}
+	return _chunk(points,material)

@@ -25,12 +25,13 @@ func check(ok: bool,label: String) -> bool:
 	if not ok: failures.append(label); push_error("CREATIVE_GALLERY "+label)
 	return ok
 
-func until(predicate: Callable,label: String,limit: int=60000) -> bool:
+func until(predicate: Callable,label: String,limit: int=60000,after_nodes: bool=false) -> bool:
 	var deadline: int = Time.get_ticks_msec()+limit
 	while Time.get_ticks_msec()<deadline:
 		if predicate.call(): return true
 		if host!=null and host.simulation_worker.has_failed(): break
-		await process_frame
+		if after_nodes: await create_timer(0.0).timeout
+		else: await process_frame
 	return check(false,label+" / "+str(bench.message))
 
 func ready() -> bool:
@@ -365,9 +366,14 @@ func run() -> void:
 	root.add_child(host)
 	root.size=Vector2i(1440,1000)
 	bench=host.shared_workbench; editor=bench.paint_editor
-	if await until(ready,"ordinary Workbench installed"):
-		if OS.get_environment("CREATIVE_GALLERY_REOPEN")=="1": await reopen()
-		else: await author()
+	# Main acknowledges the initial owner during node processing. Observe it
+	# before a cold first draw, with the same deadline as the other admissions.
+	# Start the next action on a fresh frame and verify the owner is still ready.
+	if await until(ready,"ordinary Workbench installed",60000,true):
+		await process_frame
+		if check(ready() and not host.simulation_worker.has_failed(),"Workbench admission survives the first draw"):
+			if OS.get_environment("CREATIVE_GALLERY_REOPEN")=="1": await reopen()
+			else: await author()
 	host.queue_free()
 	await process_frame
 	await process_frame

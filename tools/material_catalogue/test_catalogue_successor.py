@@ -268,7 +268,7 @@ class CatalogueSuccessorGuards(unittest.TestCase):
         path = self.root / "native/include/cybersand/material.hpp"
         path.write_bytes(path.read_bytes().replace(b"enum class Material : std::uint8_t", b"enum class Material : std::uint16_t"))
         self.repin()
-        self.reject("Material must retain its uint8_t carrier")
+        self.reject("expected Material carrier uint8_t")
 
     def test_native_descriptor_drift_cannot_hide_behind_unchanged_json(self):
         path = self.root / "native/include/cybersand/material.hpp"

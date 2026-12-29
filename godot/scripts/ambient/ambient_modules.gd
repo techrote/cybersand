@@ -1,5 +1,7 @@
 extends RefCounted
 
+const MAX_CATALOGUE_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
+
 # AMBIENT-001: bounded, pure value rules. Schema, editor and runtime share this
 # explicit vocabulary. No live World, scene node or physics object is accepted.
 const Stateful = preload("res://scripts/ambient/ambient_stateful_modules.gd")
@@ -33,14 +35,14 @@ static func module_specs() -> Dictionary:
 		"idle_seconds":_number(1.5,0.1,30.0,"s","Duration of intentional wander idle."),
 		"turn_rate":_number(2.0,0.1,20.0,"per s","Gradual interpolation toward the next heading.")})
 	var seek := _motion(0.5,0.7)
-	seek.merge({"material_id":_integer(16,1,255,"ID","Native catalogue ID; Oil is 16."),
+	seek.merge({"material_id":_integer(16,1,MAX_CATALOGUE_MATERIAL_ID,"ID","Native catalogue ID; Oil is 16."),
 		"radius":_integer(50,1,MAX_SENSOR_RADIUS,"cells","Inclusive circle; nearest observed cell only."),
 		"standoff":_number(8.0,0.0,96.0,"cells","Stop approaching inside this observed distance."),
 		"hysteresis":_number(2.0,0.0,32.0,"cells","Extra distance before leaving standoff."),
 		"dwell_seconds":_number(1.0,0.0,30.0,"s","Finite pause after arrival."),
 		"reacquire_seconds":_number(0.5,0.0,30.0,"s","Target-loss cooldown.")})
 	var avoid := _motion(0.7,0.85)
-	avoid.merge({"material_id":_integer(3,1,255,"ID","Native catalogue ID; Water is 3."),
+	avoid.merge({"material_id":_integer(3,1,MAX_CATALOGUE_MATERIAL_ID,"ID","Native catalogue ID; Water is 3."),
 		"radius":_integer(50,1,MAX_SENSOR_RADIUS,"cells","Inclusive sampled circle, not a passability test."),
 		"enter_distance":_number(36.0,0.0,96.0,"cells","Acquire at or inside this distance."),
 		"exit_distance":_number(46.0,0.0,96.0,"cells","Release when observed distance exceeds this.")})

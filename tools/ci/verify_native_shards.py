@@ -17,7 +17,7 @@ from native_execution_policy import COMMANDS, command_timeout_seconds, family_ti
 from check_worldgen_build_inventory import SHOWCASES
 
 ROOT = Path(__file__).resolve().parents[2]
-SUITES = frozenset({"tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan", "presentation-domain"})
+SUITES = frozenset({"tsan", "native-normal", "asan-ubsan", "worldgen", "worldgen-sanitize", "soliding-normal", "soliding-asan", "presentation-domain"})
 CASE_SUITES = frozenset({"tsan", "native-normal", "asan-ubsan"})
 PRESENTATION_DOMAIN_CHECKS = 66354
 SCHEMA = "cybersand-native-shard-v2"
@@ -28,6 +28,7 @@ INPUTS = {
     "verifier": "tools/ci/verify_native_shards.py",
     "verifier_tests": "tools/ci/test_native_shards.py",
     "native_family": "tools/ci/run_native_family.sh",
+    "native_case_runner": "tools/ci/run_native_cases.py",
     "native_execution_policy": "tools/ci/native_execution_policy.py",
     "command_runner": "tools/ci/run_timed_command.py",
     "execution_policy": "tools/ci/execution_policy.py",
@@ -40,8 +41,9 @@ INPUTS = {
 }
 EXIT_FILES = {"family": "family-exit-code.txt", "log_capture": "log-capture-exit-code.txt"}
 STAGE_OUTPUTS = frozenset({"stage3b-validation-synthetic-smoke.json", "stage3b-validation-plan-smoke.json"})
-SHOWCASE_OUTPUTS = frozenset(f"worldgen-showcase-logs/test_{name}{suffix}.log"
-                             for name in SHOWCASES for suffix in ("", "_sanitized"))
+SUITE_SHOWCASES = {suite: frozenset(f"worldgen-showcase-logs/test_{name}{suffix}.log" for name in SHOWCASES)
+                   for suite, suffix in (("worldgen", ""), ("worldgen-sanitize", "_sanitized"))}
+SHOWCASE_OUTPUTS = frozenset().union(*SUITE_SHOWCASES.values())
 
 
 
@@ -236,24 +238,28 @@ def validate_scientific_outputs(root, suite, inventory, *, expected_source=None,
                 and type(value.get("bytes")) is int and value["bytes"] >= 0
                 and re.fullmatch(r"[0-9a-f]{64}", value.get("sha256", "")),
                 "Scientific output identity is malformed")
-    if suite == "worldgen":
+    if suite in SUITE_SHOWCASES:
+        showcases = SUITE_SHOWCASES[suite]
         require(isinstance(expected_source, str) and re.fullmatch(r"[0-9a-f]{40}", expected_source)
                 and type(run_id) is int and run_id > 0 and type(run_attempt) is int and run_attempt > 0,
                 "Worldgen log verification requires explicit source/run/attempt context")
-        required = {"physics-cli-validation/validation.log", "physics-cli-validation/sanitized/results.json"}
-        require(required <= set(inventory), "Required physics results or validation log are absent")
-        require(SHOWCASE_OUTPUTS <= set(inventory), "Required fourteen raw showcase logs are absent")
-        for name in sorted(SHOWCASE_OUTPUTS):
+        require(showcases <= set(inventory), "Required seven raw showcase logs are absent")
+        for name in sorted(showcases):
             header = (f"source_sha={expected_source} run_id={run_id} run_attempt={run_attempt} "
                       f"binary={Path(name).stem}\n").encode()
             raw = (root / name).read_bytes()
             require(raw.startswith(header) and len(raw) > len(header),
                     "Showcase log source/run/attempt/binary identity differs or raw output is absent: " + name)
+        if suite == "worldgen-sanitize":
+            require(set(inventory) == showcases, "Unexpected or missing worldgen scientific output")
+            return
+        required = {"physics-cli-validation/validation.log", "physics-cli-validation/sanitized/results.json"}
+        require(required <= set(inventory), "Required physics results or validation log are absent")
         result = load_json((root / "physics-cli-validation/sanitized/results.json").read_text(encoding="utf-8"))
         rows = result.get("invocations")
         require(isinstance(rows, list) and rows, "Physics invocation output inventory is absent")
         names = set()
-        expected = set(required) | SHOWCASE_OUTPUTS
+        expected = set(required) | showcases
         # This checks output custody from the producing report, not its scientific assertions.
         for row in rows:
             require(isinstance(row, dict) and isinstance(row.get("name"), str)

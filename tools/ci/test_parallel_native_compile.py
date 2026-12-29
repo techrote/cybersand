@@ -138,7 +138,7 @@ class CompileTests(unittest.TestCase):
         bridge = ["cyber_native_cell_world", "cyber_world_generator", "cyber_object_shard_lab", "material_baseline_file",
                   "persistent_area_storage", "register_types"]
         core = ["world", "world_generation", "generation_fields", "generation_typed_fields", "generation_spatial",
-                "generation_grammar", "generation_planes", "render_snapshot", "settled_world_discovery",
+                "generation_grammar", "generation_planes", "generation_places", "render_snapshot", "settled_world_discovery",
                 "object_shard", "object_shard_coordinator",
                 "material_rules", "scheduler_geometry"]
         paths = []
@@ -177,9 +177,9 @@ class CompileTests(unittest.TestCase):
         self.assertTrue(self.output.read_bytes().startswith(b"\x7fELF"))
         self.assertEqual(ctypes.CDLL(str(self.output)).observed(), 42)
         success = json.loads((self.root / "second-evidence/compilation.json").read_text())
-        self.assertEqual(len(paths), 20)
+        self.assertEqual(len(paths), 21)
         self.assertEqual(set(success["source_sha256"]), {str(path) for path in paths})
-        self.assertEqual(len(success["records"]), 21)
+        self.assertEqual(len(success["records"]), len(paths) + 1)
         self.assertTrue(success["complete"])
         self.assertFalse(list(self.output.parent.glob(".candidate.so.partial.*")))
 

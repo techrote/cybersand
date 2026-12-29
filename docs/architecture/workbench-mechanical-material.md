@@ -65,10 +65,13 @@ a vertical structural cut and the existing settled return. A cut is a sequence
 of acknowledged cell edits and reports its actual committed count on any
 partial failure. It never claims atomic rollback. Return still requires the
 native supported speed, quarter-turn orientation, resident lattice and empty
-destination conditions. Sleep alone does not qualify an arbitrary return.
+destination conditions. Sleep alone does not qualify an arbitrary return. A piece
+at rest at any other angle can be laid, and a scrap can crumble; see
+[how a piece goes back](objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world).
 
 The existing ceilings remain 16 material bodies, 16,384 cells per body,
-65,536 aggregate body area, 512 rectangles per body and 1,024 aggregate
+131,072 aggregate body area (65,536 before
+[ObjectShard under collapse](objectshard-under-collapse.md#what-are-the-limits)), 512 rectangles per body and 1,024 aggregate
 mechanical shapes. Admission regions are 64–1024 cells on each side and at most
 1,048,576 cells. Terrain uses 64-cell tiles, so its 256-tile ceiling admits a
 1024-by-1024 region. Larger complete Worlds require a separate regional
@@ -223,7 +226,7 @@ unreviewed mechanical law and invalidate the original unit-carrier conservation
 controls. Material-dependent mass remains an unfulfilled objective requiring a
 separately reviewed physical policy.
 
-The fixed envelope is 16 material bodies, 16,384 cells per body, 65,536 aggregate
+The fixed envelope is 16 material bodies, 16,384 cells per body, 131,072 aggregate
 body area, 512 shape rectangles per body and 1,024 aggregate mechanical shapes.
 Complete resident regions are 64–1024 cells per side, at most 1,048,576 cells;
 terrain has at most 256 tiles and **32,768 rectangles globally**. A seventeenth

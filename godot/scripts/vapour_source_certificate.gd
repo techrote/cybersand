@@ -12,6 +12,32 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
+	# Stock 318..328 joins the state looks, with louvre slats and shade glass (28 December 2026).
+	# apply_vapour_trail is unchanged from district.
+	"b642c0cad45649f5717975d4874ca3adb8eec50658f0b0d865b9208accfe8476", # reaction canonical
+	"409f334f24f82d4e1cc6320583a09817a3d47acb60392db3272e95c5468524d0", # reaction angle_literal
+	"9d611efcfc93add82aa787da965087e7902424dd254bacb28ed2aaa5fea0b0ee", # reaction angle_full_history_literal
+	"ee619651ade756387b9509cb376fb4f77b0cbeb0accbb3365c108520914913de", # reaction angle_006a
+	"260b32f4b5ddca1366c931419bfdc85fa65961ce520f0d889de0e047d4fd3289", # reaction angle_full_history_006a
+	# Material District decodes the full material ID and adds finish families.
+	# The complete apply_vapour_trail function is unchanged from rubble.
+	"05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1", # district canonical
+	"3da5e0d9df1ac7d195ddd4b1cf722876936c2f579c82727bc3f77e484ac494a3", # district angle_literal
+	"0953b05930bf1939ea03f991eebc6087b51b8dee87836a6858271363dffef8ad", # district angle_full_history_literal
+	"2ed51bd59fceb7d26c04c2b59072ad4cc6b18a780a9bb19d5303c838a97f873e", # district angle_006a
+	"30859c5eac9ec5ab3dbc21082ce5a3a156b467110b1f6846e6b5fa196868a209", # district angle_full_history_006a
+	# Stone is drawn as broken rock (24 December 2026). apply_vapour_trail is unchanged.
+	"a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63", # rubble canonical
+	"efc6c0fdcadfd6e9f8e4740fb2988e2dad0e7d1bdd2191e9e17f4f346ade44c2", # rubble angle_literal
+	"162e416c57b103bb154154514ca64ee97fb70c5559509b90c4d5840c7a5e1795", # rubble angle_full_history_literal
+	"78b4321fb8129ecef63f17b732f0adf94df770ff30812b243b55da50dd339d0f", # rubble angle_006a
+	"d462bfb8fdfa451890ac132fa2d7f54f331935b4af9285e92d634ce8b57e9541", # rubble angle_full_history_006a
+	# MATERIAL-EXPANSION-23 changes burning and adds authored looks. apply_vapour_trail is unchanged.
+	"a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939", # expansion canonical
+	"2746915a3eca481c995dfb6116259a4f47d0e5fadc90c815c6ae30a1a95eaac5", # expansion angle_literal
+	"b3a1d37d4d732b70a659868ebc4adbebdeacdb94b858d43f0ea8409676794a13", # expansion angle_full_history_literal
+	"c77d086e16a2a7e3915e5a9b7f98042efa2335bea29b42a68fe64c03a79e3aeb", # expansion angle_006a
+	"ee673ab87c2903aacf07557be75323ec6c8ccd19a90f0a8ebd566c693cefb26a", # expansion angle_full_history_006a
 	# Q9 adds absorption tint and retains the exact zero-strength early return
 	# in apply_vapour_trail. Registration changes no shader or sampling law.
 	"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396", # cumulative canonical

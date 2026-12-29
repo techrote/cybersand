@@ -29,8 +29,23 @@ var _cancelled_loads: int = 0
 var _interval_fault: String = ""
 var _last_interval: Dictionary = {}
 var _last_native_receipt: Dictionary = {}
+var _completed_hulls: Dictionary = {}
 var _native_retirement_pending: bool = false
 var _native_retirement_receipt: Dictionary = {}
+# OBJECTSHARD-SUPPORTED-REST-001 evidence: wall-clock microseconds spent in
+# each segment phase (read only; no decision reads it).
+var _segment_cost: Dictionary = {}
+
+
+func segment_cost_status(reset: bool = false) -> Dictionary:
+	var copy: Dictionary = _segment_cost.duplicate()
+	if reset:
+		_segment_cost = {}
+	return copy
+
+
+func _cost(key: String, usec: int) -> void:
+	_segment_cost[key] = int(_segment_cost.get(key, 0)) + usec
 
 
 func initialize_cohort(space: RID, bodies: Array[RigidBody2D], sizes: PackedVector2Array,
@@ -157,14 +172,15 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 		"load_scope": "queued per-time loads cover the interval; queued impulses apply once"}
 
 
-func prepare_segment() -> Dictionary:
+func prepare_segment(worker_mode: int = 0) -> Dictionary:
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}
 	if _interval_phase != "ready" or not _native_is_current():
 		return _interval_refuse("native_segment_boundary")
 	var request: Dictionary = {"native_lease": _native_lease, "interval_id": _interval_id,
 		"generation": _generation, "physics_step": _manual_step_count + 1, "segment_index": _completed_segments}
-	var receipt: Dictionary = _native_world.call("mechanical_segment_prepare", request)
+	var receipt: Dictionary = (_native_world.call("mechanical_segment_prepare", request, worker_mode)
+		if worker_mode != 0 else _native_world.call("mechanical_segment_prepare", request))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		return _interval_refuse("native_prepare_" + str(receipt.get("reason", "refused")))
@@ -224,7 +240,11 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 			_apply_command(command)
 	_before_mechanical_segment()
 	var before: int = _manual_step_count
+	var cost_start: int = Time.get_ticks_usec()
 	var outcome: Dictionary = super.advance()
+	_cost("physics_usec", Time.get_ticks_usec() - cost_start)
+	_cost("segments", 1)
+	_after_mechanical_step()
 	_interval_dispatch = false
 	var advanced_steps: int = _manual_step_count - before
 	if advanced_steps > 0:
@@ -245,8 +265,10 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	_publication["interval_delta"] = _interval_delta
 	_publication["consumed_delta"] = _consumed_delta
 	_publication["native_tick_completed"] = false
+	cost_start = Time.get_ticks_usec()
 	var observation: Dictionary = super.observe()
 	var payload: Dictionary = _native_segment_payload(observation)
+	_cost("observe_usec", Time.get_ticks_usec() - cost_start)
 	# Consumer translation is an extension boundary. A host may retire or
 	# replace its World there; consumed time survives but its lease does not.
 	if not _initialized or not _native_is_current():
@@ -255,12 +277,22 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 			or typeof(payload.poses) != TYPE_ARRAY or typeof(payload.workbench_sample) != TYPE_DICTIONARY):
 		return _interval_quarantine("native_payload_after_consumption")
 	_interval_phase = "awaiting_native"
+	cost_start = Time.get_ticks_usec()
 	var receipt: Dictionary = _native_world.call("mechanical_segment_commit", _prepared_identity, payload.poses, payload.workbench_sample)
+	_cost("commit_usec", Time.get_ticks_usec() - cost_start)
+	if receipt.has("motion_worker_us"):
+		_cost("motion_jobs", 1)
+		_cost("motion_service_usec", int(receipt.motion_worker_us))
+		_cost("motion_overlap_usec", int(receipt.motion_overlap_us))
+		_cost("motion_join_usec", int(receipt.motion_join_us))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		var continuation: Dictionary = {}
 		if receipt.get("recoverable", false) and receipt.get("reason", "") == "native_motion_response_required":
+			cost_start = Time.get_ticks_usec()
 			continuation = _recover_native_motion_constraint(receipt, payload, observation)
+			_cost("recovery_usec", Time.get_ticks_usec() - cost_start)
+			_cost("responses", 1)
 		if not continuation.get("accepted", false):
 			if not continuation.is_empty():
 				# Diagnostic only: why the owner could not honour the response.
@@ -285,6 +317,7 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 		return _interval_quarantine("native_commit_readback")
 	_native_completed_segments = _completed_segments
 	_native_consumed_delta = float(native_after.consumed_delta)
+	_after_native_segment()
 	_prepared_identity = {}
 	_interval_phase = "completion_pending" if _completed_segments == _segment_count else "ready"
 	if not full_evidence:
@@ -302,6 +335,14 @@ func _recover_native_motion_constraint(_receipt: Dictionary, _payload: Dictionar
 
 # Consumer specialization may record the exact pre-step frontier it would need
 # to honour an opt-in native contact arrest (value snapshot only, no effects).
+func _after_mechanical_step() -> void:
+	pass
+
+
+func _after_native_segment() -> void:
+	pass
+
+
 func _before_mechanical_segment() -> void:
 	pass
 
@@ -346,7 +387,16 @@ func complete_interval() -> Dictionary:
 			or not _same_time(_consumed_delta, _interval_delta)
 			or not _same_time(_native_consumed_delta, _interval_delta)):
 		return _interval_quarantine("interval_time_accounting")
+	var completing: int = Time.get_ticks_usec()
 	var receipt: Dictionary = _native_world.call("mechanical_interval_complete", _lease_request())
+	_cost("complete_usec", Time.get_ticks_usec() - completing)
+	if receipt.has("worker_costs"):
+		for key: String in receipt.worker_costs: _cost(key,int(receipt.worker_costs[key]))
+		receipt.erase("worker_costs")
+	_completed_hulls = receipt.get("hull_response",{})
+	if receipt.erase("hull_response"):
+		_cost("hulls",int(receipt.hull_count))
+		_cost("hull_usec",int(receipt.hull_usec))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false) or int(receipt.get("native_tick", -1)) != _native_tick_before + 1:
 		return _interval_quarantine("native_semantic_completion")

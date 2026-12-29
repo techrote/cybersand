@@ -27,10 +27,14 @@ var _unchanged := 0
 var _started_usec := 0
 var _maximum_poll_usec := 0
 var _configure_usec := 0
+# Optional private cell review for the mounted proposal workspace only.
+var review_operations := false
+var ledger: RefCounted
 
 func configure(compiled: Dictionary, context: Dictionary) -> bool:
 	var configure_started := Time.get_ticks_usec()
 	if active: return false
+	ledger = null
 	_visual_planes.clear()
 	_executable_fingerprint = ""
 	if not compiled.get("ok",false) or not context.get("ok",false) \
@@ -69,6 +73,9 @@ func configure(compiled: Dictionary, context: Dictionary) -> bool:
 	_unchanged = 0
 	_maximum_poll_usec = 0
 	_started_usec = Time.get_ticks_usec()
+	if review_operations:
+		ledger = preload("res://scripts/art_batch_operation_ledger.gd").new()
+		ledger.begin(capture)
 	active = true
 	result = {"ok":true,"status":"previewing","stage":0,"stages":compiled.stages.size(),
 		"requested":0,"zero_native_writes":true}
@@ -82,11 +89,15 @@ func _begin_stage() -> void:
 	if not _plan.configure(_stage.operations,Rect2i(Vector2i.ZERO,_extent)):
 		_finish("refused","Previously validated geometry no longer parses: "+_plan.error)
 		return
+	if ledger != null:
+		_plan.trace_operations = true
+		ledger.stage(_stage.id,_index,_plan.operations)
 	_stage_stats = {"id":_stage.id,"title":_stage.title,"requested":0,"predicted_changed":0,
 		"predicted_unchanged":0,"conflicts":0,"introduced":{},"removed":{},
 		"before_materials_sha256":Context.hash_materials(_materials)}
 
 func _conflict(point: Vector2i, reason: String, before: int, desired: int) -> void:
+	if ledger != null: ledger.record(point,before,reason)
 	_conflict_count += 1
 	_stage_stats.conflicts += 1
 	if _conflicts.size() < 32:
@@ -102,7 +113,12 @@ func poll() -> Dictionary:
 	if not chunk.is_empty():
 		var points: PackedInt32Array = chunk.points
 		var desired := int(chunk.material)
+		var spans: PackedInt32Array = chunk.get("spans",PackedInt32Array())
+		var span := 0
 		for at: int in range(0,points.size(),2):
+			while span < spans.size() and spans[span] == at:
+				ledger.select_operation(spans[span+1])
+				span += 2
 			var point := Vector2i(points[at],points[at+1])
 			_requested += 1
 			_stage_stats.requested += 1
@@ -125,6 +141,7 @@ func poll() -> Dictionary:
 			elif desired == 0 and not bool(_compiled.allow_destructive):
 				_conflict(point,"Erase requires explicit destructive permission",before,desired)
 			else:
+				if ledger != null: ledger.record(point,before)
 				if before == desired:
 					_unchanged += 1
 					_stage_stats.predicted_unchanged += 1
@@ -193,6 +210,17 @@ func stage_difference(index: int) -> Dictionary:
 	return {"ok":true,"index":index,"id":str(_stages[index].id),"region":_region,
 		"before":before.duplicate(),"after":after.duplicate(),"zero_native_writes":true,
 		"notice":"This stage's predicted change after its ordered predecessors, not installed native material."}
+
+# Scalar UI inspection of the already completed projection. Stage -1 compares
+# initial and final planes, a stage index includes the effects of predecessors.
+func projected_cell(stage: int, offset: int) -> Dictionary:
+	if active or not bool(result.get("geometry_ok",false)) or stage < -1 \
+			or stage >= _stages.size() or _visual_planes.size() != _stages.size()+1 \
+			or offset < 0 or offset >= _region.get_area(): return {}
+	var before: PackedInt32Array = _visual_planes[maxi(stage,0)]
+	var after: PackedInt32Array = _visual_planes.back() if stage < 0 else _visual_planes[stage+1]
+	var point := _region.position + Vector2i(offset % _region.size.x, floori(float(offset) / _region.size.x))
+	return {"x":point.x, "y":point.y, "before":before[offset], "desired":after[offset]}
 
 func visual_cache_bytes() -> int:
 	var bytes := 0

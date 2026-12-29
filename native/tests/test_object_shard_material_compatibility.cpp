@@ -45,7 +45,9 @@ void native_owner() {
         if (flora) require(!mm::structural_capture_eligible(p),"stateful flora admitted to rigid capture");
         ++authored;
     }
-    require(authored==196,"valid non-empty catalogue count");
+    unsigned expected=0;
+    for (std::size_t id=1;id<kMaterialDefinitions.size();++id) expected+=valid_material(static_cast<std::uint16_t>(id)) ? 1U : 0U;
+    require(authored==expected && expected==327,"valid non-empty catalogue count");
     const Payload p{Material::BroadOak,mf::pack(79,3),mf::encode(mf::Role::Stem,4,0),213};
     require(c.edit(70,40,p).outcome==Outcome::Accepted,"flora high-byte initial");
     auto hotter=p;hotter.temperature=234;

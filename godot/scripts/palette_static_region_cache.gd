@@ -5,7 +5,10 @@ const CacheScript = preload("res://scripts/palette_presentation_cache.gd")
 const CertificateScript = preload("res://scripts/palette_material_domain_certificate.gd")
 const Selector = preload("res://scripts/palette_shader_selector.gd")
 const Domain = preload("res://scripts/palette_material_domain_variant.gd")
-const PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+const Appearance = preload("res://scripts/material_appearance_lut.gd")
+const PROGRAM_SIZE := Vector2i(Appearance.PROGRAM_WIDTH, Appearance.PROGRAM_HEIGHT)
+const ATLAS_SIZE := Vector2(Appearance.ATLAS_WIDTH, Appearance.ATLAS_HEIGHT)
+const PROGRAM_SHA256 := "781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f"
 const MAX_LOGICAL := Vector2i(1024, 512)
 const HALO := 8
 # These inputs only select final raster coordinates, or are unused after the
@@ -67,7 +70,7 @@ func create_program_texture(source: Image) -> ImageTexture:
 	if _program != null and _program.changed.is_connected(_program_changed): _program.changed.disconnect(_program_changed)
 	_program_valid = false
 	if source == null or source.get_class() != "Image" or source.get_script() != null \
-			or source.is_empty() or source.get_size() != Vector2i(4, 256) \
+			or source.is_empty() or source.get_size() != PROGRAM_SIZE \
 			or source.get_format() != Image.FORMAT_RGBAH or source.has_mipmaps():
 		_program = null
 		return null
@@ -76,7 +79,7 @@ func create_program_texture(source: Image) -> ImageTexture:
 	var payload: Image = source.duplicate()
 	_program = ImageTexture.create_from_image(payload)
 	_program_rid = _program.get_rid()
-	_program_valid = payload.get_size() == Vector2i(4, 256) and payload.get_format() == Image.FORMAT_RGBAH \
+	_program_valid = payload.get_size() == PROGRAM_SIZE and payload.get_format() == Image.FORMAT_RGBAH \
 		and not payload.has_mipmaps() and _bytes_sha256(payload.get_data()) == PROGRAM_SHA256
 	_program.changed.connect(_program_changed)
 	return _program
@@ -204,7 +207,7 @@ func _observe_shader(shader: Shader) -> bool:
 
 func _observe_lut(value: Variant) -> bool:
 	if not value is ImageTexture or value.get_script() != null or value.get_class() != "ImageTexture" \
-			or value.get_format() != Image.FORMAT_RGBA8 or value.get_size() != Vector2(64, 256): return false
+			or value.get_format() != Image.FORMAT_RGBA8 or value.get_size() != ATLAS_SIZE: return false
 	if _lut != value:
 		_leave("lut_binding_changed")
 		if _lut != null and _lut.changed.is_connected(_lut_changed): _lut.changed.disconnect(_lut_changed)
@@ -245,7 +248,7 @@ func _state(certificate: RefCounted, material: ShaderMaterial, drawable: Texture
 				and material.get_shader_parameter("ambient_sources_absent") != true): return {}
 	if not _program_valid or _program == null or material.get_shader_parameter("material_program_lut") != _program \
 			or _program.get_script() != null or _program.get_rid() != _program_rid \
-			or _program.get_size() != Vector2(4, 256) or _program.get_format() != Image.FORMAT_RGBAH \
+			or _program.get_size() != Vector2(PROGRAM_SIZE) or _program.get_format() != Image.FORMAT_RGBAH \
 			or not _program.changed.is_connected(_program_changed): return {}
 	if not _observe_shader(material.shader) or not _observe_lut(material.get_shader_parameter("material_lut")): return {}
 	var parameters := {}

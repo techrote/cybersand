@@ -244,6 +244,12 @@ CYBERSAND_API int cybersand_world_copy_render_cells(const cybersand_world* world
                                                      uint8_t* destination,
                                                      size_t destination_size,
                                                      size_t stride_bytes);
+// R = ID low, G = visual state, B = ID high, A = reserved.
+CYBERSAND_API int cybersand_world_copy_render_cells16(const cybersand_world* world, int64_t x,
+                                                     int64_t y, int64_t width, int64_t height,
+                                                     uint8_t* destination,
+                                                     size_t destination_size,
+                                                     size_t stride_bytes);
 /* With destination == NULL or insufficient capacity, returns the required
  * count without clearing dirty state. Returns CYBERSAND_SIZE_ERROR on failure. */
 CYBERSAND_API size_t cybersand_world_take_dirty_chunks(cybersand_world* world,

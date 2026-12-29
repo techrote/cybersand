@@ -134,7 +134,7 @@ static func write_named(label: String, setup: Dictionary, packet: Dictionary) ->
 		return "Generated-map material size mismatch."
 	if digest(packet.cells) != meta.sha256:
 		return "Generated-map material bytes changed since generation."
-	var body := JSON.stringify({"format":FORMAT,"version":1,"generation":meta,"starting_setup":setup})
+	var body := JSON.stringify({"format":FORMAT,"version":1,"generation":meta,"starting_setup":Setup.for_save(setup)}, "", Setup.sort_save_keys(setup))
 	if body.to_utf8_buffer().size() > LIMIT: return "Generated-map manifest exceeds 1 MiB."
 	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Setup.DIRECTORY)) != OK:
 		return "Could not create the map directory."
@@ -162,7 +162,7 @@ static func read_path(path: String) -> Dictionary:
 	if entry.size() != 4 or entry.get("version",-1) != 1 or not entry.has_all(["format","version","generation","starting_setup"]):
 		return {"error":"Unsupported generated-map manifest."}
 	var setup: Variant = entry.starting_setup
-	var error: String = Setup.validate(setup)
+	var error: String = Setup.decode_start(setup)
 	if not error.is_empty(): return {"error":error}
 	error = edit_work_error(setup)
 	if not error.is_empty(): return {"error":error}
@@ -177,14 +177,4 @@ static func read_path(path: String) -> Dictionary:
 		generation[key] = Array(PackedInt32Array(generation[key]))
 	for key: String in ["schema","generator_revision"]:
 		generation[key] = int(generation[key])
-	# Exact numerical typing for the native owner. JSON numeric conversion is
-	# admitted only after the original v2 validator has checked every field.
-	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
-		setup[key] = int(setup[key])
-	for key: String in ["extent","source","liquid_policy"]:
-		setup[key] = Array(PackedInt32Array(setup[key]))
-	for index: int in setup.edits.size():
-		setup.edits[index] = Array(PackedInt32Array(setup.edits[index]))
-	for actor: Dictionary in setup.actors:
-		Setup.canonical_actor_numbers(actor)
-	return {"generated":true,"setup":setup,"generation":generation}
+	return {"generated":true,"setup":Setup.canonical_start(setup),"generation":generation}

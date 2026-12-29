@@ -40,7 +40,7 @@ class MakeCleanTests(unittest.TestCase):
                         for suite in ("quality", "exotic", "living", "persistence")
                         for suffix in ("", "_sanitized"))
         self.assertTrue({"tests", "test_wave_flow", "test_workbench_authoring_patch",
-                         "test_generation_planes", "test_megatruss_station"} <= products)
+                         "test_generation_planes", "test_generation_places", "test_megatruss_station"} <= products)
         for output_dir in ("build", "custom-build"):
             with self.subTest(output_dir=output_dir), tempfile.TemporaryDirectory(
                     prefix="make-clean-") as directory:
@@ -71,7 +71,7 @@ class MakeCleanTests(unittest.TestCase):
                 output.mkdir()
                 for name in expanded:
                     (output / name).write_bytes(b"stale compiler output")
-                object_dirs = ("worldgen-objects", "soliding-objects")
+                object_dirs = ("worldgen-objects", "soliding-objects", "native-test-objects")
                 for name in object_dirs:
                     (output / name / "normal").mkdir(parents=True)
                     (output / name / "normal/source.o").write_bytes(b"stale object")
@@ -125,15 +125,15 @@ class WorldgenBuildInventoryTests(unittest.TestCase):
         row = self.report["families"][target]
         return row["serial"]["stdout"], row["two_jobs"]["stdout"]
 
-    def test_both_actual_graphs_have_twelve_objects_seventeen_binaries_and_all_tests(self):
+    def test_both_actual_graphs_have_fourteen_objects_eighteen_binaries_and_all_tests(self):
         for target, row in self.report["families"].items():
             with self.subTest(target=target):
-                self.assertEqual(row["object_count"], 12)
-                self.assertEqual(row["binary_count"], 17)
-                self.assertEqual(len(row["compile_link_commands"]), 29)
+                self.assertEqual(row["object_count"], 14)
+                self.assertEqual(row["binary_count"], 18)
+                self.assertEqual(len(row["compile_link_commands"]), 32)
                 self.assertEqual(len(row["required_showcase_tests"]), 7)
-                self.assertEqual(len(row["ordered_main_tests"]), 9)
-                self.assertEqual(row["execution_count"], 17)
+                self.assertEqual(len(row["ordered_main_tests"]), 10)
+                self.assertEqual(row["execution_count"], 18)
 
     def test_district_execution_required_exactly_once(self):
         serial, bounded = self.streams()
@@ -153,17 +153,19 @@ class WorldgenBuildInventoryTests(unittest.TestCase):
 
     def test_omitted_test_is_rejected(self):
         serial, bounded = self.streams()
-        altered = "\n".join(line for line in bounded.splitlines()
-                            if line != "./build/test_generation_planes_sanitized")
-        with self.assertRaisesRegex(ValueError, "Nine-main-test inventory/order"):
-            inventory.compare(serial, altered, True)
+        for suite in ("generation_planes", "generation_places"):
+            with self.subTest(suite=suite):
+                altered = "\n".join(line for line in bounded.splitlines()
+                                    if line != f"./build/test_{suite}_sanitized")
+                with self.assertRaisesRegex(ValueError, "Ordered main test inventory"):
+                    inventory.compare(serial, altered, True)
 
     def test_reordered_tests_are_rejected(self):
         serial, bounded = self.streams()
         lines = bounded.splitlines()
         positions = [index for index, line in enumerate(lines) if line.startswith("./build/test_")]
         lines[positions[0]], lines[positions[1]] = lines[positions[1]], lines[positions[0]]
-        with self.assertRaisesRegex(ValueError, "Nine-main-test inventory/order"):
+        with self.assertRaisesRegex(ValueError, "Ordered main test inventory"):
             inventory.compare(serial, "\n".join(lines), True)
 
     def test_omitted_showcase_or_changed_sanitizer_environment_is_rejected(self):
@@ -354,14 +356,14 @@ event("end")
         expected = inventory.expected_commands(sanitized)
         self.assertEqual({row["name"]:[inventory.COMPILER, *row["args"]] for row in compile_rows},
                          {} if warm else expected)
-        self.assertEqual(len(compile_rows), 0 if warm else 29)
+        self.assertEqual(len(compile_rows), 0 if warm else 32)
         starts = [row["name"] for row in rows if row["kind"] == "test" and row["phase"] == "start"]
         suffix = "_sanitized" if sanitized else ""
         showcases = [f"build/test_{name}{suffix}" for name in inventory.SHOWCASES]
         main = [f"build/test_{name}{suffix}" for name in inventory.TESTS]
         self.assertCountEqual(starts, showcases + main + [f'build/test_strata_district_plan{suffix}'])
-        self.assertEqual(starts[-9:], main)
-        self.assertEqual([row["name"] for row in rows if row["phase"] == "end" and row["kind"] == "test"][-9:], main)
+        self.assertEqual(starts[-len(main):], main)
+        self.assertEqual([row["name"] for row in rows if row["phase"] == "end" and row["kind"] == "test"][-len(main):], main)
         first_main = next(row["time"] for row in rows if row["kind"] == "test" and
                           row["name"] == main[0] and row["phase"] == "start")
         self.assertTrue(all(row["time"] < first_main for row in rows
@@ -378,7 +380,7 @@ event("end")
                 active_showcases.discard(row["pid"])
         self.assertEqual((active, peak, peak_showcases), (set(), 2, 2))
         output = [line for line in result.stdout.splitlines() if line.startswith("CONTROL-")]
-        self.assertEqual(len(output), 51)
+        self.assertEqual(len(output), 54)
         for index in range(0, len(output), 3):
             name = output[index].split(" ", 1)[1]
             self.assertEqual(output[index:index + 3], [f"CONTROL-{part} {name}" for part in ("BEGIN", "ERR", "END")])

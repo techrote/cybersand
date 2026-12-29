@@ -10,6 +10,43 @@ related-documents: [pixelboats-owner-playthrough-refinement-001.md]
 
 # PixelBoats neutral heave, drift and coupling
 
+## Opt-in Workbench surface trial — 20 December 2026
+
+From a fresh desktop launch use `-- --pixelboats --boat-harbour --boat-hull=pixelboat_motor`.
+Omit `--boat-harbour` for the wavy inlet. In the launching process only, set
+`CYBERSAND_BOAT_TRIAL=1` for the trial or leave it unset for stock. An ordinary
+Workbench opening or expedition never activates the trial. The scene loads
+paused at 768 × 512. Use P, W/S and A/D. Review the hull in Boating and the
+Wave controls in Water Lab before mixing other actors.
+
+`pixelboat_inlet.gd` supplies surface profiles to `pixelboats_panel.gd`.
+The trial adjusts heave and pitch damping, thrust, bow rise, throttle response
+and selected hull ballast. **Push by amount starts off for the entire Wave
+World**, including other actors. This is an explicit comparison of a package
+of controls. It cannot isolate an individual change. Subsequent loads retain
+the player's Water choices. Reopening authored starts does not re-enable a
+process flag. No native or backend update is required.
+
+Windows x64 on base `7f34f8d926275ec1faac59af2bec31ccf77c2829` plus these
+five Workbench files, Godot 4.7 stable, Rapier 0.35.2. Native DLL SHA-256
+`da9ebcc6c89403a07cdf45cfb893c13473ec6658af5b84ba35afbe29809e5e14`.
+The standard and trial harbour paths each passed 56 checks in
+`--headless --script res://tests/pixelboats/test_inlet_fleet_launch.gd` with
+the harbour arguments above, separate writable profiles and a 150 second limit.
+
+For the fleet probe set `BOATS_OUTPUT` to a fresh writable folder per arm,
+`BOATS_LIST=motor,skiff,hydrocraft,rescue,survey,tug,platform,barge,flood_test,motor:loaded,platform:loaded,motor:balanced:inlet,rescue:balanced:inlet`
+and use `--headless --script res://tests/pixelboats/test_inlet_fleet.gd`.
+The earlier 13 paired runs used 1,500 ticks per case, one worker and two
+Wave rounds per tick. Water quantity was conserved. In the last 300 idle
+ticks across nine balanced harbour hulls, absolute drift fell from 14.19–47.24
+cells to at most 0.93 and heave range from 3.78–13.82 to at most 1.35.
+Retain the negatives. Inlet Runner harbour reverse travel fell from 57.17 to
+28.21 cells and Platform and Barge still hit wake sampler capacity. Keep this
+trial optional. These measurements do not establish 60 Hz or general acceptance.
+
+
+
 **Draft/HOLD — HYDROMECHANICS-002.** Base: #1025 head
 `a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726`, tree `67d958b9c47ca6cece075af281172de5f9bdcb05`.
 The donor changed no native runtime. Its base Linux runtime rebuilds bit-identically to the

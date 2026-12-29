@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-28",
+  "purpose": "Additional Workbench questions for the Destruction at Scale candidate.",
+  "questions": [
+    {
+      "id": "DS-001",
+      "query": "Why did the neighboring bay lose its east deck after cutting the west post and how soon should the full span move?",
+      "canonical": ["operations/destruction-at-scale.md", "operations/breakable-worlds.md"],
+      "facts": ["Several stressed joints failed along one load path.", "Cutting every post releases one body at +1 with motion by +5."],
+      "sources": ["../godot/tests/test_workbench_destruction_bays.gd", "../native/include/cybersand/object_shard_strain.hpp"]
+    },
+    {
+      "id": "DS-002",
+      "query": "When does a moving loose slab outside the camera require another fixture shadow row after a shutter blast?",
+      "canonical": ["operations/materials-reactions-light.md", "operations/destruction-at-scale.md"],
+      "facts": ["The old and new silhouette bounds can affect any light whose rays touch them.", "Mount checks are independent of whether the fixture traces shadows."],
+      "sources": ["../godot/scripts/light_fixtures.gd", "../godot/tests/test_light_fixtures_render.gd"]
+    },
+    {
+      "id": "DS-003",
+      "query": "How do I repeat a lit Last City acidfall comparison on DevRig and separate it from the whole map fallback?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["Measure both.cmd records the four main cases. Use -Case all for the extended controls.", "The lit eastern dome uses 1460 by 882 cells. The whole map exceeds the lighting limit."],
+      "sources": ["../tools/destruction/capture.gd"]
+    },
+    {
+      "id": "DS-004",
+      "query": "Why must an unchanged ObjectShard mask still check live acid and overlapping ownership when a slab moves?",
+      "canonical": ["architecture/objectshard-under-collapse.md", "operations/destruction-at-scale.md"],
+      "facts": ["Old and new runs dirty words that replay in slot order.", "Acid at a stopped slab must stay discoverable."],
+      "sources": ["../native/src/object_shard_coordinator.cpp", "../native/src/world.cpp"]
+    },
+    {
+      "id": "DS-005",
+      "query": "Which Extreme floors have to fall and how can the evaluator distinguish fresh draws from repeated frames?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["L0 and R0 release on turn 242.", "Overlay publication and World texture serial are separate observations."],
+      "sources": ["../tools/destruction/capture.gd", "../godot/scripts/workbench_collapse_theatre.gd"]
+    },
+    {
+      "id": "DS-006",
+      "query": "How does Busy Worlds compare the spillway surge, water balance and six supported rooms on Windows Vulkan?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["Water accounting includes airborne spray.", "Changed events exclude both samples from the comparative CSV files."],
+      "sources": ["../tools/destruction/capture.gd", "../tools/destruction/evaluator.ps1", "../godot/tests/test_workbench_destruction_bays.gd"]
+    },
+    {
+      "id": "DS-007",
+      "query": "How does Wave Flow carry pressure under active Flood spillway columns without skipping a moving hull or cutting off lateral flow?",
+      "canonical": ["architecture/wave-flow-v1.md", "operations/wave-flow-evaluation.md", "operations/destruction-at-scale.md"],
+      "facts": ["The upper active rows plus one remain in the ordinary solve.", "Water accounting includes airborne spray."],
+      "sources": ["../native/src/world_wave.inc", "../native/tests/test_wave_flow.cpp", "../tools/destruction/capture.gd"]
+    },
+    {
+      "id": "DS-008",
+      "query": "How do I verify both material images after sparse Vulkan uploads switch to tiles and back on Tower XL?",
+      "canonical": ["operations/destruction-at-scale.md", "systems/material-appearance-and-rendering.md"],
+      "facts": ["Verify Vulkan history.cmd tests unconfigured publication.", "Both current and previous images must match CPU bytes including alpha."],
+      "sources": ["../godot/tests/verify_sparse_material_history.gd", "../godot/scripts/rd_material_publisher.gd", "../tools/material_render/gate.py"]
+    },
+    {
+      "id": "DS-009",
+      "query": "Why could a blank ordinary Workbench time out before READY on ANGLE and when can it use the smaller shader?",
+      "canonical": ["operations/destruction-at-scale.md", "systems/material-appearance-and-rendering.md"],
+      "facts": ["The requested world had already been submitted before the timeout.", "Both complete opening RGBA8 planes must be all zero."],
+      "sources": ["../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/main.gd", "../godot/tests/test_palette_material_domain.gd"]
+    }
+  ]
+}

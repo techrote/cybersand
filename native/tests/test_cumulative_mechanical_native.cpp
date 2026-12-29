@@ -82,6 +82,35 @@ void compose(World& w,const std::vector<World::TransientCompositionCell>& cells,
             "fresh publication after explicit refusal");
     }
 }
+// Contrast an ordered publication with literal public single-cell writes.
+// Traverse negative coordinates, block/chunk corners and long runs in both
+// ownership domains. The next tick observes activity and Wave coverage too.
+void wake_runs(bool wave) {
+    World literal(configuration(1,wave)), composed(configuration(1,wave));
+    seed(literal);
+    seed(composed);
+    for (int step=0;step<80;++step) {
+        std::vector<World::TransientCompositionCell> actors, shards;
+        if (step%7!=0) {
+            const int y=step<40 ? 38+step%20 : 148+step%12;
+            for (int x=-30;x<90;++x) {
+                if ((x+step)%19==0) continue;
+                if ((x/5)%2==0) actors.push_back({x,y,1});
+                else shards.push_back({x,y,first_shard});
+            }
+        }
+        literal.clear_transient_obstacles();
+        for (const auto* cells : {&actors,&shards})
+            for (const auto& cell : *cells)
+                require(literal.set_transient_obstacle(cell.x,cell.y,cell.body_id),"literal occupant");
+        const auto receipt=composed.compose_transient_obstacles(actors,shards,first_shard);
+        require(composed.transient_composition_current(receipt),"ordered mask receipt");
+        require(literal.physical_state_hash()==composed.physical_state_hash(),"mask activity differs");
+        (void)literal.tick();
+        (void)composed.tick();
+        require(literal.physical_state_hash()==composed.physical_state_hash(),"mask wake propagation differs");
+    }
+}
 void run(unsigned workers,bool wave) {
     auto reference=std::make_unique<World>(configuration(1,wave));
     auto actual=std::make_unique<World>(configuration(workers,wave));
@@ -129,6 +158,7 @@ void run(unsigned workers,bool wave) {
 }
 int main() {
     try {
+        for(const bool wave:{false,true})wake_runs(wave);
         for(const bool wave:{false,true})for(const unsigned workers:{1U,2U,4U,6U})run(workers,wave);
         std::cout<<"CUMULATIVE_MECHANICAL_NATIVE PASS checks="<<checks<<'\n';return 0;
     }catch(const std::exception& e){std::cerr<<"CUMULATIVE_MECHANICAL_NATIVE FAIL checks="<<checks<<" reason="<<e.what()<<'\n';return 1;}

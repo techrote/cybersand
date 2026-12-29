@@ -1,0 +1,299 @@
+extends RefCounted
+
+## Large authored maps, one for each way of moving. A map is an ordinary four-layer start: its Play
+## cells, looks, actors and Course are all editable, and nothing here ticks, spawns or draws.
+## See tools/exemplar_maps, tools/worlds and tools/gen_places/flagships.py.
+const Setup = preload("res://scripts/workbench_setup.gd")
+const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const FOLDER := "res://data/exemplar_maps"
+# These turn over as they travel, and a carried tool keeps pointing at the mouse: aimed at the floor it props them up and
+# they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
+const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
+# Curated maps choose their own starting physics. Ordinary editable starts and
+# Again still use the live Breakable choice. Never infer a mode from a title.
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
+	"bunker-l","bunker-xl","tower-l","tower-xl"]
+const MAPS := [
+	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
+	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
+	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
+	["caldera-l","Caldera Works · L","Pump galleries above the melt floor. Put a Spark at 1279,833 and press P to discharge the header."],
+	["caldera-xl","Caldera Works · XL","Lair and thermal district. Put a Spark at 1679,1113 and press P to flood the vent."],
+	["bunker-l","Last Shelter · L","The wet ward hangs below the old shelter. Blast the three straps on row 666 with radius 8."],
+	["bunker-xl","Last Shelter · XL","Three caverns. Blast the eastern header at 3285,1196 with radius 12 or sever the three ward straps on row 748."],
+	["tower-l","R&D Tower · L","Meridian laboratories. Blast the orange hanger at 508,281 with radius 6 or the three saddles at row 598 with radius 18."],
+	["tower-xl","R&D Tower · XL","Fab, optics and recovery towers. Blast the hanger at 1588,405 with radius 6 or the central saddles at row 606 with radius 18."],
+	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
+	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
+	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
+	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
+	["assay","Assay Hall · material comparisons","Reactions · Run the lower tests with supports intact. Enable Breakable for the upper panels and cut the amber pins at radius 14."],
+	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
+	["skyjack","Skyjack · breakable hatch","Test with Breakable. Blast the left amber latch. Hold W + F to fly Wisp into the jam, then break the loose hatch above the cockpit with two blasts."],
+	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress2","The Last City 2 · ObjectShard stress test","3072 × 1024, seven towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress3","The Last City 3 · ObjectShard stress test","3072 × 1536, seven tall towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress4","The Last City 4 · ObjectShard stress test","4096 × 1536, ten towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress5","The Last City 5 · ObjectShard stress test","4096 × 2048, ten towers and the largest canvas there is. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["acidfall","The Last City 5 · acid cascade","The two green rooftop domes hold 33,216 cells of Acid. Press P with Breakable on and watch it eat down through both towers."],
+	["quenchbay","Caldera Works · quench bay","Two water tanks over the melt. Blast the orange plug at 1220,822 with radius 6 for a splash, or 1331,823 for a long pour. Then break the crust."],
+	["shutter","Meridian XL · projector and shutter","A shutter hangs in a cyan beam. Blast its orange hanger at 1804,573 with radius 4. The warm lamp beyond it stays as it is."],
+	["shelterlit","Last Shelter · night watch","The old shelter by its own lamps: daylight down the sinkhole, an emergency strip in the broken cells, water light on the cavern roof."],
+	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
+	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
+	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
+	["freight","The Freight Terminal · breakable","A loaded ship, a quay crane, a yard, silos and a rope of ore buckets a mile long. Everything hangs from something. Best with Lighting on."],
+	["chemworks","The Chemical Works · breakable","Spheres, columns, reactors and a laboratory, all full and all connected. Pick one bolt. Best with Lighting on."],
+	["greenhouse","The Shattered Greenhouse · breakable","Climb the growing racks of a glass cathedral, cross to the nave that came down, and bring down the rest. Best with Lighting on."],
+	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
+	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
+	["updraft","Updraft · every flyer","Pads, hoops and open sky for the whole flying roster. Choose another craft under Ride."],
+	["salvage","Salvage Yard · every ground machine","A flat road, then slopes, drops, sand and a jump. Choose another machine under Ride."],
+	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
+	["gridlock","Gridlock Mine · Afterimage","Sixteen trapped rooms: market, haul road, hothouse, vault. Take the idol and run."],
+	["viaduct","Warhead Viaduct · tanks","The road behind you is wired to blow, and so is the one below."],
+	["reactor","Reactor Run · flyers","Down the coolant trench, round the core, out through the roof while it goes."],
+	["blackout","Blackout · stunt wheels","Jump the rooftops and switch the city back on, one block at a time."],
+	["blackwater","Blackwater Nine · boats","Run a flooded canal city by boat: open the dock, ride the lock surge, light the harbour."],
+	["slagline","Slagline · tanks","Drive a dead motorway through a live foundry. Every gap is closed by a reaction you set off."],
+	["stack","Stack Nine · flyers","Climb two kilometres of tower, storm drain and hive in a hover craft."],
+	["nullgarden","Null Garden · Afterimage","Run, slide and bullet-jump through a flooded biology lab that comes apart behind you."],
+]
+
+## A variant is a stock map with some closed vessels filled, some rectangles stamped on it and lights and
+## backdrops of its own, kept as those alone. The stock file is read and never written; the result is an
+## ordinary editable start of its own name. See tools/exemplar_maps/variants.py.
+static func _variant(row: Dictionary) -> Dictionary:
+	var base := str(row.get("based_on",""))
+	if not base.replace("-","_").is_valid_identifier() or int(row.get("version",0)) != 1 or not row.get("fills",[]) is Array or not row.get("stamps",[]) is Array: return {"error":"That map variant is missing or from another version."}
+	var map := read(base)
+	if map.has("error"): return map
+	var extent := Vector2i(int(map.extent[0]),int(map.extent[1]))
+	var cells: PackedByteArray = map.baseline.cells
+	for stamp: Array in row.get("stamps",[]):
+		if stamp.size() != 5 or not CyberMaterialFinish.valid_value(int(stamp[4])): return {"error":"That map variant has a damaged stamp."}
+		var area := Rect2i(int(stamp[0]),int(stamp[1]),int(stamp[2]),int(stamp[3]))
+		if not area.has_area() or not Rect2i(Vector2i.ZERO,extent).encloses(area): return {"error":"That map variant stamps outside the map."}
+		var value := int(stamp[4])
+		for y: int in range(area.position.y,area.end.y):
+			for at: int in range((y*extent.x+area.position.x)*3,(y*extent.x+area.end.x)*3,3):
+				cells[at] = value & 255
+				cells[at+1] = (value >> 8) & 255
+				cells[at+2] = (value >> 16) & 255
+	for id: String in row.get("rear",{}):
+		if not map.planes.has(id): return {"error":"That map variant names an unknown layer."}
+		map.planes[id].append_array(row.rear[id])
+	for fill: Dictionary in row.get("fills",[]):
+		var material := int(fill.material)
+		if not preload("res://scripts/art_batch_plan.gd").valid_material(material): return {"error":"That map variant names an unknown material."}
+		var box := Rect2i(int(fill.bounds[0]),int(fill.bounds[1]),int(fill.bounds[2]),int(fill.bounds[3]))
+		if not Rect2i(Vector2i.ZERO,extent).encloses(box): return {"error":"That map variant's fill is outside the map."}
+		# The same four-way flood as the Fill tool, over empty cells. It must meet the vessel it was
+		# recorded in: a leak or a redrawn vessel is refused, not poured over the map.
+		var todo := PackedInt32Array([int(fill.at[1])*extent.x+int(fill.at[0])])
+		if not box.has_point(Vector2i(int(fill.at[0]),int(fill.at[1]))): return {"error":"That map variant's fill starts outside its vessel."}
+		var filled := 0
+		while not todo.is_empty():
+			var at := todo[-1]
+			todo.resize(todo.size()-1)
+			var byte := at*3
+			if cells[byte] != 0 or cells[byte+1] != 0: continue
+			if not box.has_point(Vector2i(at%extent.x,at/extent.x)): return {"error":"A vessel of that map variant no longer holds its fill."}
+			cells[byte] = material & 255
+			cells[byte+1] = material >> 8
+			filled += 1
+			for beside: int in [at-1,at+1,at-extent.x,at+extent.x]:
+				if beside >= 0 and beside*3 < cells.size() and cells[beside*3] == 0 and cells[beside*3+1] == 0: todo.append(beside)
+		if filled != int(fill.cells): return {"error":"A vessel of that map variant changed: %d cells, not the recorded %d." % [filled,int(fill.cells)]}
+	map.baseline.cells = cells
+	map.baseline.sha256 = preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)
+	map.cells = cells
+	for key: String in ["id","title","about","lights","backdrops","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
+	return map
+
+
+static func read(id: String) -> Dictionary:
+	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
+	if row is Dictionary and row.get("format") == "cybersand-exemplar-map-variant": return _variant(row)
+	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
+		return {"error":"That map file is missing or from another version."}
+	if int(row.looks) > CyberMaterialFinish.VERSION: return {"error":"That map uses a newer material look catalogue."}
+	# Map v1 stores ID8/finish8, v2 stores ID16/finish8. Check the declared
+	# envelope before decompression and verify the original plane identity.
+	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	var version := int(row.version)
+	var expected := size.x*size.y*(2 if version == 1 else 3)
+	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):
+		return {"error":"The map's Play size is invalid."}
+	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(expected,FileAccess.COMPRESSION_DEFLATE)
+	var plane := preload("res://scripts/workbench_material_baseline.gd").restore_plane(version,size,cells,row.play.sha256)
+	if plane.has("error"): return {"error":"The map's Play cells are damaged."}
+	if version == 1:
+		for rects: Variant in row.planes.values():
+			if not Setup.upgrade_stamps(rects): return {"error":"The map's decorative cells are damaged."}
+		if not Setup.upgrade_regions(row.get("gen_regions",[])): return {"error":"The map's GEN region is damaged."}
+	row["cells"] = plane.cells
+	row["baseline"] = plane
+	return row
+
+# A map lists other machines that can make the trip. The chosen one stands where the first would have stood.
+static func with_ride(row: Dictionary, model: String) -> Dictionary:
+	if model.is_empty() or row.actors.is_empty() or model == str(row.actors[0].model): return row
+	var first: Dictionary = row.actors[0]
+	first.y = float(first.y)+ActorCatalog.bounds(str(first.model)).end.y-ActorCatalog.bounds(model).end.y
+	first.model = model
+	if ActorCatalog.PixelFlyers.has_model(model): first["assist"] = "attitude"
+	else: first.erase("assist")
+	return row
+
+static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
+	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	var setup: Dictionary = Setup.fresh(policy,size)
+	setup.brush = 4
+	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
+	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
+	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as
+	for a: Dictionary in row.actors:
+		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
+		hand_over(actor)
+		if str(a.model) in ROLLERS: actor.control["usable_index"] = -1
+		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
+		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
+		setup.actors.append(actor)
+	setup.next_id = setup.actors.size()+1
+	setup.selected = 1 if not setup.actors.is_empty() else 0
+	Setup.stamp_looks(setup,true)
+	if row.has("equipment"): setup[Setup.EQUIPMENT_KEY] = Setup.Equipment.canonical(row.equipment)
+	if not row.route.is_empty(): setup[Setup.ROUTE_EVENTS] = row.route.duplicate(true)
+	var document: Dictionary = Document.default_document(size)
+	document.presentation.enabled = true
+	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
+	document.presentation.parallax_strength = float(row.parallax)
+	for key: String in ["lights","backdrops"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
+	document.presentation.fog_strength = float(row.fog)
+	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
+	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.
+	for look: Array in [["scripted",0.0],["effects",0.08],["background",0.8]]:
+		var plane: Dictionary = Document.plane(document,look[0])
+		plane.depth = float(row.get("depths",{}).get(look[0],look[1]))
+		plane.rectangles = row.planes[look[0]]
+	if not row.atmosphere.is_empty():
+		document.atmosphere.enabled = true
+		document.atmosphere.effects = row.atmosphere
+	return {"layered":true,"setup":Setup.canonical_start(setup),"generated":{},"document":Document.canonical(document),
+		"baseline":row.baseline}
+
+# The older machines arrive running their own demonstration. In a map they are something to drive.
+static func hand_over(actor: Dictionary) -> void:
+	var control: Dictionary = ActorCatalog.control_for(actor)
+	if str(control.source) != "scripted" or not ActorCatalog.supports(str(actor.model),"human"): return
+	control.source = "human"
+	actor["control"] = control
+
+## The map a launcher named with --map=ID, once: a World made anew later is the player's own choice.
+static func asked(tree: SceneTree) -> String:
+	if tree.has_meta(&"cybersand_map_opened"): return ""
+	tree.set_meta(&"cybersand_map_opened",true)
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--map="):
+			var id := argument.trim_prefix("--map=")
+			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id) or (id.begins_with("sheet-") and id.is_valid_filename() and FileAccess.file_exists(FOLDER.path_join(id+".json"))): return id      # a sample sheet put there by hand
+	return ""
+
+static func open(wb: Control, id: String) -> bool:
+	if wb.applied.is_empty():
+		return _install(wb,id,"","",id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
+	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
+		return wb.refuse("Pause and finish edits before opening a map.")
+	var layers: Node = wb.ensure_strata()
+	var dialog := ConfirmationDialog.new()
+	dialog.transient = true
+	dialog.exclusive = true
+	dialog.title = "Open this map?"
+	dialog.ok_button_text = "Open map"
+	var box := VBoxContainer.new()
+	var warning := Label.new()
+	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost.\nScene adds more actors. Pilot takes one by number."
+	box.add_child(warning)
+	var mode := OptionButton.new()
+	mode.name = "StartingPhysics"
+	var intended := id in DEMOLITION
+	var previous: bool = wb.breakable.wanted
+	for active: bool in [intended,not intended]:
+		var caption := "Breakable · structural collapse" if active else "Reactions · fixed supports"
+		mode.add_item(caption + ("  (map default)" if active == intended else "  (keep current)" if active == previous else ""),int(active))
+	mode.tooltip_text = "Choose the starting mode for this map. Change it later with Breakable."
+	box.add_child(mode)
+	var ride := OptionButton.new()
+	var how := Label.new()
+	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	how.custom_minimum_size = Vector2(470,86)
+	how.modulate = Color(0.72,0.79,0.85)
+	var row := read(id)
+	var models: Array[String] = []
+	if not row.has("error") and not row.actors.is_empty():
+		models.append(str(row.actors[0].model))
+		for option: Array in row.get("rides",[]): if ActorCatalog.supports(str(option[0]),"human"): models.append(str(option[0]))
+		for model: String in models: ride.add_item(str(ActorCatalog.definition(model).get("name",model)))
+		var notes := {}
+		for option: Array in row.get("rides",[]): notes[str(option[0])] = str(option[1])
+		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+ActorCatalog.Physical.controls_text(StringName(models[i]))
+		ride.item_selected.connect(explain)
+		explain.call(0)
+		var line := HBoxContainer.new()
+		var label := Label.new()
+		label.text = "Starting ride  #1"
+		line.add_child(label)
+		ride.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(ride)
+		box.add_child(line)
+		box.add_child(how)
+	dialog.add_child(box)
+	var fence: String = layers.replacement_fence()
+	dialog.confirmed.connect(func() -> void:
+		# Copy the choice before the dialog and its controls leave the tree.
+		_install.call_deferred(wb,id,fence,models[ride.selected] if not models.is_empty() else "",mode.get_selected_id() == 1))
+	dialog.visibility_changed.connect(func() -> void:
+		if not dialog.visible: dialog.queue_free())
+	wb.add_child(dialog)
+	dialog.popup_centered()
+	return true
+
+static func _install(wb: Control, id: String, fence: String, model: String = "", start_breakable: Variant = null) -> bool:
+	if not is_instance_valid(wb) or not wb.is_inside_tree(): return false
+	var layers: Node = wb.ensure_strata()
+	if not fence.is_empty() and (not wb.host.paused or wb.busy() or wb.modal_input_blocked() or fence != layers.replacement_fence()):
+		return wb.refuse("The map changed. Open it again to confirm.")
+	var row := read(id)
+	if row.has("error"): return wb.refuse(row.error)
+	row["start_breakable"] = id in DEMOLITION if start_breakable == null else bool(start_breakable)
+	with_ride(row,model)
+	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
+	if not wb.applied.is_empty(): policy = wb.session_policy()
+	var start := make(row,policy)
+	var card := row.duplicate()
+	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts","gen_places"]: card.erase(key)
+	start["map"] = card
+	var restarting: bool = wb.host.workbench_mechanical_active()
+	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
+	if restarting: return true # The replacement Main owns presentation of the carried map.
+	wb._pending_pilot_id = 1
+	_present.call_deferred(wb,row,wb._pending_request_serial)
+	return true
+
+static func _present(wb: Control, row: Dictionary, serial: int) -> void:
+	# Whoever takes the World next (Breakable does, at once) waits for the map to be named and framed.
+	wb.presenting = true
+	while is_instance_valid(wb) and wb.is_inside_tree() and wb._pending_request_serial == serial: await wb.get_tree().process_frame
+	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
+	wb.presenting = false
+	if wb.host._microscenario_request_serial != serial: return
+	# Wait for the admitted replacement, including a new Main when Structures owned
+	# the old World. Refusal and cancellation leave the old choice untouched.
+	if row.has("start_breakable"): wb.breakable.want(row.start_breakable)
+	wb._name.text = str(row.id)
+	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
+	if row.has("lighting"): wb.lighting.suggest(row.lighting)
+	wb.message = str(row.title)+" · "+str(row.about)

@@ -1,0 +1,73 @@
+{
+  "lift_off": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "chip_source": [
+      [
+        251,
+        144,
+        3,
+        3
+      ],
+      [
+        255,
+        144,
+        3,
+        3
+      ],
+      [
+        254,
+        145,
+        1,
+        1
+      ]
+    ],
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "trace_relocations": true
+  },
+  "lift_p1": {
+    "jam": 1,
+    "segments": 8,
+    "fork_index": 18,
+    "loaded": true,
+    "brick_w": 8,
+    "trace_rubble": true,
+    "chip_source": [
+      [
+        251,
+        144,
+        3,
+        3
+      ],
+      [
+        255,
+        144,
+        3,
+        3
+      ],
+      [
+        254,
+        145,
+        1,
+        1
+      ]
+    ],
+    "post_intervals": 40,
+    "drive": [
+      0.0,
+      -22464.0
+    ],
+    "drive_from": 2,
+    "coupling": 1,
+    "trace_relocations": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 5,
+  "candidate": "places",
+  "seed": 113,
+  "places": {
+    "planner": 3,
+    "x": -340,
+    "width": 2560,
+    "sky": 256,
+    "scale": 1.5,
+    "families": {
+      "caldera": 1
+    },
+    "districts": {
+      "0": {
+        "family": "caldera",
+        "form": "works",
+        "era": "masonry"
+      },
+      "1": {
+        "family": "wild"
+      },
+      "-1": {
+        "family": "wild"
+      }
+    }
+  }
+}

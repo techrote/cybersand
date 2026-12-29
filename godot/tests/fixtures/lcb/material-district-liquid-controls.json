@@ -1,0 +1,83 @@
+{
+  "schema": "material-district-liquid-controls-v1",
+  "source": "32a3305e1a770a66c96fe717b3a83dd7329d1133",
+  "runtime_sha256": {
+    "windows": "4cfe2de1b0b891aed3a2cf5a3a60b629dd38684bf2794525084ddf7caf562a7d",
+    "linux": "63e3bc34faa3b93ca2ab33c9229e4c5ee535aa44d9ebbce0017f19a3f842d925"
+  },
+  "namespace": {
+    "policy_hash": "2bcd099d9edf8b9524f384b5e99e4da7489385c9bad9a0a1fa49667690db1e2c",
+    "capability_matrix_digest": "37d296a3f35adc86a1b8dcea179024a6b0440126b54e0a7ffff85820e8cc51b2",
+    "physical_state_hash_version": 2
+  },
+  "catalogue_digest": "8d4ae215da885faf9c0ddefad1d2ec37d90112945b59b0331e294bb00e8c3e6b",
+  "continuation_fixture_sha256": "6bb5bedcb81927ce124f0142382e7f02a6fdcebfdaeafb11af820fe1cd59a273",
+  "cohorts": [
+    {
+      "profile": -1,
+      "mass_bits": 8,
+      "coherence_ticks": 12,
+      "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+      "physical_hash": "f24d500fbdd08196",
+      "ticks": [
+        "4e6c413b34adce53",
+        "86bcd546585be221",
+        "3de97ddae5b47c0c",
+        "9c632b1ded41a71d"
+      ]
+    },
+    {
+      "profile": 1,
+      "mass_bits": 3,
+      "coherence_ticks": 0,
+      "payload_sha256": "e71ea9846802abdab6d8d2c21acbe10bb1554af7ebb43da907b0f541ef7ae69c",
+      "physical_hash": "5538feb1fccc3a68",
+      "ticks": [
+        "96800c299531437f",
+        "ebd2dbbd7aa4585b",
+        "e919bb46df1de884",
+        "20b80e156683b7f7"
+      ]
+    },
+    {
+      "profile": 0,
+      "mass_bits": 5,
+      "coherence_ticks": 5,
+      "payload_sha256": "9df80800044454fb3d8d030207aa2184bc3264f4105849e6fc04cb889ccbdcdd",
+      "physical_hash": "6beb19d47e0217c2",
+      "ticks": [
+        "2e88f7e663859276",
+        "d7b46d50414c6a56",
+        "fd4c65dba92ecfa6",
+        "d95030f48f96e2e7"
+      ]
+    },
+    {
+      "profile": 1,
+      "mass_bits": 8,
+      "coherence_ticks": 12,
+      "payload_sha256": "5fb22947ad8f2538dc88d4f419248dd7ffc4b4caf14935ad0c9ee948a01e7261",
+      "physical_hash": "0c684d0be73cdede",
+      "ticks": [
+        "afc3f92d030155f7",
+        "ee04eecbd11fcd45",
+        "123557e72e17271c",
+        "6d45f4538b786f25"
+      ]
+    }
+  ],
+  "wet_fire": {
+    "id": "lcb.mixed.sodium-oil-fire.v1",
+    "canonical_hash": "2dda990bd9bc90541c651f0fc7e81a58e86a35c82a91a65aab3ad7d468230525",
+    "registry_tick30": {
+      "content_hash": "36ef87b98a3eae5c",
+      "state_hash": "10c47cf0a6be5add",
+      "water_integer": 10766435
+    },
+    "tick30": {
+      "content_hash": "4ac0478c3672b736",
+      "state_hash": "2e40022a54dbe93d",
+      "water_integer": 10766435
+    }
+  }
+}

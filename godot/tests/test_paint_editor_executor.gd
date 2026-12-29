@@ -67,7 +67,7 @@ func run() -> void:
 	request.extra=world
 	check(not Executor.request_error(request).is_empty(),"native objects cannot cross value-only command boundary")
 	request.erase("extra")
-	var sources := PackedInt32Array(); sources.resize(257)
+	var sources := PackedInt32Array(); sources.resize(Executor.MATERIAL_CAPACITY+1)
 	request.source_allowed=sources
 	check(not Executor.request_error(request).is_empty(),"source policy memory bound enforced")
 	request.erase("source_allowed")

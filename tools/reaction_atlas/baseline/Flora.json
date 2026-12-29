@@ -1,0 +1,5251 @@
+{
+"grid": "Flora",
+"sha256": "6e7a79ddeb341fcb102b406e8d7ffefb1e795cc885f57b3172e6453bb8b4a3be",
+"width": 2240,
+"height": 768,
+"ticks": 2400,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 14.86,
+"pockets": {
+"F01A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F01",
+"start": {
+"packed-earth": 832,
+"broad-oak": 1
+},
+"end": {
+"dust": 1,
+"packed-earth": 787,
+"broad-oak": 1676
+},
+"first": 4,
+"last": 576,
+"verdict": "completed",
+"why": "grew to 1676 cells; growth stopped with 1351 energy unspent",
+"new": {
+"dust": {
+"first": 4,
+"peak": 1,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 1,
+"packed-earth": 787,
+"broad-oak": 377
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 1,
+"packed-earth": 787,
+"broad-oak": 859
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 1,
+"packed-earth": 787,
+"broad-oak": 1676
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"broad-oak",
+1676
+],
+"energy": {
+"broad-oak": 1351
+}
+},
+"F01B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F01",
+"start": {
+"glass": 416,
+"broad-oak": 1
+},
+"end": {
+"glass": 416,
+"broad-oak": 163
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "163 cells from its own reserve, 1676 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"broad-oak": 163
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"broad-oak": 163
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"broad-oak": 163
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"broad-oak",
+163
+],
+"energy": {
+"broad-oak": 62
+}
+},
+"F01C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F01",
+"start": {
+"broad-oak": 1
+},
+"end": {
+"broad-oak": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"broad-oak": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"broad-oak": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"broad-oak": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"broad-oak": 224
+}
+},
+"F02A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F02",
+"start": {
+"packed-earth": 832,
+"spire-tree": 1
+},
+"end": {
+"dust": 2,
+"packed-earth": 796,
+"spire-tree": 1286
+},
+"first": 4,
+"last": 376,
+"verdict": "completed",
+"why": "grew to 1286 cells; growth stopped with 1225 energy unspent",
+"new": {
+"dust": {
+"first": 12,
+"peak": 2,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 2,
+"packed-earth": 796,
+"spire-tree": 356
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 2,
+"packed-earth": 796,
+"spire-tree": 824
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 2,
+"packed-earth": 796,
+"spire-tree": 1286
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"spire-tree",
+1286
+],
+"energy": {
+"spire-tree": 1225
+}
+},
+"F02B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F02",
+"start": {
+"glass": 416,
+"spire-tree": 1
+},
+"end": {
+"glass": 416,
+"spire-tree": 147
+},
+"first": 4,
+"last": 44,
+"verdict": "stuck halfway",
+"why": "147 cells from its own reserve, 1286 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"spire-tree": 147
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"spire-tree": 147
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"spire-tree": 147
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"spire-tree",
+147
+],
+"energy": {
+"spire-tree": 78
+}
+},
+"F02C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F02",
+"start": {
+"spire-tree": 1
+},
+"end": {
+"spire-tree": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"spire-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"spire-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"spire-tree": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"spire-tree": 224
+}
+},
+"F03A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F03",
+"start": {
+"packed-earth": 832,
+"blue-conifer": 1
+},
+"end": {
+"packed-earth": 798,
+"blue-conifer": 1463
+},
+"first": 4,
+"last": 516,
+"verdict": "completed",
+"why": "grew to 1463 cells; growth stopped with 887 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 798,
+"blue-conifer": 320
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 798,
+"blue-conifer": 710
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 798,
+"blue-conifer": 1463
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"blue-conifer",
+1463
+],
+"energy": {
+"blue-conifer": 887
+}
+},
+"F03B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F03",
+"start": {
+"glass": 416,
+"blue-conifer": 1
+},
+"end": {
+"glass": 416,
+"blue-conifer": 159
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "159 cells from its own reserve, 1463 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"blue-conifer": 159
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"blue-conifer": 159
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"blue-conifer": 159
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"blue-conifer",
+159
+],
+"energy": {
+"blue-conifer": 66
+}
+},
+"F03C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F03",
+"start": {
+"blue-conifer": 1
+},
+"end": {
+"blue-conifer": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"blue-conifer": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"blue-conifer": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"blue-conifer": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"blue-conifer": 224
+}
+},
+"F04A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F04",
+"start": {
+"packed-earth": 832,
+"drywood-tree": 1
+},
+"end": {
+"packed-earth": 797,
+"drywood-tree": 1455
+},
+"first": 4,
+"last": 516,
+"verdict": "completed",
+"why": "grew to 1455 cells; growth stopped with 993 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 797,
+"drywood-tree": 355
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 797,
+"drywood-tree": 724
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 797,
+"drywood-tree": 1455
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"drywood-tree",
+1455
+],
+"energy": {
+"drywood-tree": 993
+}
+},
+"F04B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F04",
+"start": {
+"glass": 416,
+"drywood-tree": 1
+},
+"end": {
+"glass": 416,
+"drywood-tree": 145
+},
+"first": 4,
+"last": 44,
+"verdict": "stuck halfway",
+"why": "145 cells from its own reserve, 1455 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"drywood-tree": 145
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"drywood-tree": 145
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"drywood-tree": 145
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"drywood-tree",
+145
+],
+"energy": {
+"drywood-tree": 80
+}
+},
+"F04C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F04",
+"start": {
+"drywood-tree": 1
+},
+"end": {
+"drywood-tree": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"drywood-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"drywood-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"drywood-tree": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"drywood-tree": 224
+}
+},
+"F05A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F05",
+"start": {
+"packed-earth": 832,
+"mangrove-tree": 1
+},
+"end": {
+"dust": 1,
+"packed-earth": 721,
+"mangrove-tree": 2041
+},
+"first": 4,
+"last": 288,
+"verdict": "completed",
+"why": "grew to 2041 cells; growth stopped with 5136 energy unspent",
+"new": {
+"dust": {
+"first": 12,
+"peak": 1,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 1,
+"packed-earth": 776,
+"mangrove-tree": 807
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 1,
+"packed-earth": 721,
+"mangrove-tree": 1865
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 1,
+"packed-earth": 721,
+"mangrove-tree": 2041
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"mangrove-tree",
+2041
+],
+"energy": {
+"mangrove-tree": 5136
+}
+},
+"F05B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F05",
+"start": {
+"glass": 416,
+"mangrove-tree": 1
+},
+"end": {
+"glass": 416,
+"mangrove-tree": 183
+},
+"first": 4,
+"last": 40,
+"verdict": "stuck halfway",
+"why": "183 cells from its own reserve, 2041 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"mangrove-tree": 183
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"mangrove-tree": 183
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"mangrove-tree": 183
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"mangrove-tree",
+183
+],
+"energy": {
+"mangrove-tree": 29
+}
+},
+"F05C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F05",
+"start": {
+"mangrove-tree": 1
+},
+"end": {
+"mangrove-tree": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"mangrove-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"mangrove-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"mangrove-tree": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mangrove-tree": 224
+}
+},
+"F06A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F06",
+"start": {
+"packed-earth": 832,
+"lattice-tree": 1
+},
+"end": {
+"dust": 2,
+"packed-earth": 800,
+"lattice-tree": 1446
+},
+"first": 4,
+"last": 516,
+"verdict": "completed",
+"why": "grew to 1446 cells; growth stopped with 738 energy unspent",
+"new": {
+"dust": {
+"first": 12,
+"peak": 2,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 2,
+"packed-earth": 800,
+"lattice-tree": 270
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 2,
+"packed-earth": 800,
+"lattice-tree": 660
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 2,
+"packed-earth": 800,
+"lattice-tree": 1446
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"lattice-tree",
+1446
+],
+"energy": {
+"lattice-tree": 738
+}
+},
+"F06B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F06",
+"start": {
+"glass": 416,
+"lattice-tree": 1
+},
+"end": {
+"glass": 416,
+"lattice-tree": 172
+},
+"first": 4,
+"last": 76,
+"verdict": "stuck halfway",
+"why": "172 cells from its own reserve, 1446 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"lattice-tree": 172
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"lattice-tree": 172
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"lattice-tree": 172
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"lattice-tree",
+172
+],
+"energy": {
+"lattice-tree": 49
+}
+},
+"F06C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F06",
+"start": {
+"lattice-tree": 1
+},
+"end": {
+"lattice-tree": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lattice-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"lattice-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"lattice-tree": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lattice-tree": 224
+}
+},
+"F07A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F07",
+"start": {
+"packed-earth": 832,
+"meadow-grass": 1
+},
+"end": {
+"packed-earth": 707,
+"meadow-grass": 1305
+},
+"first": 4,
+"last": 144,
+"verdict": "completed",
+"why": "grew to 1305 cells; growth stopped with 6892 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 707,
+"meadow-grass": 1271
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 707,
+"meadow-grass": 1305
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 707,
+"meadow-grass": 1305
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"meadow-grass",
+1305
+],
+"energy": {
+"meadow-grass": 6892
+}
+},
+"F07B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F07",
+"start": {
+"glass": 416,
+"meadow-grass": 1
+},
+"end": {
+"glass": 416,
+"meadow-grass": 106
+},
+"first": 4,
+"last": 52,
+"verdict": "stuck halfway",
+"why": "106 cells from its own reserve, 1305 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"meadow-grass": 106
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"meadow-grass": 106
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"meadow-grass": 106
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"meadow-grass",
+106
+],
+"energy": {
+"meadow-grass": 119
+}
+},
+"F07C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F07",
+"start": {
+"meadow-grass": 1
+},
+"end": {
+"meadow-grass": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"meadow-grass": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"meadow-grass": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"meadow-grass": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"meadow-grass": 224
+}
+},
+"F08A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F08",
+"start": {
+"wall": 1,
+"water": 1,
+"packed-earth": 832,
+"marsh-reed": 1
+},
+"end": {
+"wall": 1,
+"water": 1,
+"packed-earth": 698,
+"marsh-reed": 540
+},
+"first": 4,
+"last": 336,
+"verdict": "completed",
+"why": "grew to 540 cells; growth stopped with 8261 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 1,
+"water": 1,
+"packed-earth": 698,
+"marsh-reed": 275
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 1,
+"water": 1,
+"packed-earth": 698,
+"marsh-reed": 436
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 1,
+"water": 1,
+"packed-earth": 698,
+"marsh-reed": 540
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"marsh-reed",
+540
+],
+"energy": {
+"marsh-reed": 8261
+}
+},
+"F08B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F08",
+"start": {
+"wall": 1,
+"water": 1,
+"glass": 416,
+"marsh-reed": 1
+},
+"end": {
+"wall": 1,
+"water": 1,
+"glass": 416,
+"marsh-reed": 197
+},
+"first": 4,
+"last": 128,
+"verdict": "stuck halfway",
+"why": "197 cells from its own reserve, 540 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 1,
+"water": 1,
+"glass": 416,
+"marsh-reed": 145
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 1,
+"water": 1,
+"glass": 416,
+"marsh-reed": 197
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 1,
+"water": 1,
+"glass": 416,
+"marsh-reed": 197
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"marsh-reed",
+197
+],
+"energy": {
+"marsh-reed": 28
+}
+},
+"F08C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F08",
+"start": {
+"marsh-reed": 1
+},
+"end": {
+"marsh-reed": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"marsh-reed": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"marsh-reed": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"marsh-reed": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"marsh-reed": 224
+}
+},
+"F09A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F09",
+"start": {
+"packed-earth": 832,
+"bramble-shrub": 1
+},
+"end": {
+"packed-earth": 692,
+"bramble-shrub": 1914
+},
+"first": 4,
+"last": 212,
+"verdict": "completed",
+"why": "grew to 1914 cells; growth stopped with 7248 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 692,
+"bramble-shrub": 1345
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 692,
+"bramble-shrub": 1914
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 692,
+"bramble-shrub": 1914
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"bramble-shrub",
+1914
+],
+"energy": {
+"bramble-shrub": 7248
+}
+},
+"F09B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F09",
+"start": {
+"glass": 416,
+"bramble-shrub": 1
+},
+"end": {
+"glass": 416,
+"bramble-shrub": 209
+},
+"first": 4,
+"last": 64,
+"verdict": "stuck halfway",
+"why": "209 cells from its own reserve, 1914 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"bramble-shrub": 209
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"bramble-shrub": 209
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"bramble-shrub": 209
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"bramble-shrub",
+209
+],
+"energy": {
+"bramble-shrub": 15
+}
+},
+"F09C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F09",
+"start": {
+"bramble-shrub": 1
+},
+"end": {
+"bramble-shrub": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"bramble-shrub": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"bramble-shrub": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"bramble-shrub": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bramble-shrub": 224
+}
+},
+"F10A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F10",
+"start": {
+"wall": 106,
+"packed-earth": 832,
+"climbing-vine": 1
+},
+"end": {
+"wall": 106,
+"packed-earth": 692,
+"climbing-vine": 1794
+},
+"first": 4,
+"last": 680,
+"verdict": "completed",
+"why": "grew to 1794 cells; growth stopped with 7173 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 106,
+"packed-earth": 692,
+"climbing-vine": 486
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 106,
+"packed-earth": 692,
+"climbing-vine": 848
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 106,
+"packed-earth": 692,
+"climbing-vine": 1794
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"climbing-vine",
+1794
+],
+"energy": {
+"climbing-vine": 7173
+}
+},
+"F10B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F10",
+"start": {
+"wall": 106,
+"glass": 416,
+"climbing-vine": 1
+},
+"end": {
+"wall": 106,
+"glass": 416,
+"climbing-vine": 148
+},
+"first": 4,
+"last": 100,
+"verdict": "stuck halfway",
+"why": "148 cells from its own reserve, 1794 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 106,
+"glass": 416,
+"climbing-vine": 142
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 106,
+"glass": 416,
+"climbing-vine": 148
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 106,
+"glass": 416,
+"climbing-vine": 148
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"climbing-vine",
+148
+],
+"energy": {
+"climbing-vine": 73
+}
+},
+"F10C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F10",
+"start": {
+"climbing-vine": 1
+},
+"end": {
+"climbing-vine": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"climbing-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"climbing-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"climbing-vine": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"climbing-vine": 224
+}
+},
+"F11A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F11",
+"start": {
+"packed-earth": 832,
+"carpet-moss": 1
+},
+"end": {
+"packed-earth": 686,
+"carpet-moss": 493
+},
+"first": 4,
+"last": 60,
+"verdict": "completed",
+"why": "grew to 493 cells; growth stopped with 9076 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 686,
+"carpet-moss": 493
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 686,
+"carpet-moss": 493
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 686,
+"carpet-moss": 493
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"carpet-moss",
+493
+],
+"energy": {
+"carpet-moss": 9076
+}
+},
+"F11B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F11",
+"start": {
+"glass": 416,
+"carpet-moss": 1
+},
+"end": {
+"glass": 416,
+"carpet-moss": 119
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "119 cells from its own reserve, 493 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"carpet-moss": 119
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"carpet-moss": 119
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"carpet-moss": 119
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"carpet-moss",
+119
+],
+"energy": {
+"carpet-moss": 106
+}
+},
+"F11C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F11",
+"start": {
+"carpet-moss": 1
+},
+"end": {
+"carpet-moss": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"carpet-moss": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"carpet-moss": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"carpet-moss": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"carpet-moss": 224
+}
+},
+"F12A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F12",
+"start": {
+"water": 10399,
+"packed-earth": 832,
+"giant-kelp": 1
+},
+"end": {
+"water": 10399,
+"packed-earth": 686,
+"giant-kelp": 147
+},
+"first": 4,
+"last": 56,
+"verdict": "completed",
+"why": "grew to 147 cells; growth stopped with 9422 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 10399,
+"packed-earth": 686,
+"giant-kelp": 147
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 10399,
+"packed-earth": 686,
+"giant-kelp": 147
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 10399,
+"packed-earth": 686,
+"giant-kelp": 147
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"giant-kelp",
+147
+],
+"energy": {
+"giant-kelp": 9422
+}
+},
+"F12B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F12",
+"start": {
+"water": 5199,
+"glass": 416,
+"giant-kelp": 1
+},
+"end": {
+"water": 5199,
+"glass": 416,
+"giant-kelp": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 5199,
+"glass": 416,
+"giant-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 5199,
+"glass": 416,
+"giant-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 5199,
+"glass": 416,
+"giant-kelp": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"giant-kelp": 224
+}
+},
+"F12C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F12",
+"start": {
+"water": 4559,
+"giant-kelp": 1
+},
+"end": {
+"water": 4559,
+"giant-kelp": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 4566,
+"giant-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 4561,
+"giant-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 4559,
+"giant-kelp": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"giant-kelp": 224
+}
+},
+"F13A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F13",
+"start": {
+"water": 198,
+"packed-earth": 842,
+"floating-fern": 1
+},
+"end": {
+"water": 198,
+"packed-earth": 841,
+"floating-fern": 15
+},
+"first": 4,
+"last": 20,
+"verdict": "completed",
+"why": "grew to 15 cells; growth stopped with 274 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 198,
+"packed-earth": 841,
+"floating-fern": 15
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 198,
+"packed-earth": 841,
+"floating-fern": 15
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 198,
+"packed-earth": 841,
+"floating-fern": 15
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"floating-fern",
+15
+],
+"energy": {
+"floating-fern": 274
+}
+},
+"F13B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F13",
+"start": {
+"water": 94,
+"glass": 426,
+"floating-fern": 1
+},
+"end": {
+"water": 94,
+"glass": 426,
+"floating-fern": 14
+},
+"first": 4,
+"last": 20,
+"verdict": "stuck halfway",
+"why": "14 cells from its own reserve, 15 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 94,
+"glass": 426,
+"floating-fern": 14
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 94,
+"glass": 426,
+"floating-fern": 14
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 94,
+"glass": 426,
+"floating-fern": 14
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"floating-fern",
+14
+],
+"energy": {
+"floating-fern": 211
+}
+},
+"F13C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F13",
+"start": {
+"water": 4559,
+"floating-fern": 1
+},
+"end": {
+"water": 4559,
+"floating-fern": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 4560,
+"floating-fern": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 4562,
+"floating-fern": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 4559,
+"floating-fern": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"floating-fern": 224
+}
+},
+"F14A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F14",
+"start": {
+"packed-earth": 832,
+"myco-network": 1
+},
+"end": {
+"packed-earth": 630,
+"myco-network": 203,
+"tower-fungus": 2605
+},
+"first": 4,
+"last": 516,
+"verdict": "completed",
+"why": "grew to 203 cells; growth stopped with 6104 energy unspent",
+"new": {
+"tower-fungus": {
+"first": 4,
+"peak": 2605,
+"peak_tick": 516
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 630,
+"myco-network": 203,
+"tower-fungus": 482
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 630,
+"myco-network": 203,
+"tower-fungus": 1236
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 630,
+"myco-network": 203,
+"tower-fungus": 2605
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"myco-network",
+203
+],
+"energy": {
+"myco-network": 6104,
+"tower-fungus": 4194
+}
+},
+"F14B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F14",
+"start": {
+"glass": 416,
+"myco-network": 1
+},
+"end": {
+"glass": 416,
+"myco-network": 1,
+"tower-fungus": 165
+},
+"first": 4,
+"last": 84,
+"verdict": "stuck halfway",
+"why": "1 cells from its own reserve, 203 when fed",
+"new": {
+"tower-fungus": {
+"first": 4,
+"peak": 165,
+"peak_tick": 84
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"myco-network": 1,
+"tower-fungus": 165
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"myco-network": 1,
+"tower-fungus": 165
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"myco-network": 1,
+"tower-fungus": 165
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"myco-network",
+1
+],
+"energy": {
+"myco-network": 0,
+"tower-fungus": 59
+}
+},
+"F14C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F14",
+"start": {
+"myco-network": 1
+},
+"end": {
+"myco-network": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"myco-network": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"myco-network": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"myco-network": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"myco-network": 224
+}
+},
+"F15A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F15",
+"start": {
+"packed-earth": 832,
+"tower-fungus": 1
+},
+"end": {
+"packed-earth": 638,
+"myco-network": 194,
+"tower-fungus": 1222
+},
+"first": 4,
+"last": 644,
+"verdict": "completed",
+"why": "grew to 1222 cells; growth stopped with 2732 energy unspent",
+"new": {
+"myco-network": {
+"first": 4,
+"peak": 194,
+"peak_tick": 56
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 638,
+"myco-network": 194,
+"tower-fungus": 224
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 638,
+"myco-network": 194,
+"tower-fungus": 481
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 638,
+"myco-network": 194,
+"tower-fungus": 1222
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"tower-fungus",
+1222
+],
+"energy": {
+"myco-network": 8493,
+"tower-fungus": 2732
+}
+},
+"F15B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F15",
+"start": {
+"glass": 416,
+"tower-fungus": 1
+},
+"end": {
+"glass": 416,
+"tower-fungus": 155
+},
+"first": 4,
+"last": 68,
+"verdict": "stuck halfway",
+"why": "155 cells from its own reserve, 1222 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"tower-fungus": 155
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"tower-fungus": 155
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"tower-fungus": 155
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"tower-fungus",
+155
+],
+"energy": {
+"tower-fungus": 70
+}
+},
+"F15C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F15",
+"start": {
+"tower-fungus": 1
+},
+"end": {
+"tower-fungus": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"tower-fungus": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"tower-fungus": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"tower-fungus": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tower-fungus": 224
+}
+},
+"F16A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F16",
+"start": {
+"water": 10399,
+"packed-earth": 832,
+"fan-coral": 1
+},
+"end": {
+"water": 10399,
+"packed-earth": 631,
+"fan-coral": 202
+},
+"first": 4,
+"last": 60,
+"verdict": "completed",
+"why": "grew to 202 cells; growth stopped with 12887 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 10399,
+"packed-earth": 631,
+"fan-coral": 202
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 10399,
+"packed-earth": 631,
+"fan-coral": 202
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 10399,
+"packed-earth": 631,
+"fan-coral": 202
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"fan-coral",
+202
+],
+"energy": {
+"fan-coral": 12887
+}
+},
+"F16B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F16",
+"start": {
+"water": 5199,
+"glass": 416,
+"fan-coral": 1
+},
+"end": {
+"water": 5199,
+"glass": 416,
+"fan-coral": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 5199,
+"glass": 416,
+"fan-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 5199,
+"glass": 416,
+"fan-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 5199,
+"glass": 416,
+"fan-coral": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fan-coral": 224
+}
+},
+"F16C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F16",
+"start": {
+"water": 4559,
+"fan-coral": 1
+},
+"end": {
+"water": 4559,
+"fan-coral": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 4567,
+"fan-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 4561,
+"fan-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 4559,
+"fan-coral": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fan-coral": 224
+}
+},
+"F17A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F17",
+"start": {
+"packed-earth": 832,
+"prism-flora": 1
+},
+"end": {
+"packed-earth": 638,
+"prism-flora": 2384
+},
+"first": 4,
+"last": 1416,
+"verdict": "completed",
+"why": "grew to 2384 cells; growth stopped with 10250 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 638,
+"prism-flora": 351
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 638,
+"prism-flora": 609
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 638,
+"prism-flora": 1664
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"prism-flora",
+2384
+],
+"energy": {
+"prism-flora": 10250
+}
+},
+"F17B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F17",
+"start": {
+"glass": 416,
+"prism-flora": 1
+},
+"end": {
+"glass": 416,
+"prism-flora": 156
+},
+"first": 4,
+"last": 84,
+"verdict": "stuck halfway",
+"why": "156 cells from its own reserve, 2384 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"prism-flora": 156
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"prism-flora": 156
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"prism-flora": 156
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"prism-flora",
+156
+],
+"energy": {
+"prism-flora": 68
+}
+},
+"F17C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F17",
+"start": {
+"prism-flora": 1
+},
+"end": {
+"prism-flora": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"prism-flora": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"prism-flora": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"prism-flora": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"prism-flora": 224
+}
+},
+"F18A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F18",
+"start": {
+"packed-earth": 832,
+"weave-flora": 1
+},
+"end": {
+"packed-earth": 631,
+"weave-flora": 2700
+},
+"first": 4,
+"last": 720,
+"verdict": "completed",
+"why": "grew to 2700 cells; growth stopped with 10346 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 631,
+"weave-flora": 758
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 631,
+"weave-flora": 1208
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 631,
+"weave-flora": 2700
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"weave-flora",
+2700
+],
+"energy": {
+"weave-flora": 10346
+}
+},
+"F18B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F18",
+"start": {
+"glass": 416,
+"weave-flora": 1
+},
+"end": {
+"glass": 416,
+"weave-flora": 220
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "220 cells from its own reserve, 2700 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"weave-flora": 220
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"weave-flora": 220
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"weave-flora": 220
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"weave-flora",
+220
+],
+"energy": {
+"weave-flora": 0
+}
+},
+"F18C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F18",
+"start": {
+"weave-flora": 1
+},
+"end": {
+"weave-flora": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"weave-flora": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"weave-flora": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"weave-flora": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"weave-flora": 224
+}
+},
+"F19A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F19",
+"start": {
+"packed-earth": 832,
+"lantern-bloom": 1
+},
+"end": {
+"packed-earth": 631,
+"lantern-bloom": 3837
+},
+"first": 4,
+"last": 1680,
+"verdict": "completed",
+"why": "grew to 3837 cells; growth stopped with 9192 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 631,
+"lantern-bloom": 371
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 631,
+"lantern-bloom": 775
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 631,
+"lantern-bloom": 2653
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"lantern-bloom",
+3837
+],
+"energy": {
+"lantern-bloom": 9192
+}
+},
+"F19B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F19",
+"start": {
+"glass": 416,
+"lantern-bloom": 1
+},
+"end": {
+"glass": 416,
+"lantern-bloom": 225
+},
+"first": 4,
+"last": 80,
+"verdict": "stuck halfway",
+"why": "225 cells from its own reserve, 3837 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"lantern-bloom": 225
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"lantern-bloom": 225
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"lantern-bloom": 225
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"lantern-bloom",
+225
+],
+"energy": {
+"lantern-bloom": 0
+}
+},
+"F19C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F19",
+"start": {
+"lantern-bloom": 1
+},
+"end": {
+"lantern-bloom": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lantern-bloom": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"lantern-bloom": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"lantern-bloom": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lantern-bloom": 224
+}
+},
+"F20A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F20",
+"start": {
+"packed-earth": 832,
+"giant-redwood": 1
+},
+"end": {
+"packed-earth": 804,
+"giant-redwood": 1062
+},
+"first": 4,
+"last": 272,
+"verdict": "completed",
+"why": "grew to 1062 cells; growth stopped with 955 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 804,
+"giant-redwood": 397
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 804,
+"giant-redwood": 877
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 804,
+"giant-redwood": 1062
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"giant-redwood",
+1062
+],
+"energy": {
+"giant-redwood": 955
+}
+},
+"F20B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F20",
+"start": {
+"glass": 416,
+"giant-redwood": 1
+},
+"end": {
+"glass": 416,
+"giant-redwood": 225
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "225 cells from its own reserve, 1062 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"giant-redwood": 225
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"giant-redwood": 225
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"giant-redwood": 225
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"giant-redwood",
+225
+],
+"energy": {
+"giant-redwood": 0
+}
+},
+"F20C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F20",
+"start": {
+"giant-redwood": 1
+},
+"end": {
+"giant-redwood": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"giant-redwood": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"giant-redwood": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"giant-redwood": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"giant-redwood": 224
+}
+},
+"F21A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F21",
+"start": {
+"packed-earth": 832,
+"banyan-tree": 1
+},
+"end": {
+"dust": 1,
+"packed-earth": 733,
+"banyan-tree": 2117
+},
+"first": 4,
+"last": 464,
+"verdict": "completed",
+"why": "grew to 2117 cells; growth stopped with 4315 energy unspent",
+"new": {
+"dust": {
+"first": 16,
+"peak": 1,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 1,
+"packed-earth": 777,
+"banyan-tree": 461
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 1,
+"packed-earth": 777,
+"banyan-tree": 1152
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 1,
+"packed-earth": 733,
+"banyan-tree": 2117
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"banyan-tree",
+2117
+],
+"energy": {
+"banyan-tree": 4315
+}
+},
+"F21B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F21",
+"start": {
+"glass": 416,
+"banyan-tree": 1
+},
+"end": {
+"glass": 416,
+"banyan-tree": 196
+},
+"first": 4,
+"last": 36,
+"verdict": "stuck halfway",
+"why": "196 cells from its own reserve, 2117 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"banyan-tree": 196
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"banyan-tree": 196
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"banyan-tree": 196
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"banyan-tree",
+196
+],
+"energy": {
+"banyan-tree": 18
+}
+},
+"F21C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F21",
+"start": {
+"banyan-tree": 1
+},
+"end": {
+"banyan-tree": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"banyan-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"banyan-tree": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"banyan-tree": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"banyan-tree": 224
+}
+},
+"F22A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F22",
+"start": {
+"packed-earth": 832,
+"weeping-willow": 1
+},
+"end": {
+"packed-earth": 804,
+"weeping-willow": 1070
+},
+"first": 4,
+"last": 356,
+"verdict": "completed",
+"why": "grew to 1070 cells; growth stopped with 945 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 804,
+"weeping-willow": 346
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 804,
+"weeping-willow": 810
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 804,
+"weeping-willow": 1070
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"weeping-willow",
+1070
+],
+"energy": {
+"weeping-willow": 945
+}
+},
+"F22B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F22",
+"start": {
+"glass": 416,
+"weeping-willow": 1
+},
+"end": {
+"glass": 416,
+"weeping-willow": 164
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "164 cells from its own reserve, 1070 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"weeping-willow": 164
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"weeping-willow": 164
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"weeping-willow": 164
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"weeping-willow",
+164
+],
+"energy": {
+"weeping-willow": 61
+}
+},
+"F22C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F22",
+"start": {
+"weeping-willow": 1
+},
+"end": {
+"weeping-willow": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"weeping-willow": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"weeping-willow": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"weeping-willow": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"weeping-willow": 224
+}
+},
+"F23A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F23",
+"start": {
+"packed-earth": 832,
+"umbrella-acacia": 1
+},
+"end": {
+"dust": 2,
+"packed-earth": 804,
+"umbrella-acacia": 980
+},
+"first": 4,
+"last": 288,
+"verdict": "completed",
+"why": "grew to 980 cells; growth stopped with 907 energy unspent",
+"new": {
+"dust": {
+"first": 4,
+"peak": 2,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"dust": 2,
+"packed-earth": 804,
+"umbrella-acacia": 345
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"dust": 2,
+"packed-earth": 804,
+"umbrella-acacia": 797
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"dust": 2,
+"packed-earth": 804,
+"umbrella-acacia": 980
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"umbrella-acacia",
+980
+],
+"energy": {
+"umbrella-acacia": 907
+}
+},
+"F23B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F23",
+"start": {
+"glass": 416,
+"umbrella-acacia": 1
+},
+"end": {
+"glass": 416,
+"umbrella-acacia": 150
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "150 cells from its own reserve, 980 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"umbrella-acacia": 150
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"umbrella-acacia": 150
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"umbrella-acacia": 150
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"umbrella-acacia",
+150
+],
+"energy": {
+"umbrella-acacia": 75
+}
+},
+"F23C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F23",
+"start": {
+"umbrella-acacia": 1
+},
+"end": {
+"umbrella-acacia": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"umbrella-acacia": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"umbrella-acacia": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"umbrella-acacia": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"umbrella-acacia": 224
+}
+},
+"F24A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F24",
+"start": {
+"packed-earth": 832,
+"fern-bracken": 1
+},
+"end": {
+"packed-earth": 683,
+"fern-bracken": 2453
+},
+"first": 4,
+"last": 376,
+"verdict": "completed",
+"why": "grew to 2453 cells; growth stopped with 7241 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 683,
+"fern-bracken": 1272
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 683,
+"fern-bracken": 2055
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 683,
+"fern-bracken": 2453
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"fern-bracken",
+2453
+],
+"energy": {
+"fern-bracken": 7241
+}
+},
+"F24B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F24",
+"start": {
+"glass": 416,
+"fern-bracken": 1
+},
+"end": {
+"glass": 416,
+"fern-bracken": 172
+},
+"first": 4,
+"last": 44,
+"verdict": "stuck halfway",
+"why": "172 cells from its own reserve, 2453 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"fern-bracken": 172
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"fern-bracken": 172
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"fern-bracken": 172
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"fern-bracken",
+172
+],
+"energy": {
+"fern-bracken": 52
+}
+},
+"F24C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F24",
+"start": {
+"fern-bracken": 1
+},
+"end": {
+"fern-bracken": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fern-bracken": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"fern-bracken": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"fern-bracken": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fern-bracken": 224
+}
+},
+"F25A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F25",
+"start": {
+"packed-earth": 832,
+"bamboo-reed": 1
+},
+"end": {
+"packed-earth": 704,
+"bamboo-reed": 2441
+},
+"first": 4,
+"last": 644,
+"verdict": "completed",
+"why": "grew to 2441 cells; growth stopped with 5963 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 704,
+"bamboo-reed": 842
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 704,
+"bamboo-reed": 1681
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 704,
+"bamboo-reed": 2441
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"bamboo-reed",
+2441
+],
+"energy": {
+"bamboo-reed": 5963
+}
+},
+"F25B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F25",
+"start": {
+"glass": 416,
+"bamboo-reed": 1
+},
+"end": {
+"glass": 416,
+"bamboo-reed": 224
+},
+"first": 4,
+"last": 124,
+"verdict": "stuck halfway",
+"why": "224 cells from its own reserve, 2441 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"bamboo-reed": 187
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"bamboo-reed": 224
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"bamboo-reed": 224
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"bamboo-reed",
+224
+],
+"energy": {
+"bamboo-reed": 1
+}
+},
+"F25C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F25",
+"start": {
+"bamboo-reed": 1
+},
+"end": {
+"bamboo-reed": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"bamboo-reed": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"bamboo-reed": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"bamboo-reed": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bamboo-reed": 224
+}
+},
+"F26A": {
+"role": "working",
+"caption": "WITH NANO-FEED 139",
+"exp": "F26",
+"start": {
+"water": 1040,
+"nano-feed": 2,
+"water-lily": 1
+},
+"end": {
+"water": 1141,
+"wood": 103,
+"dust": 40,
+"nano-feed": 2
+},
+"first": 4,
+"last": 2112,
+"verdict": "completed",
+"why": "grew to 142 cells; used up: water-lily",
+"new": {
+"wood": {
+"first": 2112,
+"peak": 103,
+"peak_tick": 2112
+},
+"dust": {
+"first": 2112,
+"peak": 40,
+"peak_tick": 2112
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 1130,
+"nano-feed": 2,
+"water-lily": 137
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 1130,
+"nano-feed": 2,
+"water-lily": 137
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 1132,
+"nano-feed": 2,
+"water-lily": 137
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"water-lily",
+142
+],
+"energy": {}
+},
+"F26B": {
+"role": "control",
+"caption": "NOT FED",
+"exp": "F26",
+"start": {
+"water": 520,
+"water-lily": 1
+},
+"end": {
+"water": 562,
+"water-lily": 101
+},
+"first": 4,
+"last": 48,
+"verdict": "stuck halfway",
+"why": "101 cells from its own reserve, 142 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 562,
+"water-lily": 101
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 562,
+"water-lily": 101
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 562,
+"water-lily": 101
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"water-lily",
+101
+],
+"energy": {
+"water-lily": 123
+}
+},
+"F26C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F26",
+"start": {
+"water": 4559,
+"water-lily": 1
+},
+"end": {
+"water": 4559,
+"water-lily": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 4567,
+"water-lily": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 4564,
+"water-lily": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 4559,
+"water-lily": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"water-lily": 224
+}
+},
+"F27A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F27",
+"start": {
+"wood": 216,
+"packed-earth": 100,
+"hanging-epiphyte": 1
+},
+"end": {
+"wood": 216,
+"dust": 1,
+"hanging-epiphyte": 2163
+},
+"first": 4,
+"last": 804,
+"verdict": "completed",
+"why": "grew to 2163 cells; used up: packed-earth",
+"new": {
+"dust": {
+"first": 4,
+"peak": 1,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 216,
+"dust": 1,
+"hanging-epiphyte": 429
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wood": 216,
+"dust": 1,
+"hanging-epiphyte": 1086
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wood": 216,
+"dust": 1,
+"hanging-epiphyte": 2126
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"hanging-epiphyte",
+2163
+],
+"energy": {
+"hanging-epiphyte": 4380
+}
+},
+"F27B": {
+"role": "control",
+"caption": "NOT FED",
+"exp": "F27",
+"start": {
+"wood": 160,
+"hanging-epiphyte": 1
+},
+"end": {
+"wood": 160,
+"hanging-epiphyte": 188
+},
+"first": 4,
+"last": 60,
+"verdict": "stuck halfway",
+"why": "188 cells from its own reserve, 2163 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 160,
+"hanging-epiphyte": 188
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wood": 160,
+"hanging-epiphyte": 188
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wood": 160,
+"hanging-epiphyte": 188
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"hanging-epiphyte",
+188
+],
+"energy": {
+"hanging-epiphyte": 37
+}
+},
+"F27C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F27",
+"start": {
+"hanging-epiphyte": 1
+},
+"end": {
+"hanging-epiphyte": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"hanging-epiphyte": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"hanging-epiphyte": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"hanging-epiphyte": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"hanging-epiphyte": 224
+}
+},
+"F28A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F28",
+"start": {
+"packed-earth": 832,
+"shelf-fungus": 1
+},
+"end": {
+"packed-earth": 632,
+"myco-network": 200,
+"shelf-fungus": 175
+},
+"first": 4,
+"last": 100,
+"verdict": "completed",
+"why": "grew to 175 cells; growth stopped with 800 energy unspent",
+"new": {
+"myco-network": {
+"first": 4,
+"peak": 200,
+"peak_tick": 60
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 632,
+"myco-network": 200,
+"shelf-fungus": 162
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 632,
+"myco-network": 200,
+"shelf-fungus": 175
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 632,
+"myco-network": 200,
+"shelf-fungus": 175
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"shelf-fungus",
+175
+],
+"energy": {
+"shelf-fungus": 800,
+"myco-network": 11847
+}
+},
+"F28B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F28",
+"start": {
+"glass": 416,
+"shelf-fungus": 1
+},
+"end": {
+"glass": 416,
+"shelf-fungus": 122
+},
+"first": 4,
+"last": 60,
+"verdict": "stuck halfway",
+"why": "122 cells from its own reserve, 175 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"shelf-fungus": 122
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"shelf-fungus": 122
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"shelf-fungus": 122
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"shelf-fungus",
+122
+],
+"energy": {
+"shelf-fungus": 101
+}
+},
+"F28C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F28",
+"start": {
+"shelf-fungus": 1
+},
+"end": {
+"shelf-fungus": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"shelf-fungus": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"shelf-fungus": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"shelf-fungus": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shelf-fungus": 224
+}
+},
+"F29A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F29",
+"start": {
+"packed-earth": 832,
+"puffball-colony": 1
+},
+"end": {
+"packed-earth": 645,
+"myco-network": 187,
+"puffball-colony": 1011
+},
+"first": 4,
+"last": 516,
+"verdict": "completed",
+"why": "grew to 1011 cells; growth stopped with 3022 energy unspent",
+"new": {
+"myco-network": {
+"first": 4,
+"peak": 187,
+"peak_tick": 60
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 645,
+"myco-network": 187,
+"puffball-colony": 190
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 645,
+"myco-network": 187,
+"puffball-colony": 469
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 645,
+"myco-network": 187,
+"puffball-colony": 1011
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"puffball-colony",
+1011
+],
+"energy": {
+"puffball-colony": 3022,
+"myco-network": 7924
+}
+},
+"F29B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F29",
+"start": {
+"glass": 416,
+"puffball-colony": 1
+},
+"end": {
+"glass": 416,
+"puffball-colony": 151
+},
+"first": 4,
+"last": 60,
+"verdict": "stuck halfway",
+"why": "151 cells from its own reserve, 1011 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"puffball-colony": 151
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"puffball-colony": 151
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"puffball-colony": 151
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"puffball-colony",
+151
+],
+"energy": {
+"puffball-colony": 74
+}
+},
+"F29C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F29",
+"start": {
+"puffball-colony": 1
+},
+"end": {
+"puffball-colony": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"puffball-colony": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"puffball-colony": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"puffball-colony": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"puffball-colony": 224
+}
+},
+"F30A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F30",
+"start": {
+"water": 10399,
+"packed-earth": 832,
+"spiral-coral": 1
+},
+"end": {
+"water": 10399,
+"packed-earth": 638,
+"spiral-coral": 195
+},
+"first": 4,
+"last": 60,
+"verdict": "completed",
+"why": "grew to 195 cells; growth stopped with 12446 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 10399,
+"packed-earth": 638,
+"spiral-coral": 195
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 10399,
+"packed-earth": 638,
+"spiral-coral": 195
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 10399,
+"packed-earth": 638,
+"spiral-coral": 195
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"spiral-coral",
+195
+],
+"energy": {
+"spiral-coral": 12446
+}
+},
+"F30B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F30",
+"start": {
+"water": 5199,
+"glass": 416,
+"spiral-coral": 1
+},
+"end": {
+"water": 5199,
+"glass": 416,
+"spiral-coral": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 5199,
+"glass": 416,
+"spiral-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 5199,
+"glass": 416,
+"spiral-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 5199,
+"glass": 416,
+"spiral-coral": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"spiral-coral": 224
+}
+},
+"F30C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F30",
+"start": {
+"water": 4559,
+"spiral-coral": 1
+},
+"end": {
+"water": 4559,
+"spiral-coral": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 4566,
+"spiral-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 4564,
+"spiral-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 4559,
+"spiral-coral": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"spiral-coral": 224
+}
+},
+"F31A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "F31",
+"start": {
+"packed-earth": 832,
+"living-lattice": 1
+},
+"end": {
+"packed-earth": 638,
+"living-lattice": 3807
+},
+"first": 4,
+"last": 1068,
+"verdict": "completed",
+"why": "grew to 3807 cells; growth stopped with 8740 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 638,
+"living-lattice": 799
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 638,
+"living-lattice": 1450
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 638,
+"living-lattice": 3156
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"living-lattice",
+3807
+],
+"energy": {
+"living-lattice": 8740
+}
+},
+"F31B": {
+"role": "control",
+"caption": "ON GLASS 35",
+"exp": "F31",
+"start": {
+"glass": 416,
+"living-lattice": 1
+},
+"end": {
+"glass": 416,
+"living-lattice": 194
+},
+"first": 4,
+"last": 44,
+"verdict": "stuck halfway",
+"why": "194 cells from its own reserve, 3807 when fed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 416,
+"living-lattice": 194
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 416,
+"living-lattice": 194
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 416,
+"living-lattice": 194
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"living-lattice",
+194
+],
+"energy": {
+"living-lattice": 19
+}
+},
+"F31C": {
+"role": "variant",
+"caption": "NO ANCHOR",
+"exp": "F31",
+"start": {
+"living-lattice": 1
+},
+"end": {
+"living-lattice": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"living-lattice": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"living-lattice": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"living-lattice": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"living-lattice": 224
+}
+},
+"F32A": {
+"role": "variant",
+"caption": "6 EARTH CELLS ONLY",
+"exp": "F32",
+"start": {
+"glass": 506,
+"packed-earth": 6,
+"broad-oak": 1
+},
+"end": {
+"glass": 506,
+"packed-earth": 3,
+"broad-oak": 259
+},
+"first": 4,
+"last": 68,
+"verdict": "stuck halfway",
+"why": "growth stopped with 158 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 506,
+"packed-earth": 3,
+"broad-oak": 259
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 506,
+"packed-earth": 3,
+"broad-oak": 259
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 506,
+"packed-earth": 3,
+"broad-oak": 259
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"broad-oak",
+259
+],
+"energy": {
+"broad-oak": 158
+}
+},
+"F32B": {
+"role": "variant",
+"caption": "LOW CEILING",
+"exp": "F32",
+"start": {
+"wall": 128,
+"packed-earth": 512,
+"broad-oak": 1
+},
+"end": {
+"wall": 128,
+"packed-earth": 473,
+"broad-oak": 505
+},
+"first": 4,
+"last": 144,
+"verdict": "stuck halfway",
+"why": "growth stopped with 2216 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 128,
+"packed-earth": 473,
+"broad-oak": 362
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 128,
+"packed-earth": 473,
+"broad-oak": 505
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 128,
+"packed-earth": 473,
+"broad-oak": 505
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"broad-oak",
+505
+],
+"energy": {
+"broad-oak": 2216
+}
+},
+"F32C": {
+"role": "variant",
+"caption": "INHIBITOR-CELL 148",
+"exp": "F32",
+"start": {
+"packed-earth": 512,
+"inhibitor-cell": 1,
+"broad-oak": 1
+},
+"end": {
+"packed-earth": 512,
+"inhibitor-cell": 1,
+"broad-oak": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"packed-earth": 512,
+"inhibitor-cell": 1,
+"broad-oak": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"packed-earth": 512,
+"inhibitor-cell": 1,
+"broad-oak": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"packed-earth": 512,
+"inhibitor-cell": 1,
+"broad-oak": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"broad-oak": 224
+}
+},
+"F32D": {
+"role": "variant",
+"caption": "LAVA IN REACH",
+"exp": "F32",
+"start": {
+"wall": 112,
+"lava": 192,
+"packed-earth": 512,
+"broad-oak": 1
+},
+"end": {
+"wall": 112,
+"smoke": 545,
+"fire": 11,
+"wood": 243,
+"lava": 192,
+"packed-earth": 465
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {
+"fire": {
+"first": 80,
+"peak": 66,
+"peak_tick": 104
+},
+"wood": {
+"first": 80,
+"peak": 281,
+"peak_tick": 92
+},
+"smoke": {
+"first": 104,
+"peak": 545,
+"peak_tick": 2400
+},
+"dust": {
+"first": 104,
+"peak": 2,
+"peak_tick": 104
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 112,
+"fire": 48,
+"wood": 271,
+"lava": 192,
+"packed-earth": 472,
+"broad-oak": 50
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 112,
+"smoke": 114,
+"fire": 8,
+"wood": 281,
+"lava": 192,
+"packed-earth": 465
+},
+"lit": {
+"wood": 16
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 112,
+"smoke": 310,
+"fire": 17,
+"wood": 273,
+"lava": 192,
+"packed-earth": 465
+},
+"lit": {
+"wood": 23
+}
+}
+],
+"lit_peak": {
+"wood": 27
+},
+"lit_end": {
+"wood": 25
+},
+"peak": [
+"broad-oak",
+353
+],
+"energy": {}
+},
+"F32E": {
+"role": "variant",
+"caption": "ACID 12 FALLS LATE",
+"exp": "F32",
+"start": {
+"wall": 40,
+"acid": 132,
+"packed-earth": 512,
+"marble": 264,
+"broad-oak": 1
+},
+"end": {
+"wall": 40,
+"wood": 1,
+"dust": 3,
+"salt": 44,
+"packed-earth": 471,
+"marble": 81,
+"broad-oak": 1461
+},
+"first": 4,
+"last": 516,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"salt": {
+"first": 4,
+"peak": 47,
+"peak_tick": 36
+},
+"foam": {
+"first": 4,
+"peak": 108,
+"peak_tick": 88
+},
+"wood": {
+"first": 124,
+"peak": 1,
+"peak_tick": 124
+},
+"dust": {
+"first": 124,
+"peak": 5,
+"peak_tick": 128
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 40,
+"acid": 1,
+"salt": 45,
+"foam": 108,
+"packed-earth": 475,
+"marble": 81,
+"broad-oak": 360
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 40,
+"wood": 1,
+"dust": 3,
+"salt": 44,
+"packed-earth": 471,
+"marble": 81,
+"broad-oak": 751
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 40,
+"wood": 1,
+"dust": 3,
+"salt": 44,
+"packed-earth": 471,
+"marble": 81,
+"broad-oak": 1461
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"peak": [
+"broad-oak",
+1461
+],
+"energy": {
+"broad-oak": 1095
+}
+}
+}
+}

@@ -9,7 +9,7 @@ DEBUG_FLAGS := -O0 -g3
 SIMULATION_SOURCES := native/src/world.cpp native/src/material_rules.cpp native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp
 BRIDGE_SOURCES := native/src/render_snapshot.cpp native/src/c_api.cpp
 CORE_SOURCES := $(SIMULATION_SOURCES) $(BRIDGE_SOURCES)
-GENERATION_SOURCES := native/src/world_generation.cpp native/src/generation_fields.cpp native/src/generation_typed_fields.cpp native/src/generation_spatial.cpp native/src/generation_grammar.cpp native/src/generation_planes.cpp
+GENERATION_SOURCES := native/src/world_generation.cpp native/src/generation_fields.cpp native/src/generation_typed_fields.cpp native/src/generation_spatial.cpp native/src/generation_grammar.cpp native/src/generation_planes.cpp native/src/generation_places.cpp
 GENERATION_OPT_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/normal/%.o,$(GENERATION_SOURCES))
 GENERATION_OPT_THREADED_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/normal-threaded/%.o,$(GENERATION_SOURCES))
 GENERATION_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/worldgen-objects/sanitized/%.o,$(GENERATION_SOURCES))
@@ -18,7 +18,7 @@ CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersa
 OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
 OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
 OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
-OBJECTSHARD_TESTS := storage contact native_contact chemistry coordinator admission external_fire material_census digest_cache stored_payload material_compatibility
+OBJECTSHARD_TESTS := outline storage contact native_contact chemistry coordinator admission external_fire material_census digest_cache stored_payload material_compatibility
 OBJECTSHARD_TEST_INCLUDES := $(wildcard native/tests/test_object_shard_*.inc) $(wildcard tools/objectshard_m5/native_debris/*.hpp) $(wildcard tools/objectshard_m5/native_debris/*.inc)
 OBJECTSHARD_BINARIES := $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
 OBJECTSHARD_SANITIZED := $(addsuffix _sanitized,$(OBJECTSHARD_BINARIES))
@@ -67,8 +67,32 @@ all: test benchmark shared
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-$(BUILD_DIR)/tests: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+# One object per source, so the long compiler runs of these three binaries can overlap.
+# Flags, sources and link order are those of the former single command.
+NATIVE_TEST_OBJECTS := $(patsubst %.cpp,%.o,$(CORE_SOURCES) $(TEST_SOURCES))
+NATIVE_TEST_SAN_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
+NATIVE_TEST_TSAN_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=thread
+
+$(BUILD_DIR)/native-test-objects/debug/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/native-test-objects/sanitized/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_SAN_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/native-test-objects/tsan/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_TSAN_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/tests: $(addprefix $(BUILD_DIR)/native-test-objects/debug/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $^ -o $@
+
+$(BUILD_DIR)/tests_sanitized: $(addprefix $(BUILD_DIR)/native-test-objects/sanitized/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_SAN_FLAGS) $^ -o $@
+
+$(BUILD_DIR)/tests_tsan: $(addprefix $(BUILD_DIR)/native-test-objects/tsan/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_TSAN_FLAGS) $^ -o $@
 
 $(BUILD_DIR)/benchmark: $(SIMULATION_SOURCES) $(CORE_HEADERS) $(BENCH_SOURCES) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) $(SIMULATION_SOURCES) $(BENCH_SOURCES) -o $@
@@ -93,9 +117,6 @@ $(BUILD_DIR)/render_copy_benchmark: $(CORE_SOURCES) $(CORE_HEADERS) native/bench
 
 $(BUILD_DIR)/libcybersand.so: $(CORE_SOURCES) $(CORE_HEADERS) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) -DCYBERSAND_BUILD_SHARED -fPIC -shared $(CORE_SOURCES) -o $@
-
-$(BUILD_DIR)/tests_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
 # MEGAFLORA-PERFORMANCE-001: exact compact-epoch wrap, edit and restore coverage.
 # The verification macro scans every skipped chunk at wrap; production omits it.
@@ -371,7 +392,7 @@ material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
 
 # Focused bounded-material suites, each retaining its own native entry point.
-RENAISSANCE_TESTS := quality exotic living persistence
+RENAISSANCE_TESTS := quality exotic living persistence reactions
 RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
 RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
 .PHONY: material-renaissance-test material-renaissance-sanitize
@@ -448,9 +469,6 @@ physics-characterisation-test: $(BUILD_DIR)/physics_characterisation
 
 physics-characterisation-sanitize: $(BUILD_DIR)/physics_characterisation_sanitized
 	python3 tools/physics/test_characterisation_cli.py --executable $< --output $(BUILD_DIR)/physics-cli-validation/sanitized
-
-$(BUILD_DIR)/tests_tsan: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=thread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
 .PHONY: soliding-configuration-force
 soliding-configuration-force:
@@ -578,7 +596,7 @@ soliding-sanitize: $(BUILD_DIR)/test_soliding_lifecycle_sanitized $(BUILD_DIR)/t
 test: c-header-check $(BUILD_DIR)/tests soliding-test worldgen-test material-baseline-test
 	./$(BUILD_DIR)/tests
 
-.PHONY: worldgen-test worldgen-sanitize worldgen-demo strata-district-test strata-district-sanitize
+.PHONY: worldgen-test worldgen-sanitize worldgen-demo places-planes strata-district-test strata-district-sanitize
 
 $(BUILD_DIR)/test_strata_district_plan: native/tests/test_strata_district_plan.cpp native/include/cybersand/strata_district_plan.hpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
@@ -618,13 +636,24 @@ $(BUILD_DIR)/test_world_generation: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) na
 $(BUILD_DIR)/test_world_generation_install: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_world_generation_install.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g $(CORE_SOURCES) native/tests/test_world_generation_install.cpp -o $@
 
+$(BUILD_DIR)/test_generation_places: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_places.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(GENERATION_OPT_OBJECTS) native/tests/test_generation_places.cpp -o $@
+
+$(BUILD_DIR)/test_generation_places_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_places.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_generation_places.cpp -o $@
+
+# Four planes of a GEN Places window as files, for looking at outside the game.
+places-planes: $(BUILD_DIR)/places_planes
+$(BUILD_DIR)/places_planes: $(BUILD_DIR)/worldgen-objects/normal/generation_places.o native/tools/places_planes.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 $^ -o $@
+
 $(BUILD_DIR)/test_generation_fields: $(BUILD_DIR)/worldgen-objects/normal/generation_fields.o $(CORE_HEADERS) native/tests/test_generation_fields.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(BUILD_DIR)/worldgen-objects/normal/generation_fields.o native/tests/test_generation_fields.cpp -o $@
 
 $(BUILD_DIR)/test_generation_modifiers: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_modifiers.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(GENERATION_OPT_OBJECTS) native/tests/test_generation_modifiers.cpp -o $@
 
-worldgen-test: $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_grammar $(BUILD_DIR)/test_generation_typed_integration $(BUILD_DIR)/test_generation_typed $(BUILD_DIR)/test_generation_spatial $(BUILD_DIR)/test_world_generation $(BUILD_DIR)/test_world_generation_install $(BUILD_DIR)/test_generation_fields $(BUILD_DIR)/test_generation_modifiers
+worldgen-test: $(BUILD_DIR)/test_generation_places $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_grammar $(BUILD_DIR)/test_generation_typed_integration $(BUILD_DIR)/test_generation_typed $(BUILD_DIR)/test_generation_spatial $(BUILD_DIR)/test_world_generation $(BUILD_DIR)/test_world_generation_install $(BUILD_DIR)/test_generation_fields $(BUILD_DIR)/test_generation_modifiers
 	./$(BUILD_DIR)/test_world_generation
 	./$(BUILD_DIR)/test_world_generation_install
 	./$(BUILD_DIR)/test_generation_fields
@@ -634,6 +663,7 @@ worldgen-test: $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_
 	./$(BUILD_DIR)/test_generation_spatial
 	./$(BUILD_DIR)/test_generation_grammar
 	./$(BUILD_DIR)/test_generation_planes
+	./$(BUILD_DIR)/test_generation_places
 
 $(BUILD_DIR)/test_world_generation_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_world_generation.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_world_generation.cpp -o $@
@@ -647,7 +677,7 @@ $(BUILD_DIR)/test_generation_fields_sanitized: $(BUILD_DIR)/worldgen-objects/san
 $(BUILD_DIR)/test_generation_modifiers_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_modifiers.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_generation_modifiers.cpp -o $@
 
-worldgen-sanitize: $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/test_generation_grammar_sanitized $(BUILD_DIR)/test_generation_typed_integration_sanitized $(BUILD_DIR)/test_generation_typed_sanitized $(BUILD_DIR)/test_generation_spatial_sanitized $(BUILD_DIR)/test_world_generation_sanitized $(BUILD_DIR)/test_world_generation_install_sanitized $(BUILD_DIR)/test_generation_fields_sanitized $(BUILD_DIR)/test_generation_modifiers_sanitized
+worldgen-sanitize: $(BUILD_DIR)/test_generation_places_sanitized $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/test_generation_grammar_sanitized $(BUILD_DIR)/test_generation_typed_integration_sanitized $(BUILD_DIR)/test_generation_typed_sanitized $(BUILD_DIR)/test_generation_spatial_sanitized $(BUILD_DIR)/test_world_generation_sanitized $(BUILD_DIR)/test_world_generation_install_sanitized $(BUILD_DIR)/test_generation_fields_sanitized $(BUILD_DIR)/test_generation_modifiers_sanitized
 	./$(BUILD_DIR)/test_world_generation_sanitized
 	./$(BUILD_DIR)/test_world_generation_install_sanitized
 	./$(BUILD_DIR)/test_generation_fields_sanitized
@@ -657,6 +687,7 @@ worldgen-sanitize: $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/te
 	./$(BUILD_DIR)/test_generation_spatial_sanitized
 	./$(BUILD_DIR)/test_generation_grammar_sanitized
 	./$(BUILD_DIR)/test_generation_planes_sanitized
+	./$(BUILD_DIR)/test_generation_places_sanitized
 
 $(BUILD_DIR)/worldgen_demo: $(GENERATION_SOURCES) $(CORE_HEADERS) native/bench/worldgen_demo.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -Werror $(GENERATION_SOURCES) native/bench/worldgen_demo.cpp -o $@
@@ -707,7 +738,8 @@ clean:
 		test_generation_spatial test_generation_spatial_sanitized \
 		test_generation_typed_integration test_generation_typed_integration_sanitized \
 		test_generation_grammar test_generation_grammar_sanitized \
-		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
+		test_generation_planes test_generation_planes_sanitized \
+		test_generation_places test_generation_places_sanitized places_planes test_paint_fill_planner)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
 	rm -f $(addprefix $(BUILD_DIR)/, \
 		world_lifecycle test_persistent_area_continuation_tsan test_persistent_area_residency_lifetime_tsan \
@@ -722,7 +754,7 @@ clean:
 		test_botanical_noop_cache test_botanical_noop_cache_sanitized \
 		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized \
 		test_cumulative_mechanical_native test_cumulative_mechanical_native_sanitized)
-	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects
+	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects $(BUILD_DIR)/native-test-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -Werror $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o native/tests/test_generation_typed.cpp -o $@

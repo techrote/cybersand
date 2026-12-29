@@ -173,7 +173,10 @@ def cold_environment(profile, ready_path, source):
     environment = {key: value for key, value in os.environ.items() if not key.upper().startswith('CYBERSAND_')}
     environment.update({key: str(profile / folder) for key, folder in roots.items()})
     environment.update(CYBERSAND_LAUNCH_READY_RECEIPT=str(ready_path), CYBERSAND_LAUNCH_QUIT_AFTER_READY='0',
-        CYBERSAND_SOURCE_REVISION=source)
+        CYBERSAND_SOURCE_REVISION=source,
+        # Hosted Windows has no Vulkan driver, and software lighting cannot meet this original deadline.
+        # The lit default is covered by material-lighting-vulkan.yml and a physical graphics card.
+        CYBERSAND_EVALUATOR_RENDERER='plain')
     return environment
 
 

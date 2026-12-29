@@ -225,6 +225,13 @@ func cancel() -> void:
 		PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(),0.0)
 	super.cancel()
 
+func presentation_cue() -> Dictionary:
+	var result := super.presentation_cue()
+	var most := maxf(float(_aircraft_state.get("flight",{}).get("max_thrust",1.0)),0.001)
+	result["thrust"] = clampf((Vector2(_flight_forces.get("thrust",Vector2.ZERO))+Vector2(_flight_forces.get("assistance_force",Vector2.ZERO))).length()/most,0.0,1.0)
+	result["facing"] = 1.0
+	return result
+
 func _publish_observation() -> void:
 	_publish_with_structure(structure.mechanical_state())
 

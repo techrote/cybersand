@@ -189,6 +189,13 @@ class RetainedReadbackTests(unittest.TestCase):
         self.assertIn('--self-test',result['command'])
         self.assertEqual(originals,{path:path.read_bytes() for path in originals})
 
+    def test_scheduling_markers_do_not_change_the_engine_receipt_but_other_edits_do(self):
+        self.row.update(overlapped=True,overlapped_attempt={'status':'failed'},reused_from_attempt=1)
+        self.assertEqual(self.verify()['status'],'passed')
+        self.row['unknown_marker'] = True
+        with self.assertRaisesRegex(ValueError,'differs from its case row'):
+            self.verify()
+
     def test_exact_embedded_raw_payload_is_reverified(self):
         self.prepare_original(embedded=True)
         self.assertEqual(self.verify()['status'],'passed')

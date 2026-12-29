@@ -4,13 +4,42 @@ status: Current
 document-kind: runbook
 scope: Native inspection, isolated authoring and bounded current-World audition; admitted UI versus original candidate evidence
 canonical-for: [materials-lab-v1-ui, materials-lab-candidate-presets, materials-lab-native-experiments]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-28
 related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscenario-reference-pack.md, ../architecture/material-authoring-catalogue-plan.md, ../systems/intermaterial-interactions.md, ../audits/2026-11-11-materials-lab-v1.md]
 ---
 
 # Materials Lab v1
 
-**Admitted catalogue — 13 December 2026:** schema 5, 198 definition slots (IDs 0–197, including reserved/invalid ID 10), retaining the eight-byte Cell. See [material convergence](material-convergence-002/README.md) and [current definition table](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/native/include/cybersand/material.hpp#L307-L310). The following 161-slot candidate references describe earlier checkpoints, not current native allocation.
+**Reaction stock, 28 December 2026.** The [329-slot catalogue](../audits/2026-12-28-reaction-source-transition.md)
+uses 318 for Lava Crust. Use the [six current presets](../../materials/catalogue/fixtures/reaction-28).
+The isolated powder uses slot 329. Lava and Water now make crust under a new rule name, so the
+quench preset names that rule and product. A preset that names the old rule is refused.
+
+**Historical building envelopes, 27 December 2026.** The [318-slot catalogue](../audits/2026-12-27-envelope-source-transition.md)
+uses 310 for Blast Laminate. See the [six envelope presets](../../materials/catalogue/fixtures/envelope-27).
+The isolated powder uses slot 318. The kiln presets retain their original
+IDs and digests and refuse cross-catalogue imports.
+
+**Historical kiln workshop, 27 December 2026.** The [310-slot catalogue](../audits/2026-12-27-kiln-source-transition.md)
+adds eight stationary stocks. See the [six kiln presets](../../materials/catalogue/fixtures/kiln-27).
+Fireclay now occupies 302. Only the isolated powder moves, to 310.
+Older templates keep their prior catalogue digest and are refused on import.
+
+**Historical Stockworks, 27 December 2026.** The [302-slot catalogue](../audits/2026-12-27-material-workshop-source-transition.md)
+adds 64 native stocks and retains reserved ID 10. It introduced six
+[workshop templates](../../materials/catalogue/fixtures/workshop-27).
+The synthetic candidate now uses isolated slot 302. The earlier District
+templates remain historical examples.
+
+**Historical District draft, 27 December 2026.** The [238-slot catalogue](../audits/2026-12-27-material-district-source-transition.md)
+keeps the old Sand, Water, Salt and Metal templates. Import the six current
+examples from [district-27](../../materials/catalogue/fixtures/district-27).
+The synthetic powder now uses isolated slot 238. The former slot 235 belongs to
+Alloy Filings. The [expansion-23 examples](../../materials/catalogue/fixtures/expansion-23)
+remain refusal controls. Copy a current template to reconcile an old preset.
+Changing the saved digest alone cannot move an isolated candidate.
+
+**Historical catalogue — 13 December 2026.** schema 5, 198 definition slots (IDs 0–197, including reserved/invalid ID 10), retaining the eight-byte Cell. See [material convergence](material-convergence-002/README.md) and [that definition table](https://github.com/techrote/cybersand/blob/bd060b2c8da15a69c1f00b68fdb26e88c92591c5/native/include/cybersand/material.hpp#L307-L310). The following 161-slot candidate references describe earlier checkpoints, not current native allocation.
 
 **Historical Material Renaissance successor:** the [Draft/HOLD portfolio](../systems/material-renaissance.md)
 extended the accepted #768 foundation to 161 allocated IDs, with isolated powder161
@@ -43,7 +72,7 @@ desktop work area on the owning screen. A desktop too small for the existing
 
 The Lab uses the accepted [catalogue compiler](material-catalogue-shadow.md).
 It does not replace native production definitions, the simulation worker, the
-Workbench or World. The earlier Renaissance candidate had 161 slots, including reserved ID 10. Its isolated synthetic powder definition test is not a new production ID assignment in the current 198-slot catalogue.
+Workbench or World. The earlier Renaissance candidate had 161 slots, including reserved ID 10. Its isolated synthetic powder definition test is not a new production ID assignment in the district catalogue.
 
 The tabs are **Inspect**, **Edit copy**, **Reactions**, **Try originals**
 (unchanged built-in materials), **Compare edits** (your copy against the
@@ -278,8 +307,8 @@ Sources: [native inspection](../../godot/native_extension/material_lab_inspectio
 
 ## Supported candidate edits and state transitions
 
-Select a valid, nonempty material and **Duplicate selected**, or choose **New
-powder 161**. The original template selects the existing kernel and state
+Select a valid, nonempty material and **Make editable copy**, or choose **New
+powder (definition test only)**. The original template selects the existing kernel and state
 contract. The candidate label is not a production rename. Existing IDs, enum
 encodings and rule slots remain fixed.
 
@@ -355,15 +384,16 @@ preset or a compiled bundle through response-path aliasing.
 
 ### Reusable powder example
 
-Import [lab-synthetic-powder-v1.json](../../materials/catalogue/fixtures/renaissance/lab-synthetic-powder-v1.json),
-or create the powder, label it **Azure non-hard powder — isolated161**, and set
+Import [lab-synthetic-powder-v1.json](../../materials/catalogue/fixtures/district-27/lab-synthetic-powder-v1.json),
+or create the powder, label it **Azure non-hard powder — isolated238**, and set
 density **1337**, RGBA **17, 91, 203, 255**, hard surface **false**, granular
 support **true**. Compile it. The native readback
-must report candidate 161, these exact values, a powder template and no
-production activation. Export and reimport: the digest remains
+must report candidate 238, these exact values, a powder template and no
+production activation. Export and reimport to check that the digest remains
+`d9bca2e2f3e11fddc95145ecd5ab822ad026722a773f347daeccf0e3e147a134`.
+The [older ID 161 example](../../materials/catalogue/fixtures/renaissance/lab-synthetic-powder-v1.json)
+retains its historical digest
 `1d30ef19b3d2db381693dfa16e7657e3de9345fe7b7aaa669f29be16cb76cfb7`.
-This fixture does not allocate production ID161. The historical132 export is
-retained at the parent fixture path and is refused by this catalogue identity.
 
 ## Compare an edited candidate in a real native World
 
@@ -382,11 +412,11 @@ Both images derive from actual stored material/state and compiled RGBA. The
 initial/final selector and stored-coordinate inspector expose material, state A,
 state B and temperature; the counts and ledger provide evidence beyond images.
 No palette-shader parity is claimed by this readback preview.
-The reusable [low-density Sand preset](../../materials/catalogue/fixtures/renaissance/lab-low-density-sand-world-v1.json)
+The reusable [low-density Sand preset](../../materials/catalogue/fixtures/district-27/lab-low-density-sand-world-v1.json)
 contains the exact density/RGBA candidate exercised by native acceptance.
 
 Supported World edits are existing-ID density, base RGBA, consumed descriptor
-viscosity and admitted sparse-pair/effects edits. Synthetic161, capability changes
+viscosity and admitted sparse-pair/effects edits. Synthetic238, capability changes
 and visual-state projection changes are refused with actionable paths; their
 descriptor compilation remains available. Kernels, identity and state contracts
 stay held to the chosen template. The test uses native default solver settings;
@@ -472,7 +502,7 @@ its original native compilation receipt remains inspectable.
 For a concrete candidate comparison, duplicate Salt and set its Water reaction
 threshold to 0. Roll 0 succeeds; roll 1 fails in the compiled candidate. The
 unchanged production Water/Salt rule still succeeds on roll 1. Alternatively
-import [lab-zero-threshold-quench-v1.json](../../materials/catalogue/fixtures/renaissance/lab-zero-threshold-quench-v1.json):
+import [lab-zero-threshold-quench-v1.json](../../materials/catalogue/fixtures/district-27/lab-zero-threshold-quench-v1.json):
 the Lava/Water quench has one successful roll per orientation rather than 256,
 and the probe records 510 changed outcomes over both orientations. This isolates
 the edit from contact scheduling and preserves the production rule.
@@ -483,15 +513,15 @@ readback records Stone products, pair events and Water ledger changes instead
 of the reference's Brine products. The rule still uses the existing default
 initialization effect and priority. Changed candidate rules receive generated
 product/accounting descriptions, so legacy prose cannot describe different products.
-The [Salt-to-Stone World preset](../../materials/catalogue/fixtures/renaissance/lab-salt-stone-world-v1.json)
+The [Salt-to-Stone World preset](../../materials/catalogue/fixtures/district-27/lab-salt-stone-world-v1.json)
 contains this exact candidate for import and repetition.
 
 For retained state, import the
-[retained-Salt preset](../../materials/catalogue/fixtures/renaissance/lab-salt-retain-world-v2.json),
+[retained-Salt preset](../../materials/catalogue/fixtures/district-27/lab-salt-retain-world-v2.json),
 or duplicate Salt, keep Water's replacement with Brine and select **Keep existing**
 for the Salt endpoint. Salt acts as a retained participant instead of being
 replaced with a fresh product. For state-setting, import the
-[Metal charge preset](../../materials/catalogue/fixtures/renaissance/lab-metal-charge-world-v2.json),
+[Metal charge preset](../../materials/catalogue/fixtures/district-27/lab-metal-charge-world-v2.json),
 or duplicate Metal and select **Set state B** on its Metal endpoint, for example
 73, while retaining an admitted replacement on the other endpoint. Native
 endpoint fixtures seed non-default state and temperature, inspect the actual
@@ -567,8 +597,8 @@ separate controls and evidence.
   the origin of the copied solver policy.
 - Search for `23`, `powder`, `MoltenGlass` and a reaction partner; check physical
   and capability filters without implying semantic inheritance.
-- Create powder 161, change density/colour, validate and compile. Confirm no
-  Runtime-active label and no production 161 in the browser.
+- Create powder 238, change density/colour, validate and compile. Confirm no
+  Runtime-active label and no production 238 in the browser.
 - Export/reimport the preset, then export a compiled bundle and import its
   `preset.json`. Tamper with a field/digest;
   require an actionable refusal and preservation of the current candidate.

@@ -4,7 +4,7 @@ name: Cumulative recovery Reciprocal source coherence
 # changes the predecessor branch/evaluator. Exact native U/Rapier bytes stay fixed.
 on:
   push:
-    branches: [integration/cumulative-production-admission-recovery-002]
+    branches: [claude/full-material-authoring-renderer]
     paths:
       - '.github/cumulative-recovery-reciprocal-request.json'
       - '.github/workflows/cumulative-recovery-reciprocal.yml'

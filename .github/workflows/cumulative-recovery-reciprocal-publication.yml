@@ -2,7 +2,7 @@ name: Cumulative recovery leased Reciprocal helper publication
 
 on:
   push:
-    branches: [integration/cumulative-production-admission-recovery-002]
+    branches: [claude/full-material-authoring-renderer]
     paths: ['.github/cumulative-recovery-reciprocal-publication-request.json']
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   publish:
     name: Verify original consumers and publish four leased helper paths
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/cumulative-production-admission-recovery-002' && github.event_name == 'push'
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/claude/full-material-authoring-renderer' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -66,12 +66,12 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git ls-remote --exit-code origin refs/heads/integration/cumulative-production-admission-recovery-002)" = "$GITHUB_SHA"$'\trefs/heads/integration/cumulative-production-admission-recovery-002'
+          test "$(git ls-remote --exit-code origin refs/heads/claude/full-material-authoring-renderer)" = "$GITHUB_SHA"$'\trefs/heads/claude/full-material-authoring-renderer'
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'build(recovery): publish current-source qualified reciprocal helpers'
           test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
-          git push --force-with-lease="refs/heads/integration/cumulative-production-admission-recovery-002:$GITHUB_SHA" origin HEAD:refs/heads/integration/cumulative-production-admission-recovery-002
+          git push --force-with-lease="refs/heads/claude/full-material-authoring-renderer:$GITHUB_SHA" origin HEAD:refs/heads/claude/full-material-authoring-renderer
           python3 - <<'PY'
           import json, os, subprocess
           from pathlib import Path

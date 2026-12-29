@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-runtime-model, material-kernel-cadence, reactive-material-families]
 status: Current
 scope: Native material identity, descriptors, mutable state, kernel execution, current interactions, and extension boundaries
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-27
 related-documents: [themed-construction-materials.md, material-appearance-and-rendering.md, water-design.md, smoke-heat-pressure-roadmap.md, ../research/sandspiel-performance-and-material-port.md]
 ---
 
@@ -30,7 +30,15 @@ Test executions are scoped in the [evidence ledger](../reference/validation-evid
 `Material`, `MaterialDefinition`, `RuleKernel`, and constexpr descriptor lookup.
 IDs 0–19 preserve the attributed Sandspiel numbering; 10 is invalid and
 `Gas` aliases `Smoke` at 4. On the [Material Renaissance Draft/HOLD candidate](material-renaissance.md),
-the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. There are 167 allocated slots: excluding Empty and invalid 10 leaves 165 paintable materials, plus Empty as the eraser. All additions remain Draft/HOLD. UI slots are not serialized IDs.
+the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. That checkpoint had 167 allocated slots. The 31 botanical materials occupy
+167–197. The subsequent 37 expansion materials occupy 198–234.
+
+The [district draft](../audits/2026-12-27-material-district-source-transition.md)
+retains those rows and adds Alloy Filings (235), Trellis Bud (236) and Latch
+Relay (237). Of 238 allocated slots, 237 are valid including Empty. Palette
+availability is a separate authoring decision. UI slots are not serialized IDs.
+The [reaction notes](../operations/reaction-quality.md#district-materials) cover
+the input order, dry and wet controls and fallbacks for broken surfaces.
 Descriptor and pair-rule edits also change the LCB liquid-policy identity; see the
 [regeneration sequence](../architecture/liquid-solver-family-policy.md#regenerating-identity-after-a-material-or-rule-edit).
 
@@ -45,7 +53,12 @@ eight-byte `detail::PrecisionStorage` carrier. The
 owns its source-qualified size and alignment. The two state fields hold
 material-specific mass, lifetime, burn/growth, capture, heading, or projectile
 state. Stone `state_b` distinguishes
-brace-aware Stone from explosion-created granular falling Stone. Temperature
+brace-aware Stone from explosion-created granular falling Stone. When a
+crumbled stone has B=2 and A above 2, A identifies the source stock for
+presentation. B continues to govern motion. The same provenance field on
+Ash, Cullet, Rust and Alloy Filings is zero on ordinary painted grains.
+Dust needs A for absorption. No finish or new cell field is carried by
+powder. Temperature
 is a separate optional field; [its current uses](smoke-heat-pressure-roadmap.md)
 do not constitute a heat solver.
 
@@ -73,7 +86,8 @@ identity or completion timing.
 | Pair chemistry, thermal/growth/capture checks | 4 ticks | Persistent contacts can react; brief contacts can be missed |
 | Smoke lifetime/crowding | 8 ticks | Coordinate-staggered decay |
 | Ice freezing sample | 16 ticks | Specialized sub-lane after the four-tick thermal gate |
-| Ambient Fire ignition sample | 120 ticks | One sampled neighbor on the due lane |
+| Ambient Fire ignition sample | 40 ticks for fuel, 120 for Dust, Seed and Gunpowder | One sampled neighbor on the due lane; a cell lights once and is never restarted |
+| Fuel-to-fuel spread | Every 4 burn steps (8 ticks), Coal every 32 | One random neighbor, accepted at the rate in `fuel_profile` |
 
 Some waiting rules keep blocks active without a false render write. Persistent
 compact-pair and Ice contacts use a scheduled block wake instead; other specialized
@@ -108,13 +122,14 @@ the reproduced starvation, retained controls and platform limits.
 
 ## Material liveness investigation boundary — 2026-11-04
 
-**Current source; demonstrated cooling omission, no production correction.** In
+**Current source, revised by the [reaction quality pass](../operations/reaction-quality.md).** In
 [`World::update_rule_kernel`](../../native/src/world.cpp), MoltenGlass decrements
 `state_a` on its coordinate-staggered four-tick thermal lane and converts to Glass
-at zero. A visible Fire, Lava or MoltenGlass neighbor instead sets the countdown
-to 180. This predicate does not use stored temperature or include Spark. Repeated
-executed neighbor heating can therefore retain a touching pool; changing that
-law or the 180 value requires a separate gameplay decision.
+at zero. Fire or Lava contact holds the countdown at 180, and that heat reaches
+about 22 cells through other melt in `state_b` until the source goes. Melt alone no
+longer keeps melt hot: exposed cells cool first and each deeper layer follows. This
+predicate does not use stored temperature or include Spark. The investigation below
+describes the earlier law.
 
 The [#354 Phase A investigation](../operations/material-liveness-investigation.md)
 demonstrates an isolated cooling opportunity lost after quiet-block sleep, using
@@ -140,9 +155,9 @@ Exact triggering and writes are in `update_rule_kernel` and
 | Sand, Stone, Dust | Gravity/settling; brace-aware or granular Stone; ignitable Dust |
 | Water | Conserved pairwise mass; [Water contract](water-design.md) owns numeric semantics |
 | Smoke, Steam, Foam | Buoyancy and distinct decay/phase behavior |
-| Fire, Wood, Oil, Coal | Ignition/burn state, emission and selected extinguishing reactions |
+| Fire, Wood, Oil, Coal | One burn per cell, contact spread, per-fuel character, Ash, and damp or char after dousing |
 | Lava, Ice, Glass, Molten Glass | Material/compact-state melting, freezing, cooling and quenching |
-| Acid, Metal, Rust, Spark | Finite corrosion, local charge propagation, reactions with Water |
+| Acid, Metal, Rust, Spark | Finite corrosion, charge over about 30 Metal cells, boiling Water and setting off volatile loads |
 | Plant, Fungus, Seed | Bounded energy/growth, substrate rules, germination, combustion |
 | Cloner, Mite, Rocket | Capture/emission, feeding/movement, payload/launch/trail/impact |
 | Salt, Brine, Sodium, Gunpowder | Dissolution and energetic contact reactions |

@@ -1,16 +1,16 @@
 extends RefCounted
 
 # Copied native publication consumer, never a World/physics owner. Image is used
-# ONLY as byte-preserving CPU L8/RG8 storage so patch copies run in the engine.
-# It is never a viewport, framebuffer, palette colour or GPU readback. R holds
-# the native material ID; G, when present, is an ignored visual-state byte.
+# ONLY as byte-preserving CPU L8/RG8/RGBA8 storage so patch copies run in the engine.
+# It is never a viewport, framebuffer, palette colour or GPU readback. Red stores the
+# low ID byte and RGBA8 adds its high byte in blue. Green is visual state.
 # Native render IDs include stored cells and native-owned ballistic projections.
 const VERSION := "ambient-observation/v1"
 const MAX_EXTENT := 2048
 const MAX_RADIUS := 96
 const SAMPLE_SPACING := 4
 const MAX_MATERIALS := 8
-const MAX_CATALOGUE_MATERIAL_ID := 131
+const MAX_CATALOGUE_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
 const MAX_PATCHES := 256
 const MAX_PUBLICATION_BYTES := 16 * 1024 * 1024
 const MAX_NATIVE_AGE_TICKS := 12
@@ -164,7 +164,7 @@ func ingest_snapshot(snapshot: CyberSimulationSnapshot, extent: Vector2i, expect
 	var channels := int(snapshot.render_channels)
 	var metadata: PackedInt32Array = snapshot.render_patch_rectangles
 	var payload: PackedByteArray = snapshot.render_patch_cells
-	if channels not in [1, 2] or metadata.is_empty() or metadata.size() % 6 != 0 \
+	if channels not in [1, 2, 4] or metadata.is_empty() or metadata.size() % 6 != 0 \
 		or metadata.size() > MAX_PATCHES * 6 or payload.is_empty() or payload.size() > MAX_PUBLICATION_BYTES:
 		return _refuse("invalid bounded material publication")
 	# Validate every patch before changing the retained cache. A truncated later
@@ -185,7 +185,7 @@ func ingest_snapshot(snapshot: CyberSimulationSnapshot, extent: Vector2i, expect
 	if (not _primed or channels != _channels) and (not snapshot.render_full_refresh or not full_covers_canvas):
 		return _refuse("full material baseline required")
 	var started := Time.get_ticks_usec()
-	var format := Image.FORMAT_L8 if channels == 1 else Image.FORMAT_RG8
+	var format := Image.FORMAT_L8 if channels == 1 else (Image.FORMAT_RGBA8 if channels == 4 else Image.FORMAT_RG8)
 	if _cache == null or channels != _channels:
 		_cache = Image.create_empty(_extent.x, _extent.y, false, format)
 	for patch: Dictionary in patches:
@@ -318,6 +318,11 @@ func observe(view: Dictionary, requested: Array, context: Dictionary) -> Diction
 	return result
 
 
+func _material_at(x: int, y: int) -> int:
+	var pixel := _cache.get_pixel(x,y)
+	return pixel.r8 | (pixel.b8 << 8) if _channels == 4 else pixel.r8
+
+
 func _materials(position: Vector2, requested: Array) -> Dictionary:
 	var reason := _freshness_reason()
 	var result := {"available":reason.is_empty(), "reason":reason,
@@ -369,7 +374,7 @@ func _materials(position: Vector2, requested: Array) -> Dictionary:
 				if distance_squared <= radius * radius: coverage[radius] += 1
 			# Exact 8-bit ID decoding from an unfiltered CPU byte image. No palette,
 			# display framebuffer, shader colour, texture filtering or renderer API.
-			var material_id := roundi(_cache.get_pixel(x, y).r * 255.0)
+			var material_id := _material_at(x,y)
 			var key := str(material_id)
 			if not result.targets.has(key): continue
 			var target: Dictionary = result.targets[key]
@@ -451,7 +456,7 @@ static func _finite_number(value: Variant) -> bool:
 
 static func _valid_material_id(value: Variant) -> bool:
 	# Accepted native material.hpp is the same closed catalogue as the profile
-	# validator: IDs1..131, reserved10 excluded; Empty0 is not an attraction.
+	# validator: reserved ID 10 excluded; Empty0 is not an attraction.
 	return _finite_number(value) and float(value) == floorf(float(value)) \
 		and float(value) >= 1.0 and float(value) <= MAX_CATALOGUE_MATERIAL_ID and int(value) != 10
 
@@ -631,8 +636,8 @@ func _adaptive_sample(cell: Vector2i, position: Vector2, maximum: float, result:
 	if int(result.sample_count) >= MAX_ADAPTIVE_SAMPLES:
 		result.budget_exhausted = true
 		return -1
-	# Byte-valued CPU L8/RG8 storage; this is not a displayed colour.
-	var material_id := roundi(_cache.get_pixel(cell.x,cell.y).r * 255.0)
+	# Byte-valued CPU L8/RG8/RGBA8 storage; this is not a displayed colour.
+	var material_id := _material_at(cell.x,cell.y)
 	visited[offset] = material_id
 	result.sample_count += 1
 	for radius: float in coverage:

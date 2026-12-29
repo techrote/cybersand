@@ -6,10 +6,18 @@ status: Current
 scope: Current resource owners, mutation windows, publication retirement and allocation limits; proposed resources are explicitly separated
 keywords: [ownership, lifetime, chunks, immutable lease, render handoff, body mask, queue]
 related-documents: [simulation-tick-and-threading.md, rendering-and-gameplay-bridges.md, ../reference/interfaces-and-message-contracts.md, ../reference/invariants.md]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-29
 ---
 
 # Data ownership and lifetimes
+
+The experimental desktop [Workbench turn and recovery contract](workbench-interoperability.md#accepted-turns-and-recovery)
+distinguishes completed native and physical work from accepted publication.
+A Structures lease joins the worker. Its final actor acknowledgement runs
+synchronously on Main, after native reads and before either mailbox. The
+acceptor is never retained. A refused turn cannot be retried against the
+same material instance. Replacing the owner retires its graph and input.
+
 
 Bounded [PAINT capture](../systems/paint-editor-bounded-shapes.md#ownership-and-native-execution)
 remains on the existing exclusive native World owner. Its native slice API copies
@@ -307,10 +315,16 @@ even after the exchange facade or C exchange handle is destroyed. A lease does
 not extend the lifetime of mutable World storage because its bytes are copies.
 
 **Current desktop handoff:** the worker owns dynamic pending patch arrays.
-`_refresh_published_render_payload` deep-copies a changed pending generation
-once, then shares that frozen generation through `CyberSimulationSnapshot`.
-The GDScript type is writable; immutability is enforced by publication
-convention and copied backing arrays, not the language type system.
+The first detached native delta already starts at offset zero. A second
+packet before acknowledgement builds private buffers and rebases only its
+own offsets. `_refresh_published_render_payload` creates separate packed
+array handles once per generation. A patch reader write cannot change the
+pending rectangles or bytes. Consumers of `CyberSimulationSnapshot` must
+still treat all shared public values as immutable, including the full cells
+plane. Acknowledgement retires the pending references. Retained generations
+and their interpretation remain valid. The focused Vulkan
+[history test](../../godot/tests/test_material_deadline_main_history.gd)
+covers held packets, a simulated stray patch write and acknowledgement.
 
 `take_latest_snapshot` does not retire render data. Main-thread consumption
 validates the whole payload, patches the CPU image and updates the texture

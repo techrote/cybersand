@@ -63,8 +63,8 @@ func run() -> void:
 	expect(desktop.actor_prototypes_allowed(), "sandbox physical selector available")
 	expect(Catalog.SET_IDS[-1] == &"set4LY" and Catalog.rigs_in_set(&"set4LY") == Flight.IDS,
 		"4LY family appended after the original set indices")
-	expect(Catalog.RIG_IDS.size() == 46
-		and Catalog.rigs_in_set(&"setP") == [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"],
+	expect(Catalog.RIG_IDS.size() == 47
+		and Catalog.rigs_in_set(&"setP") == [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"],
 		"original physical actor IDs and SetP remain intact")
 	for model: StringName in Flight.IDS:
 		panel.configure_selection(StringName("rapier/" + str(model)), &"human", false)

@@ -12,6 +12,7 @@
     "research/pixelflyers/post976-recovery-intake.md",
     "operations/m5-tower-continuation-006.md",
     "operations/objectshard-sleep-load-001.md",
+    "operations/objectshard-p1-contact-trials.md",
     "operations/objectshard-lever-holds-001.md",
     "operations/objectshard-split-rounding-001.md",
     "operations/wave-discharge-005.md",
@@ -149,6 +150,7 @@
     "architecture/inertial-cellular-v1.md",
     "architecture/simulation-tick-and-threading.md",
     "architecture/shared-workbench-authoring-data.md",
+    "architecture/workbench-interoperability.md",
     "decisions/ADR-001-native-simulation-core.md",
     "decisions/ADR-002-double-buffered-tile-jobs.md",
     "decisions/ADR-003-godot-bridge-and-immutable-snapshots.md",
@@ -269,7 +271,27 @@
     "systems/material-audition.md",
     "systems/material-audition-consumers.md",
     "operations/material-liveness-investigation.md",
+    "operations/reaction-atlas.md",
+    "operations/material-mechanism-authoring.md",
+    "operations/material-tuning-backlog.md",
+    "operations/material-district.md",
+    "operations/materials-reactions-light.md",
+    "operations/destruction-at-scale.md",
+    "operations/reaction-quality.md",
+    "operations/full-material-pass.md",
+    "architecture/machine-art-and-light.md",
+    "operations/visual-overhaul.md",
+    "operations/collapse-theatre.md",
+    "operations/breakable-worlds.md",
+    "operations/handoff-2026-12-26.md",
+    "architecture/objectshard-under-collapse.md",
+    "architecture/quick-liquids.md",
+    "reference/machine-roster-status.md",
+    "architecture/material-light-and-texture.md",
     "systems/architectural-generator.md",
+    "systems/gen-places.md",
+    "systems/gen-places-modules.md",
+    "operations/gen-places-workbench-handover.md",
     "operations/architectural-generator-playtest.md",
     "decisions/2026-11-14-owner-authoring-intent.md",
     "systems/workbench-actor-composition.md",
@@ -313,6 +335,7 @@
   "navigation": [
     "README.md",
     "reference/retrieval-index.md",
+    "operations/demolition-shift.md",
     "operations/owner-playthrough-m5.md",
     "operations/owner-playthrough-refinement-001.md",
     "operations/pixelboats-owner-playthrough-refinement-001.md",
@@ -324,6 +347,10 @@
     "../.github/pull_request_template.md"
   ],
   "excluded": [
+    {
+      "path": "operations/wave-hybrid-anti-spike-trial.md",
+      "reason": "Opt-in Workbench trial with exploratory flooded-canvas evidence; use the Wave Flow and DISCHARGE-005 guides for canonical behavior."
+    },
     {
       "path": "research/pixelflyers/evidence/post976-local-b/README.md",
       "reason": "Dated local diagnostic GCC14 native and pinned-Godot component/compatibility evidence. Retrieve through the post-976 recovery contract; not hosted, graphical, owner-hardware or merge acceptance."

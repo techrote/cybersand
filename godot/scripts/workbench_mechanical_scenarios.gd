@@ -11,12 +11,29 @@ const SCENES: Array[Dictionary] = [
 	{"id":"mixed-large","label":"Mixed material world · 1024 × 1024","help":"Twelve timber pieces, finite botanical beds, Sand, Water and separated Lava share the largest admitted full-world material region. Native ticks, mechanical segments and rendered frames are distinct rates.","extent":Vector2i(1024,1024)}
 ]
 
+# Keep the original actor-free gallery as isolated controls.
+const TRANSFER := {"id":"transfer-quay","label":"Transfer Quay · vehicles",
+	"help":"Select Share actor space and Enable while paused. A timber bundle falls onto the Scout. Use Actors to pilot Scout, Wisp or Inlet Runner. Restore start to end Structures."}
+
+static func transfer_quay(policy: PackedInt32Array) -> Dictionary:
+	var data := preload("res://scripts/pixelboats_scenes.gd").create("inlet",policy)
+	data.pixelboats = preload("res://scripts/pixelboats_config.gd").with_sea(data.pixelboats,"harbour")
+	data.pixelboats.enabled = false
+	_box(data.edits,340,228,428,9,Setup.WALL)
+	_box(data.edits,462,92,4,2,Setup.WOOD)
+	data.actors.append(Setup.instance("pixeltank_scout",2,Vector2(464,192)))
+	data.actors.append(Setup.instance("pxf_wisp",3,Vector2(634,78)))
+	data.next_id = 4
+	data.selected = 2
+	return data
+
 static func definition(id: String) -> Dictionary:
 	for row: Dictionary in SCENES:
 		if row.id == id: return row.duplicate(true)
 	return {}
 
 static func create(id: String, policy: PackedInt32Array) -> Dictionary:
+	if id == TRANSFER.id: return transfer_quay(policy)
 	var row: Dictionary = definition(id)
 	if row.is_empty(): return {}
 	var size: Vector2i = row.extent

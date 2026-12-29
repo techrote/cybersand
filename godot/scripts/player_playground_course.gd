@@ -8,22 +8,23 @@ const FLOOR_Y: int = 352
 # The five physical rigs can be selected on the existing async desktop host.
 # Native Sand/Water swarms deliberately remain in the dedicated experiment.
 const MECHANICAL_PRESETS: Array[StringName] = [&"stuntbuggy", &"trialsbike",
-	&"acrobat", &"arcadelander", &"jetbarrel"]
+	&"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"]
 const MECHANICAL_START_X: float = 178.0
 const FLIGHT_START_Y: float = 304.0
 const PRESETS: Array[StringName] = [&"stuntbuggy", &"trialsbike", &"acrobat",
-	&"arcadelander", &"dryswarm", &"liquidswarm", &"jetbarrel"]
+	&"arcadelander", &"dryswarm", &"liquidswarm", &"jetbarrel", &"gyrocube"]
 const NAMES: Array[String] = ["Loose Cannon", "Trials Rat", "Afterimage",
-	"Vector Rush", "Dust Devil", "Undertow", "Barrel Rocket"]
+	"Vector Rush", "Dust Devil", "Undertow", "Barrel Rocket", "Gyrocube"]
 const COLORS: Array[Color] = [Color("ffb45b"), Color("ff6978"), Color("ca91ff"),
-	Color("7be5ff"), Color("efc567"), Color("65b6ff"), Color("a9ed80")]
+	Color("7be5ff"), Color("efc567"), Color("65b6ff"), Color("a9ed80"), Color("8fe0c8")]
 const TAGLINES: Array[String] = ["A loose-jointed stunt buggy with an unruly passenger.",
 	"Throttle, lean, preload. Make the landing your own.",
 	"Build speed. Slide, roll, launch, cancel, and glide.",
 	"Fast body-axis thrust with responsive rotation and damping.",
 	"Fly a cloud of real Sand. Scatter it, then gather it again.",
 	"Guide real Water through gaps as a cohesive flowing blob.",
-	"A jetpack on a barrel. Plenty of torque. Questionable judgement."]
+	"A jetpack on a barrel. Plenty of torque. Questionable judgement.",
+	"A flywheel in a box. Wind it up, let it go, walk up the wall."]
 
 
 static func is_swarm(id: StringName) -> bool:

@@ -32,9 +32,30 @@ ABSORPTION_SHARED_FRAGMENT_SHA256 = {
     SHARED_PRELUDE: "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
     SHARED_PAIR: "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
 }
+# MATERIAL-EXPANSION-23: a solid that runs only to offer Water leaves that Water's mass
+# alone. The replacement block gained one condition for it (WETTING_APPLICATION below).
+EXPANSION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "9b1b895f9461423341d7191a3a106cb96b45647b126f5668885e26adc080eb39",
+    SHARED_PAIR: "0e351adb636cc4b16870b67ea9f15170ea6354bc9287cbf4471c8c4e4643dd35",
+}
+# MATERIAL-WORKSHOP-27 widens the transport lookup and both reactive
+# solid indexes. Admit this complete pair with its own exact replacement.
+WORKSHOP_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "2105edd9002d783ed1fcfdea05362c72d41f18e29d0e3549a8018280f0a70e62",
+    SHARED_PAIR: "6d4939e80348ec2a9fd1a40149e4434a85c3fb53deb67c4b5a9f63a9d04ad678",
+}
+# REACTION-STOCK-28: Steam gives back the Water it was boiled from, so an endpoint's mass and
+# Steam charge are worked out before the replacement block. The external endpoints read the same values.
+REACTION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "2105edd9002d783ed1fcfdea05362c72d41f18e29d0e3549a8018280f0a70e62",
+    SHARED_PAIR: "163aa09ce8604fabfb4097e2f4f94f116a8680aab254ebd2838d76052d2c40aa",
+}
 REVIEWED_SHARED_FRAGMENT_PAIRS = (
     SHARED_FRAGMENT_SHA256,
     ABSORPTION_SHARED_FRAGMENT_SHA256,
+    EXPANSION_SHARED_FRAGMENT_SHA256,
+    WORKSHOP_SHARED_FRAGMENT_SHA256,
+    REACTION_SHARED_FRAGMENT_SHA256,
 )
 _SHARED_CALLERS = (
     '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
@@ -182,6 +203,19 @@ LEGACY_APPLICATION = """            const auto& source_definition =
             record_quantity_pair_event(reaction->rule_index, effects);
             return changed;"""
 
+WETTING_APPLICATION = LEGACY_APPLICATION.replace(
+    "            bool changed = write_cell(\n",
+    """            // Bulk Water that only wets a solid keeps the mass it already holds. It is
+            // then neither a product nor a quantity event, so the ledger still closes.
+            const bool only_wets = kWaterReactiveSolid[static_cast<std::uint8_t>(material)] &&
+                                   reaction->target_product == Material::Water;
+            bool changed = only_wets ? false : write_cell(
+""").replace("            record_quantity_pair_event(", "            if (!only_wets) record_quantity_pair_event(")
+
+WORKSHOP_WETTING_APPLICATION = WETTING_APPLICATION.replace(
+    "kWaterReactiveSolid[static_cast<std::uint8_t>(material)]",
+    "kWaterReactiveSolid[static_cast<std::uint16_t>(material)]")
+
 EXTENDED_APPLICATION = """            // EXTERNAL MATERIALS LAB ONLY: admitted non-Water effects-v2.
             if (material_lab_effects::is_extended(reaction->rule_index)) {
                 using material_lab_effects::Kind;
@@ -233,6 +267,28 @@ EXTENDED_APPLICATION = """            // EXTERNAL MATERIALS LAB ONLY: admitted n
                 return changed;
             }
 """
+
+REACTION_APPLICATION = WORKSHOP_WETTING_APPLICATION[WORKSHOP_WETTING_APPLICATION.index(
+    "            const auto source_state_a ="):]
+for _endpoint in ("source", "target"):
+    REACTION_APPLICATION = REACTION_APPLICATION.replace(
+        f"const auto {_endpoint}_state_a = reaction->{_endpoint}_product == Material::Water\n"
+        "                ? config_.water_experiment_policy.maximum()",
+        f"const auto {_endpoint}_state_a = reaction->{_endpoint}_product == Material::Water\n"
+        f"                ? {_endpoint}_water").replace(
+        f"{_endpoint}_definition.initial_state_b, ", f"{_endpoint}_state_b, ").replace(
+        f"{_endpoint}_definition.initial_state_b,\n", f"{_endpoint}_state_b,\n")
+
+# Replaced endpoints keep the ordinary rule's Water mass and Steam charge. Retained and
+# set endpoints are unchanged.
+REACTION_EXTENDED_APPLICATION = EXTENDED_APPLICATION.replace(
+    "                    const auto initial_a = product == Material::Water\n"
+    "                        ? config_.water_experiment_policy.maximum()\n",
+    "                    const bool at_source = px == x && py == y;\n"
+    "                    const auto initial_a = product == Material::Water\n"
+    "                        ? (at_source ? source_water : target_water)\n").replace(
+    "write_cell(px, py, product, initial_a, definition.initial_state_b,",
+    "write_cell(px, py, product, initial_a, at_source ? source_state_b : target_state_b,")
 
 
 def stage_world(source_text: str) -> str:
@@ -295,13 +351,20 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
             "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or
             any(world.count(caller) != 1 for caller in _SHARED_CALLERS)):
         fail(WORLD_SOURCE)
+    extended = EXTENDED_APPLICATION
+    if observed == REACTION_SHARED_FRAGMENT_SHA256:
+        application, extended = REACTION_APPLICATION, REACTION_EXTENDED_APPLICATION
+    elif observed == WORKSHOP_SHARED_FRAGMENT_SHA256:
+        application = WORKSHOP_WETTING_APPLICATION
+    else:
+        application = WETTING_APPLICATION if observed == EXPANSION_SHARED_FRAGMENT_SHA256 else LEGACY_APPLICATION
     prelude, _ = fragments[SHARED_PRELUDE]
     pair, pair_newline = fragments[SHARED_PAIR]
     if (prelude.count('#include "world_pair_reaction.inc"') != 1 or
-            pair.count(LEGACY_APPLICATION) != 1):
+            pair.count(application) != 1):
         fail(SHARED_PAIR)
     world = world.replace(include, include + '\n#include "' + HEADER_NAME + '"', 1)
-    pair = pair.replace(LEGACY_APPLICATION, EXTENDED_APPLICATION + LEGACY_APPLICATION, 1)
+    pair = pair.replace(application, extended + application, 1)
     return {
         WORLD_SOURCE: world.replace("\n", world_newline).encode("utf-8"),
         SHARED_PAIR: pair.replace("\n", pair_newline).encode("utf-8"),

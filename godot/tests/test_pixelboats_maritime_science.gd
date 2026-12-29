@@ -5,6 +5,8 @@ extends "res://tests/test_pixelboats_maritime_hydrodynamics.gd"
 # The timestep comparison checks the force adapter at fixed Water observations;
 # it does not imply equivalence of cellular trajectories at different tick rates.
 const Maritime = preload("res://scripts/pixelboat_maritime_profile.gd")
+const CasePart = preload("res://tests/support/case_part.gd")
+var vessels: Array=CasePart.of(Boat.IDS)
 var initial_solid_ballast: float=0.0
 var initial_trim: float=0.0
 # Fixed before this population, from the retained 15,600-step CP08 diagnostic.
@@ -61,7 +63,7 @@ func hull_response(vessel: StringName, depth: float, speed: float = 0.0, angle: 
 
 func force_population() -> void:
 	metrics.force_population=[]
-	for vessel: StringName in Boat.IDS:
+	for vessel: StringName in vessels:
 		var definition: Dictionary=Boat.definition(vessel)
 		var hull: Dictionary=definition.parts[0]
 		var area: float=0.0
@@ -145,7 +147,7 @@ func vessel_population() -> void:
 	host=Node2D.new()
 	root.add_child(host)
 	metrics.vessel_population=[]
-	for vessel: StringName in Boat.IDS:
+	for vessel: StringName in vessels:
 		selected_vessel=vessel
 		initial_solid_ballast=0.0
 		initial_trim=0.0
@@ -259,8 +261,8 @@ func sustained_loading_arm(load: float) -> Dictionary:
 func sustained_loading_population() -> void:
 	metrics.loading_protocol={"version":2,"steps":LOADING_ARM_STEPS,"seconds":60.0,"window_steps":LOADING_WINDOW_STEPS,
 		"threshold_cells":0.15,"selection":"all 3600 observations in both matched fresh Worlds; no favorable window selection"}
-	for vessel_index: int in range(Boat.IDS.size()):
-		var vessel: StringName=Boat.IDS[vessel_index]
+	for vessel_index: int in range(vessels.size()):
+		var vessel: StringName=vessels[vessel_index]
 		selected_vessel=vessel
 		var dry: Dictionary=sustained_loading_arm(0.0)
 		if dry.is_empty(): return
@@ -290,9 +292,11 @@ func run() -> void:
 	checked=Contract.validate(Contract.parse(FileAccess.get_file_as_string("res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json")).definition)
 	bridge=ClassDB.instantiate(&"CyberDemoBridge")
 	maritime_extent=Vector2i(768,256)
+	if not check(not vessels.is_empty(),"selected part contains authored vessels"):
+		quit(1); return
 	force_population()
 	if failures==0: vessel_population()
-	if metrics.get("vessel_population",[]).size()==Boat.IDS.size(): sustained_loading_population()
+	if metrics.get("vessel_population",[]).size()==vessels.size(): sustained_loading_population()
 	if session!=null:
 		session.close()
 		session.free()

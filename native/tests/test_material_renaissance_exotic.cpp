@@ -56,7 +56,7 @@ std::uint64_t budget(const World& world, Material material, RectI64 region) {
 void descriptor_boundaries() {
     static_assert(static_cast<unsigned>(Material::FuelGas) == 132U);
     static_assert(static_cast<unsigned>(Material::GreyGoo) == 149U);
-    static_assert(sizeof(Material) == 1U);
+    static_assert(sizeof(Material) == 2U);
     require(!valid_material(10), "historical invalid slot became paintable");
     require(static_cast<unsigned>(Material::HeatShieldTile) == 131U, "old tail moved");
     for (unsigned id = 132; id <= 149; ++id) {
@@ -181,7 +181,9 @@ void repair_and_morphology_require_resources() {
         step(fed, 8);
         require(fed.stored_material(10, 10) == (gel == Material::MorphGel ? Material::Branchite : Material::ScarTissue),
                 "supported gel did not transform");
-        require(population(fed, Material::NanoFeed) == 0U && population(fed, Material::NanoWaste) == 1U,
+        // Repair Gel builds its feed into the scar; Morph Gel still leaves waste.
+        require(population(fed, Material::NanoFeed) == 0U &&
+                    population(fed, Material::NanoWaste) == (gel == Material::MorphGel ? 1U : 0U),
                 "gel conversion did not pay feed cost");
         World starved;
         pair_vessel(starved, gel, Material::Wall);
@@ -272,7 +274,7 @@ void travelling_lifetimes_and_closed_signal_loop() {
         require(expired.set_cell_state(10, 10, material, 0, 0), "zero-budget fixture refused");
         step(expired, 1);
         require(population(expired, material) == 0U, "zero-budget cell retained a travelling grace period");
-        const int period = material == Material::GreyGoo ? 2 : material == Material::Resin ? 4 : 8;
+        const int period = material == Material::GreyGoo ? 6 : material == Material::Resin ? 4 : 8;
         for (int x = 10; x < 14; ++x) {
             World deadline;
             pair_vessel(deadline, material, Material::Lava, x, 10);

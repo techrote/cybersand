@@ -1,5 +1,43 @@
 # CyberSand repository guide for coding agents
 
+## Permanent product contract — one editable pixel world
+
+PixelBoats, PixelTanks, PixelFlyers and ObjectShard are **feature categories
+inside CyberSand**. Every category must be continuously integrated, mutually
+interoperable and authorable together in the ordinary Shared Workbench.
+The native pixel engine is the point of the project. Apply this rule from the
+first prototype through every playable delivery, including creative showcases.
+
+- Build scenarios as editable starts in the shared session. Use its native
+  World, actual materials, reactions, Water, palette and shaders, shared actor
+  identities, Rapier ownership, input, camera, editing and persistence.
+- A shortcut, challenge or cinematic view may change framing and objectives.
+  Keep access to Workbench and the same live world. Never substitute a separate
+  game, scripted ocean, decorative material simulation or private physics loop.
+  Auxiliary effects and explicit approximations must respect shared authority.
+- Keep every user-facing feature and parameter discoverable in Workbench.
+  Group advanced controls compactly, expose applied state, and give users an
+  explicit way to switch, hide or disable each view or optional feature.
+  No category may take over editing, input, the camera or the UI simply
+  because an actor is present. Test focus, gesture isolation and layout recovery.
+- Workbench is the map authoring interface. Keep STRATA layers, materials,
+  actors, art batches and agent tools coherent. Surface the edit target,
+  protected areas and partial results. Never silently flatten, overwrite
+  authored work, grant an agent broader access or treat a preview as applied.
+- Preserve existing work on placement, control handoff, edits and refusal.
+  Make replacement explicit. Verify authored save and reopen at the supported
+  boundary. Keep a clear distinction between authored starts and live state.
+- Exercise the changed feature beside other categories in Workbench. Show real
+  interactions, ownership, controls, editing, rendering, persistence and paced
+  60 Hz evidence where relevant. Isolated diagnostics cannot qualify gameplay.
+  Record any missing combination as an open integration gap. Preserve guards
+  and pursue the shared implementation instead of branching around a refusal.
+
+Read [Workbench interoperability](docs/architecture/workbench-interoperability.md)
+before feature work. Existing specialist labs remain useful as test fixtures.
+Their limitations do not change the product requirement.
+
+
 ## Post-#976 starting point
 
 The cumulative development baseline merged on 13 December 2026. Its merge commit

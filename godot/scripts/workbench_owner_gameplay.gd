@@ -170,7 +170,7 @@ func presentation(host: Node, frame: Dictionary, boundary: String) -> void:
 	var contact_budget: Dictionary = frame.get("contact_budget",{})
 	for slot in range(mini(members.size(),BODY_LIMIT)):
 		var member: Dictionary = members[slot]
-		var pose: Variant = frame.poses.get(slot)
+		var pose: Variant = frame.get("interpolated_poses",frame.poses).get(slot)
 		var selected := pose is Transform2D
 		var observed: Dictionary = frame.selected_observations.get(slot,{})
 		var part_status := 1 if drawn.has(slot) else (0 if scanned == parts.size() else -1)

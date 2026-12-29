@@ -9,7 +9,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BRANCH = "integration/cumulative-production-admission-recovery-002"
+BRANCH = "claude/full-material-authoring-renderer"
 WORKFLOW = ".github/workflows/cumulative-recovery-reciprocal.yml"
 QUALIFICATION = "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002-RECIPROCAL-COHERENCE"
 EXTRA_INPUTS = (

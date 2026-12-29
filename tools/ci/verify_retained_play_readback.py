@@ -8,6 +8,7 @@ across source lookups, a fresh correctness-reader process and final sealing.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import math
@@ -144,6 +145,13 @@ def check_original_command(command: object, contract: runner.ReadbackContract,
     require(len(roots) == 1, "Retained PLAY verifier command mixes artifact roots")
 
 
+def run_all(readbacks: list) -> None:
+    """Each readback is one independent process; run them side by side and raise the first failure."""
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for future in [pool.submit(readback) for readback in readbacks]:
+            future.result()
+
+
 def verify(case: runner.Case, row: dict, directory: Path, source: str,
            platform: str = "Linux", *, output_dir: Path | None = None) -> dict:
     """Return a sealed independent proof; raise on missing or invalid originals.
@@ -215,7 +223,8 @@ def verify(case: runner.Case, row: dict, directory: Path, source: str,
                 and readback.get("verifier_log_sha256") == seals["verifier_log"],
                 "Retained PLAY original artifact digest mismatch")
         process = json.loads(paths["process"].read_text(encoding="utf-8"))
-        require(same_json(process, {key: value for key, value in row.items() if key != "independent_evidence"}),
+        require(same_json(process, {key: value for key, value in row.items()
+                                    if key != "independent_evidence" and key not in runner.SCHEDULING_KEYS}),
                 "Retained PLAY engine receipt differs from its case row")
         if contract.embedded_marker:
             marker = contract.embedded_marker.encode("utf-8")

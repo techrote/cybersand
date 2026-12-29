@@ -1,0 +1,3694 @@
+{
+"grid": "Life",
+"sha256": "b72b5fb3e0083a9be70943c3ebdafd47679dc1e3dd45fa9126152c359c02d602",
+"width": 1344,
+"height": 704,
+"ticks": 2200,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 7.19,
+"pockets": {
+"L01A": {
+"role": "working",
+"caption": "OPEN AIR",
+"exp": "L01",
+"start": {
+"sand": 576,
+"plant": 1
+},
+"end": {
+"sand": 576,
+"plant": 23
+},
+"first": 4,
+"last": 16,
+"verdict": "stuck halfway",
+"why": "growth stopped with 10 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"plant": 23
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"plant": 23
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"plant": 23
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"plant": 10
+}
+},
+"L01B": {
+"role": "control",
+"caption": "NO ROOM",
+"exp": "L01",
+"start": {
+"sand": 576,
+"plant": 1,
+"glass": 14
+},
+"end": {
+"sand": 576,
+"plant": 1,
+"glass": 14
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"plant": 1,
+"glass": 14
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"plant": 1,
+"glass": 14
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"plant": 1,
+"glass": 14
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"plant": 32
+}
+},
+"L01C": {
+"role": "variant",
+"caption": "IN WATER 3",
+"exp": "L01",
+"start": {
+"sand": 576,
+"water": 2159,
+"plant": 1
+},
+"end": {
+"sand": 576,
+"water": 2135,
+"plant": 25
+},
+"first": 4,
+"last": 20,
+"verdict": "stuck halfway",
+"why": "growth stopped with 8 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"water": 2147,
+"plant": 25
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"water": 2140,
+"plant": 25
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"water": 2140,
+"plant": 25
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"plant": 8
+}
+},
+"L01D": {
+"role": "variant",
+"caption": "CUT OFF BY FIRE",
+"exp": "L01",
+"start": {
+"sand": 576,
+"fire": 4,
+"plant": 1
+},
+"end": {
+"sand": 576,
+"smoke": 8,
+"plant": 21
+},
+"first": 4,
+"last": 576,
+"verdict": "stuck halfway",
+"why": "growth stopped with 8 energy unspent",
+"new": {
+"smoke": {
+"first": 60,
+"peak": 20,
+"peak_tick": 576
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"smoke": 2,
+"fire": 6,
+"plant": 22
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"smoke": 8,
+"fire": 4,
+"plant": 22
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"smoke": 20,
+"plant": 21
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"plant": 8
+}
+},
+"L02A": {
+"role": "working",
+"caption": "ON WOOD 7",
+"exp": "L02",
+"start": {
+"wood": 576,
+"fungus": 1
+},
+"end": {
+"wood": 565,
+"fungus": 29
+},
+"first": 4,
+"last": 20,
+"verdict": "stuck halfway",
+"why": "growth stopped with 4 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 565,
+"fungus": 29
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 565,
+"fungus": 29
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 565,
+"fungus": 29
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fungus": 4
+}
+},
+"L02B": {
+"role": "control",
+"caption": "NO ROOM",
+"exp": "L02",
+"start": {
+"fungus": 1,
+"glass": 14,
+"red-brick": 576
+},
+"end": {
+"fungus": 1,
+"glass": 14,
+"red-brick": 576
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"fungus": 1,
+"glass": 14,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"fungus": 1,
+"glass": 14,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"fungus": 1,
+"glass": 14,
+"red-brick": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fungus": 32
+}
+},
+"L02C": {
+"role": "variant",
+"caption": "ON RED-BRICK 43",
+"exp": "L02",
+"start": {
+"fungus": 1,
+"red-brick": 576
+},
+"end": {
+"fungus": 24,
+"red-brick": 576
+},
+"first": 4,
+"last": 20,
+"verdict": "stuck halfway",
+"why": "growth stopped with 9 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"fungus": 24,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"fungus": 24,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"fungus": 24,
+"red-brick": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fungus": 9
+}
+},
+"L02D": {
+"role": "variant",
+"caption": "MET BY PLANT 11",
+"exp": "L02",
+"start": {
+"wood": 576,
+"plant": 2,
+"fungus": 2
+},
+"end": {
+"wood": 556,
+"plant": 40,
+"fungus": 36
+},
+"first": 4,
+"last": 20,
+"verdict": "stuck halfway",
+"why": "growth stopped with 40 energy unspent",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 556,
+"plant": 40,
+"fungus": 36
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 556,
+"plant": 40,
+"fungus": 36
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 556,
+"plant": 40,
+"fungus": 36
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"fungus": 14,
+"plant": 26
+}
+},
+"L03A": {
+"role": "working",
+"caption": "ON SAND 2",
+"exp": "L03",
+"start": {
+"sand": 576,
+"seed": 8
+},
+"end": {
+"sand": 576,
+"plant": 130
+},
+"first": 8,
+"last": 56,
+"verdict": "ran until depleted",
+"why": "used up: seed",
+"new": {
+"plant": {
+"first": 8,
+"peak": 130,
+"peak_tick": 56
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"plant": 130
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"plant": 130
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"plant": 130
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"plant": 46
+}
+},
+"L03B": {
+"role": "control",
+"caption": "ON RED-BRICK 43",
+"exp": "L03",
+"start": {
+"seed": 8,
+"red-brick": 576
+},
+"end": {
+"seed": 8,
+"red-brick": 576
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"seed": 8,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"seed": 8,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"seed": 8,
+"red-brick": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L03C": {
+"role": "variant",
+"caption": "ON PACKED-EARTH 56",
+"exp": "L03",
+"start": {
+"seed": 8,
+"packed-earth": 576
+},
+"end": {
+"seed": 8,
+"packed-earth": 576
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"seed": 8,
+"packed-earth": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"seed": 8,
+"packed-earth": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"seed": 8,
+"packed-earth": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L03D": {
+"role": "variant",
+"caption": "FIRE FIRST",
+"exp": "L03",
+"start": {
+"sand": 576,
+"fire": 360,
+"seed": 8
+},
+"end": {
+"sand": 576,
+"smoke": 3
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, seed",
+"new": {
+"smoke": {
+"first": 28,
+"peak": 368,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"smoke": 8,
+"fire": 360
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"smoke": 8,
+"fire": 360
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"smoke": 368
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L04A": {
+"role": "working",
+"caption": "INTO WOOD 7",
+"exp": "L04",
+"start": {
+"wood": 120,
+"mite": 2,
+"red-brick": 576
+},
+"end": {
+"wood": 80,
+"mite": 2,
+"red-brick": 576
+},
+"first": 24,
+"last": 116,
+"verdict": "stuck halfway",
+"why": "left: wood, mite, red-brick",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 91,
+"mite": 2,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 80,
+"mite": 2,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 80,
+"mite": 2,
+"red-brick": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L04B": {
+"role": "control",
+"caption": "INTO RED-BRICK 43",
+"exp": "L04",
+"start": {
+"mite": 2,
+"red-brick": 696
+},
+"end": {
+"mite": 2,
+"red-brick": 696
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"mite": 2,
+"red-brick": 696
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"mite": 2,
+"red-brick": 696
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"mite": 2,
+"red-brick": 696
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L04C": {
+"role": "variant",
+"caption": "WATER ACROSS PATH",
+"exp": "L04",
+"start": {
+"water": 18,
+"wood": 120,
+"mite": 2,
+"red-brick": 558
+},
+"end": {
+"water": 18,
+"wood": 120,
+"red-brick": 558
+},
+"first": 12,
+"last": 16,
+"verdict": "ran until depleted",
+"why": "used up: mite",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"water": 18,
+"wood": 120,
+"red-brick": 558
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"water": 18,
+"wood": 120,
+"red-brick": 558
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"water": 18,
+"wood": 120,
+"red-brick": 558
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L04D": {
+"role": "variant",
+"caption": "CROWD OF 25",
+"exp": "L04",
+"start": {
+"wood": 120,
+"mite": 25,
+"red-brick": 576
+},
+"end": {
+"wood": 77,
+"mite": 11,
+"red-brick": 576
+},
+"first": 4,
+"last": 1336,
+"verdict": "stuck halfway",
+"why": "left: wood, mite, red-brick",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 92,
+"mite": 11,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 80,
+"mite": 11,
+"red-brick": 576
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 79,
+"mite": 11,
+"red-brick": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L05A": {
+"role": "working",
+"caption": "OPEN AIR",
+"exp": "L05",
+"start": {
+"red-brick": 576,
+"branch-vine": 1
+},
+"end": {
+"red-brick": 576,
+"branch-vine": 97
+},
+"first": 4,
+"last": 72,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branch-vine",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L05B": {
+"role": "control",
+"caption": "NO ROOM",
+"exp": "L05",
+"start": {
+"glass": 14,
+"red-brick": 576,
+"branch-vine": 1
+},
+"end": {
+"glass": 14,
+"red-brick": 576,
+"branch-vine": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"glass": 14,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"glass": 14,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"glass": 14,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L05C": {
+"role": "variant",
+"caption": "INHIBITOR-CELL 148",
+"exp": "L05",
+"start": {
+"red-brick": 576,
+"inhibitor-cell": 1,
+"branch-vine": 1
+},
+"end": {
+"red-brick": 576,
+"inhibitor-cell": 1,
+"branch-vine": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"inhibitor-cell": 1,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"inhibitor-cell": 1,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"inhibitor-cell": 1,
+"branch-vine": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L05D": {
+"role": "variant",
+"caption": "VEIN 166 REFILLS",
+"exp": "L05",
+"start": {
+"red-brick": 576,
+"nano-feed": 6,
+"branch-vine": 1,
+"nutrient-vein": 26
+},
+"end": {
+"red-brick": 576,
+"nano-feed": 3,
+"nano-waste": 3,
+"branch-vine": 155,
+"nutrient-vein": 26
+},
+"first": 4,
+"last": 224,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branch-vine",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 3,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"nano-feed": 3,
+"nano-waste": 3,
+"branch-vine": 101,
+"nutrient-vein": 26
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"nano-feed": 3,
+"nano-waste": 3,
+"branch-vine": 155,
+"nutrient-vein": 26
+},
+"lit": {
+"nutrient-vein": 1
+}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-feed": 3,
+"nano-waste": 3,
+"branch-vine": 155,
+"nutrient-vein": 26
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"nutrient-vein": 3
+},
+"lit_end": {},
+"energy": {
+"nutrient-vein": 0,
+"branch-vine": 0
+}
+},
+"L05E": {
+"role": "variant",
+"caption": "VEIN, NO FEED",
+"exp": "L05",
+"start": {
+"red-brick": 576,
+"branch-vine": 1,
+"nutrient-vein": 26
+},
+"end": {
+"red-brick": 576,
+"branch-vine": 97,
+"nutrient-vein": 26
+},
+"first": 4,
+"last": 76,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branch-vine",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97,
+"nutrient-vein": 26
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97,
+"nutrient-vein": 26
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"branch-vine": 97,
+"nutrient-vein": 26
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"nutrient-vein": 0,
+"branch-vine": 0
+}
+},
+"L05F": {
+"role": "variant",
+"caption": "FOAM 37 COVER GOES EARLY",
+"exp": "L05",
+"start": {
+"wall": 2448,
+"foam": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"end": {
+"wall": 2448,
+"red-brick": 576,
+"branch-vine": 67
+},
+"first": 120,
+"last": 176,
+"verdict": "completed",
+"why": "branch-vine reached 40 at tick 152; then growth energy spent: branch-vine",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 2448,
+"foam": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wall": 2448,
+"red-brick": 576,
+"branch-vine": 67
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wall": 2448,
+"red-brick": 576,
+"branch-vine": 67
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"branch-vine",
+40,
+152
+],
+"energy": {
+"branch-vine": 0
+}
+},
+"L05G": {
+"role": "variant",
+"caption": "SMOKE 4 COVER GOES LATE",
+"exp": "L05",
+"start": {
+"wall": 2448,
+"smoke": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"end": {
+"wall": 2448,
+"red-brick": 576,
+"branch-vine": 1
+},
+"first": 1008,
+"last": 2112,
+"verdict": "never started",
+"why": "branch-vine never grew; its energy ran out while it waited",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 2448,
+"smoke": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wall": 2448,
+"smoke": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wall": 2448,
+"smoke": 719,
+"red-brick": 576,
+"branch-vine": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"branch-vine",
+40,
+null
+],
+"energy": {
+"branch-vine": 0
+}
+},
+"L06A": {
+"role": "working",
+"caption": "POOL AT ITS FOOT",
+"exp": "L06",
+"start": {
+"sand": 396,
+"water": 180,
+"tide-kelp": 1
+},
+"end": {
+"sand": 396,
+"water": 181,
+"tide-kelp": 52
+},
+"first": 4,
+"last": 136,
+"verdict": "ran until depleted",
+"why": "growth energy spent: tide-kelp",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 396,
+"water": 181,
+"tide-kelp": 33
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 396,
+"water": 181,
+"tide-kelp": 52
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 396,
+"water": 181,
+"tide-kelp": 52
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L06B": {
+"role": "control",
+"caption": "DRY",
+"exp": "L06",
+"start": {
+"sand": 576,
+"tide-kelp": 1
+},
+"end": {
+"sand": 576,
+"tide-kelp": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"tide-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"tide-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"tide-kelp": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L06C": {
+"role": "variant",
+"caption": "DROWNED, NO AIR",
+"exp": "L06",
+"start": {
+"sand": 576,
+"water": 2447,
+"tide-kelp": 1
+},
+"end": {
+"sand": 576,
+"water": 2447,
+"tide-kelp": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"water": 2447,
+"tide-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"water": 2447,
+"tide-kelp": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"water": 2447,
+"tide-kelp": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L06D": {
+"role": "variant",
+"caption": "BRINE 24 AT ITS FOOT",
+"exp": "L06",
+"start": {
+"sand": 396,
+"brine": 180,
+"tide-kelp": 1
+},
+"end": {
+"sand": 396,
+"brine": 180,
+"tide-kelp": 52
+},
+"first": 4,
+"last": 132,
+"verdict": "ran until depleted",
+"why": "growth energy spent: tide-kelp",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 396,
+"brine": 180,
+"tide-kelp": 34
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 396,
+"brine": 180,
+"tide-kelp": 52
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 396,
+"brine": 180,
+"tide-kelp": 52
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L06E": {
+"role": "variant",
+"caption": "DROWNED, THEN DRAINED",
+"exp": "L06",
+"start": {
+"wall": 24,
+"sand": 424,
+"water": 24,
+"tide-kelp": 1
+},
+"end": {
+"wall": 24,
+"sand": 424,
+"water": 57,
+"tide-kelp": 52
+},
+"first": 4,
+"last": 176,
+"verdict": "ran until depleted",
+"why": "growth energy spent: tide-kelp",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 24,
+"sand": 424,
+"water": 57,
+"tide-kelp": 22
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wall": 24,
+"sand": 424,
+"water": 57,
+"tide-kelp": 52
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wall": 24,
+"sand": 424,
+"water": 57,
+"tide-kelp": 52
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L07A": {
+"role": "working",
+"caption": "ON SAND 2",
+"exp": "L07",
+"start": {
+"sand": 576,
+"shore-creeper": 1
+},
+"end": {
+"sand": 576,
+"shore-creeper": 68
+},
+"first": 4,
+"last": 168,
+"verdict": "ran until depleted",
+"why": "growth energy spent: shore-creeper",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"shore-creeper": 35
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"shore-creeper": 68
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"shore-creeper": 68
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shore-creeper": 0
+}
+},
+"L07B": {
+"role": "control",
+"caption": "IN MID AIR",
+"exp": "L07",
+"start": {
+"sand": 576,
+"shore-creeper": 1
+},
+"end": {
+"sand": 576,
+"shore-creeper": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"shore-creeper": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"shore-creeper": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"shore-creeper": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shore-creeper": 0
+}
+},
+"L07C": {
+"role": "variant",
+"caption": "STEPS",
+"exp": "L07",
+"start": {
+"sand": 576,
+"sandstone-block": 168,
+"shore-creeper": 1
+},
+"end": {
+"sand": 576,
+"sandstone-block": 168,
+"shore-creeper": 68
+},
+"first": 4,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "growth energy spent: shore-creeper",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"sandstone-block": 168,
+"shore-creeper": 31
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"sandstone-block": 168,
+"shore-creeper": 68
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"sandstone-block": 168,
+"shore-creeper": 68
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shore-creeper": 0
+}
+},
+"L07D": {
+"role": "variant",
+"caption": "POOL IN THE WAY",
+"exp": "L07",
+"start": {
+"sand": 536,
+"water": 40,
+"shore-creeper": 1
+},
+"end": {
+"sand": 536,
+"water": 40,
+"shore-creeper": 17
+},
+"first": 4,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "growth energy spent: shore-creeper",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 536,
+"water": 40,
+"shore-creeper": 17
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 536,
+"water": 40,
+"shore-creeper": 17
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 536,
+"water": 40,
+"shore-creeper": 17
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shore-creeper": 0
+}
+},
+"L08A": {
+"role": "working",
+"caption": "TRELLIS",
+"exp": "L08",
+"start": {
+"sand": 576,
+"wood": 80,
+"bloom-climber": 1
+},
+"end": {
+"sand": 576,
+"wood": 80,
+"bloom-climber": 50
+},
+"first": 4,
+"last": 128,
+"verdict": "ran until depleted",
+"why": "growth energy spent: bloom-climber",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"wood": 80,
+"bloom-climber": 34
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"wood": 80,
+"bloom-climber": 50
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"wood": 80,
+"bloom-climber": 50
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L08B": {
+"role": "control",
+"caption": "IN MID AIR",
+"exp": "L08",
+"start": {
+"sand": 576,
+"bloom-climber": 1
+},
+"end": {
+"sand": 576,
+"bloom-climber": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"bloom-climber": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"bloom-climber": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"bloom-climber": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L08C": {
+"role": "variant",
+"caption": "SHORT POST",
+"exp": "L08",
+"start": {
+"sand": 576,
+"wood": 20,
+"bloom-climber": 1
+},
+"end": {
+"sand": 576,
+"wood": 20,
+"bloom-climber": 50
+},
+"first": 4,
+"last": 120,
+"verdict": "ran until depleted",
+"why": "growth energy spent: bloom-climber",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"wood": 20,
+"bloom-climber": 38
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"wood": 20,
+"bloom-climber": 50
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"wood": 20,
+"bloom-climber": 50
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L08D": {
+"role": "variant",
+"caption": "NO POST",
+"exp": "L08",
+"start": {
+"sand": 576,
+"bloom-climber": 1
+},
+"end": {
+"sand": 576,
+"bloom-climber": 50
+},
+"first": 4,
+"last": 144,
+"verdict": "ran until depleted",
+"why": "growth energy spent: bloom-climber",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"bloom-climber": 30
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"bloom-climber": 50
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"bloom-climber": 50
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L09A": {
+"role": "working",
+"caption": "OPEN AIR",
+"exp": "L09",
+"start": {
+"sand": 576,
+"lumen-coral": 1
+},
+"end": {
+"sand": 576,
+"lumen-coral": 89
+},
+"first": 4,
+"last": 88,
+"verdict": "ran until depleted",
+"why": "growth energy spent: lumen-coral",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"lumen-coral": 88
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"lumen-coral": 89
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"lumen-coral": 89
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lumen-coral": 0
+}
+},
+"L09B": {
+"role": "control",
+"caption": "NO ROOM",
+"exp": "L09",
+"start": {
+"sand": 576,
+"glass": 14,
+"lumen-coral": 1
+},
+"end": {
+"sand": 576,
+"glass": 14,
+"lumen-coral": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"glass": 14,
+"lumen-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"glass": 14,
+"lumen-coral": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"glass": 14,
+"lumen-coral": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lumen-coral": 0
+}
+},
+"L09C": {
+"role": "variant",
+"caption": "LOW CEILING",
+"exp": "L09",
+"start": {
+"wall": 144,
+"sand": 576,
+"lumen-coral": 1
+},
+"end": {
+"wall": 144,
+"sand": 576,
+"lumen-coral": 63
+},
+"first": 4,
+"last": 80,
+"verdict": "ran until depleted",
+"why": "growth energy spent: lumen-coral",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 144,
+"sand": 576,
+"lumen-coral": 63
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wall": 144,
+"sand": 576,
+"lumen-coral": 63
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wall": 144,
+"sand": 576,
+"lumen-coral": 63
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lumen-coral": 0
+}
+},
+"L09D": {
+"role": "variant",
+"caption": "TOXIC-SLUDGE 32 ARRIVES",
+"exp": "L09",
+"start": {
+"sand": 576,
+"toxic-sludge": 120,
+"lumen-coral": 1
+},
+"end": {
+"sand": 576,
+"toxic-sludge": 120,
+"nano-waste": 7,
+"lumen-coral": 84
+},
+"first": 4,
+"last": 92,
+"verdict": "ran until depleted",
+"why": "growth energy spent: lumen-coral",
+"new": {
+"nano-waste": {
+"first": 40,
+"peak": 7,
+"peak_tick": 80
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"toxic-sludge": 120,
+"nano-waste": 7,
+"lumen-coral": 81
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"toxic-sludge": 120,
+"nano-waste": 7,
+"lumen-coral": 84
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"toxic-sludge": 120,
+"nano-waste": 7,
+"lumen-coral": 84
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lumen-coral": 0
+}
+},
+"L10A": {
+"role": "working",
+"caption": "ON PACKED-EARTH 56",
+"exp": "L10",
+"start": {
+"packed-earth": 576,
+"mycelium": 1
+},
+"end": {
+"packed-earth": 576,
+"mycelium": 60
+},
+"first": 4,
+"last": 56,
+"verdict": "ran until depleted",
+"why": "growth energy spent: mycelium",
+"new": {
+"living-spore": {
+"first": 36,
+"peak": 1,
+"peak_tick": 36
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"packed-earth": 576,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"packed-earth": 576,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"packed-earth": 576,
+"mycelium": 60
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mycelium": 0
+}
+},
+"L10B": {
+"role": "control",
+"caption": "ON RED-BRICK 43",
+"exp": "L10",
+"start": {
+"red-brick": 576,
+"mycelium": 1
+},
+"end": {
+"red-brick": 576,
+"mycelium": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "its growth energy ran out while it was blocked",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"mycelium": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"mycelium": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"mycelium": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mycelium": 0
+}
+},
+"L10C": {
+"role": "variant",
+"caption": "ON WOOD 7",
+"exp": "L10",
+"start": {
+"wood": 576,
+"mycelium": 1
+},
+"end": {
+"wood": 576,
+"mycelium": 60
+},
+"first": 4,
+"last": 64,
+"verdict": "ran until depleted",
+"why": "growth energy spent: mycelium",
+"new": {
+"living-spore": {
+"first": 32,
+"peak": 1,
+"peak_tick": 32
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 576,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 576,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 576,
+"mycelium": 60
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mycelium": 0
+}
+},
+"L10D": {
+"role": "variant",
+"caption": "EARTH RUNS OUT",
+"exp": "L10",
+"start": {
+"red-brick": 552,
+"packed-earth": 24,
+"mycelium": 1
+},
+"end": {
+"red-brick": 552,
+"packed-earth": 24,
+"mycelium": 60
+},
+"first": 4,
+"last": 60,
+"verdict": "ran until depleted",
+"why": "growth energy spent: mycelium",
+"new": {
+"living-spore": {
+"first": 32,
+"peak": 2,
+"peak_tick": 32
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 552,
+"packed-earth": 24,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 552,
+"packed-earth": 24,
+"mycelium": 60
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 552,
+"packed-earth": 24,
+"mycelium": 60
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mycelium": 0
+}
+},
+"L11A": {
+"role": "working",
+"caption": "ON SAND 2",
+"exp": "L11",
+"start": {
+"sand": 576,
+"living-spore": 8
+},
+"end": {
+"sand": 576,
+"branch-vine": 237,
+"shore-creeper": 29
+},
+"first": 4,
+"last": 68,
+"verdict": "ran until depleted",
+"why": "used up: living-spore",
+"new": {
+"branch-vine": {
+"first": 4,
+"peak": 237,
+"peak_tick": 68
+},
+"shore-creeper": {
+"first": 4,
+"peak": 29,
+"peak_tick": 32
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"branch-vine": 237,
+"shore-creeper": 29
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"branch-vine": 237,
+"shore-creeper": 29
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"branch-vine": 237,
+"shore-creeper": 29
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"shore-creeper": 0,
+"branch-vine": 0
+}
+},
+"L11B": {
+"role": "control",
+"caption": "ON RED-BRICK 43",
+"exp": "L11",
+"start": {
+"red-brick": 576,
+"living-spore": 8
+},
+"end": {
+"red-brick": 576,
+"nano-waste": 8
+},
+"first": 396,
+"last": 396,
+"verdict": "ran until depleted",
+"why": "used up: living-spore",
+"new": {
+"nano-waste": {
+"first": 396,
+"peak": 8,
+"peak_tick": 396
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"living-spore": 8
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"living-spore": 8
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-waste": 8
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L11C": {
+"role": "variant",
+"caption": "ON WOOD 7",
+"exp": "L11",
+"start": {
+"wood": 576,
+"living-spore": 8
+},
+"end": {
+"wood": 576,
+"mycelium": 127
+},
+"first": 4,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "used up: living-spore",
+"new": {
+"mycelium": {
+"first": 4,
+"peak": 127,
+"peak_tick": 52
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wood": 576,
+"mycelium": 127
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"wood": 576,
+"mycelium": 127
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"wood": 576,
+"mycelium": 127
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"mycelium": 0
+}
+},
+"L11D": {
+"role": "variant",
+"caption": "ON NANO-FEED 139",
+"exp": "L11",
+"start": {
+"nano-feed": 576,
+"living-spore": 8
+},
+"end": {
+"nano-feed": 568,
+"nano-waste": 8,
+"lumen-coral": 360
+},
+"first": 4,
+"last": 68,
+"verdict": "ran until depleted",
+"why": "used up: living-spore",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 8,
+"peak_tick": 4
+},
+"lumen-coral": {
+"first": 4,
+"peak": 360,
+"peak_tick": 68
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"nano-feed": 568,
+"nano-waste": 8,
+"lumen-coral": 360
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"nano-feed": 568,
+"nano-waste": 8,
+"lumen-coral": 360
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"nano-feed": 568,
+"nano-waste": 8,
+"lumen-coral": 360
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"lumen-coral": 0
+}
+},
+"L11E": {
+"role": "variant",
+"caption": "WATER BESIDE",
+"exp": "L11",
+"start": {
+"sand": 576,
+"water": 49,
+"living-spore": 8
+},
+"end": {
+"sand": 576,
+"water": 49,
+"tide-kelp": 384
+},
+"first": 4,
+"last": 144,
+"verdict": "ran until depleted",
+"why": "used up: living-spore",
+"new": {
+"tide-kelp": {
+"first": 4,
+"peak": 384,
+"peak_tick": 144
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"water": 49,
+"tide-kelp": 233
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"water": 49,
+"tide-kelp": 384
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"water": 49,
+"tide-kelp": 384
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"tide-kelp": 0
+}
+},
+"L12A": {
+"role": "working",
+"caption": "BRANCH-VINES",
+"exp": "L12",
+"start": {
+"sand": 576,
+"branch-vine": 8,
+"nibblebyte": 2
+},
+"end": {
+"sand": 576,
+"nano-waste": 217,
+"branch-vine": 444
+},
+"first": 4,
+"last": 1500,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte",
+"new": {
+"nano-waste": {
+"first": 12,
+"peak": 217,
+"peak_tick": 1500
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"nano-waste": 26,
+"branch-vine": 633,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"nano-waste": 85,
+"branch-vine": 574,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"nano-waste": 215,
+"branch-vine": 444,
+"nibblebyte": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L12B": {
+"role": "control",
+"caption": "WOOD POSTS",
+"exp": "L12",
+"start": {
+"sand": 576,
+"wood": 48,
+"nibblebyte": 2
+},
+"end": {
+"sand": 576,
+"wood": 48,
+"nano-waste": 2
+},
+"first": 1196,
+"last": 1416,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte",
+"new": {
+"nano-waste": {
+"first": 1196,
+"peak": 2,
+"peak_tick": 1416
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"wood": 48,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"wood": 48,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"wood": 48,
+"nibblebyte": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L12C": {
+"role": "variant",
+"caption": "LATE, 6 GRAZERS",
+"exp": "L12",
+"start": {
+"sand": 576,
+"branch-vine": 8,
+"nibblebyte": 6
+},
+"end": {
+"sand": 576,
+"nano-waste": 534,
+"branch-vine": 209
+},
+"first": 4,
+"last": 1780,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte",
+"new": {
+"nano-waste": {
+"first": 64,
+"peak": 534,
+"peak_tick": 1780
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"nano-waste": 19,
+"branch-vine": 718,
+"nibblebyte": 6
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"nano-waste": 170,
+"branch-vine": 567,
+"nibblebyte": 6
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"nano-waste": 508,
+"branch-vine": 229,
+"nibblebyte": 6
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L12D": {
+"role": "variant",
+"caption": "NO GRAZER",
+"exp": "L12",
+"start": {
+"sand": 576,
+"branch-vine": 8
+},
+"end": {
+"sand": 576,
+"branch-vine": 749
+},
+"first": 4,
+"last": 80,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branch-vine",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"branch-vine": 749
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"branch-vine": 749
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"branch-vine": 749
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L13A": {
+"role": "working",
+"caption": "FLOWERS + BLOOMBOING",
+"exp": "L13",
+"start": {
+"sand": 576,
+"bloom-climber": 8,
+"bloomboing": 4
+},
+"end": {
+"sand": 576,
+"nano-waste": 4,
+"bloom-climber": 298
+},
+"first": 4,
+"last": 1196,
+"verdict": "ran until depleted",
+"why": "used up: bloomboing",
+"new": {
+"living-spore": {
+"first": 24,
+"peak": 2,
+"peak_tick": 28
+},
+"nano-waste": {
+"first": 1068,
+"peak": 4,
+"peak_tick": 1196
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"bloom-climber": 207,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"bloom-climber": 298,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"bloom-climber": 298,
+"bloomboing": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L13B": {
+"role": "control",
+"caption": "NO BLOOMBOING",
+"exp": "L13",
+"start": {
+"sand": 576,
+"bloom-climber": 8
+},
+"end": {
+"sand": 576,
+"bloom-climber": 400
+},
+"first": 4,
+"last": 144,
+"verdict": "ran until depleted",
+"why": "growth energy spent: bloom-climber",
+"new": {},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"bloom-climber": 257
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"bloom-climber": 400
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"bloom-climber": 400
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L13C": {
+"role": "variant",
+"caption": "NO FLOWERS",
+"exp": "L13",
+"start": {
+"sand": 576,
+"bloomboing": 4
+},
+"end": {
+"sand": 576,
+"nano-waste": 4
+},
+"first": 1132,
+"last": 1196,
+"verdict": "ran until depleted",
+"why": "used up: bloomboing",
+"new": {
+"nano-waste": {
+"first": 1132,
+"peak": 4,
+"peak_tick": 1196
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"bloomboing": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L13D": {
+"role": "variant",
+"caption": "RED-BRICK FLOOR",
+"exp": "L13",
+"start": {
+"red-brick": 576,
+"bloom-climber": 8,
+"bloomboing": 4
+},
+"end": {
+"red-brick": 576,
+"nano-waste": 7,
+"bloom-climber": 400
+},
+"first": 4,
+"last": 1264,
+"verdict": "ran until depleted",
+"why": "used up: bloomboing",
+"new": {
+"living-spore": {
+"first": 24,
+"peak": 3,
+"peak_tick": 32
+},
+"nano-waste": {
+"first": 88,
+"peak": 7,
+"peak_tick": 1264
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"bloom-climber": 261,
+"living-spore": 3,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"nano-waste": 3,
+"bloom-climber": 400,
+"bloomboing": 4
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-waste": 3,
+"bloom-climber": 400,
+"bloomboing": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"bloom-climber": 0
+}
+},
+"L14A": {
+"role": "working",
+"caption": "NANO-WASTE 140",
+"exp": "L14",
+"start": {
+"red-brick": 576,
+"nano-waste": 104,
+"lanternsnail": 2
+},
+"end": {
+"red-brick": 576,
+"nano-feed": 48,
+"nano-waste": 58
+},
+"first": 20,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: lanternsnail",
+"new": {
+"nano-feed": {
+"first": 20,
+"peak": 48,
+"peak_tick": 236
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"nano-feed": 13,
+"nano-waste": 91,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"nano-feed": 44,
+"nano-waste": 61,
+"lanternsnail": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-feed": 48,
+"nano-waste": 58
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L14B": {
+"role": "control",
+"caption": "SAND 2",
+"exp": "L14",
+"start": {
+"sand": 104,
+"red-brick": 576,
+"lanternsnail": 2
+},
+"end": {
+"sand": 104,
+"red-brick": 576,
+"nano-waste": 2
+},
+"first": 1132,
+"last": 1196,
+"verdict": "ran until depleted",
+"why": "used up: lanternsnail",
+"new": {
+"nano-waste": {
+"first": 1132,
+"peak": 2,
+"peak_tick": 1196
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 104,
+"red-brick": 576,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 104,
+"red-brick": 576,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 104,
+"red-brick": 576,
+"lanternsnail": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L14C": {
+"role": "variant",
+"caption": "ASH 134",
+"exp": "L14",
+"start": {
+"red-brick": 576,
+"ash": 104,
+"lanternsnail": 2
+},
+"end": {
+"red-brick": 576,
+"ash": 54,
+"nano-feed": 50,
+"nano-waste": 2
+},
+"first": 24,
+"last": 224,
+"verdict": "ran until depleted",
+"why": "used up: lanternsnail",
+"new": {
+"nano-feed": {
+"first": 24,
+"peak": 50,
+"peak_tick": 168
+},
+"nano-waste": {
+"first": 160,
+"peak": 2,
+"peak_tick": 224
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"ash": 84,
+"nano-feed": 20,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"ash": 54,
+"nano-feed": 50,
+"nano-waste": 1,
+"lanternsnail": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"ash": 54,
+"nano-feed": 50,
+"nano-waste": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L14D": {
+"role": "variant",
+"caption": "8 WASTE CELLS ONLY",
+"exp": "L14",
+"start": {
+"red-brick": 576,
+"nano-waste": 8,
+"lanternsnail": 2
+},
+"end": {
+"red-brick": 576,
+"nano-feed": 9,
+"nano-waste": 1
+},
+"first": 28,
+"last": 1132,
+"verdict": "ran until depleted",
+"why": "used up: lanternsnail",
+"new": {
+"nano-feed": {
+"first": 28,
+"peak": 9,
+"peak_tick": 900
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"nano-feed": 8,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"nano-feed": 8,
+"lanternsnail": 2
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-feed": 8,
+"lanternsnail": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L15A": {
+"role": "working",
+"caption": "NIBBLEBYTES",
+"exp": "L15",
+"start": {
+"red-brick": 576,
+"nibblebyte": 7,
+"coilviper": 1
+},
+"end": {
+"red-brick": 576,
+"nano-waste": 8
+},
+"first": 184,
+"last": 1068,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte, coilviper",
+"new": {
+"nano-waste": {
+"first": 184,
+"peak": 8,
+"peak_tick": 1068
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"nibblebyte": 7,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"nano-waste": 1,
+"nibblebyte": 6,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-waste": 7,
+"coilviper": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L15B": {
+"role": "control",
+"caption": "LANTERNSNAILS",
+"exp": "L15",
+"start": {
+"red-brick": 576,
+"lanternsnail": 7,
+"coilviper": 1
+},
+"end": {
+"red-brick": 576,
+"nano-waste": 8
+},
+"first": 1132,
+"last": 1132,
+"verdict": "ran until depleted",
+"why": "used up: lanternsnail, coilviper",
+"new": {
+"nano-waste": {
+"first": 1132,
+"peak": 8,
+"peak_tick": 1132
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"red-brick": 576,
+"lanternsnail": 7,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"red-brick": 576,
+"lanternsnail": 7,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"lanternsnail": 7,
+"coilviper": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L15C": {
+"role": "variant",
+"caption": "MITES",
+"exp": "L15",
+"start": {
+"mite": 7,
+"red-brick": 576,
+"coilviper": 1
+},
+"end": {
+"red-brick": 576,
+"nano-waste": 8
+},
+"first": 68,
+"last": 1132,
+"verdict": "ran until depleted",
+"why": "used up: mite, coilviper",
+"new": {
+"nano-waste": {
+"first": 68,
+"peak": 8,
+"peak_tick": 1132
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"mite": 5,
+"red-brick": 576,
+"nano-waste": 2,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"mite": 1,
+"red-brick": 576,
+"nano-waste": 6,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"red-brick": 576,
+"nano-waste": 7,
+"coilviper": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"L15D": {
+"role": "variant",
+"caption": "SAME LAWN, NO VIPER",
+"exp": "L15",
+"start": {
+"sand": 576,
+"branch-vine": 6,
+"nibblebyte": 2
+},
+"end": {
+"sand": 576,
+"nano-waste": 171,
+"branch-vine": 391
+},
+"first": 4,
+"last": 1416,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte",
+"new": {
+"nano-waste": {
+"first": 56,
+"peak": 171,
+"peak_tick": 1416
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"nano-waste": 9,
+"branch-vine": 551,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"nano-waste": 63,
+"branch-vine": 497,
+"nibblebyte": 2
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"nano-waste": 169,
+"branch-vine": 391,
+"nibblebyte": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+},
+"L15E": {
+"role": "variant",
+"caption": "GUARDS A LAWN",
+"exp": "L15",
+"start": {
+"sand": 576,
+"branch-vine": 6,
+"nibblebyte": 2,
+"coilviper": 1
+},
+"end": {
+"sand": 576,
+"nano-waste": 156,
+"branch-vine": 389
+},
+"first": 4,
+"last": 1336,
+"verdict": "ran until depleted",
+"why": "used up: nibblebyte, coilviper",
+"new": {
+"nano-waste": {
+"first": 52,
+"peak": 156,
+"peak_tick": 1336
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"sand": 576,
+"nano-waste": 11,
+"branch-vine": 531,
+"nibblebyte": 2,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 212,
+"cells": {
+"sand": 576,
+"nano-waste": 53,
+"branch-vine": 490,
+"nibblebyte": 1,
+"coilviper": 1
+},
+"lit": {}
+},
+{
+"tick": 680,
+"cells": {
+"sand": 576,
+"nano-waste": 153,
+"branch-vine": 390,
+"nibblebyte": 1,
+"coilviper": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"branch-vine": 0
+}
+}
+}
+}

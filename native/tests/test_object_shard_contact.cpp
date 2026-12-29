@@ -500,7 +500,39 @@ void curved_trajectory_has_no_hidden_wall_crossing() {
 }
 } // namespace
 
+// The outline is read from whole mask words; it must be the plain cell-by-cell
+// one for every width, also where rows and words share no boundary.
+void motion_domain_outline_matches_every_cell() {
+    std::uint32_t random=24;const auto roll=[&](unsigned below) {random=random*1664525U+1013904223U;return (random>>9)%below;};
+    for (const unsigned width:{1U,2U,31U,62U,63U,64U,65U,100U,127U,128U,129U,200U}) for (const unsigned height:{1U,2U,7U,20U}) for (int sample=0;sample<6;++sample) {
+        Registry registry;Handle handle;
+        CHECK(registry.prepare({0,0,static_cast<std::uint16_t>(width),static_cast<std::uint16_t>(height)},10,handle)==Outcome::Accepted);
+        auto* shard=registry.find(handle);
+        const auto x=roll(width),y=roll(height),right=x+roll(width-x),down=y+roll(height-y);
+        for (auto i=x;i<=right;++i) CHECK(shard->set_cell(y*width+i,{Material::Wood,0,0,200},Role::Structural,10)==Outcome::Accepted);
+        for (auto j=y;j<=down;++j) CHECK(shard->set_cell(j*width+x,{Material::Wood,0,0,200},Role::Structural,10)==Outcome::Accepted);
+        CHECK(registry.finish_preparation(handle)==Outcome::Accepted && registry.reserve_physics(handle)==Outcome::Accepted && registry.commit(handle)==Outcome::Accepted);
+        for (const auto next:{std::pair{Phase::CommittedInactive,Phase::TerrainInstalled},std::pair{Phase::TerrainInstalled,Phase::MaskApplied},std::pair{Phase::MaskApplied,Phase::ReadyToActivate}})
+            CHECK(registry.advance(handle,next.first,next.second)==Outcome::Accepted);
+        const auto& geometry=shard->geometry();
+        CHECK(shard->acknowledge_geometry(geometry.revision,geometry.mask_digest,geometry.shape_digest)==Outcome::Accepted);
+        CHECK(registry.advance(handle,Phase::ReadyToActivate,Phase::Active)==Outcome::Accepted);
+        const auto loose=roll(height)*width+roll(width); // What burns off a piece counts, too.
+        if (sample%2 && !shard->occupied(loose)) CHECK(shard->set_cell(loose,{Material::Fire,32,0,200},Role::Product,11)==Outcome::Accepted);
+        unsigned min_x=width,min_y=height,max_x=0,max_y=0;
+        for (unsigned at=0;at<width*height;++at) if (shard->occupied(at)) {
+            min_x=std::min(min_x,at%width);max_x=std::max(max_x,at%width);min_y=std::min(min_y,at/width);max_y=std::max(max_y,at/width);
+        }
+        const double low_x=min_x ? min_x-1 : 0,low_y=min_y ? min_y-1 : 0,high_x=std::min(width,max_x+2),high_y=std::min(height,max_y+2);
+        const auto domain=motion_domain(*shard);const auto& mass=shard->geometry().mass;
+        CHECK(domain.valid && domain.reference.x==mass.com_x && domain.reference.y==mass.com_y);
+        CHECK(domain.rotation_radius==magnitude(high_x-low_x,high_y-low_y));
+        CHECK(domain.radius==magnitude(std::max(std::abs(low_x-mass.com_x),std::abs(high_x-mass.com_x)),std::max(std::abs(low_y-mass.com_y),std::abs(high_y-mass.com_y))));
+    }
+}
+
 int main() {
+    motion_domain_outline_matches_every_cell();
     portable_magnitude_matches_independent_reference();
     portable_magnitude_preserves_admitted_envelope_boundaries();
     observed_principal_angle_crossings_preserve_the_existing_motion_envelope();

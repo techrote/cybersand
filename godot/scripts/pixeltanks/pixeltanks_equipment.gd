@@ -511,6 +511,9 @@ func _input_aim(input: Dictionary) -> Vector2:
 	return Vector2(1.0, 0.65).rotated(_pose(_chassis).get_rotation()).normalized()
 
 
+var soft_line: bool = false
+
+
 func attach_tether(direction: Vector2, winch: bool = false) -> bool:
 	if not configured or not direction.is_finite() or direction.length_squared() < 0.001:
 		return false
@@ -576,8 +579,11 @@ func _drive_tether(reel: float, delta: float) -> void:
 	var direction: Vector2 = offset / distance
 	var target_velocity: Vector2 = _velocity_at(target, end) if target != null else Vector2.ZERO
 	var separation_speed: float = (target_velocity - _velocity_at(_chassis, start)).dot(direction)
-	var stiffness: float = _chassis.mass * 45.0
-	var damping: float = _chassis.mass * 8.0
+	# An overpowered hull can outweigh its load many times over. Its line is then
+	# as stiff as the load needs, or one step would throw a light load about.
+	var line_mass: float = minf(_chassis.mass, target.mass * 4.0) if soft_line and target != null else _chassis.mass
+	var stiffness: float = line_mass * 45.0
+	var damping: float = line_mass * 8.0
 	var raw: float = maxf(0.0, (distance - float(_tether.length)) * stiffness + separation_speed * damping) if distance > float(_tether.length) else 0.0
 	_tether.raw_tension = raw
 	_tether.overload_ticks = int(_tether.overload_ticks) + 1 if raw > float(_spec.tether_break_force) else 0

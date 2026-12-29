@@ -549,6 +549,15 @@ class WindowsCoverageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "error or skipped check"):
                     self.verify()
 
+    def test_counted_skipped_cells_are_a_result(self):
+        data = b'TILE { "written": 8180, "skipped": 12 }\n'
+        (self.root / "shard-0/alpha.log").write_bytes(data)
+        def reseal(report):
+            report["log_sha256"]["alpha.log"] = digest(data)
+            report["results"][1]["log_sha256"] = digest(data)
+        self.mutate(0, reseal)
+        self.verify()
+
     def test_wrong_command(self):
         self.mutate(0, lambda r: r["results"][1]["command"].__setitem__(-1, "res://other.gd"))
         with self.assertRaisesRegex(ValueError, "command or watchdog"):

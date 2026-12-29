@@ -5,17 +5,21 @@ signal strata_operation_finished(token: int, receipt: Dictionary)
 signal history_action_finished(receipt: Dictionary)
 signal cells_operation_finished(token: int, receipt: Dictionary)
 signal selection_changed(region: Rect2i)
+## A restored selection updates the inspectors but is not a request to reframe Art.
+signal selection_drawn(region: Rect2i)
 
 # One human editor over the existing host and exclusive native worker.
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
+const Reactions = preload("res://scripts/workbench_reaction_recipes.gd")
+const Stamps = preload("res://scripts/workbench_material_stamps.gd")
 const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste","Taper Line",
 	"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90",
-	"Repeat Stamp","Gallery Stamp","Replace Material"]
+	"Repeat Stamp","Tile","Gallery Stamp","Replace Material","GEN brush"]
 const MAX_CELLS := 262144
 const MAX_HISTORY := 32
 const HISTORY_CELLS := 1048576
@@ -25,12 +29,19 @@ var selection := Rect2i()
 var cursor := Vector2i(-1,-1)
 var _pointer_screen := Vector2.INF
 var anchor := Vector2i(-1,-1)
+var gen_brush: Control
+var review: Control
+var shelf: Control
 var dragging := false
 var drag_erase := false
 var _live_stroke := false
 var stroke: Array[Vector2i] = []
 var clipboard: Dictionary = {}
 var material_id := 2
+# Authored look for the next placement; 0 is the material's own appearance.
+var finish_id := 0
+# These controls are made in mount(). An editor that is never mounted must not leak their popups.
+var _finish_select: OptionButton
 var _tools := OptionButton.new()
 var tools: OptionButton = _tools
 var _status := Label.new()
@@ -38,10 +49,15 @@ var procedural_options: Dictionary = Procedural.defaults()
 var _creative_popup: PopupPanel
 var _secondary_select: OptionButton
 var _gallery_select: OptionButton
+var _recipe_select: OptionButton
+var _kit_select: OptionButton
+var _kit_name: LineEdit
+var _kit: Array[Dictionary] = []
 var _stamp_slots: Array[Dictionary] = [{},{},{},{}]
 var _stamp_slot: int = 0
 var _copy := Button.new()
 var _paste := Button.new()
+var _transparent_paste: CheckBox
 var _undo_button := Button.new()
 var _redo_button := Button.new()
 var _cancel_button := Button.new()
@@ -72,12 +88,20 @@ var history_notice := ""
 func mount(workbench: Control) -> void:
 	bench = workbench
 	host = bench.host
+	_finish_select = OptionButton.new()
+	_kit_select = OptionButton.new()
+	_kit_name = LineEdit.new()
+	_transparent_paste = CheckBox.new()
 	host.world_view.mouse_exited.connect(_clear_pointer)
 	add_theme_constant_override("h_separation",5)
 	for text: String in TOOLS: _tools.add_item(text)
 	_tools.tooltip_text = "Brush / Eraser also work while running. Pause for shapes, selection, Fill and Undo/Redo. B Brush · E Eraser · L Line · R Rectangle · O Outline · S Select · G Fill · V Paste · Taper Line: drag from full brush radius to a one-cell tip"
 	_tools.item_selected.connect(func(index: int) -> void: select_tool(TOOLS[index]))
 	add_child(_tools)
+	_finish_select.focus_mode = Control.FOCUS_NONE
+	_finish_select.item_selected.connect(func(index: int) -> void: select_finish(_finish_select.get_item_id(index)))
+	add_child(_finish_select)
+	_refresh_finishes()
 	_mount_creative_options()
 	for entry: Array in [[_copy,"Copy",copy_selection],[_paste,"Paste",func() -> void: select_tool("Paste")],
 			[_undo_button,"Undo",undo],[_redo_button,"Redo",redo],[_cancel_button,"Cancel",cancel]]:
@@ -104,7 +128,7 @@ func mount(workbench: Control) -> void:
 func _mount_creative_options() -> void:
 	var button := Button.new()
 	button.text="Creative…"
-	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery and reusable stamp slots"
+	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery, reaction recipes, stamp slots and transparent paste"
 	button.focus_mode=Control.FOCUS_NONE
 	add_child(button)
 	_creative_popup=PopupPanel.new()
@@ -143,6 +167,49 @@ func _mount_creative_options() -> void:
 		select_gallery(_gallery_select.selected)
 		_creative_popup.hide())
 	panel.add_child(gallery_button)
+	_recipe_select=OptionButton.new()
+	for recipe: Array in Reactions.RECIPES:
+		_recipe_select.add_item(str(recipe[0]))
+		_recipe_select.set_item_tooltip(_recipe_select.item_count-1,str(recipe[1]))
+	_recipe_select.tooltip_text="Working arrangements that start with one trigger you paint yourself."
+	_add_creative_row(panel,"Reaction recipe",_recipe_select)
+	var recipe_button := Button.new()
+	recipe_button.text="Place selected reaction recipe"
+	recipe_button.pressed.connect(func()->void:
+		if select_recipe(_recipe_select.selected): _creative_popup.hide())
+	panel.add_child(recipe_button)
+	_kit_select.tooltip_text = "Shipped tiles and stamps, then your own. A tile repeats across the rectangle you drag."
+	_add_creative_row(panel,"Material kit",_kit_select)
+	var kit_row := HBoxContainer.new()
+	var kit_place := Button.new()
+	kit_place.text = "Use selected"
+	kit_place.pressed.connect(func() -> void:
+		if select_kit(_kit_select.selected): _creative_popup.hide())
+	kit_row.add_child(kit_place)
+	_kit_name.placeholder_text = "Name for the current copy"
+	_kit_name.max_length = 48
+	_kit_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kit_row.add_child(_kit_name)
+	var kit_save := Button.new()
+	kit_save.text = "Save copy"
+	kit_save.tooltip_text = "Keep the copied cells, with their looks, as a stamp every canvas can use"
+	kit_save.pressed.connect(func() -> void: save_kit(_kit_name.text.strip_edges()))
+	kit_row.add_child(kit_save)
+	panel.add_child(kit_row)
+	refresh_kit()
+	_transparent_paste.text = "Transparent paste · skip Empty"
+	_transparent_paste.tooltip_text = "Keep material beneath Empty on Paste and decorative STRATA transforms. Transformed Play stamps still include Empty."
+	_transparent_paste.toggled.connect(func(enabled: bool) -> void:
+		cancel_preview()
+		_paste.tooltip_text = "Ctrl+V · Skip Empty on the selected plane." if enabled else "Ctrl+V · drag a multi-material stamp; Empty is included")
+	panel.add_child(_transparent_paste)
+	var honest := CheckBox.new()
+	honest.text = "Show the finished picture before placing"
+	honest.tooltip_text = "While paused, brush, line and Paste on Play are drawn by the World's own shaders, with its lamps and shadows. Off shows tints by material number, as Windows without an OpenGL driver always does."
+	honest.button_pressed = true
+	honest.toggled.connect(func(enabled: bool) -> void:
+		if _overlay != null: _overlay.true_preview.on = enabled)
+	panel.add_child(honest)
 	var slots := OptionButton.new()
 	for index: int in range(4): slots.add_item("Stamp %d" % (index+1))
 	slots.item_selected.connect(func(index: int)->void: _stamp_slot=index)
@@ -160,7 +227,7 @@ func _mount_creative_options() -> void:
 	panel.add_child(close)
 	button.pressed.connect(func()->void:
 		cancel_preview()
-		_creative_popup.popup_centered(Vector2i(360,410)))
+		_creative_popup.popup_centered(Vector2i(380,560)))
 
 func _add_creative_row(parent: VBoxContainer,caption: String,control: Control) -> void:
 	var row := HBoxContainer.new()
@@ -192,6 +259,53 @@ func select_gallery(index: int) -> void:
 	select_tool("Gallery Stamp")
 	_say("Gallery: "+str(Procedural.GALLERY[index])+" · click to place 64 × 48 specimen")
 
+func select_recipe(index: int) -> bool:
+	# A recipe becomes the ordinary clipboard. Paste keeps its preview, native
+	# admission and Undo; nothing starts until the user adds the trigger.
+	var stamp: Dictionary = Reactions.stamp(index)
+	if stamp.is_empty() or busy() or not _ready_to_author(): return false
+	stamp.generation=int(_current().generation)
+	stamp.origin=Vector2i.ZERO
+	clipboard=stamp
+	select_tool("Paste")
+	_say("%s · click to place. Then: %s" % [Reactions.RECIPES[index][0],Reactions.RECIPES[index][1]])
+	return true
+
+func refresh_kit() -> void:
+	_kit = Stamps.library()
+	_kit_select.clear()
+	for entry: Dictionary in _kit:
+		_kit_select.add_item(("Tile · " if entry.tile else "")+str(entry.name)+(" · yours" if entry.mine else ""))
+		_kit_select.set_item_tooltip(_kit_select.item_count-1,str(entry.use))
+		_kit_select.set_item_disabled(_kit_select.item_count-1,not str(entry.error).is_empty())
+
+func select_kit(index: int) -> bool:
+	if index < 0 or index >= _kit.size() or busy() or not _ready_to_author(): return false
+	var entry: Dictionary = Stamps.read(_kit[index].path)
+	if entry.has("error"):
+		_say(str(entry.error))
+		return false
+	var stamp: Dictionary = Stamps.unpack(entry)
+	stamp.generation = int(_current().generation)
+	stamp.origin = Vector2i.ZERO
+	clipboard = stamp
+	select_tool("Tile" if entry.tile else "Paste")
+	_say("%s · %s%s" % [entry.name,"drag a rectangle to tile. " if entry.tile else "click to place. ",entry.use])
+	return true
+
+func save_kit(title: String, use: String = "") -> bool:
+	if clipboard.is_empty() or title.is_empty():
+		_say("Copy a selection and give it a name first.")
+		return false
+	var size: Vector2i = clipboard.size
+	if size.x > Stamps.MAX_SIDE or size.y > Stamps.MAX_SIDE:
+		_say("A stamp may be up to %d cells a side." % Stamps.MAX_SIDE)
+		return false
+	var error: String = Stamps.save_mine(Stamps.pack(clipboard,title,use))
+	_say(error if not error.is_empty() else "Saved stamp %s. It is in the Material kit on every canvas." % title)
+	refresh_kit()
+	return error.is_empty()
+
 func store_stamp() -> bool:
 	if clipboard.is_empty() or busy(): return false
 	var total: int = clipboard.materials.size()
@@ -216,7 +330,7 @@ func recall_stamp() -> bool:
 	return true
 
 func procedural_preview_inputs(tool: String,from: Vector2i,to: Vector2i) -> Dictionary:
-	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":material_id,
+	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":paint_value(),
 		"params":procedural_options.duplicate(),"clipboard":clipboard,"selection":selection}
 
 func busy() -> bool:
@@ -270,7 +384,9 @@ func select_material(id: int) -> void:
 	if host != null and id not in host.simulation_worker.paint_materials():
 		_say("That material is unavailable in the loaded native runtime.")
 		return
+	if material_id != id: finish_id = 0
 	material_id = id
+	_refresh_finishes()
 	cancel_preview()
 	if bench != null:
 		for index: int in bench._material.item_count:
@@ -279,14 +395,49 @@ func select_material(id: int) -> void:
 				break
 	if host != null: _say("%s · %s · radius %d" % [tool_name(),host.material_name(id),radius()])
 
+# What a stroke writes: the material, with the chosen look when there is one.
+func paint_value() -> int:
+	return CyberMaterialFinish.value(material_id,finish_id)
+
+func select_finish(finish: int) -> bool:
+	if not CyberMaterialFinish.valid_value(CyberMaterialFinish.value(material_id,finish)): return false
+	finish_id = finish
+	_refresh_finishes()
+	cancel_preview()
+	if host != null: _say("%s · %s look" % [host.material_name(material_id),CyberMaterialFinish.label(finish)])
+	return true
+
+func _refresh_finishes() -> void:
+	if _finish_select == null: return
+	var rows: Array = CyberMaterialFinish.for_base(material_id)
+	_finish_select.visible = not rows.is_empty()
+	_finish_select.clear()
+	_finish_select.add_item("Default look",0)
+	for row: Array in rows:
+		_finish_select.add_item(str(row[3]),int(row[0]))
+		_finish_select.set_item_tooltip(_finish_select.item_count-1,str(row[4]))
+	_finish_select.select(_finish_select.get_item_index(finish_id))
+	_finish_select.tooltip_text = "Look of the next strokes. It changes appearance only and is saved with each cell. Converting or repainting a cell drops it."
+
 func select_tool(tool: String) -> void:
 	var index := TOOLS.find(tool)
 	if index < 0: return
 	if bench != null and bench.get("actor_interaction") != null: bench.actor_interaction.cancel("paint_tool_selected")
 	cancel_preview()
+	if is_instance_valid(gen_brush): gen_brush.cancel()
+	if tool == "GEN brush":
+		var layout: Node = bench.workspace_layout
+		if layout.canvas_only: layout.toggle_canvas()
+		if layout.preset != "Studio" and not layout.apply_preset("Studio"): return
+		layout.studio.show_tools(true)
+		layout.studio.set_scene_mode(false)
+		layout.studio.show_palette(false)
 	_tools.select(index)
 	if bench != null: bench._tool.select(0)
-	if (tool == "Paste" or (tool in Procedural.STAMP_TOOLS and tool!="Gallery Stamp")) and clipboard.is_empty():
+	var source := clipboard
+	if is_instance_valid(bench) and is_instance_valid(bench.get("strata")) and bench.strata.active_layer() != "play":
+		source = bench.strata.clipboard
+	if (tool == "Paste" or (tool in Procedural.STAMP_TOOLS and tool!="Gallery Stamp")) and source.is_empty():
 		_say("Select a region, then Copy before pasting or transforming.")
 	elif tool=="Gallery Stamp": _say("Choose a specimen under Creative… then click to place.")
 	elif tool=="Replace Material": _say("Drag a region; replace only the secondary material with the selected material.")
@@ -394,8 +545,10 @@ func finish_agent_history() -> void:
 	_agent_group = 0
 
 func installed() -> void:
+	if is_instance_valid(review): review.close()
+	if is_instance_valid(gen_brush): gen_brush.cancel()
 	cancel_preview()
-	var retired_context := _operation.duplicate(false) if str(_operation.get("kind","")) == "art_context" else {}
+	var retired_context := _operation.duplicate(false) if str(_operation.get("kind","")) in ["art_context","gen_context"] else {}
 	if not _operation.is_empty():
 		_finish_deferred(_operation.get("job",{}), {"status":"invalidated","reason":"World replaced before human edit completion."})
 		_retired_operation = int(_operation.operation_id)
@@ -427,6 +580,12 @@ func cancel_preview() -> void:
 	if _overlay != null: _overlay.queue_redraw()
 
 func cancel() -> void:
+	if is_instance_valid(bench) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio): studio.dropper.set_pressed_no_signal(false)
+	if is_instance_valid(review): review.invalidate()
+	if is_instance_valid(shelf): shelf.compare.set_pressed_no_signal(false)
+	if is_instance_valid(gen_brush): gen_brush.cancel()
 	if bench != null and bench.has_method("strata_edit_action"):
 		var routed: Dictionary = bench.strata_edit_action("cancel")
 		if routed.get("handled",false): return
@@ -459,21 +618,21 @@ func art_context_state() -> Dictionary:
 		"tool":tool_name(),"material":material_id,"selection":selection,
 		"backend":"CyberNativeCellWorld","max_capture_cells":MAX_CELLS}
 
-func art_context_capture(region: Rect2i, completion: Callable) -> Dictionary:
+func art_context_capture(region: Rect2i, completion: Callable, include_finishes: bool = false) -> Dictionary:
 	if not completion.is_valid(): return {"ok":false,"error":"A context capture needs its response owner."}
-	if not _queue_capture("art_context",region): return {"ok":false,"error":_message}
+	if not _queue_capture("gen_context" if include_finishes else "art_context",region): return {"ok":false,"error":_message}
 	_operation.completion = completion
 	return {"ok":true,"operation_id":int(_operation.operation_id)}
 
 func art_context_cancel(operation_id: int) -> bool:
-	if str(_operation.get("kind","")) != "art_context" or int(_operation.get("operation_id",-1)) != operation_id:
+	if str(_operation.get("kind","")) not in ["art_context","gen_context"] or int(_operation.get("operation_id",-1)) != operation_id:
 		return false
 	_operation.cancel_requested = true
 	host.simulation_worker.paint_stop()
 	return true
 
 func _finish_art_context(operation: Dictionary, receipt: Dictionary) -> void:
-	if str(operation.get("kind","")) != "art_context": return
+	if str(operation.get("kind","")) not in ["art_context","gen_context"]: return
 	# Retire progress before returning ownership. The callback may immediately
 	# queue another capture or choose its own next-action message.
 	var message := str(receipt.get("reason","")).strip_edges()
@@ -544,6 +703,16 @@ func world_input(event: InputEvent) -> bool:
 	var position: Vector2i = _pixel(event) if dragging or event is InputEventMouseButton \
 		else host.world_cell_from_pointer_position(event.position)
 	if position.x >= 0: cursor = position
+	if host.paused and is_instance_valid(shelf) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio) and studio.dropper.button_pressed:
+			if event is InputEventMouseButton and event.pressed:
+				studio.sample_cell(position,event.button_index != MOUSE_BUTTON_LEFT)
+			return true
+		if shelf.compare.button_pressed and event is InputEventMouseButton and event.pressed:
+			shelf.compare.button_pressed = false
+			_say("Comparison closed · paint with A")
+			return true
 	if not host.paused:
 		if dragging and not _live_stroke: cancel_preview()
 		return _live_brush_input(event,position)
@@ -551,7 +720,7 @@ func world_input(event: InputEvent) -> bool:
 		cancel_preview()
 		return true
 	if event is InputEventMouseMotion:
-		if dragging and position.x >= 0 and (tool_name() in ["Brush","Eraser"] or drag_erase):
+		if dragging and position.x >= 0 and (tool_name() in ["Brush","Eraser","GEN brush"] or drag_erase):
 			if stroke.is_empty() or stroke.back() != cursor:
 				if stroke.size() >= 4096:
 					cancel_preview()
@@ -575,12 +744,17 @@ func world_input(event: InputEvent) -> bool:
 		_say("Drawing cancelled outside the canvas.")
 		return true
 	var job := {"tool":"Brush" if drag_erase else tool_name(),"anchor":anchor,"cursor":cursor,
-		"radius":radius(),"material":0 if drag_erase else material_id,"stroke":stroke.duplicate()}
+		"radius":radius(),"material":0 if drag_erase else paint_value(),"stroke":stroke.duplicate()}
 	dragging = false
 	stroke.clear()
+	if tool_name() == "GEN brush":
+		if is_instance_valid(gen_brush): gen_brush.gesture(job,drag_erase)
+		drag_erase = false
+		return true
 	if job.tool == "Select":
 		selection = Rect2i(anchor.min(cursor),anchor.max(cursor)-anchor.min(cursor)+Vector2i.ONE)
 		selection_changed.emit(selection)
+		selection_drawn.emit(selection)
 		_say("Selected %d × %d · Ctrl+C captures native materials." % [selection.size.x,selection.size.y])
 	elif job.tool == "Paste": paste_at(cursor)
 	elif job.tool == "Replace Material":
@@ -626,7 +800,7 @@ func _live_brush_stamp(position: Vector2i) -> void:
 		_say("Live stroke sample budget reached; release and draw a shorter gesture.")
 		return
 	if not _ready_to_author(false,false,true): return
-	if bench.paint(position,0 if drag_erase else material_id):
+	if bench.paint(position,0 if drag_erase else paint_value()):
 		stroke.append(position)
 		_say("Live brush · actors keep running · pause for precise shapes and Undo/Redo.")
 	else:
@@ -692,7 +866,7 @@ func _queue_capture(kind: String, region: Rect2i, seed: Vector2i = Vector2i.ZERO
 		_say(str(admitted.get("reason","Native capture refused.")))
 		return false
 	_operation = {"kind":kind,"operation_id":admitted.operation_id,"seed":seed,
-		"material":material_id,"generation":state.generation}
+		"material":paint_value(),"generation":state.generation}
 	_say("Capturing native materials…")
 	return true
 
@@ -711,7 +885,7 @@ func fill_at(point: Vector2i) -> bool:
 	return _queue_capture("fill",region,point)
 
 func replace_region(region: Rect2i) -> bool:
-	if int(procedural_options.secondary)==material_id:
+	if int(procedural_options.secondary)==paint_value():
 		_say("Select distinct source (secondary) and replacement materials.")
 		return false
 	if not _queue_capture("replace",region): return false
@@ -726,13 +900,32 @@ func paste_at(point: Vector2i) -> bool:
 		clipboard.clear()
 		_say("The source World changed. Copy a new selection.")
 		return false
-	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true)},"Paste")
+	var skip_empty: bool = _transparent_paste != null and _transparent_paste.button_pressed
+	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true),
+		"skip_empty":skip_empty},"Transparent paste" if skip_empty else "Paste")
 
 func commit_cells(cells: PackedInt32Array, label: String = "Paint", completion_token: int = 0) -> bool:
 	# An optional value token lets a caller distinguish its own completion,
 	# including cancellation/refusal before native admission. Existing callers
 	# retain the same queue, planning, history and receipt ownership.
 	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"cells_completion_token":completion_token},label)
+
+
+# Content and provenance use the same preflight and receipt as a human stroke.
+# Partial receipts record the ordinary prefix without claiming a whole proposal.
+func commit_proposal(cells: PackedInt32Array, expected: PackedInt32Array, metadata_key: String,
+		after: Array, label: String, completion_token: int = 0) -> bool:
+	if metadata_key not in ["gen_regions","art_receipts"] or cells.is_empty() or expected.size()*3 != cells.size():
+		return false
+	var meta := {"key":metadata_key,"before":bench.applied.get(metadata_key,[]).duplicate(true),"after":after.duplicate(true)}
+	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"expected_before":expected.duplicate(),
+		"metadata":meta,"cells_completion_token":completion_token},label)
+
+
+static func _set_metadata(setup: Dictionary, metadata: Dictionary, reverse: bool) -> void:
+	var values: Array = metadata.before if reverse else metadata.after
+	if values.is_empty(): setup.erase(metadata.key)
+	else: setup[metadata.key] = values.duplicate(true)
 
 
 func strata_capture(region: Rect2i, token: int) -> bool:
@@ -758,7 +951,7 @@ func strata_stop(token: int) -> void:
 		host.simulation_worker.paint_stop()
 
 func begin_deferred_brush(point: Vector2i, material: int, brush_radius: int, token: int) -> bool:
-	if material not in host.simulation_worker.paint_materials() or brush_radius < 0 or brush_radius > 24:
+	if CyberMaterialFinish.material_of(material) not in host.simulation_worker.paint_materials() or brush_radius < 0 or brush_radius > 24:
 		_say("Deferred human brush has an unsupported material or radius.")
 		return false
 	return _begin_plan({"tool":"Brush","anchor":point,"cursor":point,"stroke":[point],
@@ -813,7 +1006,7 @@ func _plan(job: Dictionary) -> Dictionary:
 			shape=Procedural.replace_material(job.region,job.materials,int(job.source_material),int(job.material))
 			if not shape.get("accepted",false): return shape
 			cells=shape.cells
-		"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90","Repeat Stamp","Gallery Stamp":
+		"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile","Gallery Stamp":
 			shape=Procedural.plan(str(job.tool),job.anchor,job.cursor,int(job.radius),int(job.material),dimensions,
 				job.params,job.get("clipboard",{}),job.get("selection",Rect2i()),MAX_CELLS)
 			if not shape.get("accepted",false): return shape
@@ -848,6 +1041,9 @@ func _plan(job: Dictionary) -> Dictionary:
 		"Paste":
 			var clip: Dictionary = job.clipboard
 			var clip_size: Vector2i = clip.size
+			if clip_size.x <= 0 or clip_size.y <= 0 or clip_size.x > dimensions.x or clip_size.y > dimensions.y \
+					or clip.materials.size() != clip_size.x * clip_size.y or clip.materials.size() > MAX_CELLS:
+				return {"accepted":false,"error":"Paste requires a complete copied rectangle within the 262144-cell limit."}
 			var source := PackedInt32Array()
 			source.resize(clip.materials.size()*2)
 			for i: int in clip.materials.size():
@@ -855,11 +1051,19 @@ func _plan(job: Dictionary) -> Dictionary:
 				source[i*2+1] = i/clip_size.x
 			shape = Shapes.stamp_materials(source,clip.materials,Vector2i.ZERO,job.cursor,dimensions,MAX_CELLS)
 			if not shape.accepted: return shape
+			# Validate the entire original footprint before omitting Empty. The
+			# resulting single packet is shared by native admission and history.
+			var skip_empty := bool(job.get("skip_empty",false))
+			var written := 0
 			cells.resize(clip.materials.size()*3)
 			for i: int in clip.materials.size():
-				cells[i*3] = shape.cells[i*2]
-				cells[i*3+1] = shape.cells[i*2+1]
-				cells[i*3+2] = clip.materials[i]
+				if skip_empty and shape.materials[i] == 0: continue
+				cells[written] = shape.cells[i*2]
+				cells[written+1] = shape.cells[i*2+1]
+				cells[written+2] = shape.materials[i]
+				written += 3
+			if written == 0: return {"accepted":false,"error":"Only Empty was copied. Transparent paste has nothing to place."}
+			cells.resize(written)
 		"Fill":
 			shape = Shapes.fill_connected(job.seed,job.region.position,job.region.size,
 				job.materials,dimensions,MAX_CELLS)
@@ -873,8 +1077,12 @@ func _plan(job: Dictionary) -> Dictionary:
 			cells[i*3+2] = int(job.material)
 	var history_started: int = Time.get_ticks_usec() if profile else 0
 	var candidate: Dictionary
+	var base: Dictionary = job.setup
+	if job.has("metadata"):
+		base = base.duplicate(true)
+		_set_metadata(base,job.metadata,job.get("history_action","") == "undo")
 	if job.has("override_edits"):
-		candidate = job.setup.duplicate(true)
+		candidate = base.duplicate(true)
 		candidate.edits = job.override_edits.duplicate(true)
 		var error: String = Setup.validate(candidate)
 		if not error.is_empty(): return {"accepted":false,"error":error}
@@ -890,7 +1098,7 @@ func _plan(job: Dictionary) -> Dictionary:
 		if body.to_utf8_buffer().size() > Setup.BYTE_LIMIT:
 			return {"accepted":false,"error":"Restored authoring state exceeds the file budget."}
 	else:
-		var prepared: Dictionary = History.prepare(job.setup,cells,job.generated,job.get("material_baseline",{}))
+		var prepared: Dictionary = History.prepare(base,cells,job.generated,job.get("material_baseline",{}))
 		if not prepared.accepted: return prepared
 		candidate = prepared.setup
 	var planned: Dictionary = {"accepted":true,"error":"","cells":cells,"setup":candidate}
@@ -943,7 +1151,7 @@ func _consume_plan() -> void:
 	if job.has("expected_before"): request.expected_before = job.expected_before
 	if str(job.tool)=="Replace Material":
 		request.expected_before=planned.expected_before
-		request.source_allowed=PackedInt32Array([int(job.source_material)])
+		request.source_allowed=PackedInt32Array([CyberMaterialFinish.material_of(job.source_material)])
 	var admitted: Dictionary = host.simulation_worker.paint_queue(request)
 	if admitted.get("status","") != "queued":
 		_history_replay.clear()
@@ -1003,7 +1211,13 @@ func _receive(receipt: Dictionary) -> void:
 	var operation := _operation
 	_operation = {}
 	var current := _current()
-	if str(operation.get("kind","")) == "art_context":
+	if str(operation.get("kind","")) in ["art_context","strata_capture"] and receipt.get("materials") is PackedInt32Array:
+		# These readers count and copy material identity. Looks stay with Play cells.
+		receipt = receipt.duplicate(false)
+		var plain: PackedInt32Array = receipt.materials.duplicate()
+		for i: int in plain.size(): plain[i] = CyberMaterialFinish.material_of(plain[i])
+		receipt.materials = plain
+	if str(operation.get("kind","")) in ["art_context","gen_context"]:
 		var observed := receipt.duplicate(false)
 		if bool(operation.get("cancel_requested",false)):
 			observed.status = "cancelled"
@@ -1108,6 +1322,7 @@ func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictiona
 	var before_edits: Array = job.setup.edits.duplicate(true)
 	if prepared.accepted:
 		bench.applied.edits = prepared.setup.edits.duplicate(true)
+		if complete and job.has("metadata"): _set_metadata(bench.applied,job.metadata,action == "undo")
 		_save_hold = false
 	else:
 		_save_hold = true
@@ -1129,6 +1344,7 @@ func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictiona
 				"before":receipt.before.duplicate(),"after":receipt.after.duplicate(),
 				"before_edits":before_edits,"after_edits":bench.applied.edits.duplicate(true),
 				"recover_only":not prepared.accepted}
+			if complete and prepared.accepted and job.has("metadata"): record.metadata = job.metadata
 			_undo_stack.append(record)
 			_trim_history()
 			_history_fence = _source(receipt)
@@ -1232,6 +1448,7 @@ func _start_reverse(action: String, continuing_history: bool = false) -> bool:
 		"generated":bench._generated_active.duplicate(true),"extent":extent(),
 		"material_baseline":bench._material_baseline.duplicate(false),
 		"fence":_source(_current()),"label":action.capitalize()+" "+str(record.label)}
+	if record.has("metadata"): job.metadata = record.metadata
 	return _start_planner(job)
 
 func local_to_cell(position: Vector2) -> Vector2i:

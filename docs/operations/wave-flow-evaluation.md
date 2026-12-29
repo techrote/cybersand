@@ -4,11 +4,23 @@ status: Current
 document-kind: guide
 scope: Experimental PR 631 Wave Flow desktop controls, comparative fixtures, actual native diagnostics, authored restart and separately bounded cumulative checkpoint admission
 canonical-for: [wave-flow-evaluation]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-29
 related-documents: [../architecture/wave-flow-v1.md, lcb-manual-comparison-ux.md, ../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
 # Wave Flow evaluation
+
+## How do I measure a live discharge with moving slabs?
+
+Use the [Windows evaluator](../../tools/destruction/README.md) at
+`-Case spillway` for a single breach or `-Case flood` for two facing
+breaches into the same pool. Take normal and reverse orders, then a
+separate `-Ledger` run. In the cumulative Wave samples, differences of
+`wave_column_rows` include `wave_deep_rows`. Body columns and presses
+count visits and pressure contributions. Boundary transfers measure
+absolute units, while internal and boundary faces count work. Compare
+both water totals including spray, hashes and release timing before
+using [performance results](destruction-at-scale.md).
 
 ## Water Lab (consolidated Workbench UI)
 

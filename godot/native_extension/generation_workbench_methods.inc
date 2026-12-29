@@ -115,8 +115,8 @@ Dictionary CyberWorldGenerator::advance_stage_region(std::int64_t budget) {
             if (cells.resize(static_cast<std::int64_t>(job.cells.size())) != OK ||
                 final_cells.resize(static_cast<std::int64_t>(job.final_cells.size())) != OK ||
                 checks.resize(static_cast<std::int64_t>(job.checks.size())) != OK) throw std::runtime_error("cannot allocate copied stage region");
-            std::memcpy(cells.ptrw(), job.cells.data(), job.cells.size());
-            std::memcpy(final_cells.ptrw(), job.final_cells.data(), job.final_cells.size());
+            if (!pack_compact_materials(cells, job.cells) || !pack_compact_materials(final_cells, job.final_cells))
+                return failure("Stage region requires the wide Workbench paint plane");
             std::memcpy(checks.ptrw(), job.checks.data(), job.checks.size()*sizeof(std::int32_t));
             result["cells"] = cells; result["stage_cells"] = cells; result["final_cells"] = final_cells; result["projection_checks"] = checks;
             // Material checksum is separate from revision/session admission.

@@ -31,19 +31,19 @@ native updates; a masked or excluded cell is paused, not secretly simulated.
 | 134 | Ash | Light gray settling powder using existing granular transport. | Residue and decomposer food. Existing Coal still produces Dust. |
 | 135 | Resin | Viscous liquid; `a` cure starts at 64; `b` advances the four-update cure divider. Loses one unit, or four beside Cured Resin. | Cures while blocked or moving; heat ignites it. |
 | 136 | Cured Resin | Solid amber seal; existing combustible kernel and `b` burn state. | Intentionally structural product for plugs and translucent fills. |
-| 137 | Aerogel | Lightweight porous solid captures one Oil/Vapour cell and becomes Resin with 32 cure units. Heat makes Ash. | No Water absorption, hidden reservoir or thermal-insulation solver. |
+| 137 | Aerogel | Lightweight porous solid captures one Oil/Vapour cell, hands it to dry pores further in, then becomes Resin with 32 cure units. Heat makes Ash. | No Water absorption, hidden reservoir or thermal-insulation solver. |
 | 138 | Conductive Granules | Settling powder; `b` charge, `a` two-update decay divider. Spark/active Synaptech supply charge; neighboring Metal/granules share half their remaining charge. | Excites Synaptech; does not emit Spark or invoke Metal's Water-boiling branch. |
 | 139 | Nano Feed | Gold settling feedstock. | Consumers explicitly spend each feed cell. |
 | 140 | Nano Waste | Dark settling residue. | Inert to nanokernels; finite-life living decomposers can recycle it under their separate budgets. |
 | 141 | Nano Seed | Dormant seed spends one adjacent Feed and becomes Branchite with 48 growth units. | No feed means no growth; Inhibitor blocks activation. |
 | 142 | Morph Gel | Viscous liquid; `a` lifetime starts at 128, `b` eight-update divider. With Feed and two neighboring hard surfaces it spends Feed and becomes Branchite with 12 units. | Fits junctions; unused gel becomes Waste; Inhibitor suppresses conversion. |
 | 143 | Branchite | `a` finite growth energy, `b` one of five upward/lateral headings. Each new cell costs one energy; forks divide the remainder. | Blocked tips sleep. Depleted segments spend one Feed for 32 units. Heat makes Ash; Inhibitor stops growth. |
-| 144 | Repair Gel | Viscous liquid becomes Scar Tissue only between opposing hard surfaces and adjacent to Feed. | One Feed per repaired cell; a lone floor is insufficient. |
+| 144 | Repair Gel | Viscous liquid swallows Feed and builds a row of Scar Tissue between hard sides up to five cells apart. | One Feed per repaired cell, with no Waste; a lone floor is insufficient. |
 | 145 | Scar Tissue | Stable solid repair product. | Intentionally inert; no autonomous repair/memory claim. |
 | 146 | Synaptech | `a`: four-step excitation; `b`: twelve-step refractory period, on the two-tick lane. Reads Spark, charged Metal/granules, firing neighbors and Pulse Cell. | Actual traveling waves and refractory suppression; Inhibitor blocks excitation. |
 | 147 | Pulse Cell | `a`: initially 24 pulses; `b`: 24-step cooldown. Its 24/23 phase excites receptive neighbors. | Every pulse spends fuel, even unconnected. One Feed restores 24 pulses. Inhibitor closes its active phase. |
 | 148 | Inhibitor Cell | Stationary suppressor read by neighboring kernels. | Stops nanogrowth, gel conversion and signals; accelerates Goo expiry. No world scan. |
-| 149 | Grey Goo | Selectively consumes Plant/Fungus/Seed, Wood/Oak Timber, Resin/Cured Resin and Feed. `a`: lifetime initially 96; `b`: two-update divider. Replication divides life minus one. | Food never replenishes life. No Water/arbitrary terrain consumption. Acid makes Waste; heat makes Ash; Inhibitor blocks replication and quadruples decay. |
+| 149 | Grey Goo | Selectively consumes Plant/Fungus/Seed, Wood/Oak Timber, Resin/Cured Resin and Feed. `a`: lifetime initially 96; `b`: six-update divider, two when inhibited. Replication divides life minus one. | Food never replenishes life. No Water/arbitrary terrain consumption. Acid makes Waste; heat makes Ash; Inhibitor blocks replication and quadruples decay. |
 
 ## Paint-and-play recipes
 

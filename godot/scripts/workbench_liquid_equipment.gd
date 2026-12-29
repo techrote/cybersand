@@ -48,6 +48,18 @@ const MAX_COLUMN_RISE := 64
 const SURFACE_SPREAD := 6
 const SURFACE_DROP := 32
 const KEYS := ["version","valves","drain","nozzle","supply","pump","pipe_capacity"]
+# Optional "links": the World itself works a device. Each row is {"when","at","do"}:
+#   when "lit"  a Signal Lamp cell inside `at` is lit   (a circuit reached it)
+#        "wet"  Water fills at least three quarters of `at`   (a float switch at a fill line)
+#        "dry"  no Water is left in `at`                 (an interlock on a sill)
+#   do   "drain", "nozzle" or "valve N"
+# It must hold for LINK_HOLD samples, then opens or starts the device once. A hand command still wins afterwards.
+# Nothing here moves a cell: the devices do the work, and no condition is ever assumed.
+const LINKS := "links"
+const LINK_WHEN := ["lit","wet","dry"]
+const LAMP := 231
+const LINK_EVERY := 6
+const LINK_HOLD := 5
 
 var serial := 0
 var configured := false
@@ -85,6 +97,7 @@ var _pump := false
 var _stock := 0
 var _supplied := 0
 var _pipe_capacity := 0
+var _links: Array[Dictionary] = []
 var _ticks := 0
 var _active_ticks := 0
 var _last_refusal := ""
@@ -126,7 +139,7 @@ static func _rect_error(values: Variant, label: String, size: int) -> String:
 # Strict validation shared by Setup files and the worker. Unknown keys,
 # out-of-canvas geometry and unbounded rates are refused, never clipped.
 static func validate(value: Variant, extent: Vector2i) -> String:
-	if not value is Dictionary or value.size() != KEYS.size() or not value.has_all(KEYS):
+	if not value is Dictionary or value.size() != KEYS.size()+int(value.has(LINKS)) or not value.has_all(KEYS):
 		return "Equipment block must hold exactly: " + ", ".join(KEYS) + "."
 	if not _int(value.version,VERSION,VERSION): return "Unsupported equipment version."
 	var canvas := Rect2i(Vector2i.ZERO,extent)
@@ -163,6 +176,17 @@ static func validate(value: Variant, extent: Vector2i) -> String:
 		return "Pipe capacity must be 1-%d cells and hold the supply." % MAX_PIPE_CELLS
 	if value.nozzle.is_empty() and (value.pump or int(value.supply) != 0):
 		return "Pump and supply need a nozzle."
+	if value.has(LINKS):
+		if not value.links is Array or value.links.is_empty() or value.links.size() > 8: return "Links must be a list of one to eight rows."
+		for link: Variant in value.links:
+			if not link is Dictionary or link.size() != 3 or not link.has_all(["when","at","do"]) or link.when not in LINK_WHEN: return "A link needs when (lit, wet or dry), at and do."
+			var error := _rect_error(link.at,"link",4)
+			if not error.is_empty(): return error
+			if not canvas.encloses(_rect(link.at)) or _rect(link.at).get_area() > MAX_GATE_CELLS: return "A link watches at most %d cells inside the canvas." % MAX_GATE_CELLS
+			var what: Variant = link.do
+			var works: bool = what is String and ((what == "drain" and not value.drain.is_empty()) or (what == "nozzle" and not value.nozzle.is_empty()) \
+				or (what.begins_with("valve ") and what.substr(6).is_valid_int() and int(what.substr(6)) >= 0 and int(what.substr(6)) < value.valves.size() and what == "valve %d" % int(what.substr(6))))
+			if not works: return "A link must work a device that is installed."
 	return ""
 
 
@@ -175,6 +199,9 @@ static func canonical(value: Dictionary) -> Dictionary:
 	result.supply = int(value.supply)
 	result.pump = bool(value.pump)
 	result.pipe_capacity = int(value.pipe_capacity)
+	if value.has(LINKS):
+		result[LINKS] = []
+		for link: Dictionary in value.links: result.links.append({"when":str(link.when),"at":Array(PackedInt32Array(link.at)),"do":str(link.do)})
 	return result
 
 
@@ -212,6 +239,7 @@ func _reset_runtime() -> void:
 	_stock = 0
 	_supplied = 0
 	_pipe_capacity = 0
+	_links = []
 	_ticks = 0
 	_active_ticks = 0
 	_last_refusal = ""
@@ -345,6 +373,7 @@ func _configure(world: Object, config: Dictionary, extent: Vector2i, next_serial
 		_angle = float(config.nozzle[2])
 		_speed = float(config.nozzle[3])
 		_nozzle_rate = int(config.nozzle[4])
+	for link: Dictionary in config.get(LINKS,[]): _links.append({"when":link.when,"at":_rect(link.at),"do":link.do,"held":0,"done":false})
 	_pump = bool(config.pump)
 	_pipe_capacity = int(config.pipe_capacity) * _unit
 	_stock = int(config.supply) * _unit
@@ -377,6 +406,7 @@ func before_tick(world: Object) -> void:
 	var drained_before := _drained_water
 	var injected_before := _injected_water
 	var waiting := 0
+	if not _links.is_empty() and _ticks%LINK_EVERY == 0: _step_links(world)
 	for valve: Dictionary in _valves:
 		_step_valve(world,valve)
 		waiting += int(valve.waiting)
@@ -384,6 +414,28 @@ func before_tick(world: Object) -> void:
 	if _nozzle_on: _step_nozzle(world)
 	_last = {"tick":_ticks,"drained":_drained_water-drained_before,"injected":_injected_water-injected_before,"reads":_reads}
 	if _drain_open or _nozzle_on or waiting > 0: _active_ticks += 1
+
+
+func _step_links(world: Object) -> void:
+	for link: Dictionary in _links:
+		if link.done: continue
+		var at: Rect2i = link.at
+		var wet := 0
+		var lit := false
+		for y: int in range(at.position.y,at.end.y):
+			for x: int in range(at.position.x,at.end.x):
+				var material := _material(world,Vector2i(x,y))
+				if material == WATER: wet += 1
+				elif material == LAMP and link.when == "lit":
+					_reads += 1
+					lit = lit or int(world.inspect_pressure_cell(Vector2i(x,y)).get("state_a",0)) >= 48
+		var holds: bool = lit if link.when == "lit" else wet == 0 if link.when == "dry" else wet*4 >= at.get_area()*3
+		link.held = int(link.held)+1 if holds else 0
+		if link.held < LINK_HOLD: continue
+		link.done = true
+		if link.do == "drain": _drain_open = true
+		elif link.do == "nozzle": _nozzle_on = true
+		else: _set_valve(_valves[int(link.do.substr(6))],true)
 
 
 func _step_valve(world: Object, valve: Dictionary) -> void:
@@ -625,5 +677,6 @@ func receipt() -> Dictionary:
 			"emitted":_emitted,"cell_emissions":_cell_emissions,"injected_water":_injected_water,"topped_up":_topped_up,
 			"column_injections":_column_injections,"refused":_nozzle_refused.duplicate()},
 		"pipe":{"pump":_pump,"stock":_stock,"supplied":_supplied,"capacity":_pipe_capacity},
+		"links":_links.map(func(link: Dictionary) -> Dictionary: return {"when":link.when,"do":link.do,"done":link.done,"held":link.held}),
 		"last":_last.duplicate(),"last_refusal":_last_refusal,"refused":_refused,
 		"observation_serial":_observation_serial,"observations":_observations.duplicate(true)}

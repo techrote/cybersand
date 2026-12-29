@@ -141,6 +141,7 @@ func setup(controller: Control) -> void:
 	compare_buttons.append(_button(actions,"Capture active result",func() -> void: host.microscenario_capture()))
 	compare_text = _text(form)
 	overlay = RegionOverlay.new()
+	overlay.name = "MicroScenarioRegions"
 	overlay.host = host
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.clip_contents = true

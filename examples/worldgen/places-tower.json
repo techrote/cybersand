@@ -1,0 +1,21 @@
+{
+  "schema": 5,
+  "candidate": "places",
+  "seed": 1,
+  "places": {
+    "planner": 3,
+    "x": -288,
+    "width": 2560,
+    "sky": 1024,
+    "scale": 1.5,
+    "families": {
+      "tower": 1
+    },
+    "districts": {
+      "0": {
+        "family": "tower",
+        "form": "stacked"
+      }
+    }
+  }
+}

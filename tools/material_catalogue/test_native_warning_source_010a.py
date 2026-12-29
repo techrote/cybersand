@@ -9,6 +9,7 @@ import unittest
 import botanical_optimizations as optimization
 import botanical_successor
 import compatibility as guard
+import expansion_successor
 
 
 class NativeWarningSource010ATests(unittest.TestCase):
@@ -68,14 +69,14 @@ class NativeWarningSource010ATests(unittest.TestCase):
         # Authenticate the full successor chain, including committed review
         # records, ordered ancestry, per-path hashes and current protected bytes.
         admitted = optimization.admitted(
-            guard.ROOT, guard.ROOT, botanical_successor.SUCCESSOR, guard)
+            expansion_successor.predecessor_root(guard.ROOT), guard.ROOT, botanical_successor.SUCCESSOR, guard)
         self.assertEqual(admitted["source_commit"],
                          "b04e220de32c702150799740214baf2d2720a6ac")
         self.assertEqual(admitted["mission"], optimization.WAVE_DISCHARGE_HASH_MISSION)
         successor = optimization.TRANSITIONS[88]
         self.assertEqual(successor["path"], path)
         self.assertEqual(successor["from_lf_sha256"], guard.sha(after))
-        current = guard.lf((guard.ROOT / path).read_bytes())
+        current = guard.lf((expansion_successor.predecessor_root(guard.ROOT) / path).read_bytes())
         self.assertEqual(current, guard.lf(admitted["sources"][path]))
         self.assertEqual(current, guard.lf(source(successor["source_commit"])))
         self.assertEqual(guard.sha(current), successor["to_lf_sha256"])

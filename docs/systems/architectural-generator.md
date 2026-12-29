@@ -6,7 +6,7 @@ scope: Opt-in schema-4 architectural controls, versioned native geometry and bou
 canonical-for: [architectural-generator-controls, architectural-style-projects, architectural-zone-coverage]
 keywords: [architecture, GEN-007, styles, zones, coverage, tunnels, doors, windows, Hilbert, Arcology, Vault]
 last-reviewed: 2026-11-20
-related-documents: [procedural-world-generation.md, procedural-typed-spatial-fields.md, procedural-hierarchical-generation.md, generation-workbench-2.md, explore001-generated-playable-maps.md, ../operations/architectural-generator-playtest.md]
+related-documents: [gen-places.md, procedural-world-generation.md, procedural-typed-spatial-fields.md, procedural-hierarchical-generation.md, generation-workbench-2.md, explore001-generated-playable-maps.md, ../operations/architectural-generator-playtest.md]
 ---
 
 # Architectural Generator — Phase A and bounded Phase B

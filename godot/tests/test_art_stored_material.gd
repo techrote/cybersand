@@ -117,8 +117,15 @@ func native_case(workers: int) -> void:
 	var denied: Dictionary = worker.art_queue(PackedInt32Array([16,10]),28,Rect2i(0,0,96,96),[],worker.art_state().epoch,[0,58])
 	check(denied.status=="refused" and denied.refused==1 and denied.checked==0
 		and world.stored_material_at(16,10)==0,"disabled destination is explicitly refused before native writes")
-	denied = worker.art_queue(PackedInt32Array([16,10]),1,Rect2i(0,0,96,96),[],worker.art_state().epoch,[1])
-	check(denied.status=="refused" and denied.refused==1,"unsupported destination is refused without changing the palette")
+	# Wall is an admitted destination only when explicitly enabled. Once laid,
+	# it is protected source stock even for a subsequent enabled erase.
+	receipt = apply(worker,PackedInt32Array([18,10]),1,[],[1])
+	check(receipt.changed==1 and receipt.readback==[[18,10,0,1]],"enabled Wall destination reaches native storage")
+	receipt = apply(worker,PackedInt32Array([18,10]),0)
+	check(receipt.excluded==1 and receipt.changed==0 and world.stored_material_at(18,10)==1,"agent erase cannot overwrite Wall")
+	denied = worker.art_queue(PackedInt32Array([16,10]),10,Rect2i(0,0,96,96),[],worker.art_state().epoch,[10])
+	check(denied.status=="refused" and denied.refused==1 and denied.checked==0
+		and world.stored_material_at(16,10)==0,"reserved destination is refused even if enabled")
 	var queued: Dictionary = worker.art_queue(PackedInt32Array([16,10]),58,Rect2i(0,0,96,96),[],worker.art_state().epoch)
 	check(queued.status=="queued" and world.stored_material_at(16,10)==0,"queue admission does not claim application")
 	worker._consume_art()

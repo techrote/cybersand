@@ -4,6 +4,10 @@ extends PanelContainer
 # panel has no references to native Worlds, texture packets or physics bodies.
 const IDS: Array[String] = ["play", "scripted", "effects", "background"]
 const NAMES: Array[String] = ["Play · actors and collision", "Rear architecture", "Atmosphere / effects", "Background"]
+const GROWTH: Array[String] = ["", "falls", "background", "scripted", "effects"]
+const WALLS: Array[String] = ["near", "scripted", "all", "stay"]
+const WALL_NAMES: Array[String] = ["All but the farthest layer fall with Play", "Only Rear architecture falls with Play", "Every rear layer falls with Play", "Stay as drawn"]
+const GROWTH_NAMES: Array[String] = ["Stays where it grew", "Falls", "Clings to Background", "Clings to Rear architecture", "Clings to Atmosphere / effects"]
 const DEMOS: Array[String] = ["industrial-assembly", "arcology", "cavern"]
 const AuthoringPanel = preload("res://scripts/depth/workbench_strata_authoring_panel.gd")
 const OpticsPanel = preload("res://scripts/depth/workbench_strata_optics_panel.gd")
@@ -18,8 +22,12 @@ var _locked := CheckBox.new()
 var _solo := CheckBox.new()
 var _opacity := HSlider.new()
 var _depth := HSlider.new()
+var _growth := OptionButton.new()
+var _walls := OptionButton.new()
+var _kept := Label.new()
 var _parallax := HSlider.new()
 var _fog := HSlider.new()
+var _sky := preload("res://scripts/depth/strata_far_picker.gd").new()
 var _target := Label.new()
 var _clock := Label.new()
 var _status := Label.new()
@@ -50,7 +58,9 @@ func mount(mediator: Node) -> void:
 	heading.text = "STRATA THEATRE"
 	heading.add_theme_font_size_override("font_size", 19)
 	outer.add_child(heading)
-	_tabs.custom_minimum_size = Vector2(540, 420)
+	_tabs.custom_minimum_size = Vector2(472, 420)
+	_tabs.use_hidden_tabs_for_min_size = false
+	_tabs.clip_tabs = true
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	outer.add_child(_tabs)
@@ -84,6 +94,44 @@ func mount(mediator: Node) -> void:
 	_slider(rows, "Relative depth", _depth, 0.0, 1.0, 0.05, func(value: float) -> void: _layer({"depth":value}))
 	_slider(rows, "Parallax strength", _parallax, 0.0, 2.0, 0.05, func(value: float) -> void: _presentation({"parallax_strength":value}))
 	_slider(rows, "Distance haze", _fog, 0.0, 1.0, 0.05, func(value: float) -> void: _presentation({"fog_strength":value}))
+	_sky.mount(controller)
+	rows.add_child(_sky)
+	var growth_row := HBoxContainer.new()
+	rows.add_child(growth_row)
+	var growth_label := Label.new()
+	growth_label.text = "Growth in mid-air"
+	growth_label.custom_minimum_size.x = 130
+	growth_row.add_child(growth_label)
+	for caption: String in GROWTH_NAMES: _growth.add_item(caption)
+	_growth.fit_to_longest_item = false
+	_growth.clip_text = true
+	_growth.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_growth.tooltip_text = "Plants, moss, fungi and kelp in the play layer that touch nothing firm. Clings: they hold wherever the chosen layer has something drawn behind them, and fall where it is empty."
+	_growth.item_selected.connect(func(index: int) -> void: _presentation({"growth":GROWTH[index]}))
+	growth_row.add_child(_growth)
+	var wall_row := HBoxContainer.new()
+	rows.add_child(wall_row)
+	var wall_label := Label.new()
+	wall_label.text = "Back walls"
+	wall_label.custom_minimum_size.x = 130
+	wall_row.add_child(wall_label)
+	for caption: String in WALL_NAMES: _walls.add_item(caption)
+	_walls.fit_to_longest_item = false
+	_walls.clip_text = true
+	_walls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_walls.tooltip_text = "Once Play breaks: a back wall holds on to the structure drawn around it and comes down where that is gone. What was drawn far from any structure is scenery and stays."
+	_walls.item_selected.connect(func(index: int) -> void: controller.set_back_walls(WALLS[index]))
+	wall_row.add_child(_walls)
+	var keep := Button.new()
+	keep.text = "Keep selection"
+	keep.tooltip_text = "The selected area of the rear layers never comes down."
+	keep.pressed.connect(func() -> void: controller.keep_wall(controller.selection))
+	wall_row.add_child(keep)
+	var free_all := Button.new()
+	free_all.text = "Clear kept"
+	free_all.pressed.connect(func() -> void: controller.clear_kept_walls())
+	wall_row.add_child(free_all)
+	wall_row.add_child(_kept)
 	_clock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(_clock)
 	var history := HBoxContainer.new()
@@ -207,6 +255,10 @@ func refresh(document: Dictionary, status: String = "") -> void:
 	_solo.set_pressed_no_signal(str(settings.get("solo", "")) == active)
 	_opacity.set_value_no_signal(float(plane.get("opacity", 1.0)))
 	_depth.set_value_no_signal(float(plane.get("depth", 0.0)))
+	_sky.refresh(settings)
+	_growth.select(maxi(0,GROWTH.find(str(settings.get("growth","")))))
+	_walls.select(maxi(0,WALLS.find(str(settings.get("back_walls","near")))))
+	_kept.text = "%d kept" % settings.get("keep_walls",[]).size() if not settings.get("keep_walls",[]).is_empty() else ""
 	_parallax.set_value_no_signal(float(settings.get("parallax_strength", 0.75)))
 	_fog.set_value_no_signal(float(settings.get("fog_strength", 0.20)))
 	_depth.editable = active != "play"
@@ -228,7 +280,7 @@ func refresh(document: Dictionary, status: String = "") -> void:
 func _page(title: String) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.name = title
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(scroll)
 	var rows := VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL

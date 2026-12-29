@@ -1,0 +1,217 @@
+{
+ "modest": {
+  "turns": 599,
+  "differing_turns": 0,
+  "only_one_build": 0,
+  "before": {
+   "most_loose": 1,
+   "median": 6.6,
+   "p95": 8.7,
+   "p99": 12.7,
+   "worst": 18.4,
+   "mean": 6.9,
+   "parts": {
+    "commit": 1.27,
+    "complete": 1.04,
+    "synchronize": 1.01,
+    "observe": 0.43,
+    "physics": 0.45,
+    "publish": 0.77,
+    "prepare": 0.2
+   },
+   "over16": 0,
+   "heavy_median": null
+  },
+  "after": {
+   "most_loose": 1,
+   "median": 6.1,
+   "p95": 9.2,
+   "p99": 14.2,
+   "worst": 20.0,
+   "mean": 6.5,
+   "parts": {
+    "commit": 0.92,
+    "complete": 1.1,
+    "synchronize": 0.72,
+    "observe": 0.45,
+    "physics": 0.48,
+    "publish": 0.78,
+    "prepare": 0.21
+   },
+   "over16": 1,
+   "heavy_median": null
+  }
+ },
+ "settled": {
+  "turns": 600,
+  "differing_turns": 0,
+  "only_one_build": 0,
+  "before": {
+   "most_loose": 12,
+   "median": 13.9,
+   "p95": 17.1,
+   "p99": 21.6,
+   "worst": 53.3,
+   "mean": 14.2,
+   "parts": {
+    "commit": 5.75,
+    "complete": 1.92,
+    "synchronize": 1.87,
+    "observe": 0.6,
+    "physics": 0.49,
+    "publish": 0.72,
+    "prepare": 0.49
+   },
+   "over16": 6,
+   "heavy_median": 13.9
+  },
+  "after": {
+   "most_loose": 12,
+   "median": 10.3,
+   "p95": 18.7,
+   "p99": 24.1,
+   "worst": 29.3,
+   "mean": 11.5,
+   "parts": {
+    "commit": 2.45,
+    "complete": 2.1,
+    "synchronize": 1.73,
+    "observe": 0.65,
+    "physics": 0.53,
+    "publish": 0.82,
+    "prepare": 0.54
+   },
+   "over16": 9,
+   "heavy_median": 10.3
+  }
+ },
+ "tumble": {
+  "turns": 110,
+  "differing_turns": 0,
+  "only_one_build": 0,
+  "before": {
+   "most_loose": 12,
+   "median": 16.0,
+   "p95": 20.4,
+   "p99": 24.5,
+   "worst": 26.7,
+   "mean": 16.4,
+   "parts": {
+    "commit": 6.07,
+    "complete": 3.0,
+    "synchronize": 2.06,
+    "observe": 0.65,
+    "physics": 0.7,
+    "publish": 0.78,
+    "prepare": 0.53
+   },
+   "over16": 33,
+   "heavy_median": 16.0
+  },
+  "after": {
+   "most_loose": 12,
+   "median": 16.6,
+   "p95": 20.6,
+   "p99": 24.6,
+   "worst": 27.8,
+   "mean": 17.0,
+   "parts": {
+    "commit": 5.92,
+    "complete": 3.25,
+    "synchronize": 1.91,
+    "observe": 0.72,
+    "physics": 0.77,
+    "publish": 0.85,
+    "prepare": 0.59
+   },
+   "over16": 48,
+   "heavy_median": 16.6
+  }
+ },
+ "chain": {
+  "turns": 2125,
+  "differing_turns": 0,
+  "only_one_build": 0,
+  "before": {
+   "most_loose": 12,
+   "median": 22.7,
+   "p95": 33.0,
+   "p99": 45.7,
+   "worst": 181.0,
+   "mean": 23.8,
+   "parts": {
+    "commit": 10.63,
+    "complete": 3.73,
+    "synchronize": 3.19,
+    "observe": 1.26,
+    "physics": 1.13,
+    "publish": 1.08,
+    "prepare": 0.45
+   },
+   "over16": 98,
+   "heavy_median": 25.9
+  },
+  "after": {
+   "most_loose": 12,
+   "median": 17.8,
+   "p95": 28.7,
+   "p99": 37.9,
+   "worst": 178.2,
+   "mean": 18.7,
+   "parts": {
+    "commit": 6.34,
+    "complete": 3.76,
+    "synchronize": 2.3,
+    "observe": 1.25,
+    "physics": 1.05,
+    "publish": 1.09,
+    "prepare": 0.46
+   },
+   "over16": 57,
+   "heavy_median": 22.7
+  }
+ },
+ "cuts": {
+  "turns": 3626,
+  "differing_turns": 0,
+  "only_one_build": 0,
+  "before": {
+   "most_loose": 6,
+   "median": 12.5,
+   "p95": 17.3,
+   "p99": 23.8,
+   "worst": 139.3,
+   "mean": 13.1,
+   "parts": {
+    "commit": 2.95,
+    "complete": 2.16,
+    "synchronize": 2.85,
+    "observe": 0.62,
+    "physics": 0.58,
+    "publish": 0.91,
+    "prepare": 0.34
+   },
+   "over16": 7,
+   "heavy_median": null
+  },
+  "after": {
+   "most_loose": 6,
+   "median": 10.0,
+   "p95": 14.9,
+   "p99": 20.2,
+   "worst": 82.7,
+   "mean": 10.6,
+   "parts": {
+    "commit": 1.9,
+    "complete": 2.07,
+    "synchronize": 1.74,
+    "observe": 0.58,
+    "physics": 0.54,
+    "publish": 0.87,
+    "prepare": 0.32
+   },
+   "over16": 3,
+   "heavy_median": null
+  }
+ }
+}

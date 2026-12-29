@@ -4,7 +4,7 @@ status: Current
 document-kind: design
 scope: Accepted main LCB-001 native construction contract — immutable final tuples, explicit Water normalization, prepared World ownership, typed native outcomes, native run and attempt receipts, exact quantity aggregates, physical hash/CYPS2 and source-matched Windows/Linux acceptance; application-host proof and downstream family work remain open
 canonical-for: [liquid-prepared-setup, liquid-native-run-receipt, liquid-quantity-accounting]
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-28
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, liquid-state-transition-matrix.md, lcb-pressure-inertial-handoff.md, shared-workbench-authoring-data.md, ../operations/lcb-water-comparison-and-fixtures.md, ../operations/lcb-manual-comparison-ux.md, ../operations/current-and-historical-validation.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -954,6 +954,65 @@ The receipt fixtures are `controlled_native_scope`, `exploratory`,
 `caller_claims`, `selected_region`, `pressure_state_extension`,
 `normalized_bound` and `refused_attempt`. The four physical hashes are explicitly
 measured fixture facts, not independent verification of native physics.
+
+The [reaction stock vectors](../reference/liquid-run-receipt-reaction28-vectors.json)
+advance the oracle to schema 10 for the 329-slot catalogue on 28 December
+2026. The native receipt remains v1. At source
+7318f9b5c98c4df4a1c02ba3f6d24851d5903c5c, MSVC 19.44 with /O2 /MT
+and Linux GCC 13.3 with -O1 independently measured the four tick-zero
+fixtures and agree after LF normalization. The native receipt case
+passed 165 assertions with GCC. Earlier generations retain 63 frozen
+vectors, and the 318-slot policy is refused as stale.
+
+The [envelope stock vectors](../reference/liquid-run-receipt-envelope27-vectors.json)
+advance the oracle to schema 9 for the 318-slot catalogue on 27 December
+2026. The native receipt remains v1. At source
+8fe9a4352f845cd14d6c2d896694defacb753c61, MSVC 19.44 with /O2 /MT
+and Linux GCC 13.3 with -O1 independently measured the four tick-zero
+fixtures. The native facts logs agree after LF normalization. Each
+platform passed 164 receipt assertions and the independent Python
+codec matched all seven native encodings byte for byte. Earlier
+generations retain 56 frozen vectors. Reproduce with the native
+facts probe and the receipt fixture using CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT,
+then run the liquid receipt contract with --check --native-dir DIRECTORY.
+
+The [kiln workshop vectors](../reference/liquid-run-receipt-kiln27-vectors.json)
+use oracle envelope schema 8. Native receipt version 1 already carries a
+count for both quantity arrays. Each array now contains **512 counters**
+even when every high-material counter is zero. This differs from the
+physical checkpoint encoding, which can still use the original 256 counters
+for low-ID worlds. The independent codec retains 256 for the older
+authorities and checks all seven historical requests for stale policy.
+
+On 27 December 2026 the [native facts probe](../../native/tests/liquid_run_receipt_facts_probe.cpp)
+at `03ac349da243b78ef6247c4ca0e66a0179a98255` measured empty, selected
+region, pressure and normalized Worlds at tick zero. Windows MSVC 19.44
+and MinGW GCC 14.2.0 at O2 produced identical records. Linux GCC 13.3.0
+at O1 agreed after line-ending normalization. The measured facts, binary
+hashes and source trees are in the vector file. The independent Python
+codec imports only the four physical hashes from the probe into its
+receipt encoding. Both Windows builds passed 156 receipt assertions and
+emitted seven complete encodings each. Both sets matched
+`python tools/lcb/liquid_run_receipt_contract.py --check --native-dir DIRECTORY`.
+The original 49 vectors remain byte-for-byte checked.
+
+The [earlier district draft](../reference/liquid-run-receipt-district27-vectors.json)
+retains its separate oracle envelope, schema 7. Native receipts remain v1.
+The [235-slot expansion](../reference/liquid-run-receipt-expansion23-vectors.json)
+retains its original source, byte vectors and measurements alongside the five
+earlier generations. All six historical requests must refuse as stale.
+
+On 27 December 2026 the [native facts probe](../../native/tests/liquid_run_receipt_facts_probe.cpp)
+at `ffe9ac007772a5d7c8c25fb58527cc8df1282e94` returned identical output
+under MSVC 19.44 and MinGW GCC 14.2.0 on Windows x64 at C++20 and O2.
+The new policy digests changed the empty, selected, pressure and normalized
+physical hashes. The cell tuples, Water ledger, 81 transport entries and
+16 liquid assignments were unchanged. Both compilers passed 148 receipt
+assertions with vector output. Setting `CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT`
+to a fresh directory and running the native receipt test produced seven
+files per compiler. Both sets matched the independent codec with
+`python tools/lcb/liquid_run_receipt_contract.py --check --native-dir DIRECTORY`.
+This run covers native values on Windows only.
 
 The [earlier residual evidence ledger](../audits/2026-10-24-lcb001-residual-shared-contract.md)
 preserves source-matched local/scoped executions, source manifests,

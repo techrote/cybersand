@@ -337,6 +337,9 @@ func pending_intent_lifecycle() -> void:
 	ui.set_camera(0)
 	var old_session = host.physical_actor_session
 	var old_setup: Dictionary = ui.applied.duplicate(true)
+	var trial = ui.test_play
+	trial.child = true
+	set_meta(trial.RUN,{"eligible":true})
 	host.reject_next_preparation = true
 	check(ui.load_mixed_actor_workshop(),"ordinary workshop action prepares before injected adoption refusal")
 	check(ui._pending_actor_workshop,"workshop has a real pending presentation intent")
@@ -346,12 +349,18 @@ func pending_intent_lifecycle() -> void:
 		"real native preparation received the explicit readiness refusal")
 	check(host.physical_actor_session==old_session and ui.applied==old_setup,
 		"refused workshop preserves old owner and complete authored map")
+	check(trial._eligible and get_meta(trial.RUN).eligible,"Refused replacement keeps Test credit")
 	check(not ui._pending_actor_workshop and ui._pending_pilot_id==-1,
 		"refused workshop clears only its pending pilot and presentation intents")
 	check(ui.apply(ui.applied,true),"unrelated successful preparation after workshop refusal")
 	if not await until(installed,"unrelated authoring adoption"): return
 	check(ui._name.text==label and ui._camera.selected==0 and ui.pilot_id()==1,
 		"refused workshop cannot rename, reframe or change pilot on a later success")
+	check(trial._eligible and ui.apply(ui.applied,false) and trial._eligible,"Retained edit and pending swap keep credit")
+	if not await until(installed,"identical replacement installed"): return
+	check(not trial._eligible and not get_meta(trial.RUN).eligible,"Installing even the same map ends Test credit")
+	trial.child = false
+	remove_meta(trial.RUN)
 	# A refused missing-model pilot would otherwise leak its reserved next ID
 	# into a later independent placement of a different human-source actor.
 	ui.select_instance(1)

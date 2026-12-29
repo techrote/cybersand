@@ -1,7 +1,11 @@
 #pragma once
 
+#include "cybersand/beside.hpp"
 #include "cybersand/object_shard.hpp"
+#include "cybersand/object_shard_strain.hpp"
+#include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_discovery.hpp"
+#include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/world.hpp"
 #include <array>
 #include <bitset>
@@ -21,7 +25,15 @@ struct OriginalInitialFixture {
     std::int64_t origin_x{}, origin_y{};
     double angle{}, vx{}, vy{}, omega{};
 };
+// Box cells most pieces stay under. Tables are reserved for this many a slot.
+inline constexpr std::uint32_t kUsualPieceArea = 16'384;
+
 struct Config {
+    // What is drawn stands, even what nothing holds, until something beside it goes away.
+    bool drawing_stands{};
+    // Whether everything hard may come loose, or only what could before that rule. Maps and
+    // jobs made earlier hang their loads from materials that then never moved.
+    bool every_solid{true};
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
     std::uint32_t scenario{1}; // 0 empty; 1 ordinary; 2 burning; 3 exchange; 4 three
@@ -113,8 +125,69 @@ struct ProtectedMotionResponse {
     MicrofragmentObservation compact_submitted{}, compact_origin{};
     double arrest_impulse{}, arrest_energy_before{}, arrest_energy_after{};
     std::int64_t arrest_source_x{}, arrest_source_y{};
+    // OBJECTSHARD-SUPPORTED-REST-001 (opt-in). The selected backend wakes a
+    // body whose transform changed since its last step, so rest is two-phase:
+    // Arm = this zero-velocity arrest rewind also holds gravity for one step
+    // (the proven support carries it); Seal = velocity-only, restore gravity
+    // and sleep; Release = restore gravity, stay awake; Wake = clear sleeping.
+    enum class Rest : std::uint8_t { None, Arm, Seal, Release, Wake };
+    Rest rest{Rest::None};
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001 slide arrest (coupling only, full
+    // bodies): the accepted pose keeps the submitted translation along the
+    // proven support at the previous rotation instead of the previous pose.
+    bool slide{};
+};
+// OBJECTSHARD-RECIPROCAL-SUPPORT-001: what ended a proven chain direction and,
+// for each arrest, the reaction a movable support would receive through the
+// jammed rubble (treated as a rigid spacer along the contact normal).
+enum class SupportKind : std::uint8_t { None, Edge, Solid, FullBody, Compact, Shape, Destination };
+struct SupportProof {
+    SupportKind kind{SupportKind::None};
+    Handle shard{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    std::int64_t x{},y{};
+    double alignment{};
+    // Evidence: the chain that proved it (first carrier, step, carriers).
+    std::int64_t origin_x{},origin_y{};std::int8_t dx{},dy{};std::uint8_t members{};
+};
+enum class SupportReactionOutcome : std::uint8_t {
+    Delivered, Shadow, Immovable, Ambiguous, Stale, Separating, SupportArrested, Energy, Capacity, NoSupport };
+struct SupportReaction {
+    std::uint64_t tick{};
+    std::uint32_t owner_compact_slot{UINT32_MAX};
+    std::uint64_t owner_id{};
+    SupportReactionOutcome outcome{SupportReactionOutcome::NoSupport};
+    SupportKind kind{SupportKind::None};
+    std::uint32_t support_compact_slot{UINT32_MAX};
+    std::uint64_t support_id{};
+    Handle support_shard{};
+    bool persistent{};
+    double normal_x{},normal_y{},alignment{},support_x{},support_y{};
+    double owner_approach{},support_approach{},owner_inverse_mass{},support_inverse_mass{};
+    double arrest_impulse{},impulse{},support_dvx{},support_dvy{},support_dw{},support_angular_impulse{};
+    // Evidence only (OBJECTSHARD-SHARED-WEDGE-001): poses and velocities at
+    // the proposal, the proving chain and the cohort's final disposition.
+    double owner_x{},owner_y{},owner_rotation{},owner_vx{},owner_vy{},owner_w{};
+    double support_pose_x{},support_pose_y{},support_rotation{},support_vx{},support_vy{},support_w{};
+    double contact_x{},contact_y{};
+    std::int64_t chain_x{},chain_y{};std::int8_t chain_dx{},chain_dy{};std::uint8_t chain_members{};
+    bool published{},reverted{};
+    double energy_before{},energy_after{},arrest_energy_after{};
 };
 // One bounded contact arrest of the last accepted motion segment.
+// OBJECTSHARD-P1-RUBBLE-COUPLING-001: one perfectly inelastic exchange between
+// two full-body owners that are arrested against each other through the same
+// rubble in one accepted cohort (evidence ledger; published with the cohort).
+struct RubblePairRecord {
+    std::uint64_t serial{}, tick{};
+    Handle a{}, b{};
+    std::uint64_t a_body_generation{}, b_body_generation{}, a_geometry_revision{}, b_geometry_revision{};
+    double normal_x{}, normal_y{}, approach{}, impulse{}, energy_before{}, energy_after{};
+    double a_dvx{}, a_dvy{}, a_dw{}, b_dvx{}, b_dvy{}, b_dw{};
+    std::int64_t chain_x{}, chain_y{};
+    std::uint8_t kind{}; // 1 one-sided against a moving support, 2 mutual pair
+    std::uint64_t call{}; // accepted motion-call serial (one solver substep)
+};
 struct ContactArrest {
     std::uint32_t compact_slot{UINT32_MAX};
     Handle shard{};
@@ -124,6 +197,51 @@ struct ContactArrest {
     double impulse{}, energy_before{}, energy_after{};
     std::int64_t source_x{}, source_y{};
     bool persistent{};
+    SupportProof support{}; // best-aligned proven support (evidence and rest)
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001: a two-body exchange with a full-body
+    // support replaced the one-sided stop (velocity of the support it saw).
+    bool coupled{};
+    double coupled_support_vx{}, coupled_support_vy{};
+    // Slide arrest: `arrested` holds the revalidated slide pose, not the
+    // previous pose; cleared when it falls back to the exact previous pose.
+    bool slid{};
+    // Displacement block: no legal place for the material in front of the owner
+    // (or it followed such an owner). Exact previous pose, velocity only reduced.
+    bool confined{};
+};
+// OBJECTSHARD-SUPPORTED-REST-001: a validated rest certificate. While it is
+// active its owner sleeps in the backend; it is checked at every motion call
+// against the owner's readback, the occupied material around its pose and its
+// supporting owner, and the owner is woken (or the certificate dropped) on any
+// change.
+struct RestCertificate {
+    bool active{};
+    bool sealed{};
+    std::uint64_t key{};
+    std::uint32_t compact_slot{UINT32_MAX};
+    Handle shard{};
+    double x{},y{},rotation{};
+    SupportProof support{};
+    double support_x{},support_y{},support_rotation{};
+    double normal_x{},normal_y{},contact_x{},contact_y{};
+    // Owner identity at certification (full: body generation, geometry
+    // revision; compact: resource id, transaction, reservation generation).
+    std::uint64_t identity_a{},identity_b{},identity_c{};
+    std::uint64_t digest{};
+    std::uint32_t cells{};
+    std::uint64_t since{};
+    // Deliver mode only: the reaction this owner gave its support per call
+    // while it was being certified (impulse units), held while it sleeps.
+    double load_x{},load_y{},load_angular{};std::uint32_t load_calls{};
+};
+struct RestStatus {
+    std::uint64_t issued{}, sealed{}, released{}, backend_wakes{}, chatter{}, native_wakes{}, wake_band{}, wake_support{}, wake_mode{},
+        dropped_identity{}, dropped_moved{}, refused_band{}, refused_support{}, held_owner_calls{}, validations{},
+        absorbed_contacts{}, absorb_refused{}, absorbed_zero{}, refused_load{};
+    double absorbed_impulse{};
+    std::array<double,7> last_refused{}; // dvx, dvy, dw, normal x, normal y, support kind, reason
+
+    std::uint32_t active{}, max_backoff{};
 };
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
@@ -136,7 +254,7 @@ struct MotionDiagnostic {
     bool contact_history_pending{}, contact_history_blocked{}, contact_history_committed{};
     std::uint32_t contact_history_exposures{}, contact_history_fences{}, contact_history_segments{};
     std::uint32_t contact_history_constrained_count{};
-    std::array<std::uint64_t, 16> contact_history_constrained_owners{};
+    std::array<std::uint64_t, kMaximumShards> contact_history_constrained_owners{};
     std::uint64_t contact_history_origin_pose_serial{};
     std::uint64_t material_revision_before{},material_revision_after{},semantic_tick_before{},semantic_tick_after{};
     const char* stage{"none"};
@@ -300,7 +418,9 @@ struct BodyView {
 // snapshot, borrowed storage span, RID or permission to tick. Ordinary M3
 // snapshot semantics and mutable storage remain unchanged.
 struct OwnerReadback {
-    static constexpr std::size_t kBodySlots = 16;
+    // The most one owner can be configured for. How many it has is
+    // Config::limits.max_shards; nothing loops over slots it was not given.
+    static constexpr std::size_t kBodySlots = kMaximumShards;
     std::uint64_t session{}, world_incarnation{}, tick{};
     std::uint32_t active_count{}, copied_count{};
     bool world_available{}, paused{}, quarantined{}, promotion_pending{}, truncated{};
@@ -319,16 +439,37 @@ struct Metrics {
     std::uint64_t chemistry_cells{}, products_created{}, output_blocked{}, sand_ingested{};
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
+    std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
+    std::uint64_t sided_relocations{}, crowded_relocations{}, vented_cells{};
+    std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{}, shattered_specks{};
+    std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
-        contact_cascade_arrests{}, chain_split_roundings{};
+        contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
+        shared_wedge_excitations{}, shared_wedge_retained{}, shared_wedge_compositions{}, shared_wedge_energy_refusals{},
+        rubble_pair_resolutions{}, rubble_pair_separating{}, rubble_pair_energy_refusals{},
+        coupled_slide_arrests{}, coupled_slide_fallbacks{};
+    std::uint64_t displacement_blocks{}, displacement_block_followers{}, displacement_block_persistent{},
+        displacement_block_fallbacks{}, displacement_block_latched{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
     std::uint64_t batch_edits{}, batch_requested_cells{}, batch_changed_cells{}, batch_geometry_rebuilds{};
     std::uint64_t batch_target_ns{}, batch_mutation_ns{}, batch_geometry_ns{};
     std::uint64_t world_ns{}, chemistry_ns{}, contact_ns{}, occupancy_ns{}, geometry_ns{}, snapshot_ns{};
+    std::uint64_t raster_replays{}, plan_reuses{};
     std::uint64_t discovery_ns{},terrain_ns{},exchange_ns{},relocation_ns{};
+    std::uint64_t terrain_scan_ns{},terrain_build_ns{},terrain_claim_ns{};
+    std::uint64_t terrain_rebuilt{},terrain_tiles_checked{},terrain_deferred{};
+    std::uint64_t frontier_finalized{},frontier_work{};
+    // Prepare (including seed and geometry) is nested in discovery. Validate
+    // and debit follow the physical reservation on the owning thread.
+    std::uint64_t capture_prepare_ns{},capture_seed_ns{},capture_geometry_ns{},capture_validate_ns{},capture_debit_ns{};
+    std::uint64_t raster_generate_ns{},raster_replay_ns{},material_scan_ns{},destination_ns{},compose_ns{};
+    std::uint64_t swift_ns{},head_flow_ns{},growth_ns{};
+    std::uint64_t wake_cover{},wake_overlap{},wake_unchanged{},wake_sweep{},wake_contact{};
+    std::uint64_t mask_blocks_read{},mask_blocks_skipped{};
+    std::uint64_t raster_patch_words{},raster_patch_passes{},raster_paint_cells{};
     std::uint64_t maximum_pause_ns{}, maximum_geometry_age{}, maximum_geometry_wait_ns{},maximum_product_age{};
     std::size_t coordinator_bytes{}, world_bytes{}, live_bytes{}, retained_bytes{}, peak_bytes{};
 };
@@ -341,8 +482,9 @@ struct Snapshot {
     PromotionView promotion{};
     ReabsorptionView reabsorption{};
     // Valid until the next coordinator call; the facade copies these values.
-    std::span<const std::uint8_t> world_materials{};
+    std::span<const std::uint16_t> world_materials{};
     std::span<const TerrainChunk> terrain_chunks{};
+    std::uint64_t terrain_epoch{}; // Changes with any tile above, within one session.
     std::span<const Shard> shards{};
     // Owner-local experimental readback; only inventory() is authoritative.
     const FragmentHold* fragment_hold{};
@@ -379,7 +521,7 @@ struct ShardEditRequest {
     Payload expected{};
     std::uint32_t capability_version{kCapabilityVersion};
 };
-enum class ShardAction : std::uint8_t { Erase, Ignite, Inspect, Reabsorb };
+enum class ShardAction : std::uint8_t { Erase, Ignite, Inspect, Reabsorb, Lay, Crumble };
 struct EditSelection {
     std::uint32_t probability_ppm{1'000'000};
     std::uint64_t seed{};
@@ -444,6 +586,7 @@ public:
     [[nodiscard]] Result after_owner_world_tick(std::span<const PoseSample> poses = {});
     // GCR owner supplies exact immutable occupancy as a copy before contact.
     // No raw World, node or RID aliases cross this API.
+    [[nodiscard]] Result stage_immutable_occupancy(std::span<const World::TransientCompositionCell> cells);
     [[nodiscard]] Result set_immutable_occupancy(
         std::span<const World::TransientCompositionCell> cells);
     // Ordered, detached value claims from an owner-local native motion lane.
@@ -456,6 +599,101 @@ public:
     [[nodiscard]] std::span<const ProtectedMotionRelocation> protected_motion_relocations() const noexcept {
         return protected_motion_relocations_;
     }
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow (record only), 2 deliver.
+    // A mode change must happen before a solver segment. Deliver cannot
+    // inherit movable Rest certificates or unacknowledged boundary actions.
+    bool set_support_reaction_mode(std::uint8_t mode) noexcept;
+    // OBJECTSHARD-SHARED-WEDGE-001 (research, default 0 off). 1: a persistent
+    // (resting) arrest keeps a genuine excitation, a velocity jump beyond
+    // kWedgeExcitation since the velocity it was last given, as an inelastic
+    // normal stop with bounded friction, under a budget that decays by
+    // kWedgeDecay per consecutive arrest (gravity alone never re-arms it); and,
+    // with support reaction delivery, a reaction to a support that is itself
+    // at persistent rest in the same cohort is composed into that support's
+    // arrest instead of being reverted, under a whole-cohort energy check.
+    static constexpr double kWedgeExcitation=2.0, kWedgeRest=0.5, kWedgeDecay=0.8;
+    void set_shared_wedge_mode(std::uint8_t mode) noexcept {shared_wedge_mode_=mode<=1?mode:0;}
+    // OBJECTSHARD-P1-RUBBLE-COUPLING-001 (research, default 0 off; needs contact
+    // arrest). 1: two full-body owners arrested against each other through the
+    // same rubble chain in one cohort share one inelastic normal impulse
+    // instead of two one-sided stops. Poses stay rewound; velocity only.
+    // Enabling refuses (false) while a movable-support rest action or seal is
+    // live, exactly like Deliver: a sleeping owner would withhold its load.
+    bool set_rubble_coupling_mode(std::uint8_t mode) noexcept;
+    // Owner normal speed above which a full-body support counts as receding.
+    static constexpr double kCouplingRecede=0.05;
+    // With coupling on, a contact chain moves only along the lattice
+    // components of the octant nearest its contact normal: a cardinal
+    // direction is admissible when its alignment with the normal exceeds
+    // sin(pi/8). Off, the incumbent rule (any positive alignment) is unchanged.
+    static constexpr double kCouplingChainAlignment=0.38268343236508984;
+    [[nodiscard]] std::uint8_t rubble_coupling_mode() const noexcept {return rubble_coupling_mode_;}
+    // OBJECTSHARD-P1-TRANSIT-001 (prototype, default off). Anchored in-transit
+    // custody for a hard-surface native grain stalled between a rigid owner below
+    // whose raster covers the next row and anything above. Storage, serial and
+    // World payload stay at the lane's anchor cell; only the native contact
+    // footprint (a full-size unit box) drops below it, integrated at the lane's
+    // own 60 cells/s^2 and bounded by the support owner's before and after shapes.
+    // Staged per segment; committed only at an accepted frontier.
+    struct RubbleTransitRecord {
+        std::uint64_t serial{};
+        std::int64_t x{},y{};
+        Payload payload{};
+        World::StoredMutationWitness witness{};
+        Handle support{};
+        std::uint64_t support_body_generation{},support_geometry{};
+        double drop{},rate{};
+        bool supported{};
+    };
+    struct RubbleTransitMetrics {
+        std::uint64_t starts{},ends{},commits{},discards{},stale_commits{},guard_admissions{},footprint_hits{},staged{},resolver_footprints{};
+    };
+    static constexpr std::size_t kRubbleTransitCapacity=64;
+    static constexpr double kRubbleTransitGravity=60.0;
+    bool set_rubble_transit(bool enabled,double segment_seconds) noexcept;
+    [[nodiscard]] bool rubble_transit_enabled() const noexcept {return rubble_transit_;}
+    [[nodiscard]] std::span<const RubbleTransitRecord> rubble_transit_records() const noexcept {return rubble_transit_records_;}
+    [[nodiscard]] const RubbleTransitMetrics& rubble_transit_metrics() const noexcept {return rubble_transit_metrics_;}
+    // The committed footprint centre for the lane's own owner-contact sweep, so
+    // both consumers test the same box. Exact serial, anchor and witness only.
+    bool rubble_transit_footprint(std::uint64_t serial,std::int64_t x,std::int64_t y,
+        const World::StoredMutationWitness& witness,double& center_x,double& center_y) noexcept {
+        if (!rubble_transit_ || rubble_transit_await_ack_) return false;
+        for (const auto& r:rubble_transit_records_) if (r.serial==serial) {
+            if (r.x!=x || r.y!=y || !(r.witness==witness)) return false;
+            center_x=static_cast<double>(x)+.5;center_y=static_cast<double>(y)+.5+r.drop;
+            ++rubble_transit_metrics_.resolver_footprints;return true;
+        }
+        return false;
+    }
+
+    [[nodiscard]] std::uint64_t rubble_pair_total() const noexcept {return rubble_pair_total_;}
+    [[nodiscard]] std::span<const RubblePairRecord> rubble_pair_records() const noexcept {
+        return {rubble_pairs_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(rubble_pair_total_,rubble_pairs_.size()))};
+    }
+    // OBJECTSHARD-SUPPORTED-REST-001 (research, default 0 off; needs contact
+    // arrest). After kRestCalls consecutive persistent arrests at one exact
+    // pose with zero arrested velocity, a gravity-scale submission and a
+    // grounded or static support, the arrest response also asks the backend
+    // to sleep the owner. Re-certification after a backend wake within
+    // kRestChatterCalls doubles the requirement (bounded backoff).
+    static constexpr std::uint32_t kRestCalls=6, kRestChatterCalls=24, kRestBandCells=1024, kRestMaxBackoff=4;
+    static constexpr double kRestSubmission=2.0, kRestPoseTolerance=1e-4, kRestSupportDrift=1e-2, kRestSupportStill=2e-3;
+    // A sealed owner on immovable matter absorbs a native debris contact that
+    // only presses it into that support (inside the friction cone, little
+    // turning): the support carries it and the owner stays asleep. Returns
+    // false (wake as usual) otherwise.
+    [[nodiscard]] bool absorb_rest_contact(std::uint32_t compact_slot,const Handle& shard,double dvx,double dvy,double dw) noexcept;
+    void set_supported_rest_mode(std::uint8_t mode) noexcept {supported_rest_mode_=mode<=1?mode:0;}
+    [[nodiscard]] std::uint8_t supported_rest_mode() const noexcept {return supported_rest_mode_;}
+    [[nodiscard]] const RestStatus& supported_rest_status() const noexcept {return rest_status_;}
+    [[nodiscard]] std::span<const RestCertificate> rest_certificates() const noexcept {return rest_certificates_;}
+    [[nodiscard]] std::uint8_t shared_wedge_mode() const noexcept {return shared_wedge_mode_;}
+    [[nodiscard]] std::uint8_t support_reaction_mode() const noexcept {return support_reaction_mode_;}
+    [[nodiscard]] std::uint64_t support_reaction_total() const noexcept {return support_reaction_total_;}
+    [[nodiscard]] std::span<const SupportReaction> support_reactions() const noexcept {
+        return {support_reactions_.data(),static_cast<std::size_t>(std::min<std::uint64_t>(support_reaction_total_,support_reactions_.size()))};
+    }
     [[nodiscard]] std::span<const ProtectedMotionResponse> protected_motion_responses() const noexcept {
         return {protected_motion_responses_.data(),protected_motion_response_count_};
     }
@@ -464,7 +702,120 @@ public:
     // native chain arrests the owner at its exact previous accepted pose with a
     // finite inelastic impulse (restitution in [0,1]) instead of refusing the
     // cohort; at most limit (<= kContactArrestLimit) owners per segment.
+    // Corrosion and fire take a cell or two off a piece every tick, and a new
+    // collision cover replaces every shape it has. With a pace set, losses of at
+    // most kGeometryNibble cells wait up to that many ticks and are covered
+    // together. Cells, inventory, occupancy and chemistry are exact throughout;
+    // only the solver's outline and mass lag. Zero, the default, waits for none.
+    static constexpr std::uint32_t kGeometryNibble = 12;
+    // A great piece under a pool loses a dozen cells in a tick or two and would never get to
+    // wait. It may lag by one cell in 64, and by no more than this many.
+    static constexpr std::uint32_t kGeometryMouthful = 64;
+    [[nodiscard]] static constexpr std::uint32_t geometry_nibble(std::uint32_t cells) noexcept {
+        return std::clamp(cells/64U,kGeometryNibble,kGeometryMouthful);
+    }
+    // Pieces due together are covered together, so that a few of them share the owner's round
+    // trip. Among more than this many some piece is always due: each then keeps its own time.
+    static constexpr std::uint32_t kGeometryCompany = 12;
+    static constexpr std::uint32_t kMaximumGeometryPace = 15;
+    void set_geometry_pace(std::uint32_t ticks,bool together=false) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);geometry_together_=together;}
+    [[nodiscard]] std::uint32_t geometry_pace() const noexcept {return geometry_pace_;}
+    // The largest piece that may be ground to rubble. The default is a scrap.
+    // A show that crushes whole floors raises it; every cell is still one grain.
+    void set_crumble_limit(std::uint32_t cells) noexcept {crumble_cells_=std::max(cells,kCrumbleCells);}
+    [[nodiscard]] std::uint32_t crumble_limit() const noexcept {return crumble_cells_;}
+    // How much of a broken solid is left as rubble, in cells out of a hundred, by
+    // what broke it. The rest is gone for good and booked as destroyed. A hundred,
+    // the default, leaves a grain for every cell.
+    enum class RubbleCause : std::uint8_t { Crushed, Shed, Cut };
+    void set_rubble_keep(RubbleCause cause,std::uint32_t percent) noexcept {rubble_keep_[static_cast<std::size_t>(cause)]=std::min(percent,100U);}
+    [[nodiscard]] std::uint32_t rubble_keep(RubbleCause cause) const noexcept {return rubble_keep_[static_cast<std::size_t>(cause)];}
+    // Every so many ticks, solid crumbs that hang on nothing (see loose_specks) turn
+    // to rubble by themselves. Zero, the default, leaves them.
+    static constexpr std::uint32_t kSpeckCells = 24;
+    // How many solver steps one accepted motion stands for. A turn may be solved in
+    // several steps and told to the World once; a piece may then have come that
+    // much further. 1, the default, is one step for one motion.
+    static constexpr std::uint32_t kMotionShareMaximum=4;
+    void survey_ahead();
+    // And if that search is through and found something, takes the next part in hand: the
+    // owner's own first prepare_next(), which copies every cell of it. Only with a share.
+    void prepare_ahead();
+    // Cells the search for loose parts may walk after each tick; 0, the default, for all at
+    // once, by whoever asks first. With a share the owner of a turn only does small searches
+    // itself, and a tower cut free comes loose a few ticks after its last support is gone.
+    void set_survey_share(std::uint32_t cells) noexcept {survey_share_=cells;survey_behind_=0;}
+    [[nodiscard]] std::uint32_t survey_share() const noexcept {return survey_share_;}
+    // Goes up with every call that was answered here. Equal numbers, an equal World
+    // revision: nothing was asked of this owner in between.
+    [[nodiscard]] std::uint64_t answers() const noexcept {return answers_;}
+    bool set_motion_share(std::uint32_t steps) noexcept {
+        if (!attached_ || steps==0 || steps>kMotionShareMaximum) return false;
+        motion_share_=steps;return true;
+    }
+    [[nodiscard]] std::uint32_t motion_share() const noexcept {return motion_share_;}
+    // General strength, for the whole World: see object_shard_strain.hpp. Turning it on
+    // takes the World as it stands for the drawing. It is asked every few ticks, on the
+    // thread that ran the tick, and only while something changed.
+    static constexpr std::uint32_t kStrainEvery = 4;
+    static constexpr std::uint32_t kStrainSettles = 8; // Answers a new World has to come to rest in.
+    void set_strength(bool on);
+    void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
+    // What is published: safe to read while the next answer is being worked out.
+    [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
+    [[nodiscard]] float strain_at(std::int64_t x,std::int64_t y) const {beside_.wait();return strain_.at(x,y);}
+    void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_stands();if (strength_) strain_.strike(x,y,weight);}
+    void strain_stands() {beside_.wait();strain_.settled();} // An edit or a blow ends the settling.
+    void strain_taken() noexcept {strain_.taken();}
+    // What stands on the canvas right now, one bit a cell, 64 by 64 a tile. Loose pieces are not in it.
+    [[nodiscard]] std::span<const std::array<std::uint64_t,64>> standing_rows() const noexcept {return tile_rows_;}
+    void set_burst(float at) {if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->set_burst(at);}
+    [[nodiscard]] std::span<const MutationJournal::Burst> take_bursts() {
+        if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->take_bursts(bursts_); else bursts_.clear();
+        return bursts_;
+    }
+    // Cells to break so that loose parts too large for one piece come down in several.
+    [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> oversize_seams() const;
+    void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
+    // A part of at most this many cells that comes off turns to native rubble there
+    // and then, and never takes a body. Zero, the default, makes a body of each.
+    static constexpr std::uint32_t kMaximumShed = 512;
+    void set_shed_limit(std::uint32_t cells) noexcept {shed_cells_=attached_ ? std::min(cells,kMaximumShed) : 0U;}
+    [[nodiscard]] std::uint32_t shed_limit() const noexcept {return shed_cells_;}
+    // Solid World cells that touch no other solid and are no part of any piece, in
+    // groups of at most `limit`: a drop of glass that set in mid-air, a crumb of
+    // lagging. Each is fixed ground to the solver, so one can hold up a floor. Read
+    // only; row order.
+    [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> loose_specks(std::uint32_t limit) const;
+    // What is solid of the loose pieces within `radius` of a World point turns to rubble
+    // where it is, and each piece goes on as what is left of it. Returns how many cells.
+    // A piece whose last change physics has yet to take is left for the next blast.
+    [[nodiscard]] std::uint32_t blast_pieces(double x,double y,double radius);
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
+    // Displacement block, armed by the one caller that can restore the solver's
+    // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
+    // has no legal place for the loose material in front of it, leaves the
+    // resident region or exceeds the motion envelope stays at its exact previous
+    // accepted pose with less velocity, and the complete cohort is planned again
+    // under unchanged rules. Every round blocks at least one more owner; the last
+    // resort blocks them all, which is the composition that is already live.
+    // Loose material a moving wall runs into stays on the side it was on: a full
+    // chamber falls with what is in it. Off, it goes to whatever space the bodies
+    // have just left, which may be behind the wall. Only when its own side has no
+    // room at all does it still go there. The compact debris route keeps the default.
+    void set_keep_sides(bool enabled) noexcept {keep_sides_=enabled && attached_;}
+    [[nodiscard]] bool keep_sides() const noexcept {return keep_sides_;}
+    // A piece covers every World cell it touches, so a vessel full to the brim holds a row
+    // less as soon as it moves by a part of a cell. By default matter with nowhere to go
+    // stops the piece. With this on it escapes instead, and is booked as destroyed.
+    void set_vent(bool enabled) noexcept {vent_=enabled && attached_;}
+    [[nodiscard]] bool vents() const noexcept {return vent_;}
+    void set_displacement_block(bool enabled) noexcept {displacement_block_enabled_=enabled && attached_;}
+    [[nodiscard]] bool displacement_block_enabled() const noexcept {return displacement_block_enabled_;}
+    static constexpr double kDisplacementBlockRetained=0.5;
+    // Candidate work of one call may reach this many ordinary plan budgets
+    // before the remaining movers are blocked together instead of one by one.
+    static constexpr std::uint64_t kDisplacementBlockBudgets=2;
     void set_chain_split_rounding(bool enabled) noexcept {chain_split_rounding_=enabled;}
     [[nodiscard]] bool chain_split_rounding() const noexcept {return chain_split_rounding_;}
     [[nodiscard]] bool contact_arrest_enabled() const noexcept { return contact_arrest_enabled_; }
@@ -781,6 +1132,16 @@ private:
     } native_edit_{};
     [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
+    void answer_strain();
+    StrainField strain_;
+    std::vector<MutationJournal::Burst> bursts_;
+    // One helper for work that reads and writes only its own values, done beside the owner's
+    // next steps. It touches no World, no Godot API and no other member. Declared after what
+    // it works on, so it is joined first.
+    mutable Beside beside_;
+    std::vector<std::array<std::uint64_t,64>> strain_rows_;
+    std::vector<std::uint32_t> strain_bodies_;
+    bool strength_{};
     [[nodiscard]] Result write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value);
     struct DiagnosticObstructionInjection {
         bool active{};
@@ -809,6 +1170,87 @@ private:
     // Attached-only sparse traversal, bounded by the same raster capacity as
     // shard_occupancy_. The standalone Lab retains its historical allocation.
     std::vector<std::uint32_t> proposed_indices_;
+    std::vector<std::uint32_t> index_scratch_;
+    // Attached-only. The World carriers one body covers are a pure function of
+    // its exact pose and its cells, so a body whose pose and revisions are bit
+    // for bit unchanged replays its last raster instead of testing every cell
+    // again. Never an authority: any mismatch or full buffer rasterises afresh.
+    struct BodyRaster {
+        Handle shard{};
+        std::uint64_t body_generation{},geometry_revision{},material_revision{};
+        double x{},y{},rotation{};
+        std::uint64_t serial{}; // Unique to one rasterisation, never reused.
+        bool valid{};
+        struct Run {std::uint32_t at{},count{};}; // Neighbouring carriers of one row.
+        std::vector<Run> runs;
+        std::size_t cells{};
+        [[nodiscard]] bool cover(std::uint32_t at,std::uint32_t count,std::uint32_t width) noexcept {
+            cells+=count;
+            if (!runs.empty() && runs.back().at+runs.back().count==at && at%width!=0) {runs.back().count+=count;return true;}
+            if (runs.size()==runs.capacity()) return false;
+            runs.push_back({at,count});return true;
+        }
+    };
+    std::vector<BodyRaster> body_rasters_;
+    // The painted list cut into row bands of like size, for the idle World's workers.
+    struct Band {std::uint32_t low{},high{};std::size_t first{},count{},loose{},hard{},overlaps{},out{},read{},skipped{};};
+    static constexpr std::size_t kBands=24,kWorthBands=16384;
+    std::array<Band,kBands> bands_{};
+    std::size_t band_count_{};
+    std::uint32_t mask_low_{UINT32_MAX},mask_high_{};
+    template <typename Work> void share(std::size_t jobs,Work& work) const {
+        const auto run=[](void* self,std::size_t job) noexcept {(*static_cast<Work*>(self))(job);};
+        if (jobs>1 && world_->run_owner_tasks(jobs,&work,run)) return;
+        for (std::size_t job=0;job<jobs;++job) work(job);
+    }
+    void paint_run(std::uint32_t at,std::uint32_t count,std::uint16_t id) noexcept;
+    void clear_painted() noexcept;
+    // The accepted list as bits, so what a motion vacates is old and not new, by the word.
+    std::vector<std::uint64_t> accepted_words_;
+    std::uint32_t accepted_low_{UINT32_MAX},accepted_high_{};
+    // Whether a square of 16 cells had any cell free to take, read once a plan. Plans only
+    // use room up, so a square without any never needs a second look.
+    struct Room {std::uint64_t plan{};bool any{};};
+    std::vector<Room> room_;
+    std::uint64_t room_plan_{};
+    [[nodiscard]] bool room_near(std::int64_t x,std::int64_t y,int radius);
+    [[nodiscard]] bool list_painted();
+    // The rasterisations the painted list was made of, while it stands. Bodies that all lie
+    // still need no second painting.
+    std::vector<std::uint64_t> painted_rasters_;
+    bool painted_{};
+    std::vector<std::uint8_t> still_; // By body slot: covers what it covered when last accepted.
+    std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
+    std::vector<std::uint32_t> raster_jobs_,damaged_slots_;
+    std::vector<std::uint8_t> damaged_words_;
+    std::uint64_t raster_serial_{};
+    // Which rasterisation of each body slot the live composition holds (zero:
+    // none). With the World revision and composition receipt it proves a plan
+    // unchanged since it was last accepted.
+    std::vector<std::uint64_t> proposed_rasters_,accepted_rasters_;
+    // Loose pieces' carriers outside hard terrain, before actor overlap.
+    bool immutable_staged_{},immutable_fresh_{};
+    std::vector<std::array<std::uint64_t,64>> tile_rows_;
+    std::vector<std::uint16_t> entry_material_;
+    std::vector<std::uint64_t> mask_words_;
+    struct BodyFacts {
+        struct Run {std::uint16_t left,right,up,down;}; // Equal cells each way, itself included.
+        Handle shard{};std::uint64_t revision{};bool fuel{},burning{};
+        std::vector<std::uint8_t> cells;
+        std::vector<Run> runs;
+        std::vector<contact::PocketOpening> openings;
+        std::vector<std::uint32_t> pockets;
+    };
+    static constexpr std::uint8_t kOpen=0,kEdge=1,kSolid=2;
+    std::vector<BodyFacts> facts_;
+    [[nodiscard]] const BodyFacts& facts(const Shard& shard,std::size_t slot);
+    void flush_staged_immutable();
+    void draw_rasters();
+    [[nodiscard]] bool begin_mask_patch();
+    void clear_damaged_words();
+    [[nodiscard]] static bool raster_current(const BodyRaster& raster,const Shard& shard,const BodyView& b) noexcept;
+    [[nodiscard]] Outcome raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster);
+    [[nodiscard]] bool accepted_plan_current() const noexcept;
     // Previous accepted sparse-mask vacancies, reused only inside the existing
     // displacement radius and global probe budget. No tick-time allocation.
     std::vector<std::uint32_t> vacated_destinations_;
@@ -818,6 +1260,50 @@ private:
         std::uint32_t protected_contact{UINT32_MAX};
     };
     std::vector<Relocation> relocations_;
+    // Relief search for displaced cells with no room beside them. They follow
+    // the connected movable material they push, up first, to its free surface.
+    // One search serves the whole plan and charges the shared probe budget.
+    static constexpr int kNearRelocationRadius = 8;
+    static constexpr std::size_t kReliefSources = 65'535;
+    static constexpr std::uint32_t kSeepageCells = 64;
+    static constexpr std::uint32_t kCrumbleCells = 64, kCrumbleReach = 12;
+    std::uint32_t crumble_cells_{kCrumbleCells};
+    static constexpr int kReliefChain = 8;
+    struct ReliefSource {
+        std::uint32_t at{},seed{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
+    };
+    std::vector<std::uint8_t> relief_step_;   // 0 unseen, else 1 + direction walked, 5 for a source
+    std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
+    std::vector<std::uint32_t> relief_seen_,relief_level_,relief_exits_;
+    std::vector<ReliefSource> relief_sources_,grain_sources_;
+    // Cells of grain a trapped group may search, for each cell it has to place and 34
+    // more: enough to cross a small room, too little to walk a heap for a pebble.
+    static constexpr std::uint32_t kGrainHeap=24;
+    std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
+    std::vector<std::array<double,3>> overlap_centres_; // Of one piece's rectangles in the World, with the radius around each.
+    bool keep_sides_{},vent_{};
+    std::vector<std::uint32_t> vented_; // Displaced cells that found no room anywhere, this plan.
+    std::uint32_t shed_cells_{};
+    bool geometry_together_{};
+    std::vector<std::uint64_t> terrain_since_; // One after the tick a tile first differed from its cover, or 0.
+    bool terrain_waits_{},survey_now_{true};
+    std::uint32_t survey_share_{},survey_behind_{};
+    std::uint64_t survey_tick_{};
+    std::uint32_t speck_pace_{};
+    void shatter_specks();
+    std::uint64_t answers_{};
+    [[nodiscard]] bool survey_waits() const noexcept;
+    std::uint32_t survey_step(std::uint32_t budget);
+    std::uint32_t motion_share_{1};
+    [[nodiscard]] contact::Envelope motion_envelope(const contact::MotionDomain& domain) const noexcept;
+    std::array<std::uint32_t,3> rubble_keep_{100,100,100};
+    [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
+    Outcome shed_island(Handle handle);
+    Outcome shed_component(std::uint32_t root);
+    auto material_reader() const;
+    std::uint32_t relief_group(std::uint32_t source) noexcept;
+    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach=0);
+    void clear_relief() noexcept;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;
     // Derived marks retire after every attempted plan, including a refused
@@ -863,12 +1349,13 @@ private:
     std::uint64_t next_exposure_{1};
     std::vector<Receipt> receipts_;
     std::uint64_t retired_transaction_{};
-    std::vector<std::uint8_t> materials_;
+    std::vector<std::uint16_t> materials_;
     std::vector<TerrainChunk> terrain_;
     std::uint64_t terrain_source_revision_{UINT64_MAX};
     std::uint64_t protected_claim_geometry_revision_{};
     std::uint64_t terrain_claim_geometry_revision_{UINT64_MAX};
-    std::vector<std::uint8_t> terrain_scratch_;
+    std::vector<std::uint64_t> terrain_pending_; // Deferred tiles and those with a claim to revisit.
+    std::vector<std::uint16_t> terrain_claim_heads_,terrain_claim_next_; // 1-based claim links per tile.
     Snapshot snapshot_{};
     Metrics metrics_{};
     Metrics historical_metrics_{};
@@ -884,6 +1371,7 @@ private:
     void author_scenario(std::uint32_t scenario);
     [[nodiscard]] Result finish(Result result) noexcept;
     [[nodiscard]] bool resident(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] bool capture_blocked(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool immutable_occupied(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool protected_world_edit(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool owned_material_at(std::int64_t x, std::int64_t y) const noexcept;
@@ -892,7 +1380,7 @@ private:
     void preserve_material_point_velocity(Handle handle, MassProperties previous) noexcept;
     [[nodiscard]] Outcome capture_component(std::uint32_t root);
     [[nodiscard]] Outcome capture_fragment(Handle parent);
-    [[nodiscard]] Outcome prepare_reabsorption(const ShardEditRequest& request);
+    Outcome prepare_reabsorption(const ShardEditRequest& request,bool lay=false,bool crumble=false);
     [[nodiscard]] bool validate_reabsorption() const noexcept;
     [[nodiscard]] Outcome commit_reabsorption();
     [[nodiscard]] Result acknowledge_reabsorption(const Acknowledgement& receipt);
@@ -900,7 +1388,7 @@ private:
     void refresh_admission(std::uint32_t work);
     [[nodiscard]] bool validate_prepared() const noexcept;
     [[nodiscard]] Outcome commit_prepared();
-    void rebuild_terrain();
+    void rebuild_terrain(bool bites_may_wait=false);
     [[nodiscard]] Outcome apply_poses(std::span<const PoseSample> poses);
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
     [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;
@@ -931,11 +1419,99 @@ private:
         Handle shard{};
         double normal_x{},normal_y{},contact_x{},contact_y{};
         std::int64_t source_x{},source_y{};
+        std::array<SupportProof,4> supports{};
     };
+    // OBJECTSHARD-RECIPROCAL-SUPPORT-001 sidecar (default off).
+    std::uint8_t support_reaction_mode_{0};
+    std::uint8_t shared_wedge_mode_{0};
+    std::uint8_t rubble_coupling_mode_{0};
+    bool rubble_transit_{};
+    double rubble_transit_dt_{};
+    std::vector<RubbleTransitRecord> rubble_transit_records_,rubble_transit_staged_;
+    std::vector<double> rubble_transit_claim_drop_;
+    std::bitset<kProtectedMotionClaimCapacity> rubble_transit_admitted_{};
+    std::uint64_t rubble_transit_stage_nonce_{},rubble_transit_accepted_nonce_{};
+    bool rubble_transit_await_ack_{};
+    std::uint64_t rubble_transit_pose_serial_{},rubble_transit_staged_pose_serial_{};
+    std::uint64_t rubble_transit_staged_guard_{},rubble_transit_staged_hits_{};
+    RubbleTransitMetrics rubble_transit_metrics_{};
+    void stage_rubble_transit(std::span<const ProtectedContactOwner> owners);
+    void commit_rubble_transit() noexcept;
+    void discard_rubble_transit() noexcept;
+    std::array<RubblePairRecord,64> rubble_pairs_{};
+    struct PendingCoupling {
+        Handle owner{}, support{};double dvx{},dvy{},jx{},jy{},j{},energy_before{},energy_after{};
+        std::uint64_t owner_body_generation{},support_body_generation{},owner_geometry_revision{},support_geometry_revision{};
+        bool resolved{};
+    };
+    std::array<PendingCoupling,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_couplings_{};
+    std::uint32_t pending_coupling_count_{};
+    std::uint64_t rubble_pair_total_{};
+    void resolve_rubble_pairs() noexcept;
+    std::uint8_t supported_rest_mode_{0};
+    std::array<RestCertificate,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_certificates_{};
+    struct RestMemory {double x{},y{},rotation{};std::uint32_t count{};};
+    std::array<RestMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_rest_{},arrest_current_rest_{};
+    struct RestBackoff {std::uint64_t key{};std::uint32_t level{};std::uint64_t since{};};
+    std::array<RestBackoff,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_backoff_{};
+    struct RestWake {std::uint32_t compact_slot{UINT32_MAX};Handle shard{};ProtectedMotionResponse::Rest action{};};
+    std::array<RestWake,OwnerReadback::kBodySlots+kMicrofragmentSlots> rest_wakes_{};
+    std::uint32_t rest_wake_count_{};
+    RestStatus rest_status_{};
+    std::uint64_t rest_call_{};
+    enum class RestDropReason : std::uint8_t { Identity, BackendWake, Moved };
+    struct RestDrop { RestCertificate* certificate; RestDropReason reason; };
+    void validate_rest_certificates(std::span<RestDrop> drops,std::size_t& drop_count) noexcept;
+    void accept_rest_drops(std::span<const RestDrop> drops) noexcept;
+    void certify_rest_and_publish_wakes() noexcept;
+    [[nodiscard]] bool rest_band_digest(std::uint32_t compact_slot,const Handle& shard,const PoseSample& pose,
+        std::uint64_t& digest,std::uint32_t& cells) const noexcept;
+    [[nodiscard]] RestBackoff& rest_backoff(std::uint64_t key) noexcept;
+    struct WedgeMemory {double vx{},vy{},w{},budget{};};
+    std::array<WedgeMemory,OwnerReadback::kBodySlots+kMicrofragmentSlots> arrest_previous_memory_{},arrest_current_memory_{};
+    void remember_arrest_velocity(std::uint64_t key,double vx,double vy,double w,double budget) noexcept;
+    std::array<SupportReaction,64> support_reactions_{};
+    std::uint64_t support_reaction_total_{};
+    struct PendingSupportReaction {
+        SupportKind kind{};Handle shard{};std::uint32_t compact_slot{UINT32_MAX};
+        double dvx{},dvy{},dw{},impulse_x{},impulse_y{},angular_impulse{};
+        // The owner's incumbent one-sided arrest, restored exactly when the
+        // support is itself arrested in the same cohort (no half exchange).
+        std::uint32_t owner_compact_slot{UINT32_MAX};Handle owner{};std::uint64_t reaction_index{};
+        float fallback_vx{},fallback_vy{},fallback_w{};double fallback_impulse{},fallback_energy{};
+        float delivered_vx{},delivered_vy{},delivered_w{};
+        bool composed{};
+    };
+    std::array<PendingSupportReaction,OwnerReadback::kBodySlots+kMicrofragmentSlots> pending_support_reactions_{};
+    std::uint32_t pending_support_reaction_count_{};
+    void record_support_reaction(const SupportReaction& reaction) noexcept;
+    [[nodiscard]] SupportReaction propose_support_reaction(const ArrestCandidate& candidate,const PoseSample& owner_now,
+        const PoseSample& owner_origin,const MassProperties& owner_mass,double arrest_impulse,bool persistent) noexcept;
+    void deliver_support_reactions() noexcept;
+    [[nodiscard]] bool support_arrested(SupportKind kind,const Handle& shard,std::uint32_t compact_slot) const noexcept;
+    void revert_unpaired_support_reactions() noexcept;
+    // Sets an arrested owner's velocity everywhere it is held: the arrest, the
+    // live pose or compact observation and, by the same delta, its published
+    // response (which may already carry a replanned chain response).
+    void apply_arrest_velocity(ContactArrest& arrest,double vx,double vy,double w) noexcept;
     ArrestCandidate arrest_candidate_{};
-    std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
+    std::array<ContactArrest,OwnerReadback::kBodySlots+kMicrofragmentSlots> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};
     bool contact_arrest_enabled_{};
+    bool displacement_block_enabled_{};
+    // Owners blocked at two calls in a row stay where they are until the next
+    // World tick: nothing else can open a place for that material, so the later
+    // segments of this tick need no second search. Slot order of bodies_.
+    std::uint32_t geometry_pace_{};
+    // Pieces have lost cells that their occupancy still covers. The next motion lays all of it
+    // again, and no World tick begins before that is done.
+    bool mask_due_{};
+    std::uint64_t terrain_epoch_{1};
+    struct GeometryWait {std::uint64_t shard_id{},since{};std::uint32_t covered{};bool waiting{};};
+    std::array<GeometryWait,OwnerReadback::kBodySlots> geometry_waits_{};
+    [[nodiscard]] bool geometry_may_wait(const Shard& shard) noexcept;
+    struct BlockLatch {std::uint64_t shard_id{},tick{};};
+    std::array<BlockLatch,OwnerReadback::kBodySlots> block_latches_{};
     // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback after every
     // incumbent chain quantization candidate refuses (default on).
     bool chain_split_rounding_{true};
@@ -950,6 +1526,11 @@ private:
     [[nodiscard]] Outcome arrest_jammed_owner() noexcept;
     [[nodiscard]] Outcome arrest_owner(const ArrestCandidate& candidate) noexcept;
     [[nodiscard]] Outcome close_arrest_overlaps() noexcept;
+    [[nodiscard]] bool blockable_refusal(Outcome result) const noexcept;
+    [[nodiscard]] bool block_owner(const Handle& shard,std::int64_t source_x,std::int64_t source_y,bool follower) noexcept;
+    void block_every_moved_owner(std::int64_t source_x,std::int64_t source_y) noexcept;
+    void revert_slide(ContactArrest& arrest) noexcept;
+    [[nodiscard]] bool revert_slides() noexcept;
     void publish_contact_arrests() noexcept;
     void restore_contact_arrests() noexcept;
     void automatic_ingress(bool transfer = true);
@@ -957,7 +1538,8 @@ private:
     [[nodiscard]] bool pocket_fenced(Handle shard,std::uint32_t cell) const noexcept;
     [[nodiscard]] Outcome fence_invalid_entry(Handle shard,std::uint32_t cell);
     void begin_acid_tick();
-    [[nodiscard]] Bounds acid_scan_bounds() const noexcept;
+    struct AcidScan;
+    [[nodiscard]] Bounds acid_scan_bounds(AcidScan* index = nullptr) const noexcept;
     void advance_acid();
     void begin_lava_tick();
     void advance_lava();

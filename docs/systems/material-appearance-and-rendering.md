@@ -3,12 +3,78 @@ title: Material appearance and rendering
 document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
-scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-10
+scope: Native RG8 and RGBA8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
+last-reviewed: 2026-12-29
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
 # Material appearance and rendering
+
+## Which material publisher does Workbench select?
+
+On Vulkan, an unconfigured RGBA8 Workbench at or above 1,048,576 cells
+uses [span uploads](../../godot/scripts/rd_material_publisher.gd) when
+the native packer, device and private image history are available. A
+large patch can exceed the 4 MiB packet budget. The publisher then
+installs whole tiles, including any changes still owed to the recycled
+slot. The following small edit may also need tiles. Main rotates the
+two images only after a successful publication. Compact Worlds keep the
+regular path unless the operator explicitly requests compact spans.
+Full-image diagnostics, other source formats and unsupported devices
+keep their own selection rules. The [Vulkan readback](../../godot/tests/verify_sparse_material_history.gd)
+compares both entire images at each step, including transparent pixels.
+
+## Building envelopes in Material District, 27 December 2026
+
+In **Paint**, search for a stock below. Its finish picker offers independent
+looks. The catalogue has 318 slots with ID 10 reserved. Finish numbers 89–115
+add seven surface patterns including aggregate, rod exposure, glazed courses,
+folded profiles, rain marks, cable looms and lap joints. A spall finish
+drawn on Reinforced Concrete stays ordinary Reinforced Concrete. Use Mesh
+Concrete for a covering that can actually tear away.
+
+| Stock | Play experiment | Failure or control |
+| --- | --- | --- |
+| Blast Laminate (310) | Blast a standing pane to reveal Retained Glass (315). The film retains the fragments. | A second blast releases Cullet. A saw cut severs either pane immediately. |
+| Mesh Concrete (311) | Blast a thick pier. Bars remain on columns divisible by five and rows divisible by six. | Exposed Bare Mesh (316) rusts through in Brine. A second blast or a cut breaks the remaining ties. |
+| Ablative Tile (312) | Face a hearth with several layers. Each face darkens and sheds stone after 32 heating steps. | Remove the heat before sacrifice. The partial burn remains until the tile is repaired. |
+| Brine Seal (313) | Line both lips of a one-cell leak. Trapped Brine becomes a plug of rock salt. | Water stays fluid. A missing lip or a wider gap cannot trap the Brine. |
+| Jacket Cable (314) | Strip with heat or a standing blast. The exposed Cable Core (317) carries a signal up to 32 cells from Spark or charged Metal. | Wet live cores short to copper-coloured filings. Cut power and a loop discharges. |
+
+These are grounded World reactions. Loose material already torn from the
+building uses the ordinary body and crumb policy. An installed mesh or
+laminate takes one blast in the fixed-cell transaction, preserving occupancy
+where a bar or pane remains. Fracture products start with bare substrate.
+The existing eight-byte cell carries a two-byte material ID. The finish
+stays in its separate byte. When a visible material needs the second page,
+the wide snapshot carries its high byte independently of the condition
+channel. The grain keeps its full parent in native state A. A one-byte
+colour cue matches the nearest substrate family for Wide IDs.
+
+Rear planes use the same world-anchored surface program without executing
+the reactions or carrying load. The new light housings use the existing
+Signal Lamp. An enamel sign has a fixed highlight and takes no input.
+
+### Build and break a part
+
+Pause in the Workbench and drag a **Select** box over an empty Play bay.
+Try 84 × 54 cells, or anything from 36 × 24 to 128 × 128. Open **Parts +
+art → Build…**. Toggle the components before **Preview → Adopt**. For a
+controlled comparison place a second copy beside it and omit a component.
+The two bottom corners are mounting points. An unsupported foot shows a
+missed pin. Each part becomes ordinary editable stock with an Art receipt.
+
+| Build | Run it | Try a fault |
+| --- | --- | --- |
+| Lab vat | Acid sits above a Chemical Glass floor in a glazed mesh shell. | Omit **Seal**. The acid eats through the sill. Paint 71 into that four-cell joint before Play to repair it. |
+| Brine lock | Two fluids run through identical drains. The left throat forms a salt plug after an initial trickle. | Omit **Lip**. Both throats drain. |
+| Heat dump | Lava consumes two layers of Ablative Tile over a Water bath. | Omit **Spare**. The one-layer lining gives way first. |
+| Strip relay | Wait for the yellow sleeve to burn away. Paint one Spark into the recess beside the red socket. Watch the wire and the right lamp light up. | Put Water on the glowing wire. The exposed cores turn into metal filings. |
+
+The [scripted Workbench check](../../godot/tests/test_workbench_envelope_parts.gd)
+uses the Build menu and component toggles, Undo and Redo, a Spark dab and a
+Water dab. It captures the paired chambers in Vulkan and reads native paint
+at each pause. Counts describe surface coverage. Water mass is tracked separately.
 
 ## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
 
@@ -180,6 +246,15 @@ families proved absent from both histories may have their unreachable finish
 bodies replaced. The canonical shader digest seals the dispatch proof. All
 other source expressions, arbitrary live appearance/LUT arms, precision stages,
 effects and current/previous selection remain unchanged.
+
+For the opening ANGLE Workbench only, [the certificate](../../godot/scripts/palette_material_domain_certificate.gd)
+also accepts two complete RGBA8 uploads when **every byte** in each is
+zero. The bound is 4,194,304 pixels or 16 MiB per plane. An alpha of zero
+alone proves nothing about either byte of the material ID. This path
+cannot supply a regional proof. A nonzero opening image, missing evidence
+or a later upload restores the full shader before a new image can be drawn.
+This can move compilation of the general program to the first edit on
+ANGLE. See [the launch checks](../operations/destruction-at-scale.md).
 
 Mask31 excludes all five optional finish families; mask7 excludes building,
 exotic and living finishes while retaining laboratory and megaflora. Any other

@@ -4,11 +4,49 @@ status: Current
 document-kind: runbook
 scope: LCB versioned scenario catalogue, protected Current-default runner and historical campaign accounting; current-main four-family support and bounded successor comparison registration remain distinct from retained results
 canonical-for: [lcb-scenario-catalogue]
-last-reviewed: 2026-11-03
+last-reviewed: 2026-12-28
 related-documents: [lcb-water-comparison-and-fixtures.md, lcb-manual-comparison-ux.md, ../architecture/liquid-solver-family-policy.md, microscenarios.md, ../audits/2026-10-23-lcb003-scenario-qualification.md]
 ---
 
 # LCB scenario catalogue and controlled runner
+
+## Reaction stock controls · 28 December 2026
+
+The [329-slot measurements](../../godot/tests/fixtures/lcb/material-reaction-liquid-controls.json)
+pin the policy, catalogue, capability matrix and both published native
+libraries. The 318-slot file below is frozen, and the new file names its
+digest. All 20 default-demo continuations still match the protected
+expansion fixture outside the policy and its checksum, so the four desktop
+recipes run as before.
+
+For `lcb.mixed.sodium-oil-fire.v1` the tick-30 hashes changed because Steam
+and Smoke now fade and condense by new rules. The Water total stayed at
+10,766,435, and one and four workers agree. The registry's original hashes
+remain in both files.
+
+## Material District controls · 28 December 2026
+
+The [318-slot measurements](../../godot/tests/fixtures/lcb/material-district-liquid-controls.json)
+pin the policy, catalogue, capability matrix and both native binaries from
+`32a3305e1a770a66c96fe717b3a83dd7329d1133`. Godot 4.7 on Windows and
+Linux (WSL) produced identical CYPS2 bytes for four default desktop recipes
+at ticks 0 through 4. The physical hash version remains 2. After checking
+the envelope and checksum, all 20 continuations still match the protected
+expansion fixture outside the policy and its checksum.
+
+For `lcb.mixed.sodium-oil-fire.v1`, the Windows control at `7b8d873ee3`
+reproduced the registry hashes. Both runs agreed through tick 27. At tick 28
+only the Fire lifetime at (458, 158) differed, moving from 239 to 240 with
+wet contact. At tick 30 two Fire lifetimes differed by one at (458, 156)
+and (437, 159). The Water total stayed at 10,766,435. Both platforms agreed
+on the new tick-30 hashes with one and four workers. The test retains the
+registry's exact original hashes and separately checks the measured result.
+
+Using those binaries with the revised controls, the Windows headless
+scenario catalogue passed 780 assertions across 27 prefixes. The default
+demo passed 369 assertions and the decoded level passed 495, including
+Sand Cast at byte 255 and refusal of reserved ID 10. Historical campaigns
+and full horizons were left untouched.
 
 ## Current-main reuse and fair comparison — 2026-11-03
 

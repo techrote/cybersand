@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
+
 # Real native prepare/commit boundary. Interactive composition history and
 # Save/close/reopen have their own Main/Workbench campaign; no fake World here.
 const Contract = preload("res://scripts/microscenario_contract.gd")
@@ -115,7 +117,7 @@ func negative_cases() -> void:
 	refusal("duplicate protected point",patch)
 	patch = valid.duplicate(true);patch.cells[2] = 3
 	refusal("nonstructural output",patch)
-	patch = valid.duplicate(true);patch.cells[2] = 318
+	patch = valid.duplicate(true);patch.cells[2] = 329
 	refusal("material cannot wrap to native ID",patch)
 	patch = valid.duplicate(true);patch.cells[0] = -1
 	refusal("outside native canvas",patch)
@@ -216,7 +218,7 @@ func transaction_cases() -> void:
 	var installed := capture()
 	var expected := baseline.duplicate()
 	for i: int in range(0,patch.cells.size(),3):
-		expected.encode_u16((patch.cells[i+1]*EXTENT.x+patch.cells[i])*2,patch.cells[i+2])
+		Prepared.write(expected,patch.cells[i+1]*EXTENT.x+patch.cells[i],patch.cells[i+2])
 	check(installed.cells == expected,"all 262144 native cells equal baseline plus three approved changes")
 	check(world.water_experiment_observation(Vector2i(48,48),Vector2i.ONE).water_visible == 37,
 		"unrelated fractional native Water survives authoring")

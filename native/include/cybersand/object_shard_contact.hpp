@@ -94,19 +94,33 @@ inline constexpr double kMaximumObservedRotation = 1.57079632679489661923;
         !std::isfinite(mass.com_x) || !std::isfinite(mass.com_y) ||
         mass.com_x<0 || mass.com_y<0 || mass.com_x>bounds.width || mass.com_y>bounds.height) return {};
     std::size_t min_x=bounds.width,min_y=bounds.height,max_x=0,max_y=0;
-    bool occupied=false;
     const auto mask=shard.occupied_mask();
-    for (std::size_t word=0;word<mask.size();++word) {
-        auto bits=mask[word];
-        while (bits) {
-            const auto index=word*64+static_cast<std::size_t>(std::countr_zero(bits));
-            bits&=bits-1;
-            if (index>=shard.area()) return {};
-            const auto x=index%bounds.width,y=index/bounds.width;
-            min_x=std::min(min_x,x);min_y=std::min(min_y,y);
-            max_x=std::max(max_x,x);max_y=std::max(max_y,y);occupied=true;
+    // Only the outline matters here, and this is asked for every body several
+    // times a segment: read whole mask words, and per row only what could widen it.
+    if (mask.size()*64<shard.area()) return {};
+    for (auto word=shard.area()/64;word<mask.size();++word)
+        if (mask[word]>>(word==shard.area()/64 ? shard.area()%64 : 0U)) return {};
+    const auto span=[&](std::size_t begin,std::size_t end) { // Bits [begin,end) of one word.
+        return (mask[begin/64]>>(begin%64)) & (end-begin==64 ? ~std::uint64_t{0} : (std::uint64_t{1}<<(end-begin))-1U);
+    };
+    for (std::size_t y=0,row=0;y<bounds.height;++y,row+=bounds.width) {
+        bool any=false;
+        for (auto at=row;at<row+min_x;) {
+            const auto end=std::min(row+min_x,(at/64+1)*64);
+            if (const auto bits=span(at,end)) {min_x=at-row+static_cast<std::size_t>(std::countr_zero(bits));any=true;break;}
+            at=end;
         }
+        for (auto end=row+bounds.width;end>row+max_x;) {
+            const auto at=std::max(row+max_x,(end-1)/64*64);
+            if (const auto bits=span(at,end)) {max_x=at-row+63U-static_cast<std::size_t>(std::countl_zero(bits));any=true;break;}
+            end=at;
+        }
+        for (auto at=row;at<row+bounds.width && !any;) {
+            const auto end=std::min(row+bounds.width,(at/64+1)*64);any=span(at,end)!=0;at=end;
+        }
+        if (any) {min_y=std::min(min_y,y);max_y=y;}
     }
+    const bool occupied=min_y<bounds.height;
     if (!occupied) return {};
     // Water ports include the one-cell Moore ring; Sand apertures are inside
     // this same enclosure. Include Product and Cargo carriers, not only the

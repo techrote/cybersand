@@ -112,7 +112,7 @@ func _interaction_provenance_tests() -> void:
 	expect(profile.get("schema_id","") == "cybersand.interactions" and int(profile.get("schema_version",0)) == 1,
 		"INT-000 native schema identity is missing")
 	expect(profile.get("pair_rules",[]).size() == 56 and profile.get("channels",[]).size() == 7
-		and profile.get("specialized_rules",[]).size() == 19 and profile.get("layer_kinds",[]).size() == 5,
+		and profile.get("specialized_rules",[]).size() == 20 and profile.get("layer_kinds",[]).size() == 5,
 		"INT-000 profile catalogue is incomplete")
 	expect(profile.get("authored_layers",[]).is_empty(),
 		"Current profile unexpectedly gained authored default/adjustment/modifier semantics")

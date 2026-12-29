@@ -1,0 +1,334 @@
+{
+ "scene": "Stock setups on loose planks and slabs, scripted key presses, headless, optimised build before the carrier-list change",
+ "rigs": {
+  "acrobat": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 353,
+   "travel_cells": 236,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "arcadelander": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 213,
+   "travel_cells": 216,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "astra": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 132,
+   "travel_cells": 236,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "bellows": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 194,
+   "travel_cells": 220,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "bonsai": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 257,
+   "travel_cells": 144,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "clamberer": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 212,
+   "travel_cells": 162,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "claude": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 201,
+   "travel_cells": 184,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "copter": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 10,
+   "travel_cells": 225,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "crawler": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 226,
+   "travel_cells": 150,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "digger": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 212,
+   "travel_cells": 149,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "dropbot": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 203,
+   "travel_cells": 189,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "gemini": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 453,
+   "travel_cells": 1,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "groundeffect": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 25,
+   "travel_cells": 172,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "gyrocrate": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 186,
+   "travel_cells": 216,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "gyrocube": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 312,
+   "travel_cells": 237,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "gyrosled": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 292,
+   "travel_cells": 226,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "hammerhead": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 222,
+   "travel_cells": 150,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "heavylift": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 4,
+   "travel_cells": 166,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "inchworm": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 250,
+   "travel_cells": 146,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "jetbarrel": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 299,
+   "travel_cells": 123,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "jev": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 233,
+   "travel_cells": 222,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "lineshank": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 211,
+   "travel_cells": 213,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "luna": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 2,
+   "travel_cells": 240,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "magpie": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 215,
+   "travel_cells": 157,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "monowheel": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 251,
+   "travel_cells": 224,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "needlejet": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 2,
+   "travel_cells": 425,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "pendulum": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 208,
+   "travel_cells": 182,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "pouncer": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 241,
+   "travel_cells": 183,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "qwen": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 185,
+   "travel_cells": 221,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "ripper": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 320,
+   "travel_cells": 223,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "rocker": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 194,
+   "travel_cells": 210,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "rocketblade": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 2,
+   "travel_cells": 310,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "rocketjumper": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 192,
+   "travel_cells": 204,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "runner": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 266,
+   "travel_cells": 226,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "scout": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 299,
+   "travel_cells": 228,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "scrabbler": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 223,
+   "travel_cells": 163,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "skatesail": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 282,
+   "travel_cells": 221,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "skimmer": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 7,
+   "travel_cells": 282,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "springjack": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 207,
+   "travel_cells": 194,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "stuntbuggy": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 340,
+   "travel_cells": 218,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "swinger": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 219,
+   "travel_cells": 152,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "tandem": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 47,
+   "travel_cells": 271,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "tiltrotor": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 46,
+   "travel_cells": 425,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "trialsbike": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 326,
+   "travel_cells": 230,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "tricopter": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 2,
+   "travel_cells": 227,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "walljumper": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 192,
+   "travel_cells": 210,
+   "fault": "",
+   "new_bodies_after_restart": true
+  },
+  "winchbug": {
+   "turns": 455,
+   "turns_touching_loose_pieces": 252,
+   "travel_cells": 115,
+   "fault": "",
+   "new_bodies_after_restart": true
+  }
+ }
+}

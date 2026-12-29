@@ -44,13 +44,32 @@ func exact_integral_counts(actual: Array, expected: Array) -> bool:
 	return true
 
 
-func promotion_authority(snapshot: Dictionary) -> Dictionary:
-	var comparable: Dictionary = snapshot.duplicate(true)
+# tool_snapshot reads the coordinator twice (complete_inventory and
+# material_snapshot). Each read revalidates the moving claims in this
+# zero-origin fixture, once per occupied 64-cell terrain tile. No shape,
+# payload or solver work may change. Keep the original evidence intact.
+func unchanged_tool_authority(before: Dictionary, after: Dictionary) -> bool:
+	var tiles := {}
+	for claim: Dictionary in before.m5.get("motion",[]):
+		tiles[Vector2i(int(claim.position[0]) >> 6,int(claim.position[1]) >> 6)] = true
+	var observed := after.duplicate(true)
+	var session_delta := {}
 	for scope: String in ["metrics","lifetime_metrics"]:
-		check(comparable.full_snapshot.has(scope) and comparable.full_snapshot[scope].has("snapshot_ns"),
-			"actual snapshot cost counter is explicitly observed")
-		comparable.full_snapshot[scope]["snapshot_ns"] = 0
-	return comparable
+		var prior: Dictionary = before.full_snapshot[scope]
+		var current: Dictionary = observed.full_snapshot[scope]
+		var delta := {}
+		for field: String in ["snapshot_ns","terrain_tiles_checked","terrain_claim_ns","terrain_scan_ns","terrain_ns"]:
+			if not (prior.get(field) is int and current.get(field) is int): return false
+			if prior[field] < 0 or current[field] < prior[field]: return false
+			delta[field] = current[field] - prior[field]
+			current[field] = prior[field]
+		if not session_delta.is_empty() and session_delta != delta: return false
+		session_delta = delta
+	# The coordinator derives scan time by subtracting claim and build
+	# from total. Build is unchanged here. Coarse timers may report zero.
+	return session_delta.terrain_tiles_checked == 2 * tiles.size() and \
+		session_delta.terrain_ns == session_delta.terrain_claim_ns + session_delta.terrain_scan_ns and \
+		session_delta.terrain_ns <= session_delta.snapshot_ns and before == observed
 
 
 func tool_check_census(label: String) -> bool:
@@ -229,8 +248,15 @@ func actual_tools() -> void:
 	var changed_keys: Array = []
 	for key: Variant in promotion_before:
 		if promotion_before[key] != promotion_after[key]: changed_keys.append(str(key))
-	check(promotion_authority(promotion_before)==promotion_authority(promotion_after),
-		"fresh coherent discovery refusal preserves complete authority except two actual snapshot cost counters")
+	check(unchanged_tool_authority(promotion_before,promotion_after),
+		"fresh coherent discovery refusal preserves authority through two snapshot claim checks")
+	var changed: Dictionary = promotion_after.duplicate(true)
+	changed.full_snapshot.metrics.terrain_rebuilt += 1
+	check(not unchanged_tool_authority(promotion_before,changed),"a terrain rebuild cannot pass as a claim check")
+	changed = promotion_after.duplicate(true)
+	for scope: String in ["metrics","lifetime_metrics"]:
+		changed.full_snapshot[scope].terrain_tiles_checked += 1
+	check(not unchanged_tool_authority(promotion_before,changed),"an extra terrain scan is not observation work")
 	tool_evidence["promotion_observations"] = {"before":promotion_before,"after":promotion_after,"changed_snapshot_keys":changed_keys}
 	tool_evidence["promotion_refusal"] = workshop._diagnostic_events[-1].duplicate(true)
 	var prepared: Dictionary = {}

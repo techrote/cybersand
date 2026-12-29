@@ -148,7 +148,7 @@ func _validate(config: Dictionary) -> String:
 		return "Native checked-cell budget must be 1–262144 per attempt."
 	if not config.get("materials") is Array or config.materials.is_empty(): return "Select supported destination materials."
 	for id: Variant in config.materials:
-		if not Plan.integer(id) or int(id) not in Setup.MATERIALS: return "Unsupported destination material."
+		if not Plan.integer(id) or not Plan.valid_material(int(id)): return "Unsupported destination material."
 	if not config.get("protection") is Array or config.protection.size()>64: return "At most 64 protection rectangles are supported."
 	for rect: Variant in config.protection:
 		if not rect is Array or rect.size()!=4: return "Protection rectangles use x,y,width,height."
@@ -314,7 +314,7 @@ func _source(config: Dictionary) -> Dictionary:
 		for n: Variant in rect:
 			if not Plan.integer(n): return _error("Source rectangle values must be integers.")
 		if rect[0]<0 or rect[1]<0 or rect[2]<1 or rect[3]<1 or rect[0]+rect[2]>size.x or rect[1]+rect[3]>size.y \
-			or rect[4]<0 or rect[4]>255: return _error("Source rectangle lies outside the tile or material catalogue.")
+			or not Plan.valid_material(int(rect[4])): return _error("Source rectangle lies outside the tile or material catalogue.")
 		source_work += int(rect[2])*int(rect[3])
 		if source_work>MAX_CELL_BUDGET: return _error("Initial source recipe exceeds 262144 cells of construction work.")
 		for y: int in range(int(rect[1]),int(rect[1]+rect[3])):
@@ -902,7 +902,7 @@ func _decode_record(raw: Variant) -> Dictionary:
 		if not edit is Array or edit.size()!=5: return _error("Stored accepted edit is malformed.")
 		for number: Variant in edit:
 			if not Plan.integer(number): return _error("Stored accepted edit must use integer values.")
-		if edit[0]<0 or edit[1]<0 or edit[2]<1 or edit[3]<1 or edit[0]+edit[2]>size.x or edit[1]+edit[3]>size.y or int(edit[4]) not in Setup.MATERIALS:
+		if edit[0]<0 or edit[1]<0 or edit[2]<1 or edit[3]<1 or edit[0]+edit[2]>size.x or edit[1]+edit[3]>size.y or not Plan.valid_material(int(edit[4])):
 			return _error("Stored accepted edit is outside the native result or material palette.")
 	var value: Dictionary = raw.duplicate(true)
 	value["_native_readback_current_process"] = false

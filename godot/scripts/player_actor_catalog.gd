@@ -3,9 +3,9 @@ extends RefCounted
 
 # PLAY-001 authored human-control rigs. Circles are real Rapier contact shapes;
 # the existing cellular bridge deliberately keeps their conservative square mask.
-const IDS: Array[StringName] = [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"]
+const IDS: Array[StringName] = [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"]
 const NAMES: Dictionary = {&"stuntbuggy": "Loose Cannon", &"trialsbike": "Trials Rat",
-	&"acrobat": "Afterimage", &"arcadelander": "Vector Rush", &"jetbarrel": "Barrel Rocket"}
+	&"acrobat": "Afterimage", &"arcadelander": "Vector Rush", &"jetbarrel": "Barrel Rocket", &"gyrocube": "Gyrocube"}
 
 
 static func has_rig(id: StringName) -> bool:
@@ -25,9 +25,11 @@ static func controls(id: StringName) -> String:
 		&"acrobat":
 			return "A/D run and steer · Space jump / double jump · hold Shift slide / tap Shift roll\nShift or S + Space bullet jump · C airglide / brake-cancel · mouse aims bullet jump"
 		&"arcadelander":
-			return "W or Space thrust · S reverse thrust · A/D or Q/E rotate\nShift airbrake · C toggle damped / drift flight"
+			return "W or Space thrust · S reverse thrust · A/D or Q/E rotate\nShift airbrake · C toggle damped / drift flight · A or D rights it when it is on its back"
 		&"jetbarrel":
 			return "W or Space body-axis jet · S reverse puff · A/D or Q/E strong rotation\nShift airbrake · C hold upright assist"
+		&"gyrocube":
+			return "A/D spin and roll · hold Space to wind the flywheel, release to launch · Space again in the air spends it on one burst (WASD aims)\nHold Shift to grip: roll up walls and along ceilings · C slam down"
 	return ""
 
 
@@ -73,6 +75,16 @@ static func build(data: Dictionary, id: StringName) -> void:
 			data.profile.merge({"movement": "flight", "gravity": 110.0, "thrust": 510.0,
 				"speed": 155.0, "angular_drag": 0.12, "gyro": 75.0}, true)
 			_part(data, "barrel", Vector2.ZERO, Vector2(9, 12), 2.4)
+		&"gyrocube":
+			data.color = Color("8fe0c8")
+			data.description = "A flywheel in a box. It rolls on torque alone, winds up and launches, spends its spin on one burst in the air, and grips hard enough to roll up a wall and across the roof."
+			data.profile.merge({"movement": "roll", "gravity": 150.0, "speed": 92.0, "angular_drag": 0.05, "gyro": 40.0}, true)
+			_part(data, "cube", Vector2.ZERO, Vector2(9, 9), 1.6)
+			var hub: int = _part(data, "flywheel_hub", Vector2.ZERO, Vector2(4, 4), 0.35, "wheel")
+			data.parts[hub].color = Color("ffd27a")
+			_pin(data, "flywheel", 0, hub, Vector2.ZERO, Vector2(-PI, PI), "wheel")
+			data.joints[-1].limits_enabled = false
+			data.joints[-1].motor_speed = 32.0
 	# Keep ACT-005's ordinary physical mounting chassis and optional equipment
 	# lifecycle. The player loadout starts empty, leaving movement controls free.
 	data.mounts.append({"id": "player_mount", "part": 0, "offset": Vector2(0, -3),

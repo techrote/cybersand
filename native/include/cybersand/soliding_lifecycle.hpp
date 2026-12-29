@@ -44,7 +44,7 @@ struct Token {
 // State width is the public native value width; this does not repack Current Cell.
 struct Member {
     std::uint64_t identity{};
-    std::uint8_t material{};
+    std::uint16_t material{};
     std::uint16_t state_a{};
     std::uint8_t state_b{};
     std::int16_t temperature{};

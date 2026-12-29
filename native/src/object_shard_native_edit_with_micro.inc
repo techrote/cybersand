@@ -174,8 +174,8 @@ Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& fro
             if (wi>=proposed_mask_.size() || proposed_mask_[wi] || world_->transient_obstacle_at(x,y) ||
                 owned_material_at(x,y)) return Outcome::DestinationUnavailable;
         }
-        const auto before=static_cast<std::uint8_t>(target.expected.material);
-        const auto after=static_cast<std::uint8_t>(target.replacement.material);
+        const auto before=static_cast<std::uint16_t>(target.expected.material);
+        const auto after=static_cast<std::uint16_t>(target.replacement.material);
         if (before) {++destroyed[before];--hard;}
         if (after) {++created[after];++hard;}
         if (hard>32768) return Outcome::Capacity;
@@ -211,11 +211,11 @@ Outcome Coordinator::commit_native_edit_with_micro(const NativeEditFrontier& fro
         if (actual!=target.expected) ++native_edit_.progress.changed_cells;
         if (actual.material!=target.expected.material) {
             if (target.expected.material!=Material::Empty) {
-                ++accounting_.authored_destroyed[static_cast<std::uint8_t>(target.expected.material)];
+                ++accounting_.authored_destroyed[static_cast<std::uint16_t>(target.expected.material)];
                 ++native_edit_.progress.destroyed_cells;
             }
             if (actual.material!=Material::Empty) {
-                ++accounting_.authored_created[static_cast<std::uint8_t>(actual.material)];
+                ++accounting_.authored_created[static_cast<std::uint16_t>(actual.material)];
                 ++native_edit_.progress.created_cells;
             }
             fire_opportunities_[static_cast<std::size_t>(target.y-bounds.y)*bounds.width+

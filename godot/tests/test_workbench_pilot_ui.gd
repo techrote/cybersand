@@ -229,6 +229,11 @@ func run() -> void:
 			layout.tabs.current_tab = 1
 			await process_frame
 			await process_frame
+			# This suite intentionally tests the still-supported catalogue
+			# workflow (including live replacement), not instance selection.
+			check(layout.installed_pilots.button_pressed,"ordinary Workbench defaults to installed instances")
+			layout.installed_pilots.button_pressed = false
+			check(not ui._pilot_by_instance,"Actors & sources switches to the catalogue")
 			if check(ui._roster.is_visible_in_tree() and ui._model.is_visible_in_tree(),
 					"Actors & sources exposes the original pilot and placement controls"):
 				# Production deliberately preserves Free camera on selection.

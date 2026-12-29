@@ -65,7 +65,7 @@ func _run() -> void:
 	var generation_before: int = runtime.generation()
 	var old_probe: int = runtime.material_at("play", Vector2i(20, 20))
 	for mutation: Dictionary in [
-		{"material": 10}, {"material": 198}, {"material": 3.0}, {"layer": "background"},
+		{"material": 10}, {"material": 329}, {"material": 3.0}, {"layer": "background"},
 		{"layer": "foreign"}, {"district": -1}, {"period": 0}, {"period": -1},
 		{"first_tick": -1}, {"first_tick": 36001}, {"repeat": -1}, {"repeat": 10001},
 		{"rect": Rect2i(0, 10, 2, 2)}, {"rect": Rect2i(50, 50, 0, 1)},
@@ -95,11 +95,11 @@ func _run() -> void:
 	_expect(runtime.generation() == generation_before, "All invalid programmes leave native generation intact")
 	# ID161 is CrystalSolution. The old invalid-input witness legitimately
 	# installed it, tainting every subsequent retained-generation comparison.
-	# Prove actual valid finite sources separately from the ID198 refusal.
+	# Prove actual valid finite sources separately from the ID 329 refusal.
 	var expanded_layers: Dictionary = {}
 	for layer: String in Map.LAYERS: expanded_layers[layer] = PackedInt32Array()
 	expanded_layers["play"] = PackedInt32Array([99,79,3,1,Cell.WALL,99,81,3,1,Cell.WALL,99,80,1,1,Cell.WALL,101,80,1,1,Cell.WALL])
-	for material: int in [161,197]:
+	for material: int in [161,234,237,238,255,256,309,310,328]:
 		var expanded: Dictionary = _sample_event()
 		expanded.merge({"material":material,"first_tick":0,"repeat":1},true)
 		_expect(runtime.install(expanded_layers,[expanded]),"Native programme admits appended material %d" % material)

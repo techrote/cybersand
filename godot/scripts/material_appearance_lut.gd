@@ -5,11 +5,13 @@ extends RefCounted
 # columns are deterministic appearance variants selected from world coordinates.
 # Building this once at startup keeps visual noise out of authoritative Cell
 # state and gives later appearance tooling a resource boundary to replace.
+# By path, so tools that stage this script alone need one more file and no class list.
+const MaterialFinish = preload("res://scripts/material_finish.gd")
 const ATLAS_WIDTH: int = 64
-const ATLAS_HEIGHT: int = 256
+const ATLAS_HEIGHT: int = 512
 const PROGRAM_WIDTH: int = 4
-const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 198
+const PROGRAM_HEIGHT: int = 512
+const MATERIAL_COUNT: int = 329
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -273,6 +275,137 @@ const BASE_RGBA8: Array[int] = [
 	0xD5BEDEFF, # 195 puffball-colony
 	0xEB84A4FF, # 196 spiral-coral
 	0x72EBD1FF, # 197 living-lattice
+	0xC4AA78FF, # 198 slow-match
+	0xD65C46FF, # 199 quick-match
+	0xCECAD6FF, # 200 swell-board
+	0x3A3842FF, # 201 fire-char
+	0x543A2CFF, # 202 peat-block
+	0x78A0C4FF, # 203 smother-sand
+	0x705458FF, # 204 hearthstone
+	0x5C7894FF, # 205 chill-stone
+	0xACB2A0FF, # 206 fusible-plate
+	0xD6C4A0FF, # 207 fusible-beads
+	0x968864FF, # 208 powder-sieve
+	0x78968EFF, # 209 gas-vent
+	0x408074FF, # 210 glazed-lining
+	0xE8ECF0FF, # 211 soda-ash
+	0x96CEBEFF, # 212 shatter-panel
+	0xAADED0FF, # 213 cullet
+	0x483228FF, # 214 rich-loam
+	0xA08A70FF, # 215 spent-loam
+	0x96A054FF, # 216 thirst-moss
+	0x963C3EFF, # 217 ember-bloom
+	0x7EBCB0FF, # 218 rust-lichen
+	0xE8D696FF, # 219 silkling
+	0xE2E6EEFF, # 220 silk
+	0x60B080FF, # 221 desalt-reed
+	0x7060A0FF, # 222 delay-cell
+	0x606EB2FF, # 223 pair-cell
+	0x467AA0FF, # 224 moist-cell
+	0xA85C52FF, # 225 thermo-cell
+	0x9E8E58FF, # 226 load-cell
+	0xBA8254FF, # 227 glow-plug
+	0x607480FF, # 228 shutter-cell
+	0x92A2AAFF, # 229 shutter-slat
+	0xBE9A52FF, # 230 auger-head
+	0x5C6068FF, # 231 signal-lamp
+	0x62567AFF, # 232 charge-bank
+	0xB09680FF, # 233 swell-clay
+	0x80685CFF, # 234 swollen-clay
+	0xB4C2CEFF, # 235 alloy-filings
+	0x86773EFF, # 236 trellis-bud
+	0x524974FF, # 237 latch-relay
+	0xD3C9AAFF, # 238 lime-mortar
+	0xAC5941FF, # 239 kiln-brick
+	0x80BFD2CE, # 240 tempered-pane
+	0x4E908EFF, # 241 quench-tile
+	0x945952FF, # 242 felt-board
+	0xB36F30FF, # 243 pitch-pine
+	0x9C4331FF, # 244 fire-door
+	0xF2E4CDFF, # 245 salt-plaster
+	0x739344FF, # 246 dock-moss
+	0x53978BFF, # 247 salt-vine
+	0x95AB56FF, # 248 ash-fern
+	0xE99A45FF, # 249 lantern-cap
+	0xC38C42FF, # 250 spark-fuse
+	0x45789BFF, # 251 float-switch
+	0x675484FF, # 252 smoke-eye
+	0xB9A28DFF, # 253 trip-bolt
+	0xD3BA8BFF, # 254 hydraulic-lime
+	0xC79762FF, # 255 sand-cast
+	0xA2AB9BFF, # 256 boiler-scale
+	0xEAB99CFF, # 257 ceramic-fibre
+	0x775457FF, # 258 bitumen-roll
+	0xD8AB43FF, # 259 straw-bale
+	0xAAD2DEFF, # 260 frost-block
+	0xE6CD92FF, # 261 cast-wax
+	0xB9B2A6FF, # 262 foam-concrete
+	0xBE7355FF, # 263 tempering-clay
+	0x956450FF, # 264 oilcloth
+	0xA19F85FF, # 265 sea-cement
+	0x698F83FF, # 266 slag-glass
+	0xD48356FF, # 267 copper-laminate
+	0x729097FF, # 268 bloom-steel
+	0xBAA1A2FF, # 269 shock-grout
+	0x9185B4FF, # 270 smoke-baffle
+	0x80C8CFFF, # 271 steam-trap
+	0xBAA6A0FF, # 272 salt-screen
+	0x539D94FF, # 273 cullet-chute
+	0x778BAEFF, # 274 filings-grate
+	0xD2994AFF, # 275 oil-wick
+	0xB56238FF, # 276 ember-screen
+	0x787166FF, # 277 soot-bed
+	0x9DAD49FF, # 278 reed-knot
+	0x80BAB1FF, # 279 salt-fan
+	0x5E9E58FF, # 280 brick-ivy
+	0xD5AB4BFF, # 281 cinder-cup
+	0xB56E49FF, # 282 rust-root
+	0xB0D8B2FF, # 283 silk-pod
+	0x94BB71FF, # 284 salt-bladder
+	0x84893EFF, # 285 ash-mat
+	0xEAB14DFF, # 286 oil-float
+	0x72C6D1FF, # 287 brine-probe
+	0x9BAADBFF, # 288 frost-stat
+	0xDB9171FF, # 289 steam-bell
+	0x93CF9FFF, # 290 glass-counter
+	0xD7A662FF, # 291 ore-pickup
+	0x9BBB4EFF, # 292 root-tap
+	0xCD6152FF, # 293 flue-stat
+	0x36AEA3FF, # 294 diode-plate
+	0xB689DBFF, # 295 fork-relay
+	0x45B9B2FF, # 296 coincidence-gate
+	0xBA85CBFF, # 297 odd-gate
+	0xD18263FF, # 298 seal-relay
+	0x87A9D7FF, # 299 tick-relay
+	0x828DD1FF, # 300 drop-glass
+	0x65B193FF, # 301 flood-patch
+	0xBB714CFF, # 302 fireclay
+	0x9A5742FF, # 303 kiln-shelf
+	0xA47F61FF, # 304 char-board
+	0x6383A8FF, # 305 drench-pad
+	0xCDC292FF, # 306 drain-cord
+	0xC4B89AFF, # 307 slip-grout
+	0x96A8ADFF, # 308 stitch-plate
+	0x827D75FF, # 309 ash-cement
+	0x75B6C3FF, # 310 blast-laminate
+	0x85888AFF, # 311 mesh-concrete
+	0xCC925EFF, # 312 ablative-tile
+	0x537D79FF, # 313 brine-seal
+	0xD09233FF, # 314 jacket-cable
+	0xBCD4D0FF, # 315 retained-glass
+	0xA65742FF, # 316 bare-mesh
+	0xEC864BFF, # 317 cable-core
+	0x68463EFF, # 318 lava-crust
+	0x5C707CFF, # 319 cladding-panel
+	0xC4A05CFF, # 320 cladding-core
+	0x8E7464FF, # 321 ladle-lining
+	0x588E88FF, # 322 enamel-steel
+	0x96A8B0FF, # 323 condenser-fin
+	0xAA9E84FF, # 324 lagged-pipe
+	0x465462FF, # 325 powered-louvre
+	0x96BEC4FF, # 326 shade-glass
+	0x546862FF, # 327 sentry-plate
+	0xDE4834FF, # 328 sentry-tripped
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -303,6 +436,20 @@ const VALUE_VARIATION: Array[float] = [
 	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
 	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
 	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
+	# Expansion: quiet bases so live and spent states carry the contrast.
+	0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.090, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050,
+	0.110, 0.055, 0.050,
+	0.064, 0.084, 0.025, 0.056, 0.078, 0.075, 0.043, 0.073,
+	0.089, 0.077, 0.098, 0.047, 0.057, 0.051, 0.063, 0.058,
+	0.055, 0.077, 0.048, 0.078, 0.075, 0.091, 0.052, 0.049,
+	0.073, 0.063, 0.062, 0.065, 0.046, 0.032, 0.043, 0.061,
+	0.052, 0.046, 0.061, 0.053, 0.048, 0.058, 0.072, 0.078,
+	0.084, 0.073, 0.099, 0.063, 0.082, 0.089, 0.074, 0.088,
+	0.043, 0.048, 0.044, 0.058, 0.051, 0.038, 0.062, 0.055,
+	0.047, 0.052, 0.041, 0.055, 0.050, 0.042, 0.026, 0.064,
+	0.085, 0.064, 0.12, 0.061, 0.073, 0.067, 0.049, 0.094,
+	0.023, 0.084, 0.044, 0.072, 0.050, 0.069, 0.088, 0.045,
+	0.090, 0.050, 0.110, 0.080, 0.040, 0.050, 0.070, 0.045, 0.020, 0.050, 0.040,
 ]
 
 
@@ -523,6 +670,11 @@ static func create_program_image() -> Image:
 		Vector2(0.78, 0.78), Vector2(1.0, 1.0), Vector2(0.20, 0.20),
 		Color(0.18, 1.05, 0.70, 0.0)) # phosphor afterglow
 
+	# Acid etches these before it takes them: darker, pitted, stained by what it ate.
+	for family: Array in [[[31,40,41,42,43,48,49,57,58,61,70,104],Color(0.36,0.37,0.24,0.42),0.62],[[35,55,72,120,121],Color(0.72,0.80,0.70,0.55),0.86],[[50,62,63,64,68],Color(0.42,0.24,0.10,0.60),0.66]]:
+		for etched: int in family[0]:
+			_set_program_row(program, etched, family[1], Vector2(0.25,0.75), Vector2(1.0,family[2]), Vector2(1.0,1.0), Vector2(0.0,0.0), Color(0.0,0.0,0.0,0.0))
+
 	# Flair assignment changes only texel 3 alpha, preserving the condition and
 	# emission profiles above. Each branch is constant-bounded and performs no
 	# additional texture lookup in the palette shader.
@@ -629,6 +781,13 @@ static func create_program_image() -> Image:
 	_set_flair(program, range(167, 198), FLAIR_PLANT)
 	for luminous_id: int in [172, 183, 184, 185, 196, 197]:
 		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
+	# Appended materials draw from the look table. Only their light reaches this program, for
+	# the glow pass, over the same condition range that brings in the live colour.
+	for state: Array in MaterialFinish.STATES:
+		if float(state[12]) < 0.3: continue
+		var light := Color.hex(int(state[9]))
+		_set_program_row(program, int(state[0]), Color(0,0,0,0), Vector2(float(state[10])/255.0,float(state[11])/255.0),
+			Vector2(1,1), Vector2(1,1), Vector2(0,float(state[12])), Color(light.r*1.5,light.g*1.5,light.b*1.5,0))
 	return program
 
 

@@ -4,11 +4,16 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-27
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
 # Retrieval question index
+
+## Can PixelBoats, PixelTanks, PixelFlyers and ObjectShard share one editable World?
+
+Use [Workbench interoperability](../architecture/workbench-interoperability.md) for the approved requirement, current limits and how to verify a mixed session.
+
 
 
 ## PixelFlyers post-976 atmospheric recovery
@@ -482,6 +487,28 @@ the [interface](interfaces-and-message-contracts.md) and the
 [feasibility audit](../audits/2026-11-06-coupling-lockstep-feasibility.md) stays
 excluded from default retrieval.
 
+## Reaction Atlas and mechanism authoring — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| How do I open, run, reset or re-measure the Reaction Atlas, and what does each verdict mean? | [Reaction Atlas guide](../operations/reaction-atlas.md) |
+| How do I make a fire, liquid, signal or living material trigger the next stage reliably in Workbench? | [Authoring findings](../operations/material-mechanism-authoring.md) |
+| Which contact rules does default Wave Flow Water not start? | [Refused Water rules](../operations/material-mechanism-authoring.md#which-reactions-does-default-workbench-water-refuse) |
+| Which material interactions are weak or stuck, with measured numbers? | [Planned tuning backlog](../operations/material-tuning-backlog.md) |
+
+[Reaction Atlas questions](retrieval-questions-reaction-atlas.json) are additive.
+
+## Reaction quality pass — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| Which reaction rules did the quality pass change, and what were they before? | [Changed rules](../operations/reaction-quality.md#what-changed-in-how-materials-react) |
+| What came of each tuning backlog entry? | [Disposition](../operations/reaction-quality.md#what-happened-to-each-of-the-twelve-backlog-entries) |
+| What stops a fire, and how far does it carry? | [Fire limits](../operations/reaction-quality.md#how-far-does-a-fire-go-and-what-stops-it) |
+| Where are the ready-made reaction recipes? | [Recipes](../operations/reaction-quality.md#where-are-the-ready-made-reaction-recipes) |
+
+[Reaction quality questions](retrieval-questions-reaction-quality.json) are additive.
+
 ## Material liveness Phase A and implementation admission — 2026-11-04
 
 | Question | Canonical route |
@@ -618,7 +645,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | Did graphical tests actually render, and can a headless skip or exit-zero script error pass CI? | [Required rendered-test execution](../operations/testing-validation-and-replay.md#ci-execution-sharding), [Linux invocation](../operations/local-build-and-validation.md#linux-gdextension-ci-sharding), and [review evidence](../audits/2026-10-19-mat002-review-and-validation.md) |
 | Can the standalone physics CLI safely count building materials, and which executable regression checks its JSON output? | [CLI admission and sample accounting](../operations/physics-characterisation.md#which-checks-guard-the-measurement-path), [build commands](../operations/local-build-and-validation.md#how-is-the-physics-baseline-rebuilt) |
 | Does current CI actually execute the retained Windows DLL, and what source and test coverage does that prove? | [Windows execution gate](../operations/local-build-and-validation.md#windows-retained-runtime-execution), [test acceptance](../operations/testing-validation-and-replay.md#ci-execution-sharding), and [dated runtime evidence](../audits/2026-10-19-mat002-review-and-validation.md) |
-| How do I choose all 46 articulated Rapier actors in Blacksite/showcase maps, retain sampled references, and use the same scripted or policy controls? | [Physical actor contract](../systems/physical-actor-rigs.md), [physical actor programme](../operations/physical-actor-programme.md) |
+| How do I choose all 47 articulated Rapier actors in Blacksite/showcase maps, retain sampled references, and use the same scripted or policy controls? | [Physical actor contract](../systems/physical-actor-rigs.md), [physical actor programme](../operations/physical-actor-programme.md) |
 | Do gyros track finite momentum, what flex/play is intentional, and which joints or held tools are actual bodies? | [Physical mechanics and usables](../systems/physical-actor-rigs.md), [physical limits](configuration-reference.md#physical-actor-values) |
 | How does physical Thunderbowl v2 differ from the sampled v1 control lab and its metal/NCA examples? | [Physical Thunderbowl v2](../systems/thunderbowl-control-reference.md#physical-thunderbowl-v2) |
 | How do all 32 usables share real physical mounts, independent aim/power, accepted recoil and the same human/demo/policy command path? | [Physical equipment](../systems/actor-usables.md), [equipment actions and results](interfaces-and-message-contracts.md#physical-equipment-actions-and-results) |
@@ -628,6 +655,9 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | How do I enter Blacksite Nine, follow the route through its connected 3Ã—3 districts, use the camera map, and preserve or reset edits across shared boundaries? | [Blacksite Nine connected-complex guide](../operations/blacksite-nine-demo.md) |
 | How do I open Neon Reliquary, descend through Middle Cyberberbia, Sewertech Alley and Industrial Underswamp, inspect viewpoints, or capture all four tiles? | [Neon Reliquary scene guide](../operations/neon-reliquary-demo.md) |
 
+| How does GEN lay out waterworks, hillside works, buried districts and rock as one site plan, and does reopening a saved map generate it again? | [GEN Places](../systems/gen-places.md) |
+| How do I add my own kind of place, module, style or service to GEN Places in a recipe, and which parts carry? | [GEN Places modules](../systems/gen-places-modules.md) |
+| How do I reopen a painted Places map, preview its recipe and retain custom dimensions? | [Workbench hand-over](../operations/gen-places-workbench-handover.md) |
 | How do Strata, Flow Network and District Grammar generate interconnected chunks on demand? | [Procedural generation](../systems/procedural-world-generation.md); source/runtime scope belongs to [GEN-001 evidence](../audits/2026-10-18-gen001-procedural-generation.md) |
 | How do theme supersets/subsets, exclusions, blended brushstrokes, fine parameters and hard overrides combine? | [Procedural generation controls](../systems/procedural-world-generation.md), [configuration](configuration-reference.md) |
 | How can advanced structure modules extend generation without touching World, and can stale results overwrite player edits? | [Procedural generation](../systems/procedural-world-generation.md), [ownership](../architecture/data-ownership-and-lifetimes.md), [interfaces](interfaces-and-message-contracts.md) |
@@ -728,7 +758,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | API versions, packed samples/results | [Interfaces](interfaces-and-message-contracts.md) |
 | Invariants and incomplete enforcement | [Invariants](invariants.md) |
 | Exact tools, separate native/Web bindings | [Build guide](../operations/local-build-and-validation.md) |
-| Can worldgen showcases run concurrently without losing sanitizer coverage or accepting partial work? | [Parallel worldgen showcase execution](../operations/ci-execution-and-performance.md#parallel-worldgen-showcase-execution); seven required independent showcases precede nine ordered principal tests within the existing two-job Make limit. |
+| Can worldgen showcases run concurrently without losing sanitizer coverage or accepting partial work? | [Parallel worldgen showcase execution](../operations/ci-execution-and-performance.md#parallel-worldgen-showcase-execution); seven required independent showcases precede ten ordered principal tests within the existing two-job Make limit. |
 | How does soliding avoid repeated compilation without reusing stale objects or skipping tests? | [Soliding compilation reuse](../operations/ci-execution-and-performance.md#soliding-compilation-reuse), [local validation](../operations/local-build-and-validation.md#soliding-successor-validation); hosted timings and admission remain source-bound CI-OPT-003 PR evidence. |
 | How do six Native families and four Windows shards preserve CI coverage and deadlines, and may scope advice skip Native? | [Parallel validation contract](../operations/github-development-and-release.md#parallel-validation-and-source-scope-advice--2026-10-31), [exact coverage](../operations/testing-validation-and-replay.md#parallel-native-and-four-way-windows-admission), and [source-bound integration audit](../audits/2026-10-31-ci-parallel-production-integration.md). Scope advice grants no exemption; predecessor timing is not resulting-head qualification. |
 | CI drift, base-only build identity, release readiness | [Repository/release](../operations/github-development-and-release.md) |
@@ -913,3 +943,52 @@ Windows qualification from owner NVIDIA acceptance. The
 [SWARM-005 owner guide](../operations/swarm005-workbench-playtest.md) preserves
 its historical two-switch scope. Neither guide authorizes Ready, merge or
 production-default promotion.
+
+## Full material pass, light and display — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| Which materials are 198 to 234, and how do senses, lamps and shutters behave? | [Added materials](../operations/full-material-pass.md#which-materials-were-added-and-what-are-they-for) |
+| When does an authored look survive, and when is it lost? | [Looks](../operations/full-material-pass.md#what-is-an-authored-look-and-when-is-it-lost) |
+| Which large maps exist and which rides were proven on them? | [Large maps](../operations/full-material-pass.md#which-large-maps-are-there-and-what-can-i-ride) |
+| Is the Vulkan lighting pass on by default, and what does it need? | [Lighting pass](../architecture/material-light-and-texture.md#what-does-the-lighting-pass-do-and-is-it-on-by-default) |
+| How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
+
+[Full material pass questions](retrieval-questions-full-material.json) are additive.
+
+## Visual overhaul, machine art and annexes — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| How are machines drawn, and does their art affect physics? | [Machine art](../architecture/machine-art-and-light.md#how-is-a-machine-drawn-and-what-stays-authoritative) |
+| How does a machine take lamp colour without looking see-through? | [Lamp colour](../architecture/machine-art-and-light.md#how-does-a-machine-take-light-without-becoming-see-through) |
+| How is Overhang played, and is its water really pumped? | [Overhang](../operations/visual-overhaul.md#what-is-overhang-and-how-is-it-played) |
+| How do I see a stamp before placing it, or check that a machine fits? | [Artist tools](../operations/visual-overhaul.md#what-can-an-artist-do-now-that-was-hard-before) |
+| Which machines work, and which are limited? | [Roster status](machine-roster-status.md) |
+
+## Collapse Theatre and ObjectShard under load — 2026-12-24
+
+| Question | Canonical route |
+|---|---|
+| How do I watch the tower fall, slow it down or see a moment again? | [Watching](../operations/collapse-theatre.md#how-do-i-watch-it) |
+| Is the collapse scripted? | [What decides what](../operations/collapse-theatre.md#what-is-decided-and-by-what) |
+| Why did a slab in deep water stop the World, and what happens now? | [Displaced liquid](../architecture/objectshard-under-collapse.md#why-did-a-slab-in-deep-water-stop-the-world) |
+| What happens to a loose piece that is really jammed? | [Jams](../architecture/objectshard-under-collapse.md#what-happens-to-a-piece-that-really-is-jammed) |
+| Can a loose piece go back to the World at any angle, or become rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
+| How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
+| How do I make oil, acid or lava fall fast and find their level? | [Quick liquids](../architecture/quick-liquids.md#why-did-oil-acid-and-lava-look-slow) |
+| How do plants cling to a Strata layer, or fall when their floor goes? | [Growth in mid-air](../architecture/quick-liquids.md#what-does-growth-do-when-its-room-has-gone) |
+| How do I preview Satin sheet and review a pump repair? | [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art) |
+| How do I protect a doorway and revise Saltline with GEN brush? | [Local masks and locks](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline) |
+| Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
+| How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
+| How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
+| Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
+| How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
+| How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
+| Which file do I edit for a map, and which are generated? | [Sources and generated files](../operations/handoff-2026-12-26.md#which-files-do-i-edit-and-which-are-generated) |
+| Where does the broader Workbench pass start? | [Starting points](../operations/handoff-2026-12-26.md#where-does-the-broader-workbench-pass-start) |
+| How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
+
+[Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.
+[GEN Places questions](retrieval-questions-gen-places.json) are additive.

@@ -7,6 +7,8 @@ const Physical = preload("res://scripts/physical_actor_catalog.gd")
 const Player = preload("res://scripts/player_actor_catalog.gd")
 const PixelFlyers = preload("res://scripts/pixelflyers/catalogue.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
+const Tracked = preload("res://scripts/pixeltanks/workbench_tracked_profile.gd")
+const TrackEnvironment = preload("res://scripts/pixeltanks/workbench_track_environment.gd")
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
 const Loadouts = preload("res://scripts/physical_usable_loadouts.gd")
@@ -30,7 +32,7 @@ const FAMILY_NAMES := {"setA":"Ground and hover", "setB":"Survey and excavation"
 	"set4LY":"4LY assisted flight", "setBoats":"Pixelboats"}
 
 
-static func ids() -> Array[String]:
+static func ids(include_tracked: bool = false) -> Array[String]:
 	var result: Array[String] = []
 	for index: int in Fleet.count(): result.append(Fleet.stable_id(index))
 	result.append(BARREL)
@@ -38,17 +40,20 @@ static func ids() -> Array[String]:
 	for model: StringName in Flight.IDS: result.append(str(model))
 	for model: StringName in Boats.IDS: result.append(str(model))
 	result.append_array(PixelFlyers.ids())
+	# Keep the original catalogue order and opt in through actor composition.
+	if include_tracked: result.append_array(Tracked.ids())
 	return result
 
 
 static func has_model(model: String) -> bool:
-	return PixelFlyers.has_model(model) or Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
+	return Tracked.has_model(model) or PixelFlyers.has_model(model) or Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
 
 
 # Prepared topology includes the permanent equipment chassis. Released equipment
 # keeps this same part and mask slot; admission never assumes dropping it frees a
 # slot. The fleet's rectangle-union proxies are counted separately below.
 static func definition(model: String, aircraft_state: Dictionary = {}) -> Dictionary:
+	if Tracked.has_model(model): return Tracked.definition(model)
 	if PixelFlyers.has_model(model): return PixelFlyers.definition(model,aircraft_state)
 	var index := Fleet.index_for_id(model)
 	if index >= 0: return Equipment.definition(Fleet.definition(index))
@@ -105,6 +110,7 @@ static func proxy_count(model: String, aircraft_state: Dictionary = {}) -> int:
 static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
 	if model == BARREL or model == PixelFlyers.FRAGMENT: return source == "passive"
+	if Tracked.has_model(model): return source in ["human","passive"]
 	if PixelFlyers.has_model(model): return source in ["human","passive","policy"]
 	return not definition(model).is_empty()
 
@@ -120,7 +126,7 @@ static func supports_producer(model: String, producer: String) -> bool:
 static func default_control(model: String) -> Dictionary:
 	var source := "scripted"
 	if model == BARREL or model == PixelFlyers.FRAGMENT: source = "passive"
-	elif PixelFlyers.has_model(model): source = "human"
+	elif Tracked.has_model(model) or PixelFlyers.has_model(model): source = "human"
 	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)) or StringName(model) in Boats.IDS: source = "human"
 	return {"version":VERSION, "source":source, "enabled":true, "decision_ticks":6,
 		"policy":"fixture", "usable_index":int(Loadouts.entry(StringName(model)).get("usable_index", -1))}
@@ -170,9 +176,11 @@ static func control_error(model: String, value: Variant) -> String:
 # barrel consumes one body and one proxy; a compound flyer may consume more
 # proxies than bodies. Repeated models share only copied count calculations.
 static func resource_usage(actors: Array) -> Dictionary:
-	var result := {"actors":actors.size(), "ambient_controllers":0, "bodies":0, "proxies":0, "joints":0, "authored_links":0, "error":""}
+	var result := {"actors":actors.size(), "ambient_controllers":0, "bodies":0, "proxies":0, "joints":0,
+		"authored_links":0, "track_sections":0, "max_track_sections":TrackEnvironment.MAX_SECTIONS, "error":""}
 	var counts := {}
-	for actor: Variant in actors:
+	for slot: int in actors.size():
+		var actor: Variant = actors[slot]
 		if not actor is Dictionary or not actor.get("model") is String:
 			result.error = "Invalid actor definition."
 			return result
@@ -191,9 +199,19 @@ static func resource_usage(actors: Array) -> Dictionary:
 			var joints := 0
 			for joint: Dictionary in data.get("joints", []):
 				joints += 3 if joint.type == "spring" else (2 if joint.type == "slide" else 1)
+			# Each virtual drive section needs its own worker terrain crop.
+			# Neither sampled rollers nor attached implements request one.
+			var sections := 0
+			if Tracked.has_model(model) and data.vehicle.track_architecture == "raycast_virtual":
+				sections = int(data.vehicle.section_count)
 			counts[model] = {"bodies":count, "proxies":proxy_count(model,actor.get("pixelflyers",{})),  "joints":joints,
-				"authored_links":data.get("joints", []).size()}
-		for key: String in ["bodies", "proxies", "joints", "authored_links"]:
+				"authored_links":data.get("joints", []).size(),
+				"track_sections":sections,
+				"material_tool":data.get("tracked_equipment",{}).get("kind","") in ["blade","excavator"]}
+		if slot >= Tracked.TrackedEquipment.MAX_OWNERS and counts[model].material_tool:
+			result.error = "Blade and bucket carriers need a slot among the first four actors. Place them before the other vehicles."
+			return result
+		for key: String in ["bodies", "proxies", "joints", "authored_links", "track_sections"]:
 			result[key] += int(counts[model][key])
 	return result
 
@@ -207,6 +225,8 @@ static func capacity_error(actors: Array, capacity: Dictionary = {}) -> String:
 	var used := resource_usage(actors)
 	if not str(used.error).is_empty(): return str(used.error)
 	if used.ambient_controllers > MAX_AMBIENT_CONTROLLERS: return AMBIENT_CAPACITY_ERROR
+	if used.track_sections > used.max_track_sections:
+		return "Composition needs %d virtual track sections. The terrain sampler supports %d. Remove a virtual crawler or use a sampled Scout." % [used.track_sections, used.max_track_sections]
 	if int(used.bodies) > int(limits.body_limit) or int(used.proxies) > int(limits.proxy_limit):
 		return "Composition needs %d physical bodies and %d native masks; configured budgets are %d and %d. Equipment retains its slot when released." % [used.bodies, used.proxies, limits.body_limit, limits.proxy_limit]
 	return ""
@@ -218,6 +238,7 @@ static func entry(model: String) -> Dictionary:
 	var index := Fleet.index_for_id(model)
 	var family := "Workbench flyers" if index >= 0 else str(FAMILY_NAMES.get(str(Physical.set_for(StringName(model))), "Passive bodies"))
 	if model == BARREL: family = "Passive bodies"
+	if Tracked.has_model(model): family = "PixelTanks"
 	if PixelFlyers.has_model(model): family = "PixelFlyers"
 	var controllers: Array[String] = []
 	for source: String in SOURCES:

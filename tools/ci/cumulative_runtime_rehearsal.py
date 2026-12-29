@@ -230,7 +230,8 @@ def review(a):
             env = os.environ.copy()
             env.update(CYBERSAND_REHEARSAL_PROFILE_ROOT=str(profile),
                        CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / (label + '-ready.json')),
-                       CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=source())
+                       CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=source(),
+                       CYBERSAND_EVALUATOR_RENDERER='plain')
             run = window_close.run(dest, cwd, 'Godot_v4.7-stable_win64.exe', 'res://main.tscn', evidence,
                                    timeout=90, launcher=PRIMARY, ready_marker='WORKBENCH_LAUNCH_READY',
                                    label=label + '-actual-gui', environment=env,

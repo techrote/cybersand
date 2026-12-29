@@ -97,7 +97,7 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
         auto a=origin.cells[i].state_a_value();
         const auto b=origin.cells[i].state_b_value();
         if (!resident) {
-            if (material!=Material::Empty) ++transfer.clipped_materials[static_cast<std::uint8_t>(material)];
+            if (material!=Material::Empty) ++transfer.clipped_materials[static_cast<std::uint16_t>(material)];
             if (material==Material::Water) transfer.clipped_visible_water+=a;
             if (temperature!=config_.ambient_temperature) ++transfer.clipped_thermal_cells;
             return;
@@ -112,7 +112,7 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
         if (material!=Material::Empty) {
             if (!set_cell_state(x,y,material,a,b))
                 throw std::logic_error("Resident halo payload could not be installed");
-            ++transfer.preserved_halo_materials[static_cast<std::uint8_t>(material)];
+            ++transfer.preserved_halo_materials[static_cast<std::uint16_t>(material)];
             if (material==Material::Water) transfer.preserved_halo_visible_water+=a;
         }
         if (temperature!=config_.ambient_temperature) set_temperature(x,y,temperature);
@@ -2307,6 +2307,13 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
             hash_integer(hash, region->max_y);
         }
     }
+    if (has_simulation_regions() || has_simulation_regions(true)) {
+        hash_integer(hash, std::uint32_t{0x49554e31U}); // IUN1, canonical coverage
+        for (const auto* mask : {&interest_masks_->selected, &interest_masks_->applied}) {
+            hash_integer(hash, static_cast<std::uint32_t>(mask->count));
+            if (mask->count) for (const auto word : mask->words) hash_integer(hash, word);
+        }
+    }
     hash_integer(hash, config_.chunk_size);
     hash_integer(hash, static_cast<std::uint8_t>(config_.backend));
     hash_integer(hash, config_.sleep_after_quiet_ticks);
@@ -2673,6 +2680,8 @@ void refuse_state(const char* detail) {
 }  // namespace
 
 std::vector<std::uint8_t> World::save_physical_state() const {
+    if (has_simulation_regions() || has_simulation_regions(true))
+        throw std::logic_error("CYPS stores only rectangular coverage; select Whole and advance a tick before saving");
     if (config_.wave_flow.enabled && config_.wave_flow.hybrid.enabled != 0)
         throw std::logic_error("Wave Hybrid has no registered physical-state continuation");
     if (has_material_primitives())
@@ -3177,7 +3186,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 refuse_state("Water state outside the experiment policy");
             if (value == Material::Water && w.whole_cell_water_enabled() && a != maximum_water)
                 refuse_state("whole-cell Water requires maximum() quantity");
-            if (value != Material::Water && !megaflora::is_flora(value) && a > 255U) refuse_state("byte state out of domain");
+            if (value != Material::Water && !megaflora::is_flora(value) && a > 255U && !carries_wide_identity(value, a)) refuse_state("byte state out of domain");
             cell = Chunk::Cell::for_material(value);
             cell.set_state_a(a);
             cell.set_state_b(b);

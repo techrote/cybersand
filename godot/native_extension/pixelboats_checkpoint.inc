@@ -24,6 +24,8 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
     try {
         // Match the shared native-only capture boundary. A boat capsule has
         // no coherent registry or M5 custody, even after that owner retires.
+        if (tracked_cargo_loaded())
+            throw std::invalid_argument("Deposit tracked equipment cargo before saving a voyage");
         if (mechanical_.bound || shard_lab_.is_valid() || object_shard_m5_)
             throw std::invalid_argument("Pixelboats voyage cannot capture an active mechanical lease or coherent structure custody; release the lease and replace a structural native World before saving");
         if (!world_ || has_failed() || !workbench_)

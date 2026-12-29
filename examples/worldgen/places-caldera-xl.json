@@ -1,0 +1,12 @@
+{
+  "schema": 5,
+  "candidate": "places",
+  "seed": 11306,
+  "places": {
+    "planner": 3,
+    "edition": "caldera-xl",
+    "x": 0,
+    "width": 4224,
+    "sky": 768
+  }
+}

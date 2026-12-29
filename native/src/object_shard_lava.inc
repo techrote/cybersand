@@ -5,7 +5,7 @@ void Coordinator::begin_lava_tick() {
     auto& journal=*world_->object_shard_mutations_;
     journal.end_lava_tick();
     lava_owners_.fill({});
-    if(world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Lava)]==0)return;
+    if(world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Lava)]==0)return;
     bool any=false;
     for(std::size_t slot=0;slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot];const auto* shard=registry_.find(b.shard);
@@ -54,7 +54,8 @@ void Coordinator::advance_lava() {
         candidates.min_y=std::max(candidates.min_y,wb.y);
         candidates.max_x=std::min(candidates.max_x,wb.x+wb.width-1);
         candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
-        for(auto y=candidates.min_y;y<=candidates.max_y;++y) for(auto x=candidates.min_x;x<=candidates.max_x;++x) {
+        for(auto y=candidates.min_y;y<=candidates.max_y;++y) for(auto x=journal.next_lava(candidates.min_x,candidates.max_x+1,y);
+                x<=candidates.max_x;x=journal.next_lava(x+1,candidates.max_x+1,y)) {
             const auto event=journal.take_lava(x,y,tick);if(!event)continue;
             const auto offset=chemistry::kNeighbours[event-1U];
             const auto tx=x+offset.x,ty=y+offset.y;
@@ -81,10 +82,11 @@ void Coordinator::advance_lava() {
             }
             if(!target || ambiguous)continue;
             const auto before=target->payload(cell);
-            // Wood is the only admitted combustible structural material.
+            // Wood, and the Charred Timber it leaves, are the only combustible structures.
             // Products, Cargo, inert structures and true Wall keep their laws.
-            if(before.material!=Material::Wood)continue;
-            auto after=before;after.state_b=std::max<std::uint8_t>(after.state_b,64);
+            if(!material_mechanical::shard_fuel(before.material))continue;
+            // Lava lights dry or doused Wood outright and never restarts a burn.
+            auto after=before;if(!after.state_b)after.state_b=material_lifecycle::fuel_profile(before.material).burn;
             if(after==before)continue;
             if(target->validate_cell_write(cell,after,Role::Structural,tick)!=Outcome::Accepted) {
                 ++metrics_.refusals;continue;

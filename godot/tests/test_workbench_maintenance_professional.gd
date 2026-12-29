@@ -70,7 +70,12 @@ func exercise_layout() -> void:
 	layout.apply_preset("Architecture")
 	await frames(5)
 	for expected_value: bool in [false, true]:
-		await pointer(layout.workspace_menu)
+		# Opening by pointer is covered above. After reflow Godot may consume
+		# the first synthetic click before it reaches MenuButton.gui_input.
+		# Open through the same MenuButton and activate Blueprint by keyboard.
+		layout.workspace_menu.show_popup()
+		await frames(3)
+		check(menu.visible, "Workspace opens after Architecture reflow")
 		menu.set_focused_item(menu.get_item_index(layout.MENU_BLUEPRINT))
 		await key(KEY_ENTER)
 		check(not menu.visible and layout.blueprint.enabled == expected_value \
@@ -156,9 +161,29 @@ func exercise_layout() -> void:
 	bench._name.grab_focus()
 	await key(KEY_F1, true)
 	check(not layout.collapsed, "Ctrl+F1 does not interfere with focused text editing")
+	await key(KEY_F1,true,true)
+	check(not layout.canvas_only and not layout.collapsed,"text editing suppresses the Canvas chord")
 	bench._name.release_focus()
-	await key(KEY_F1, true, true)
-	check(not layout.collapsed, "unregistered Ctrl+Shift+F1 chord has no layout effect")
+	await key(KEY_F1,true,true)
+	check(layout.canvas_only and layout.collapsed and not layout.shelf.visible and not layout.show_instruments(),
+		"Canvas folds tools through Ctrl+Shift+F1")
+	check(layout.stop_button.is_visible_in_tree() and layout.commands_button.is_visible_in_tree() and layout.canvas_button.is_visible_in_tree(),
+		"Canvas keeps recovery and stop controls")
+	check(not layout.preferences().collapsed,"temporary Canvas mode does not overwrite the previous layout")
+	await key(KEY_F1,true,true)
+	check(not layout.canvas_only and not layout.collapsed,"repeat restores prior shelf")
+	for group: String in Preferences.SURFACES:
+		layout.toggle_group(group)
+		check(not layout.group_visible(group),"hide "+group)
+	check(layout.save_preferences(),"persist hidden groups")
+	layout.restore_defaults()
+	check(layout.hidden.is_empty() and layout.reload_preferences() and layout.hidden==Preferences.SURFACES,
+		"hidden groups survive atomic reload independently")
+	for unknown: Variant in [["camera","camera"],["stop"],"camera",[4]]:
+		var bad_groups: Dictionary = layout.preferences()
+		bad_groups.hidden = unknown
+		check(not Preferences.validate(bad_groups).is_empty(),"invalid hidden group rejected")
+	layout.restore_defaults()
 	check(bench.applied == authored, "all workspace and settings operations preserve authored World fields")
 	var after: Dictionary = host.simulation_worker.paint_state()
 	for field: String in ["generation", "revision", "tick"]:

@@ -1,5 +1,7 @@
 extends RefCounted
 
+const MAX_CATALOGUE_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
+
 # AMBIENT-002 private, bounded memory of COPIED observations. This object has no
 # World/scene/physics reference. It is never serialized in an authored profile.
 const VERSION := "ambient-memory/v2"
@@ -110,7 +112,7 @@ func _remember_interests(observation: Dictionary, now: float, delta: float) -> v
 		var material_id: int = -1
 		if id is String and (id as String).is_valid_int(): material_id = int(id)
 		elif _finite_number(id) and float(id) == floorf(float(id)): material_id = int(id)
-		if material_id < 1 or material_id > 131 or material_id == 10: continue
+		if material_id < 1 or material_id > MAX_CATALOGUE_MATERIAL_ID or material_id == 10: continue
 		var point: Variant = target.get("nearest")
 		var distance: Variant = target.get("distance")
 		var radius: Variant = target.get("radius_cells")

@@ -13,12 +13,22 @@ constexpr std::uint64_t kHashOffset = 1469598103934665603ULL;
 constexpr std::uint64_t kHashPrime = 1099511628211ULL;
 constexpr std::uint64_t kNever = std::numeric_limits<std::uint64_t>::max();
 constexpr std::uint32_t kNoShape = std::numeric_limits<std::uint32_t>::max();
+// kHashPrime to the n.
+constexpr auto kHashPrimes = [] {
+    std::array<std::uint64_t, 9> powers{1};
+    for (std::size_t n = 1; n < powers.size(); ++n) powers[n] = powers[n - 1] * kHashPrime;
+    return powers;
+}();
+// Eight bytes, low first. A zero byte only multiplies, so the zero bytes above
+// the value's highest are taken in one step with the same result.
 void hash_value(std::uint64_t& hash, std::uint64_t value) noexcept {
-    for (unsigned byte = 0; byte < 8; ++byte) {
+    std::size_t left = 8;
+    for (; value > 255U; value >>= 8U, --left) {
         hash ^= value & 255U;
         hash *= kHashPrime;
-        value >>= 8U;
     }
+    hash ^= value;
+    hash *= kHashPrimes[left];
 }
 bool bit(std::span<const std::uint64_t> words, std::size_t index) noexcept {
     return index / 64U < words.size() && ((words[index / 64U] >> (index % 64U)) & 1U) != 0;
@@ -40,7 +50,7 @@ bool permitted(Payload payload, Role role) noexcept {
     switch (role) {
     case Role::Empty: return payload.material == Material::Empty;
     case Role::Structural: return structural_material_supported(payload.material);
-    case Role::Product: return payload.material == Material::Fire || payload.material == Material::Smoke;
+    case Role::Product: return material_mechanical::shard_product(payload.material);
     case Role::Cargo: return payload.material == Material::Sand;
     }
     return false;
@@ -129,11 +139,14 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     phase_ = Phase::Prepared;
     authoritative_ = false;
     geometry_dirty_ = true;
+    known_islands_ = 0;
     geometry_dirty_tick_ = tick;
+    quiet_until_ = kNever;
     material_revision_ = topology_revision_ = 1;
     applied_physics_revision_ = 0;
     ambient_temperature_ = limits.ambient_temperature;
     max_shapes_ = limits.max_shapes;
+    coarsen_cover_ = limits.coarsen_cover;
     counts_ = {};
     construction_allocations_ = limits.temperature_storage ? 8 : 7;
     peak_bytes_ = memory_usage().retained_bytes;
@@ -159,6 +172,24 @@ void Shard::refresh_neighbor_surfaces(std::size_t index) noexcept {
     if (index + width < area()) refresh_surface(index + width);
 }
 
+// A path through a removed cell can be rerouted if its remaining four
+// neighbours are connected on the surrounding ring. Corners are bridges,
+// never links by themselves. An inconclusive ring requires the exact flood.
+bool Shard::connected_around(std::size_t index) const noexcept {
+    const auto w=static_cast<std::size_t>(bounds_.width);
+    const bool up=index>=w && structural(index-w);
+    const bool left=index%w && structural(index-1);
+    const bool down=index+w<area() && structural(index+w);
+    const bool right=index%w+1<w && structural(index+1);
+    const int neighbours=up+left+down+right;
+    if (neighbours<=1) return neighbours==1;
+    const int bridges=(up && left && structural(index-w-1))+
+        (up && right && structural(index-w+1))+
+        (down && left && structural(index+w-1))+
+        (down && right && structural(index+w+1));
+    return bridges>=neighbours-1;
+}
+
 Outcome Shard::validate_cell_write(std::size_t index, Payload value, Role role_value,
         std::uint64_t tick, bool replace_identity) const noexcept {
     if (index >= area() || !permitted(value, role_value)) return Outcome::Unsupported;
@@ -181,6 +212,11 @@ Outcome Shard::validate_cell_write(std::size_t index, Payload value, Role role_v
 
 Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         std::uint64_t tick, bool replace_identity) noexcept {
+    return write_cell(index, value, role_value, tick, replace_identity, true);
+}
+
+Outcome Shard::write_cell(std::size_t index, Payload value, Role role_value,
+        std::uint64_t tick, bool replace_identity, bool refresh_neighbors) noexcept {
     const auto admitted = validate_cell_write(index, value, role_value, tick, replace_identity);
     if (admitted != Outcome::Accepted) return admitted;
     const auto before = payload(index);
@@ -195,6 +231,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
     // No capacity acquisition or fallible operation follows the first write.
     payload_digest_dirty_ = true;
     auto& cell = cells_[index];
+    if (new_identity) cell.set_finish(0);
     cell.set_material(value.material);
     cell.set_state_a(value.state_a);
     cell.set_state_b(value.state_b);
@@ -210,10 +247,12 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         scheduling.birth_tick = tick;
     }
     scheduling.next_due_tick = role_value == Role::Empty ? kNever : tick + 1;
+    note_due(scheduling.next_due_tick);
     ++material_revision_;
     if (topology_changed) {
         ++topology_revision_;
-        refresh_neighbor_surfaces(index);
+        if (known_islands_!=1 || old_role!=Role::Structural || !connected_around(index)) known_islands_=0;
+        if (refresh_neighbors) refresh_neighbor_surfaces(index);
     }
     if (geometry_changed) {
         if (!geometry_dirty_) geometry_dirty_tick_ = tick;
@@ -232,6 +271,7 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
     if (next_tick <= schedule_[index].birth_tick) return Outcome::Stale;
     if (schedule_[index].next_due_tick != next_tick) payload_digest_dirty_ = true;
     schedule_[index].next_due_tick = next_tick;
+    note_due(next_tick);
     return Outcome::Accepted;
 }
 
@@ -246,7 +286,7 @@ std::uint64_t Shard::payload_digest() const noexcept {
     hash_value(hash, bounds_.width); hash_value(hash, bounds_.height);
     for (std::size_t index = 0; index < area(); ++index) {
         const auto value = payload(index);
-        hash_value(hash, static_cast<std::uint8_t>(value.material));
+        hash_value(hash, static_cast<std::uint16_t>(value.material));
         hash_value(hash, value.state_a); hash_value(hash, value.state_b);
         hash_value(hash, static_cast<std::uint16_t>(value.temperature));
         hash_value(hash, static_cast<std::uint8_t>(roles_[index]));
@@ -267,7 +307,7 @@ GeometryScratch::GeometryScratch(const Limits& limits) {
 }
 
 Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_cell,
-        std::span<const std::uint8_t> excluded) const noexcept {
+        std::span<const std::uint8_t> excluded, std::size_t bridge) const noexcept {
     if (area() > scratch.queue_.size() || area() > scratch.seen_.size()) return Outcome::Capacity;
     scratch.shapes_.clear();
     const auto width = static_cast<std::size_t>(bounds_.width);
@@ -279,46 +319,71 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
     // Exact horizontal runs; merge only matching spans in the previous row.
     // queue_[x] temporarily holds that row's rectangle, making the cover linear
     // in bounding-box area rather than searching every earlier rectangle.
+    // With slack the rows are two lists of open rectangles instead, from left to right.
+    std::size_t row = 0, ended = 0;
     for (std::size_t y = 0; y < bounds_.height; ++y) {
+        std::size_t open = bridge != 0 && y != 0 ? (1 - row) * width : 0, added = row * width;
+        if (bridge != 0 && y == 0) open = ended = 0;
         for (std::size_t x = 0; x < width;) {
-            if (!included(y * width + x)) { scratch.queue_[x++] = kNoShape; continue; }
+            if (!included(y * width + x)) { if (bridge == 0) scratch.queue_[x] = kNoShape; ++x; continue; }
             const auto first = x;
-            const auto previous = scratch.queue_[x];
+            auto previous = scratch.queue_[x];
+            // Over the shape cap a run may also join the rectangle above it when both
+            // ends lie within a few cells: a curve or a slope is then a few boxes, not
+            // one for every row of it.
+            const auto slack = std::min<std::size_t>(bridge, 4);
+            if (slack != 0) {
+                previous = kNoShape;
+                while (open != ended && scratch.shapes_[scratch.queue_[open]].x + slack < first) ++open;
+                if (open != ended && scratch.shapes_[scratch.queue_[open]].x <= first + slack) previous = scratch.queue_[open];
+            }
             do {
-                scratch.queue_[x] = kNoShape;
+                if (slack == 0) scratch.queue_[x] = kNoShape;
                 ++x;
+                // Over the shape cap only: pits up to bridge cells wide join.
+                std::size_t gap = 0;
+                while (gap <= bridge && x + gap < width && !included(y * width + x + gap)) ++gap;
+                if (gap <= bridge && x + gap < width) for (; gap > 0; --gap) { if (slack == 0) scratch.queue_[x] = kNoShape; ++x; }
             } while (x < width && included(y * width + x));
             const auto span = static_cast<std::uint16_t>(x - first);
             std::uint32_t chosen = previous;
-            if (previous < scratch.shapes_.size() && scratch.shapes_[previous].x == first &&
+            if (slack != 0 && previous < scratch.shapes_.size()) {
+                auto& above = scratch.shapes_[previous];
+                const std::size_t from = above.x, to = from + above.width;
+                if (static_cast<std::size_t>(above.y) + above.height == y && x <= to + slack && to <= x + slack) {
+                    above.x = static_cast<std::uint16_t>(std::min(from, first));
+                    above.width = static_cast<std::uint16_t>(std::max(to, x) - above.x);
+                    ++above.height; ++open;
+                    scratch.queue_[added++] = previous;
+                    continue;
+                }
+            }
+            if (slack == 0 && previous < scratch.shapes_.size() && scratch.shapes_[previous].x == first &&
                 scratch.shapes_[previous].width == span &&
                 static_cast<std::size_t>(scratch.shapes_[previous].y) + scratch.shapes_[previous].height == y) {
                 ++scratch.shapes_[previous].height;
             } else {
                 if (scratch.shapes_.size() == max_shapes_) {
-                    return Outcome::Capacity;
+                    // Corrosion or fire can pit a face into more runs than the
+                    // solver takes. Mass, cells and occupancy stay exact; only
+                    // the collision cover coarsens, and only where allowed.
+                    return coarsen_cover_ && bridge < 64
+                        ? build_shape_cover(scratch, erased_cell, excluded, bridge ? bridge * 2 : 1) : Outcome::Capacity;
                 }
                 chosen = static_cast<std::uint32_t>(scratch.shapes_.size());
                 scratch.shapes_.push_back({static_cast<std::uint16_t>(first),
                     static_cast<std::uint16_t>(y), span, 1});
             }
-            scratch.queue_[first] = chosen;
+            if (slack == 0) scratch.queue_[first] = chosen; else scratch.queue_[added++] = chosen;
         }
+        row = 1 - row; ended = added;
     }
     return Outcome::Accepted;
 }
 
-Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
-        bool prepared_cover) noexcept {
-    if (!geometry_dirty_) return Outcome::Accepted;
-    if (geometry_.revision == kNever) return Outcome::GenerationExhausted;
-    const auto cover = prepared_cover ? Outcome::Accepted : build_shape_cover(scratch,area());
-    if (cover != Outcome::Accepted) {
-        if (authoritative_ && cover == Outcome::Capacity) phase_ = Phase::Suspended;
-        return cover;
-    }
+std::uint32_t Shard::count_islands(GeometryScratch& scratch) noexcept {
+    if (known_islands_) return known_islands_;
     const auto width = static_cast<std::size_t>(bounds_.width);
-
     std::fill_n(scratch.seen_.begin(), area(), std::uint8_t{0});
     std::uint32_t islands = 0;
     for (std::size_t start = 0; start < area(); ++start) {
@@ -341,7 +406,22 @@ Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
             if (index + width < area()) enqueue(index + width);
         }
     }
+    known_islands_=islands;
+    return islands;
+}
 
+Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
+        bool prepared_cover) noexcept {
+    if (!geometry_dirty_) return Outcome::Accepted;
+    if (geometry_.revision == kNever) return Outcome::GenerationExhausted;
+    const auto cover = prepared_cover ? Outcome::Accepted : build_shape_cover(scratch,area());
+    if (cover != Outcome::Accepted) {
+        if (authoritative_ && cover == Outcome::Capacity) phase_ = Phase::Suspended;
+        return cover;
+    }
+    const auto width = static_cast<std::size_t>(bounds_.width);
+
+    const auto islands = count_islands(scratch);
     MassProperties mass{};
     for (std::size_t index = 0; index < area(); ++index) {
         if (roles_[index] != Role::Structural && roles_[index] != Role::Cargo) continue;
@@ -600,7 +680,7 @@ Outcome Registry::capture_fragment(Handle parent_handle, std::uint64_t tick, Fra
     for (const auto& atom:capture.atoms) {
         auto& hash=capture.component_digest;
         hash_value(hash,atom.source_index);hash_value(hash,atom.local_index);
-        hash_value(hash,static_cast<std::uint8_t>(atom.payload.material));
+        hash_value(hash,static_cast<std::uint16_t>(atom.payload.material));
         hash_value(hash,atom.payload.state_a);hash_value(hash,atom.payload.state_b);
         hash_value(hash,static_cast<std::uint16_t>(atom.payload.temperature));
         hash_value(hash,static_cast<std::uint8_t>(atom.role));
@@ -663,7 +743,7 @@ Outcome Registry::capture_original_whole(Handle handle,FragmentCapture& result) 
     for (const auto& a:c.atoms) {
         auto& h=c.component_digest;
         hash_value(h,a.source_index);hash_value(h,a.local_index);
-        hash_value(h,static_cast<std::uint8_t>(a.payload.material));
+        hash_value(h,static_cast<std::uint16_t>(a.payload.material));
         hash_value(h,a.payload.state_a);hash_value(h,a.payload.state_b);
         hash_value(h,static_cast<std::uint16_t>(a.payload.temperature));
         hash_value(h,static_cast<std::uint8_t>(a.role));
@@ -697,7 +777,7 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
     for (const auto& atom:capture.atoms) {
         const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}
-        child->schedule_[atom.local_index]=atom.schedule;
+        child->schedule_[atom.local_index]=atom.schedule;child->note_due(atom.schedule.next_due_tick);
         child->payload_digest_dirty_=true;
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);
@@ -849,7 +929,9 @@ Outcome Registry::commit_fragment(Handle parent_handle, Handle child_handle, std
     if (commit(child_handle)!=Outcome::Accepted) return Outcome::Stale;
     std::size_t debited=0;
     for (std::size_t at=0;at<child->area();++at) if (child->occupied(at)) {
-        if (parent->set_cell(source_index(at),empty,Role::Empty,tick)!=Outcome::Accepted) {
+        const auto source=source_index(at);
+        child->cells_[at].set_finish(parent->cells_[source].finish_value());
+        if (parent->set_cell(source,empty,Role::Empty,tick)!=Outcome::Accepted) {
             (void)quarantine_partial_commit(child_handle,
                 std::span<const std::uint32_t>(scratch_.queue_.data(),debited));
             parent->phase_=Phase::Quarantined;return Outcome::Quarantined;
@@ -989,6 +1071,7 @@ Outcome Registry::quarantine_partial_commit(Handle handle,
         if (shard->material_revision_ != kNever) ++shard->material_revision_;
         if (shard->topology_revision_ != kNever) ++shard->topology_revision_;
         shard->geometry_dirty_ = true;
+        shard->known_islands_ = 0;
         for (std::size_t index = 0; index < shard->area(); ++index) shard->refresh_surface(index);
     }
     shard->phase_ = Phase::Quarantined;

@@ -2,26 +2,26 @@
   "schema": 1,
   "programme": "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002",
   "action": "publish-reciprocal-helpers",
-  "request_id": "reciprocal-original-108592-attempt1-20261204",
-  "expected_parent_sha": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
-  "qualification_source_sha": "108592f32add50cfbc125168e8f1a1089f93b9be",
-  "qualification_run_id": 47361202591,
+  "request_id": "reciprocal-235-materials-9ffc1706-attempt1-20261223",
+  "expected_parent_sha": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
+  "qualification_source_sha": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
+  "qualification_run_id": 51351184438,
   "qualification_run_attempt": 1,
   "artifacts": {
     "linux": {
-      "id": 15854673590,
-      "sha256": "ea71dceb113ca40aad38e44f0ae2abdcd0c8fa1c59f98d730177bcd548630a74",
-      "bytes": 51149599
+      "id": 17670913331,
+      "sha256": "6c22b0c1f7f3d86596364b4cb4206910de0770bbbeb6de04817face2a8a15e29",
+      "bytes": 59439212
     },
     "windows_build": {
-      "id": 15855022885,
-      "sha256": "8b510882c0a18a1bf89d661811647e3f98f78bf732a39da5b2876ad15f879399",
-      "bytes": 19691481
+      "id": 17670257145,
+      "sha256": "9f3563904f5bef7806135912eaf3bbf7416f053b668e36a101c2f9943604f0cb",
+      "bytes": 19807575
     },
     "windows": {
-      "id": 15856986209,
-      "sha256": "ebc046aeed51f2b2afae0da21d12539662a6923c324359ec44c2f7db799671d0",
-      "bytes": 28182759
+      "id": 17670324645,
+      "sha256": "194a71686d777fae0fd54ef7ccb51a81a5b3a647118ce321e485b83a7b2eda05",
+      "bytes": 30565038
     }
   }
 }

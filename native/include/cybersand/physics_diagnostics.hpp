@@ -46,12 +46,14 @@ template <std::size_t Capacity> struct PhysicsHistogram {
 using PhysicsJobHistogram = PhysicsHistogram<256>;
 using PhysicsTotals = PhysicsHistogram<8192>;
 
-inline std::uint32_t physics_event_key(PhysicsEvent kind, std::uint8_t source,
-    std::uint8_t target, std::int64_t dx, std::int64_t dy) noexcept {
+// Direction has nine values. Its spare high nibble holds two extra bits per
+// material, keeping the historical 0..255 event keys byte-for-byte identical.
+inline constexpr std::uint32_t physics_event_key(PhysicsEvent kind, std::uint16_t source,
+    std::uint16_t target, std::int64_t dx, std::int64_t dy) noexcept {
     const auto direction = static_cast<std::uint32_t>(
         ((dy > 0) - (dy < 0) + 1) * 3 + (dx > 0) - (dx < 0) + 1);
     return (static_cast<std::uint32_t>(kind) << 24U) |
-        (static_cast<std::uint32_t>(source) << 16U) |
-        (static_cast<std::uint32_t>(target) << 8U) | direction;
+        ((source & 255U) << 16U) | ((target & 255U) << 8U) |
+        ((source >> 8U) << 4U) | ((target >> 8U) << 6U) | direction;
 }
 } // namespace cybersand

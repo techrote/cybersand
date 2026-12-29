@@ -3,6 +3,7 @@
 // Fixture coverage is adapted from #335's isolation oracle; production R is the
 // corrected #290 implementation, and this file adds no runtime copy selector.
 #include "render_copy_reference.hpp"
+#include "cybersand/render_snapshot.hpp"
 
 #include <algorithm>
 #include <array>
@@ -66,8 +67,8 @@ struct GuardedBuffer {
     static constexpr std::uint8_t sentinel = 0xa5;
     std::size_t row_bytes, stride, payload_size;
     std::vector<std::uint8_t> bytes;
-    explicit GuardedBuffer(Case fixture)
-        : row_bytes(static_cast<std::size_t>(fixture.region.width) * 2U),
+    explicit GuardedBuffer(Case fixture, bool wide = false)
+        : row_bytes(static_cast<std::size_t>(fixture.region.width) * (wide ? 4U : 2U)),
           stride(row_bytes + fixture.padding),
           payload_size(stride * static_cast<std::size_t>(fixture.region.height)),
           bytes(prefix + payload_size + suffix, sentinel) {}
@@ -91,25 +92,26 @@ void compare_batch(const World& world, const std::vector<Case>& cases, Counts& c
     // Verify after each implementation separately. Batching rectangles avoids
     // rescanning/serializing a million-cell World for every tiny rectangle.
     const StateReceipt before(world);
+    const bool wide = world.needs_wide_snapshot();
     std::vector<GuardedBuffer> reference;
     reference.reserve(cases.size());
     for (const auto& fixture : cases) {
-        reference.emplace_back(fixture);
+        reference.emplace_back(fixture, wide);
         auto& buffer = reference.back();
-        render_copy_reference::copy(world, fixture.region, buffer.payload(), buffer.stride);
+        render_copy_reference::copy(world, fixture.region, buffer.payload(), buffer.stride, wide);
         buffer.verify_guards(fixture, count);
     }
     before.verify(world, count);
     for (std::size_t index = 0; index < cases.size(); ++index) {
         const auto& fixture = cases[index];
-        GuardedBuffer actual(fixture);
-        world.copy_render_cells(fixture.region, actual.payload(), actual.stride);
+        GuardedBuffer actual(fixture, wide);
+        world.copy_render_cells(fixture.region, actual.payload(), actual.stride, wide);
         count.check(actual.bytes == reference[index].bytes,
                     "production render copy differs byte-for-byte from literal reference");
         actual.verify_guards(fixture, count);
         ++count.regions;
         count.compared_bytes += static_cast<std::uint64_t>(fixture.region.width) *
-            static_cast<std::uint64_t>(fixture.region.height) * 2U;
+            static_cast<std::uint64_t>(fixture.region.height) * (wide ? 4U : 2U);
     }
     before.verify(world, count);
 }
@@ -129,14 +131,15 @@ void set_and_verify(World& world, std::int64_t x, std::int64_t y, Material mater
 }
 
 void frame_and_regions(Counts& count) {
-    for (const bool dense : {false, true}) {
+    for (const bool wide : {false, true}) for (const bool dense : {false, true}) {
+        const auto slots = wide ? cybersand::kMaterialDefinitions.size() : 256U;
         World world;
         std::vector<Material> chunk(128U * 128U);
         for (std::int64_t cy = 0; cy < 8; ++cy) for (std::int64_t cx = 0; cx < 8; ++cx) {
             if (!dense && (cx + cy * 3) % 7 != 0) continue;
             for (std::size_t index = 0; index < chunk.size(); ++index) {
                 const auto id = static_cast<std::uint16_t>((index * 17U +
-                    static_cast<std::size_t>(cx + cy * 8)) % cybersand::kMaterialDefinitions.size());
+                    static_cast<std::size_t>(cx + cy * 8)) % slots);
                 chunk[index] = cybersand::valid_material(id) ? static_cast<Material>(id) : Material::Wall;
             }
             count.check(world.install_generated_chunk({cx, cy}, chunk) ==
@@ -156,10 +159,73 @@ void frame_and_regions(Counts& count) {
             static_cast<std::int64_t>(random() % 257U),
             static_cast<std::int64_t>(random() % 129U)},
             static_cast<std::size_t>(random() % 13U)});
+        count.check(world.needs_wide_snapshot() == wide, "generated frame selected the wrong ID width");
         compare_batch(world, cases, count);
         count.check(render_copy_reference::row_runs({0, 0, 1024, 1024}, 128) == 8192U,
                     "derived full-frame run count differs");
     }
+}
+
+void snapshot_width_transitions(Counts& count) {
+    World world;
+    const Case fixture{{-1, 0, 4, 2}, 5};
+    set_and_verify(world, -1, 0, static_cast<Material>(255), 91, 0, count);
+    count.check(!world.needs_wide_snapshot(), "last byte identity forced a wide snapshot");
+    compare_batch(world, {fixture}, count);
+    set_and_verify(world, 0, 0, static_cast<Material>(256), 73, 0, count);
+    set_and_verify(world, 2, 1, Material::AshCement, 203, 0, count);
+    set_and_verify(world, 2, 1, Material::CableCore, 221, 0, count);
+    count.check(world.needs_wide_snapshot(), "high material page did not require RGBA");
+    const StateReceipt before(world);
+    for (const bool wide : {false, true}) {
+        // A byte copy must refuse even when the requested patch only contains
+        // low IDs. A wide copy cannot silently squeeze into a legacy stride.
+        for (const auto& invalid : {fixture, Case{{-1, 0, 1, 1}, 0}}) {
+            GuardedBuffer output(invalid);
+            const auto saved = output.bytes;
+            bool refused = false;
+            try { world.copy_render_cells(invalid.region, output.payload(), output.stride, wide); }
+            catch (const std::invalid_argument&) { refused = true; }
+            count.check(refused && output.bytes == saved, "width refusal touched a guard or a pixel");
+            ++count.refusal_checks;
+        }
+    }
+    before.verify(world, count);
+    compare_batch(world, {fixture}, count);
+    auto restored = World::restore_physical_state(world.config(), world.save_physical_state());
+    count.check(restored->needs_wide_snapshot(), "restored identity lost its high byte");
+    compare_batch(*restored, {fixture}, count);
+    restored->set(0, 0, Material::Empty);
+    count.check(restored->needs_wide_snapshot(), "one remaining wide cell must retain RGBA");
+    restored->set(2, 1, Material::Empty);
+    count.check(!restored->needs_wide_snapshot(), "last high identity removed but RG8 still refused");
+    compare_batch(*restored, {fixture}, count);
+}
+
+void wide_erase_restores_sparse_bytes(Counts& count) {
+    // Content certificates distinguish bytes, not just IDs. The same Empty
+    // must survive a paint/erase whether its neighbour is vacant or occupied.
+    World world;
+    cybersand::RenderSnapshotExchange exchange(2, 1, 4);
+    constexpr RectI64 sample{3, 2, 1, 1};
+    std::array<std::uint8_t, 4> clear{}, full{};
+    world.copy_render_cells(sample, clear, 4, true);
+    for (const auto material : {static_cast<Material>(256), Material::Empty}) {
+        world.set(sample.x, sample.y, material);
+        const auto update = exchange.publish(world, true);
+        count.check(update.status == cybersand::RenderPublishStatus::Published,
+                    "Single-cell wide paint/erase did not publish");
+        auto patch = exchange.acquire_latest();
+        world.copy_render_cells(sample, full, 4, true);
+        count.check(patch && std::equal(full.begin(), full.end(),
+                    patch->cells().begin(), patch->cells().end()),
+                    "Dirty patch and full refresh differ after paint/erase");
+        count.check(material == Material::Empty ? full == clear : full[2] == 1 && full[3] == 255,
+                    "Erase failed to recover exact sparse bytes or lost wide occupancy");
+    }
+    world.set(sample.x + 1, sample.y, Material::Sand);
+    world.copy_render_cells(sample, full, 4, true);
+    count.check(full == clear, "Empty render identity changed with neighbouring occupancy");
 }
 
 void material_states_and_water(Counts& count) {
@@ -456,9 +522,13 @@ void empty_chunk_ballistic_overlay(Counts& count) {
                     actual.bytes[at + 1U] == (parcel ? state : 0U),
                     "Bulk Empty fill erased or displaced the final ballistic overlay");
     }
+    std::array<std::uint8_t, 8> wide{};
+    world.copy_render_cells({140, -150, 2, 1}, wide, 8, true);
+    count.check(wide == std::array<std::uint8_t, 8>{water, state, 0U, 255U, 0U, 0U, 0U, 0U},
+                "Wide Water parcel overlay or adjacent Empty bytes differ");
     before.verify(world, count);
-    ++count.regions;
-    count.compared_bytes += 128U * 128U * 2U;
+    count.regions += 2;
+    count.compared_bytes += 128U * 128U * 2U + wide.size();
 }
 
 }  // namespace render_copy_qualification
@@ -468,6 +538,8 @@ void test_render_copy_production_qualification() {
     Counts count;
     try {
         frame_and_regions(count);
+        snapshot_width_transitions(count);
+        wide_erase_restores_sparse_bytes(count);
         material_states_and_water(count);
         randomized_worlds(count);
         endpoints_and_refusals(count);

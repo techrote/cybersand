@@ -4,11 +4,25 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-26
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+[Helm and Toggle hold](architecture/workbench-interoperability.md#helm-and-toggle-hold)
+covers manual pilot controls and the optional local trace.
+[Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
+[Maps to Test copy](architecture/workbench-interoperability.md#from-maps-to-test-copy) covers opening Kettle, placing and saving a pilot, and trying a disposable copy.
+[Studio Scene and Kits](architecture/workbench-interoperability.md#scene-composition-and-cast-kits) covers placing, piloting and reusing a cast across maps.
+
+See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the duplicate-actor selector, Twin Scouts and Bucket exchange.
+
+See the same guide for Studio, material studies, Ridgeline page sources, bounded simulation, finish regions and Wideworld and the [focused retrieval questions](reference/retrieval-questions-workbench-interoperability.json).
+See [Phase 3 turn ownership and recovery](architecture/workbench-interoperability.md#accepted-turns-and-recovery) for paused Step, shared Structures and stale replacement.
+
+
+
 
 
 ## PixelFlyers post-976 recovery — Draft/HOLD
@@ -34,6 +48,7 @@ occupied cells, reports whether it separated and refuses honestly when too small
 Native debris uses [exact settlement shortcuts](operations/m5-tower-continuation-006.md#exact-settlement-shortcuts-default-on) by default.
 [Debris sleep](operations/m5-tower-continuation-006.md#debris-sleep-experimental-off-by-default)
 trades load fidelity for less processing on resting native rubble. It starts off.
+The [P1 contact trials](operations/objectshard-p1-contact-trials.md) cover opt-in level carriage, signed kick, mirrored torque, guided withdrawal and the straight packing comparison. Ordinary coupling remains off.
 Its optional [Sleeping weight](operations/objectshard-sleep-load-001.md) (Draft,
 2026-12-17) keeps sleeping rubble's weight and moment on the body holding it.
 [Rocking lever holds](operations/objectshard-lever-holds-001.md) (Draft, 2026-12-17)
@@ -220,6 +235,22 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 [Draft PR #815](operations/production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
 
+
+**Demolition Shift — Experimental:** [play, machines, site and limits](operations/demolition-shift.md) for the shared-Structures demolition jobs in [PR #1069](https://github.com/techrote/cybersand/pull/1069).
+
+**Collapse Theatre — Experimental:** [watch, shows, cost and limits](operations/collapse-theatre.md) for the falling tower, and
+[ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
+[quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
+
+[Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
+
+**Materials, reactions and light, 28 December 2026** · [Placed lights, backdrops, picture settings, reactions and measurements](operations/materials-reactions-light.md).
+
+**Material District, 27 December 2026** · [Vulkan evaluator, Kiln Annex, Stockworks, Tide Mill, Saltline, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).
+
+**Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
+
+**Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
 
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 
@@ -904,6 +935,9 @@ moving Above/Below, choosing viewpoints, editing native cells and capturing imag
 | Play the stunt buggy, trials bike, acrobat chains, lander, material swarms or jetpack barrel | [Player control playground](systems/player-control-playground.md), [field API](reference/interfaces-and-message-contracts.md#player-material-field-control), and [focused checks](operations/local-build-and-validation.md#player-playground-checks) |
 | Explore Deepworks, replay a foreground/rear reaction or understand complete multilayer coverage | [Exhibition guide](operations/deepworks-exhibition.md), [depth contract](systems/depth-layers-and-parallax.md), and [dated source/runtime evidence](audits/2026-10-20-deepworks-exhibition.md) |
 | Review MAT-002 save/diagnostic integration, real rendered tests and matching runtime publication | [Building catalogue](systems/building-material-catalogue.md), [test acceptance](operations/testing-validation-and-replay.md#ci-execution-sharding), and [PR review evidence](audits/2026-10-19-mat002-review-and-validation.md) |
+| Generate land with waterworks, power stations, bridges, harbours, mines, hillside and buried districts, choose what each district is, or continue it along the strip | [GEN Places](systems/gen-places.md) |
+| Add your own kind of place, module, style or service to GEN Places, or use a crane, frame or hold in another GEN recipe | [GEN Places modules](systems/gen-places-modules.md) |
+| Revisit a Places recipe, retain an authored size and reopen a painted stretch | [Workbench hand-over](operations/gen-places-workbench-handover.md) |
 | Generate and blend procedural chunk themes, paint broad guidance, impose exact overrides or add structured modules | [Procedural generation contract and workbench](systems/procedural-world-generation.md), then [GEN-001 source and validation evidence](audits/2026-10-18-gen001-procedural-generation.md) |
 | Compose Hilbert/Morton or noise fields, sidechain masks, sculpt with initial context, author aggregate materials or inspect modifier influence | [Generation fields and masked modifiers](systems/procedural-generation-fields-and-modifiers.md), then [GEN-002 source and validation evidence](audits/2026-10-18-gen002-fields-and-aggregates.md) |
 | Author signed distances, vector/category fields, reusable transformed subgraphs, multiscale seeds or finite adjacency assignments | [Typed spatial graph contract](systems/procedural-typed-spatial-fields.md), [operator inventory](reference/procedural-spatial-operators.md) |
@@ -1096,6 +1130,33 @@ For final Gate Aâ€“E PASS, the landed stack, the bounded #200 policy founda
 the [current roadmap checkpoint](reference/status-and-roadmap.md#liquid-comparison-build-design-checkpoint--2026-10-23),
 the [pressure reference entry](reference/status-and-roadmap.md#lcb-001-pressure-reference--2026-10-24)
 and the [dated reconciliation](audits/2026-10-24-lcb000-landed-status-reconciliation.md).
+
+## Reaction Atlas
+
+The [Reaction Atlas guide](operations/reaction-atlas.md) covers eight labelled Workbench
+grids that compare material interactions. The [authoring findings](operations/material-mechanism-authoring.md)
+explain how to build reliable material mechanisms, and the
+[tuning backlog](operations/material-tuning-backlog.md) ranks measured weak spots for a
+later rework. No native rule changed.
+
+## Reaction quality pass
+
+The [reaction quality pass](operations/reaction-quality.md) tunes fire, Water contact,
+melt, Metal charge, waiting plants and smart matter on a local branch, and gives the
+outcome of every backlog entry. Reaction recipes are in the Creative panel.
+
+## Full material and authoring pass
+
+The [full material pass](operations/full-material-pass.md) adds 37 materials, authored looks,
+reference grids, rooms, a kit and nine large maps on a local branch. The
+[light, texture and display contract](architecture/material-light-and-texture.md) covers the
+opt-in Vulkan pass, scenery alignment, whole-pixel cells and fullscreen.
+
+## Visual overhaul, city and annexes
+
+The [visual overhaul](operations/visual-overhaul.md) adds the Overhang city, trials and annexes for the whole
+roster, a finished-picture preview and a clearance view. The [machine art contract](architecture/machine-art-and-light.md)
+covers skins, lamp colour, waterlines and loose objects. The [roster status](reference/machine-roster-status.md) lists every machine.
 
 ## SWARM-006 experimental owner evaluator
 

@@ -112,7 +112,8 @@ PALETTE_GRAPHICAL_CASES = frozenset({"test_palette_material_domain_render",
 GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
                    | mainline_feature_context.GRAPHICAL_CASES | water_dynamics_context.GRAPHICAL_CASES
                    | creative_gallery_context.GRAPHICAL_CASES) | frozenset({
-    "test_wave_hybrid_canvas",
+    # The coated wide-ID stock check reads the live material and finish textures.
+    "test_workbench_stock", "test_wave_hybrid_canvas",
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",
@@ -133,6 +134,8 @@ GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
     # This additive opt-in material control reads real pixels and must retain
     # Windows ANGLE execution as well as the automatic Linux render routing.
     "test_material_primitive_render",
+    # The panorama is Windows only and its pace meter needs the drawn blit publisher.
+    "test_workbench_paced_kettle", "test_workbench_paced_meridian",
 })
 
 
@@ -163,6 +166,13 @@ def scheduling_units(cases):
         units.append([by_name[name] for name in names])
         seen.update(names)
     return units
+
+
+def registered_names(cases) -> set[str]:
+    """Cases that share files, a profile or a process order with another case."""
+    return {name for _component, names, _paths in COMPONENTS for name in names}.union(*(
+        {case.name for case in cases if adapter.registered(case.name)}
+        for adapter in (mainline_feature_context, water_dynamics_context, creative_gallery_context)))
 
 
 def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
