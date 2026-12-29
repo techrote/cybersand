@@ -46,7 +46,7 @@ func cells_of(area: Array, m: int) -> int:
 	var n := 0
 	for y: int in range(area[1],area[1]+area[3]): for x: int in range(area[0],area[0]+area[2]):
 		var c := image.get_pixel(x,y)
-		if c.r8+(c.g8 << 8) == m or (image.get_format() in [Image.FORMAT_R8,Image.FORMAT_RG8] and c.r8 == m): n += 1
+		if c.r8+(c.b8 << 8) == m: n += 1
 	return n
 var job := {}
 func run() -> void:

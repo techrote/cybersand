@@ -14,9 +14,10 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
-	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass"]
+	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder"]
 const MAPS := [
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
+	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange plug at 264,282 with radius 5. The header tank runs down four planted trays into the pond."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],

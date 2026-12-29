@@ -443,3 +443,13 @@ def fill(m, x, y, *items, d=None, gap=5):
         else: raise KeyError(k)
         x += w+gap
     return x
+
+
+def rail_(d, x, y, w):
+    d.rect(x, y-12, w, 1, YEL).rect(x, y-6, w, 1, 'bronze'); [d.rect(q, y-12, 1, 12, 'bronze') for q in range(x+3, x+w, 19)]
+
+
+def room(m, kind, x0, x1, ceil, floor, *items, c=10, frame=STEEL, at=8, **o):
+    w, h = x1-x0, floor-ceil; dict(lab=lab, works=works, cell=cell)[kind](m, x0, ceil, w, h, **o)
+    if c: inset(m, x0, ceil, w, h, c, 4, frame)
+    return fill(m, x0+at, floor, *items)

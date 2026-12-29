@@ -6,13 +6,8 @@ Bay A and Bay B right of the viewport are a pair with an expansion joint between
 Nothing on Play crosses it. The rail, the pipes and the cover strip that do are dressing."""
 from ship import *
 from lights import light, LIT
+from loads import settle
 W, H, GROUND = 2048, 1024, 1000
-
-
-def room(m, kind, x0, x1, ceil, floor, *items, c=10, frame=STEEL, at=8, **o):
-    w, h = x1-x0, floor-ceil; dict(lab=lab, works=works, cell=cell)[kind](m, x0, ceil, w, h, **o)
-    if c: inset(m, x0, ceil, w, h, c, 4, frame)
-    return fill(m, x0+at, floor, *items)
 
 
 def structure(m):
@@ -210,10 +205,6 @@ def east(m):
     room(m, 'works', 1796, 1866, 812, 884, ('stores', 44, 2), tubes=(1816,)); d.rect(1806, 640, 80, 4, SCORED); return m
 
 
-def rail_(d, x, y, w):
-    d.rect(x, y-12, w, 1, YEL).rect(x, y-6, w, 1, 'bronze'); [d.rect(q, y-12, 1, 12, 'bronze') for q in range(x+3, x+w, 19)]
-
-
 def undercroft(m):
     """ground floor: stores, the west ramp, the great door, the pump gallery"""
     b, d, p = m.B, m.D, m.P; infill(m, 0, 860, W, 140, 16)
@@ -238,7 +229,7 @@ def draw():
     m = Map('greenglass', 'Greenglass Annex · Containment Decks', W, H, version=2); m.fog, m.par, m.view = .30, .10, [704, 280, 960, 540]
     m.about = 'Blast the orange hanger in the left bay at 1318,357 with radius 8: its gallery and lamp fall, the bay beside it stays lit.'
     m.lighting = LIT | dict(ambient=.40)
-    hull(m); structure(m); west(m); centre_west(m); centre(m); bays(m); east(m); undercroft(m)
+    hull(m); structure(m); west(m); centre_west(m); centre(m); bays(m); east(m); undercroft(m); settle(m)
     m.lights = [light('spot', 1318, 410, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay A work lamp', mounted=True), light('spot', 1488, 394, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay B work lamp', mounted=True),
                 light('projector', 1041, 338, 90, spread=110, reach=250, strength=1.0, soft=.4, colour='c8ff3a', pattern='caustic', scale=1.6, drift=.2, name='Viewport process light'),
                 light('spot', 1078, 558, 134, spread=100, reach=230, strength=3.4, soft=.2, colour='fff0d0', name='Vessel inspection lamp', mounted=True), light('spot', 912, 652, -28, spread=80, reach=170, strength=1.8, soft=.3, colour='ffc46a', name='Vessel floor flood')]
