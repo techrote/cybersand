@@ -254,6 +254,7 @@ func present(profile: String) -> bool:
 	return true
 
 func _select(index: int) -> void:
+	_with_keys.button_pressed = false
 	_profile = Settings.IDS[index]
 	profiles.select(index)
 	_punch.visible = _profile == "cw_sidejet"
@@ -351,7 +352,7 @@ func _choose(index: int) -> void:
 	_rename.disabled = not custom
 	_delete.disabled = not custom
 	_with_keys.disabled = not custom
-	if not custom: _with_keys.button_pressed = false
+	_with_keys.button_pressed = false
 	if choice == "Physical":
 		_message("Load 9d5e43b motor values with current geometry. Use Stock Swinger for the original rig.")
 	elif choice == "Catch assist":
@@ -387,6 +388,7 @@ func _persist(bank: Dictionary, chosen: String, message: String) -> bool:
 	if not reason.is_empty():
 		_message(reason,true)
 		return false
+	strip._bank_key = ""
 	_refresh_choices(chosen)
 	_update_banks()
 	_message(message)

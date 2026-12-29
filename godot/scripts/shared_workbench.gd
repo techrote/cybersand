@@ -3389,6 +3389,8 @@ func _world_input(event: InputEvent) -> void:
 func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
 	if not applied.is_empty() and display != null: display.settle(Setup.extent_of(applied))
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
+	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and is_instance_valid(cableworks) \
+			and cableworks._model() in cableworks.Settings.IDS and cableworks.camera.follow(self,presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
 func _refresh_material_options() -> void:

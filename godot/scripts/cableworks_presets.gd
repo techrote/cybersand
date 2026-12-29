@@ -48,6 +48,7 @@ static func _valid_input(strip: Control, input: Variant) -> bool:
 		var code: Variant = input.codes.get(str(key))
 		if typeof(code) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(code) or code < 1 or code > 0x1ffffff \
 				or code != int(code) or seen.has(int(code)) or not strip.valid_binding(int(code)): return false
+		if (key in strip.SLOTS) != (int(code) in strip.SLOTS): return false
 		seen[int(code)] = true
 	return true
 

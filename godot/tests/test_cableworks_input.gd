@@ -78,6 +78,12 @@ func run() -> void:
 		finish(); return
 	var first: Vector2 = rig.anchor
 	var initial: float = rig.rope_length
+	tap(KEY_Y)
+	await turns(2)
+	check(strip.bank_b and rig.observation().cable.reach == 96.0 and rig.anchor == first,"live Physical bank with a held line")
+	tap(KEY_Y)
+	await turns(2)
+	check(not strip.bank_b and rig.observation().cable.reach == 112.0 and rig.anchor == first,"live Free bank without rehook")
 	tap(KEY_2)
 	await turns(2)
 	var view: Dictionary = rig.observation().cable
@@ -103,6 +109,17 @@ func run() -> void:
 	key_event(KEY_SPACE,false)
 	await turns(2)
 	check(not rig.rope_attached,"release after swap")
+	point_at(Vector2(150,158))
+	await turns(2)
+	tap(KEY_2)
+	key_event(KEY_SPACE,true)
+	tap(KEY_E)
+	await turns(3)
+	view = rig.observation().cable
+	check(view.slot == 2 and view.jet == 1 and rig.rope_attached,"fresh cast and jet after 2 within one sample")
+	key_event(KEY_SPACE,false)
+	await turns(2)
+	check(not strip.rebind(KEY_SPACE,KEY_1),"reserved fleet numbers")
 	host.focused = false
 	await turns(2)
 	tap(KEY_2)
@@ -144,6 +161,17 @@ func run() -> void:
 	tap(KEY_I)
 	await turns(3)
 	check(rig.rope_attached,"remapped quick tap latches")
+	var menu := InputEventMouseButton.new()
+	menu.button_index = MOUSE_BUTTON_RIGHT
+	menu.pressed = true
+	strip._tools.gui_input.emit(menu)
+	await turns(2)
+	check(rig.rope_attached and strip._picker.visible, "tool chooser keeps a live latch")
+	strip._picker.get_child(0).get_child(4).pressed.emit()
+	tap(KEY_O)
+	await turns(2)
+	check(rig.rope_attached and strip.brace == 1 and rig.observation().action.cw_brace == 1,"brace shape and held hook")
+	strip._choose_tool(0)
 	tap(KEY_C)
 	await turns(2)
 	check(not rig.rope_attached,"C detaches latch")

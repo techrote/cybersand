@@ -36,6 +36,10 @@ func exercise() -> void:
 		check(lifted > 9.0 and carried > 24.0,"hoist and swing a load across the pit")
 		check(max_ratio > 3.0 and ground >= 64 and max_drift < 2.0,"traction holds in low gear")
 		check(lost_at == 103,"deliberate release")
+		check(is_instance_valid(load_body) and com().distance_to(Vector2(457,542)) < 2,"same piece seated")
+		for x in [445.8,464.0]:
+			var hit: Dictionary = rig._ray(Vector2(x,530),Vector2(x,548))
+			check(hit.get("collider") == load_body and hit.position.y < 542,"recovered crossing at seat "+str(x))
 	else:
 		check(max_ratio == 1.0,"light chassis has no reduction gear")
 
@@ -45,7 +49,6 @@ func com() -> Vector2:
 
 func hoist() -> void:
 	turn += 1
-	host._actor_input_rearm = false
 	var v: Dictionary = rig.observation()
 	var line: Dictionary = v.cable
 	var p: Vector2 = v.centre

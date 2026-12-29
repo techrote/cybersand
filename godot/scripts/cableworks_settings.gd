@@ -11,7 +11,7 @@ const BOUNDS := {
 	"reach": Vector2(48,160), "stiffness": Vector2(5,32), "damping": Vector2(0.2,1.8),
 	"response": Vector2(8,60), "buffer": Vector2(0,0.18), "unwrap": Vector2(0,0.1),
 	"assist": Vector2(0,12), "winch": Vector2(300,2200), "brake": Vector2(100,1800),
-	"traction": Vector2(0,1), "leap": Vector2(45,125), "seek": Vector2(0.05,0.5),
+	"traction": Vector2(0,1), "leap": Vector2(45,100), "seek": Vector2(0.05,0.5),
 	"aggression": Vector2(0,2.5), "burn": Vector2(0.05,0.2), "twist": Vector2(0,2.5),
 	"lead": Vector2(0,1.5), "reel": Vector2(8, 110), "pump": Vector2(0, 480),
 	"cast": Vector2(0, 0.5), "rehook": Vector2(0, 0.5),

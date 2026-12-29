@@ -22,6 +22,7 @@ func exercise() -> void:
 	if not check(cargo != null and rig.rig_id == &"cw_pure", "Pure Rope start"): return
 	bench._select_camera_mode(0)
 	bench._set_view(Vector2(65,115),Vector2i(224,189))
+	bench.cableworks.swap_banks()
 	bench.cableworks.refresh()
 	for cycle in 4: bench.cableworks._tools.pressed.emit()
 	if not check(controller.material.inspect(Vector2i(TIP)).get("material") == 0, "no authored hold at the tip"): return
@@ -75,5 +76,7 @@ func rescue() -> void:
 	var move := Vector2.ZERO
 	if not fired: move = Vector2.RIGHT
 	elif returning and not released: move = Vector2.LEFT
-	host.command = {"cw_tool":bench.cableworks.tool,"aim":p.direction_to(TIP if cast else FACE),"move":move,
+	# This witness challenges the original 96-cell reach. Free can now
+	# catch the upper rail without spending a brace at this altitude.
+	host.command = {"cw_tuning":preload("res://scripts/cableworks_settings.gd").preset("cw_pure","Physical"), "cw_tool":bench.cableworks.tool,"aim":p.direction_to(TIP if cast else FACE),"move":move,
 		"tool":fire,"primary":cast and not released,"reel":1.0 if cast and not released else 0.0}

@@ -415,7 +415,7 @@ func _pull_line(rig, action: Dictionary, dt: float) -> void:
 		cap = lerpf(cap, minf(cap, 0.78 * rig._gravity / lift), tune.traction)
 	var limit: float = minf(cap * dt, rig.MAX_IMPULSE_PER_MASS) * rig._total_mass
 	var impulse := minf(correction / inverse_mass, limit)
-	_load = impulse / limit
+	_load = impulse / limit if limit > 0.0 else 0.0
 	rig.tension = impulse / (rig._total_mass * dt)
 	_pull = first * impulse
 	rig._apply_rig_impulse(_pull)

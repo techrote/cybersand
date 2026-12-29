@@ -23,6 +23,7 @@ func exercise() -> void:
 		return
 	for part: RigidBody2D in rig.bodies():
 		rig_mass += part.mass
+	bench.cableworks.swap_banks() # Preserve the original 16-turn Physical comparison.
 	controller.turn_finished.connect(haul)
 	if host.paused: bench.toggle_pause()
 	await until(func() -> bool: return turn >= 62 or not controller.active(), "haul trial", 35000)
@@ -75,7 +76,7 @@ func haul() -> void:
 			broken_turn = turn
 		if broken_turn > 0 and turn < broken_turn + 5:
 			check(not view.rope_attached and rig.held_body() == null and line.pull == Vector2.ZERO and line.reaction == Vector2.ZERO and view.tension == 0.0, "no stale force")
-	host.command = {"aim":rig.centre().direction_to(target), "move":Vector2.DOWN, "primary":cast_turn > 0, "reel":1.0}
+	host.command = {"cw_tuning":bench.cableworks.tuning[str(rig.rig_id)],"aim":rig.centre().direction_to(target), "move":Vector2.DOWN, "primary":cast_turn > 0, "reel":1.0}
 
 
 func centre_of_mass() -> Vector2:

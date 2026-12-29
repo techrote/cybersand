@@ -13,6 +13,7 @@ class Driver extends Main:
 	var command := {}
 	func _publish_workbench_keyboard() -> void:
 		if command.is_empty(): return
+		_actor_input_rearm = false # Synthetic pilot owns this lease.
 		var ports := {"q":false, "e":false, "s":false, "boost":false}
 		if not physical_actor_session.submit_workbench_action(1,command,ports,false):
 			push_error(physical_actor_session.last_error)

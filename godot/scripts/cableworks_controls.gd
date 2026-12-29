@@ -7,6 +7,7 @@ const Tools = preload("res://scripts/cableworks_tools.gd")
 const TITLES := ["Pure Rope","Sidejet","Hotkey Hauler","Winchbug","Trihex"]
 const SLOTS := [KEY_1, KEY_2, KEY_3]
 const KEYS := [KEY_SPACE, KEY_SHIFT, KEY_C, KEY_X, KEY_Z, KEY_Q, KEY_E, KEY_M, KEY_T, KEY_Y, KEY_O]
+var camera := preload("res://scripts/cableworks_camera.gd").new()
 var wb: Control
 var quick := true
 var latch := false
@@ -18,7 +19,8 @@ var _bank: Button
 var _shape: Button
 var _latch: Button
 var _bank_key := ""
-var _picker: PopupMenu
+var _picker: PanelContainer
+var _down := {}
 var bindings := {}
 var tool := 0
 var _slot := 0
@@ -40,6 +42,7 @@ func mount(bench: Control) -> void:
 	for profile: String in Settings.IDS:
 		alternate[profile] = Settings.preset(profile,"Physical")
 	wb.add_child(self)
+	preload("res://scripts/cableworks_presets.gd").attach(self)
 	wb.actions.register_action("drive.cableworks","Cableworks · tune and remap",
 		"Profile-specific pump, reel, lockouts, thrusters, tripod and pilot bindings.",open_tuning)
 	wb.actions.register_action("drive.cableworks.strip","Cableworks · pilot strip",
@@ -74,6 +77,11 @@ func _update_bank(profile: String) -> void:
 		if Settings.preset(profile,candidate) == current:
 			label = candidate
 			break
+	if label == "Custom" and is_instance_valid(panel):
+		for saved: String in panel.library.rides.get(profile,{}):
+			if panel.library.rides[profile][saved].tune == current:
+				label = saved.left(15)+"…" if saved.length()>16 else saved
+				break
 	_bank.text = "%s · %s [%s]" % ["B" if bank_b else "A",label,legend(KEY_Y)]
 	_bank.tooltip_text = "Swap both banks live. Current reel %.0f cells/s, pump %.0f cells/s², range %.0f, catch assist %.1f°." % [
 		current.reel,current.pump,current.reach,current.assist]
@@ -90,16 +98,25 @@ func _build() -> void:
 	_shape = wb._button(self,"",_cycle_shape)
 	_shape.focus_mode = FOCUS_NONE
 	_shape.tooltip_text = "Cycle the steel footprint. The preview is checked again on placement."
-	_picker = PopupMenu.new()
+	# A popup Window would revoke the pilot lease on focus change. Keep
+	# direct tool selection in the same viewport with focusless controls.
+	_picker = PanelContainer.new()
+	_picker.top_level = true
+	_picker.z_index = 50
 	_tools.add_child(_picker)
-	for index in Tools.TOOLS.size(): _picker.add_item(Tools.TOOLS[index],index)
-	_picker.id_pressed.connect(func(index: int) -> void: tool = index)
+	_picker.hide()
+	var options := GridContainer.new()
+	options.columns = 3
+	_picker.add_child(options)
+	for index in Tools.TOOLS.size():
+		var choice: Button = wb._button(options,Tools.TOOLS[index],_choose_tool.bind(index))
+		choice.focus_mode = FOCUS_NONE
 	_tools.gui_input.connect(func(event: InputEvent) -> void:
 		if _tools.disabled or not event is InputEventMouseButton: return
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			_tools.accept_event()
-			_picker.position = Vector2i(_tools.get_screen_position()+Vector2.DOWN*_tools.size.y)
-			_picker.popup())
+			_picker.position = _tools.global_position+Vector2.DOWN*_tools.size.y
+			_picker.visible = not _picker.visible)
 	_reserve = Label.new()
 	_reserve.add_theme_color_override("font_color",Color("70e5cf"))
 	add_child(_reserve)
@@ -130,11 +147,20 @@ func _model() -> String:
 		_profile = _pilot_model
 	return _pilot_model
 
+func _choose_tool(index: int) -> void:
+	if is_instance_valid(_picker): _picker.hide()
+	var session: Node = wb.host.physical_actor_session
+	if session == null: return
+	var gear: Dictionary = session.workbench_input_view(wb.pilot_slot).get("equipment",{})
+	if not gear.has("salvage") or gear.get("drone",false) or gear.get("released",false) or gear.get("usable_id") != "seed_pod": return
+	tool = index
+
 func _next_tool() -> void:
-	if wb.host.physical_actor_session.workbench_input_view(wb.pilot_slot).get("equipment",{}).get("drone",false): return
-	tool = (tool+1) % Tools.TOOLS.size()
+	_choose_tool((tool+1) % Tools.TOOLS.size())
 
 func cancel() -> void:
+	_down.clear()
+	if is_instance_valid(_picker): _picker.hide()
 	_slot = 0
 	_last_jets = Vector2i.ZERO
 
@@ -147,6 +173,8 @@ static func valid_binding(to: Key) -> bool:
 func rebind(key: Key, to: Key) -> bool:
 	if key not in KEYS and key not in SLOTS: return false
 	if not valid_binding(to): return false
+	# Number keys stay in the fleet namespace when quick slots are off.
+	if (key in SLOTS) != (to in SLOTS): return false
 	for other: Key in KEYS + SLOTS:
 		if bindings.get(other,other) == to:
 			bindings[other] = bindings.get(key,key)
@@ -155,8 +183,16 @@ func rebind(key: Key, to: Key) -> bool:
 	return true
 
 func held(key: Key) -> bool:
-	if key in [KEY_X,KEY_Z,KEY_Q,KEY_E,KEY_M] and (Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or Input.is_key_pressed(KEY_ALT)): return false
-	return wb.host._workbench_key(bindings.get(key,key))
+	var pressed: bool = wb.host._workbench_key(bindings.get(key,key))
+	if key not in KEYS: return pressed
+	if not pressed:
+		_down.erase(key)
+		return false
+	# A shortcut must neither press C/Shift nor duplicate a held trigger
+	# when the modifier is released. Keep a prior cast until real key-up.
+	if not _down.has(key):
+		_down[key] = not (Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or Input.is_key_pressed(KEY_ALT))
+	return _down[key]
 
 func awaiting_release(action: Dictionary) -> bool:
 	if action.primary or action.secondary or action.auxiliary or held(KEY_T) or held(KEY_Y) or held(KEY_O): return true
@@ -189,7 +225,7 @@ func key_input(event: InputEvent) -> bool:
 		if event.pressed: swap_banks()
 		return true
 	elif key == KEY_O:
-		if event.pressed and tool == Tools.BEAM: _cycle_shape()
+		if event.pressed and tool == Tools.BEAM and is_instance_valid(_tools) and not _tools.disabled: _cycle_shape()
 		return true
 	elif key == KEY_T:
 		if event.pressed: _next_tool()
@@ -206,7 +242,7 @@ func extend_action(action: Dictionary, ports: Dictionary, view: Dictionary) -> v
 	var edge := int(jets.y > _last_jets.y)-int(jets.x > _last_jets.x)
 	_last_jets = jets
 	action.cw_slot = _slot
-	action.cw_jet = edge if profile == "cw_sidejet" and not _slot else 0
+	action.cw_jet = edge if not _slot else 0 # Motor checks the admitted profile.
 	action.cw_latch = latch
 	action.cw_tuning = tuning.get(profile,{})
 	action.cw_tool = tool
@@ -229,10 +265,12 @@ func refresh() -> void:
 	_update_bank(_profile)
 	_latch.set_pressed_no_signal(latch)
 	_title.disabled = i >= 3
+	if _title.disabled: _title.add_theme_color_override("font_disabled_color",Color("c6d9e5"))
 	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
 	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
 	var equipped: bool = view.equipment.has("salvage") and view.equipment.get("usable_id") == "seed_pod" and not view.equipment.get("released",false)
 	_tools.disabled = not equipped or view.equipment.get("drone",false)
+	if _tools.disabled: _picker.hide()
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
 	_tools.tooltip_text = "Right-click to choose. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
 	_shape.visible = equipped and tool == Tools.BEAM
@@ -248,6 +286,7 @@ func refresh() -> void:
 		var wraps: int = line.pivots.size()
 		if wraps: event += " · %d bend%s" % [wraps,"s" if wraps>1 else ""]
 		if line.get("braced",false):
+			if line.get("gear",1.0)>1.0: event += " · Low %.1f×" % line.gear
 			event += " · Brake %.0f%% · slip %.1f" % [100.0*line.get("grip",0.0),absf(line.get("slip",0.0))]
 	if line.get("next_assisted",false): event += " · Assist"
 	if i == 4:

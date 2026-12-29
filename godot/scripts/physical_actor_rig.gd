@@ -1921,6 +1921,8 @@ func refresh_observation() -> void:
 	if not fault.is_empty():
 		return
 	_sense()
+	if rig_id == &"cw_trihex" and _player_controller != null:
+		_player_controller.refresh_feet(self)
 	_refresh_equipment_state()
 	_publish_observation()
 	queue_redraw()

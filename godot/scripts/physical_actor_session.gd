@@ -1468,12 +1468,22 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 			return _reject("selection_requires_held_body", actor_id)
 	elif bool(action.get("tool", false)) or bool(action.get("release_usable", false)) or bool(action.get("attach_usable", false)):
 		return _reject("equipment_identity_required", actor_id)
+	var pending: Dictionary = _commands[actor_id]
+	var after_slot: bool = pending.get("cw_slot",0) != 0 and action.get("cw_slot",0) == 0
 	var edges: Array = []
 	for button: String in BUTTON_KEYS:
 		if button in ["tool", "release_usable", "attach_usable"]:
 			continue
 		if bool(action.get(button, false)) != bool(_accepted_buttons[actor_id].get(button, false)):
 			edges.append({"button": button, "pressed": bool(action.get(button, false))})
+			if button == "primary" and edges.back().pressed and str(_definitions[actor_id].model) in CableSettings.IDS:
+				edges.back()["cast_aim"] = action.aim
+				if after_slot: edges.back()["after_slot"] = true
+	# A fresh edge after a slot tap can arrive before its physics step.
+	# Reuse the bounded button queue. Cancellation and expiry clear it too.
+	if after_slot and pending.cw_slot == 2 and action.get("cw_jet",0) != 0:
+		edges.append({"button":"cw_jet","after_slot":true,"pulse":action.cw_jet})
+		action.cw_jet = 0
 	for button: String in Equipment.BUTTON_KEYS:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
@@ -1502,8 +1512,7 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 	_deadlines[actor_id] = observed + int(command.lease_ticks)
 	# A regular keyboard sample can follow a quick tap before the next
 	# physics turn. Coalesce each pulse once, retaining the last selection.
-	var pending: Dictionary = _commands[actor_id]
-	if pending.get("cw_slot",0) != 0 and action.get("cw_slot",0) == 0:
+	if after_slot:
 		action.cw_slot = pending.cw_slot
 		action.cw_tuning = pending.get("cw_tuning",{})
 	if pending.get("cw_jet",0) != 0 and action.get("cw_jet",0) == 0:
@@ -1713,11 +1722,16 @@ func advance(delta: float) -> void:
 			var changed: Dictionary = {}
 			while not _button_edges[index].is_empty():
 				var edge: Dictionary = _button_edges[index][0]
-				if changed.has(edge.button):
+				if changed.has(edge.button) or (edge.has("after_slot") and command.get("cw_slot",0) != 0):
 					break
 				_button_edges[index].pop_front()
+				if edge.button == "cw_jet":
+					command.cw_jet = edge.pulse
+					changed[edge.button] = true
+					continue
 				_applied_buttons[index][edge.button] = edge.pressed
 				changed[edge.button] = true
+				if edge.has("cast_aim"): command.aim = edge.cast_aim
 				if edge.has("cw_tool") and not command.equipment.is_empty():
 					command.cw_tool = edge.cw_tool
 					command.cw_brace = edge.cw_brace
