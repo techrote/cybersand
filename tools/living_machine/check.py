@@ -1,5 +1,5 @@
 """Focused regression checks. SALT_PLAYER contains Godot 4.7 beside godot/.
-check.py source | valve | OUT {return,divert,pilot,bypass,sockets,navigate,edit,views,panorama,reveal}
+check.py source | valve | OUT {return,divert,pilot,service,sever,sockets,navigate,edit,views,panorama,reveal}
 All interventions are test inputs into fresh maps. No test is loaded by the game.
 """
 import hashlib
@@ -179,12 +179,16 @@ def verify(out, name):
         assert s['tray']['soda-ash'] > 0
         assert s['tray']['acid'] < stats['charged']['tray']['acid']
         assert s['vessel']['glazed-lining'] == measure(a & 65535)['vessel']['glazed-lining']
-    if name in ('k2', 'sever', 'service', 'pilot', 'bypass'):
-        intact = name in ('k2', 'service', 'pilot')
+    if name in ('k2', 'sever', 'service', 'pilot', 'fork'):
+        intact = name in ('k2', 'service', 'pilot', 'fork')
         assert (s['valve']['scar-tissue'] > 0) == intact
         assert (s['left']['water'] > 0) != intact
         assert (s['right']['water'] > 0) == intact
         assert (s['lime']['concrete'] == 0) == intact
+    if name in ('fork', 'pilot', 'sever'):
+        assert s['sump']['water'] == 0 and s['charge']['thermite-brick'] == 3300
+        if name == 'sever':
+            assert s['primer']['brine'] == 1216 and s['tray']['soda-ash'] == 0
     if name == 'grow':
         assert s['case']['dock-moss'] > 3 and s['case']['water'] > 0
         assert s['dry']['water'] == 0
@@ -200,18 +204,25 @@ def verify(out, name):
 
 def run(out, name):
     player = Path(os.environ['SALT_PLAYER']) / 'godot/data/exemplar_maps'
+    inputs = {}
     for ext in ('.json', '.play'):
         source = MAP.with_suffix(ext)
         assert (player/source.name).read_bytes() == source.read_bytes(), source
-        print('Opening', source.name, hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
+        inputs[ext] = hashlib.sha256(source.read_bytes()).hexdigest()
+        print('Opening', source.name, inputs[ext], flush=True)
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     def session(folder, acts, **opts):
         job = dict(map=KEY, acts=acts, w=1690, h=972, **opts)
         result = photo.session(out/folder, job, timeout=480, profile=out/'data')
         print(result, flush=True)
+        for ext in ('.json', '.play'):
+            assert hashlib.sha256(MAP.with_suffix(ext).read_bytes()).hexdigest() == inputs[ext], 'map changed during capture'
         assert 'driver vulkan' in result and 'DONE healthy true' in result
         assert 'SALT FAIL' not in result and 'SALT FAULT' not in result and 'ERROR' not in result
+        blasts = [line for line in result.splitlines() if line.startswith('SALT blast ')]
+        assert len(blasts) == sum('blast' in act for act in acts)
+        assert all(line.endswith(' true') for line in blasts), blasts
         return result
     (out/'data').mkdir()
     if name == 'navigate':

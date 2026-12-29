@@ -104,8 +104,12 @@ def pilot(m):
     # otherwise trace the edge of the entire measuring cup.
     p.rect(201, 151, 3, 4, 'inhibitor-cell')
     p.rect(148, 98, 1, 30, 'wall')
-    for x in (101, 146):
-        p.rect(x, 92, 2, 5, 'reed-knot')
+    # The toe hangs from the roof, never between two structural piers.
+    # Reed packing seals the flanks without carrying the gate's weight.
+    p.rect(101, 92, 47, 5, 'reed-knot')
+    p.rect(124, 65, 5, 27, 'wall').rect(125, 65, 3, 27, WELD)
+    p.rect(121, 92, 11, 5, SIGNAL).rect(122, 93, 9, 2, HAZ)
+    d.rect(119, 100, 15, 2, AMBER)
     p.rect(172, 185, 18, 45, 'wall')
     # Suspend the right tank cheek and the return gallery independently
     # of the disappearing slats. The head hangs from the crosshead.
