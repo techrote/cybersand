@@ -81,8 +81,11 @@ public:
         for (std::size_t i = 0; i < n; ++i) queue_.push_back(static_cast<std::uint32_t>(i));
         for (auto& side : sides_) side.assign(n, {});
         failing_.clear(); failing_.reserve(n * 2U);
+        touching_.resize(n * 2U);
+        rebuilds_ = 0;
         drawn_ = false; answers_ = 0; stage_ = 0U;
     }
+    [[nodiscard]] std::uint64_t graph_builds() const noexcept { return rebuilds_; }
     [[nodiscard]] bool ready() const noexcept { return !blocks_.empty(); }
     void touch(std::int64_t x, std::int64_t y) {
         const auto bx = (x - x_) / kBlock, by = (y - y_) / kBlock;
@@ -131,7 +134,7 @@ public:
     void go_on() {
         if (stage_ == 1U) {
             // A moving liquid, mask or blow can change load without changing
-            // routes. Keep the graph only while all structural blocks match.
+            // routes. Keep the graph while all ports and their strengths match.
             if (rebuild_) { join(); measure_depth(); }
             else {
                 for (auto& e : edges_) e.load = e.lever = 0.F;
@@ -190,7 +193,11 @@ private:
             // Most of what is awake only moved something loose: the parts of the block are as they were.
             std::uint64_t sum = 1469598103934665603ULL; for (const auto m : cells) sum = (sum ^ (kStrain.carries[static_cast<std::uint16_t>(m)] != 0U ? static_cast<std::uint16_t>(m) : 0U)) * 1099511628211ULL;
             if (sum == b.sum) continue;
-            changed = true; b.sum = sum;
+            // Numbering uses the part count. Edges and section runs read only
+            // the four faces and per-part strength. Interior erosion can change
+            // the load without changing any of those graph inputs.
+            const auto prior = b;
+            b.sum = sum;
             b.part.fill(0U); b.parts = 0U; b.weight.fill(0.F); b.strength.fill(0.F);
             std::array<std::uint8_t, 64> stack;
             for (std::uint8_t s = 0; s < 64U; ++s) {
@@ -211,11 +218,18 @@ private:
                 }
                 b.strength[part - 1U] = strength;
             }
+            if (!changed) {
+                changed = b.parts != prior.parts || b.strength != prior.strength;
+                for (std::size_t k = 0; k < 8U && !changed; ++k)
+                    changed = b.part[k] != prior.part[k] || b.part[56 + k] != prior.part[56 + k] ||
+                        b.part[8 * k] != prior.part[8 * k] || b.part[8 * k + 7] != prior.part[8 * k + 7];
+            }
         }
         return changed;
     }
     void number_nodes() {
         if (rebuild_) {
+            ++rebuilds_;
             std::uint32_t n = 0;
             for (auto& b : blocks_) { b.first = n; n += b.parts; }
             nodes_.assign(n, {0.F, 0.F, kFar, kNoEdge});
@@ -239,13 +253,23 @@ private:
     static constexpr std::uint32_t kNoEdge = UINT32_MAX;
     void join() {
         edges_.clear();
+        // Emit one eight-bit contact mask per shared face while both
+        // neighbours are hot. Lay out each direction in section scan order.
+        std::fill(touching_.begin(), touching_.end(), 0U);
         const auto add = [&](std::uint32_t block, const Block& p, const Block& q, bool below) {
             std::array<std::uint8_t, 16> width{};
+            std::uint8_t contacts = 0U;
             for (int k = 0; k < 8; ++k) {
                 const auto u = below ? p.part[static_cast<std::size_t>(56 + k)] : p.part[static_cast<std::size_t>(k * 8 + 7)];
                 const auto v = below ? q.part[static_cast<std::size_t>(k)] : q.part[static_cast<std::size_t>(k * 8)];
-                if (u != 0U && v != 0U) ++width[static_cast<std::size_t>((u - 1U) * 4U + v - 1U)];
+                if (u != 0U && v != 0U) {
+                    ++width[static_cast<std::size_t>((u - 1U) * 4U + v - 1U)];
+                    contacts |= static_cast<std::uint8_t>(1U << k);
+                }
             }
+            if (!contacts) return;
+            const auto w = static_cast<std::size_t>(wide_);
+            touching_[below ? blocks_.size() + block : block % w * static_cast<std::size_t>(high_) + block / w] = contacts;
             for (std::uint32_t c = 0; c < 16U; ++c) if (width[c] != 0U) {
                 const auto a = p.first + c / 4U, b = q.first + c % 4U; const auto e = static_cast<std::uint32_t>(edges_.size());
                 edges_.push_back({a, b, block, static_cast<float>(width[c]), std::min(p.strength[c / 4U], q.strength[c % 4U]), 0.F, 0.F, static_cast<std::uint8_t>(below), nodes_[a].edge, nodes_[b].edge});
@@ -263,22 +287,23 @@ private:
     void measure_depth() {
         run_.assign(blocks_.size() * 2U, 0.F); section_of_.assign(blocks_.size() * 2U, 0U); sections_.assign(1U, {});
         const auto w = static_cast<std::size_t>(wide_);
-        const auto touching = [&](std::size_t i, bool below, int k) {
-            const auto j = below ? i + w : i + 1U;
-            return below ? blocks_[i].part[static_cast<std::size_t>(56 + k)] != 0U && blocks_[j].part[static_cast<std::size_t>(k)] != 0U
-                         : blocks_[i].part[static_cast<std::size_t>(k * 8 + 7)] != 0U && blocks_[j].part[static_cast<std::size_t>(k * 8)] != 0U;
-        };
         const auto line = [&](std::size_t start, std::size_t step, std::size_t count, bool below) {
+            const auto offset = below ? blocks_.size() + start : start * count;
             std::size_t from = 0; float length = 0.F;
             const auto close = [&](std::size_t to) {
                 const auto id = static_cast<std::uint32_t>(sections_.size()); sections_.push_back({length, 0.F, 0.F});
                 for (auto q = from; q <= to && q < count; ++q) { const auto at = (start + q * step) * 2U + (below ? 1U : 0U); if (length > run_[at]) { run_[at] = length; section_of_[at] = id; } }
             };
             for (std::size_t q = 0; q < count; ++q) {
-                const auto i = start + q * step;
-                if (blocks_[i].parts == 0U || blocks_[below ? i + w : i + 1U].parts == 0U) { if (length > 0.F) close(q == 0U ? 0U : q - 1U); length = 0.F; continue; }
+                const auto mask = touching_[offset + q];
+                if (mask == 0U) { if (length > 0.F) close(q == 0U ? 0U : q - 1U); length = 0.F; continue; }
+                if (mask == 255U) {
+                    if (length == 0.F) from = q;
+                    length += 8.F;
+                    continue;
+                }
                 for (int k = 0; k < 8; ++k) {
-                    if (touching(i, below, k)) { if (length == 0.F) from = q; length += 1.F; }
+                    if ((mask & (1U << k)) != 0U) { if (length == 0.F) from = q; length += 1.F; }
                     else if (length > 0.F) { close(q); length = 0.F; }
                 }
             }
@@ -407,6 +432,8 @@ private:
     }
 
     std::int64_t x_{}, y_{}; std::int32_t wide_{}, high_{};
+    std::vector<std::uint8_t> touching_;
+    std::uint64_t rebuilds_{};
     std::vector<Block> blocks_; std::vector<std::uint8_t> dirty_; std::vector<std::uint32_t> queue_, order_, failing_;
     std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
     std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;

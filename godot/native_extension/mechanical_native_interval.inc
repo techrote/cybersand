@@ -840,6 +840,7 @@ bool CyberNativeCellWorld::mechanical_async_submit(const Dictionary& request) {
     shard_lab_->coordinator_.swap(job.coordinator);
     structures_in_flight_ = true;
     // A refused admission must be collected as a failed interval, never replayed.
+    if (job.trace) job.submitted = std::chrono::steady_clock::now();
     job.state = job.failure ? StructuresWorker::State::Complete : StructuresWorker::State::Submitted;
     job.signal.notify_one();
     return true;
@@ -869,6 +870,19 @@ Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& 
     mechanical_.phase = MechanicalPhase::Complete;
     auto completed = mechanical_result(true, "native_interval_completed");
 #ifdef WINDOWS_ENABLED
+    if (collected && structures_worker_->trace) {
+        // Clock differences cross the adapter, never platform-specific epochs.
+        const auto& job = *structures_worker_;
+        const auto us = [](auto delta) { return std::chrono::duration_cast<std::chrono::microseconds>(delta).count(); };
+        Dictionary costs;
+        costs["admit_usec"] = us(job.submitted - job.start);
+        costs["queue_usec"] = us(job.taken - job.submitted);
+        costs["tick_usec"] = us(job.ticked - job.taken);
+        costs["post_tick_usec"] = us(job.ready - job.ticked);
+        costs["join_usec"] = us(job.joined - job.collecting);
+        costs["ready_idle_usec"] = us(job.joined - job.ready);
+        completed["worker_costs"] = costs;
+    }
     // Consume the private numeric packet only in this call, before the
     // owner can edit, replace or request a subsequent step.
     if (collected && structures_worker_->hulls.count > 0) {

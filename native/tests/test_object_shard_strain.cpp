@@ -60,11 +60,16 @@ void unchanged_routes_still_feel_the_load() {
         fresh.rect(0,0,1,1,i%2==0 ? C : Material::Empty);
         for (auto* s : {&kept,&fresh}) {
             if (i==2) s->rect(140,120,100,24,Material::Water);
+            if (i==3) s->rect(242,146,3,3,Material::Empty);
+            if (i==4) s->rect(242,146,3,3,C);
+            if (i==5) s->rect(247,146,1,3,Material::Empty);
             if (i==8) s->field.strike(272,144,20000.F);
             if (i==18) s->rect(352,256,16,1,Material::Empty);
             s->field.taken();
             s->answer();
         }
+        if (i==4) check(kept.field.graph_builds()==1, "reweigh a hollowed block with unchanged sides");
+        if (i==5) check(kept.field.graph_builds()==2, "rebuild the exact section after cutting its face");
         const auto a=kept.field.fractures(), b=fresh.field.fractures();
         check(kept.field.worst()==fresh.field.worst() && a.size()==b.size(),"same stress with or without route reuse");
         for (std::size_t j=0; j<std::min(a.size(),b.size()); ++j)

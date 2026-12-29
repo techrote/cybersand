@@ -11,7 +11,12 @@ struct CyberNativeCellWorld::StructuresWorker
     std::unique_ptr<cybersand::object_shard::Coordinator> coordinator;
     cybersand::TickStats stats{};
     std::uint64_t before{};
-    std::chrono::steady_clock::time_point start;
+    using Clock = std::chrono::steady_clock;
+    Clock::time_point start, submitted, taken, ticked, ready, collecting, joined;
+    const bool trace = [] {
+        const auto* mode = std::getenv("LEDGER");
+        return mode && std::string_view(mode) == "1";
+    }();
     double elapsed{};
     const char* failure{};
     std::mutex mutex;
@@ -71,7 +76,9 @@ struct CyberNativeCellWorld::StructuresWorker
             }
             try {
                 using cybersand::object_shard::Outcome;
+                if (trace) taken = Clock::now();
                 stats = world->tick();
+                if (trace) ticked = Clock::now();
                 if (coordinator->set_protected_motion_claims({}).outcome != Outcome::Accepted)
                     failure = "motion census refused";
                 else if (coordinator->after_owner_world_tick().outcome != Outcome::Accepted)
@@ -99,6 +106,7 @@ struct CyberNativeCellWorld::StructuresWorker
             elapsed = std::chrono::duration<double, std::milli>(
                 std::chrono::steady_clock::now() - start).count();
             lock.lock();
+            if (trace) ready = Clock::now();
             state = State::Complete;
             signal.notify_one();
         }
@@ -125,8 +133,10 @@ bool CyberNativeCellWorld::mechanical_async_ready() const {
 bool CyberNativeCellWorld::collect_structures() {
 #ifdef WINDOWS_ENABLED
     auto& job = *structures_worker_;
+    if (job.trace) job.collecting = std::chrono::steady_clock::now();
     std::unique_lock lock(job.mutex);
     job.signal.wait(lock, [&] { return job.state == StructuresWorker::State::Complete; });
+    if (job.trace) job.joined = std::chrono::steady_clock::now();
     world_.swap(job.world);
     shard_lab_->coordinator_.swap(job.coordinator);
     structures_in_flight_ = false;
