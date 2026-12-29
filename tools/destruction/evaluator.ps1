@@ -4,7 +4,7 @@ param(
     [ValidateSet("spillway","wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","district","shelter","scale","all")] [string]$Case = "scale",
     [ValidateSet("performance","balanced","high")] [string]$Quality = "balanced",
     [ValidateSet(0,1,2,4,6)] [int]$Workers = 0,
-    [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger
+    [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger, [switch]$CompactSpans
 )
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
@@ -25,6 +25,7 @@ $starts = @{}
 $falls = @{}
 $base = "$PSScriptRoot\Runs\$(Get-Date -Format yyyyMMdd-HHmmss)-$PID"
 $game = @("--desk","--pilot-by-instance","--lighting","--picture=$Quality")
+if ($CompactSpans) { $game += "--compact-spans" }
 $video = @("--rendering-method","forward_plus","--rendering-driver","vulkan","--windowed","--resolution","1920x1080")
 function Assert-Identity([string]$PathName,[string]$Expected) {
     if ((Get-FileHash -LiteralPath $PathName -Algorithm SHA256).Hash -ne $Expected) { throw "Runtime mismatch in $PathName" }
@@ -160,7 +161,7 @@ foreach ($name in $cases) {
     if ($Pictures) { continue }
     foreach ($edition in $samples.Keys) {
         $row = $samples[$edition]
-        $fields = @(@{n="build";e={$edition}},@{n="scene";e={$name}},@{n="comparison";e={$status}},@{n="instrumented";e={$row.profile}})
+        $fields = @(@{n="build";e={$edition}},@{n="scene";e={$name}},@{n="comparison";e={$status}},@{n="instrumented";e={$row.profile}},@{n="requested_compact_spans";e={$CompactSpans.IsPresent}})
         if ($status -ne "COMPARABLE") {
             $row.summary | Select-Object -Property ($fields + "*") |
                 Export-Csv -NoTypeInformation -Append -LiteralPath "$base\exploratory.csv"

@@ -9034,7 +9034,7 @@ func apply_render_patches_to_image(
 	# Small four-channel Worlds already fork the previous image for contact
 	# checks. Apply validated rows to a private copy once, skipping temporary
 	# patch images. RGBA8 has no per-patch ambient or vapour certificate.
-	if publishing and _material_rd_publisher != null and patch_channels == 4 \
+	if publishing and shared_workbench != null and patch_channels == 4 \
 			and image.get_size() == world_extent and world_extent.x*world_extent.y < 1048576 \
 			and image.get_format() == Image.FORMAT_RGBA8 and not image.has_mipmaps() \
 			and not _ambient_bounds_valid and not _presentation_particle_bounds.valid \
@@ -9473,9 +9473,11 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	_material_publication_fallback = ""
 	_material_full_ring = null
 	_material_rd_publisher = null
-	# The batched tile path remains for large Worlds. A smaller lit Workbench
-	# may use the native exact span encoder and its existing two byte histories.
-	var compact_spans := shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
+	# The small Workbench path sends more bytes with the regular uploader,
+	# but its normal frame tails were lower in both orders. Retain direct
+	# CPU patching there. The optional comparison uses identical pixels.
+	var compact_spans := OS.get_cmdline_user_args().has("--compact-spans") \
+		and shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
 		and not _legacy_render_cadence() and RdMaterialPublisher.span_support()
 	# Unconfigured launches historically default to full for the R8/RG8
 	# vapour proof. RGBA8 cannot use that proof. Keep explicit controls,
