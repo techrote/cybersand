@@ -216,19 +216,26 @@ func advance(rig, action: Dictionary, dt: float, pressed: Vector3i, released: bo
 func _brake(rig, dt: float) -> void:
 	var tangent := Vector2(rig._support.normal).orthogonal()
 	var relative: Vector2 = rig._velocities[0]
+	var mobility := 1.0
 	var rid: RID = rig._support.rid
 	# Deck velocity includes the rotation of a salvaged platform. Apply the
 	# opposing impulse back to the deck. Never pin the hull to world space.
 	if rid.is_valid() and PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_RIGID:
 		var state := PhysicsServer2D.body_get_direct_state(rid)
-		if state != null:
-			relative -= state.get_velocity_at_local_position(Vector2(rig._support.position) - state.transform.origin)
+		if state == null:
+			return
+		var offset := Vector2(rig._support.position) - state.transform.origin
+		relative -= state.get_velocity_at_local_position(offset)
+		# The reaction moves and spins the deck. Include both contributions
+		# to relative speed so an unsaturated stop cannot reverse the slip.
+		var lever := (offset - state.center_of_mass).cross(tangent)
+		mobility += rig._total_mass * (state.inverse_mass + state.inverse_inertia * lever * lever)
 	_slip = tangent.dot(relative)
 	# Anticipate the horizontal component of the just-issued line impulse.
 	# Sustaining a load competes with arresting slip for one brake budget.
 	var target: float = _slip + tangent.dot(_pull) * float(tune.traction) / rig._total_mass
 	var limit: float = minf(float(tune.brake) * dt * _gear, rig.MAX_IMPULSE_PER_MASS)
-	var change := clampf(target, -limit, limit)
+	var change := clampf(target / mobility, -limit, limit)
 	_grip = absf(change) / limit
 	var brake: Vector2 = -tangent * change * rig._total_mass
 	rig._apply_rig_impulse(brake)

@@ -217,6 +217,37 @@ func moving_hook() -> void:
 	load.free()
 
 
+func brake_on_moving_deck() -> void:
+	new_hold()
+	var deck := RigidBody2D.new()
+	var collider := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(60, 8)
+	collider.shape = rect
+	deck.add_child(collider)
+	deck.position = START + Vector2(0, 11.7)
+	deck.gravity_scale = 0.0
+	deck.mass = 1.0
+	deck.inertia = 16.0
+	root.add_child(deck)
+	bridge.step()
+	place(START)
+	var rid := deck.get_rid()
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(4, 0))
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.2)
+	var stop := command({"cw_slot":3, "move":Vector2.DOWN})
+	check(stop.cable.braced and rig._support.get("rid") == rid, "Hauler braces against a dynamic deck")
+	check(is_equal_approx(absf(stop.cable.slip), 4.8), "slip includes motion at the rotating contact")
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var spin: float = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	var chassis: Vector2 = PhysicsServer2D.body_get_state(rig.bodies()[0].get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var contact := velocity.x + 4.0 * spin
+	print("CW_DECK slip ", absf(stop.cable.slip), " -> ", absf(chassis.x - contact), " impulse ", stop.applied_impulse)
+	check(absf(chassis.x - contact) < 0.01, "brake arrests slip without reversing it")
+	check(absf((velocity.x - 4.0) * deck.mass + chassis.x * rig._total_mass) < 0.01, "brake conserves linear momentum")
+	deck.free()
+
+
 func run() -> void:
 	root.add_child(rig)
 	var model: Dictionary = Catalog.entry(&"swinger")
@@ -231,6 +262,7 @@ func run() -> void:
 		reach_and_assist()
 		three_lips()
 		moving_hook()
+		brake_on_moving_deck()
 	bridge.shutdown()
 	rig.close()
 	rig.free()
