@@ -200,6 +200,18 @@ inline constexpr std::array<RelativeCell, 8> kMooreNeighbours{{
     return material == Material::Wood || material == Material::OakTimber;
 }
 
+// The building envelopes in world_expansion_kernels.inc share one no-op:
+// no wear or charge, no heat source, and no reacting pair. Water and Brine
+// suppress heat and cannot shock a cold envelope.
+[[nodiscard]] constexpr bool is_building_envelope(Material material) noexcept {
+    switch (material) {
+        case Material::BlastLaminate: case Material::RetainedGlass: case Material::MeshConcrete:
+        case Material::AblativeTile: case Material::CladdingPanel: case Material::LaggedPipe:
+        case Material::JacketCable: return true;
+        default: return false;
+    }
+}
+
 [[nodiscard]] constexpr bool is_hot(Material material) noexcept {
     return material == Material::Fire || material == Material::Lava ||
            material == Material::Spark || material == Material::MoltenGlass;
@@ -6208,7 +6220,11 @@ void World::renew_rest_tables() noexcept {
         switch (kMaterialKernels[m]) {
             case RuleKernel::Coal: state_b = 0; [[fallthrough]];
             case RuleKernel::Sand: case RuleKernel::Stone: case RuleKernel::Dust: case RuleKernel::Gunpowder: break;
-            case RuleKernel::Expansion: if (material != Material::Cullet) continue; break;
+            case RuleKernel::Expansion:
+                if (is_building_envelope(material)) {
+                    below = kQuiet;
+                } else if (material != Material::Cullet) continue;
+                break;
             case RuleKernel::ArtisticMatter: if (material != Material::CrystalSolution) continue; [[fallthrough]];
             case RuleKernel::YieldingLiquid:
                 if (!steady || inertial_family(material)) continue;
@@ -6231,6 +6247,9 @@ void World::renew_rest_tables() noexcept {
             const bool empty = other == Material::Empty;
             const bool quiet = !is_hot(other) && other != Material::MoltenGlass && other != Material::Hearthstone &&
                 other != Material::QuartzCrystal && !(material == Material::Brine && other == Material::BrineSeal) &&
+                // workshop_heat also sees burning fuel. Leave its state read
+                // and any thermal deadline to the ordinary kernel.
+                !(is_building_envelope(material) && is_combustible(other)) &&
                 !may_pair_react(material, other);
             table.beside[n] = static_cast<std::uint8_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
                 (!empty && !material_audition_can_density_exchange(material, other, 1) ? kHolds : 0U) |
@@ -6249,6 +6268,7 @@ bool World::at_rest(const RestTable& table, const Chunk& chunk, std::int32_t loc
     if (local_x == 0 || local_y == 0 || local_x + 1 == size || local_y + 1 == size) return false;
     const auto* const cell = chunk.cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(size) + local_x;
     if (table.state_b >= 0 && cell->state_b_value() != table.state_b) return false;
+    if (cell->state_a_value() != 0U && is_building_envelope(cell->material_value())) return false;
     const auto beside = [&table](const auto& other) noexcept { return table.beside[static_cast<std::uint16_t>(other.material_value())]; };
     const auto below = static_cast<std::uint8_t>(beside(cell[size - 1]) & beside(cell[size]) & beside(cell[size + 1]));
     const auto above = static_cast<std::uint8_t>(beside(cell[-size - 1]) & beside(cell[-size]) & beside(cell[-size + 1]));

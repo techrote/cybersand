@@ -311,7 +311,52 @@ void workshop() {
     workshop_construction(); workshop_burns(); workshop_roots(); workshop_circuits(); workshop_id_width();
 }
 
+// Physics event collection keeps the full cellular kernel enabled. Use that
+// as a control when an edit wakes a cold wall, including across a chunk seam.
+void envelope_reactivation() {
+    using M = Material;
+    WorldConfig cfg;
+    cfg.chunk_size = 64;
+    cfg.physics_diagnostics.enabled = true;
+    World counted(cfg), game(cfg);
+    game.count_physics(false);
+    for (World* w : {&counted, &game}) {
+        w->configure_transient_obstacles({0, 0, 128, 64});
+        fill(*w, 4, 8, 70, 8, M::Wall);
+        int x = 8;
+        for (const auto m : {M::BlastLaminate, M::RetainedGlass, M::MeshConcrete, M::AblativeTile,
+                             M::CladdingPanel, M::LaggedPipe, M::JacketCable}) {
+            w->set(x, 12, m);
+            x += 8;
+        }
+        w->set(63, 12, M::MeshConcrete);
+        run(*w, 6);
+        CHECK(w->tick().active_blocks_after == 0);
+        w->set(7, 11, M::Lava);
+        w->set(16, 11, M::Brine);
+        CHECK(w->set_cell_state(24, 12, M::MeshConcrete, 192, 0));
+        w->set(24, 11, M::Water);
+        CHECK(w->set_cell_state(31, 11, M::Hearthstone, 240, 0));
+        CHECK(w->set_cell_state(41, 11, M::Wood, 0, 12));
+        w->set(48, 11, M::Lava);
+        CHECK(w->set_transient_obstacle(48, 11, 1));
+        w->set(64, 11, M::Lava);
+    }
+    for (int tick = 0; tick < 12; ++tick) {
+        if (tick == 4) {
+            counted.clear_transient_obstacles();
+            game.clear_transient_obstacles();
+        }
+        const auto a = counted.tick(), b = game.tick();
+        CHECK(a.visited_cells == b.visited_cells && a.active_blocks_after == b.active_blocks_after);
+        CHECK(counted.state_hash() == game.state_hash());
+    }
+    CHECK(game.stored_state_a(8, 12) > 0 && game.stored_state_a(63, 12) > 0);
+    CHECK(game.get(24, 12) != M::MeshConcrete);
+}
+
 void envelope_stock() {
+    envelope_reactivation();
     using M = Material;
     for (const auto liquid : {M::Water,M::Brine}) for (const bool lined : {false,true}) {
         auto w = world(); fill(w,6,6,10,10,M::Wall);
