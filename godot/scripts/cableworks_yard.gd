@@ -297,6 +297,21 @@ static func _splice_pit(k: RefCounted) -> void:
 	_hang(k,637,413,469,22,9)
 	_deck(k,463,546,74)
 	_pier(k,503,556,46,14)
+	# Service saddle in the drawbench pit. The small casting can come off
+	# its one riser, slide into the gap or hang below the edge of the walk.
+	# Everything including the side seat is an ordinary cuttable Play cell.
+	k.play(484,481,4,65,STEEL,6)
+	k.play(483,490,6,5,AMBER)
+	k.play(474,474,24,7,PAINT,19)
+	k.play(474,479,24,2,COPPER,47)
+	k.play(483,471,6,3,STEEL,7)
+	k.play(485,471,2,1,AMBER)
+	for x: int in [476,493]: k.play(x,474,3,7,119,49)
+	k.play(437,546,9,8,STEEL,6)
+	k.play(437,546,9,2,STEEL,44)
+	k.play(443,548,3,2,CYAN)
+	_drum(k,448,491,16)
+	_cable(k,Vector2i(448,475),Vector2i(481,459),5)
 	_deck(k,574,521,106)
 	_drum(k,576,444,47)
 	_drum(k,466,401,20)

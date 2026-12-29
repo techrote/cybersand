@@ -300,6 +300,11 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if id == "cableworks" and model == "cw_trihex" and "--throat" in OS.get_cmdline_user_args():
 		row.actors[0].x = 98
 		row.actors[0].y = 216
+	if id == "cableworks" and "--shunt" in OS.get_cmdline_user_args() and model in ["cw_winchbug","cw_hauler"]:
+		row.actors[0].x = 465
+		row.actors[0].y = 436
+		row.view[0] = 306
+		row.view[1] = 347
 	if id == "hanging-city" and "--signal-box" in OS.get_cmdline_user_args():
 		row.actors[0].x = 322
 		row.view[0] = 201
