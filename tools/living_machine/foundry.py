@@ -1,0 +1,245 @@
+"""The fork in the ship. Coordinates below the concourse are relative to the hopper.
+The wall of the water tower and the firebrick web take the weight on either
+side of the free surface. No column is allowed to cross the open launder.
+"""
+from ship import *
+import spine
+import dress
+import stock
+from grid_mech import k2
+from lights import light
+
+OFFSET = 384
+WIDTH = 1728
+KX, KY = 162, 42
+
+
+def switchyard(m):
+    """The Atlas K2 valve. The ignition chase and the carrier share one service pad.
+    A lower drain goes to a deep bowl. A second, shallow bowl catches the overflow.
+    Both have glass inspection faces and a separate gauge at the bottom.
+    """
+    p, d, b = m.P, m.D, m.B
+
+    class Valve:
+        def rect(self, x, y, w, h, material):
+            # End the spill in clean recovery stock, before the Atlas sodium bed.
+            if material not in ('sodium', 'phosphor-panel'):
+                p.rect(KX+x, KY+y, w, h, material)
+            return self
+
+        def dot(self, x, y, material):
+            return self.rect(x, y, 1, 1, material)
+
+    k2()(Valve())
+    p.rect(158, 38, 4, 124, 'glazed-lining').rect(158, 38, 52, 4, 'glazed-lining')
+    p.rect(330, 40, 5, 160, 'chemical-glass')
+    for x, y, w in [(159, 158, 104), (261, 186, 110)]:
+        p.rect(x, y, 4, 235-y, 'glazed-lining').rect(x+w-4, y, 4, 235-y, 'glazed-lining')
+        p.rect(x, 231, w, 4, 'glazed-lining')
+        p.rect(x+40, 231, 10, 1, 'float-switch').rect(x+40, 232, 10, 3, 'signal-lamp@lamp-green')
+        panels(b, x, y, w, 230-y, CHAMBER, step=26)
+        for j in range(y+10, 230, 9):
+            d.rect(x+w-10, j, 5, 1, YEL)
+        tubelight(d, x+15, y+3, 32)
+    # Restrict the two inputs to one marked socket, well above the spill.
+    d.rect(154, 133, 14, 2, SIGNAL).rect(154, 135, 2, 8, SIGNAL)
+    d.rect(174, 138, 2, 2, CYAN)
+    p.rect(210, 38, 4, 27, CAST).rect(206, 60, 124, 5, CAST)
+    p.rect(259, 154, 6, 34, 'glazed-lining')
+    p.rect(164, 146, 4, 13, 'glazed-lining')
+    # Narrow brass flutes enclose the descending fuse. Keep the wire visible.
+    tube(b, [(184, 66), (184, 88), (232, 88), (232, 112)], 12, COPPER, collar=22)
+    manifold(d, 251, 124, 62, 43)
+    d.rect(164, 141, 32, 1, YEL).rect(197, 141, 3, 1, SIGNAL)
+    bezel(b, 146, 30, 237, 209, 18, 8, STEEL)
+    return m
+
+
+def loft(m):
+    """Suspended inspection shops over the long transfer walk."""
+    p, d, b = m.P, m.D, m.B
+    for x, end, top in ((38, 578, 16), (658, 1052, 67), (1110, 1666, 32)):
+        # Two strongpoints into the overhead hull. The lowest deck hangs from
+        # those shoulders, so all three spans are open underneath.
+        for q in (x+14, end-34):
+            post(p, q, 0, 240, 20, CAST, False)
+        p.rect(x, top, end-x, 12, CAST).rect(x, top, end-x, 2, LIP)
+        deck(m, [(x, 235), (end, 235)], 14, plate=CAST, rail=None)
+        b.rect(x+16, top+12, end-x-32, 207-top, INK)
+        for q in range(x+50, end-80, 105):
+            tubelight(d, q, 249, 31, WHITE if q%2 else AMBER)
+        for q in (x+46, end-78):
+            p.poly([(q, top+12), (q+38, top+12), (q, top+50)], CAST)
+    switchyard(m)
+    # Relay standard and an oil-fed clock, independent of the buried contact.
+    room(m, 'works', 82, 151, 54, 235, ('rack', 32, 74), tubes=(96,))
+    room(m, 'lab', 385, 540, 45, 141, ('scopes', 54), ('sink', 36), ('cab', 26), tubes=(402, 482))
+    deck(m, [(384, 141), (550, 141)], 10)
+    post(p, 374, 28, 235, 10, CAST, False)
+    stock.beat(p, 397, 235)
+    stock.pair(p, 472, 235, 45, 52, 'water', 'quicklime-block')
+    tubelight(d, 423, 151)
+    # This is the only broad uninterrupted floor over the falling charge.
+    deck(m, [(2, 300), (WIDTH-2, 300)], 21, plate=CAST)
+    truss(p, 8, WIDTH-10, 321, 21, 32, CAST)
+    for x, floor in [(60, 840), (684, 716), (1674, 678)]:
+        way_down(m, x, x+28, 300, 44, to=floor, hang=True)
+    post(p, 16, 320, 504, 9, CAST, False)
+    post(p, 1710, 320, 1338, 14, CAST, False)
+    # Long-span braces leave the inspection landing and the mast free.
+    for x, end in [(104, 120), (1224, 1252), (1290, 1322), (1618, 1642)]:
+        foot = 420 if x == 104 else 668
+        post(p, x, 339, foot, end-x, CAST, False)
+        p.poly([(x-42, 341), (end+42, 341), (end, 386), (x, 386)], CAST)
+    # Clearance above both loaded roofs. The long walk hangs on its own frame.
+    post(p, 92, 404, 954, 10, CAST, False)
+    p.rect(92, 418, 28, 6, CAST)
+    post(p, 1110, 336, 674, 22, CAST, False)
+    # Bone-white sampler on one side of the gap, the warm rebuild shop on the other.
+    room(m, 'lab', 698, 1016, 86, 235, ('mill', 66, 75), ('desk', 42), tubes=(724, 860, 947))
+    arm(d, 904, 90, [(904, 97), (876, 132), (919, 178)], t=12)
+    # Morph-gel casting sockets under the arm. The two end pins inhibit setting.
+    p.rect(850, 210, 132, 25, WELD).rect(850, 210, 132, 2, LIP)
+    for x in range(858, 980, 11):
+        for y in (217, 227):
+            p.rect(x, y, 1, 1, 'morph-gel').rect(x+1, y, 1, 1, 'nano-feed')
+            if x in (858, 979):
+                p.rect(x-1, y, 1, 1, 'inhibitor-cell')
+    room(m, 'works', 1146, 1364, 48, 235, ('mill', 72, 66), ('valves', 42, 76), tubes=(1182, 1302))
+    crane(d, 1150, 1352, 68, 1300, 72)
+    stock.skins(p, 1291, 235)
+    room(m, 'works', 1370, 1624, 46, 138, ('desk', 60), ('hatch', 26), ('rack', 48), tubes=(1402, 1542))
+    post(p, 1362, 40, 235, 10, CAST, False)
+    deck(m, [(1372, 138), (1636, 138)], 9)
+    cylinder(b, 1420, 235, 63, 70, BRASS, 10, bands=(.33, .8))
+    manifold(d, 1520, 235, 88, 58)
+    tubelight(d, 1442, 149, 44, AMBER)
+
+
+def pressure_frame(m):
+    """Only the primary causal geometry is shared with Domino Run.
+    The narrow exchange tower, service trench and vaults share a new hanging roof.
+    The return signal from the cold mould passes through the east pier.
+    """
+    p, d, b = m.P, m.D, m.B
+    p.rect(2, 954, WIDTH-4, 70, SEAM).rect(2, 954, WIDTH-4, 2, LIP)
+    post(p, 104, 52, 954, 16, CAST, False)
+    post(p, 322, 52, 954, 18, CAST, False)
+    post(p, 450, 320, 1006, 36, CAST, False)
+    p.rect(104, 52, 236, 14, CAST).rect(92, 52, 248, 2, LIP)
+    p.rect(120, 118, 18, 10, CAST).rect(300, 118, 26, 10, CAST)
+    for y, a, c in ((226, 184, 248), (320, 190, 242), (404, 190, 242)):
+        deck(m, [(120, y), (a, y)], 12)
+        deck(m, [(c, y), (326, y)], 12)
+    p.rect(120, 500, 206, 38, SEAM).rect(120, 536, 206, 2, INK)
+    for x in (146, 262):
+        post(p, x, 538, 954, 36, CAST, False)
+    for y in (604, 706, 830):
+        deck(m, [(120, y), (326, y)], 14)
+    for y in (400, 500, 604, 706, 830):
+        deck(m, [(340, y), (450, y)], 14)
+    p.rect(486, 894, 50, 12, CAST)
+    post(p, 872, 650, 954, 24, CAST, False)
+    p.rect(996, 674, 30, 280, CAST)
+    deck(m, [(786, 834), (996, 834)], 12)
+    # Fire deck, shield and stack. The steam catcher is in the path of the plume.
+    p.rect(1160, 294, 512, 20, CAST).rect(1160, 294, 512, 1, LIP)
+    truss(p, 1160, 1668, 314, 20, 24)
+    p.line([(1172, 334), (1224, 386)], CAST, 8)
+    p.rect(1504, 466, 114, 26, CAST).rect(1504, 466, 114, 1, LIP)
+    post(p, 1618, 334, 954, 24, CAST, False)
+    p.rect(1436, 314, 182, 20, CAST).poly([(1530, 492), (1618, 492), (1618, 580)], CAST)
+    p.rect(1393, 26, 52, 290, 'firebrick').rect(1402, 26, 34, 310, 0)
+    for y in range(48, 290, 46):
+        p.rect(1391, y, 11, 5, SCORED).rect(1436, y, 11, 5, SCORED)
+    p.rect(1120, 784, 104, 14, spine.LIGHT_)
+    for y in (640, 786):
+        deck(m, [(1272, y), (1290, y)], 12)
+    spine.feed(m)
+    spine.water(m)
+    spine.heat(m)
+    spine.recovery(m)
+    stock.hot(p)
+    stock.under(p)
+    stock.relay(p)
+    stock.thaw(p, 192, 954)
+    stock.stack(p, 190, 830, 64, [('ablative-tile', 5), ('frost-block', 26), ('mesh-concrete', 6)])
+    stock.vat(p, 198, 706, 48, 66, 'alloy-filings', window='filings-grate')
+    stock.pair(p, 252, 404, 32, 44, 'brine', 'quicklime-block')
+    # Return water wakes the lime works. A wetted float reads actual arrival.
+    p.rect(1026, 936, 198, 18, 'glazed-lining').rect(1078, 920, 108, 16, 'quicklime-block')
+    p.rect(1186, 934, 38, 2, 'float-switch').rect(1186, 936, 38, 4, 'signal-lamp@lamp-green')
+    dress.signals(m)
+    spine.line(m)
+    # Both takeoffs are branches, no closed circuit around the cut link.
+    spine.cable(p, [(326, 505), (326, 626), (0, 626)])
+    # A corner contact passes a pulse without cantilevering the starter off
+    # the first wire. Each side is fixed independently to the nearest pier.
+    for x in (70, 134, 230, 310):
+        p.rect(x, 626, 1, 1, 0).rect(x, 625, 2, 1, 'memory-mesh')
+    spine.cable(p, [(1624, 766), (WIDTH-1, 766)])
+    for x in (12, 50, 106, 204, 242, 282, 1650, 1694):
+        y = 627 if x < 330 else 767
+        p.rect(x, y, 15, 3, 'signal-lamp@lamp-amber')
+        d.rect(x-2, y-4, 19, 10, WELD)
+    p.rect(1387, 104, 15, 4, 'smoke-eye')
+    spine.cable(p, [(1386, 105), (1347, 105), (1347, 146)])
+    p.rect(1300, 146, 47, 34, 'powered-louvre').rect(1300, 180, 48, 4, CAST)
+    p.rect(1348, 174, 45, 10, CAST)
+    dress.tower(m)
+    dress.relay(m)
+    dress.basin(m)
+    dress.foundry(m)
+    dress.trim(m)
+
+
+def build(m):
+    # The foundry has its own change of datum, at the underside of the hanging concourse.
+    steel = Map('cast', '', WIDTH, 1024, version=2)
+    pressure_frame(steel)
+    for layer in 'PDB':
+        getattr(m, layer).a[OFFSET:] = getattr(steel, layer).a
+    loft(m)
+    p, b, d = m.P, m.B, m.D
+    # Vertical access down the west side of the starter. Only the short steps carry.
+    for y in range(392, 980, 33):
+        ledge(p, 104, y, -1)
+    for y in (504, 610, 704, 788):
+        deck(m, [(14, y), (53, y)], 9)
+        post(p, 16, y, 1338, 9, CAST, False)
+    deck(m, [(8, 963), (104, 963)], 12)
+    for y in (450, 610, 840, 1050, 1280):
+        tubelight(d, 32, y, 23, AMBER)
+    # The receiving side of the mould is a wet, bright airlock.
+    for y in (690, 828, 972, 1110, 1236):
+        deck(m, [(1642, y), (1680, y)], 9)
+        tubelight(d, 1651, y+10, 24, WHITE)
+        rack(b, 1646, y, 2, 62, y)
+    ladder(d, 1694, 670, 1338)
+    for y in range(704, 1320, 31):
+        ledge(p, 1642, y, 1)
+    # A raked turbine overlooks the fall, and a high inspection gantry hangs
+    # from the roof, well above the catch and cut off from its load path.
+    for x in (768, 1036):
+        post(p, x, 340, 604, 10, CAST, False)
+    deck(m, [(730, 604), (1100, 604)], 12, plate=CAST)
+    room(m, 'works', 784, 1036, 440, 604, ('xfmr', 44), ('desk', 42), tubes=(812, 960))
+    for r, mat in ((68, INK), (63, SCORED), (56, INK), (49, SEAM), (25, OXIDE), (21, INK), (14, BRASS[-2])):
+        b.ell(958, 516, r, r, mat)
+    for j in range(12):
+        a = j*np.pi/6
+        def point(r, off=0):
+            return round(958+r*np.cos(a+off)), round(516+r*np.sin(a+off))
+        d.line([point(28), point(47, .25)], LIP, 3)
+    stock.vat(p, 794, 604, 44, 54, 'oil', lid='ember-screen')
+    trunk(b, [(970, 450), (970, 414), (1020, 364), (1152, 364), (1190, 402), (1190, 672)], 25, COPPER)
+    for x, y, w in ((348, 362, 68), (780, 618, 40), (1024, 618, 42), (1238, 687, 44)):
+        tubelight(d, x, y, w, AMBER)
+    m.lights.extend([light('spot', 216, 630, 270, spread=150, reach=74, strength=2.4,
+                           colour='fff4e4', name='Hopper shoe'),
+                     light('spot', 566, 502, 74, spread=58, reach=640, falloff=.35,
+                           soft=.6, strength=1.9, colour='dfeef2', name='Fall'),
+                     light('spot', 1420, 880, 90, spread=55, reach=440, falloff=.45,
+                           colour='ffcd95', strength=1.9, name='Pour')])
+
