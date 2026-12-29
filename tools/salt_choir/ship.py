@@ -197,7 +197,7 @@ def cell(m, x, y, w, h, tubes=None, wall=CHAMBER):
 
 
 # ---- openings
-def hatch(d, x, y, w=26, h=40, ramp=STEEL, lamp=AMBER, leaf=WELD, light=True):
+def hatch(d, x, y, w=26, h=40, ramp=STEEL, lamp=AMBER, leaf=WELD, light=False):
     """a pressure door standing on row y"""
     bezel(d, x-5, y-h-5, w+10, h+5, 7, 5, ramp, leaf); d.rect(x+w//2, y-h, 1, h, INK).rect(x+2, y-h//2, w-4, 1, INK); ball(d, x+w//2+.5, y-h*.5, 5, 5, ramp); d.rect(x+5, y-h+7, w-10, 6, SMOKED)
     if light: d.rect(x+w//2-6, y-h-10, 13, 4, INK).rect(x+w//2-5, y-h-9, 11, 2, lamp)
@@ -205,10 +205,10 @@ def hatch(d, x, y, w=26, h=40, ramp=STEEL, lamp=AMBER, leaf=WELD, light=True):
 def slide(d, x, y, w=30, h=42, lamp=WHITE, leaf='zinc-sheet', pane='dark-glass@glass-lit-cool'):
     """a pair of sliding leaves in a square head"""
     d.rect(x-4, y-h-6, w+8, h+6, SCORED).rect(x-4, y-h-6, w+8, 1, SHEET).rect(x-4, y-h-6, 1, h+6, SHEET).rect(x, y-h, w, h, leaf).rect(x+w//2, y-h, 1, h, INK).rect(x, y-h, w, 1, INK); [d.rect(q, y-h+6, w//2-6, h//2-4, pane).rect(q, y-h+6, w//2-6, 1, INK) for q in (x+3, x+w//2+4)]
-    return d.rect(x+w//2-7, y-h-4, 15, 2, lamp).rect(x+2, y-9, w-4, 1, INK)
-def slab(d, x, y, w=22, h=40, leaf='painted-steel@paint-chipped', lamp=None):
+    return d.rect(x+w//2-7, y-h-4, 15, 2, SCORED).rect(x+2, y-9, w-4, 1, INK)
+def slab(d, x, y, w=22, h=40, leaf='painted-steel@paint-chipped', lamp=None):          # lamp: kept for callers, drawn dark
     """a plain service door with a kick plate"""
-    d.rect(x-3, y-h-3, w+6, h+3, INK).rect(x-3, y-h-3, w+6, 1, SCORED).rect(x, y-h, w, h, leaf).rect(x+w-5, y-h//2, 3, 2, SHEET).rect(x, y-7, w, 6, SCORED); [d.rect(x+4, y-h+5+j*3, w-8, 1, INK) for j in range(4)]; return pilot(d, x+w+5, y-h//2, lamp) if lamp else d
+    d.rect(x-3, y-h-3, w+6, h+3, INK).rect(x-3, y-h-3, w+6, 1, SCORED).rect(x, y-h, w, h, leaf).rect(x+w-5, y-h//2, 3, 2, SHEET).rect(x, y-7, w, 6, SCORED); [d.rect(x+4, y-h+5+j*3, w-8, 1, INK) for j in range(4)]; return d
 def blastdoor(m, x, y, w, h, ramp=STEEL):
     """a hangar door in its frame, standing on row y"""
     d = m.B; bezel(d, x-16, y-h-16, w+32, h+16, 26, 16, ramp, 'fire-door@door-armour'); half = w//2
@@ -413,11 +413,11 @@ def cots(d, x, y, w): d.rect(x, y-9, w, 2, SHEET).rect(x+2, y-12, w-4, 3, BONE).
 
 def fill(m, x, y, *items, d=None, gap=5):
     """stand things side by side on floor row y, left to right: (name, width, ...). Returns the next free column"""
-    d = d or m.D
+    near, quiet = d or m.D, d or m.B
     for it in items:
         k, w, *o = it if isinstance(it, tuple) else (None, it)
         if k is None: x += w; continue
-        s = x*7+y
+        s = x*7+y; d = quiet if k in ('cab', 'hatch', 'slide', 'slab', 'stores', 'lockers', 'table', 'bunk', 'fan', 'xfmr', 'drum', 'cot', 'ladder', 'pump', 'valves', 'sink', 'scopes', 'bottles') else near
         if k == 'bench': bench(d, x, y, w); glassware(d, x+4, y-17, w-6, s, *o)
         elif k == 'scopes': bench(d, x, y, w); [scope(d, q, y-17) for q in range(x+5, x+w-14, 20)]
         elif k == 'desk': desk(d, x, y, w, s, *o)
@@ -458,3 +458,68 @@ def room(m, kind, x0, x1, ceil, floor, *items, c=10, frame=STEEL, at=8, **o):
     w, h = x1-x0, floor-ceil; dict(lab=lab, works=works, cell=cell)[kind](m, x0, ceil, w, h, **o)
     if c: inset(m, x0, ceil, w, h, c, 4, frame)
     return fill(m, x0+at, floor, *items)
+
+
+# ---- second pass: what is open, what is shut, and how the load gets past an opening
+# In a side view whatever carries to a floor also stands in the way on it. So a storey is either a spine, where the piers stop short in a
+# lintel and the deck over them is carried by the piers beside or hung from above, or it is partitioned, and reached through a hatch.
+# Open:   a white lamp under a cast lintel, chequer plate under foot.     Shut: a braced pier with buffers at its foot and no lamp.
+# To cut: signal orange with a hazard band, and nothing else is that colour.
+CAST, CHEQUER = 'reinforced-concrete@concrete-seam', 'steel-plate@iron-diamond'
+CLEAR_H = 42
+
+
+def ceiling(p, x, y):
+    """first solid row above (x, y) on Play"""
+    q = int(y)-1
+    while q > 0 and p.a[q, int(x)] == 0: q -= 1
+    return q+1
+
+
+def portal(m, x, f, w=14, h=CLEAR_H, lamp=True, reach=10):
+    """open a pier at floor row f: a cast lintel on splayed gussets hands its load to the deck above, clear of the way through"""
+    p, d = m.P, m.D; top = f-h; c = max(ceiling(p, x-reach-14, top-10), ceiling(p, x+w+reach+13, top-10)); p.rect(x-reach-14, top, w+2*reach+28, h, 0)
+    if top-9-c > 44: p.poly([(x, top-40), (x+w, top-40), (x+w+reach, top-8), (x-reach, top-8)], CAST).line([(x, top-40), (x-reach, top-8)], LIP, 1)                 # a tall storey: corbels on the pier itself
+    else: n = max(4, min(22, top-9-c)); p.poly([(x-reach-n, c), (x+w+reach+n, c), (x+w+reach, top-8), (x-reach, top-8)], CAST).line([(x-reach-n, c), (x-reach, top-8)], LIP, 1).line([(x+w+reach+n-1, c), (x+w+reach-1, top-8)], INK, 1)
+    p.rect(x-reach-2, top-9, w+2*reach+4, 9, CAST).rect(x-reach-2, top-9, w+2*reach+4, 1, LIP).rect(x-reach-2, top-1, w+2*reach+4, 1, INK); [p.rect(q, top-6, 2, 2, SCORED) for q in (x-reach+1, x+w+reach-3)]
+    p.rect(x-reach, f, w+2*reach, 2, CHEQUER)
+    if lamp: d.rect(x+w//2-7, top, 14, 2, SHEET).rect(x+w//2-6, top+2, 12, 1, WHITE)
+    return m
+
+
+def shut(m, x, f, w=14, c=None):
+    """a pier that is a bulkhead on this floor: cross-braced, with buffers. Noted, so that the access audit knows it is meant"""
+    p = m.P; c = c if c is not None else f-60; [p.line([(x+3, j+16), (x+w-4, j)], SCORED, 2).line([(x+3, j), (x+w-4, j+16)], SCORED, 2) for j in range(int(c)+6, f-24, 20)]
+    for s, q in ((-1, x-6), (1, x+w)):
+        if p.a[f, int(min(p.w-1, max(0, q+2)))] != 0: p.rect(q, f-9, 6, 9, CAST).rect(q, f-9, 6, 1, LIP).rect(q+(0 if s < 0 else 4), f-9, 2, 9, INK)
+    m.__dict__.setdefault('bulk', []).append((x, x+w, f)); return m
+
+
+def pier(m, x, y0, y1, w=14, doors=(), shuts=(), body=WELD, cap=True):
+    """a bearing pier, with the floors it lets through and the floors it closes. Draw the decks first"""
+    post(m.P, x, y0, y1, w, body, cap); [shut(m, x, f, w) for f in shuts]; [portal(m, x, f, w) for f in doors]; return m
+
+
+def way_down(m, x0, x1, y, t=11, to=None, ladder_=True, steps=None, side=0):
+    """a hatch in a deck, x0 to x1, with a coaming; its ladder is paint, the ledges beside it are Play. steps: rows for ledges on the wall at `side`"""
+    p, d = m.P, m.D; p.rect(x0, y, x1-x0, t+1, 0); d.rect(x0-2, y-13, x1-x0+4, 13, 0)
+    for q in (x0-3, x1): p.rect(q, y, 3, t, CAST).rect(q, y, 3, 2, YEL)
+    d.rect(x0-3, y-12, 1, 12, YEL).rect(x1+2, y-12, 1, 12, YEL)
+    if ladder_ and to: ladder(d, (x0+x1)//2-4, y-10, to)
+    if steps: [ledge(p, side, j, 1 if side < (x0+x1)/2 else -1) for j in steps]
+    return m
+
+
+def ledge(p, x, y, s, n=13):
+    """a climbing step on a wall face at x, out to side s"""
+    q = x if s > 0 else x-n; p.rect(q, y, n, 3, CHEQUER).rect(q, y, n, 1, LIP); p.line([(x, y+n-3), (x+s*(n-4), y+3)], SCORED, 2); return p
+
+
+def overlook(m, x, y, s, t=11, lamp=AMBER):
+    """the end of a platform that is meant to end: a toe board, a stout end post and a lamp. s: the side the drop is on"""
+    p, d = m.P, m.D; q = x-4 if s > 0 else x; p.rect(q, y-5, 4, t+5, CAST).rect(q, y-5, 4, 1, LIP); d.rect(q, y-15, 3, 10, 'zinc-sheet'); return pilot(d, q+(0 if s > 0 else 1), y-19, lamp)
+
+
+def flight(m, x0, y0, x1, y1, t=8, **o):
+    """a stair by itself, from one floor row to another"""
+    return deck(m, [(x0, y0), (x1, y1)] if x0 < x1 else [(x1, y1), (x0, y0)], t, ribs=False, **o)

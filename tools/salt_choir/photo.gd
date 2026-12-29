@@ -78,8 +78,9 @@ func run() -> void:
 	var t := Time.get_ticks_msec()
 	if job.has("start"):                    # a start saved in this profile, opened the way My starts opens it
 		wb._name.text = str(job.start)
+		var size_wanted := Vector2i(int(job.size[0]),int(job.size[1])) if job.has("size") else Vector2i(int(Maps.read(str(job.map)).extent[0]),int(Maps.read(str(job.map)).extent[1]))
 		if not wb.load_setup(): return fail("refused: "+str(wb.message))
-		if not await until(func() -> bool: return ready_now() and str(wb.message).begins_with("Loaded authored start") and Setup.extent_of(wb.applied) == Vector2i(int(Maps.read(str(job.map)).extent[0]),int(Maps.read(str(job.map)).extent[1]))): return fail("timeout: "+str(wb.message))
+		if not await until(func() -> bool: return ready_now() and str(wb.message).begins_with("Loaded authored start") and Setup.extent_of(wb.applied) == size_wanted): return fail("timeout: "+str(wb.message))
 	else:
 		if not Maps._install(wb,str(job.map),"","",bool(job.get("breakable",false))): return fail("refused: "+str(wb.message))
 		if not await until(func() -> bool: return wb._name.text == str(job.map) and ready_now() and not wb.presenting): return fail("timeout: "+str(wb.message))
@@ -90,7 +91,7 @@ func run() -> void:
 	print("SALT open ms ",Time.get_ticks_msec()-t," actors ",wb.applied.actors.size()," driver ",RenderingServer.get_current_rendering_driver_name())
 	wb.workspace_layout.set_collapsed(true)
 	var lit: Dictionary = {"relief":1,"light":1,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1}
-	lit.merge(Maps.read(str(job.map)).get("lighting",{}),true)
+	if job.has("map"): lit.merge(Maps.read(str(job.map)).get("lighting",{}),true)
 	lit.merge(job.get("lit",{}),true)
 	var said: String = str(host.set_material_relief(lit))
 	if said != "": print("SALT lighting: ",said)
@@ -112,6 +113,14 @@ func run() -> void:
 			var r := int(act.get("r",0))
 			for y: int in range(-r,r+1): for x: int in range(-r,r+1): if x*x+y*y <= r*r+1: spot.append((at.y+y)*size.x+at.x+x)
 			print("SALT dab ",act.dab," ",host.simulation_worker.has_method("submit_paint")," ",spot.size())
+		elif act.has("paint"):                  # an ordinary paste through the Workbench editor, on Play
+			await pause(true)
+			var editor: Control = wb.paint_editor
+			if not await until(func() -> bool: return not editor.busy() and not wb.busy(true) and editor._ready_to_author()): return fail("editor never ready")
+			var cells := PackedInt32Array(); cells.resize(int(act.paint[2])*int(act.paint[3])); cells.fill(int(act.m))
+			editor.clipboard = {"size":Vector2i(int(act.paint[2]),int(act.paint[3])),"materials":cells,"origin":Vector2i.ZERO,"generation":int(editor._current().generation)}
+			print("SALT paint ",act.paint," ",editor.paste_at(Vector2i(int(act.paint[0]),int(act.paint[1])))," ",editor._message)
+			await until(func() -> bool: return not editor.busy() and not host.simulation_worker.paint_state().busy and not wb.busy(true))
 		elif act.has("turns"):
 			await pause(false)
 			var from := ticks()
