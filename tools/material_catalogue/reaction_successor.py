@@ -53,6 +53,14 @@ ACTIVE_WATER_CHANGED = {
     "native/src/world_wave.inc":
         "91b1129038b96806c28b8a7c9483ebf4fc4974e304b33b271ea38cf64506cf3d",
 }
+SURFACE_MISSION = "COLD-SURFACES-32"
+SURFACE_PREDECESSOR = "ec751d464bb3d5a5ee25d2cf76c77e1e1d58015f"
+SURFACE_COMMIT = "122e011916072f9d6ba2db3342da888a02a69f45"
+SURFACE_RECORD = "docs/audits/2026-12-29-cold-surfaces-source-transition.md"
+SURFACE_CHANGED = {
+    "native/src/world.cpp":
+        "d1d319a52c951b4708d58dc0d9c850f094826b864d046e298db48bbc759146de",
+}
 RETAINED = 318
 ALLOCATED = 329
 NAMES = (
@@ -226,6 +234,14 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     require(set(ACTIVE_WATER_CHANGED) == {"native/src/world_wave.inc"}
             and ACTIVE_WATER_CHANGED.keys() <= names, "active water may change only the Wave implementation")
     water_record = [ACTIVE_WATER_MISSION, BUSY_COMMIT, ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (SURFACE_PREDECESSOR, SURFACE_COMMIT))
+            and guard._is_ancestor(repository, ACTIVE_WATER_COMMIT, SURFACE_PREDECESSOR)
+            and guard._is_ancestor(repository, SURFACE_PREDECESSOR, SURFACE_COMMIT)
+            and guard._is_ancestor(repository, SURFACE_COMMIT, head), "cold surfaces source outside retained ancestry")
+    require(set(SURFACE_CHANGED) == {"native/src/world.cpp"}
+            and SURFACE_CHANGED.keys() <= names, "cold surfaces may change only the World implementation")
+    surface_record = [SURFACE_MISSION, ACTIVE_WATER_COMMIT, SURFACE_PREDECESSOR, SURFACE_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -255,15 +271,24 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             water_record.extend((name, current, accepted))
         require(guard.sha(guard._retained_file(repository, ACTIVE_WATER_COMMIT, name)) == accepted,
                 "active water source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, SURFACE_PREDECESSOR, name)) == accepted,
+                "cold surfaces predecessor mismatch: " + name)
+        final = SURFACE_CHANGED.get(name, accepted)
+        if name in SURFACE_CHANGED:
+            require(final != accepted, "cold surfaces source unchanged: " + name)
+            surface_record.extend((name, accepted, final))
+        require(guard.sha(guard._retained_file(repository, SURFACE_COMMIT, name)) == final,
+                "cold surfaces source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == accepted, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == final, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
     guard._successor_record(repository, DESTRUCTION_RECORD, destruction_record)
     guard._successor_record(repository, BUSY_RECORD, busy_record)
     guard._successor_record(repository, ACTIVE_WATER_RECORD, water_record)
+    guard._successor_record(repository, SURFACE_RECORD, surface_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -273,6 +298,10 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "cold_surfaces_transition": {"mission": SURFACE_MISSION, "record": SURFACE_RECORD,
+                                         "predecessor_commit": SURFACE_PREDECESSOR,
+                                         "source_commit": SURFACE_COMMIT,
+                                         "changed_inputs": sorted(SURFACE_CHANGED)},
             "active_water_transition": {"mission": ACTIVE_WATER_MISSION, "record": ACTIVE_WATER_RECORD,
                                         "predecessor_commit": ACTIVE_WATER_PREDECESSOR,
                                         "source_commit": ACTIVE_WATER_COMMIT,
