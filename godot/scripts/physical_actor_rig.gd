@@ -20,6 +20,8 @@ const MAX_ROPE_LENGTH: float = 96.0
 const MIN_ROPE_LENGTH: float = 6.0
 const PROFILE_VERSION: int = 1
 const TERRAIN_MASK: int = 1
+const CableSettings = preload("res://scripts/cableworks_settings.gd")
+const Cable = preload("res://scripts/cableworks_rope.gd")
 const Catalog = preload("res://scripts/physical_actor_catalog.gd")
 const ReviewFleetController = preload("res://scripts/gcr_review_fleet_controller.gd")
 const ReviewFleet = preload("res://scripts/gcr_review_fleet.gd")
@@ -53,6 +55,7 @@ var gripped: bool = false
 var live_anchors: bool = false
 var _facing_wheel: float = 1.0
 var _flywheel: float = 0.0 # Stored spin of an overpowered flywheel, 0 to 1.
+var _cable: RefCounted
 var _anchor_body: RigidBody2D = null
 var _anchor_local: Vector2 = Vector2.ZERO
 
@@ -303,6 +306,10 @@ static func _finite_number(value) -> bool:
 
 
 static func valid_action(action: Dictionary) -> bool:
+	if action.has("cw_slot") and (not action.cw_slot is int or action.cw_slot not in [0, 1, 2, 3]): return false
+	if action.has("cw_jet") and (not action.cw_jet is int or action.cw_jet not in [-1, 0, 1]): return false
+	if action.has("cw_latch") and not action.cw_latch is bool: return false
+	if action.has("cw_tuning") and not CableSettings.valid(action.cw_tuning): return false
 	if action.has("boat") and BoatController.normalized_buttons(action.boat).is_empty(): return false
 	for key: String in ["move", "aim"]:
 		if action.has(key) and not _finite_vector(action[key]):
@@ -443,6 +450,9 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	elif str(_profile.get("player_controller", "")) == "vehicle":
 		_player_controller = PlayerVehicle.new()
 	rig_id = StringName(str(_definition.id))
+	if str(rig_id) in CableSettings.IDS:
+		_cable = Cable.new(str(rig_id))
+		live_anchors = true
 	actor_slot = slot
 	epoch = incarnation
 	_gravity = clampf(float(_profile.get("gravity", 156.0)), 0.0, 500.0)
@@ -811,7 +821,7 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	var pressed: Vector3i = Vector3i(int(buttons.x > _previous_buttons.x),
 		int(buttons.y > _previous_buttons.y), int(buttons.z > _previous_buttons.z))
 	var released_primary: bool = buttons.x == 0 and _previous_buttons.x != 0
-	if _player_controller == null:
+	if _player_controller == null and _cable == null:
 		_apply_auxiliary(buttons.z != 0, pressed.z != 0, dt, effort)
 	var supported: bool = not _support.is_empty() or gripped
 	_support_age = 0.0 if supported else _support_age + dt
@@ -827,9 +837,13 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 		_player_controller.advance(self, action, dt, effort)
 	else:
 		_apply_locomotion(family, buttons, dt, effort)
-		_apply_secondary(buttons.y != 0, pressed.y != 0, family, dt, effort)
-		_apply_primary(buttons.x != 0, pressed.x != 0, released_primary, dt, effort)
-	_apply_attachment_forces(float(action.get("reel", 0.0)), dt, effort)
+		if _cable == null:
+			_apply_secondary(buttons.y != 0, pressed.y != 0, family, dt, effort)
+			_apply_primary(buttons.x != 0, pressed.x != 0, released_primary, dt, effort)
+	if _cable != null:
+		_cable.advance(self, action, dt, pressed, released_primary)
+	else:
+		_apply_attachment_forces(float(action.get("reel", 0.0)), dt, effort)
 	_drive_joints(buttons, dt, effort)
 	if bool(action.get("release_usable", false)) and not bool(_definition.get("equipment_managed", false)):
 		release_usable()
@@ -1428,6 +1442,8 @@ func _bounded_equipment_angle(joint: Dictionary, desired: float, relative: float
 func cast_rope(direction: Vector2) -> bool:
 	if not configured or direction.length_squared() < 0.00001 or cooldown > 0.0:
 		return false
+	if _cable != null:
+		return _cable.cast(self, direction)
 	var hit: Dictionary = _ray(centre(), centre() + direction.normalized() * MAX_ROPE_LENGTH)
 	if hit.is_empty() or not _holds(hit):
 		return false
@@ -1444,6 +1460,8 @@ func cast_rope(direction: Vector2) -> bool:
 
 
 func release_rope(deliberate: bool = false) -> void:
+	if _cable != null:
+		_cable.detach(self, deliberate)
 	if deliberate and rope_attached and rig_id == &"lineshank" and tension > 0.0:
 		var direction: Vector2 = (anchor - centre()).normalized()
 		_apply_rig_impulse(Vector2(direction.x, -0.15) * minf(tension * 0.12, 18.0) * _total_mass)
@@ -1949,6 +1967,8 @@ func _publish_observation() -> void:
 	if _boat_controller != null:
 		_observation["boat"]=_boat_state.duplicate(true)
 		_observation["hydromechanics"]=_hydro_observation.duplicate(true)
+	if _cable != null:
+		_observation["cable"] = _cable.observation(self)
 	_observation.merge(_sensors)
 	if _player_controller != null:
 		_observation["player_movement"] = _player_controller.observation()
@@ -1970,8 +1990,12 @@ func presentation_cue() -> Dictionary:
 	elif _flight_controller != null: thrust = clampf(_last_impulse.length()*60.0/maxf(_total_mass*_gravity*1.6,0.001),0.0,1.0)
 	elif str(_profile.get("movement","")) in ["flight","hover"] or _flight_mode:
 		thrust = clampf(0.42+0.58*maxf(_smoothed_move.length(),1.0 if bool(_action.get("primary",false)) else 0.0),0.0,1.0) if _power_enabled else 0.0
-	return {"charge":charge,"thrust":thrust,"facing":_facing,"live":_power_enabled,"rope":anchor if rope_attached else null,
+	var cue := {"charge":charge,"thrust":thrust,"facing":_facing,"live":_power_enabled,"rope":anchor if rope_attached else null,
 		"velocity":_velocities[0] if not _velocities.is_empty() else Vector2.ZERO}
+	if _cable != null:
+		cue.rope = null
+		cue["cable"] = _cable.observation(self)
+	return cue
 
 
 func observation() -> Dictionary:
@@ -2265,6 +2289,8 @@ func cancel() -> void:
 	_effects.clear()
 	gripped = false
 	release_rope(false)
+	if _cable != null:
+		_cable.cancel()
 	for joint: Dictionary in _joints:
 		joint.target = 0.0
 		if joint.node is PinJoint2D:
@@ -2317,12 +2343,20 @@ func _draw() -> void:
 		var outline: PackedVector2Array = polygon.duplicate()
 		outline.append(polygon[0])
 		draw_polyline(outline, colour.darkened(0.65), 0.6, false)
-	if rope_attached:
+	if _cable != null and rope_attached:
+		var points: PackedVector2Array = _cable.observation(self).points
+		for i: int in points.size():
+			points[i] = to_local(points[i])
+		draw_polyline(points, Color("ffda77") if tension > 0.0 else Color("8ccec6"), 0.65)
+	elif rope_attached:
 		draw_line(to_local(centre()), to_local(anchor), Color(0.84, 0.91, 0.65), 0.6, false)
 
 
 func close() -> void:
 	cancel()
+	if _cable != null:
+		_cable = null
+		live_anchors = false
 	_player_controller = null
 	_flight_controller = null
 	_boat_runtime = null
