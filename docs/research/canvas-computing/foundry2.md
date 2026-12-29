@@ -163,6 +163,8 @@ every pixel. Frame lamps and the face may disagree briefly. Allow
 
 ## Save, restore and rebuild
 
+The [one-bath save experiment](foundry2-journal.md) exercises the same two clicks and verifies the result after load.
+
 **Ctrl+S** under a new name keeps the edited starting layout.
 **Restore start** refills stock and resets native runtime state using
 that layout, including painted switch positions. Return to **Maps**

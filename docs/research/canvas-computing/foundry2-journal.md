@@ -150,3 +150,139 @@ slots and the incoming event ports. The [index](foundry2-index.json)
 binds the generator and Play hashes for this revision. See the
 [bundle builder](../../../tools/windows/logic_foundry2_package.py)
 for the independent archive and saved-plane checks.
+
+## LF2-J04 · 23:47–23:51 UTC · Edited starts and failure recovery
+
+The Windows evaluator source is
+`2211a6df3d484850f51b6432dfa9e5d4e7ff6d9a`. Source, platform, workers
+and policy follow the reproduction section. V2 manifest SHA-256
+`6fcf77a7df1ca691b604b6f0284c69a919ee73346f7c535f9c389090ec77f0e8`,
+compressed plane
+`7e038ba78b55acf69cf8cdb0d7e636e7926ad15b29bdb6e9d26ef6ddf31e777c`,
+expanded plane
+`5f6bca77eb0f44367797d7b6d5076d2a864cbd66facf40c0ee9634c2c84cbcbb`.
+The unchanged V1 expanded hash is
+`d9689efb7ed76b8a3ab606454e39af1532ae7cba52887a9ed96dde3b8bfcc308`.
+
+- On the intermediate b387e426…f695e plane with the revised common
+  rail and the original, disabled loop pickup, the one-Bath native
+  return reached (94,715) at 3162. With the cut in place the head
+  fired at 933 but the program stayed at zero. Repair plus STEP
+  produced a second command at 3981, only one local receipt at 4160
+  and only one common return at 5838. The panel showed one by 6500.
+  ZERO at (80,732) cleared it while PRICE retained 46, then PRICE
+  ZERO cleared the byte. Both scenarios exited together with no
+  failures. Only the isolated optional loop pickup changed afterward.
+- The final [eight-step crop](matrix-journal.md) repeated all 8,560
+  ticks in 91,668 ms on the final Play. Terminal stop survived an
+  extra pulse with every LIMIT dry. The [catalogue checks](../../../godot/tests/test_visual_overhaul.gd#L91)
+  also passed, 1,251 assertions.
+- The final [headless Workbench controls](../../../godot/tests/test_foundry2_controls.gd#L96)
+  passed 129 checks. Live mouse gestures set B0 at 343 and erased
+  it at 686. Q0 was low at 685 and high at 1027. AUTO and MIX 1
+  changed at 1028 and 1029. Generation stayed at 3 until Restore.
+- A [separate save test](../../../godot/tests/test_foundry2_order_save.gd)
+  adds only a test file over the evaluator revision. The paused mouse
+  set MIX 1 and LIMIT 1, then saved and reopened in another Workbench
+  generation. Both 13-cell discs returned. At tick 4501, the tray
+  contained 88 Brine, 71 Verdigris Copper, zero Oil and zero Tar.
+  The face showed one, LIMIT alone was bright, PRICE was 46 and
+  HEAT 16. All 29 checks passed. This headless run has no GPU
+  evidence. Its exported CYSSTRAT v2 SHA-256 was
+  `6aaa5c529c660145a5ac15d7097629b9d97d3dcc0cf4132f24f547c06bb13ea7`.
+  The payload still matches the 7,667,712-byte baseline. Ten edit
+  rectangles represent the two discs. A base-plane hash alone does
+  not describe a player's program.
+
+Use an empty export folder for this optional start. The test writes
+**One Bath.cysstrat** there and removes its uniquely named test save.
+
+```powershell
+$env:CYBERSAND_PIXELBOATS_OUTPUT = 'C:\cs-foundry\build\one-bath'
+& $engine --headless --path godot -s res://tests/test_foundry2_order_save.gd -- --lighting --panorama --independent-simulation
+```
+
+## LF2-J05 · 23:52 UTC · Two complete circuits of the stored branch
+
+**Verified for the specific two-word program.** In
+[the two-worker loop trial](../../../godot/tests/test_foundry2.gd#L34)
+remove STEP at tick zero, set LOOP and SWAP, wet RAM B WR at 450,
+erase it at 870 and issue STEP at 1150. B1 remained high without
+the write signal. Neither press had run before STEP. Clear AUTO at
+10000 during the final stroke. Full map, 13,200 ticks, zero failures.
+
+| Native lead | Rising ticks |
+| --- | --- |
+| Brine stroke → local arrival | 2089 → 2270, 7197 → 7378 |
+| Oil stroke → local arrival | 4817 → 4998, 9925 → 10106 |
+| Common ACK | 4310, 6674, 9418, 11782 |
+| PRICE input | 3986, 6350, 9094, 11458 |
+| HEAT input | 3294, 8402 |
+
+The long automatic clear was high at samples 6940–7000 and
+12040–12100. Count returned to zero after each second receipt.
+At 12500 the Seals were clear while the panel was still changing.
+By 13000 the face was back to zero, the next choice was Bath and
+the racks held all four PRICE results and two HEAT results.
+The return to zero is visible separately from cumulative work.
+Different loop lengths, changes during read and deliberate
+simultaneous commands are outside the verified envelope.
+
+## LF2-J06 · 23:52 UTC · Portable Windows run
+
+From repository HEAD 2211a6df3d, Python 3.13 with NumPy ran
+`python tools/windows/logic_foundry2_package.py DEST C:\Godot47`.
+Both generator pairs were byte-identical in the archive staging tree.
+The 1600 × 900 Vulkan 1.4.312 Forward+ run on NVIDIA TITAN RTX
+with Rapier 0.35.2 passed 112 checks, wrote 19 views and captured
+the two local ARRIVED lenses at 1083 and 3422. It cut and restored
+the Q0 trunk, saved and reopened the layered map, ran the unmodified
+program and restored fresh trays. Counts are occupied cells in the
+[tray window](../../../godot/tests/test_workbench_foundry2.gd#L4).
+The prefix value is a bit mask. The numeral is the visible decoded frame.
+
+| Tick | Event | Oil / Brine | Tar / Verdigris | Prefix | Face |
+| ---: | --- | --- | --- | ---: | ---: |
+| 652 | Q = 171, Oil selected | 0 / 0 | 0 / 0 | 0 | 0 |
+| 1702 | Oil deposited | 99 / 0 | 71 / 0 | 0 | 0 |
+| 2989 | Bath selected | 99 / 0 | 71 / 0 | 1 | 0 |
+| 4402 | Brine deposited | 99 / 96 | 71 / 71 | 1 | 1 |
+| 6352 | Two returns | 99 / 188 | 71 / 71 | 3 | 2 |
+| 8501 | Third return | 99 / 188 | 71 / 71 | 7 | 2 |
+| 11602 | Stopped at four | 196 / 188 | 71 / 71 | 15 | 4 |
+
+Thus delivery two to each bed added liquid without transforming
+another 71 tiles. The counted unit is an arrival. At halt RUN was
+dark, LIMIT lit, PRICE 46/105/163/230 and HEAT 16/37/0/0.
+The decoder already points at word five. Inhibition stops that
+selection from spending a fifth dose.
+
+After the successful Workbench record, Godot reported one
+`f.is_null()` at `_save_to_cache` in shader_rd.cpp:695 during
+shutdown. Process exit was zero. The native run, views and saved
+start were present. The cause of the shader cache write is unknown.
+
+| Portable file | SHA-256 |
+| --- | --- |
+| CyberSand-Logic-Foundry-II-2211a6df3d.zip (138,060,646 bytes) | `6b7335f4b676ce2fb571efa768ac7386c022f7187b189a7ab44e27d5d59d2273` |
+| Logic Foundry II.cysstrat | `da6860fd07ec004bf84e6f740012a7a88444d01c727eb0fba1c3cf1d315de66d` |
+| receipt.json | `a496e7247602fd0364907691dd8c1c77588e193b3c760ddcc4be2219a3dc920e` |
+
+### 23:53 UTC · Extract and launch
+
+Archive CRC passed. Extracted into a separate folder containing a
+space, verified all 5,290 listed SHA-256 entries and tried the copied
+launcher with a wait and a read-only startup script to observe the
+ordinary feature launcher. The packaged profile's Foundry-II-copy
+and the extra Foundry-II-One-Bath test save both decoded as layered
+documents. The application opened foundry2, paused at 1536 × 1664,
+Oil 16, radius two, Vulkan on the TITAN RTX. No errors in the new
+launch log. The earlier cache diagnostic did not recur in this
+check. Timeout 225 seconds. The extracted working folder supplied
+locally has the optional one-Bath preset under My starts. The ZIP
+contains the original start and the instructions for making the edit.
+
+The executable, generator, map files and desktop test in the ZIP
+use 2211a6df3d. Subsequent repository additions are the edited
+save test, retrieval questions and evidence. No generated archive,
+personal profile or native library changes belong to this delta.

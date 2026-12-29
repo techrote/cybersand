@@ -229,13 +229,13 @@
         "Oil",
         "rewind"
       ],
-      "status": "experimental",
+      "status": "verified for Bath Tar twice",
       "sources": [
         "tools/worlds/foundry2_control.py#L173",
         "tools/worlds/foundry_memory.py#L25"
       ],
       "guide": "foundry2.md LF2-O02",
-      "text": "Stored bit one can invert MIX. LOOP routes the Oil receipt back as a separate long reset. Keep manual events apart.",
+      "text": "Stored bit one can invert MIX. LOOP routes the Oil receipt back as a separate long reset. Keep manual events apart. Other loop lengths are experimental.",
       "evidence": [
         "godot/tests/test_foundry2.gd#L34",
         "foundry2-journal.md"
@@ -366,6 +366,28 @@
       "evidence": [
         "godot/tests/test_foundry2_eight.gd#L16"
       ]
+    },
+    {
+      "id": "LF2-J04",
+      "keywords": [
+        "save",
+        "reopen",
+        "CYSSTRAT",
+        "One Bath",
+        "edits"
+      ],
+      "status": "verified",
+      "sources": [
+        "godot/scripts/depth/workbench_layer_document.gd#L23",
+        "godot/tests/test_foundry2_order_save.gd#L6"
+      ],
+      "guide": "foundry2-journal.md LF2-J04",
+      "text": "The material baseline survives. Ten extra edit rectangles encode two radius-two sockets. After load, the edited order starts with fresh state and performs a single Bath.",
+      "evidence": [
+        "foundry2-journal.md",
+        "godot/tests/test_foundry2_order_save.gd#L6"
+      ]
     }
-  ]
+  ],
+  "evaluator_revision": "2211a6df3d484850f51b6432dfa9e5d4e7ff6d9a"
 }

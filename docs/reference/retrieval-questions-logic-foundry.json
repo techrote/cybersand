@@ -142,6 +142,26 @@
         "Stop deliveries and wet that rack's ZERO socket at local (20,4) with Oil. Erase it and wait for the clear signal to traverse the rack before sending a new event. The standalone test used 48 wet ticks and 612 dry ticks."
       ],
       "sources": ["../tools/worlds/foundry2_accumulator.py::stage", "../tools/worlds/foundry2_accumulator.py::accumulator", "../godot/tests/foundry2_accumulator.gd::command", "../godot/tests/foundry2_accumulator.gd::test"]
+    },
+    {
+      "id": "LF2-SWAP-001",
+      "query": "How does a stored RAM B result invert the MIX choices and make the same Bath then Tar phrase repeat with LOOP?",
+      "canonical": ["research/canvas-computing/foundry2.md", "research/canvas-computing/foundry2-control.md"],
+      "facts": [
+        "Write the low nibble of 171 to RAM B with STEP dry. Weight two is high. SWAP IF B1 enables that bit to invert the selected MIX bit.",
+        "Wet LOOP sends a second Oil receipt path to the long clear. The order rewinds, while the PRICE and HEAT racks retain the receipts. AUTO admits another request."
+      ],
+      "sources": ["../tools/worlds/foundry2_control.py::branches", "../tools/worlds/foundry_memory.py::bank", "../godot/tests/test_foundry2.gd::trial"]
+    },
+    {
+      "id": "LF2-EIGHT-001",
+      "query": "In Foundry II with all eight LIMIT switches dry, does a ninth receipt wrap the display around to zero?",
+      "canonical": ["research/canvas-computing/matrix-journal.md", "research/canvas-computing/foundry2-control.md"],
+      "facts": [
+        "The eighth stored stage inhibits further dispatch even when all eight limits are dry. The ninth pulse in the native bench left frame eight intact.",
+        "The long ZERO command at (80,732) restores frame zero and the first address."
+      ],
+      "sources": ["../tools/worlds/foundry2_control.py::reader", "../godot/tests/test_foundry2_eight.gd::verify"]
     }
   ]
 }
