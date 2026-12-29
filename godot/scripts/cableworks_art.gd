@@ -32,7 +32,7 @@ func draw(canvas,part: Dictionary) -> void:
 		canvas.draw_arc(target,scale*2.4,0,TAU,16,DARK,3,true)
 		canvas.draw_arc(target,scale*2.4,0,TAU,16,PALE,1.3,true)
 	if line.jet:
-		var tip := root - Vector2.RIGHT * line.jet * scale * 13.0
+		var tip: Vector2 = root - Vector2.RIGHT * line.jet * scale * 13.0
 		canvas.draw_line(root,tip,COOL,3.0*scale,true)
 		canvas.draw_line(root,tip,PALE,1.3*scale,true)
 	if line.event_time > 0:
