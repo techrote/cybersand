@@ -132,6 +132,7 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     structural_mask_ = std::vector<std::uint64_t>(words);
     surface_mask_ = std::vector<std::uint64_t>(words);
     geometry_.shapes.reserve(limits.max_shapes);
+    tuning_={};
     handle_ = handle;
     world_incarnation_ = world;
     captured_tick_ = tick;
@@ -457,6 +458,7 @@ Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
     }
     // All potentially refusing work completed. Publish one coherent geometry.
     geometry_.shapes.assign(scratch.shapes_.begin(), scratch.shapes_.end());
+    tuning_.apply(mass);
     geometry_.mass = mass;
     geometry_.islands = islands;
     geometry_.split_pending = islands > 1;
@@ -704,6 +706,7 @@ Outcome Registry::capture_fragment(Handle parent_handle, std::uint64_t tick, Fra
             mass.inertia+=dx*dx+dy*dy+1.0/6.0;
         }
     }
+    parent->tuning_.apply(mass);
     result=std::move(capture);
     return Outcome::Accepted;
 }
@@ -774,6 +777,7 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
     const auto prepared=prepare(capture.bounds,tick,child_handle);
     if (prepared!=Outcome::Accepted) return prepared;
     auto* child=find(child_handle);
+    child->tuning_=find(capture.source)->tuning_;
     for (const auto& atom:capture.atoms) {
         const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}

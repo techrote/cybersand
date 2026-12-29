@@ -127,6 +127,7 @@ static func read(id: String) -> Dictionary:
 	if row.has("structures"):
 		var error := Setup.Structures.problem(row.structures,size,Setup._stamp_material)
 		if not error.is_empty(): return {"error":error}
+		Setup.Structures.canonical(row.structures)
 	var version := int(row.version)
 	var expected := size.x*size.y*(2 if version == 1 else 3)
 	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):

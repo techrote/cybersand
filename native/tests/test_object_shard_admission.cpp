@@ -790,7 +790,149 @@ void large_release_is_one_exact_carrier() {
     }
 }
 
+// A drawn, suspended deck and an independently fixed neighbour touch
+// without a gap. Losing a join is a structural edit even though no
+// material was erased at its supported endpoint.
+void authored_structure_and_physical_impact() {
+    World world;
+    world.reserve_region({-32,-32,192,160});
+    world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(RectI64{0,0,128,96});
+    world.configure_transient_obstacles({0,0,128,96},true);
+    (void)world.tick();
+    auto settings=config(); settings.drawing_stands=true; settings.discovery_budget=23;
+    for (int x=16; x<112; ++x) for (int y=32; y<40; ++y) world.set(x,y,Material::SteelPlate);
+    for (int x : {24,56}) world.set(x,8,Material::Wall);
+    for (int x=0; x<128; ++x) for (int y=72; y<80; ++y) world.set(x,y,Material::Wood);
+    Coordinator c(world,settings);
+    StructuralPlan p;
+    p.authored=true;
+    p.defaults.bending=2.F;
+    StructuralRule timber; timber.bending=3.F;
+    p.materials.emplace_back(Material::Wood,timber);
+    StructuralRule root; root.fixed=true;
+    p.regions.push_back({{20,8,40,1},root});
+    StructuralRule seam; seam.transfer=0.F;
+    p.regions.push_back({{73,32,39,8},seam}); // Deliberately off the block grid.
+    p.regions.push_back({{105,32,1,1},root});
+    StructuralRule floor; floor.impact_threshold=60.F; floor.bending=4.F;
+    p.regions.push_back({{0,72,128,8},floor});
+    for (int x : {24,56}) {
+        StructuralJoin j;
+        j.ax=x; j.ay=8; j.ma=Material::Wall;
+        j.bx=x; j.by=32; j.mb=Material::SteelPlate;
+        j.rule.strength=30.F;
+        j.id=x==24 ? "left" : "right";
+        p.joins.push_back(j);
+    }
+    CHECK(c.set_structure(p));
+    c.set_strength(true);
+    CHECK(c.structure().resolve(22,73,Material::Wood).bending==4.F);
+    CHECK(c.structure().resolve(22,30,Material::Wood).bending==3.F);
+    CHECK(c.structure().resolve(22,30,Material::SteelPlate).bending==2.F);
+    for (const auto& j : c.structure().joins) {
+        CHECK(j.active && j.load>0.F && j.limit>j.load);
+    }
+    const auto path=c.strain().route(16,32);
+    CHECK(path.available && path.complete && path.join==0U && path.load>0.F);
+    CHECK(path.root_x==24 && path.root_y==8);
+    const auto shared=c.structure().joins.back().load;
+    const auto survey=[&]() {
+        for (int i=0; i<1024; ++i) {
+            const auto result=c.prepare_next();
+            if (result.outcome!=Outcome::Busy) return result;
+        }
+        return Result{Outcome::Busy};
+    };
+    CHECK(survey().outcome!=Outcome::Accepted);
+    CHECK(c.rooted(16,32) && c.rooted(105,32));
+    CHECK(c.cut_join("left"));
+    CHECK(!c.cut_join("left"));
+    CHECK(survey().outcome!=Outcome::Accepted);
+    CHECK(c.rooted(16,32));
+    c.set_strength(true);
+    CHECK(c.structure().joins.back().load>shared);
+    const auto solo=c.strain().route(16,32);
+    CHECK(solo.complete && solo.join==1U && solo.root_x==56);
+    const auto visits=c.metrics().discovered_cells;
+    // Applying a changed preset cannot revive a consumed ID.
+    p.regions.back().rule.impact_threshold=180.F;
+    CHECK(c.set_structure(p));
+    CHECK(!c.structure().joins.front().active && c.structure().joins.back().active);
+    CHECK(survey().outcome!=Outcome::Accepted);
+    CHECK(c.metrics().discovered_cells==visits);
+    CHECK(!c.impact(48,75,170,853));
+    CHECK(c.impact_cells().empty());
+    p.regions.back().rule.impact_threshold=60.F;
+    CHECK(c.set_structure(p));
+    CHECK(c.impact(48,75,170,853));
+    CHECK(c.last_event().cause==StructuralCause::Impact && c.impact_cells().size()==64U);
+    c.strain_taken();
+    CHECK(c.impact_cells().empty());
+    CHECK(survey().outcome!=Outcome::Accepted);
+    // Remove and replace the anchor before discovery. ABA must not
+    // rebind the old bolt to the new wall, even of the very same material.
+    CHECK(c.edit(56,8,{Material::Empty,0,0,200}).outcome==Outcome::Accepted);
+    CHECK(c.edit(56,8,{Material::Wall,0,0,200}).outcome==Outcome::Accepted);
+    const auto released=survey();
+    CHECK(!c.structure().joins.back().active && c.structure().joins.back().missing);
+    CHECK(c.last_event().cause==StructuralCause::Support);
+    CHECK(released.outcome==Outcome::Accepted);
+    if (released.outcome!=Outcome::Accepted) return;
+    CHECK(c.registry().find(released.shard)->counts().structural==57U*8U);
+    CHECK(activate(c,released.shard));
+    CHECK(c.inspect_world(24,8).material==Material::Wall);
+    CHECK(c.inspect_world(56,8).material==Material::Wall);
+    CHECK(c.inspect_world(72,32).material==Material::Empty);
+    CHECK(c.inspect_world(73,32).material==Material::SteelPlate);
+    CHECK(c.inspect_world(105,32).material==Material::SteelPlate);
+}
+
+void authored_redistribution_and_yield() {
+    World world;
+    world.reserve_region({-32,-32,192,160});
+    world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(RectI64{0,0,128,96});
+    world.configure_transient_obstacles({0,0,128,96},true);
+    (void)world.tick();
+    auto settings=config(); settings.drawing_stands=true;
+    Coordinator c(world,settings);
+    rectangle(c,16,32,64,8,Material::SteelPlate);
+    StructuralPlan p; p.authored=true;
+    StructuralRule root; root.fixed=true;
+    p.regions.push_back({{16,8,64,1},root});
+    for (int x : {24,64}) {
+        rectangle(c,x,8,1,1,Material::SteelPlate);
+        StructuralJoin j;
+        j.ax=x; j.ay=8; j.ma=Material::SteelPlate;
+        j.bx=x; j.by=32; j.mb=Material::SteelPlate;
+        j.rule.strength=30.F;
+        j.id=x==24 ? "A" : "B";
+        p.joins.push_back(j);
+    }
+    CHECK(c.set_structure(p));
+    c.set_strength(true);
+    const auto two=c.structure().joins.back();
+    CHECK(two.load>0 && two.stress<1.F);
+    // Put B just inside its measured two-tie capacity. Halve load
+    // transfer as well as setting strength, without changing the topology.
+    p.joins.back().rule.strength=two.stress*30.F*2.4F;
+    p.joins.back().rule.transfer=0.5F;
+    CHECK(c.set_structure(p));
+    const auto tuned=c.structure().joins.back();
+    CHECK(tuned.active && tuned.stress<1.F && tuned.limit<two.limit);
+    CHECK(c.cut_join("A"));
+    c.set_strength(true);
+    CHECK(!c.structure().joins.back().active && c.structure().joins.back().stress>1.F);
+    CHECK(c.last_event().cause==StructuralCause::Overload && c.last_event().join==1U);
+    const auto released=await_preparation(c);
+    CHECK(released.outcome==Outcome::Accepted);
+    if (released.outcome==Outcome::Accepted) CHECK(c.registry().find(released.shard)->counts().structural==512U);
+}
+
 int main() {
+    authored_redistribution_and_yield();
+    authored_structure_and_physical_impact();
     large_release_is_one_exact_carrier();
     terrain_claim_and_row_order();
     several_rooms_release_only_their_unsupported_cells();

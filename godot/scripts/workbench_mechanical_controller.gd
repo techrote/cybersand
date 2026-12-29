@@ -38,7 +38,7 @@ var last_action: Dictionary = {}
 var last_retirement: Dictionary = {}
 var fault: String = ""
 var _overlay: Control
-var _panel: PopupPanel
+var _panel: Window
 var _scenario: OptionButton
 var _workers: OptionButton
 var _draw_budget: CheckBox
@@ -71,6 +71,7 @@ var _enable_pending: bool = false
 var _enable_generation: int = -1
 var span: Span
 var _span_toggle: Button
+var structures: Control
 
 func bind(main: Control, workbench: Control) -> void:
 	host = main
@@ -79,6 +80,8 @@ func bind(main: Control, workbench: Control) -> void:
 	_overlay = Overlay.new()
 	_overlay.host = host
 	host.world_view.add_child(_overlay)
+	structures = preload("res://scripts/workbench_structures_runtime.gd").new()
+	structures.mount(self)
 	bench.paint_editor.selection_changed.connect(_support_selected)
 
 func owns_world() -> bool:
@@ -89,7 +92,7 @@ func active() -> bool:
 
 func open_panel() -> void:
 	_prepare_panel()
-	_panel.popup_centered_clamped(Vector2i(780,620),0.9)
+	_panel.open()
 
 
 func enable_from_drive() -> Dictionary:
@@ -144,24 +147,11 @@ func _label(parent: Control, text: String) -> Label:
 	return result
 
 func _build_panel() -> void:
-	_panel = PopupPanel.new()
-	_panel.title = "Structures · cumulative mechanics"
-	_panel.min_size = Vector2i(560,420)
+	_panel = preload("res://scripts/workbench_structures_lab.gd").new()
+	_panel.hide()
 	add_child(_panel)
-	var margin := MarginContainer.new()
-	for side: String in ["left","right","top","bottom"]:
-		margin.add_theme_constant_override("margin_"+side,14)
-	_panel.add_child(margin)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(530,390)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	margin.add_child(scroll)
-	var column := VBoxContainer.new()
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation",10)
-	scroll.add_child(column)
-	_label(column,"STRUCTURES · EXPERIMENTAL / DRAFT HOLD")
-	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause first; any canvas size will do. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	var column: VBoxContainer = _panel.mount(self)
+	_label(column,"Session settings and mechanical test tools. These are separate from the saved construction.")
 	_span_toggle = _button(_row(column),"Timber span…",_toggle_span)
 	_span_toggle.toggle_mode = true
 	span = Span.new()
@@ -331,6 +321,11 @@ func enable() -> Dictionary:
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
+	if bench.applied.has("structures"):
+		var attached: Dictionary = structures.apply(bench.applied.structures)
+		if not attached.accepted:
+			_hold(attached.reason)
+			return attached
 	var synchronized: Dictionary = material.synchronize()
 	if not synchronized.get("accepted",false) and not synchronized.get("deferred",false):
 		_hold("Material admission held: " + str(synchronized.get("reason","unavailable")))
@@ -609,6 +604,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	_presentation_dirty = true
 	if trace_turns: turn_trace.strain = Time.get_ticks_usec()
 	if strength: _give_way()
+	if not structures.doc.is_empty(): structures.completed()
 	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
 	if _walls != null: _walls.turn(completed_intervals)
 	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
@@ -679,8 +675,13 @@ func _give_way() -> void:
 		now[int(shard.id)] = speed
 		if not _speeds.has(int(shard.id)): continue
 		var lost: Vector2 = _speeds[int(shard.id)]+Vector2(0,2.6)-speed
-		if lost.length() < BLOW: continue
+		var authored: bool = not structures.doc.is_empty()
+		if lost.length() < (0.01 if authored else BLOW): continue
 		var box: Rect2 = Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))*Rect2(0,0,float(shard.width),float(shard.height))
+		if authored:
+			for i: int in 3:
+				world.object_shard_impact(floori(box.position.x+box.size.x*(0.2+0.3*i)),floori(box.end.y+2.0),lost.length(),float(shard.mass)/3.0)
+			continue
 		var weight: float = float(shard.mass)*lost.length()*IMPACT
 		for i: int in 3: world.object_shard_strike(Vector2(box.position.x+box.size.x*(0.2+0.3*i),box.end.y+2.0),weight/3.0)
 	_speeds = now
@@ -690,7 +691,9 @@ func _give_way() -> void:
 	if cells.is_empty(): return
 	var list: Array = []
 	for i: int in range(0,cells.size(),2): list.append(Vector2i(cells[i],cells[i+1]))
-	if sever(list,true).get("accepted",false): gave += cells.size()/32
+	if sever(list,true).get("accepted",false):
+		gave += cells.size()/32
+		structures.fractured(list[0])
 
 
 # What burns too fast for its place goes off like a click with the blast tool, and leans on

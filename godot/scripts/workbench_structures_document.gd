@@ -11,6 +11,7 @@ const LIMITS := {"strength":[0.01,100.0],"bending":[0.01,100.0],"transfer":[0.0,
 	"mass":[0.01,100.0],"inertia":[0.01,100.0],"com_x":[-256.0,256.0],"com_y":[-256.0,256.0]}
 const REQUIRED := {"materials":["material"],"regions":["id","box","fixed"],
 	"joins":["id","a","b","ma","mb"],"foreground":["id","box","material","physical","joins"]}
+const LOCAL_FIELDS := {"joins":["strength","bending","transfer"],"foreground":["mass","inertia","com_x","com_y"]}
 
 
 static func fresh() -> Dictionary:
@@ -35,11 +36,16 @@ static func _geometry(values: Variant, size: Vector2i, count: int) -> bool:
 	return count == 2 or (_integer(values[2],1,size.x-int(values[0])) and _integer(values[3],1,size.y-int(values[1])))
 
 
-static func _settings(row: Dictionary, fields: Array) -> bool:
+static func _settings(row: Dictionary, fields: Array, table := "defaults") -> bool:
 	if not row.has_all(fields): return false
 	for key: Variant in row:
 		if key in fields: continue
-		if not LIMITS.has(key): return false
+		if key == "name" and "id" in fields:
+			var label: Variant = row.name
+			if not label is String or label.is_empty() or label.length() > 40 \
+					or label != label.strip_edges() or label != label.strip_escapes(): return false
+			continue
+		if not LIMITS.has(key) or (LOCAL_FIELDS.has(table) and key not in LOCAL_FIELDS[table]): return false
 		var n: Variant = row[key]
 		if not (n is float or n is int) or not is_finite(n) or n < LIMITS[key][0] or n > LIMITS[key][1]: return false
 	return true
@@ -53,11 +59,12 @@ static func problem(doc: Variant, size: Vector2i, material_valid: Callable) -> S
 	var materials := {}
 	var bonds := {}
 	var fronts: Array[Rect2i] = []
+	var solids := PackedInt32Array()
 	for table: String in TABLES:
 		if not doc[table] is Array or doc[table].size() > TABLES[table]:
 			return "Structures · %s must be a list of at most %d entries." % [table,TABLES[table]]
 		for row: Variant in doc[table]:
-			if not row is Dictionary or not _settings(row,REQUIRED[table]):
+			if not row is Dictionary or not _settings(row,REQUIRED[table],table):
 				return "Structures · check %s fields and tuning ranges." % table
 			if row.has("id"):
 				if not row.id is String or row.id.is_empty() or row.id.length() > 64 or row.id != row.id.strip_edges() \
@@ -81,6 +88,12 @@ static func problem(doc: Variant, size: Vector2i, material_valid: Callable) -> S
 						return "Invalid foreground release or bond list."
 					var box := rect(row)
 					if row.physical and box.get_area() > 4096: return "A physical foreground piece can contain up to 4,096 cells."
+					if row.physical:
+						if not Rect2i(Vector2i.ZERO,size).encloses(box.grow(1)):
+							return "Leave one cell at the canvas edges for the physical piece."
+						if solids.is_empty() and ClassDB.class_has_method(&"CyberNativeCellWorld",&"structural_materials"):
+							solids = ClassDB.class_call_static(&"CyberNativeCellWorld",&"structural_materials")
+						if not solids.has(int(row.material)): return "Choose solid structural material for physical fallout."
 					for other: Rect2i in fronts:
 						if box.intersects(other): return "Foreground assemblies cannot own the same cells."
 					fronts.append(box)
