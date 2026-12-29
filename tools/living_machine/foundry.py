@@ -31,7 +31,9 @@ def switchyard(m):
         def dot(self, x, y, material):
             return self.rect(x, y, 1, 1, material)
 
-    k2()(Valve())
+    # Keep the slot within the bearing. A thin lip on the far side broke
+    # off beside the newly formed scar and made a second, unwanted drain.
+    k2(start=37, slot=43)(Valve())
     p.rect(158, 38, 4, 124, 'glazed-lining').rect(158, 38, 52, 4, 'glazed-lining')
     p.rect(330, 40, 5, 160, 'chemical-glass')
     for x, y, w in [(159, 158, 104), (261, 186, 110)]:
@@ -63,7 +65,7 @@ def switchyard(m):
     # Narrow brass flutes enclose the descending water. Keep the wire visible.
     tube(b, [(184, 66), (184, 88), (232, 88), (232, 112)], 12, COPPER, collar=22)
     manifold(d, 251, 124, 62, 43)
-    d.rect(164, 141, 32, 1, YEL).rect(197, 141, 3, 1, SIGNAL)
+    d.rect(164, 141, 40, 1, YEL).rect(204, 141, 3, 1, SIGNAL)
     bezel(b, 146, 30, 237, 209, 18, 8, STEEL)
     return m
 
@@ -89,6 +91,22 @@ def pilot(m):
     # guard a heel right down to the instrument deck.
     p.rect(335, 40, 6, 195, CAST).rect(332, 44, 2, 151, LIP)
     p.rect(154, 38, 4, 197, CAST)
+    p.rect(149, 70, 5, 69, CAST).rect(88, 69, 12, 65, CAST)
+    p.rect(333, 66, 19, 66, CAST)
+    # A strip of dormant reed serves as packing between the scar and its
+    # far abutment. It stops water without making the new scar a path
+    # for the weight of the far side of the shop.
+    p.rect(186, 142, 40, 19, 'wall').rect(205, 142, 1, 4, 0)
+    p.rect(204, 146, 3, 32, 0).rect(193, 161, 25, 20, 0)
+    p.rect(206, 142, 2, 19, 'reed-knot')
+    p.rect(91, 0, 10, 145, 'wall').rect(149, 0, 11, 139, 'wall')
+    # Confine the scar to the short throat. A continuing Weaver can
+    # otherwise trace the edge of the entire measuring cup.
+    p.rect(201, 151, 3, 4, 'inhibitor-cell')
+    p.rect(148, 98, 1, 30, 'wall')
+    for x in (101, 146):
+        p.rect(x, 92, 2, 5, 'reed-knot')
+    p.rect(172, 185, 18, 45, 'wall')
     # Suspend the right tank cheek and the return gallery independently
     # of the disappearing slats. The head hangs from the crosshead.
     p.rect(147, 0, 15, 60, CAST).rect(206, 0, 18, 79, CAST)
@@ -100,7 +118,7 @@ def pilot(m):
     for x in (154, 213, 282, 337):
         p.rect(x, 5, 3, 43, SCORED)
     p.rect(160, 50, 2, 1, mesh).rect(160, 50, 1, 90, mesh)
-    p.rect(91, 50, 10, 185, CAST)
+    p.rect(91, 145, 10, 90, CAST)
     p.rect(88, 147, 66, 17, CAST)
     p.rect(89, 151, 65, 2, LIP)
     p.rect(145, 149, 8, 87, CAST)
@@ -114,7 +132,10 @@ def pilot(m):
     # Left catch feeds a narrow lime press. The water sits over a dry
     # working space so the glass and the liquid can actually drop through.
     p.rect(95, 164, 60, 71, 'enamel-steel').rect(99, 168, 52, 63, 0)
-    p.rect(99, 170, 52, 21, 'water').rect(99, 191, 52, 1, 'drop-glass')
+    p.rect(99, 170, 52, 21, 'water')
+    # The short gate carries only the last few cells of the shelf.
+    # A full-width glass floor cracked in the middle even when idle.
+    p.rect(99, 191, 44, 8, CAST).rect(143, 191, 8, 1, 'drop-glass')
     p.rect(99, 218, 52, 13, 'hydraulic-lime')
     spine.cable(p, [(200, 232), (200, 236), (151, 236), (151, 191)])
     p.rect(155, 215, 3, 14, 'signal-lamp@lamp-amber')
@@ -127,6 +148,10 @@ def pilot(m):
     for y in (252, 290):
         p.rect(37, y, 14, 4, HAZ)
     spine.cable(p, [(44, 245), (44, 312), (19, 312), (19, 850), (0, 850)])
+    # Keep the signalling path across the expansion joint diagonal.
+    # This loft hangs from the overhead frame independent of the hopper.
+    p.rect(37, 274, 14, 2, 0).rect(44, 274, 1, 1, mesh).rect(45, 275, 1, 1, mesh)
+    p.rect(316, 0, 24, 230, 'wall')
     for y in (379, 533, 706, 831):
         p.rect(20, y, 3, 12, 'signal-lamp@lamp-green')
     for x, colour in [(101, AMBER), (207, WHITE), (301, GREEN)]:

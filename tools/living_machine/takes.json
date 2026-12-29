@@ -186,11 +186,43 @@
     {"shot":"hold","view":[2752,1134,366,274]},
     {"dump":"end"}
   ],
+  "split": [
+    {"turns":90},
+    {"blast":[1199,140],"r":2},
+    {"turns":60},
+    {"blast":[1150,94],"r":6},
+    {"turns":500},
+    {"shot":"left","view":[1092,0,377,281]},
+    {"dump":"end"}
+  ],
   "fork": [
     {"turns":90},
     {"blast":[1150,94],"r":6},
-    {"turns":500},
+    {"turns":215},
+    {"shot":"first","view":[1092,0,377,281]},
+    {"dump":"first"},
+    {"turns":720},
     {"shot":"fork","view":[1092,0,377,281]},
+    {"dump":"end"}
+  ],
+  "service": [
+    {"shot":"ready","view":[1092,0,377,281]},
+    {"shot":"sealed","view":[302,828,515,580]},
+    {"paint":[547,1316,10,11],"m":0},
+    {"turns":100},
+    {"paint":[1186,137,3,3],"m":34},
+    {"turns":500},
+    {"shot":"plug","view":[1092,0,377,281]},
+    {"turns":1200},
+    {"shot":"routed","view":[1092,0,377,281]},
+    {"dump":"charged"},
+    {"turns":1400},
+    {"turns":1100},
+    {"shot":"primed","view":[302,828,515,580]},
+    {"turns":1150},
+    {"shot":"oil","view":[302,828,515,580]},
+    {"turns":1250},
+    {"shot":"spent","view":[302,828,515,580]},
     {"dump":"end"}
   ],
   "pilot": [
@@ -216,7 +248,7 @@
   ],
   "bypass": [
     {"turns":90},
-    {"blast":[1199,141],"r":2},
+    {"blast":[1199,140],"r":2},
     {"turns":60},
     {"blast":[1150,94],"r":6},
     {"turns":1400},

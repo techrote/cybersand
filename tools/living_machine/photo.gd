@@ -1,6 +1,7 @@
 extends "../salt_choir/photo.gd"
 # Photographic test only. Exercise normal Workbench actions across Again.
 func shot(label: String, area: Array) -> void:
+	if label == "view1": print("SALT water ", host.accepted_water_settings())
 	var slot := int(label.right(1))
 	var camera: Node = wb.camera_navigation
 	if not camera.recall_bookmark(slot):

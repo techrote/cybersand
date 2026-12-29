@@ -1,5 +1,5 @@
 """Focused regression checks. SALT_PLAYER contains Godot 4.7 beside godot/.
-check.py source | valve | OUT {start,cut,east,west,grow,views,panorama,edit,k2,sever}
+check.py source | valve | OUT {return,divert,pilot,bypass,sockets,navigate,edit,views,panorama,reveal}
 All interventions are test inputs into fresh maps. No test is loaded by the game.
 """
 import hashlib
@@ -23,6 +23,9 @@ def read():
     assert doc['version'] == 2 and doc['extent'] == [4864, 1408]
     assert not any(doc[k] for k in ('actors', 'route', 'rides'))
     assert len(doc['lights']) == 12
+    assert len(doc['inspection_views']) == 5
+    for x, y, w, h in doc['inspection_views']:
+        assert x >= 0 and y >= 0 and x+w <= 4864 and y+h <= 1408
     assert all(len(rows) < 30720 for rows in doc['planes'].values())
     data = zlib.decompress(MAP.with_suffix('.play').read_bytes())
     assert hashlib.sha256(data).hexdigest() == doc['play']['sha256']
@@ -55,6 +58,17 @@ def source():
         assert not ids[276:300, seam-13:seam+13].any()
     for x, y in ((1024, 1010), (2752, 1150), (1108, 963), (1118, 906), (2741, 1150)):
         assert ids[y, x] == ID['memory-mesh']
+    # The west return crosses two structural joints on diagonal contacts.
+    # It must reach the primer, independent of the washer and the hot keel.
+    from scipy.ndimage import label
+    wires, _ = label(ids == ID['memory-mesh'], np.ones((3, 3)))
+    assert wires[232, 1329] == wires[870, 548] != 0
+    assert wires[982, 436] == wires[1185, 628] != 0
+    assert wires[1150, 2740] == wires[1077, 4292] != 0
+    assert len({wires[232, 1329], wires[982, 436], wires[1150, 2740], wires[1010, 1024]}) == 4
+    assert (ids[142:146, 1229] == 0).all()
+    assert (ids[1188, 4741:4808] == ID['drop-glass']).all()
+    assert np.count_nonzero(ids[1210:1350, 2788:2928] == ID['tide-kelp']) == 3
     print('Exact recipe, 16-bit materials, finishes, lights, seams and service leads verified')
 
 
@@ -71,7 +85,7 @@ def valve():
             b = bench.material(frame)
             left = (b[160:231, 163:259] == ID['water']).sum()
             right = (b[186:231, 265:367] == ID['water']).sum()
-            scar = (b[142:146, 198] == ID['scar-tissue']).sum()
+            scar = (b[142:146, 205] == ID['scar-tissue']).sum()
             print(mode, tick, 'scar', scar, 'left', left, 'right', right)
             if tick == 60:
                 assert scar == (4 if mode == 'armed' else 0)
@@ -84,14 +98,15 @@ def measure(b):
         'brackish': (2964, 1254, 78, 100, 'brine tide-kelp'),
         'press-coral': (3179, 1118, 91, 54, 'lumen-coral'),
         'lime': (1123, 218, 52, 13, 'concrete'),
+        'overflow': (4349, 1253, 1, 13, 'sentry-tripped'),
         'pilot': (4733, 1121, 1, 66, 'cullet'),
         'reclaim': (4393, 1243, 114, 41, 'brine cobblestone verdigris-copper'),
         'sockets': (4305, 254, 118, 38, 'water'),
-        'tray': (496, 1325, 163, 59, 'acid soda-ash'),
+        'tray': (510, 1257, 135, 121, 'acid soda-ash'),
         'primer': (530, 873, 38, 38, 'brine'),
         'left': (1187, 160, 96, 71, 'water'),
         'right': (1289, 186, 102, 45, 'water'),
-        'valve': (1222, 142, 1, 4, 'scar-tissue'),
+        'valve': (1229, 142, 1, 4, 'scar-tissue'),
         'wash': (770, 965, 160, 390, 'toxic-sludge water swollen-clay shutter-slat'),
         'sump': (1584, 1168, 200, 222, 'water'),
         'basin': (1576, 970, 212, 182, 'swollen-clay water'),
@@ -126,11 +141,11 @@ def verify(out, name):
         return
     s = stats['end']
     print(json.dumps(s))
-    if name in ('start', 'cut'):
+    if name in ('start', 'cut', 'return', 'divert'):
         assert s['wash']['toxic-sludge'] == 0
         assert s['wash']['swollen-clay'] > 0
         assert s['press']['branchite'] > 0
-        if name == 'start':
+        if name in ('start', 'return'):
             assert s['basin']['swollen-clay'] > 0
             assert s['mould']['sentry-tripped'] > 0
             assert s['mould']['lava'] + s['mould']['lava-crust'] > 0
@@ -141,10 +156,35 @@ def verify(out, name):
             assert s['charge']['thermite-brick'] == 3300
             assert not sum(s['mould'].values())
             assert s['hearth']['sodium'] == 1312 and s['return']['water'] == s['tide']['water'] == 0
-    if name in ('k2', 'sever'):
-        assert (s['valve']['scar-tissue'] > 0) == (name == 'k2')
-        assert (s['left']['water'] > 0) == (name == 'sever')
-        assert (s['right']['water'] > 0) == (name == 'k2')
+    if name in ('return', 'divert'):
+        assert s['brackish']['tide-kelp'] > 3 and s['press-coral']['lumen-coral'] > 28
+        if name == 'return':
+            assert stats['idle']['tide']['tide-kelp'] == 3
+            assert stats['idle']['press-coral']['lumen-coral'] == 1
+            assert stats['wet']['tide']['tide-kelp'] > 3
+            assert s['tide']['tide-kelp'] > 3 and s['glassworks']['sodium'] < 100
+            assert s['pilot']['cullet'] == 1 and s['recovery']['cullet'] == 67
+            assert all(s['reclaim'].values())
+        else:
+            assert s['tide']['tide-kelp'] == 3
+            assert s['glassworks']['drop-glass'] == 68 and s['glassworks']['sodium'] == 1304
+            assert s['recovery']['cullet'] == 0 and not any(s['reclaim'].values())
+    if name == 'sockets':
+        assert stats['hold']['sockets']['water'] == 0
+        assert stats['hold']['still']['water'] == 0
+        assert s['sockets']['water'] > 500
+        assert s['hood']['coal'] > 0 and s['still']['water'] > 500
+    if name in ('pilot', 'service'):
+        assert s['primer']['brine'] == 0 and s['etch']['tar-block'] > 0
+        assert s['tray']['soda-ash'] > 0
+        assert s['tray']['acid'] < stats['charged']['tray']['acid']
+        assert s['vessel']['glazed-lining'] == measure(a & 65535)['vessel']['glazed-lining']
+    if name in ('k2', 'sever', 'service', 'pilot', 'bypass'):
+        intact = name in ('k2', 'service', 'pilot')
+        assert (s['valve']['scar-tissue'] > 0) == intact
+        assert (s['left']['water'] > 0) != intact
+        assert (s['right']['water'] > 0) == intact
+        assert (s['lime']['concrete'] == 0) == intact
     if name == 'grow':
         assert s['case']['dock-moss'] > 3 and s['case']['water'] > 0
         assert s['dry']['water'] == 0
@@ -212,7 +252,7 @@ def run(out, name):
         assert digest(first, 'SALT saved '+edit) == digest(second, 'SALT file') == digest(second, 'SALT saved MachineCopy')
     else:
         actions = json.loads((HERE/'takes.json').read_text('utf8'))[name]
-        session('run', actions, breakable=name not in ('k2', 'sever', 'sockets'))
+        session('run', actions, breakable=name not in ('k2', 'sever', 'sockets', 'service'))
         verify(out/'run', name)
 
 

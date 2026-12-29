@@ -51,7 +51,13 @@ def recast(m):
     # of the charge have clearance from the piers at the start.
     p.rect(150, 1250, 80, 26, TILE).rect(157, 1190, 67, 60, 'ice')
     p.rect(230, 1272, 24, 4, 'hydraulic-lime').rect(253, 1240, 10, 36, TILE)
+    # In Breakable the ice and tilting crust can trap water on *top*
+    # of the melt. Sense both levels. A hot front reaching the wall
+    # between them also trips an irreversible emergency deluge.
+    p.rect(253, 1243, 1, 10, 'float-switch@float-ribs')
+    p.rect(253, 1253, 1, 13, 'sentry-plate')
     p.rect(253, 1266, 1, 6, 'float-switch@float-ribs')
+    conductor(p, [(254, 1243), (254, 1271)])
     # Read both banks. Lava can cap the trench before water reaches the
     # far wall. The near pickup wraps the sill and faces the first lime
     # to set. Its buried wire passes underneath all 23 exposed lime cells.
