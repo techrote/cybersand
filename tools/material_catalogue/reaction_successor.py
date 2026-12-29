@@ -21,6 +21,18 @@ MISSION = "REACTION-STOCK-28"
 PREDECESSOR = "8287268b6e340929f6e9ea5436d61ca5c0335ec4"
 RECORD = "docs/audits/2026-12-28-reaction-source-transition.md"
 SOURCE_COMMIT = "1b86e63cb6f4fe1278e17d024ed3e7fa47301675"
+# Same 329-slot catalogue, with a later World source transition. Both
+# checkpoints are required. Mixing a new header with the old source fails.
+DESTRUCTION_MISSION = "DESTRUCTION-AT-SCALE-29"
+DESTRUCTION_PREDECESSOR = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
+DESTRUCTION_COMMIT = "c52a8c5b285fb2e25c0f47cd4328d9da7e442c51"
+DESTRUCTION_RECORD = "docs/audits/2026-12-29-destruction-source-transition.md"
+DESTRUCTION_CHANGED = {
+    "native/include/cybersand/world.hpp":
+        "23806f0d873d3d14a1c059feb61eff704e0dcadac6c801910a1dddbe24a7f863",
+    "native/src/world.cpp":
+        "907318882968d5cf395a408e89842020b0e7e6d43cc2f138d0afd9842f07462e",
+}
 RETAINED = 318
 ALLOCATED = 329
 NAMES = (
@@ -171,17 +183,34 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     prior = _prior(repository, head, tuple(sorted(targets.items())))
     before = predecessor_hashes()
     record = [MISSION, PREDECESSOR, commit, prior["source_commit"], OLD_PAIR, NEW_PAIR]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (DESTRUCTION_PREDECESSOR, DESTRUCTION_COMMIT))
+            and guard._is_ancestor(repository, commit, DESTRUCTION_PREDECESSOR)
+            and guard._is_ancestor(repository, DESTRUCTION_PREDECESSOR, DESTRUCTION_COMMIT)
+            and guard._is_ancestor(repository, DESTRUCTION_COMMIT, head), "destruction source outside retained ancestry")
+    require(set(DESTRUCTION_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp"}
+            and DESTRUCTION_CHANGED.keys() <= names, "destruction transition requires the World header and source")
+    destruction_record = [DESTRUCTION_MISSION, commit, DESTRUCTION_PREDECESSOR, DESTRUCTION_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
         require(name not in CHANGED or digest != before[name], "named as changed but equal to the predecessor: " + name)
         require(guard.sha(guard._retained_file(repository, commit, name)) == digest, "reviewed source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, DESTRUCTION_PREDECESSOR, name)) == digest,
+                "destruction predecessor mismatch: " + name)
+        expected = DESTRUCTION_CHANGED.get(name, digest)
+        if name in DESTRUCTION_CHANGED:
+            require(expected != digest, "destruction source unchanged: " + name)
+            destruction_record.extend((name, digest, expected))
+        require(guard.sha(guard._retained_file(repository, DESTRUCTION_COMMIT, name)) == expected,
+                "destruction source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == digest, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == expected, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
+    guard._successor_record(repository, DESTRUCTION_RECORD, destruction_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -191,6 +220,9 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "destruction_transition": {"mission": DESTRUCTION_MISSION, "record": DESTRUCTION_RECORD,
+                                       "predecessor_commit": DESTRUCTION_PREDECESSOR, "source_commit": DESTRUCTION_COMMIT,
+                                       "changed_inputs": sorted(DESTRUCTION_CHANGED)},
             "changed_inputs": sorted(CHANGED), "predecessor_commit": PREDECESSOR, "source_commit": commit,
             "input_count": len(names), "record": RECORD, "mission": MISSION, "capability_readers": consumers,
             "disposition": "admitted source; execution evidence is separate", "runtime_execution": False,
