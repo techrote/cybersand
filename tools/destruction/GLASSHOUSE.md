@@ -37,8 +37,12 @@ Close all other game windows. Run **Measure shelter**, **Measure extreme**,
 **Trace shelter**, **Trace extreme**, one at a time. Each opens both builds
 in sequence. Trace runs in reverse order with extra counters. Keep those
 timings separate. Return the entire Runs folder, including falls.csv, raw
-JSON, logs and any non-comparable results. The long-span and cascade checks
-are separate visual controls. No extra routes are required.
+JSON, logs and any non-comparable results.
+
+The long span should drop on the first turn after the cut. In the six-bay
+district the independent neighbours should stay up. Watch cascade captures
+the intentional Extreme failure on both sides of the tower. These visual
+checks are separate from the timing runs.
 
 Before contains merged Destruction at Scale and Busy Worlds. After contains
 the Structures candidate. Only the measurement harness pins the established

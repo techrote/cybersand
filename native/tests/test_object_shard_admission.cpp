@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <deque>
@@ -940,7 +941,50 @@ void authored_redistribution_and_yield() {
     if (released.outcome==Outcome::Accepted) CHECK(c.registry().find(released.shard)->counts().structural==512U);
 }
 
+// Wave commits changed rows in bulk, bypassing individual cell edits. A
+// legacy canvas still needs the new load, even when every solid is unchanged.
+void falling_water_refreshes_load_without_rereading_the_awake_chunk() {
+    WorldConfig wc; wc.wave_flow.enabled=true; wc.wave_flow.substeps=2;
+    World world(wc);
+    world.reserve_region({-32,-32,192,160});
+    world.reserve_temperature_region({-32,-32,192,160});
+    world.set_simulation_region(RectI64{0,0,128,96});
+    world.configure_transient_obstacles({0,0,128,96},true);
+    (void)world.tick();
+    for (int x : {31,40}) for (int y=40; y<96; ++y) world.set(x,y,Material::Wall);
+    for (int x=32; x<40; ++x) {
+        for (int y=88; y<96; ++y) world.set(x,y,Material::SteelPlate);
+        for (int y=48; y<52; ++y) world.set(x,y,Material::Water);
+    }
+    Coordinator c(world,config());
+    c.set_strength(true);
+    const auto dry=c.strain().route(32,88);
+    CHECK(dry.complete);
+    const auto initial_visits=c.strain().block_visits();
+    const auto initial_graphs=c.strain().graph_builds();
+    std::uint64_t awake=0;
+    // Stop on a publication turn, three turns after the last sample.
+    for (unsigned turn=0; turn<126; ++turn) {
+        CHECK(c.begin_owner_world_tick().outcome==Outcome::Accepted);
+        (void)world.tick();
+        CHECK(c.after_owner_world_tick().outcome==Outcome::Accepted);
+        if (world.completed_tick_index()%Coordinator::kStrainEvery==0)
+            world.awake_blocks([&](auto x,auto y) { if (x>=0 && x<128 && y>=0 && y<96) ++awake; });
+        c.strain_tick();
+    }
+    (void)c.strain_at(32,88); // Join any remaining helper work.
+    std::array<Material,64> cells{};
+    const auto weight=world.strain_block(32,80,cells);
+    const auto wet=c.strain().route(32,88);
+    CHECK(weight>4.F && wet.complete);
+    CHECK(std::abs(wet.load-dry.load-weight)<0.01F);
+    CHECK(c.strain().graph_builds()==initial_graphs);
+    const auto reads=c.strain().block_visits()-initial_visits;
+    CHECK(reads>0 && reads<awake);
+}
+
 int main() {
+    falling_water_refreshes_load_without_rereading_the_awake_chunk();
     authored_redistribution_and_yield();
     authored_structure_and_physical_impact();
     large_release_is_one_exact_carrier();

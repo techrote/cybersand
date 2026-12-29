@@ -176,7 +176,7 @@ published body samples.
 
 The integrated Vulkan run on 29 December 2026 at `37ea90698e` used
 Windows Godot 4.7 stable, Forward+, balanced lighting, Auto workers and
-a TITAN RTX at 1600 × 900. All 232 checks passed with `--proof=all`
+a TITAN RTX at 1600 Ã— 900. All 232 checks passed with `--proof=all`
 and DLL SHA-256
 `9cfa34e56bdf7006bccf84d5ab30b9df758dbbe0dcf398bd32af243f3835b099`.
 The surviving tie carried 8,405.02 concrete-cell equivalents. The slab

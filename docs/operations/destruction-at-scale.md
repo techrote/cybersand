@@ -2,13 +2,92 @@
 title: Destruction at Scale
 document-kind: guide
 status: Current
-scope: Windows Vulkan comparisons for PRs 1083 and 1084, December 2026. TITAN RTX and GTX 1650 SUPER measurements, capture recipe and limits
+scope: Windows Vulkan comparisons for PRs 1083, 1084 and 1088, December 2026. TITAN RTX and GTX 1650 SUPER measurements, capture recipe and limits
 canonical-for: [destruction-scale-evaluator, adjacent-bay-evidence, acidfall-scale-comparison]
 last-reviewed: 2026-12-29
 related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-theatre.md, ../architecture/objectshard-under-collapse.md]
 ---
 
 # Destruction at Scale
+
+## Structures & Mechanics · Windows Vulkan on 29 December 2026
+
+[Glasshouse](breakable-worlds.md#how-do-i-repeat-the-glasshouse-matched-drop)
+uses a separate [two-build package](../../tools/destruction/GLASSHOUSE.md).
+Run `python tools/destruction/package.py OUT C:/Godot47 --structures`
+on the published checkout. For the local comparison, add
+`--revision 37ea90698e --dll PATH_TO_MATCHING_DLL`.
+Runs contain the source and runtime binding, raw turns, releases, events,
+summaries and comparison verdicts. The harness allows 360 seconds per
+timed scene. Photographs and the extra ledger are separate runs.
+
+The paired Main run used Godot 4.7 stable, Windows x64, TITAN RTX, Vulkan
+Forward+, 1920 × 1080, balanced, lighting on, workers Auto (6), the existing
+comparison transport and capture SHA-256
+`17c9ff66315a92906e732f15ed88746485b0434dd153277f20bf5454fa538282`.
+Before is merged #1084 at `99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b`,
+native `2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447`.
+After is `37ea90698e8b8d67f5fb750535c45a82f35f99e2`, local LLVM-MinGW
+native `9cfa34e56bdf7006bccf84d5ab30b9df758dbbe0dcf398bd32af243f3835b099`.
+Both use Rapier
+`8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+The A/B ZIP SHA-256 is
+`70c4048630fb8b1e9e4decf2c9073e2ecb0eddd7a9035c5e805868d59f4c74bc`.
+Later Lab source selection and packaging edits are outside this measurement.
+
+| Main, ordinary measurement | Frame p95 / p99 ms | Worst second turns/s @ first turn | Slowest 30 mean ms/turn @ first turn | Completion to draw p95 ms |
+| --- | --- | --- | --- | --- |
+| Shelter XL | 42.81 / 57.04 → 40.74 / 54.08 | 21.15 @ 206 → 22.73 @ 201 | 46.13 @ 202 → 43.04 @ 202 | 32.36 → 30.64 |
+| Extreme | 19.22 / 22.03 → 19.27 / 22.56 | 57.01 @ 306 → 57.72 @ 308 | 18.00 @ 320 → 17.68 @ 339 | 14.22 → 14.24 |
+
+Run order was Before then After. The instrumented reverse order also
+matched destruction, but Shelter p95/p99 was 39.63/49.39 → 40.66/55.55 ms
+and its worst second was 21.82 → 20.58 turns/s. Extreme recorded
+18.87/21.44 → 19.50/21.62 ms and 58.44 → 58.70 turns/s. These single
+pairs show variability. They do not establish a repeatable frame-rate gain.
+
+### What did locality save?
+
+The initial baseline showed a lot of repeated occupancy work. An unchanged
+comparison has no new wake. Cover differences and sweep samples count
+reasons for work and may revisit a block. They cannot be added up to
+obtain unique awake cells. In both matched traces the following totals
+were identical across builds.
+
+| Scene | Cells visited in discovery | Unchanged mask comparisons | Cover / sweep / contact | Terrain / batch geometry rebuilds | Releases / peak bodies |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shelter | 4,586,890 | 71,806,049 | 2,296,882 / 145,464 / 0 | 2,408 / 0 | 61 / 61 |
+| Extreme | 254,549 | 12,516,604 | 1,305,544 / 40,719 / 3,166 | 3,406 / 42 | 62 / 47 |
+
+The [input filter](../architecture/objectshard-under-collapse.md#which-changes-require-fresh-strain-input)
+reduced actual Shelter strength block reads from 2,332,269 to 454,308
+(80.5%). The merged library lacks that counter. The reference here is a
+separate diagnostic replay of `05ad706070` with both `journal.take_load`
+guards on `strain_.touch` in `answer_strain` made unconditional. Its
+Windows DLL was `d62a315a7b5da3de57fddf0e4be8b97f832cb7be3507611f4c12dd4a4954362b`.
+Both performed 41 graph builds, matched every census and release, and left
+313,969 loose cells including a 60,901-cell hero. The first ordinary
+fracture and release arrived on turn 10. The final Breakable count was
+455 in both. Before the bulk Water fix, `a50b26affe` and `05ad706070`
+diverged at turn 38 and ended with 63 bodies. Those timings are excluded.
+The Wave merge now marks the affected load rectangle after a transition.
+Water mass, transport and corrosion rules are unchanged.
+
+Shelter remained expensive. In the paired traces, occupancy took
+1,674 → 1,657 ms including 1,312 → 1,294 ms of relocation. Wave columns
+took 1,765 → 1,765 ms. Discovery took 298 → 331 ms. Extreme used
+790 → 814 ms of occupancy including 561 → 578 ms of relocation.
+These are cumulative, overlapping scopes. Extreme runs the Theatre's
+intentional cascade and uses zero ordinary strain block reads. Both runs
+released L1 at 157, the bridge at 170, the crown and upper right at 187,
+R3 through R1 at 197 and both bottom floors at 242. Each comparison
+matched every event, release and census over 280 or 480 turns.
+
+The long-span control released all 10,976 cells on the first turn and
+moved on turn 5. In the six-bay district the first fracture released
+6,840 cells on turn 9 with motion on turn 14. No independent neighbour
+was lost. These are the established interventions at turn 61, with the
+ordinary lighting and no authored seams required.
 
 ## Busy Worlds · How do I compare the builds?
 

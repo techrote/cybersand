@@ -119,7 +119,8 @@ def main():
         launch("1 Open Glasshouse", "-Side After -Case glasshouse")
         launch("2 Open Workbench", "-Side After -Case workbench")
         launch("3 Check long span", "-Side After -Case span")
-        launch("4 Check cascade", "-Side After -Case district")
+        launch("4 Check six bays", "-Side After -Case district")
+        launch("5 Watch cascade", "-Side After -Case extreme -Pictures")
         for label, switch in (("Measure", ""), ("Trace", " -Reverse -Ledger")):
             for case in ("shelter", "extreme"):
                 launch(label + " " + case, "-Side Both -Case " + case + switch)
