@@ -5,7 +5,7 @@ class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
-const END := {"spillway":360,"wide":620,"acid":620,"water":620,"dry":360,"dense":620,"shutter":160,"theatre":480,"extreme":480,"shelter":280}
+const END := {"flood":360,"spillway":360,"wide":620,"acid":620,"water":620,"dry":360,"dense":620,"shutter":160,"theatre":480,"extreme":480,"shelter":280}
 var kind := OS.get_environment("CASCADE")
 var out := OS.get_environment("CASCADE_OUT")
 var photos := OS.get_environment("PHOTOS") == "1"
@@ -37,27 +37,43 @@ var shots := []
 var known := {}
 
 const WET_SIZE := Vector2i(1536,768)
+# Two opposing copies of the spillway share the downstream pool. The
+# additional depth is all water, with the original gate and two props.
+const FLOOD_SIZE := Vector2i(3072,896)
+var wet_size: Vector2i
 const Generated = preload("res://scripts/workbench_generated_map.gd")
 
 # Ordinary editable baseline. The gate and both props are severed in a single
 # paused operation. The crest separates two initially level stretches of water.
-static func reservoir() -> Dictionary:
+func reservoir() -> Dictionary:
 	var cells := PackedByteArray()
-	cells.resize(WET_SIZE.x*WET_SIZE.y*3)
+	cells.resize(wet_size.x*wet_size.y*3)
+	var extra := wet_size.y-WET_SIZE.y
+	var flood := kind == "flood"
 	for box: Array in [
 		[0,736,1536,32,40],[0,0,16,736,40],[1520,0,16,736,40],
 		[16,120,558,616,3],[582,560,938,176,3],
 		[574,88,8,648,58],[1040,548,18,188,58],
 		[680,414,6,322,58],[926,414,6,322,58],[680,394,252,20,62]]:
-		for y: int in range(box[1],box[1]+box[3]):
+		if flood and box[0] == 1520: continue
+		if flood and box[0] == 582: box[2] += 16
+		var y0: int = box[1]+(extra if box[1] == 736 else 0)
+		var rows: int = box[3]+(extra if box[1]+box[3] == 736 else 0)
+		for y: int in range(y0,y0+rows):
 			for x: int in range(box[0],box[0]+box[2]):
-				cells[(y*WET_SIZE.x+x)*3] = box[4]
+				cells[(y*wet_size.x+x)*3] = box[4]
+				if flood: cells[(y*wet_size.x+wet_size.x-1-x)*3] = box[4]
 	var lamp := CyberLightFixtures.fresh("spot",Vector2(856,230))
 	lamp.reach = 510.0
-	return {"id":"spillway","title":"Spillway","about":"Reservoir, gate, supported slab and downstream pool.",
-		"extent":[WET_SIZE.x,WET_SIZE.y],"view":[0,0,WET_SIZE.x,WET_SIZE.y],"actors":[],"route":[],
+	var lights := [lamp]
+	if flood:
+		var second := CyberLightFixtures.fresh("spot",Vector2(wet_size.x-856,230))
+		second.reach = lamp.reach
+		lights.append(second)
+	return {"id":kind,"title":"Flood" if flood else "Spillway","about":"Reservoir, gate, supported slab and downstream pool.",
+		"extent":[wet_size.x,wet_size.y],"view":[0,0,WET_SIZE.x,WET_SIZE.y],"actors":[],"route":[],
 		"parallax":0.0,"fog":0.0,"atmosphere":[],"planes":{"scripted":[],"effects":[],"background":[]},
-		"lights":[lamp],"baseline":{"schema":2,"extent":WET_SIZE,"cells":cells,"sha256":Generated.digest(cells)}}
+		"lights":lights,"baseline":{"schema":2,"extent":wet_size,"cells":cells,"sha256":Generated.digest(cells)}}
 
 var surge := {"gate":-1,"crest":-1,"pool":-1,"slab":-1}
 func see_surge(n: int) -> void:
@@ -71,10 +87,11 @@ func see_surge(n: int) -> void:
 # The grid alone loses sight of airborne spray. Both observations are
 # taken at a settled owner boundary outside the measured interval.
 func water_balance() -> Dictionary:
-	var grid: Dictionary = ctl.material._world.water_experiment_observation(Vector2i.ZERO,WET_SIZE)
+	var grid: Dictionary = ctl.material._world.water_experiment_observation(Vector2i.ZERO,wet_size)
 	var status: Dictionary = ctl.material._world.get_wave_flow_status()
 	var spray: Dictionary = status.get("spill",{})
 	grid.total = int(status.water_quantity)
+	grid.vented = int(ctl.material._world.object_shard_metrics().get("vented_cells",-1))
 	grid.airborne = int(spray.get("in_flight_units",0))
 	grid.parcels = int(spray.get("parcels_live",0))
 	return grid
@@ -116,7 +133,9 @@ func prepare() -> bool:
 		wb.theatre.directing = false
 	else:
 		var row: Dictionary
-		if kind == "spillway": row = reservoir()
+		if kind in ["spillway","flood"]:
+			wet_size = FLOOD_SIZE if kind == "flood" else WET_SIZE
+			row = reservoir()
 		elif kind in ["water","dry"]:
 			var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/exemplar_maps/acidfall.json"))
 			if kind == "dry": spec.fills = []
@@ -139,7 +158,7 @@ func prepare() -> bool:
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
 	if kind == "shutter": wb._set_view(Vector2(1640,556),Vector2i(450,100))
-	elif kind == "spillway": wb._set_view(Vector2.ZERO,WET_SIZE)
+	elif kind in ["spillway","flood"]: wb._set_view(Vector2.ZERO,WET_SIZE)
 	elif kind == "shelter": wb._set_view(Vector2(2749,901),Vector2i(1024,576))
 	elif kind == "wide" or is_show: wb._set_view(Vector2.ZERO,host.world_extent)
 	else: wb._set_view(Vector2(2600,445),Vector2i(1460,882))
@@ -160,7 +179,7 @@ func on_turn() -> void:
 		push_error("Missing or duplicate completion at %d" % n)
 		quit(11)
 		return
-	if kind == "spillway": see_surge(n)
+	if kind in ["spillway","flood"]: see_surge(n)
 	# Do not submit a further interval while the final picture is pending.
 	if n == int(END[kind]): host.paused = true
 	var count := 0
@@ -188,8 +207,8 @@ func on_turn() -> void:
 		if "turn_trace" in ctl: stages.append([n,ctl.turn_trace])
 
 		var first := 500 if kind in ["acid","wide","dense","water"] else 1
-		if n == first or n == END[kind] or (kind == "spillway" and n in [40,100,180,260]) or (kind == "shelter" and n in range(82,102)) \
-				or (kind == "extreme" and n in [215,241,412,463]):
+		if n == first or n == END[kind] or (kind in ["spillway","flood"] and n in [40,100,180,260]) or (kind == "shelter" and n in range(82,102)) \
+				or (kind == "extreme" and n in [215,241,283,363,412,463]):
 			native_samples.append([n,ctl.material._world.object_shard_metrics()])
 
 func on_picture() -> void:
@@ -261,14 +280,19 @@ func run() -> void:
 	for count: int in CyberLightFixtures.share(relief._placed_lights()): lamp_rows += count
 	ctl.turn_finished.connect(on_turn)
 	RenderingServer.frame_post_draw.connect(on_picture)
-	if kind == "spillway":
+	if kind in ["spillway","flood"]:
 		data.initial_water = water_balance()
 	start = Time.get_ticks_usec()
-	if kind == "spillway":
+	if kind in ["spillway","flood"]:
 		var cuts: Array[Vector2i] = []
-		for box: Rect2i in [Rect2i(574,88,8,512),Rect2i(680,426,6,310),Rect2i(926,426,6,310)]:
+		# Keep the camera and cut depth fixed in the deeper variant.
+		# The submerged ends of the supports remain on the new floor.
+		var post_height := 310
+		for box: Rect2i in [Rect2i(574,88,8,512),Rect2i(680,426,6,post_height),Rect2i(926,426,6,post_height)]:
 			for y: int in range(box.position.y,box.end.y):
-				for x: int in range(box.position.x,box.end.x): cuts.append(Vector2i(x,y))
+				for x: int in range(box.position.x,box.end.x):
+					cuts.append(Vector2i(x,y))
+					if kind == "flood": cuts.append(Vector2i(wet_size.x-1-x,y))
 		data.removed = ctl.sever(cuts).get("removed_cells",0)
 		if data.removed != cuts.size():
 			print("Failed gate cut ",data.removed)
@@ -290,7 +314,7 @@ func run() -> void:
 	if is_show: wb.theatre.play()
 	else: wb.toggle_pause()
 	shots = [1,5,30,90,145] if kind == "shutter" else ([60,160,260,330] if is_show or kind == "dry" else [360,500,555,615])
-	if kind == "spillway": shots = [1,35,90,175,260,355]
+	if kind in ["spillway","flood"]: shots = [1,35,90,175,260,355]
 	if kind == "shelter": shots = [82,88,91,98,130,230]
 	if kind == "extreme": shots = [210,232,241,242,248,270,427,463]
 	while ctl.completed_intervals < int(END[kind]):
@@ -310,7 +334,7 @@ func run() -> void:
 	if not ctl.settle_for_pause():
 		quit(9)
 		return
-	if kind == "spillway":
+	if kind in ["spillway","flood"]:
 		data.final_water = water_balance()
 		data.surge = surge
 		print("SURGE ",surge," ",data.initial_water," ",data.final_water)
@@ -326,10 +350,11 @@ func run() -> void:
 		data.windows = {}
 		if kind in ["water","acid","wide","dense"]:
 			data.windows.whole = summarize(0,int(END[kind]))
-		elif kind == "spillway":
+		elif kind in ["spillway","flood"]:
 			data.windows.impact = summarize(68,145)
 		elif kind == "extreme":
 			data.windows.before_release = summarize(216,241)
+			data.windows.late = summarize(284,363)
 			data.windows.pile = summarize(413,463)
 		elif kind == "shelter":
 			data.windows.release = summarize(82,101)
@@ -396,7 +421,7 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 	material_lag.sort()
 	var release_turns := {}
 	for event: Array in releases: release_turns[event[0]] = true
-	var key_turn := int({"shelter":88,"extreme":242,"spillway":80}.get(kind,-1))
+	var key_turn := int({"shelter":88,"extreme":242,"spillway":80,"flood":80}.get(kind,-1))
 	var key_frame := -1.0
 	var key_latency := -1.0
 	var release_at := -1
@@ -432,6 +457,8 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 			slow = t[i+30][1]-t[i][1]
 			where = t[i][0]
 	return {"first":t[0][0],"last":t[-1][0],"frames":intervals.size(),
+		"draws_per_second":intervals.size()*1000000.0/(f[-1][1]-f[0][1]),
+		"completed_per_second":(t[-1][0]-t[0][0])*1000000.0/(t[-1][1]-t[0][1]),
 		"ms_per_turn":(t[-1][1]-t[0][1])/1000.0/(t[-1][0]-t[0][0]),
 		"p95":intervals[ceili(intervals.size()*0.95)-1],"p99":intervals[ceili(intervals.size()*0.99)-1],
 		"worst_second_from":worst_at,"worst_second_tps":worst if is_finite(worst) else null,

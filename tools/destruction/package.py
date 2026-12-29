@@ -10,6 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "d27811353e2aeb5f4c91e14baecaa2c5e9ce5152"
+BUSY = "98c070a980d5950445de7af10e5ea04156b5b797"
 ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
 DLL = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
@@ -85,6 +86,7 @@ def main():
                       ("START HERE.md", "tools/destruction/README.md")]:
         (out / dest).write_bytes(git("show", rev + ":" + src))
     binding = dict(Original=game(out / "Original", ORIGINAL),
+                   Busy=game(out / "Busy", BUSY),
                    Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
                    engine=PLAYER, console=CONSOLE, capture=sha(out / "capture.gd"), bays=sha(out / "bays.gd"))
     if binding["Before"]["native"] == binding["After"]["native"]:
@@ -111,6 +113,9 @@ def main():
             launch(f"{i} {name.title()} - {side}", f"-Play -Case {name} -Side {side}")
     launch("Measure both", "-Side Both -Case scale")
     launch("Reverse order", "-Side Both -Case scale -Reverse")
+    launch("Busy vs candidate", "-Side Both -Case scale -AgainstBusy")
+    launch("Busy reverse", "-Side Both -Case scale -AgainstBusy -Reverse")
+    launch("Flood", "-Side Both -Case flood")
     launch("Photograph both", "-Side Both -Case scale -Pictures")
     launch("Trace both", "-Side Both -Case scale -Ledger")
     launch("Compare district", "-Side Both -Case district")

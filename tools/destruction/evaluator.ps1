@@ -1,10 +1,10 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("Original","Before","After","Both")] [string]$Side = "Both",
-    [ValidateSet("spillway","wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","district","shelter","scale","all")] [string]$Case = "scale",
+    [ValidateSet("Original","Busy","Before","After","Both")] [string]$Side = "Both",
+    [ValidateSet("spillway","flood","wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","district","shelter","scale","all")] [string]$Case = "scale",
     [ValidateSet("performance","balanced","high")] [string]$Quality = "balanced",
     [ValidateSet(0,1,2,4,6)] [int]$Workers = 0,
-    [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger, [switch]$CompactSpans
+    [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger, [switch]$CompactSpans, [switch]$AgainstBusy
 )
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
@@ -18,8 +18,10 @@ $env:PHOTOS = [int]$Pictures.IsPresent
 $env:LEDGER = [int]$Ledger.IsPresent
 $env:CASCADE_WORKERS = "$Workers"
 if ($Pictures -and $Ledger) { throw "Take pictures and timing traces separately" }
-$cases = if ($Case -eq "scale") { "shelter","extreme","acid","water","spillway","shutter" } elseif ($Case -eq "all") { "spillway","shutter","dry","water","wide","acid","dense","theatre","extreme","shelter","bay","span","district" } else { $Case }
-$sides = if ($Side -eq "Both") { "Before","After" } else { $Side }
+$cases = if ($Case -eq "scale") { "shelter","extreme","acid","water","spillway","flood","shutter" } elseif ($Case -eq "all") { "spillway","flood","shutter","dry","water","wide","acid","dense","theatre","extreme","shelter","bay","span","district" } else { $Case }
+if ($AgainstBusy -and $Side -ne "Both") { throw "-AgainstBusy requires -Side Both" }
+$reference = if ($AgainstBusy) { "Busy" } else { "Before" }
+$sides = if ($Side -eq "Both") { $reference,"After" } else { $Side }
 if ($Reverse -and $Side -eq "Both") { [array]::Reverse($sides) }
 $starts = @{}
 $falls = @{}
@@ -43,10 +45,14 @@ function Get-FallWitness($row) {
     } | ForEach-Object { $_.tick })
     $valid = $true
     if ($row.case -eq "extreme") { $valid = ($floors.Count -eq 1 -and $floors[0] -eq 242) }
-    if ($row.case -eq "spillway") {
+    if ($row.case -in "spillway","flood") {
         $valid = $row.initial_water.total -gt 0 -and $row.initial_water.total -eq $row.final_water.total -and
             $row.final_water.water_integer + $row.final_water.airborne -eq $row.final_water.total -and
             $row.surge.gate -gt 0 -and $row.surge.slab -gt 0 -and $row.surge.crest -gt 0 -and $row.surge.pool -gt 0
+    }
+    if ($row.case -eq "flood") {
+        $valid = $valid -and $row.removed -eq 15632 -and $row.initial_water.total -eq 354984480 -and
+            $row.final_water.airborne -gt 0 -and $row.final_water.vented -eq 0 -and $row.releases.Count -eq 2
     }
     return @{
         turns = @($row.turns | ForEach-Object { $_[0,2,3,4,5,6,7] -join "," })

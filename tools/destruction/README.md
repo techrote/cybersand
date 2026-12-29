@@ -1,14 +1,14 @@
 # Busy Worlds · Windows Vulkan
 
-Extract the complete folder on a local drive. The engine, Windows GEN helper and three projects travel together. The launchers check their runtime hashes against binding.json. No Python or Godot installation is needed to run them. Run one launcher at a time so they have the GPU to themselves. Profiles and captures are written beside the launchers. This is a development evaluator. Save experiments as new starts.
+Extract the complete folder on a local drive. The engine, Windows GEN helper and four projects travel together. The launchers check their runtime hashes against binding.json. No Python or Godot installation is needed to run them. Run one launcher at a time so they have the GPU to themselves. Profiles and captures are written beside the launchers. This is a development evaluator. Save experiments as new starts.
 
-**Before** is PR #1083 Pass II at `d27811353e2aeb5f4c91e14baecaa2c5e9ce5152`. **After** is Busy Worlds. For the original #1082 merge use `-Side Original`. See `binding.json` for exact commits and SHA-256 digests. Both runs the first two in order. **Reverse order** repeats with After first.
+**Before** is PR #1083 Pass II at `d27811353e2aeb5f4c91e14baecaa2c5e9ce5152`. **After** is the current candidate. **Busy vs candidate** and **Busy reverse** substitute the earlier draft at `98c070a980d5950445de7af10e5ea04156b5b797` for Before (`-AgainstBusy`). For the original #1082 merge use `-Side Original`. See `binding.json` for exact commits and SHA-256 digests. Both runs the first two in order. **Reverse order** repeats with After first.
 
 * **1 Acid** opens The Last City 5. Wait for **Breakable · live**, then press P. The starting camera is the map's ordinary camera. Zoom out to find the domes or use the automatic comparison below.
 * **2 Shutter** opens Tower XL. Blast the orange hanger at 1804,573 with radius 4 and press P.
 * **3 Theatre** and **4 Extreme** open Twist. Press Space. The intact annex can survive the tower.
 * **5 Shelter** opens Shelter XL. Blast the header at 3285,1196 with radius 12 and press P.
-* **Compare district** cuts the left support of a common deck in both builds and saves pictures. **Measure both** records Shelter, Extreme, acid, water, spillway and shutter. **Photograph both** saves PNG sequences separately because taking a picture can stall the graphics card.
+* **Compare district** cuts the left support of a common deck in both builds and saves pictures. **Measure both** records Shelter, Extreme, acid, water, spillway, flood and shutter. **Photograph both** saves PNG sequences separately because taking a picture can stall the graphics card.
 
 For DevRig or Main run `"Measure both.cmd"` from Command Prompt. From PowerShell one focused example is
 
@@ -28,6 +28,7 @@ Use `-Quality balanced` (default), `performance` or `high` for both builds. The 
 | shutter | Release the hanger with the radius-4 blast. Measure through 160. |
 | theatre, extreme | Twist, fall 0, fixed whole-tower view, 48 slots, through 480. |
 | spillway | Editable 1536 × 768 reservoir, gate and two supports removed together. Record water including airborne parcels before the cut and after 360 turns. |
+| flood | Two opposing spillways share a downstream pool in 3072 × 896. Stay on the original 1536 × 768 lit camera. Cut both gates and four supports together. Check both slabs, crest, pressure-driven spray and all 354,984,480 units including airborne water. |
 | district | Six rooms on the shared deck at 1792 × 512. Cut the first support after turn 61. Check the five independent lit rooms for 90 turns. |
 | bay, span | Lit 768 × 512 probe at 1600 × 900. Left support or all three, ten cells deep. These always capture pictures and a structural report. |
 
