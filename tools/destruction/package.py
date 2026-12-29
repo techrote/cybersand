@@ -9,7 +9,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
+BASE = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
+ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
 DLL = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
@@ -83,7 +84,8 @@ def main():
                       ("evaluator.ps1", "tools/destruction/evaluator.ps1"),
                       ("START HERE.md", "tools/destruction/README.md")]:
         (out / dest).write_bytes(git("show", rev + ":" + src))
-    binding = dict(Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
+    binding = dict(Original=game(out / "Original", ORIGINAL),
+                   Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
                    engine=PLAYER, console=CONSOLE, capture=sha(out / "capture.gd"), bays=sha(out / "bays.gd"))
     if binding["Before"]["native"] == binding["After"]["native"]:
         raise ValueError("Candidate native DLL required. Supply the source-matched build with --dll")
@@ -104,11 +106,13 @@ def main():
                '\nif errorlevel 1 (pause & exit /b 1)\n')
         (out / (title + ".cmd")).write_bytes(cmd.replace("\n", "\r\n").encode("ascii"))
 
-    for i, name in enumerate(("acid", "shutter", "theatre", "extreme"), 1):
+    for i, name in enumerate(("acid", "shutter", "theatre", "extreme", "shelter"), 1):
         for side in ("Before", "After"):
             launch(f"{i} {name.title()} - {side}", f"-Play -Case {name} -Side {side}")
-    launch("Measure both", "-Side Both -Case all")
-    launch("Photograph both", "-Side Both -Case all -Pictures")
+    launch("Measure both", "-Side Both -Case scale")
+    launch("Reverse order", "-Side Both -Case scale -Reverse")
+    launch("Photograph both", "-Side Both -Case scale -Pictures")
+    launch("Trace both", "-Side Both -Case scale -Ledger")
     launch("Compare bays", "-Side Both -Case bay")
     print(json.dumps(binding, indent=2))
 

@@ -1,9 +1,10 @@
 [CmdletBinding()]
 param(
-    [ValidateSet("Before","After","Both")] [string]$Side = "Both",
-    [ValidateSet("wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","all")] [string]$Case = "all",
+    [ValidateSet("Original","Before","After","Both")] [string]$Side = "Both",
+    [ValidateSet("wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","shelter","scale","all")] [string]$Case = "scale",
     [ValidateSet("performance","balanced","high")] [string]$Quality = "balanced",
-    [switch]$Play, [switch]$Pictures, [switch]$Ledger
+    [ValidateSet(0,1,2,4,6)] [int]$Workers = 0,
+    [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger
 )
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
@@ -15,8 +16,11 @@ Get-ChildItem Env:CYBERSAND_* | ForEach-Object { Remove-Item -LiteralPath ("Env:
 $env:CYBERSAND_MATERIAL_PUBLICATION = "blit"
 $env:PHOTOS = [int]$Pictures.IsPresent
 $env:LEDGER = [int]$Ledger.IsPresent
-$cases = if ($Case -eq "all") { "shutter","dry","water","wide","acid","dense","theatre","extreme","bay","span" } else { $Case }
+$env:CASCADE_WORKERS = "$Workers"
+if ($Pictures -and $Ledger) { throw "Take pictures and timing traces separately" }
+$cases = if ($Case -eq "scale") { "acid","extreme","shelter","shutter" } elseif ($Case -eq "all") { "shutter","dry","water","wide","acid","dense","theatre","extreme","shelter","bay","span" } else { $Case }
 $sides = if ($Side -eq "Both") { "Before","After" } else { $Side }
+if ($Reverse -and $Side -eq "Both") { [array]::Reverse($sides) }
 $starts = @{}
 $base = "$PSScriptRoot\Runs\$(Get-Date -Format yyyyMMdd-HHmmss)-$PID"
 $game = @("--desk","--pilot-by-instance","--lighting","--picture=$Quality")
@@ -42,10 +46,11 @@ foreach ($name in $cases) {
         $env:TEMP = (New-Item -ItemType Directory -Force "$profile\Temp").FullName
         $env:TMP = $env:TEMP
         if ($Play) {
-            if ($Side -eq "Both" -or $name -notin "acid","shutter","theatre","extreme") { throw "Choose one side and a playable map" }
+            if ($Side -eq "Both" -or $name -notin "acid","shutter","theatre","extreme","shelter") { throw "Choose one side and a playable map" }
             # The desktop launcher recognizes a map shortcut only as its first argument.
             $launch = switch ($name) {
                 "acid" { "--map=acidfall","--breakable" }
+                "shelter" { "--map=bunker-xl","--breakable" }
                 "shutter" { "--map=shutter","--breakable" }
                 "theatre" { "--workbench","--collapse-theatre","--theatre-water=wave","--theatre-show=west","--theatre-tier=show" }
                 "extreme" { "--workbench","--collapse-theatre","--theatre-water=wave","--theatre-show=west","--theatre-tier=extreme" }
@@ -62,7 +67,7 @@ foreach ($name in $cases) {
             $script = "$PSScriptRoot\bays.gd"
             $extra += "--capture=$env:CASCADE_OUT"
             if ($name -eq "span") { $extra += "--span" }
-            if ($edition -eq "Before") { $extra += "--baseline" }
+            if ($edition -eq "Original") { $extra += "--baseline" }
         }
         Write-Host "$edition  $name  $Quality  $($record.commit)"
         try {
@@ -83,7 +88,8 @@ foreach ($name in $cases) {
                 throw "Source or camera changed. See $json"
             }
             $key = @($row.adapter,$row.driver,$row.godot,$row.resolution,$row.camera,$row.view,$row.wave,$row.quality,
-                $row.lamps,$row.lit,$row.slots,$row.workers,$row.actor,$row.publication,$row.removed) -join "|"
+                $row.lamps,$row.lit,$row.slots,$row.workers,$row.worker_request,$row.actor,$row.publication,$row.removed) -join "|"
+            if ($Workers -and $row.worker_request -ne $Workers) { throw "Requested pool unavailable in $name. See $json" }
             if ($starts.ContainsKey($name) -and $starts[$name] -ne $key) { throw "Incompatible starts for $name" }
             $starts[$name] = $key
             if (!$Pictures -and !$row.summary.frames) { throw "Missing timing window in $json" }
@@ -92,6 +98,7 @@ foreach ($name in $cases) {
                 throw "Unexpected bay fixture runtime or intervention. See $json"
             }
             $key = @($row.camera,$row.view,$row.quality,$row.start,$row.span) -join "|"
+            if ($Workers -and $row.worker_request -ne $Workers) { throw "Requested pool unavailable in $name. See $json" }
             if ($starts.ContainsKey($name) -and $starts[$name] -ne $key) { throw "Incompatible starts for $name" }
             $starts[$name] = $key
         }
@@ -99,6 +106,10 @@ foreach ($name in $cases) {
             if ($name -ne "wide" -and (!$row.lit -or !$row.final_lit)) { throw "Lighting absent. See $log" }
             $row.summary | Select-Object @{n="build";e={$edition}},@{n="scene";e={$name}},* |
                 Export-Csv -NoTypeInformation -Append -LiteralPath "$base\summary.csv"
+            foreach ($window in $row.windows.PSObject.Properties) {
+                $window.Value | Select-Object @{n="build";e={$edition}},@{n="scene";e={$name}},@{n="window";e={$window.Name}},* |
+                    Export-Csv -NoTypeInformation -Append -LiteralPath "$base\windows.csv"
+            }
             Write-Host ("{0:N1} ms/turn   {1:N1} / {2:N1} ms p95/p99   {3:N1} turns/s worst second" -f $row.summary.ms_per_turn,$row.summary.p95,$row.summary.p99,$row.summary.worst_second_tps)
         }
     }

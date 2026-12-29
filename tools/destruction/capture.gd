@@ -58,6 +58,10 @@ func prepare() -> bool:
 	current_scene = host
 	if not await ready_when(installed): return false
 	wb = host.shared_workbench
+	var requested := OS.get_environment("CASCADE_WORKERS").to_int()
+	if requested in [1,2,4,6]:
+		host.workbench_water_options["workbench_worker_threads"] = requested
+		host.microscenario_liquid_setup["workbench_worker_threads"] = requested
 	is_show = kind in ["theatre","extreme"]
 	if is_show:
 		wb.theatre.water = "wave"
@@ -102,6 +106,7 @@ func prepare() -> bool:
 
 func on_turn() -> void:
 	var n: int = ctl.completed_intervals
+	if n > int(END[kind]): return
 	var count := 0
 	var moving := 0
 	var cells := 0
@@ -167,7 +172,8 @@ func run() -> void:
 		"godot":Engine.get_version_info().hash,"resolution":str(root.size),"camera":str(host.camera_origin),"view":str(host.current_view_size),
 		"wave":host.microscenario_liquid_setup.get("workbench_wave_flow",false),"quality":relief.settings.quality,
 		"lamps":relief._placed_lights().size(),"lit":relief.visible,"slots":ctl.body_capacity,
-		"workers":host.latest_snapshot.scheduler_thread_capacity_hint,"actor":wb.pilot_id(),"publication":host._material_publication_last.get("mode","?")}
+		"workers":host.latest_snapshot.scheduler_thread_capacity_hint,
+		"worker_request":host.latest_snapshot.native_worker_request,"actor":wb.pilot_id(),"publication":host._material_publication_last.get("mode","?")}
 	print("START ",JSON.stringify(data))
 	if not data.wave or data.driver != "vulkan" or (not data.lit and kind != "wide"):
 		quit(4)
@@ -218,6 +224,13 @@ func run() -> void:
 		return
 	if not photos:
 		data.summary = summarize()
+		data.windows = {}
+		if kind == "extreme":
+			data.windows.before_release = summarize(216,241)
+			data.windows.pile = summarize(413,463)
+		elif kind == "shelter":
+			data.windows.release = summarize(82,101)
+			data.windows.after = summarize(102,280)
 		print("RESULT ",JSON.stringify(data.summary))
 	data.merge({"releases":releases,"turns":turns,"frames":frames,"ledger":ledger,"peak":peak,"final_view":str(host.current_view_size),
 		"final_camera":str(host.camera_origin),"final_lit":relief.visible,"error":relief.error})
@@ -241,13 +254,32 @@ func run() -> void:
 # Wall-clock frame intervals and completed turns are distinct populations.
 # A sample runs from the first completed turn at/after the lower bound
 # through the last one at/before the upper bound. No extrapolated short tail.
-func summarize() -> Dictionary:
-	var lo := 500 if kind in ["acid","wide","dense","water"] else 0
-	var hi: int = END[kind]
+func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
+	if lo < 0: lo = 500 if kind in ["acid","wide","dense","water"] else 0
+	if hi < 0: hi = END[kind]
 	var within := func(row: Array) -> bool: return row[0] >= lo and row[0] <= hi
 	var t := turns.filter(within)
 	var f := frames.filter(within)
-	if t.size() < 31 or f.size() < 2: return {}
+	if t.size() < 2 or f.size() < 2: return {}
+	# The pose publication is what the overlay actually consumed. A completion
+	# alone can precede it. Repeated pictures may still interpolate motion.
+	var completion := {}
+	for row: Array in t: completion[row[0]] = row[1]
+	var latency := PackedFloat64Array()
+	var last := -1
+	var repeated := 0
+	var texture_changes := 0
+	var prior_serial: int = f[0][11]
+	for row: Array in f:
+		if row[11] != prior_serial: texture_changes += 1
+		prior_serial = row[11]
+		var shown: int = row[10]
+		if last == shown:
+			repeated += 1
+			continue
+		last = shown
+		if completion.has(shown): latency.append((row[1]-completion[shown])/1000.0)
+	latency.sort()
 	var intervals := PackedFloat64Array()
 	for i: int in range(1,f.size()): intervals.append((f[i][1]-f[i-1][1])/1000.0)
 	intervals.sort()
@@ -264,7 +296,11 @@ func summarize() -> Dictionary:
 	return {"first":t[0][0],"last":t[-1][0],"frames":intervals.size(),
 		"ms_per_turn":(t[-1][1]-t[0][1])/1000.0/(t[-1][0]-t[0][0]),
 		"p95":intervals[ceili(intervals.size()*0.95)-1],"p99":intervals[ceili(intervals.size()*0.99)-1],
-		"worst_second_tps":worst,"slowest_30_from":where,"slowest_30_ms":slow/30000.0,
+		"worst_second_tps":worst if is_finite(worst) else null,
+		"slowest_30_from":where if slow else null,"slowest_30_ms":slow/30000.0 if slow else null,
+		"world_serial_changes":texture_changes,"fresh_draws":latency.size(),"repeat_draws":repeated,"turns":t.size(),
+		"completion_to_draw_p95":latency[ceili(latency.size()*0.95)-1] if latency.size() else null,
+		"max_frame":intervals[-1],
 		"world_bytes":f[-1][2]-f[0][2],"piece_uploads":f[-1][3]-f[0][3],"rear_bytes":f[-1][8]-f[0][8],
 		"piece_bytes":f[-1][6]-f[0][6] if f[-1][6] >= 0 else null,"rays":f[-1][5]-f[0][5],
 		"caster_draws":f[-1][9]-f[0][9] if f[-1][9] >= 0 else null,"bodies":t[-1][2],"loose_cells":t[-1][4]}

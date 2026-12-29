@@ -35,6 +35,50 @@ func patch(cells: Rect2) -> Color:
 		n += 1
 	return sum/maxi(n,1)
 
+# Sample the beam's haze channel through a tiny viewport so the live compute
+# images need no CPU readback usage or test-only shader switches.
+func check_haze(relief: CyberMaterialRelief) -> void:
+	var origin := Vector2i(relief.material.get_shader_parameter("window_origin"))
+	var size_ := Vector2i(relief.material.get_shader_parameter("window_size"))
+	var quality: float = relief.settings.quality
+	var saved: Variant = relief.fixtures
+	var key := CyberLightFixtures.fresh("key",Vector2.ZERO)
+	key.shadows = false
+	relief.fixtures = [key]
+	var reader := SubViewport.new()
+	reader.size = Vector2i(2,2)
+	reader.transparent_bg = true
+	reader.world_2d = World2D.new()
+	reader.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(reader)
+	var sample_ := Sprite2D.new()
+	sample_.centered = false
+	sample_.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sample_.texture = relief._views.beam
+	reader.add_child(sample_)
+	var preview := preload("res://scripts/workbench_true_preview.gd").new()
+	var cells := PackedInt32Array()
+	cells.resize(25*25)
+	for edge: bool in [false,true]:
+		# Tap 9 (zero-based) reaches two blocks left. At the partial final block
+		# the last tap reaches outside the computed window, still in Play.
+		var pixel := size_-Vector2i.ONE if edge else Vector2i(168,128)
+		var tap := Vector2i(3,11) if edge else Vector2i(-9,4)
+		sample_.position = -Vector2(pixel)
+		relief.settings.quality = 0.0 if edge else 1.0
+		for smoke: bool in [true,false]:
+			cells[(12+tap.y)*25+12+tap.x] = 4 if smoke else 0
+			check(preview.show(host.world_view,null,host.world_shader,{"size":Vector2i(25,25),"materials":cells},
+				origin+pixel-Vector2i(12,12),false,int(smoke)),"install one haze sample")
+			await wait(4)
+			await RenderingServer.frame_post_draw
+			var haze := reader.get_texture().get_image().get_pixel(0,0).a
+			check(absf(haze-(1.0/12.0 if smoke else 0.0)) < 0.01,"haze at %s with smoke=%s measured %.3f" % [pixel,smoke,haze])
+	preview.end()
+	reader.queue_free()
+	relief.fixtures = saved
+	relief.settings.quality = quality
+
 func run() -> void:
 	var lit := RenderingServer.get_rendering_device() != null
 	if not lit and "--require-vulkan" in OS.get_cmdline_user_args():
@@ -96,6 +140,7 @@ func run() -> void:
 	preview.end()
 	seen.restored = await patch(before_slab)
 	check(seen.restored.b > seen.unheld.b+0.12,"restoring the source relights it")
+	await check_haze(relief)
 	own[0].mounted = false
 	own[0].shadows = true
 	await wait(5)
