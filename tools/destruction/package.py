@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
+BASE = "d27811353e2aeb5f4c91e14baecaa2c5e9ce5152"
 ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
 DLL = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
@@ -113,7 +113,7 @@ def main():
     launch("Reverse order", "-Side Both -Case scale -Reverse")
     launch("Photograph both", "-Side Both -Case scale -Pictures")
     launch("Trace both", "-Side Both -Case scale -Ledger")
-    launch("Compare bays", "-Side Both -Case bay")
+    launch("Compare district", "-Side Both -Case district")
     print(json.dumps(binding, indent=2))
 
 
