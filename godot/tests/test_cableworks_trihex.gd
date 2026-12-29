@@ -33,7 +33,7 @@ func play(throat: bool) -> void:
 	var start := Vector2(98,216)
 	check(rig.configure(model,start) == OK, "rig configuration")
 	check(rig.bodies().size() == 7 and rig.physical_joint_count() == 6,"six working hinges, integral mount")
-	if rig._player_controller == null: rig._player_controller = Trihex.new()
+	check(rig._player_controller is Trihex,"physical controller installed")
 	var bridge := Bridge.new()
 	check(bridge.initialize(rig.get_world_2d().space, rig.bodies(), rig.body_sizes()) == OK, "bridge")
 	var terrain := PackedInt32Array([12,230,256,8])

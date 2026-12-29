@@ -52,8 +52,12 @@ static func ready_art() -> bool:
 	_data = index
 	return true
 
+static func _skin(model: String) -> String:
+	if model in ["cw_pure","cw_sidejet","cw_hauler"]: return "swinger"
+	return model
+
 static func paints(model: String) -> bool:
-	return ready_art() and _data.models.has(model)
+	return ready_art() and _data.models.has(_skin(model))
 
 func _ready() -> void:
 	name = "MachineArt"
@@ -114,7 +118,7 @@ func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene:
 		actors[id].append(part)
 	for id: int in actors:
 		var row: Array = actors[id]
-		var model := str(row[0].get("model",""))
+		var model := _skin(str(row[0].get("model","")))
 		if not _data.models.has(model) or row.any(func(p: Dictionary) -> bool: return bool(p.get("water_composed",false))): continue
 		_machine(id,_data.models[model],row,Rect2(origin,view).grow(90.0))
 	for id: int in _trail.keys(): if not drawn.has(id): _trail.erase(id)

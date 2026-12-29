@@ -611,6 +611,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if strength: _give_way()
 	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
 	if _walls != null: _walls.turn(completed_intervals)
+	if _actors != null: _actors.complete_salvage(self)
 	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
 	turn_finished.emit()
 

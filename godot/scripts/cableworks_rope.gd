@@ -26,6 +26,7 @@ var _moving := false
 var _pivots := PackedVector2Array() # From player to hook.
 var _inward := PackedVector2Array()
 var _length := 0.0
+var _next := Vector2.INF
 var _pull := Vector2.ZERO
 var _reaction := Vector2.ZERO
 
@@ -48,6 +49,7 @@ func _signal_event(kind: String, point: Vector2) -> void:
 func cancel() -> void:
 	_event = ""
 	_event_time = 0.0
+	_next = Vector2.INF
 	_cast_buffer = 0.0
 	_jet = 0
 
@@ -150,6 +152,10 @@ func advance(rig, action: Dictionary, dt: float, pressed: Vector3i, released: bo
 		rig._react_support(-brake)
 	if rig.rope_attached and _route(rig):
 		_pull_line(rig, action, dt)
+	_next = Vector2.INF
+	if rig._ray_count < rig.MAX_RAYS:
+		var hit: Dictionary = rig._ray(rig.centre(), rig.centre() + rig._aim * rig.MAX_ROPE_LENGTH)
+		if rig._holds(hit): _next = hit.position
 
 
 func _refresh_anchor(rig) -> bool:
@@ -305,7 +311,7 @@ func observation(rig) -> Dictionary:
 		points.append(rig.centre())
 		points.append_array(_pivots)
 		points.append(rig.anchor)
-	return {"profile": profile, "slot": slot, "points": points, "pivots": _pivots.duplicate(),
+	return {"next":_next, "profile": profile, "slot": slot, "points": points, "pivots": _pivots.duplicate(),
 		"length": _length, "tension": rig.tension, "event": _event, "serial": _serial,
 		"event_time": _event_time, "event_point": _event_point, "reserve": reserve,
 		"capacity": capacity, "jet": _jet, "local": rig._anchor_local, "moving": _moving,

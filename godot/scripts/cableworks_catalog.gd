@@ -3,16 +3,19 @@ extends RefCounted
 # Copies for the Workbench only. RIG_IDS and the stock selections stay stable.
 const NAMES := {
 	"cw_pure":"Pure Rope", "cw_sidejet":"Sidejet", "cw_hauler":"Hotkey Hauler",
-	"cw_winchbug":"Winchbug · salvage",
+	"cw_winchbug":"Winchbug · salvage", "cw_trihex":"Trihex",
 }
 const NOTES := {
 	"cw_pure":"Pump with A/D on a taut line. Release at the bottom for distance.",
 	"cw_sidejet":"Tap Q/E for screen-relative lateral bursts. One shared reserve.",
 	"cw_hauler":"Fast take-up. Hold S on a deck to brake the light chassis.",
+	"cw_trihex":"W coils or bursts, S grips a nearby lip with one foot.",
 	"cw_winchbug":"Ballasted winch with gripping shoes. Hold S to brace on the ground.",
 }
 
 static func definition(model: String, stock: Script) -> Dictionary:
+	if model == "cw_trihex":
+		return preload("res://scripts/cableworks_trihex.gd").definition(stock.entry(&"scrabbler"))
 	var heavy := model == "cw_winchbug"
 	var data: Dictionary = stock.entry(&"winchbug" if heavy else &"swinger")
 	if heavy:

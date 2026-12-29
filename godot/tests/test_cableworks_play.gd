@@ -17,7 +17,10 @@ class Driver extends Main:
 		if not physical_actor_session.submit_workbench_action(1,command,ports,false):
 			push_error(physical_actor_session.last_error)
 
-var ports := {"q":false, "e":false, "s":false, "boost":false}
+var moving := false
+var pulled := false
+var slots: Array[int] = []
+var cargo: RefCounted
 
 func run() -> void:
 	root.size = Vector2i(1440,900)
@@ -36,6 +39,7 @@ func run() -> void:
 	session = host.physical_actor_session
 	controller = host.workbench_mechanics
 	rig = session._rigs[0]
+	cargo = session._equipment[0].salvage
 	check(bench.pilot_id() == 1 and controller.material._owner._space == PhysicsServer2D.body_get_space(rig.bodies()[0].get_rid()), "pilot and pieces share a space")
 	print("CABLEWORKS open ",rig.rig_id, " ",rig.centre()," ",host.current_view_size)
 	controller.turn_finished.connect(play)
@@ -44,6 +48,11 @@ func run() -> void:
 	check(controller.active(),controller.fault)
 	check(initial > 0.0 and shortest < initial - 2.0 and released, "cast, reel, release")
 	check(saw_piece, "ordinary rig ray sees detached ObjectShard")
+	if cargo:
+		print("CABLEWORKS cargo ",cargo.history," ",cargo.message," ",session._equipment[0].last_result," slots ",slots)
+		check(slots == [1,2,3,1],"seamless rotations")
+		check(moving and pulled,"body-local catch and reaction")
+		check(not cargo.history.is_empty() and cargo.history[0].ok, "Seed reached actual cells")
 	print("CABLEWORKS result ",initial," -> ",shortest," release ",released," piece ",saw_piece)
 	finish()
 
@@ -65,4 +74,19 @@ func play() -> void:
 			saw_piece = str(hit.collider.name).begins_with("CoherentMaterial_")
 			if saw_piece: print("CABLEWORKS collider ", hit.collider.name," ",hit.position, " mass ",hit.collider.mass," eligible ",rig._holds(hit))
 	var action := {"aim":Vector2.UP, "primary":turn >= 3 and turn < 23, "secondary":turn == 23, "reel":1.0 if turn < 23 else 0.0}
+	if cargo:
+		var cable: Dictionary = view.cable
+		if slots.is_empty() or slots.back() != cable.slot: slots.append(cable.slot)
+		if turn in [7,11,16]: action.cw_slot = {7:2,11:3,16:1}[turn]
+		action.tool = turn == 5
+		if turn >= 30:
+			action.aim = rig.centre().direction_to(Vector2(228,208))
+			action.primary = true
+			action.reel = 1.0
+		if cable.moving:
+			moving = true
+			if cable.reaction.length() > 0.0 and not pulled:
+				print("CABLEWORKS reaction ",cable.reaction," local ",cable.local," pull ",cable.pull)
+				pulled = true
+		if turn == 40: print("CABLEWORKS view ",cable)
 	host.command = action

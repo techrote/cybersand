@@ -457,6 +457,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	rig_id = StringName(str(_definition.id))
 	if str(rig_id) in CableSettings.IDS:
 		_cable = Cable.new(str(rig_id))
+		if rig_id == &"cw_trihex": _player_controller = preload("res://scripts/cableworks_trihex.gd").new()
 		live_anchors = true
 	actor_slot = slot
 	epoch = incarnation
@@ -2000,6 +2001,7 @@ func presentation_cue() -> Dictionary:
 	if _cable != null:
 		cue.rope = null
 		cue["cable"] = _cable.observation(self)
+		if _player_controller != null: cue["tripod"] = _player_controller.observation()
 	return cue
 
 
@@ -2093,6 +2095,7 @@ func drain_effects() -> Array[Dictionary]:
 
 
 func release_usable(index: int = 0) -> bool:
+	if rig_id == &"cw_trihex": return false # The centre shin is integral.
 	if index < 0 or index >= _mounts.size():
 		return false
 	var mount: Dictionary = _mounts[index]

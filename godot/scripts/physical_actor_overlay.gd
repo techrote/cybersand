@@ -4,6 +4,8 @@ extends Control
 # Filled polygons use the actual rectangle or circle shape and the bridge's
 # authoritative physics transform. This node owns no gameplay or collision.
 const PresentationBounds = preload("res://scripts/actor_presentation_bounds.gd")
+const CableArt = preload("res://scripts/cableworks_art.gd")
+var _cable_art: RefCounted
 var outlines: bool = true
 var _parts: Array = []
 var source_origin: Vector2 = Vector2.INF
@@ -333,7 +335,11 @@ func _draw() -> void:
 		draw_polyline(outline,Color("80e9d1"),1.0)
 	if not equipment_markers.is_empty(): _draw_equipment()
 	for part: Dictionary in _parts:
+		if not _is_water_layer and part.has("cue") and part.cue.has("cable"):
+			if _cable_art == null: _cable_art = CableArt.new()
+			_cable_art.draw(self,part)
 		if not _is_water_layer and (part.get("water_composed", false) or not _may_draw_part(part)): continue
+		if painted and part.has("cue") and part.cue.has("tripod"): continue
 		if not _is_water_layer and _painted_by_art(part):
 			if part.get("held_grains",0)>0: draw_circle(_point(part.transform.origin),maxf(2.0,size.x/_view_size.x*1.5),Color("ffbd56"))
 			continue

@@ -32,6 +32,9 @@ static func definition(base: Dictionary) -> Dictionary:
 			"color":Color("f0af56")}, true)
 		data.joints[i * 2].merge({"anchor":hip, "limits":Vector2(-1.24,1.24), "motor_speed":9.0}, true)
 		data.joints[i * 2 + 1].merge({"anchor":knee, "limits":Vector2(-1.4,1.4), "motor_speed":11.0}, true)
+	data.bounds = Rect2(-10,-4,20,17)
+	data.body_size = data.bounds.size
+	data.spawn_floor_clearance = 15.0
 	data.mounts[0].held_part = 4
 	return data
 

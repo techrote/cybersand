@@ -109,6 +109,7 @@ var _track_slots: Array[int] = []
 var _track_wait := -1
 var _track_pending := {}
 var _track_material_allowed := true
+var _salvage_slots: Array[int] = []
 var last_track_result := {}
 
 var _scripts: Array = []
@@ -1037,10 +1038,20 @@ func hand_over_tracks() -> void:
 	# The shared lease may read contact, but has no ordinary worker to
 	# transact collection. Never leave a live request in a drained adapter.
 	_track_material_allowed = false
+	for slot in _rigs.size():
+		if str(_definitions[slot].model) in CableSettings.IDS and not _salvage_slots.has(slot):
+			_equipment[slot].salvage = CableTools.new()
+			_salvage_slots.append(slot)
 	for slot: int in _track_slots:
 		_rigs[slot]._equipment._material_enabled = false
 	for rig: Node in _rigs:
 		if "live_anchors" in rig: rig.live_anchors = true
+
+
+func complete_salvage(ctl: Node) -> void:
+	for slot in _salvage_slots:
+		if not ctl.active(): break
+		_equipment[slot].salvage.finish_turn(ctl,_equipment[slot])
 
 
 func _pack_track_tools(packet: Dictionary) -> void:
@@ -1517,6 +1528,7 @@ func workbench_input_view(actor_id: int, issue: bool = false) -> Dictionary:
 		"aim":rig._observation.get("aim",Vector2.RIGHT),"equipment":_equipment[actor_id].observation()}
 	if view.model in CableSettings.IDS:
 		view["cable"] = rig._observation.get("cable",{}).duplicate(true)
+		view["player_movement"] = rig._observation.get("player_movement",{}).duplicate(true)
 	return view
 
 
@@ -1700,6 +1712,8 @@ func advance(delta: float) -> void:
 			if not command.equipment.is_empty():
 				for button: String in Equipment.BUTTON_KEYS:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))
+		if _equipment[index].salvage != null and not command.is_empty():
+			_equipment[index].salvage.pilot(command)
 		_equipment[index].pre_advance(command.get("equipment", {}), command.get("aim", Vector2.ZERO), not command.is_empty())
 		if command.has("tracks") and _rigs[index] is TrackedRig:
 			command = command.duplicate()
@@ -1982,7 +1996,9 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 			part["model"] = model
 			var body_index: int = int(part.get("physical_body_index",part.get("water_body_index",-1)))-_body_offsets[index]
 			if body_index >= 0: part["spin"] = _rigs[index].part_spin(body_index)
-			if at == first: part["cue"] = _rigs[index].presentation_cue()
+			if at == first:
+				part["cue"] = _rigs[index].presentation_cue()
+				if _equipment[index].salvage != null: part.cue["salvage"] = _equipment[index].salvage.cue()
 	return result
 
 
@@ -2038,6 +2054,7 @@ func close() -> void:
 	_track_pending.clear()
 	_track_wait = -1
 	_track_material_allowed = true
+	_salvage_slots.clear()
 	last_track_result = {}
 
 	_scripts.clear()
