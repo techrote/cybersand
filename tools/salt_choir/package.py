@@ -42,7 +42,7 @@ def main():
         env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')} | dict(APPDATA=t, LOCALAPPDATA=t); subprocess.run([str(exe), '--headless', '--path', str(player/'godot'), '--import'], env=env, check=True, capture_output=True, timeout=300)
         code = Path(t)/'n.gd'; code.write_text('extends SceneTree\nfunc _initialize():\n\tvar f := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)\n\tf.store_line(Engine.get_license_text())\n\tf.store_line(JSON.stringify(Engine.get_copyright_info(),"  "))\n\tf.store_line(JSON.stringify(Engine.get_license_info(),"  "))\n\tquit()\n', 'utf8')
         subprocess.run([str(exe), '--headless', '--script', str(code), '--', str(base/'Godot notices.txt')], cwd=t, env=env, check=True, timeout=60)
-    for title, world in TITLES.items(): (base/f'{title}.cmd').write_bytes(CMD.replace('@REV@', rev).replace('@OPTIONS@', f' --map={world} --lighting' if world else ' --lighting').replace('\n', '\r\n').encode('ascii'))
+    for title, world in TITLES.items(): (base/f'{title}.cmd').write_bytes(CMD.replace('@REV@', rev).replace('@OPTIONS@', f' --map={world} --desk --lighting' if world else ' --desk --lighting').replace('\n', '\r\n').encode('ascii'))
     guide = (player/'docs/operations/salt-choir.md').read_text('utf8').split('---', 2)[-1]; (base/'START HERE.md').write_text(guide.lstrip()+f"\nThe three districts are also under **Maps → My starts** as {', '.join(STARTS.values())}: ordinary saves, made and reopened by this build.\nEverything you save goes to `Profile`. Source revision `{rev}`.\n", 'utf8', newline='\n')
     os.environ['SALT_PLAYER'] = str(player); import photo; data = base/'Profile/Data'; data.mkdir(parents=True); said = {}
     for world, name in STARTS.items():
