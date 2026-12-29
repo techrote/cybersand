@@ -63,13 +63,15 @@ SURFACE_CHANGED = {
 }
 STRUCTURES_MISSION = "STRUCTURES-33"
 STRUCTURES_PREDECESSOR = "99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b"
-STRUCTURES_COMMIT = "05ad7060709472944b0e85419b70ea253c3ea82e"
+STRUCTURES_COMMIT = "73a0aa23717697b9c990a59bb28c3f759c475632"
 STRUCTURES_RECORD = "docs/audits/2026-12-29-structures-source-transition.md"
 STRUCTURES_CHANGED = {
     "native/include/cybersand/world.hpp":
         "7eb4842a8c4f332d33a2f6ce3537a8aedbfac3f549eb1b74ee11ebabbb1eefa9",
     "native/src/world.cpp":
         "27978d9342f693b5350ac5890f47856605dbd046093d6d73c2048adc0db2ac1d",
+    "native/src/world_wave.inc":
+        "17b83a0db3c0633f78d72a17689e7db7477b29dc37f0d230676da10e002cd999",
 }
 RETAINED = 318
 ALLOCATED = 329
@@ -257,8 +259,8 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             and guard._is_ancestor(repository, SURFACE_COMMIT, STRUCTURES_PREDECESSOR)
             and guard._is_ancestor(repository, STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT)
             and guard._is_ancestor(repository, STRUCTURES_COMMIT, head), "structures source outside retained ancestry")
-    require(set(STRUCTURES_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp"}
-            and STRUCTURES_CHANGED.keys() <= names, "structures requires the World header and source")
+    require(set(STRUCTURES_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp", "native/src/world_wave.inc"}
+            and STRUCTURES_CHANGED.keys() <= names, "structures requires the World header, source and Wave implementation")
     structures_record = [STRUCTURES_MISSION, SURFACE_COMMIT, STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
