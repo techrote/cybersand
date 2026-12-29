@@ -1,13 +1,16 @@
 // Owner-thread publication. Read only the resolved CPU image: overlapping or
 // padded source patches have already been applied in order. Each record is one
-// destination pixel offset and 32 bytes of exact source pixels. Equal records
+// destination pixel offset and 32 or 128 bytes of source pixels. Equal records
 // may be omitted only against the actual recycled texture's retained image.
 // A four-byte count of zero is a valid empty update. An empty array refuses
 // the fast path, leaving both GPU histories untouched for the tile publisher.
 PackedByteArray CyberNativeCellWorld::material_span_pack(
         const PackedByteArray& pixels, const PackedByteArray& retained,
         const PackedInt32Array& rectangles, std::int32_t width, std::int32_t channels) {
-    constexpr std::size_t bytes = 32, record = bytes + 4;
+    // With no retained image we transfer all spans inside the union. Pack
+    // longer runs there to reduce the number of scatter addresses.
+    const std::size_t bytes = retained.is_empty() ? 128 : 32;
+    const std::size_t record = bytes + 4;
     constexpr std::size_t capacity = 4 * 1024 * 1024;
     if ((channels != 2 && channels != 4) || width < 1 || width > 16384 || width % 64 != 0
             || pixels.is_empty() || pixels.size() % (width * channels) != 0
@@ -51,7 +54,7 @@ PackedByteArray CyberNativeCellWorld::material_span_pack(
             for (auto bits = mask; bits; bits &= bits - 1) {
                 const auto bit = std::countr_zero(bits);
                 const auto offset = (i * 64 + bit) * bytes;
-                if (std::memcmp(data + offset, old + offset, bytes) == 0)
+                if (std::memcmp(data + offset, old + offset, 32) == 0)
                     mask &= ~(std::uint64_t{1} << bit);
             }
             words[i] = mask;
@@ -70,8 +73,38 @@ PackedByteArray CyberNativeCellWorld::material_span_pack(
             const auto offset = (i * 64 + std::countr_zero(bits)) * bytes;
             const auto pixel = static_cast<std::uint32_t>(offset / channels);
             std::memcpy(out, &pixel, 4);
-            std::memcpy(out + 4, data + offset, bytes);
+            if (old) std::memcpy(out + 4, data + offset, 32);
+            else std::memcpy(out + 4, data + offset, 128);
             out += record;
+        }
+    }
+    return result;
+}
+
+// Small RGBA8 Workbench Worlds already keep the old CPU bytes for exact
+// presentation tests. Fork them once, then copy each row directly to its
+// final location. Never expose or mutate the retained previous publication.
+PackedByteArray CyberNativeCellWorld::material_patch_pixels(
+        const PackedByteArray& before, const PackedByteArray& payload,
+        const PackedInt32Array& rectangles, std::int32_t width) {
+    if (width < 1 || width > 16384 || before.is_empty() || before.size() >= 4 * 1024 * 1024
+            || before.size() % (width * 4) != 0 || rectangles.is_empty()
+            || rectangles.size() % 6 != 0 || payload.is_empty()) return {};
+    const auto height = before.size() / (width * 4);
+    const auto* meta = rectangles.ptr();
+    auto result = before;
+    auto* staged = result.ptrw();
+    if (!staged) return {};
+    const auto* changes = payload.ptr();
+    for (std::int64_t i = 0; i < rectangles.size(); i += 6) {
+        const auto x = meta[i], y = meta[i+1], w = meta[i+2], h = meta[i+3];
+        const auto offset = meta[i+4], stride = meta[i+5];
+        if (x < 0 || y < 0 || w < 1 || h < 1 || w > width - x || h > height - y
+                || offset < 0 || stride < 4 * w
+                || offset + static_cast<std::int64_t>(h-1) * stride + 4 * w > payload.size()) return {};
+        for (std::int64_t row = 0; row < h; ++row) {
+            std::memcpy(staged + ((row+y) * width + x) * 4, changes + offset + row * stride,
+                        static_cast<std::size_t>(w) * 4);
         }
     }
     return result;

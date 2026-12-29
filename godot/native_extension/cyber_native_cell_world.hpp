@@ -98,6 +98,7 @@ public:
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_metrics() const;
+    void set_wave_task_timings(bool enabled);
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
     [[nodiscard]] Dictionary object_shard_pending_snapshot();
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
@@ -108,6 +109,9 @@ public:
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
+    [[nodiscard]] static PackedByteArray material_patch_pixels(
+        const PackedByteArray& before, const PackedByteArray& payload,
+        const PackedInt32Array& rectangles, std::int32_t width);
     [[nodiscard]] static PackedByteArray material_span_pack(
         const PackedByteArray& pixels, const PackedByteArray& retained,
         const PackedInt32Array& rectangles, std::int32_t width, std::int32_t channels);

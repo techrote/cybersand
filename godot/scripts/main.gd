@@ -2207,9 +2207,10 @@ var texture: Texture2D
 var previous_texture: Texture2D
 var _material_blit_publisher: MaterialPublisher
 const RdMaterialPublisher = preload("res://scripts/rd_material_publisher.gd")
-var _material_rd_publisher: RefCounted # Vulkan, for a World too large to send whole every turn.
+var _material_rd_publisher: RefCounted # Vulkan material histories, updated by spans or batched tiles.
 var _material_full_ring: FullImageRingPublisher
 var _material_publication_mode: String = ""
+var _material_publication_default := false
 var _material_publication_fallback: String = ""
 var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
@@ -9030,6 +9031,20 @@ func apply_render_patches_to_image(
 		image.set_data(world_extent.x, world_extent.y, false, render_image_format, patch_cells)
 		_reset_ambient_bounds(image)
 		return true
+	# Small four-channel Worlds already fork the previous image for contact
+	# checks. Apply validated rows to a private copy once, skipping temporary
+	# patch images. RGBA8 has no per-patch ambient or vapour certificate.
+	if publishing and _material_rd_publisher != null and patch_channels == 4 \
+			and image.get_size() == world_extent and world_extent.x*world_extent.y < 1048576 \
+			and image.get_format() == Image.FORMAT_RGBA8 and not image.has_mipmaps() \
+			and not _ambient_bounds_valid and not _presentation_particle_bounds.valid \
+			and ClassDB.class_has_method(&"CyberNativeCellWorld",&"material_patch_pixels"):
+		var staged: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_patch_pixels",
+			image.get_data(),patch_cells,patch_rectangles,world_extent.x)
+		if staged.size() == world_extent.x*world_extent.y*4:
+			image.set_data(world_extent.x,world_extent.y,false,render_image_format,staged)
+			_reset_ambient_bounds(image)
+			return true
 	for metadata_offset: int in range(
 		0,
 		patch_rectangles.size(),
@@ -9453,6 +9468,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	_vapour_source_certificate.retire()
 	if _material_publication_mode.is_empty():
 		_material_publication_mode = OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower()
+		_material_publication_default = _material_publication_mode.is_empty()
 		if _material_publication_mode not in ["auto", "full", "blit"]: _material_publication_mode = "full"
 	_material_publication_fallback = ""
 	_material_full_ring = null
@@ -9461,15 +9477,21 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	# may use the native exact span encoder and its existing two byte histories.
 	var compact_spans := shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
 		and not _legacy_render_cadence() and RdMaterialPublisher.span_support()
-	if OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" and (current.get_width()*current.get_height() >= 1048576 or compact_spans) \
+	# Unconfigured launches historically default to full for the R8/RG8
+	# vapour proof. RGBA8 cannot use that proof. Keep explicit controls,
+	# diagnostics and every supported certificate on their existing route.
+	var automatic_spans := compact_spans and _material_publication_default and not _workbench_submission_requested \
+		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
+	if (automatic_spans or _material_publication_mode != "full") and OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" \
+			and (current.get_width()*current.get_height() >= 1048576 or compact_spans) \
 			and not _exact_material_upload.enabled and not _palette_domain_owner_supported() and not _emission_certificate_owner_supported() \
-			and not _vapour_certificate_owner_supported() and RdMaterialPublisher.supported():
+			and (automatic_spans or not _vapour_certificate_owner_supported()) and RdMaterialPublisher.supported():
 		_material_rd_publisher = RdMaterialPublisher.create_pair(current,previous)
 		if _material_rd_publisher != null:
 			texture = _material_rd_publisher.current
 			previous_texture = _material_rd_publisher.previous
 			_material_blit_publisher = null
-			_material_publication_last = {"mode":"tiles","initialization":true,
+			_material_publication_last = {"mode":_material_rd_publisher.backend(),"initialization":true,
 				"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
 			return
 	var publisher: MaterialPublisher
@@ -9574,8 +9596,8 @@ func _bind_material_texture_consumers() -> void:
 
 func material_publication_status() -> Dictionary:
 	var result: Dictionary = _material_publication_last.duplicate()
-	result["requested_mode"] = _material_publication_mode
-	result["backend"] = "spans" if _material_rd_publisher != null and _material_rd_publisher._span_pipeline.is_valid() else "tiles" if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
+	result["requested_mode"] = "auto" if _material_publication_default and _material_rd_publisher != null else _material_publication_mode
+	result["backend"] = _material_rd_publisher.backend() if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
 	result["full_image_slots_requested"] = OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS")
 	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if _material_blit_publisher != null else 2)
 	result["fallback_reason"] = _material_publication_fallback
@@ -9609,10 +9631,11 @@ func material_publication_status() -> Dictionary:
 
 func set_material_publication_mode(mode: String) -> bool:
 	if mode not in ["auto", "full", "blit"] or image == null: return false
+	_material_publication_default = false
 	_material_publication_mode = mode
 	_create_material_texture_pair(image, _material_previous_cpu_image())
 	_bind_material_texture_consumers()
-	return mode != "blit" or texture is MaterialPublisher.MaterialPlane
+	return mode != "blit" or texture is MaterialPublisher.MaterialPlane or _material_rd_publisher != null
 
 
 func prepare_strata_palette_owner(controller: Node) -> bool:
@@ -10232,7 +10255,7 @@ func set_vapour_trail_enabled(enabled: bool) -> void:
 
 func _vapour_certificate_owner_supported() -> bool:
 	return DisplayServer.get_name() != "headless" and shared_workbench != null and not _workbench_submission_requested \
-		and _material_publication_mode == "full" and _material_blit_publisher == null \
+		and _material_publication_mode == "full" and _material_blit_publisher == null and _material_rd_publisher == null \
 		and _material_full_ring == null and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
 
 

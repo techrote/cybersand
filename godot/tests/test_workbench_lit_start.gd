@@ -112,3 +112,18 @@ func tiles_are_the_picture() -> void:
 	plant.set_pixel(8,0,Color8(20,66,1,255))
 	check(compact.publish(plant,PackedInt32Array([8,0,1,1,0,4])) and seen.call(compact.current)==plant.get_data() \
 		and seen.call(compact.previous)==dense,"a tiny repair after a full update retains every missed row")
+
+	# Source rows are padded except for the last one. The second rectangle
+	# overlaps the first, and wins. Neither source can change on success or
+	# on a refusal after a valid prefix.
+	if not ClassDB.class_has_method(&"CyberNativeCellWorld",&"material_patch_pixels"): return
+	var empty := PackedByteArray()
+	empty.resize(24)
+	var payload := PackedByteArray([1,2,3,4,5,6,7,8,251,252,253,254,9,10,11,12,13,14,15,16,42,7,1,255])
+	var rows := PackedInt32Array([1,0,2,2,0,12,2,1,1,1,20,4])
+	var compacted: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_patch_pixels",empty,payload,rows,3)
+	check(compacted==PackedByteArray([0,0,0,0,1,2,3,4,5,6,7,8,0,0,0,0,9,10,11,12,42,7,1,255]) \
+		and empty.count(0)==24 and payload[8]==251,"padded rows and ordered overlap without modifying the previous frame")
+	rows[10] += 1
+	var refused: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_patch_pixels",empty,payload,rows,3)
+	check(refused.is_empty() and empty.count(0)==24,"a truncated packet cannot partially patch the old frame")

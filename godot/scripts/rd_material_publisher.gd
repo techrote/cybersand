@@ -122,21 +122,23 @@ func _plane(image: Image) -> Picture:
 	return plane
 
 
-# One address and eight data words per record. The data words hold either
-# eight RGBA8 cells or sixteen RG8 cells. Source pixels are already in final
+# One address and eight or thirty-two words per record. Each data word holds
+# one RGBA8 cell or two RG8 cells. Source pixels are already in final
 # publication order. Even intersecting patches write each destination once.
 const SPANS := """#version 450
 layout(local_size_x = 64) in;
 layout(set = 0, binding = 0, std430) readonly buffer Staging { uint count; uint words[]; };
 layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
-layout(push_constant, std430) uniform Run { uint width; uint wide; uint keep_alpha; uint pad; } run;
+layout(push_constant, std430) uniform Run { uint width; uint wide; uint keep_alpha; uint shift; } run;
 void main() {
 	uint lane = gl_GlobalInvocationID.x;
-	uint i = lane / 8u;
+	uint i = lane >> run.shift;
 	if (i >= count) return;
-	uint k = lane & 7u;
-	uint index = words[9u*i] + k*(run.wide != 0u ? 1u : 2u);
-	uint word = words[9u*i + 1u + k];
+	uint n = 1u << run.shift;
+	uint k = lane & (n-1u);
+	uint base = (n+1u)*i;
+	uint index = words[base] + k*(run.wide != 0u ? 1u : 2u);
+	uint word = words[base + 1u + k];
 	ivec2 at = ivec2(index % run.width, index / run.width);
 	vec4 cell = unpackUnorm4x8(word);
 	if (run.wide != 0u) {
@@ -155,6 +157,10 @@ var _span_pipeline := RID()
 var _span_capacity := 0
 var _retaining := false
 var _missed_rectangles := PackedInt32Array()
+
+
+func backend() -> String:
+	return "spans" if _span_pipeline.is_valid() else "tiles"
 
 
 static func span_support() -> bool:
@@ -186,7 +192,7 @@ func _prepare_spans(now: Image, before: Image, buffer_bytes: int) -> void:
 		_missed_rectangles = PackedInt32Array([0,0,_size.x,_size.y,0,0])
 
 
-func _send_spans(target: Picture, packet: PackedByteArray, count: int) -> bool:
+func _send_spans(target: Picture, packet: PackedByteArray, count: int, shift: int) -> bool:
 	var device := RenderingServer.get_rendering_device()
 	if device.buffer_update(_pixels,0,packet.size(),packet) != OK: return false
 	var pixels := RDUniform.new()
@@ -200,12 +206,12 @@ func _send_spans(target: Picture, packet: PackedByteArray, count: int) -> bool:
 	var bindings: Array[RDUniform] = [pixels,plane]
 	var bound := UniformSetCacheRD.get_cache(_span_shader,0,bindings)
 	if not bound.is_valid(): return false
-	var push := PackedInt32Array([_size.x,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining),0]).to_byte_array()
+	var push := PackedInt32Array([_size.x,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining),shift]).to_byte_array()
 	var list := device.compute_list_begin()
 	device.compute_list_bind_compute_pipeline(list,_span_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
 	device.compute_list_set_push_constant(list,push,push.size())
-	device.compute_list_dispatch(list,(count+7)/8,1,1)
+	device.compute_list_dispatch(list,((count << shift)+63)/64,1,1)
 	device.compute_list_end()
 	return true
 
@@ -230,9 +236,10 @@ func publish(image: Image, rectangles: PackedInt32Array) -> bool:
 		last_update.tile_assembly_usec = Time.get_ticks_usec()-started-int(last_update.backend_submit_usec)
 	else:
 		var count := packet.decode_u32(0)
-		if 4 + count*36 != packet.size(): return false
+		var shift := 5 if count > 0 and 4 + count*132 == packet.size() else 3
+		if 4 + count*(4 + (4 << shift)) != packet.size(): return false
 		var submitting := Time.get_ticks_usec()
-		if count and not _send_spans(target,packet,count): return false
+		if count and not _send_spans(target,packet,count,shift): return false
 		previous = current
 		current = target
 		last_update = {"mode":"spans","span_count":count,"submitted_bytes":packet.size() if count else 0,
