@@ -1,7 +1,7 @@
 """Grow Ladder · Terraces. Old ship machinery that a farm has grown into: the orchard hung under awnings, the wet ladder, the lemon
 tree on its yellow bracket, a tree fern up the light well, the vaulted orchid house, the wing whose water failed, and the hollows.
 
-The wet ladder is real. A header tank stands plugged at (262,276) above four trays of still water that step down to the pond. Break
+The wet ladder is real. A header tank stands plugged at (262,262) above four trays of still water that step down to the pond. Break
 the plug and the head runs tray by tray over each right-hand lip into the pond, which has room for all of it. The riser beside the
 trays is how the crew would send it back up."""
 from flora import *
@@ -85,8 +85,8 @@ def orchard(m):
 def wet_ladder(m):
     """header, four steps and the pond they feed. All the water here is Play"""
     b, d, p = m.B, m.D, m.P; infill(m, 200, 217, 300, 373, 24); b.rect(200, 217, 280, 373, 'slate@slate-sawn'); [b.rect(200, y, 280, 2, INK) for y in (300, 500)]
-    p.rect(206, 230, 6, 66, WELD).rect(262, 230, 6, 46, WELD).rect(206, 288, 62, 8, WELD).rect(206, 226, 62, 5, WELD).rect(206, 226, 62, 1, LIP).rect(212, 240, 50, 48, 'water')
-    p.rect(262, 276, 6, 12, SIGNAL).rect(268, 288, 18, 4, SCORED).rect(268, 288, 18, 1, LIP); d.rect(259, 272, 12, 3, SCORED); handwheel(d, 276, 268, 6, OXIDE)
+    p.rect(206, 230, 6, 66, WELD).rect(262, 230, 6, 32, WELD).rect(206, 288, 62, 8, WELD).rect(206, 226, 62, 5, WELD).rect(206, 226, 62, 1, LIP).rect(212, 240, 50, 48, 'water')
+    p.rect(262, 262, 6, 26, SIGNAL).rect(268, 288, 18, 4, SCORED).rect(268, 288, 18, 1, LIP); d.rect(259, 258, 12, 3, SCORED); handwheel(d, 278, 250, 6, OXIDE)
     for x in (210, 256): p.rect(x, 296, 7, 294, SCORED).rect(x, 296, 1, 294, LIP)
     [p.line([(214, y+40), (258, y)], SCORED, 2).line([(214, y), (258, y+40)], SCORED, 2) for y in (310, 380, 450, 520)]
     for i, (x, y) in enumerate(TRAYS):
@@ -238,7 +238,7 @@ def hollows(m):
 
 def draw():
     m = Map('growladder', 'Grow Ladder · Terraces', W, H, version=2); m.fog, m.par, m.view = .22, .10, [180, 180, 960, 540]
-    m.about = 'Blast the orange plug at 264,282 with radius 5: the header tank runs down the four trays and into the pond.'
+    m.about = 'Blast the orange plug at 266,274 with radius 8: the header tank runs down the four trays and into the pond.'
     m.lighting = LIT | dict(ambient=.56, foliage=1., haze=.25)
     hull(m); structure(m); orchard(m); west(m); wet_ladder(m); well(m); orchids(m); dry_wing(m); dryhouse(m); hollows(m)
     settle(m)

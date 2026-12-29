@@ -17,7 +17,7 @@ const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells"]
 const MAPS := [
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
-	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange plug at 264,282 with radius 5. The header tank runs down four planted trays into the pond."],
+	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange plug at 266,274 with radius 8. The header tank runs down four planted trays into the pond."],
 	["instrumentwells","R&D Department · Instrument Wells","Salt Choir. Blast the orange rod at 1066,440 with radius 5. The shutter drops and a hard beam crosses the hung prototype."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],

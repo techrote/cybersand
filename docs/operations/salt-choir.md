@@ -38,13 +38,13 @@ The plant far behind everything is on the farthest layer and does not fall. No c
 
 ## What does each prepared cut do?
 
-Wait for **live**, choose **Click blasts**, set the radius, press **P** to run.
+Wait for **live**, choose **Click blasts**, set the radius, press **P** to run. The hanger, the plug and the rod also work at the bar's own radius of 14.
 
 | District | Cut | What follows |
 |---|---|---|
 | Greenglass Annex | 1318,357, radius 8 | The orange hanger parts. One gallery falls with its bolted lamp. Bay B next to it stays up and lit |
 | | 1266,341, radius 9 | Only the cladding sheet comes down. The deck stays |
-| Grow Ladder | 264,282, radius 5 | The header tank empties over four planted trays into the pond. Nothing reaches the floor below |
+| Grow Ladder | 266,274, radius 8 | The header tank empties over four planted trays into the pond. Nothing reaches the floor below |
 | Instrument Wells | 1066,440, radius 5 | The shutter drops onto the bridge under it. The well lamp crosses the prototype's glass core and its rings throw bars on the far wall |
 
 The two bays are joined only by dressing: a cover strip, two pipes and the hand rail cross the gap at x 1399 to 1401. Each has its

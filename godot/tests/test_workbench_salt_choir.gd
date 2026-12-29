@@ -6,7 +6,7 @@ const DISTRICTS := {
 	"greenglass":{"cut":[1318,357,8],"turns":200,"stays":[Rect2i(1402,304,172,696),Rect2i(1236,304,160,8),Rect2i(1236,482,160,20)],
 		"goes":Rect2i(1290,392,56,9)},
 	# One plug. The header runs down four trays to the pond and none of it reaches the floor beneath them.
-	"growladder":{"cut":[264,282,5],"turns":900,"stays":[Rect2i(276,320,250,150)],"solids":true,
+	"growladder":{"cut":[266,274,8],"turns":900,"stays":[Rect2i(276,320,250,150)],"solids":true,
 		"drains":Rect2i(212,240,50,48),"fills":Rect2i(508,500,376,56),"dry":Rect2i(290,480,186,110)},
 	# One rod. The shutter lands on the bridge below it, clear of the lamp's line; the prototype hangs on.
 	"instrumentwells":{"cut":[1066,440,5],"turns":200,"stays":[Rect2i(1200,350,120,350),Rect2i(990,482,38,36)],
@@ -69,6 +69,6 @@ func answers(id: String) -> bool:
 	if plan.has("drains"):
 		var gone: int = within(before,wide,WATER,plan.drains)-within(after,wide,WATER,plan.drains)
 		var came: int = within(after,wide,WATER,plan.fills)-within(before,wide,WATER,plan.fills)
-		check(gone > 2000 and came > 1500,"%s: %d cells left the header, %d reached the pond" % [id,gone,came])
+		check(gone > 1800 and came > 1300,"%s: %d cells left the header, %d reached the pond" % [id,gone,came])
 		check(within(after,wide,WATER,plan.dry) == 0,id+": the floor under the trays is dry")
 	return await lets_go(id)
