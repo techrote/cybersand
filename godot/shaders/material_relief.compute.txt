@@ -423,6 +423,12 @@ void tile_stage(ivec2 at) {
 	imageStore(tile_colour, tile, vec4(mix(was_colour.rgb, colour, push.settle), flames));
 	imageStore(tile_place, tile, vec4(mix(was_place.xy, centre, was_place.z > 0.01 ? push.settle : 1.0), mix(was_place.z, total, push.settle), clouds));
 }
+// Foreground keys use bits 0..21 and 31. In the gas pass, classify each Play
+// cell once for the many short light paths through it. At each block origin
+// also record whether the wall or haze kernel could find anything here.
+// The back wall key has condition in these bits and uses a separate image.
+const uint PIECE = 1u << 22, AIR = 1u << 23, FRONT = 1u << 24, HAZE = 1u << 25;
+const uint GROUP = FRONT | HAZE, FLAGS = GROUP | PIECE | AIR;
 vec3 open_path(vec2 from, vec2 to) {
 	// Few steps, softened. Glass, ice and leaves let part of the light on, in their own colour.
 	// A face is seen from the front, so a body does not hide its own surface: light soaks in and fades with depth.
@@ -430,9 +436,14 @@ vec3 open_path(vec2 from, vec2 to) {
 	float start = 0.8 + cheap_hash(from) * 0.9;               // breaks the steps into grain instead of rings
 	if (push.quality == 0) n = min(n, 10.0);
 	for (float i = start; i < n - 1.0; i += 1.0) {
-		if (piece_at(ivec2(floor(from + d * (i / n))))) { pass *= inside ? 0.93 : 0.30; continue; }
-		int m = play_at(ivec2(floor(from + d * (i / n)))); float k = kind_of(m); if (k < 0.45) { inside = false; continue; }
+		ivec2 p = ivec2(floor(from + d * (i / n))), at = p - push.origin;
+		uint flags;
+		if (all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, push.size))) flags = imageLoad(seen, at).r;
+		else flags = piece_at(p) ? PIECE : kind_of(play_at(p)) < 0.45 ? AIR : 0u;
+		if ((flags & PIECE) != 0u) { pass *= inside ? 0.93 : 0.30; continue; }
+		if ((flags & AIR) != 0u) { inside = false; continue; }
 		if (inside) { pass *= 0.93; continue; }
+		int m = play_at(p); float k = kind_of(m);
 		vec4 t = trait(m, 3); float let_on = is_leaf(k) ? 0.55 : k > 0.6 ? t.a : mix(0.9, 1.0, t.a);
 		pass *= mix(vec3(0.30), t.rgb, let_on);
 	}
@@ -477,8 +488,8 @@ vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 	return colour * sum / float(taps);
 }
 // Flame: what stands in this cell's air, from the burning cells under and beside it.
-void aux_stage(ivec2 at) {
-	ivec2 p = push.origin + at; ivec4 f = front(p); float kind = kind_of(f.x), heat = 0.0, fed = 0.0, wet = 0.0; ivec2 home = p / TILE; float near = 0.0;
+void aux_stage(ivec2 at, ivec4 f, float kind) {
+	ivec2 p = push.origin + at; float heat = 0.0, fed = 0.0, wet = 0.0; ivec2 home = p / TILE; float near = 0.0;
 	for (int y = 0; y <= 1; ++y) for (int x = -1; x <= 1; ++x) near += imageLoad(tile_colour, clamp(home + ivec2(x, y), ivec2(0), imageSize(tile_colour) - 1)).a;
 	if (near > 0.0) {
 		float fuel = 0.0;
@@ -505,13 +516,54 @@ void aux_stage(ivec2 at) {
 	}
 	imageStore(aux, at, vec4(heat, fed, clamp(wet, 0.0, 1.0), shown));
 }
+// Each 8x8 workgroup sits inside one 16x16 World tile (the window is
+// tile-aligned). Test the neighbourhood once, preserving the original
+// row-major order of accumulation for every pixel in the group.
+shared uint nearby[6]; // ceil(13 * 13 / 32)
+shared uint fixtures;
+shared uint group_mask;
+void find_sources() {
+	uint lane = gl_LocalInvocationIndex;
+	if (lane < 6u) nearby[lane] = 0u;
+	if (lane == 0u) { fixtures = 0u; group_mask = 0u; }
+	barrier();
+	ivec2 corner = push.origin + ivec2(gl_WorkGroupID.xy) * 8;
+	ivec2 home = corner / TILE;
+	// The wall and haze kernels reach up to eleven cells in any direction.
+	if (lane < 25u) {
+		ivec2 base = (ivec2(gl_WorkGroupID.xy) + ivec2(int(lane) % 5, int(lane) / 5) - 2) * 8;
+		// Kernels crossing the computed window use the full offscreen lookup.
+		uint flags = GROUP;
+		if (all(greaterThanEqual(base, ivec2(0))) && all(lessThanEqual(base + 8, push.size))) flags = imageLoad(seen, base).r & GROUP;
+		if (flags != 0u) atomicOr(group_mask, flags);
+	}
+	for (int n = int(lane); n < 169; n += 64) {
+		ivec2 delta = ivec2(n % 13, n / 13) - 6;
+		ivec2 tile = home + delta;
+		if (any(greaterThan(abs(delta), ivec2(reach_tiles()))) ||
+			any(lessThan(tile, ivec2(0))) || any(greaterThanEqual(tile * TILE, push.world))) continue;
+		vec4 place = imageLoad(tile_place, tile);
+		if (place.z < 0.25) continue;
+		// Closest point on the group bounds, padded by half a cell. The sign factor
+		// is at most one, so even a generous upper bound can rule out a source.
+		vec2 d = max(abs(vec2(tile * TILE) + place.xy - (vec2(corner) + 4.0)) - 4.0, vec2(0.0));
+		float r2 = dot(d, d), reach = float(reach_tiles() * TILE), rim = max(1.0 - r2 / (reach * reach), 0.0);
+		if (rim * rim >= 0.00399 * (1.0 + r2 / 520.0)) atomicOr(nearby[n / 32], 1u << (n & 31));
+	}
+	if (lane < 24u && (uint(lights.count.z) & (1u << lane)) != 0u) {
+		vec4 a = lights.row[lane * 4u];
+		vec2 nearest = max(abs(a.xy - (vec2(corner) + 4.0)) - 4.0, vec2(0.0));
+		if (a.w > 0.5 || dot(nearest, nearest) <= a.z * a.z) atomicOr(fixtures, 1u << lane);
+	}
+	barrier();
+}
 void light_stage(ivec2 at) {
 	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE; vec3 sum = vec3(0.0), from = vec3(0.0); float weight = 0.0;
 	int REACH = reach_tiles();
-	for (int y = -REACH; y <= REACH; ++y) for (int x = -REACH; x <= REACH; ++x) {
-		ivec2 tile = home + ivec2(x, y);
-		if (any(lessThan(tile, ivec2(0))) || any(greaterThanEqual(tile * TILE, push.world))) continue;
-		vec4 place = imageLoad(tile_place, tile); if (place.z < 0.25) continue;
+	for (int word = 0; word < 6; ++word) for (uint bits = nearby[word]; bits != 0u; bits &= bits - 1u) {
+		int n = word * 32 + findLSB(bits);
+		ivec2 tile = home + ivec2(n % 13, n / 13) - 6;
+		vec4 place = imageLoad(tile_place, tile);
 		vec2 source = vec2(tile * TILE) + place.xy, d = source - here; float r2 = dot(d, d), reach = float(REACH * TILE);
 		float rim = clamp(1.0 - r2 / (reach * reach), 0.0, 1.0), fall = rim * rim / (1.0 + r2 / 520.0);
 		fall *= 0.62 + 0.38 * smoothstep(6.0, 170.0, r2);     // a sign does not drown its own lettering
@@ -534,12 +586,13 @@ void light_stage(ivec2 at) {
 		w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 15.0)) * w; weight += w;
 	}
 	vec3 air = vec3(0.0); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6;
-	for (int i = 0; i < int(lights.count.x); ++i) {
+	for (uint active_rows = fixtures; active_rows != 0u; active_rows &= active_rows - 1u) {
+		int i = findLSB(active_rows);
 		vec3 toward; vec3 c = placed_light(i, here, stops, toward); float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
 		sum += c; air += c; from += toward * w; weight += w;
 	}
 	float haze = 0.0;
-	if (weight > 0.0 && lights.count.x > 0.5) { for (int k = 0; k < 12; ++k) { float t = float(k) * 2.4, r = 1.5 + float(k) * 0.9; float q = kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * r)))); haze += float((q > 0.25 && q < 0.4) || (q > 0.6 && q < 0.8)); } haze /= 12.0; }
+	if ((group_mask & HAZE) != 0u && weight > 0.0 && lights.count.x > 0.5) { for (int k = 0; k < 12; ++k) { float t = float(k) * 2.4, r = 1.5 + float(k) * 0.9; float q = kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * r)))); haze += float((q > 0.25 && q < 0.4) || (q > 0.6 && q < 0.8)); } haze /= 12.0; }
 	imageStore(beam, at, vec4(air / (1.0 + 0.8 * max(air.r, max(air.g, air.b))), haze));
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
 	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
@@ -547,8 +600,11 @@ void light_stage(ivec2 at) {
 	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y == 1 ? flicker((p - push.dress) / TILE) : f.y == 0 ? flicker(home) : 1.0);
 	if (f.y == 2) {
 		// The back wall is a little way off: what stands in front throws a soft shadow down and to the right of it.
-		float cast_ = 0.0; for (int r = 1; r <= 7; ++r) cast_ += float(front(p - ivec2(r, r)).y < 2) * (1.0 - float(r) / 8.0) * 0.2;
-		for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; cast_ += float(front(p + ivec2(round(vec2(cos(t), sin(t)) * 5.0))).y < 2) * 0.05 + float(front(p + ivec2(round(vec2(cos(t + 0.4), sin(t + 0.4)) * 11.0))).y < 2) * 0.03; }
+		float cast_ = 0.0;
+		if ((group_mask & FRONT) != 0u) {
+			for (int r = 1; r <= 7; ++r) cast_ += float(front(p - ivec2(r, r)).y < 2) * (1.0 - float(r) / 8.0) * 0.2;
+			for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; cast_ += float(front(p + ivec2(round(vec2(cos(t), sin(t)) * 5.0))).y < 2) * 0.05 + float(front(p + ivec2(round(vec2(cos(t + 0.4), sin(t + 0.4)) * 11.0))).y < 2) * 0.03; }
+		}
 		imageStore(lit, at, vec4(sum, clamp(cast_, 0.0, 1.0))); imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), 0.0)); return;
 	}
 	imageStore(lit, at, vec4(sum, f.y == 2 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
@@ -565,7 +621,7 @@ bool settled(ivec2 at, bool back) {
 	if (push.turn.x != 0 || ((g.x + g.y * 5) & 15) == (push.turn.y & 15)) atomicOr(changed, 1u);
 	else {
 		ivec2 own = min(at, room); ivec4 f = cell_of(base + own, back); uint k = key_of(f, back), m = key_of(cell_of(base + near_, back), back);
-		uint was = back ? imageLoad(wall_seen, own).r : imageLoad(seen, own).r, then = back ? imageLoad(wall_seen, near_).r : imageLoad(seen, near_).r;
+		uint was = back ? imageLoad(wall_seen, own).r : (imageLoad(seen, own).r & ~FLAGS), then = back ? imageLoad(wall_seen, near_).r : (imageLoad(seen, near_).r & ~FLAGS);
 		if (k != was || m != then || int(trait(f.x, 5).x + 0.5) == 19) atomicOr(changed, 1u);
 	}
 	barrier(); memoryBarrierShared();
@@ -577,9 +633,25 @@ void main() {
 	bool resting = push.turn.x == 0 && ((gl_WorkGroupID.x + gl_WorkGroupID.y + uint(push.turn.y)) & 1u) != 0u;
 	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
+	if (push.stage == 2) find_sources();
+	if (push.stage == 4) {
+		if (gl_LocalInvocationIndex == 0u) group_mask = 0u;
+		barrier();
+		ivec4 f = front(push.origin + at); float kind = kind_of(f.x);
+		if (f.y < 2) {
+			bool hazy = f.y == 0 && ((kind > 0.25 && kind < 0.4) || (kind > 0.6 && kind < 0.8));
+			atomicOr(group_mask, hazy ? GROUP : FRONT);
+		}
+		barrier();
+		if (any(greaterThanEqual(at, push.size))) return;
+		// The cheap preset keeps its previous key on skipped groups.
+		uint key = resting && push.quality == 0 ? imageLoad(seen, at).r & ~FLAGS : key_of(f, false);
+		uint flags = (piece_at(push.origin + at) ? PIECE : 0u) | (f.y != 0 || kind < 0.45 ? AIR : 0u);
+		imageStore(seen, at, uvec4(key | group_mask | flags));
+		aux_stage(at, f, kind); return;
+	}
 	if (any(greaterThanEqual(at, push.size))) return;
-	if (push.stage == 4) { aux_stage(at); return; }
 	if (push.stage == 0) surface_stage(at, false);
 	else if (push.stage == 3) { surface_stage(at, true); imageStore(wall_seen, at, uvec4(key_of(behind(push.wall_origin + at), true))); }
-	else { light_stage(at); imageStore(seen, at, uvec4(key_of(front(push.origin + at), false))); }
+	else light_stage(at);
 }

@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "f6b1ddadff19011dfa6734db17083e291d54ed21",
-        "run_id": 52376794190,
-        "artifact_id": 18083424987,
-        "zip_sha256": "a190593d768d8debc47a78df490acfc5b0e226f27d87aa65eafa6838da4c5fe5",
-        "artifact_name": "cumulative-runtime-native-linux-52376794190-1",
+        "source": "c52a8c5b285fb2e25c0f47cd4328d9da7e442c51",
+        "run_id": 52422784495,
+        "artifact_id": 18103504208,
+        "zip_sha256": "0232ae638ea6e5ba0c6d2c1729c4079deb1d38554b3021f6d755987504ec2e5a",
+        "artifact_name": "cumulative-runtime-native-linux-52422784495-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "f6b1ddadff19011dfa6734db17083e291d54ed21",
-        "run_id": 52376794190,
-        "artifact_id": 18084612452,
-        "zip_sha256": "36a17cad0919c19464c0e07d763d1a3d02dc8bfe7bc965d36477b437a8991b52",
-        "artifact_name": "cumulative-runtime-native-windows-52376794190-1",
+        "source": "c52a8c5b285fb2e25c0f47cd4328d9da7e442c51",
+        "run_id": 52422784495,
+        "artifact_id": 18104411960,
+        "zip_sha256": "d9bcd210762fa99f92b7469dbaf8bf1115e076ddcb4633aa9029d5b2ff6ebd2a",
+        "artifact_name": "cumulative-runtime-native-windows-52422784495-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Reaction stock selects original Windows and Linux archives from run 52376794190 at f6b1ddadff19011dfa6734db17083e291d54ed21. The Rapier selection is unchanged. Application qualification is recorded separately.",
+  "scope": "Destruction at Scale II selects Windows and Linux archives from run 52422784495 at c52a8c5b285fb2e25c0f47cd4328d9da7e442c51. The Rapier selection is unchanged. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -498,5 +498,53 @@
       }
     },
     "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52289439316 at 06a1e96cf2764e74d6d2c214d3280d40e66152b5. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_materials_reactions_light_52376794190": {
+    "native_source": "f6b1ddadff19011dfa6734db17083e291d54ed21",
+    "native_run_id": 52376794190,
+    "selection_sha256": "58671bf789bbec44246bb562ea5ee2f465eefb55b236ce444ea3e26c23739098",
+    "platforms": {
+      "linux": {
+        "source": "f6b1ddadff19011dfa6734db17083e291d54ed21",
+        "run_id": 52376794190,
+        "artifact_id": 18083424987,
+        "zip_sha256": "a190593d768d8debc47a78df490acfc5b0e226f27d87aa65eafa6838da4c5fe5",
+        "artifact_name": "cumulative-runtime-native-linux-52376794190-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "f6b1ddadff19011dfa6734db17083e291d54ed21",
+        "run_id": 52376794190,
+        "artifact_id": 18084612452,
+        "zip_sha256": "36a17cad0919c19464c0e07d763d1a3d02dc8bfe7bc965d36477b437a8991b52",
+        "artifact_name": "cumulative-runtime-native-windows-52376794190-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Reaction stock selects original Windows and Linux archives from run 52376794190 at f6b1ddadff19011dfa6734db17083e291d54ed21. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_destruction_at_scale_52410013204": {
+    "native_source": "61497fb83316137ffcccd4b8f725216a2004284c",
+    "native_run_id": 52410013204,
+    "selection_sha256": "7952a3adeff82a6f9b0c0378d3464e843c49c3b3a54b16c31e98a11a572432c3",
+    "platforms": {
+      "linux": {
+        "source": "61497fb83316137ffcccd4b8f725216a2004284c",
+        "run_id": 52410013204,
+        "artifact_id": 18098925978,
+        "zip_sha256": "d3fe46cf63cc5f228af3ee9f78393b0a3feb13d559bd31860e26f2594c311fce",
+        "artifact_name": "cumulative-runtime-native-linux-52410013204-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "61497fb83316137ffcccd4b8f725216a2004284c",
+        "run_id": 52410013204,
+        "artifact_id": 18098506254,
+        "zip_sha256": "c9fd03cfc1719ac91ec35dfb4913812ca164cb401c2e61df33ab8ce99ddfe95c",
+        "artifact_name": "cumulative-runtime-native-windows-52410013204-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Destruction at Scale selects Windows and Linux archives from run 52410013204 at 61497fb83316137ffcccd4b8f725216a2004284c. The Rapier selection is unchanged. Application qualification is recorded separately."
   }
 }

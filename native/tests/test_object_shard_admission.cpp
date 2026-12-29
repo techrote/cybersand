@@ -138,7 +138,16 @@ void discovery_budget_is_resumable() {
     std::printf("400-cell component with 32-work budget: %s (%s)\n", outcome_name(prepared.outcome), prepared.detail);
     CHECK(prepared.outcome == Outcome::Accepted);
     if (prepared.outcome == Outcome::Accepted) {
-        CHECK(coordinator.registry().find(prepared.shard)->counts().structural == 400);
+        const auto* shard = coordinator.registry().find(prepared.shard);
+        CHECK(shard->counts().structural == 400);
+        // The first observer of the batched seed must already see its exact
+        // surface, including the empty carrier ring around the 20 by 20 slab.
+        for (std::size_t i = 0; i < shard->area(); ++i) {
+            const auto x = i % shard->bounds().width, y = i / shard->bounds().width;
+            const bool surface = x >= 1 && x <= 20 && y >= 1 && y <= 20 &&
+                (x == 1 || x == 20 || y == 1 || y == 20);
+            CHECK(shard->surface(i) == surface);
+        }
         CHECK(activate(coordinator, prepared.shard));
     }
 }
@@ -573,7 +582,109 @@ void an_oversize_part_comes_apart_at_its_thinnest() {
     for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
 }
 
+// A deck crosses six chunk boundaries. Taking its far foot proves the value
+// of the other post; taking that post later invalidates the proof immediately.
+void standing_posts_do_not_hide_a_cut() {
+    constexpr std::uint32_t W = 512, H = 768;
+    ComponentDiscovery survey({0,0,W,H},{16,262144,524288,512},true);
+    std::vector<Material> image(W*H,Material::Empty);
+    const auto read = [&](std::uint32_t at) { return image[at]; };
+    const auto paint = [&](unsigned x, unsigned y, unsigned w, unsigned h, Material m) {
+        for (auto j=y; j<y+h; ++j) for (auto i=x; i<x+w; ++i) {
+            const auto at = j*W+i;
+            image[at]=m;
+            const bool solid = m != Material::Empty;
+            survey.structure_changed(at,solid);
+            if (!(solid ? survey.graft(at,[&](std::uint32_t n) {return image[n]!=Material::Empty;}) : survey.peel(at)))
+                survey.change(at,solid);
+        }
+    };
+    const auto settle = [&] {
+        const auto before = survey.visited_cells();
+        while (!survey.complete()) (void)survey.advance(83,0,read);
+        return survey.visited_cells()-before;
+    };
+    paint(48,48,400,4,Material::SteelPlate);
+    paint(48,52,4,H-52,Material::Concrete);
+    paint(444,52,4,H-52,Material::Concrete);
+    (void)settle();
+    paint(48,64,4,1,Material::Empty);
+    const auto visited = settle();
+    CHECK(visited < 1300); // Walk the deck, without descending two 700-cell posts.
+    CHECK(survey.candidate(survey.part_of(48*W+48)).reason == AdmissionReason::UnknownBoundary);
+    paint(444,64,4,1,Material::Empty);
+    (void)settle();
+    const auto& loose = survey.candidate(survey.part_of(48*W+48));
+    CHECK(loose.reason == AdmissionReason::Ready && loose.cells == 400*4+2*4*12);
+    CHECK(survey.part_of(48*W+48) == survey.part_of(48*W+447));
+    std::printf("Supported deck walk: %llu visits\n",static_cast<unsigned long long>(visited));
+}
+
+// A full-width run in tile 64, beside two partial boundaries. Another
+// edit, or a returning claim, may not force a scan of the other 71 tiles.
+void terrain_claim_and_row_order() {
+    World world;
+    world.reserve_region({-32,-32,608,544});
+    world.reserve_temperature_region({-32,-32,608,544});
+    world.set_simulation_region(RectI64{0,0,544,480});
+    world.configure_transient_obstacles({0,0,544,480},true);
+    (void)world.tick();
+    auto settings=config();settings.world_bounds={0,0,544,480};
+    Coordinator c(world,settings);
+    const auto initial=c.metrics().terrain_tiles_checked;
+    rectangle(c,64,448,64,4,Material::RedBrick);
+    rectangle(c,64,453,64,2,Material::RedBrick);
+    rectangle(c,542,478,2,2,Material::RedBrick);
+    const auto grid=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-initial==2);
+    CHECK(grid.size()==72);
+    if (grid.size()!=72) return;
+    const std::vector<Rect> initial_cover{{0,0,64,4},{0,5,64,2}};
+    CHECK(grid[64].rectangles==initial_cover);
+    CHECK((grid[71].rectangles==std::vector<Rect>{{30,30,2,2}}));
+    const auto digest=grid[64].identity.digest;
+    const auto other=grid[71].identity.revision;
+    const auto before=c.metrics().terrain_tiles_checked;
+    const auto claim=[&](int x) {
+        return ProtectedMotionClaim{x,449,c.inspect_world(x,449),static_cast<std::uint64_t>(x),
+            0,0,0,world.stored_mutation_witness(x,449),true};
+    };
+    const std::array claims{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    const auto restored=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-before==3); // Install, verify live claims, remove.
+    CHECK(restored[64].rectangles==initial_cover && restored[64].identity.digest==digest);
+    CHECK(restored[71].identity.revision==other);
+
+    // A payload can change without any hardness or coordinate change.
+    // Revoke only its exclusion, then accept a new claim at the same site.
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    const auto revision=world.hard_surface_revision();
+    world.set_temperature(64,449,350);
+    CHECK(world.hard_surface_revision()==revision);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{0,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Stale);
+    const std::array renewed{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    world.set_temperature(127,449,351);
+    world.set_temperature(127,449,200);
+    CHECK(c.inspect_world(127,449)==renewed[1].payload);
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Stale);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    CHECK(c.snapshot(false).terrain_chunks[64].identity.digest==digest);
+}
+
 int main() {
+    terrain_claim_and_row_order();
+    standing_posts_do_not_hide_a_cut();
     an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();

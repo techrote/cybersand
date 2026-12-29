@@ -213,7 +213,9 @@ var _hold_roster := false # Several shapes are being installed; the roster is ch
 func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
-	if frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
+	if frozen_grid and not full_evidence and served_covers and not _m5_enabled and _native_world.has_method("object_shard_pending_snapshot"):
+		_material_frame = _native_world.object_shard_pending_snapshot()
+	elif frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
 		_material_frame = _native_world.object_shard_sync_snapshot()
 	else:
 		_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
@@ -364,8 +366,10 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 		var terrain: Dictionary = _install_material_terrain(false)
 		if not terrain.get("accepted",false):
 			return terrain
-		var retained: Dictionary = {}
-		for shard: Dictionary in _material_frame.shards:
+		# The sparse projection returns every current inventory ID. Identity,
+		# dimensions and mass are replaced on activation or geometry install.
+		var retained: Variant = _material_frame.get("retained_ids",{})
+		if retained is Dictionary: for shard: Dictionary in _material_frame.shards:
 			if shard.get("owns_inventory",false):
 				retained[int(shard.id)] = true
 			if _material_bodies.has(int(shard.id)):
@@ -1405,20 +1409,30 @@ var _reads_shapes: int = -1
 # and the solver wakes nobody: what lay asleep on it stays in the air. Wake every
 # piece that touches a rectangle which is no longer there.
 func _wake_near(gone: Array[Rect2], except: int = -1,
-		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY) -> void:
+		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY,
+		sleepers: Dictionary = {}) -> void:
 	if _m5_enabled or (gone.is_empty() and before.is_empty()): return
 	if gone.is_empty() and _reads_lost():
-		var asleep: Array[RigidBody2D] = []
-		var boxes := PackedFloat32Array()
-		for id: Variant in _material_bodies:
-			var record: Dictionary = _material_bodies[id]
-			if int(id) == except or not record.active or not record.node.sleeping: continue
-			var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-			var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
-			asleep.append(record.node)
-			boxes.append_array(PackedFloat32Array([box.position.x,box.position.y,box.end.x,box.end.y]))
-		if asleep.is_empty(): return
-		for index: int in _native_world.cover_lost(before,after,source,boxes): asleep[index].sleeping = false
+		# A run of terrain replacements can wake sleepers but never moves
+		# them or puts another piece to sleep. Its first reading covers all.
+		if sleepers.is_empty():
+			var asleep: Array[RigidBody2D] = []
+			var boxes := PackedFloat32Array()
+			for id: Variant in _material_bodies:
+				var record: Dictionary = _material_bodies[id]
+				if int(id) == except or not record.active or not record.node.sleeping: continue
+				var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+				var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
+				asleep.append(record.node)
+				boxes.append_array(PackedFloat32Array([box.position.x,box.position.y,box.end.x,box.end.y]))
+			sleepers.nodes = asleep
+			sleepers.boxes = boxes
+		if sleepers.nodes.is_empty(): return
+		for index: int in _native_world.cover_lost(before,after,source,sleepers.boxes):
+			var sleeper: RigidBody2D = sleepers.nodes[index]
+			if sleeper.sleeping:
+				sleeper.sleeping = false
+				_cost("cover_wakes",1)
 		return
 	for id: Variant in _material_bodies:
 		var record: Dictionary = _material_bodies[id]
@@ -1733,8 +1747,15 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
 	if shapes_changed:
+		# A little interior corrosion can change exact rectangles without
+		# changing a single collider. Mass and the native receipt still move on.
+		var previous: Variant = record.placed
 		_place_rectangles(node,record,rectangles)
-		_wake_near([],id,record.rectangles,rectangles,pose)
+		if record.get("outline",false) and previous == record.placed:
+			_cost("outline_unchanged",1)
+		else:
+			_wake_near([],id,record.rectangles,rectangles,pose)
+			_cost("cover_replaced",1)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _body_cover_matches(record):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
@@ -1768,7 +1789,7 @@ func _install_required_terrain(required: Array) -> Dictionary:
 		if installed.is_empty(): continue
 		# A signature needs the solver's own answer for what it signs. Every other
 		# collider is read once, before the next step.
-		if not _material_shapes_match(installed.node.get_rid(),installed.placed): return _material_hold("material_terrain_current_readback")
+		if not _terrain_shapes_match(installed.node.get_rid(),installed.placed): return _material_hold("material_terrain_current_readback")
 		receipts.append({"id":int(wanted.id),"revision":installed.revision,"digest":installed.digest})
 	return {"accepted":true,"chunks":receipts}
 
@@ -1776,7 +1797,9 @@ func _install_required_terrain(required: Array) -> Dictionary:
 func _install_material_terrain(receipts: bool = true) -> Dictionary:
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_terrain")
+	var started := Time.get_ticks_usec()
 	var result: Dictionary = _install_material_terrain_inner(receipts)
+	_cost("terrain_install_usec",Time.get_ticks_usec()-started)
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("terrain_install")
 	return result
@@ -1810,7 +1833,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# this owner is enabled in the ordinary Workbench. Preflight the complete
 	# successor so an oversized publication cannot partially replace colliders.
 	var total_rectangles: int = 0
-	var rows: Array = range(chunks.size())
+	var rows: Array = []
 	var whole: bool = true
 	var looked: bool = not _m5_enabled and _native_world.has_method("terrain_changes")
 	var version: int = int(_material_frame.get("terrain_version",0)) if looked and chunks.is_read_only() else 0
@@ -1843,9 +1866,11 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
 			return _material_hold("material_terrain_global_capacity",{
 				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
+	if whole: rows = range(chunks.size())
 	var receipts: Array = []
 	var present: Dictionary = {}
 	var missing := {}
+	var sleepers := {}
 	for index: int in rows:
 		var chunk: Dictionary = chunks[index]
 		var id: int = int(chunk.id)
@@ -1868,14 +1893,16 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 				_cost("terrain_rebuilt_same_digest", 1)
 			var before: PackedInt32Array = previous.get("rectangles",PackedInt32Array())
 			var steady: bool = (steady_shapes or served_covers) and not _m5_enabled and not previous.is_empty() and not rectangles.is_empty()
+			var placing := Time.get_ticks_usec()
 			var node: StaticBody2D = previous.node if steady else StaticBody2D.new()
 			if steady:
 				# No step comes between, so the tile may change where it stands. What
 				# stays keeps its slot, and what rests on it keeps its contacts.
 				_place_rectangles(node,previous,rectangles)
-				if not _material_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
+				_cost("terrain_place_usec",Time.get_ticks_usec()-placing)
+				if not _terrain_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
 				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
-				_wake_near([],-1,before,rectangles)
+				_wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
 				continue
 			node.name = "NativeTerrain_%d" % id
@@ -1888,7 +1915,8 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			else: for shape: CollisionShape2D in _new_material_shapes(rectangles):
 				node.add_child(shape)
 			_material_host.add_child(node)
-			if not _material_shapes_match(node.get_rid(),placed):
+			_cost("terrain_place_usec",Time.get_ticks_usec()-placing)
+			if not _terrain_shapes_match(node.get_rid(),placed):
 				node.free()
 				return _material_hold("material_terrain_readback")
 			if not previous.is_empty():
@@ -1899,9 +1927,9 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			if not previous.is_empty():
 				previous.node.free()
 			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":placed,"served":served_covers}
-			if not previous.is_empty(): _wake_near([],-1,before,rectangles)
+			if not previous.is_empty(): _wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 		var installed: Dictionary = _material_terrain[id]
-		if not _material_shapes_match(installed.node.get_rid(),installed.placed):
+		if not _terrain_shapes_match(installed.node.get_rid(),installed.placed):
 			return _material_hold("material_terrain_current_readback")
 		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
@@ -1915,12 +1943,15 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 		# The lists for the read back name every tile of the World. When the grid they
 		# name differs from this one in a few rows, only those rows are written again.
 		if not whole and is_same(_terrain_listed,standing) and _terrain_bodies.size() == chunks.size():
+			var listing := Time.get_ticks_usec()
 			for index: int in rows:
 				var installed: Dictionary = _material_terrain.get(int(chunks[index].id),missing)
 				if installed.is_empty(): return _material_hold("material_terrain_current_readback")
 				_terrain_bodies[index] = installed.node.get_rid()
 				_terrain_covers[index] = installed.placed
 			_terrain_listed = chunks
+			_cost("terrain_list_usec",Time.get_ticks_usec()-listing)
+			_cost("terrain_list_patched",rows.size())
 		_installed_grid = chunks
 		_installed_version = version
 		_terrain_read = false
@@ -1940,9 +1971,17 @@ var _terrain_bodies: Array[RID] = []
 var _terrain_covers: Array[PackedInt32Array] = []
 
 
+func _terrain_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
+	var started := Time.get_ticks_usec()
+	var matches := _material_shapes_match(rid,rectangles)
+	_cost("terrain_read_usec",Time.get_ticks_usec()-started)
+	return matches
+
+
 func _terrain_read_back() -> bool:
 	if _closing_turn or _terrain_read: return true
 	if not is_same(_terrain_listed,_installed_grid):
+		var listing := Time.get_ticks_usec()
 		_terrain_listed = []
 		_terrain_bodies.clear()
 		_terrain_covers.clear()
@@ -1952,17 +1991,24 @@ func _terrain_read_back() -> bool:
 			_terrain_bodies.append(installed.node.get_rid())
 			_terrain_covers.append(installed.placed)
 		_terrain_listed = _installed_grid
+		_cost("terrain_list_usec",Time.get_ticks_usec()-listing)
+		_cost("terrain_list_full",_installed_grid.size())
+	var reading := Time.get_ticks_usec()
 	if _reads_shapes == 1:
 		var total: int = _terrain_bodies.size()
-		if terrain_rounds > 1 and not _m5_enabled:
-			# Whatever changed was read back where it was placed. The rest takes turns.
-			var share: int = ceili(float(total)/terrain_rounds)
-			if _terrain_round*share >= total: _terrain_round = 0
-			var from: int = _terrain_round*share
+		if terrain_rounds > 1 and total > 0 and not _m5_enabled:
+			# Edits were verified immediately in the install. Keep exactly the
+			# same sweep length for standing shapes, but sample every layer on
+			# each pass so dense lower streets don't all fall on one turn.
+			var share := ceili(float(total)/terrain_rounds)
+			var rounds := ceili(float(total)/share)
+			if _terrain_round >= rounds: _terrain_round = 0
+			var from := _terrain_round
 			_terrain_round += 1
-			if _native_world.bodies_shapes_mismatch(_terrain_bodies.slice(from,from+share),_terrain_covers.slice(from,from+share)) >= 0: return false
+			if _native_world.bodies_shapes_mismatch(_terrain_bodies.slice(from,total,rounds),_terrain_covers.slice(from,total,rounds)) >= 0: return false
 		elif _native_world.bodies_shapes_mismatch(_terrain_bodies,_terrain_covers) >= 0: return false
 	else: for index: int in _terrain_bodies.size(): if not _material_shapes_match(_terrain_bodies[index],_terrain_covers[index]): return false
+	_cost("terrain_read_usec",Time.get_ticks_usec()-reading)
 	_terrain_read = true
 	return true
 

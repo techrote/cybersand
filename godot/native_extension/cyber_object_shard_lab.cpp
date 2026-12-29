@@ -247,6 +247,16 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(sweep_samples); COPY_METRIC(world_ns); COPY_METRIC(chemistry_ns);
     COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns); COPY_METRIC(raster_replays); COPY_METRIC(plan_reuses);
     COPY_METRIC(discovery_ns); COPY_METRIC(terrain_ns); COPY_METRIC(exchange_ns); COPY_METRIC(relocation_ns);
+    COPY_METRIC(raster_generate_ns); COPY_METRIC(raster_replay_ns); COPY_METRIC(material_scan_ns);
+    COPY_METRIC(destination_ns); COPY_METRIC(compose_ns); COPY_METRIC(swift_ns); COPY_METRIC(head_flow_ns);
+    COPY_METRIC(growth_ns); COPY_METRIC(wake_cover); COPY_METRIC(wake_overlap); COPY_METRIC(wake_unchanged);
+    COPY_METRIC(wake_sweep); COPY_METRIC(wake_contact); COPY_METRIC(mask_blocks_read); COPY_METRIC(mask_blocks_skipped);
+    COPY_METRIC(terrain_scan_ns); COPY_METRIC(terrain_build_ns); COPY_METRIC(terrain_claim_ns);
+    COPY_METRIC(terrain_rebuilt); COPY_METRIC(terrain_tiles_checked); COPY_METRIC(terrain_deferred);
+    COPY_METRIC(raster_patch_words); COPY_METRIC(raster_patch_passes); COPY_METRIC(raster_paint_cells);
+    COPY_METRIC(capture_prepare_ns); COPY_METRIC(capture_seed_ns); COPY_METRIC(capture_geometry_ns);
+    COPY_METRIC(capture_validate_ns); COPY_METRIC(capture_debit_ns);
+    COPY_METRIC(frontier_finalized); COPY_METRIC(frontier_work);
     COPY_METRIC(snapshot_ns); COPY_METRIC(maximum_pause_ns); COPY_METRIC(maximum_geometry_age);
     COPY_METRIC(maximum_geometry_wait_ns);
     COPY_METRIC(maximum_product_age); COPY_METRIC(coordinator_bytes); COPY_METRIC(world_bytes);
@@ -976,7 +986,7 @@ void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool 
     }
 }
 
-Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen) {
+Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen, bool changes_only) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
@@ -1065,7 +1075,12 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         output["reabsorption"]=reabsorption;
         Array shards;
         if (source.shards.size()>carrier_cache_.size()) return fail("CarrierSnapshotCapacity");
-        fill_carriers(source.shards, full_evidence);
+        // Ordinary physics needs a complete list of owners for retirement,
+        // but full rows only for operations awaiting a receipt. A moving
+        // pose alone otherwise recreates every row on every busy turn.
+        changes_only = changes_only && shared_grid && !full_evidence && !frozen;
+        PackedInt64Array retained;
+        if (!changes_only) fill_carriers(source.shards, full_evidence);
         std::size_t slot=0;
         for (const auto& shard : source.shards) {
             auto& cached=carrier_cache_[slot++];
@@ -1073,6 +1088,12 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             const auto handle = shard.handle();
             const os::BodyView* body = nullptr;
             for (const auto& candidate : source.bodies) if (candidate.shard == handle) { body = &candidate; break; }
+            if (changes_only) {
+                if (shard.owns_inventory()) retained.push_back(static_cast<std::int64_t>(handle.id));
+                if (!(body && body->geometry_pending) &&
+                    !(source.promotion.present && source.promotion.shard == handle) &&
+                    !(source.reabsorption.present && source.reabsorption.shard == handle)) continue;
+            }
             const auto bounds = shard.bounds();
             const auto& geometry = shard.geometry();
             // Within one synchronization most pieces are read several times and
@@ -1161,6 +1182,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             shards.push_back(row);
         }
         output["shards"] = shards;
+        if (changes_only) output["retained_ids"] = retained;
         if (!full_evidence || frozen) {
             output["evidence_scope"] = frozen ? "presentation" : "synchronization";
             return output;

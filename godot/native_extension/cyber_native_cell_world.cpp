@@ -305,6 +305,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_metrics"), &CyberNativeCellWorld::object_shard_metrics);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
+    ClassDB::bind_method(D_METHOD("object_shard_pending_snapshot"), &CyberNativeCellWorld::object_shard_pending_snapshot);
     ClassDB::bind_method(D_METHOD("get_material_counts", "materials"), &CyberNativeCellWorld::get_material_counts);
     ClassDB::bind_method(D_METHOD("object_shard_loose_specks", "limit"), &CyberNativeCellWorld::object_shard_loose_specks);
     ClassDB::bind_method(D_METHOD("object_shard_blast_pieces", "at", "radius"), &CyberNativeCellWorld::object_shard_blast_pieces);
@@ -1018,12 +1019,28 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 // The session's counters by themselves; a snapshot copies every piece to say the same.
 Dictionary CyberNativeCellWorld::object_shard_metrics() const {
     if (!shard_owner()) return {};
-    return shard_lab_->metrics();
+    auto out = shard_lab_->metrics();
+    // Cumulative World counters at the same owned boundary as displacement.
+    // These phases are already inside World::tick().
+    if (world_ && world_->wave_flow_enabled()) {
+        const auto wave = world_->wave_flow_diagnostics();
+        out["wave_prepare_ns"] = static_cast<std::int64_t>(wave.prepare_nanoseconds);
+        out["wave_column_ns"] = static_cast<std::int64_t>(wave.column_nanoseconds);
+        out["wave_flux_ns"] = static_cast<std::int64_t>(wave.flux_nanoseconds);
+        out["wave_apply_ns"] = static_cast<std::int64_t>(wave.apply_nanoseconds);
+        out["wave_merge_ns"] = static_cast<std::int64_t>(wave.merge_nanoseconds);
+        out["wave_launch_ns"] = static_cast<std::int64_t>(wave.launch_nanoseconds);
+    }
+    return out;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
+Dictionary CyberNativeCellWorld::object_shard_pending_snapshot() {
+    if (!shard_owner()) return {};
+    return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true, false, true);
 }
 // Fixed crumbs that hang on nothing, as cells. See Coordinator::loose_specks.
 Array CyberNativeCellWorld::object_shard_loose_specks(int limit) const {
@@ -1069,6 +1086,53 @@ bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32A
 // Which of `boxes` (four corners each: x, y, right, bottom) touch a rectangle of `before` that
 // `after` no longer has. The rectangles are placed by `pose`.
 PackedInt32Array CyberNativeCellWorld::cover_lost(const PackedInt32Array& before, const PackedInt32Array& after, const Transform2D& pose, const PackedFloat32Array& boxes) {
+    // One standing terrain tile. A hole in its left end may split a long
+    // rectangle all the way across. Only cells that actually lost support
+    // can wake a sleeper. Larger or rotated loose covers take the path below.
+    if (pose == Transform2D() && before.size() >= 4 && before.size()%4 == 0 && after.size()%4 == 0) {
+        const auto* old = before.ptr();
+        std::int64_t x = old[0], y = old[1], right = x, bottom = y;
+        for (std::int64_t i = 0; i < before.size(); i += 4) {
+            x = std::min<std::int64_t>(x, old[i]); y = std::min<std::int64_t>(y, old[i+1]);
+            right = std::max(right, std::int64_t{old[i]} + old[i+2]);
+            bottom = std::max(bottom, std::int64_t{old[i+1]} + old[i+3]);
+        }
+        if (right-x <= 64 && bottom-y <= 64) {
+            std::array<std::uint64_t,64> lost{};
+            const auto span = [](std::int64_t start, std::int64_t end) {
+                return (~std::uint64_t{} << start) & (~std::uint64_t{} >> (64-end));
+            };
+            const auto paint = [&](const PackedInt32Array& cover, bool taking) {
+                const auto* rect = cover.ptr();
+                for (std::int64_t i = 0; i < cover.size(); i += 4) {
+                    const auto first = std::max<std::int64_t>(0, rect[i]-x);
+                    const auto end = std::min<std::int64_t>(64, rect[i]-x+rect[i+2]);
+                    if (first >= end) continue;
+                    const auto bits = span(first,end);
+                    const auto until = std::min<std::int64_t>(64, rect[i+1]-y+rect[i+3]);
+                    for (auto row = std::max<std::int64_t>(0, rect[i+1]-y); row < until; ++row) {
+                        auto& line = lost[static_cast<std::size_t>(row)];
+                        if (taking) line &= ~bits; else line |= bits;
+                    }
+                }
+            };
+            paint(before,false); paint(after,true);
+            PackedInt32Array out;
+            const auto* box = boxes.ptr();
+            for (std::int64_t i = 0; i < boxes.size()/4; ++i, box += 4) {
+                if (!std::isfinite(box[0]) || !std::isfinite(box[1]) || !std::isfinite(box[2]) || !std::isfinite(box[3])) continue;
+                const auto clip = [](double value) { return std::clamp(value,0.0,64.0); };
+                const auto first = static_cast<std::int64_t>(clip(box[0]-static_cast<double>(x)));
+                const auto end = static_cast<std::int64_t>(std::ceil(clip(box[2]-static_cast<double>(x))));
+                if (first >= end) continue;
+                const auto bits = span(first,end);
+                const auto until = static_cast<std::size_t>(std::ceil(clip(box[3]-static_cast<double>(y))));
+                for (auto row = static_cast<std::size_t>(clip(box[1]-static_cast<double>(y))); row < until; ++row)
+                    if (lost[row] & bits) { out.push_back(static_cast<std::int32_t>(i)); break; }
+            }
+            return out;
+        }
+    }
     using Rect = std::array<std::int32_t, 4>;
     const auto read = [](const PackedInt32Array& from) {
         std::vector<Rect> out(static_cast<std::size_t>(from.size() / 4));

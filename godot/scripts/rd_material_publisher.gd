@@ -2,7 +2,7 @@ extends RefCounted
 
 ## The World's picture on Vulkan, by changed tiles. The whole of a great World is sixteen
 ## million bytes, and sending all of them for every turn took a third of a frame. Here the
-## changed tiles go into one small staging texture, and the graphics card writes each into
+## changed tiles go into one packed staging buffer, and the graphics card writes each into
 ## its place. Two pictures take turns, as the shader blends from the last one to this one;
 ## each remembers which tiles it has missed while the other was being written.
 ##
@@ -11,18 +11,23 @@ extends RefCounted
 ## Strata has one current plane and keeps all four bytes, including alpha.
 const TILE := 64
 const ACROSS := 16                 # Tiles in a row of the staging texture.
-const CAPACITIES: Array[int] = [4,16,64] # Rows of it: 64, 256 or 1024 tiles.
+const CAPACITIES: Array[int] = [1,4,8,16,64] # CPU scratch, allocated on demand.
 const PLACE := """#version 450
 layout(local_size_x = 8, local_size_y = 8) in;
-layout(set = 0, binding = 0) uniform sampler2D staging;
+layout(set = 0, binding = 0, std430) readonly buffer Staging { uint cells[]; };
 layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
-layout(push_constant) uniform Run { ivec2 from; ivec2 to; ivec2 size; int keep_alpha; int spare; } run;
+layout(set = 0, binding = 2, std430) readonly buffer Addresses { ivec2 destination[]; };
+layout(push_constant, std430) uniform Run { int across; int tile; int wide; int keep_alpha; } run;
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
-	if (any(greaterThanEqual(at, run.size))) return;
-	vec4 cell = texelFetch(staging, run.from + at, 0);
+	int i = int(gl_GlobalInvocationID.z);
+	ivec2 from = ivec2(i % run.across, i / run.across) * run.tile + at;
+	int offset = from.y * (run.across * run.tile) + from.x;
+	uint word = cells[run.wide != 0 ? offset : (offset >> 1)];
+	vec4 cell = run.wide != 0 ? unpackUnorm4x8(word)
+		: vec4(unpackUnorm4x8(word >> (16 * (offset & 1))).rg, 0.0, 1.0);
 	if (run.keep_alpha == 0) cell.a = 1.0;
-	imageStore(picture, run.to + at, cell);
+	imageStore(picture, destination[i] + at, cell);
 }
 """
 
@@ -45,8 +50,9 @@ var _size := Vector2i.ZERO
 var _tiles := Vector2i.ZERO
 var _shader := RID()
 var _pipeline := RID()
-var _sampler := RID()
-var _staging := {}                 # rows of tiles -> {rid, image}
+var _pixels := RID()
+var _addresses := RID()
+var _staging := {}                 # rows of tiles -> CPU scratch image
 
 
 static func supported() -> bool:
@@ -65,7 +71,7 @@ static func create_pair(now: Image, before: Image) -> RefCounted:
 # already held by the fracture renderer. Publish only this plane's dirty
 # cells, without allocating a second interpolation history.
 static func create_surface(image: Image) -> RefCounted:
-	if not supported() or image == null or image.has_mipmaps() or image.get_format() != Image.FORMAT_RGBA8 \
+	if not supported() or image == null or image.has_mipmaps() or image.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_RGBA8] \
 			or image.get_width()%TILE != 0 or image.get_height()%TILE != 0: return null
 	var made: RefCounted = load("res://scripts/rd_material_publisher.gd").new()
 	return made if made._setup(image,null) else null
@@ -82,7 +88,10 @@ func _setup(now: Image, before: Image) -> bool:
 	if not spirv.compile_error_compute.is_empty(): return false
 	_shader = device.shader_create_from_spirv(spirv)
 	_pipeline = device.compute_pipeline_create(_shader)
-	_sampler = device.sampler_create(RDSamplerState.new())
+	var count: int = ACROSS*mini(CAPACITIES[-1],ceili(float(_tiles.x*_tiles.y)/ACROSS))
+	_pixels = device.storage_buffer_create(count*TILE*TILE*(4 if _format == Image.FORMAT_RGBA8 else 2))
+	_addresses = device.storage_buffer_create(count*8)
+	if not _pixels.is_valid() or not _addresses.is_valid(): return false
 	current = _plane(now)
 	previous = _plane(before) if before != null else current
 	return _pipeline.is_valid() and current != null and previous != null
@@ -125,71 +134,81 @@ func publish(image: Image, rectangles: PackedInt32Array) -> bool:
 	previous = current
 	current = target
 	var due: int = target.missed.count(1)
+	var remaining := due
+	var submit_usec := 0
 	var bytes := 0
 	var runs := 0
 	var at := target.missed.find(1)
-	while at >= 0: # One staging texture holds a thousand tiles; a whole World takes a few of them.
-		var stage := _stage(target.missed.count(1))
-		if stage.is_empty(): return false
-		var copies: Array = [] # From, to and size of each run, in cells.
+	while at >= 0: # One buffer holds a thousand tiles; a whole World takes a few of them.
+		var count: int = mini(remaining,ACROSS*CAPACITIES[-1])
+		remaining -= count
+		var stage := _stage(count)
+		var copies := PackedInt32Array()
+		copies.resize(count*2)
 		var free := 0
-		while at >= 0 and free < ACROSS*int(stage.rows):
+		while free < count:
 			# As many as follow in this row of the World and fit into this row of the staging texture.
 			var length := 1
 			while (at+length)%_tiles.x != 0 and length < ACROSS-free%ACROSS and target.missed[at+length] == 1: length += 1
 			var to := Vector2i(at%_tiles.x,at/_tiles.x)*TILE
 			var from := Vector2i(free%ACROSS,free/ACROSS)*TILE
-			stage.image.blit_rect(image,Rect2i(to,Vector2i(length*TILE,TILE)),from)
-			copies.append([from,to,Vector2i(length*TILE,TILE)])
-			for tile: int in range(at,at+length): target.missed[tile] = 0
+			stage.blit_rect(image,Rect2i(to,Vector2i(length*TILE,TILE)),from)
+			runs += 1
+			for k: int in length:
+				target.missed[at+k] = 0
+				copies[(free+k)*2] = to.x+k*TILE
+				copies[(free+k)*2+1] = to.y
 			free += length
 			at = target.missed.find(1,at+length)
-		var data: PackedByteArray = stage.image.get_data()
-		bytes += data.size(); runs += copies.size()
-		if not _place(stage.rid,data,target.held,copies): return false
+		# Only the final tile row may be partial. The shader never reads
+		# past the final destination. The last source byte may end mid-row.
+		var occupied := ((count-1)/ACROSS*TILE+TILE-1)*ACROSS*TILE+((count-1)%ACROSS+1)*TILE
+		var amount := occupied*(4 if _format == Image.FORMAT_RGBA8 else 2)
+		bytes += amount+copies.size()*4
+		var data := stage.get_data()
+		var submitting := Time.get_ticks_usec()
+		if not _place(data,amount,target.held,copies): return false
+		submit_usec += Time.get_ticks_usec()-submitting
 	last_update = {"mode":"tiles","submitted_bytes":bytes,"candidate_tiles":_tiles.x*_tiles.y,"updated_tiles":due,"tile_count":_tiles.x*_tiles.y,
-		"copy_run_count":runs,"tile_assembly_usec":0,"backend_submit_usec":Time.get_ticks_usec()-started}
+		"copy_run_count":runs,"tile_assembly_usec":Time.get_ticks_usec()-started-submit_usec,"backend_submit_usec":submit_usec}
 	return true
 
 
-func _place(staging: RID, data: PackedByteArray, picture: RID, copies: Array) -> bool:
+# One dispatch per batch, independent of how many isolated runs are dirty.
+func _place(data: PackedByteArray, amount: int, picture: RID, copies: PackedInt32Array) -> bool:
 	var device := RenderingServer.get_rendering_device()
-	if device.texture_update(staging,0,data) != OK: return false
-	var from := RDUniform.new()
-	from.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; from.binding = 0
-	from.add_id(_sampler); from.add_id(staging)
-	var to := RDUniform.new()
-	to.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; to.binding = 1
-	to.add_id(picture)
-	var bound := UniformSetCacheRD.get_cache(_shader,0,[from,to] as Array[RDUniform])
+	if device.buffer_update(_pixels,0,amount,data) != OK or device.buffer_update(_addresses,0,copies.size()*4,copies.to_byte_array()) != OK: return false
+	var bindings: Array[RDUniform] = []
+	for rid: RID in [_pixels,picture,_addresses]:
+		var u := RDUniform.new()
+		u.binding = bindings.size()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE if u.binding == 1 else RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
+		u.add_id(rid)
+		bindings.append(u)
+	var bound := UniformSetCacheRD.get_cache(_shader,0,bindings)
 	if not bound.is_valid(): return false
 	var list := device.compute_list_begin()
 	device.compute_list_bind_compute_pipeline(list,_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
-	for copy: Array in copies:
-		var push := PackedInt32Array([copy[0].x,copy[0].y,copy[1].x,copy[1].y,copy[2].x,copy[2].y,int(current == previous),0]).to_byte_array()
-		device.compute_list_set_push_constant(list,push,push.size())
-		device.compute_list_dispatch(list,copy[2].x/8,copy[2].y/8,1)
+	var push := PackedInt32Array([ACROSS,TILE,int(_format == Image.FORMAT_RGBA8),int(current == previous)]).to_byte_array()
+	device.compute_list_set_push_constant(list,push,push.size())
+	device.compute_list_dispatch(list,TILE/8,TILE/8,copies.size()/2)
 	device.compute_list_end()
 	return true
 
 
-func _stage(due: int) -> Dictionary:
+func _stage(due: int) -> Image:
 	for rows: int in CAPACITIES:
-		if due > rows*ACROSS and rows != CAPACITIES[-1]: continue
+		if due > rows*ACROSS: continue
 		if not _staging.has(rows):
-			var size := Vector2i(ACROSS,rows)*TILE
-			var rid: RID = RenderingServer.get_rendering_device().texture_create(_kind(size,RenderingDevice.DATA_FORMAT_R8G8_UNORM if _format == Image.FORMAT_RG8 else RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM,
-				RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT | RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT),RDTextureView.new())
-			if not rid.is_valid(): return {}
-			_staging[rows] = {"rid":rid,"rows":rows,"image":Image.create_empty(size.x,size.y,false,_format)}
+			_staging[rows] = Image.create_empty(ACROSS*TILE,rows*TILE,false,_format)
 		return _staging[rows]
-	return {}
+	return null
 
 
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_PREDELETE: return
 	var device := RenderingServer.get_rendering_device()
 	if device == null: return
-	for rid: RID in _staging.values().map(func(stage: Dictionary) -> RID: return stage.rid)+[_shader,_sampler]: # The pipeline goes with its shader.
+	for rid: RID in [_pixels,_addresses,_shader]: # The pipeline goes with its shader.
 		if rid.is_valid(): device.free_rid(rid)

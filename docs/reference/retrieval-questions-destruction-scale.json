@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-28",
+  "purpose": "Additional Workbench questions for the Destruction at Scale candidate.",
+  "questions": [
+    {
+      "id": "DS-001",
+      "query": "Why did the neighboring bay lose its east deck after cutting the west post and how soon should the full span move?",
+      "canonical": ["operations/destruction-at-scale.md", "operations/breakable-worlds.md"],
+      "facts": ["Several stressed joints failed along one load path.", "Cutting every post releases one body at +1 with motion by +5."],
+      "sources": ["../godot/tests/test_workbench_destruction_bays.gd", "../native/include/cybersand/object_shard_strain.hpp"]
+    },
+    {
+      "id": "DS-002",
+      "query": "When does a moving loose slab outside the camera require another fixture shadow row after a shutter blast?",
+      "canonical": ["operations/materials-reactions-light.md", "operations/destruction-at-scale.md"],
+      "facts": ["The old and new silhouette bounds can affect any light whose rays touch them.", "Mount checks are independent of whether the fixture traces shadows."],
+      "sources": ["../godot/scripts/light_fixtures.gd", "../godot/tests/test_light_fixtures_render.gd"]
+    },
+    {
+      "id": "DS-003",
+      "query": "How do I repeat a lit Last City acidfall comparison on DevRig and separate it from the whole map fallback?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["Measure both.cmd records the four main cases. Use -Case all for the extended controls.", "The lit eastern dome uses 1460 by 882 cells. The whole map exceeds the lighting limit."],
+      "sources": ["../tools/destruction/capture.gd"]
+    },
+    {
+      "id": "DS-004",
+      "query": "Why must an unchanged ObjectShard mask still check live acid and overlapping ownership when a slab moves?",
+      "canonical": ["architecture/objectshard-under-collapse.md", "operations/destruction-at-scale.md"],
+      "facts": ["Old and new runs dirty words that replay in slot order.", "Acid at a stopped slab must stay discoverable."],
+      "sources": ["../native/src/object_shard_coordinator.cpp", "../native/src/world.cpp"]
+    },
+    {
+      "id": "DS-005",
+      "query": "Which Extreme floors have to fall and how can the evaluator distinguish fresh draws from repeated frames?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["L0 and R0 release on turn 242.", "Overlay publication and World texture serial are separate observations."],
+      "sources": ["../tools/destruction/capture.gd", "../godot/scripts/workbench_collapse_theatre.gd"]
+    }
+  ]
+}

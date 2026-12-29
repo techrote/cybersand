@@ -25,7 +25,7 @@ public:
           revisions_(checked_area(width, height)),
           materials_(revisions_.size(), Material::Empty),
           queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()),
-          lava_(revisions_.size()), tiles_(static_cast<std::size_t>((width + 63U) / 64U) * ((height + 63U) / 64U), 1U) {}
+          lava_(revisions_.size()), tiles_((static_cast<std::size_t>((width + 63U) / 64U) * ((height + 63U) / 64U) + 63U) / 64U, UINT64_MAX) {}
 
     void observe(std::int64_t x, std::int64_t y, Material material) noexcept {
         if (!contains(x, y)) return;
@@ -78,7 +78,7 @@ public:
         else ++incarnation_;
         if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) exhausted_ = true;
         else ++topology_revision_;
-        std::fill(tiles_.begin(), tiles_.end(), std::uint8_t{1});
+        std::fill(tiles_.begin(), tiles_.end(), UINT64_MAX);
         for (std::size_t i = 0; i < revisions_.size(); ++i) {
             if (revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; break; }
             revisions_[i] = ++revision_;
@@ -113,10 +113,10 @@ public:
         default: return 0.F;
         }
     }
-    // Whether a hard cell came or went in this 64 by 64 tile since it was last asked.
-    [[nodiscard]] bool take_tile(std::size_t index) noexcept {
-        if (index >= tiles_.size()) return true;
-        const bool changed = tiles_[index] != 0; tiles_[index] = 0; return changed;
+    // One bit per 64 by 64 tile that gained or lost hard cells.
+    [[nodiscard]] std::uint64_t take_tiles(std::size_t word) noexcept {
+        if (word >= tiles_.size()) return UINT64_MAX;
+        const auto bits = tiles_[word]; tiles_[word] = 0; return bits;
     }
     void reset_empty() noexcept {
         std::fill(materials_.begin(),materials_.end(),Material::Empty);
@@ -217,7 +217,7 @@ public:
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
             materials_.capacity() * sizeof(Material) + queued_.capacity() +
-            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity() + tiles_.capacity();
+            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity() + tiles_.capacity() * sizeof(std::uint64_t);
     }
 private:
     struct Heat { float sum{}, x{}, y{}; };
@@ -246,7 +246,10 @@ private:
     void changed(std::size_t at, std::int64_t x, std::int64_t y, Material material) noexcept {
         if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
         const auto previous = topology_class(materials_[at]);
-        if (hard(materials_[at]) != hard(material)) tiles_[tile(at)] = 1;
+        if (hard(materials_[at]) != hard(material)) {
+            const auto index = tile(at);
+            tiles_[index / 64U] |= std::uint64_t{1} << (index % 64U);
+        }
         materials_[at] = material;
         // Fire/Smoke/Sand motion is still payload-observed, but it cannot
         // create a Wood bond or remove a scenery anchor. Such movement
@@ -316,7 +319,7 @@ private:
     std::vector<std::uint8_t> lava_;
     std::uint64_t lava_tick_{};
     std::uint16_t lava_first_mutable_id_{1};
-    std::vector<std::uint8_t> tiles_;
+    std::vector<std::uint64_t> tiles_;
     std::size_t head_{}, count_{};
 };
 

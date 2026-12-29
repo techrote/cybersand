@@ -139,6 +139,7 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     phase_ = Phase::Prepared;
     authoritative_ = false;
     geometry_dirty_ = true;
+    known_islands_ = 0;
     geometry_dirty_tick_ = tick;
     quiet_until_ = kNever;
     material_revision_ = topology_revision_ = 1;
@@ -171,6 +172,24 @@ void Shard::refresh_neighbor_surfaces(std::size_t index) noexcept {
     if (index + width < area()) refresh_surface(index + width);
 }
 
+// A path through a removed cell can be rerouted if its remaining four
+// neighbours are connected on the surrounding ring. Corners are bridges,
+// never links by themselves. An inconclusive ring requires the exact flood.
+bool Shard::connected_around(std::size_t index) const noexcept {
+    const auto w=static_cast<std::size_t>(bounds_.width);
+    const bool up=index>=w && structural(index-w);
+    const bool left=index%w && structural(index-1);
+    const bool down=index+w<area() && structural(index+w);
+    const bool right=index%w+1<w && structural(index+1);
+    const int neighbours=up+left+down+right;
+    if (neighbours<=1) return neighbours==1;
+    const int bridges=(up && left && structural(index-w-1))+
+        (up && right && structural(index-w+1))+
+        (down && left && structural(index+w-1))+
+        (down && right && structural(index+w+1));
+    return bridges>=neighbours-1;
+}
+
 Outcome Shard::validate_cell_write(std::size_t index, Payload value, Role role_value,
         std::uint64_t tick, bool replace_identity) const noexcept {
     if (index >= area() || !permitted(value, role_value)) return Outcome::Unsupported;
@@ -193,6 +212,11 @@ Outcome Shard::validate_cell_write(std::size_t index, Payload value, Role role_v
 
 Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         std::uint64_t tick, bool replace_identity) noexcept {
+    return write_cell(index, value, role_value, tick, replace_identity, true);
+}
+
+Outcome Shard::write_cell(std::size_t index, Payload value, Role role_value,
+        std::uint64_t tick, bool replace_identity, bool refresh_neighbors) noexcept {
     const auto admitted = validate_cell_write(index, value, role_value, tick, replace_identity);
     if (admitted != Outcome::Accepted) return admitted;
     const auto before = payload(index);
@@ -227,7 +251,8 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
     ++material_revision_;
     if (topology_changed) {
         ++topology_revision_;
-        refresh_neighbor_surfaces(index);
+        if (known_islands_!=1 || old_role!=Role::Structural || !connected_around(index)) known_islands_=0;
+        if (refresh_neighbors) refresh_neighbor_surfaces(index);
     }
     if (geometry_changed) {
         if (!geometry_dirty_) geometry_dirty_tick_ = tick;
@@ -356,17 +381,9 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
     return Outcome::Accepted;
 }
 
-Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
-        bool prepared_cover) noexcept {
-    if (!geometry_dirty_) return Outcome::Accepted;
-    if (geometry_.revision == kNever) return Outcome::GenerationExhausted;
-    const auto cover = prepared_cover ? Outcome::Accepted : build_shape_cover(scratch,area());
-    if (cover != Outcome::Accepted) {
-        if (authoritative_ && cover == Outcome::Capacity) phase_ = Phase::Suspended;
-        return cover;
-    }
+std::uint32_t Shard::count_islands(GeometryScratch& scratch) noexcept {
+    if (known_islands_) return known_islands_;
     const auto width = static_cast<std::size_t>(bounds_.width);
-
     std::fill_n(scratch.seen_.begin(), area(), std::uint8_t{0});
     std::uint32_t islands = 0;
     for (std::size_t start = 0; start < area(); ++start) {
@@ -389,7 +406,22 @@ Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
             if (index + width < area()) enqueue(index + width);
         }
     }
+    known_islands_=islands;
+    return islands;
+}
 
+Outcome Shard::rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
+        bool prepared_cover) noexcept {
+    if (!geometry_dirty_) return Outcome::Accepted;
+    if (geometry_.revision == kNever) return Outcome::GenerationExhausted;
+    const auto cover = prepared_cover ? Outcome::Accepted : build_shape_cover(scratch,area());
+    if (cover != Outcome::Accepted) {
+        if (authoritative_ && cover == Outcome::Capacity) phase_ = Phase::Suspended;
+        return cover;
+    }
+    const auto width = static_cast<std::size_t>(bounds_.width);
+
+    const auto islands = count_islands(scratch);
     MassProperties mass{};
     for (std::size_t index = 0; index < area(); ++index) {
         if (roles_[index] != Role::Structural && roles_[index] != Role::Cargo) continue;
@@ -1039,6 +1071,7 @@ Outcome Registry::quarantine_partial_commit(Handle handle,
         if (shard->material_revision_ != kNever) ++shard->material_revision_;
         if (shard->topology_revision_ != kNever) ++shard->topology_revision_;
         shard->geometry_dirty_ = true;
+        shard->known_islands_ = 0;
         for (std::size_t index = 0; index < shard->area(); ++index) shard->refresh_surface(index);
     }
     shard->phase_ = Phase::Quarantined;

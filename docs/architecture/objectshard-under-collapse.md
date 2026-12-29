@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
 canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-28
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
@@ -73,6 +73,23 @@ by what broke them: crushed, shed or cut. The rest is destroyed and counted. It 
 100 everywhere but in the theatre. Rubble made this way is Stone in state 2, which
 runs like a powder; built Stone keeps standing.
 
+## How does a local cut find real support?
+
+The rooted survey remembers one proven continuous run from the bottom edge
+per column. Removing a cell truncates that proof before discovery. Missing
+proofs fall back to the existing frontier, including cross-chunk walks.
+General strength rereads changed 8 × 8 blocks. It keeps routes when their
+part counts, labelled faces and per-part strengths match. Interior cuts can
+therefore change weight without rebuilding routes. Every answer still applies
+the new weight, moving loads and blows. A changed port or strength rebuilds
+the graph. During that rebuild the owner records two bytes per block for
+horizontal and vertical contacts in section order. This lets the strength
+worker measure uninterrupted contact depth without revisiting both blocks.
+A block spanning chunks reads each stored cell at its own address. Adjacent sections sharing
+a load path compete at yield, as described in [Breakable worlds](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
+The [scale evaluator](../operations/destruction-at-scale.md) separates solver work
+from lost cells, body creation and motion.
+
 ## How many pieces may be loose?
 
 16 to 256, chosen when Structures starts (**Loose pieces**, or `body_slots` in
@@ -91,15 +108,29 @@ code before it.
 - Occupancy is composed once a segment, at the new poses, instead of twice.
 - What the per-segment passes ask of a piece's material (fuel, open pockets,
   outline) is worked out once per material revision.
-- Unchanged pieces share one frozen row between snapshots; unchanged terrain
-  tiles are neither rebuilt nor re-verified. Every terrain collider is still read
-  back from the solver once before each step.
+- Unchanged pieces share one frozen row between snapshots. Each changed
+  terrain shape gets immediate solver readback. In Collapse, standing shapes
+  are read in strided slices across a sweep of up to 16 rounds. A dense
+  floor no longer puts every expensive read in one slice. The owner patches
+  the live list only when the slot membership and order permit it. Ordinary
+  single-round verification and M5 retain their full checks.
 - Losing a surface cell of a part tied to the canvas edge no longer walks the
   whole part, if what surrounds the cell still touches itself around it.
 
 On a World of millions of cells the cost has to follow what changed, not the size:
 
-- Terrain tiles are read again only where a hard cell came or went.
+- A bit per 64 × 64 tile records hard edits. Rebuild consumes the union
+  of those words, deferred bites and the tiles with former or current
+  protected claims. Each live relocatable claim needs a matching payload
+  and mutation witness even at an unchanged address. The coordinator
+  bounds the overlay by the existing claim capacity. Partial edge tiles
+  clip to the attachment and the standalone lab retains the full scan.
+  Only matching runs in the preceding row extend a rectangle. The order
+  of new rectangles and the identity of unchanged covers are preserved.
+- A large capture seeds its private inventory before refreshing the contour.
+  It keeps the pending cell evidence through validation and debits the World
+  only after the existing checks succeed. Frontier finalisation is measured
+  separately from budgeted visits.
 - Wave Flow leaves alone what holds no Water and has none beside it. A dry chunk stirs
   its neighbours' Water only when it changed within two cells of them.
 - Heavy liquids keep last tick's runs of every chunk that sleeps.
@@ -107,7 +138,22 @@ On a World of millions of cells the cost has to follow what changed, not the siz
 - A piece is painted into the grid as runs of cells. Listing them, looking at what they cover
   and composing the mask is cut into bands of rows for the World's idle workers. The result
   is the same for any number of workers.
-- Pieces that all lie where they lay are not painted again, and wake nothing around them.
+- A pose or geometry change can invalidate ownership anywhere two masks
+  overlap. With valid prior runs and at most a third of the old mask affected,
+  the coordinator clears 64-cell words under old and new runs and replays
+  intersecting runs in slot order. The scratch costs one byte per word and a
+  slot list. Missing prior runs or wider movement use the full path. A failed
+  partial paint cannot serve a retry.
+- Even an unchanged pose samples live material. For a deep displacement
+  search the owner caches 16 bounded chunk addresses only until preflight
+  ends. The destination, wall-side, reservation and probe order stay intact.
+  Composition limits each activity row to its marked span, including spill
+  marks merged after worker completion. Acid, lava and fire can still keep
+  a block active beside a stopped piece. With partial activity blocks the
+  single-worker path uses ordinary cell composition instead of the band pass.
+- Head Flow uses the previous row of liquid runs to bypass submerged
+  candidates in the same traversal. A changed pool still levels on the same
+  tick. There is no persistent dry certificate for a resting body.
 - A piece remembers when its next cell is due. Until then its chemistry is not looked at.
 - Growth is looked for only in chunks where something that grows was ever written.
 - The strength answer's later parts are worked out by one helper thread beside the next turns
@@ -140,8 +186,12 @@ These are opt-in, because they do change a result or a contract:
 - `object_shard_set_burst(heat)`: [fuel bursts](../operations/breakable-worlds.md#do-gas-and-powder-explode).
 - `intake` in the collapse settings: cells of bounding box and pieces taken in a turn. One
   large slab a turn, or two small ones: a slab's birth redraws the ground it leaves.
-- `survey` (`object_shard_set_survey_share`): the search from a cut looks at no more than so
-  many cells a turn and goes on in the next. A large part comes loose a few turns after its cut,
+- `survey` (`object_shard_set_survey_share`): the search meters mutations and neighbour
+  expansions and can continue in the next turn. A direct match at the edge or
+  a proven post ends that walk before expanding neighbours. Such lookups,
+  skipping invalid seeds and retiring a completed frontier can still cost
+  work proportional to the cut or frontier. The share does not cap every
+  visit or guarantee a wall-clock deadline. A large part comes loose a few turns after its cut,
   not in one long frame. What it finds is what the whole search finds. On the turn thread it
   waits for the World's worker, which does its share, and gets the next slab ready, after the tick.
 - `ground_rounds`: every ground collider that changed is read back from the solver at once, as
@@ -154,10 +204,27 @@ These are opt-in, because they do change a result or a contract:
   to cells that could do nothing (`World::at_rest`). Both are the same World, tick for tick.
   Ordinary Worlds count, so nothing changes for them.
 
-- `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
-  wait up to that many ticks for its new collision cover. Cells, inventory,
-  occupancy and chemistry stay exact; only the solver's outline and mass lag.
-  A piece already in two islands never waits.
+- `object_shard_set_geometry_pace(ticks)` permits a bounded lag in the solver's
+  outline and mass for a connected piece with at least 64 cells. The loss
+  allowance is the remaining cell count divided by 64, clamped to 12–64.
+  Collapse uses eight ticks. Inventory, occupancy and chemistry stay exact.
+  Each removal tests whether the remaining cardinal neighbours still connect
+  around that cell. Uncertain cases count islands before batching. A split
+  bypasses pacing without forcing every other piece to rebuild.
+- Ordinary served covers use `object_shard_pending_snapshot` for internal
+  synchronization. The owner still receives every live inventory ID, changed
+  rows needing a receipt and terrain. Public and frozen presentation frames
+  keep their complete rows. The solver keeps a collider only if its actual
+  placed geometry matches. Mass and native receipts still advance.
+- Within a standing terrain tile the wake query subtracts the new coverage
+  from the old, then intersects the lost cells with padded sleeping bounds.
+  Repartitioning an unchanged floor cannot wake a load. The broad check for
+  transformed pieces remains conservative. Explicit paused withdrawal still
+  wakes stacked loads.
+- Acid prepares transforms and two sets of 64 strip masks for one traversal.
+  Their intersection is a conservative list of possible loose owners. Exact
+  point tests, ambiguous overlaps, slot order and row-major reactions remain.
+  The index expires with that acid pass.
 - With a pace set, unchanged rectangles keep their solver slot. The compact route
   names shapes by their place in the cover, so it restores that order first.
 - `overlap_alone` on the Structures controller: a scenario without actors lets
@@ -169,7 +236,11 @@ These are opt-in, because they do change a result or a contract:
   lost all of it, the same picture was drawn again, and the pilot's hands were read half as often.
 
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
-  out of the ground wait for it too. A survey for loose parts waits half a pace.
+  out of the ground wait for it too. A survey of still-standing
+  terrain after ordinary corrosion can group losses across up to three
+  intervening turns at pace eight. An explicit cut requests survey at once.
+  The separate connectivity check on an already loose piece does not wait
+  for that terrain survey.
 - Several small parts that turn to rubble in a row share one read of the pieces, and all that
   are loose at that moment go in one pass. A broken pane leaves hundreds.
 - **One World update a turn** (Structures panel, on). The solver still takes its

@@ -606,6 +606,81 @@ void disjoint_shapes_can_share_a_raster_cell() {
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 2);
 }
 
+// Single-worker chunk geometry can leave a short final activity block.
+// An offset strain block may also include cells from four different chunks.
+void partial_chunk_strain_and_still_mask() {
+    WorldConfig config;
+    config.backend=SimulationBackend::SerialInPlace;config.worker_threads=1;
+    config.chunk_size=30;config.activity_block_size=16;
+    World world(config);
+    const RectI64 region{1,1,64,64};
+    world.reserve_region(region);world.set_simulation_region(region);
+    world.configure_transient_obstacles(region,true);
+    world.set(30,26,Material::RedBrick);world.set(26,30,Material::Sand);
+    world.set(30,30,Material::Acid);
+    std::array<Material,64> cells{};
+    const auto verify=[&](float extra) {
+        const auto weight=world.strain_block(25,25,cells);
+        float loose=0;
+        for (int j=0;j<8;++j) for (int i=0;i<8;++i) {
+            const auto expected=world.stored_material(25+i,25+j);
+            CHECK(cells[static_cast<std::size_t>(j*8+i)]==expected);
+            loose+=kStrain.loose[static_cast<std::uint16_t>(expected)];
+        }
+        CHECK(weight==loose+extra);
+    };
+    verify(0.F); // Top-left chunk is still empty.
+    world.set(26,26,Material::SteelPlate);
+    const std::array mask{World::TransientCompositionCell{29,29,2}};
+    const std::array<std::uint8_t,1> still{1};
+    for (int pass=0;pass<2;++pass) {
+        const auto receipt=world.compose_transient_obstacles({},mask,2,true,still);
+        CHECK(world.transient_composition_current(receipt));
+        CHECK(world.transient_obstacle_at(29,29)==2);
+        verify(1.F);
+    }
+    CHECK(world.transient_composition_current(world.compose_transient_obstacles({},{},2,true)));
+    CHECK(!world.transient_obstacle_at(29,29));
+    verify(0.F);
+}
+
+// Two disjoint pieces share a carrier at the edge of a 64-bit mask word.
+// Moving the earlier owner away must expose the other, with unrelated words
+// untouched. Returning must restore the original owner in slot order.
+void sparse_mask_keeps_overlapping_owners() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    World owner(wc);
+    const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+    (void)owner.tick();
+    Coordinator c(owner,small_config());
+    for (int x:{62,64,96}) {
+        const int side=x==96 ? 4 : 1;
+        for (int y=30;y<30+side;++y) for (int i=x;i<x+side;++i)
+            CHECK(c.edit(i,y,{Material::SteelPlate}).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    }
+    const auto a=owner.transient_obstacle_at(62,30),b=owner.transient_obstacle_at(64,30);
+    const auto remote=owner.transient_obstacle_at(96,30);
+    CHECK(a && b && a<b && remote>b);
+    const auto initial=c.metrics().raster_patch_passes;
+    bool first=true;
+    for (const auto dx:{.25,-.25,.25}) {
+        auto poses=next_poses(c);
+        CHECK(poses.size()==3);
+        if (poses.size()!=3) return;
+        poses[0].x+=dx;
+        if (first) {poses[1].x-=.25;first=false;}
+        CHECK(c.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(owner.transient_obstacle_at(63,30)==(dx>0. ? a : b));
+        CHECK(owner.transient_obstacle_at(64,30)==b && owner.transient_obstacle_at(96,30)==remote);
+    }
+    CHECK(c.metrics().raster_patch_passes>=initial+3U);
+    check_population_balance(c);
+}
+
 void one_mutation_discovers_every_disconnected_component() {
     Coordinator coordinator(small_config());
     for (const auto point : std::array<std::array<int, 2>, 4>{{{30, 30}, {29, 30}, {31, 30}, {30, 29}}})
@@ -1287,7 +1362,7 @@ void blocked_product_lifetime_and_draining_inventory() {
         }
     }
     CHECK(shard->payload(product).material == Material::Smoke);
-    CHECK(shard->payload(product).state_a == material_definition(Material::Smoke).initial_state_a);
+    CHECK(shard->payload(product).state_a == material_lifecycle::kSpentFlameSmoke);
     CHECK(shard->schedule(product).incarnation != incarnation);
     CHECK(shard->counts().structural == 0 && shard->phase() == Phase::Draining);
     CHECK(shard->owns_inventory() && shard->counts().products == 1);
@@ -2844,6 +2919,42 @@ void drawn_cells_are_exactly_the_overlapped_ones() {
     CHECK(wrong==0);CHECK(refused==0 && covered>60000);
     if (wrong || refused || covered<=60000) std::fprintf(stderr,"Drawn cells: %u wrong, %u moves refused, %u covered\n",wrong,refused,covered);
     check_population_balance(attached);
+}
+
+// Two small losses on successive chemistry turns. The first has a path
+// around it. The second severs a one-cell joint while the first is pending.
+void last_joint_interrupts_coalesced_geometry() {
+    for (const bool together:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());attached.set_geometry_pace(8,together);
+        for (int y=40;y<46;++y) for (int x=40;x<65;++x) if (x!=52 || y==42)
+            CHECK(attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+        auto* shard=CoordinatorTestAccess::registry(attached).find(loose.shard);
+        const auto bounds=shard->bounds();
+        const auto revision=shard->geometry().revision;
+        const auto bite=[&](int x,int y) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);
+            (void)owner.tick();
+            // Exercise the same live write as Acid at the owner boundary,
+            // without depending on which neighbour the reactant selects.
+            const auto at=static_cast<std::size_t>((y-bounds.y)*bounds.width+x-bounds.x);
+            CHECK(shard->structural(at));
+            CHECK(shard->set_cell(at,{},Role::Empty,owner.completed_tick_index())==Outcome::Accepted);
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        };
+        bite(44,42);
+        CHECK(shard->geometry_dirty() && shard->geometry().revision==revision && !attached.paused());
+        bite(52,42);
+        CHECK(!shard->geometry_dirty() && shard->geometry().revision==revision+1 && attached.paused());
+        CHECK(shard->geometry().split_pending && shard->geometry().islands==2);
+        install_geometry(attached);
+        CHECK(attached.prepare_next().outcome==Outcome::Accepted);
+    }
 }
 
 // A piece in two islands with no body slot free stays one piece until there is.
@@ -5647,6 +5758,7 @@ int main() {
     crushed_floor_becomes_rubble_between_its_neighbours();
     drawn_cells_are_exactly_the_overlapped_ones();
     overdue_split_waits_while_losses_share_a_shape();
+    last_joint_interrupts_coalesced_geometry();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();
@@ -5680,6 +5792,8 @@ int main() {
     capacities_epoch_wrap_and_three_owners();
     pose_refusal_keeps_pose_and_mask_coherent();
     disjoint_shapes_can_share_a_raster_cell();
+    sparse_mask_keeps_overlapping_owners();
+    partial_chunk_strain_and_still_mask();
     one_mutation_discovers_every_disconnected_component();
     burning_world_capture_continues_while_sleeping_and_moving();
     blocked_product_lifetime_and_draining_inventory();

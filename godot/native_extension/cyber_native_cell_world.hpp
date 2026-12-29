@@ -99,6 +99,7 @@ public:
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_metrics() const;
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
+    [[nodiscard]] Dictionary object_shard_pending_snapshot();
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
     // Cells of each named material in the World now, from its own ledger.
     [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;

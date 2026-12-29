@@ -8,8 +8,8 @@ layout(set = 0, binding = 0) uniform sampler2D cells;       // material, conditi
 layout(set = 0, binding = 1) uniform sampler2D shading;     // seven texels a material, see material_shading.gd
 layout(set = 0, binding = 2) uniform sampler2D pieces;      // silhouettes of loose pieces, on the World's own grid
 layout(set = 0, binding = 3, rgba32f) uniform writeonly image2D map;   // distance to the first blocker, to the first pane, the pane's colour
-layout(set = 0, binding = 4, std430) readonly buffer Lights { vec4 count; vec4 row[]; } lights;
-layout(push_constant, std430) uniform Push { ivec2 world; int bins; int loose; } push;
+layout(set = 0, binding = 4, std430) buffer Lights { vec4 count; vec4 row[]; } lights;
+layout(push_constant, std430) uniform Push { ivec2 world; int bins; int loose; uvec4 work; } push;
 const float FAR = 1.0e6;
 float coat(vec3 colour) { return uintBitsToFloat(packUnorm4x8(vec4(colour, 0.5))); }           // the half keeps it an ordinary number
 int byte_of(float v) { return int(v * 255.0 + 0.5); }
@@ -25,17 +25,29 @@ vec4 passes(ivec2 p) {
 	if (kind > 0.92 && kind < 0.98) return vec4(tint.rgb, 0.86);           // leaves
 	return vec4(tint.rgb, tint.a);
 }
+// Once per mounted point, including unshadowed ones. Colour is reloaded from
+// the author every frame, so replacing the missing support relights the lamp.
+void check_mount(int slot) {
+	if (slot >= int(lights.count.x) || (uint(lights.count.y) & (1u << slot)) == 0u) return;
+	vec4 a = lights.row[slot * 4], b = lights.row[slot * 4 + 1];
+	ivec2 at = ivec2(floor(a.w > 0.5 ? vec2(a.z, b.z) : a.xy));
+	for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) {
+		ivec2 p = clamp(at + ivec2(x, y), ivec2(0), push.world - 1);
+		vec3 c = texelFetch(cells, p, 0).rgb;
+		if (texelFetch(shading, ivec2(byte_of(c.r) | (byte_of(c.b) << 8), 0), 0).a > 0.97) return;
+	}
+	lights.row[slot * 4 + 2] = vec4(0.0);
+}
 void main() {
-	int slot = int(gl_GlobalInvocationID.y), bin = int(gl_GlobalInvocationID.x);
-	if (slot >= int(lights.count.x) || bin >= push.bins) return;
+	uint dirty = push.work.x;
+	if (dirty == 0u) { check_mount(int(gl_GlobalInvocationID.x)); return; }
+	// The dispatch is dense. Its nth group row owns the nth set bit, even
+	// when the lamp before it is unshadowed or still has good rays.
+	for (uint n = gl_WorkGroupID.y; n > 0u; --n) dirty &= dirty - 1u;
+	int slot = findLSB(dirty), bin = int(gl_GlobalInvocationID.x);
+	if (slot < 0 || slot >= int(lights.count.x) || bin >= push.bins) return;
 	vec4 a = lights.row[slot * 4], b = lights.row[slot * 4 + 1];
 	vec2 way, from; float reach, start = 0.0;
-	if (a.w < -0.5) {
-		// Bolted to something: with nothing firm left beside it, the lamp is out.
-		bool held = false; ivec2 at = ivec2(floor(a.xy));
-		for (int y = -3; y <= 3 && !held; ++y) for (int x = -3; x <= 3; ++x) { ivec2 p = clamp(at + ivec2(x, y), ivec2(0), push.world - 1); vec3 c = texelFetch(cells, p, 0).rgb; if (texelFetch(shading, ivec2(byte_of(c.r) | (byte_of(c.b) << 8), 0), 0).a > 0.97) { held = true; break; } }
-		if (!held) { imageStore(map, ivec2(bin, slot), vec4(-1.0e4, FAR, 0.0, 0.0)); return; }
-	}
 	if (a.w > 0.5) {
 		way = b.xy; vec2 across = vec2(-way.y, way.x); from = across * (a.x + (float(bin) + 0.5) * a.y);
 		// Where this ray enters and leaves the World.

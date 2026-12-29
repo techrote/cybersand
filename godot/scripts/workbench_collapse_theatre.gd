@@ -443,6 +443,10 @@ func play() -> void:
 
 # ---- between completed turns
 
+var trace_costs := false
+var turn_costs := {}
+var _piece_area := 0
+
 # The turn is published and no loan is open, so one guarded edit may follow.
 # Never more than one a turn.
 func _turn_finished() -> void:
@@ -451,13 +455,27 @@ func _turn_finished() -> void:
 	if tick == _seen: return
 	_seen = tick
 	if phase == Phase.READY and not wb.host.paused: phase = Phase.RUNNING
+	var started := Time.get_ticks_usec() if trace_costs else 0
 	if tick%MIX_EVERY == 0: _read_mix()
+	if trace_costs:
+		turn_costs = {"turn":tick, "mix_usec":Time.get_ticks_usec()-started}
+		started = Time.get_ticks_usec()
 	if _wind_to >= 0 and tick >= _wind_to: _arrived()
 	_read_pieces(tick)
+	if trace_costs:
+		turn_costs.pieces_usec = Time.get_ticks_usec()-started-int(turn_costs.piles_usec)
+		started = Time.get_ticks_usec()
 	_read_joints(tick)
+	if trace_costs:
+		turn_costs.joints_usec = Time.get_ticks_usec()-started
+		started = Time.get_ticks_usec()
 	_before_edits(tick)
 	_let_go(model.advance())
+	if trace_costs:
+		turn_costs.model_usec = Time.get_ticks_usec()-started
+		started = Time.get_ticks_usec()
 	_one_edit(tick)
+	if trace_costs: turn_costs.edit_usec = Time.get_ticks_usec()-started
 	ctl().fit_steps(_fastest(),staffed())
 	if not crew.members.is_empty() and is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
@@ -520,7 +538,10 @@ func _arrived() -> void:
 func _read_pieces(tick: int) -> void:
 	var live := {}
 	var awake := 0
-	for shard: Dictionary in _shards():
+	_piece_area = 0
+	for shard: Dictionary in ctl().material._frame.get("shards",[]):
+		if not shard.get("has_body",false): continue
+		_piece_area += int(shard.width)*int(shard.height)
 		var id := int(shard.id)
 		live[id] = true
 		var speed := Vector2(shard.vx,shard.vy)
@@ -541,7 +562,9 @@ func _read_pieces(tick: int) -> void:
 		if not shard.sleeping: awake += 1
 		piece.push = piece.mass*piece.blow if piece.blow >= BLOW and tick-int(piece.born) >= 2 else 0.0
 	for id: int in pieces.keys(): if not live.has(id): pieces.erase(id)
+	var started := Time.get_ticks_usec() if trace_costs else 0
 	_read_piles()
+	if trace_costs: turn_costs.piles_usec = Time.get_ticks_usec()-started
 	peak.loose = maxi(peak.loose,live.size())
 	peak.awake = maxi(peak.awake,awake)
 	history.append(live.size())
@@ -617,8 +640,7 @@ static func spread(rects: Array) -> Array[Vector2i]:
 # joints a turn: a column is as strong as the thinnest row left in it.
 func _read_joints(tick: int) -> void:
 	var world: Object = ctl().material._world
-	for i: int in data.joints.size():
-		if (i+tick)%16 != 0: continue
+	for i: int in range((-tick)&15,data.joints.size(),16):
 		var row: Dictionary = data.joints[i]
 		var joint: Dictionary = model.joints[row.id]
 		if not joint.intact: continue
@@ -645,7 +667,8 @@ func _one_edit(tick: int) -> void:
 		if dropped.get("accepted",false):
 			_note("specks",{"cells":dropped.get("removed_cells",0)})
 			return
-	var room: int = slots-_shards().size()
+	# No edit has succeeded since this turn's census.
+	var room: int = slots-pieces.size()
 	if not waiting.is_empty():
 		# One batch, one geometry rebuild, however much goes at once. A floor
 		# that has given way keeps its columns until a body is free for it: the
@@ -803,8 +826,7 @@ func _space_for(id: String) -> int:
 
 
 func _space() -> int:
-	var used := 0
-	for shard: Dictionary in _shards(): used += int(shard.width)*int(shard.height)
+	var used := _piece_area
 	for id: String in _cut_free: used += _space_for(id)
 	return int(ctl().material._owner._native_world.object_shard_status().get("max_total_area",65536))-used
 

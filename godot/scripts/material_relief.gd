@@ -12,6 +12,9 @@ var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
+# Extra GPU timestamps need separate compute lists. Keep normal captures on one list.
+var _profile_pass := OS.get_environment("LEDGER") == "1"
+var pass_breakdown := {}
 var frames := 0
 var _tile_world := -1 # render thread, identity of the submitted light field
 var _tile_preview := 0
@@ -33,6 +36,17 @@ var _rays: RID
 var _rays_pipeline: RID
 var _placed: RID                           # storage buffer: the placed lights
 var _bins := 0
+# Render-thread cache of the rows actually submitted to this atlas. Stats are
+# counts of scheduled work and never require reading back a GPU texture.
+var _shadow_before := PackedFloat32Array()
+var _shadow_world: Array = []
+var _shadow_shapes: RID
+var _prior_motion: Array[Rect2i] = []
+var shadow_rows := 0
+var shadow_mask := 0
+var shadow_slots := 0
+var shadow_total := 0
+var shadow_counts := PackedInt64Array()
 var _standing: Array = []
 var _wall_stood := Vector2i.ZERO
 var _clear: RID                            # one empty texel in float, where a map is not there
@@ -85,6 +99,7 @@ func _machine_lamps() -> PackedFloat32Array:
 
 func _build() -> void:
 	_device = RenderingServer.get_rendering_device()
+	shadow_counts.resize(Fixtures.SLOTS)
 	var source := RDShaderSource.new()
 	source.language = RenderingDevice.SHADER_LANGUAGE_GLSL
 	source.source_compute = FileAccess.get_file_as_string(SOURCE)
@@ -177,7 +192,10 @@ func _process(_delta: float) -> void:
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
 	var layers := int(dressed)
-	var preview := source.get_instance_id() if source.has_meta(&"workbench_art_preview") else 0
+	# Both ordinary dabs and art proposals install temporary textures. The
+	# ordinary World itself swaps GPU slots on every accepted publication.
+	var play_preview := source.get_instance_id() if source != host.texture else 0
+	var preview := play_preview
 	var shift := Vector2.ZERO
 	var dress := Vector2.ZERO
 	for i: int in 2:
@@ -203,12 +221,15 @@ func _process(_delta: float) -> void:
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
 	var level := clampi(int(settings.quality),0,2)
 	var placed := Fixtures.pack(_placed_lights(),Rect2(origin,size_),_clock(),float(settings.placed),BINS[level])
-	var outlines: Texture2D = loose_pieces.silhouettes(extent) if is_instance_valid(loose_pieces) and (placed[0] > 0 or float(settings.shadow) > 0.0) else null
+	var outlines: Texture2D = loose_pieces.silhouettes(extent) if is_instance_valid(loose_pieces) and (placed[3] > 0 or float(settings.shadow) > 0.0) else null
+	var changes: Array[Rect2i] = host.material_shadow_changes()
+	var motion: Array[Rect2i] = []
+	if is_instance_valid(loose_pieces): motion = loose_pieces.take_shadow_changes()
 	_post.show_frame(self,cells,placed[0] > 0)
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level,changes,motion,play_preview))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: PackedFloat32Array, outlines: RID, level: int) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: PackedFloat32Array, outlines: RID, level: int, changes: Array[Rect2i], motion: Array[Rect2i], play_preview: int) -> void:
 	if not _pipeline.is_valid() or not _rays_pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
@@ -240,7 +261,9 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	var inputs := [RenderingServer.texture_get_rd_texture(source),RenderingServer.texture_get_rd_texture(looks) if layers & 1 else _blank,RenderingServer.texture_get_rd_texture(lut),_kinds]
 	for rid: RID in rear: inputs.append(RenderingServer.texture_get_rd_texture(rid) if rid.is_valid() else _blank)
 	for i: int in inputs.size():
-		if not (inputs[i] as RID).is_valid(): return
+		if not (inputs[i] as RID).is_valid():
+			_shadow_before = PackedFloat32Array() # missed this frame's publication
+			return
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = i if i < 4 else i+5
 		u.add_id(_sampler); u.add_id(inputs[i]); set_.append(u)
@@ -253,9 +276,33 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		_targets.rays = _texture(Vector2i(BINS[level],Fixtures.SLOTS),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		if old.is_valid(): _device.free_rid(old)
 		_bins = BINS[level]
+		_shadow_before = PackedFloat32Array()
 	var shapes: RID = RenderingServer.texture_get_rd_texture(outlines) if outlines.is_valid() else RID()
 	var loose := int(shapes.is_valid())
 	if loose == 0: shapes = _clear
+	# The SubViewport may still show the previous draw when compute starts.
+	# Expire the swept area again when this frame's draw first becomes readable.
+	var identity := [generation,preview,play_preview,extent,_bins]
+	# A borrowed Play texture has no accepted-patch history. Its owner can
+	# edit it in place, so its RID alone cannot certify an unchanged frame.
+	if identity != _shadow_world or play_preview != 0 or (shapes != _shadow_shapes and motion.is_empty()):
+		_shadow_before = PackedFloat32Array()
+	if placed[3] > 0:
+		changes.append_array(_prior_motion)
+		changes.append_array(motion)
+	_prior_motion = motion
+	_shadow_world = identity
+	_shadow_shapes = shapes
+	shadow_mask = Fixtures.changed_rows(_shadow_before,placed,changes,_bins)
+	shadow_slots = 0
+	shadow_rows = 0
+	for i: int in int(placed[0]):
+		if int(placed[3]) & (1 << i): shadow_slots += 1
+		if shadow_mask & (1 << i):
+			shadow_rows += 1
+			shadow_counts[i] += 1
+	shadow_total += shadow_rows
+	_shadow_before = placed
 	var lights := placed.to_byte_array()
 	_device.buffer_update(_placed,0,lights.size(),lights)
 	for row: Array in [[17,_targets.rays],[21,shapes]]:
@@ -282,12 +329,10 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	held.add_id(_carried); set_.append(held)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	# What this pass costs, from the frames the GPU has finished. Read by the Lighting panel.
-	for i: int in _device.get_captured_timestamps_count()-1:
-		if _device.get_captured_timestamp_name(i) == "light begin" and _device.get_captured_timestamp_name(i+1) == "light end":
-			pass_ms = (_device.get_captured_timestamp_gpu_time(i+1)-_device.get_captured_timestamp_gpu_time(i))/1000000.0
+	_read_pass_times()
 	_device.capture_timestamp("light begin")
 	var list := _device.compute_list_begin()
-	if placed[0] > 0:
+	if shadow_rows > 0 or placed[1] > 0:
 		var ray_set: Array[RDUniform] = []
 		for row: Array in [[0,inputs[0]],[1,_kinds],[2,shapes]]:
 			var u := RDUniform.new()
@@ -301,14 +346,25 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		held_lights.add_id(_placed); ray_set.append(held_lights)
 		_device.compute_list_bind_compute_pipeline(list,_rays_pipeline)
 		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_rays,0,ray_set),0)
-		var reach := PackedInt32Array([extent.x,extent.y,_bins,loose]).to_byte_array()
-		_device.compute_list_set_push_constant(list,reach,reach.size())
-		_device.compute_list_dispatch(list,(_bins+63)/64,int(placed[0]),1)
-		_device.compute_list_add_barrier(list)
-	_device.compute_list_bind_compute_pipeline(list,_pipeline)
-	_device.compute_list_bind_uniform_set(list,bound,0)
+		if placed[1] > 0:
+			var mounts := PackedInt32Array([extent.x,extent.y,_bins,loose,0,0,0,0]).to_byte_array()
+			_device.compute_list_set_push_constant(list,mounts,mounts.size())
+			_device.compute_list_dispatch(list,1,1,1)
+			_device.compute_list_add_barrier(list)
+		if shadow_rows > 0:
+			var reach := PackedInt32Array([extent.x,extent.y,_bins,loose,shadow_mask,0,0,0]).to_byte_array()
+			_device.compute_list_set_push_constant(list,reach,reach.size())
+			_device.compute_list_dispatch(list,(_bins+63)/64,shadow_rows,1)
+			_device.compute_list_add_barrier(list)
+	if _profile_pass:
+		_device.compute_list_end()
+		_device.capture_timestamp("light shadow")
+		list = _device.compute_list_begin()
 	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
 	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4,2]):
+		if stage == 0 or (_profile_pass and stage != 3):
+			_device.compute_list_bind_compute_pipeline(list,_pipeline)
+			_device.compute_list_bind_uniform_set(list,bound,0)
 		var area := size_+Vector2i.ONE*19 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
@@ -319,5 +375,33 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
+		if _profile_pass and stage != 2 and (stage != 0 or not layers & 8):
+			_device.compute_list_end()
+			_device.capture_timestamp("light tile" if stage == 1 else "light gas" if stage == 4 else "light surface")
+			list = _device.compute_list_begin()
 	_device.compute_list_end()
 	_device.capture_timestamp("light end")
+
+
+func _read_pass_times() -> void:
+	var start := -1
+	var last := -1
+	var times: Dictionary
+	for i: int in _device.get_captured_timestamps_count():
+		var label := _device.get_captured_timestamp_name(i)
+		if label == "light begin":
+			start = _device.get_captured_timestamp_gpu_time(i)
+			last = start
+			if _profile_pass: times = {"gpu_frame":_device.get_captured_timestamps_frame()}
+		elif start >= 0 and label == "light end":
+			var end := _device.get_captured_timestamp_gpu_time(i)
+			pass_ms = (end-start)/1000000.0
+			if _profile_pass:
+				times.light_ms = (end-last)/1000000.0
+				times.total_ms = pass_ms
+				if times.size() == 7: pass_breakdown = times
+			start = -1
+		elif start >= 0 and _profile_pass and label.begins_with("light "):
+			var next := _device.get_captured_timestamp_gpu_time(i)
+			times[label.trim_prefix("light ")+"_ms"] = (next-last)/1000000.0
+			last = next

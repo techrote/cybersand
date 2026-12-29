@@ -58,3 +58,24 @@ func tiles_are_the_picture() -> void:
 		sizes[int(made.last_update.submitted_bytes)] = true
 		same = same and seen.call(made.current) == seen.call(ImageTexture.create_from_image(now)) and seen.call(made.previous) == seen.call(ImageTexture.create_from_image(last))
 	check(same and sizes.size() >= 3,"changed tiles make the same picture as the whole / %s" % str(sizes.keys()))
+
+	# Split a wide batch across two buffer fills, including tile 1024
+	# and one partially occupied final row, then patch a lone tile. Distinct
+	# sentinels catch reusing the final buffer contents in earlier dispatches.
+	var wide := Image.create_empty(2112,2048,false,Image.FORMAT_RGBA8)
+	var surface: RefCounted = Tiles.create_surface(wide)
+	if not check(surface != null,"single Strata history on the card"): return
+	wide.fill(Color8(231,42,1,165))
+	wide.fill_rect(Rect2i(0,1984,2112,64),Color8(213,5,0,87))
+	wide.set_pixel(2111,2047,Color8(0,73,1,9))
+	check(surface.publish(wide,PackedInt32Array([0,0,2112,2048,0,0])) and seen.call(surface.current) == wide.get_data(),
+		"multiple batches preserve a full Strata plane including IDs over 255 and alpha")
+	wide.set_pixel(80,97,Color8(41,150,1,100))
+	check(surface.publish(wide,PackedInt32Array([80,97,1,1,0,0])) and seen.call(surface.current) == wide.get_data()
+		and surface.last_update.submitted_bytes < 1024*1024,"a single small repair does not send the whole staging buffer")
+
+	var narrow: RefCounted = Tiles.create_surface(now)
+	if not check(narrow != null,"legacy Strata uses the same sparse path"): return
+	now.set_pixel(0,0,Color8(62,113,0))
+	check(narrow.publish(now,PackedInt32Array([0,0,1,1,0,0])) and seen.call(narrow.current) == seen.call(ImageTexture.create_from_image(now))
+		and narrow.last_update.submitted_bytes < now.get_data_size(),"RG8 wear keeps both channels with a bounded upload")

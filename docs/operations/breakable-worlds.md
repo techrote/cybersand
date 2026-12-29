@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: The Breakable switch, support inspection, training maps, demolition worlds and detached surfaces in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-28
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -147,6 +147,16 @@ answers, for about half a second or until somebody cuts something, are taken as 
 things are meant to be. After that a contact gives when it feels clearly more than it was
 drawn to and more than its material bears. It is a game's idea of statics, not an
 engineering model.
+
+Several contacts can exceed their strength under the same load. At one answer,
+a section releases at a peak along the path carrying that load. A lower peak
+beside it must still be overloaded after the break to fail. Separate arms can
+give together. Removing the actual last support still releases a connected
+span, even across several rooms. There is no distance limit or authored seam.
+An interior hole changes the block's weight immediately. If the connected
+parts still meet each face in the same places at the same strength, the
+solver can use the old routes to carry that new weight. A changed joint
+still forces fresh routing. See [the two-bay comparison](destruction-at-scale.md#what-failed-across-the-deck).
 
 A loose part too large for one piece (512 by 512 cells) comes apart along the rows or
 columns that cross the least of it, near even divisions.
