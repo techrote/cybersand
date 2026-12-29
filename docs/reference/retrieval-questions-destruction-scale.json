@@ -51,6 +51,20 @@
       "canonical": ["architecture/wave-flow-v1.md", "operations/wave-flow-evaluation.md", "operations/destruction-at-scale.md"],
       "facts": ["The upper active rows plus one remain in the ordinary solve.", "Water accounting includes airborne spray."],
       "sources": ["../native/src/world_wave.inc", "../native/tests/test_wave_flow.cpp", "../tools/destruction/capture.gd"]
+    },
+    {
+      "id": "DS-008",
+      "query": "How do I verify both material images after sparse Vulkan uploads switch to tiles and back on Tower XL?",
+      "canonical": ["operations/destruction-at-scale.md", "systems/material-appearance-and-rendering.md"],
+      "facts": ["Verify Vulkan history.cmd tests unconfigured publication.", "Both current and previous images must match CPU bytes including alpha."],
+      "sources": ["../godot/tests/verify_sparse_material_history.gd", "../godot/scripts/rd_material_publisher.gd", "../tools/material_render/gate.py"]
+    },
+    {
+      "id": "DS-009",
+      "query": "Why could a blank ordinary Workbench time out before READY on ANGLE and when can it use the smaller shader?",
+      "canonical": ["operations/destruction-at-scale.md", "systems/material-appearance-and-rendering.md"],
+      "facts": ["The requested world had already been submitted before the timeout.", "Both complete opening RGBA8 planes must be all zero."],
+      "sources": ["../godot/scripts/palette_material_domain_certificate.gd", "../godot/scripts/main.gd", "../godot/tests/test_palette_material_domain.gd"]
     }
   ]
 }

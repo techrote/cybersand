@@ -13,7 +13,7 @@ related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-
 ## Busy Worlds · How do I compare the builds?
 
 Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
-**Before** is [Pass II](https://github.com/techrote/cybersand/commit/d27811353e2aeb5f4c91e14baecaa2c5e9ce5152).
+**Before** is [Pass II with corrected tests](https://github.com/techrote/cybersand/commit/2e2cc89f35371a486583f8d1937e369a65b2b763).
 **After** is Busy Worlds. The [operator guide](../../tools/destruction/README.md)
 specifies all seven starts. Keep pictures and detailed timing separate.
 A mismatched census, release list, authored event, floor timing or wet
@@ -23,7 +23,94 @@ the initial draft as the reference. **Flood.cmd** compares the more
 intense spillway with Pass II. Extraction does not require a checkout.
 The archive retains the [original #1082 merge](https://github.com/techrote/cybersand/commit/b3878c35aadee8d4ba930aa3a68d120dda80390b).
 
-### Busy Worlds candidate · Windows Vulkan · 29 December 2026
+### Stack corrections · 29 December 2026
+
+The [corrected application](https://github.com/techrote/cybersand/commit/b7c2ba7856319dfcbc48dfa77d3501a9c69be1ca)
+contains [the parent correction](https://github.com/techrote/cybersand/commit/2e2cc89f35371a486583f8d1937e369a65b2b763)
+and the prior [Busy Worlds draft](https://github.com/techrote/cybersand/commit/d34dc19a527de078a543dc557553123fec191311).
+See [Pass II regression checks](#pass-ii-regression-checks--29-december-2026)
+for both refused-discovery and paused-read observations. The corrected
+child also passed 194 destruction-tool, 218 representation-policy and
+697 palette checks on Windows and Linux using Godot 4.7 stable.
+Native and Rapier binaries are unchanged.
+
+#### Why did the ordinary and cold Windows checks time out?
+
+[Run 52445665936](https://github.com/techrote/cybersand/actions/runs/52445665936)
+delivered archive `18114168589`, SHA-256
+`1081795c3729b198affb49c09eff94303974ccf300a6bfac279e8ca1d338236b`.
+The independent [archive review](https://github.com/techrote/cybersand/actions/runs/52445665936/artifacts/18115300823)
+verified it. Ordinary Workbench launched and submitted its installed
+world at 9.267 s. The draw returned at 73.369 s of engine time. The
+90 s limit includes import and the wrapper. No READY or close request
+arrived before cleanup. In the separate [cold extraction](https://github.com/techrote/cybersand/actions/runs/52445665936/artifacts/18114007958)
+both short and spaced paths reached submission (13.772 and 13.378 s)
+without returning the draw before timeout. Neither sent WM_CLOSE.
+Physics Workshop closed normally in 26.734 s.
+
+On Main the actual delivered launcher passed on NVIDIA OpenGL. Forcing
+ANGLE with the same Windows runtime reproduced a 66.102 s first draw
+in a separate scene diagnostic. The former byte-ID classifier rejected
+RGBA8 and ANGLE compiled the full palette for an empty Workbench.
+[The opening proof](../systems/material-appearance-and-rendering.md#exact-material-domain-construction-experiment)
+now checks both complete, immutable uploads. All-zero content permits the
+existing shader with five families absent (mask 31). Subsequent edits
+can still pay for the full program. The READY and shutdown tests,
+window selection, command files and deadlines were left intact.
+
+| Main, fresh extraction and disposable profile | Total seconds | First world draw, seconds |
+| --- | --- | --- |
+| Delivered ordinary, NVIDIA OpenGL | 47.041 | 8.167 |
+| Corrected ordinary, NVIDIA OpenGL | 40.811 | 7.685 |
+| Original ordinary, ANGLE control | 89.722 | 52.957 |
+| Corrected ordinary, ANGLE | 58.919 | 23.750 |
+| Corrected cold, short path, ANGLE | 56.218 | 22.689 |
+| Corrected cold, spaced path, ANGLE | 55.279 | 21.556 |
+
+All rows used the actual owner command and waited for the installed
+world. One WM_CLOSE reached the engine window and the process tree
+joined with exit 0. The local corrected ZIP overlaid only the two
+changed application scripts on the verified delivery, with updated
+inventory hashes. ANGLE controls also selected `opengl3_angle` in
+the disposable project. Main used a TITAN RTX. Hosted Microsoft Basic
+Render Driver verification remains separate. A rerun of the original
+job would still use the failing source.
+
+#### What proves that large Workbench maps actually use sparse Vulkan uploads?
+
+The earlier evaluator set `CYBERSAND_MATERIAL_PUBLICATION=blit`.
+Without that override, the older build selected full uploads on
+Tower XL because a vapour ownership check claimed a format its proof
+cannot read. The corrected [selection](../../godot/scripts/main.gd)
+keeps forced full history and enables the default span path for
+eligible large RGBA8 Vulkan Workbench maps.
+
+Run **Verify Vulkan history.cmd** in the corrected package, or run
+`python tools/material_render/gate.py OUT 11` with the player and engine
+configured as in the [Vulkan gate](../../.github/workflows/material-lighting-vulkan.yml).
+On Windows TITAN RTX Vulkan 1.4.312 and Linux llvmpipe Vulkan 1.4.318,
+[the test](../../godot/tests/verify_sparse_material_history.gd) observed
+`auto` and `spans` at 4096 × 2048. All 14 current/previous GPU images
+matched the independent CPU history byte for byte, including the high
+material byte and vacated alpha. After priming, a three-cell edit crossed
+a tile boundary (400 bytes), a 2048 × 640 edit used tiles (5,504,016),
+and the next erase still used tiles (33,570,816) to refresh the older
+slot. The last two erases resumed spans (796 and 664). The conservative
+extra tile work remains. The unforced shutter check renewed 176 beam
+rows on turn and frame one. The 80 fill rows first changed on turn 93.
+
+#### Which timings still apply?
+
+The paired results below remain credited to d27811353e and 122e011916.
+The original Windows evaluator has SHA-256
+`c6200a99e5711bf81ee4a919d913062b3dfc161def0d846e1b511bf93e7143b9`.
+The timed starts already requested the measured Vulkan publisher. The
+new unconfigured selection and ANGLE opening check do not alter those
+runs' dispatch, physics, water, lighting or chemistry. The current
+delivery carries the raw receipts and pictures separately from the new
+correctness checks. Main's late acidfall p99 loss remains open.
+
+### Retained Busy Worlds performance · Windows Vulkan · 29 December 2026
 
 **Pass II** is d27811353e. **After** uses the [measured application and native source](https://github.com/techrote/cybersand/commit/122e011916072f9d6ba2db3342da888a02a69f45).
 The [active water](../audits/2026-12-29-active-water-source-transition.md)
