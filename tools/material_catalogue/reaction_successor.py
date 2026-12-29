@@ -21,8 +21,8 @@ MISSION = "REACTION-STOCK-28"
 PREDECESSOR = "8287268b6e340929f6e9ea5436d61ca5c0335ec4"
 RECORD = "docs/audits/2026-12-28-reaction-source-transition.md"
 SOURCE_COMMIT = "1b86e63cb6f4fe1278e17d024ed3e7fa47301675"
-# Same 329-slot catalogue, with a later World source transition. Both
-# checkpoints are required. Mixing a new header with the old source fails.
+# Same 329-slot catalogue through the World source transitions. Each
+# checkpoint is required, with the working tree pinned to the final set.
 DESTRUCTION_MISSION = "DESTRUCTION-AT-SCALE-29"
 DESTRUCTION_PREDECESSOR = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
 DESTRUCTION_COMMIT = "c52a8c5b285fb2e25c0f47cd4328d9da7e442c51"
@@ -32,6 +32,34 @@ DESTRUCTION_CHANGED = {
         "23806f0d873d3d14a1c059feb61eff704e0dcadac6c801910a1dddbe24a7f863",
     "native/src/world.cpp":
         "907318882968d5cf395a408e89842020b0e7e6d43cc2f138d0afd9842f07462e",
+}
+BUSY_MISSION = "BUSY-WORLDS-30"
+BUSY_PREDECESSOR = "d27811353e2aeb5f4c91e14baecaa2c5e9ce5152"
+BUSY_COMMIT = "95c608deea7308ab6745e7c029e50e959ca5b18d"
+BUSY_RECORD = "docs/audits/2026-12-29-busy-worlds-source-transition.md"
+BUSY_CHANGED = {
+    "native/include/cybersand/world.hpp":
+        "d43a71b1b17621ef880893bff188d00f16f256d17fbed61d7829a08e062bb419",
+    "native/src/world.cpp":
+        "99fadfc95a0d2204ddcaf0f83897da4d0187d631b68cea827c51b501ac3b1141",
+    "native/src/world_wave.inc":
+        "7d8747d829003fb79aa40944a4c71c280ec7811109408045422107985214e371",
+}
+ACTIVE_WATER_MISSION = "ACTIVE-WATER-31"
+ACTIVE_WATER_PREDECESSOR = "98c070a980d5950445de7af10e5ea04156b5b797"
+ACTIVE_WATER_COMMIT = "0385934c3c984ee6dd81476985c96ac4a74ce219"
+ACTIVE_WATER_RECORD = "docs/audits/2026-12-29-active-water-source-transition.md"
+ACTIVE_WATER_CHANGED = {
+    "native/src/world_wave.inc":
+        "91b1129038b96806c28b8a7c9483ebf4fc4974e304b33b271ea38cf64506cf3d",
+}
+SURFACE_MISSION = "COLD-SURFACES-32"
+SURFACE_PREDECESSOR = "ec751d464bb3d5a5ee25d2cf76c77e1e1d58015f"
+SURFACE_COMMIT = "122e011916072f9d6ba2db3342da888a02a69f45"
+SURFACE_RECORD = "docs/audits/2026-12-29-cold-surfaces-source-transition.md"
+SURFACE_CHANGED = {
+    "native/src/world.cpp":
+        "d1d319a52c951b4708d58dc0d9c850f094826b864d046e298db48bbc759146de",
 }
 RETAINED = 318
 ALLOCATED = 329
@@ -191,6 +219,29 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     require(set(DESTRUCTION_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp"}
             and DESTRUCTION_CHANGED.keys() <= names, "destruction transition requires the World header and source")
     destruction_record = [DESTRUCTION_MISSION, commit, DESTRUCTION_PREDECESSOR, DESTRUCTION_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision) for revision in (BUSY_PREDECESSOR, BUSY_COMMIT))
+            and guard._is_ancestor(repository, DESTRUCTION_COMMIT, BUSY_PREDECESSOR)
+            and guard._is_ancestor(repository, BUSY_PREDECESSOR, BUSY_COMMIT)
+            and guard._is_ancestor(repository, BUSY_COMMIT, head), "busy worlds source outside retained ancestry")
+    require(set(BUSY_CHANGED) == set(DESTRUCTION_CHANGED) | {"native/src/world_wave.inc"}
+            and BUSY_CHANGED.keys() <= names, "busy worlds requires the World header, source and Wave implementation")
+    busy_record = [BUSY_MISSION, DESTRUCTION_COMMIT, BUSY_PREDECESSOR, BUSY_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT))
+            and guard._is_ancestor(repository, BUSY_COMMIT, ACTIVE_WATER_PREDECESSOR)
+            and guard._is_ancestor(repository, ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT)
+            and guard._is_ancestor(repository, ACTIVE_WATER_COMMIT, head), "active water source outside retained ancestry")
+    require(set(ACTIVE_WATER_CHANGED) == {"native/src/world_wave.inc"}
+            and ACTIVE_WATER_CHANGED.keys() <= names, "active water may change only the Wave implementation")
+    water_record = [ACTIVE_WATER_MISSION, BUSY_COMMIT, ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (SURFACE_PREDECESSOR, SURFACE_COMMIT))
+            and guard._is_ancestor(repository, ACTIVE_WATER_COMMIT, SURFACE_PREDECESSOR)
+            and guard._is_ancestor(repository, SURFACE_PREDECESSOR, SURFACE_COMMIT)
+            and guard._is_ancestor(repository, SURFACE_COMMIT, head), "cold surfaces source outside retained ancestry")
+    require(set(SURFACE_CHANGED) == {"native/src/world.cpp"}
+            and SURFACE_CHANGED.keys() <= names, "cold surfaces may change only the World implementation")
+    surface_record = [SURFACE_MISSION, ACTIVE_WATER_COMMIT, SURFACE_PREDECESSOR, SURFACE_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -204,13 +255,40 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             destruction_record.extend((name, digest, expected))
         require(guard.sha(guard._retained_file(repository, DESTRUCTION_COMMIT, name)) == expected,
                 "destruction source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, BUSY_PREDECESSOR, name)) == expected,
+                "busy worlds predecessor mismatch: " + name)
+        current = BUSY_CHANGED.get(name, expected)
+        if name in BUSY_CHANGED:
+            require(current != expected, "busy worlds source unchanged: " + name)
+            busy_record.extend((name, expected, current))
+        require(guard.sha(guard._retained_file(repository, BUSY_COMMIT, name)) == current,
+                "busy worlds source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, ACTIVE_WATER_PREDECESSOR, name)) == current,
+                "active water predecessor mismatch: " + name)
+        accepted = ACTIVE_WATER_CHANGED.get(name, current)
+        if name in ACTIVE_WATER_CHANGED:
+            require(accepted != current, "active water source unchanged: " + name)
+            water_record.extend((name, current, accepted))
+        require(guard.sha(guard._retained_file(repository, ACTIVE_WATER_COMMIT, name)) == accepted,
+                "active water source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, SURFACE_PREDECESSOR, name)) == accepted,
+                "cold surfaces predecessor mismatch: " + name)
+        final = SURFACE_CHANGED.get(name, accepted)
+        if name in SURFACE_CHANGED:
+            require(final != accepted, "cold surfaces source unchanged: " + name)
+            surface_record.extend((name, accepted, final))
+        require(guard.sha(guard._retained_file(repository, SURFACE_COMMIT, name)) == final,
+                "cold surfaces source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == expected, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == final, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
     guard._successor_record(repository, DESTRUCTION_RECORD, destruction_record)
+    guard._successor_record(repository, BUSY_RECORD, busy_record)
+    guard._successor_record(repository, ACTIVE_WATER_RECORD, water_record)
+    guard._successor_record(repository, SURFACE_RECORD, surface_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -220,6 +298,17 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "cold_surfaces_transition": {"mission": SURFACE_MISSION, "record": SURFACE_RECORD,
+                                         "predecessor_commit": SURFACE_PREDECESSOR,
+                                         "source_commit": SURFACE_COMMIT,
+                                         "changed_inputs": sorted(SURFACE_CHANGED)},
+            "active_water_transition": {"mission": ACTIVE_WATER_MISSION, "record": ACTIVE_WATER_RECORD,
+                                        "predecessor_commit": ACTIVE_WATER_PREDECESSOR,
+                                        "source_commit": ACTIVE_WATER_COMMIT,
+                                        "changed_inputs": sorted(ACTIVE_WATER_CHANGED)},
+            "busy_worlds_transition": {"mission": BUSY_MISSION, "record": BUSY_RECORD,
+                                       "predecessor_commit": BUSY_PREDECESSOR, "source_commit": BUSY_COMMIT,
+                                       "changed_inputs": sorted(BUSY_CHANGED)},
             "destruction_transition": {"mission": DESTRUCTION_MISSION, "record": DESTRUCTION_RECORD,
                                        "predecessor_commit": DESTRUCTION_PREDECESSOR, "source_commit": DESTRUCTION_COMMIT,
                                        "changed_inputs": sorted(DESTRUCTION_CHANGED)},

@@ -594,7 +594,8 @@ func _refresh_publication() -> void:
 	_syncing = true
 	(_widgets["publication"] as OptionButton).select(maxi(0,index))
 	_syncing = false
-	var labels := {"auto":"Automatic", "full":"Full texture", "blit":"Incremental GPU"}
+	var labels := {"auto":"Automatic", "full":"Full texture", "blit":"Incremental GPU",
+		"spans":"GPU spans", "tiles":"GPU tiles"}
 	var explanation := str(state.get("fallback_reason",""))
 	_publication_status.text = "Requested: %s | Active: %s | last update: %s bytes%s" % [
 		str(labels.get(state.get("requested_mode","auto"),"Automatic")),

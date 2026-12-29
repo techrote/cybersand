@@ -34,6 +34,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <mutex>
 #include <stdexcept>
@@ -197,6 +198,18 @@ inline constexpr std::array<RelativeCell, 8> kMooreNeighbours{{
 
 [[nodiscard]] constexpr bool is_timber(Material material) noexcept {
     return material == Material::Wood || material == Material::OakTimber;
+}
+
+// The building envelopes in world_expansion_kernels.inc share one no-op:
+// no wear or charge, no heat source, and no reacting pair. Water and Brine
+// suppress heat and cannot shock a cold envelope.
+[[nodiscard]] constexpr bool is_building_envelope(Material material) noexcept {
+    switch (material) {
+        case Material::BlastLaminate: case Material::RetainedGlass: case Material::MeshConcrete:
+        case Material::AblativeTile: case Material::CladdingPanel: case Material::LaggedPipe:
+        case Material::JacketCable: return true;
+        default: return false;
+    }
 }
 
 [[nodiscard]] constexpr bool is_hot(Material material) noexcept {
@@ -2323,6 +2336,72 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
             return true;
     }
     return false;
+}
+
+bool World::write_shard_debit(std::int64_t x, std::int64_t y,
+                              std::span<detail::PrecisionStorage> destination) {
+    // The generic writer also handles pressure, inertial state, settled
+    // discovery and in-tick producers. Preserve its full path in those modes.
+    while (!destination.empty()) {
+        auto at = address(x, y);
+        auto* chunk = find_chunk(at.chunk);
+        if (!chunk || tick_in_progress_ || pressure_ || settled_discovery_ || chunk->pressure || chunk->inertial) {
+            for (std::size_t i = 0; i < destination.size(); ++i) {
+                const auto here = x + static_cast<std::int64_t>(i);
+                destination[i].set_finish(stored_finish(here, y));
+                if (!write_cell(here, y, Material::Empty, 0, 0, nullptr, false)) return false;
+            }
+            return true;
+        }
+        const auto count = std::min(destination.size(),
+            static_cast<std::size_t>(config_.chunk_size - at.local_x));
+        // reset_wave_cell also clears the face to the left. For all later
+        // cells of this run that face was cleared by the preceding write.
+        // Each chunk boundary must still wake the external left neighbour.
+        if (chunk->wave) reset_wave_cell(x, y);
+        std::int32_t marked_tile = -1;
+        for (std::size_t i = 0; i < count; ++i, ++at.index, ++at.local_x) {
+            auto& cell = chunk->cells[at.index];
+            const auto before = cell.material_value();
+            if (before == Material::Empty || before == Material::Water || before == Material::Acid) return false;
+            if (chunk->granular_arrivals) (*chunk->granular_arrivals)[at.index] = 0;
+            if (i && chunk->wave) chunk->wave->reset(at.index);
+            record_quantity_transition(before, cell.state_a_value(), 0, Material::Empty, 0, 0, nullptr, {});
+            const auto finish = cell.finish_value();
+            destination[i].set_finish(finish);
+            cell = Chunk::Cell::for_material(Material::Empty);
+            cell.set_epoch(update_epoch_);
+            if (finish) {
+                finish_revision_.bump();
+                std::atomic_ref<std::uint8_t>(chunk->finish_changed).store(1, std::memory_order_relaxed);
+            }
+            --chunk->non_empty_cell_count;
+            chunk->changed_this_tick = true;
+            // Retain every address's mutation witness, including ABA changes.
+            mark_cell_dirty(*chunk, at.local_x, at.local_y);
+            const auto here = x + static_cast<std::int64_t>(i);
+            const auto local = at.local_x % config_.activity_block_size;
+            // Inside a block the only possible neighbours are vertical.
+            // The first write in this block already woke them. Its ends
+            // still require the adjacent blocks and their diagonal corners.
+            if (i == 0 || local == 0 || local + 1 == config_.activity_block_size ||
+                at.local_x + 1 == config_.chunk_size) wake_cell_neighborhood(here, y);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+            else invalidate_botanical_noops(here, y, here, y);
+#endif
+            if (MaterialRules::is_hard_surface(before)) {
+                const auto tile = at.local_x / kHardSurfaceTileSize;
+                if (tile != marked_tile) {
+                    mark_hard_surface_dirty(at);
+                    marked_tile = tile;
+                }
+                ++hard_surface_revision_;
+            }
+        }
+        destination = destination.subspan(count);
+        if (!destination.empty()) x += static_cast<std::int64_t>(count);
+    }
+    return true;
 }
 
 bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
@@ -6141,7 +6220,11 @@ void World::renew_rest_tables() noexcept {
         switch (kMaterialKernels[m]) {
             case RuleKernel::Coal: state_b = 0; [[fallthrough]];
             case RuleKernel::Sand: case RuleKernel::Stone: case RuleKernel::Dust: case RuleKernel::Gunpowder: break;
-            case RuleKernel::Expansion: if (material != Material::Cullet) continue; break;
+            case RuleKernel::Expansion:
+                if (is_building_envelope(material)) {
+                    below = kQuiet;
+                } else if (material != Material::Cullet) continue;
+                break;
             case RuleKernel::ArtisticMatter: if (material != Material::CrystalSolution) continue; [[fallthrough]];
             case RuleKernel::YieldingLiquid:
                 if (!steady || inertial_family(material)) continue;
@@ -6164,6 +6247,9 @@ void World::renew_rest_tables() noexcept {
             const bool empty = other == Material::Empty;
             const bool quiet = !is_hot(other) && other != Material::MoltenGlass && other != Material::Hearthstone &&
                 other != Material::QuartzCrystal && !(material == Material::Brine && other == Material::BrineSeal) &&
+                // workshop_heat also sees burning fuel. Leave its state read
+                // and any thermal deadline to the ordinary kernel.
+                !(is_building_envelope(material) && is_combustible(other)) &&
                 !may_pair_react(material, other);
             table.beside[n] = static_cast<std::uint8_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
                 (!empty && !material_audition_can_density_exchange(material, other, 1) ? kHolds : 0U) |
@@ -6182,6 +6268,7 @@ bool World::at_rest(const RestTable& table, const Chunk& chunk, std::int32_t loc
     if (local_x == 0 || local_y == 0 || local_x + 1 == size || local_y + 1 == size) return false;
     const auto* const cell = chunk.cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(size) + local_x;
     if (table.state_b >= 0 && cell->state_b_value() != table.state_b) return false;
+    if (cell->state_a_value() != 0U && is_building_envelope(cell->material_value())) return false;
     const auto beside = [&table](const auto& other) noexcept { return table.beside[static_cast<std::uint16_t>(other.material_value())]; };
     const auto below = static_cast<std::uint8_t>(beside(cell[size - 1]) & beside(cell[size]) & beside(cell[size + 1]));
     const auto above = static_cast<std::uint8_t>(beside(cell[-size - 1]) & beside(cell[-size]) & beside(cell[-size + 1]));

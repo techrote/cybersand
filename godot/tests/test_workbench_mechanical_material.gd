@@ -322,7 +322,30 @@ func botanical_refusal() -> void:
 	close(value)
 
 
+func lay_witnesses() -> void:
+	var value := fixture()
+	var component: RefCounted = value.component
+	author(component,Vector2i(59,31),Vector2i(5,1))
+	check(component.synchronize().accepted,"wood strip admitted")
+	var row: Dictionary = component.frame().shards[0]
+	var id: int = row.id
+	var cell: int = component._first_structural_cell(row)
+	# Native has removed the cell, but the workbench still displays the previous pose.
+	check(component._owner.request_material_action(id,cell,"erase").ok,"erase original target before refresh")
+	for operation: String in ["lay","crumble"]:
+		var stale: Dictionary = component._owner.request_material_action(id,cell,operation)
+		check(stale.get("reason","") == "structural_cell_required","reject stale " + operation + " target")
+	check(component.synchronize().accepted,"install changed strip")
+	row.roles.fill(0)
+	row.materials.fill(0)
+	var lay: Dictionary = component.lay(id)
+	check(not lay.accepted and lay.reason == "DestinationUnavailable","fresh unsupported lay reaches native refusal")
+	check(component.lay(id,true).accepted and component.status().body_count == 0,"fresh crumble retires the strip")
+	close(value)
+
+
 func run() -> void:
+	lay_witnesses()
 	preflight_refusal()
 	physical_authoring()
 	capacity_and_native_materials()

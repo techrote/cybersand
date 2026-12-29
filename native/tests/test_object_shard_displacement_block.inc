@@ -46,6 +46,67 @@ inline std::vector<PoseSample> restored(Coordinator& c,const std::vector<PoseSam
 inline PoseSample at(const std::vector<PoseSample>& poses,Handle h) {for (const auto& p:poses) if (p.shard==h) return p;return {};}
 }
 
+// The owners close on the same oil-filled gap while displacing the surrounding
+// water. A failed search must not consume a destination or install either pose.
+void two_sweeps_retry_the_same_mixed_placement() {
+    using namespace displacement_block_test;
+    using Image=std::vector<std::pair<Payload,std::uint32_t>>;
+    Image reference;
+    for (const auto trial:{0,1,2}) {
+        const bool reverse=trial==1,limited=trial==2;
+        Tank t{World(serial())};
+        const std::array<std::pair<int,int>,2> two{{{30,30},{34,30}}};
+        auto config=small_config();
+        if (limited) config.relocation_probe_budget=1;
+        fill(t,two,128,config);if (!t.ready) return;auto& c=*t.c;
+        if (limited) c.set_keep_sides(true);
+        CHECK(c.edit(33,31,{Material::Oil,0,0,213}).outcome==Outcome::Accepted);
+        const auto image=[&] {
+            Image cells;
+            for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+                cells.emplace_back(c.inspect_world(x,y),t.owner.transient_obstacle_at(x,y));
+            return cells;
+        };
+        const auto squeeze=[&] {
+            auto moved=push(c,.25,.25,8,120);
+            for (auto& p:moved) if (p.x>32) {p.x-=.5;p.vx=-8;}
+            if (reverse) std::reverse(moved.begin(),moved.end());
+            return moved;
+        };
+        const auto before=image();
+        auto corrected=next_poses(c);
+        const auto jam=squeeze();
+        if (limited) {
+            // Even the 37-way same-side lookup must obey the owner's budget.
+            const auto probes=c.metrics().relocation_probes;
+            const auto refusals=c.metrics().relocation_probe_limit_hits;
+            CHECK(c.accept_motion(jam).outcome==Outcome::Capacity && c.paused());
+            CHECK(c.metrics().relocation_probes-probes<=config.relocation_probe_budget);
+            CHECK(c.metrics().relocation_probe_limit_hits==refusals+1);
+            CHECK(image()==before && c.metrics().relocated_cells==0);
+            continue;
+        }
+        CHECK(c.accept_motion(jam).outcome==Outcome::DestinationUnavailable && c.paused());
+        CHECK(image()==before && c.metrics().relocated_cells==0);
+        for (auto& p:corrected) p.pose_serial=jam[0].pose_serial+1;
+        std::array<std::uint64_t,2> group{jam[0].shard.id,jam[1].shard.id};
+        std::sort(group.begin(),group.end());
+        const auto resumed=c.constrain_motion(corrected,MotionConstraintPolicy::PreviousNativePoseGroup,group);
+        CHECK(resumed.outcome==Outcome::Accepted && !c.paused());
+        if (resumed.outcome!=Outcome::Accepted) return;
+        for (int y=35;y<38;++y) for (int x=29;x<39;++x)
+            CHECK(c.edit(x,y,empty()).outcome==Outcome::Accepted);
+        const auto counts=t.owner.quantity_ledger().material_cells;
+        CHECK(c.accept_motion(squeeze()).outcome==Outcome::Accepted);
+        CHECK(c.metrics().relocated_water_cells>0 && c.metrics().relocated_cells>c.metrics().relocated_water_cells);
+        CHECK(c.inspect_world(33,31).material==Material::Empty && t.owner.transient_obstacle_at(33,31)!=0);
+        CHECK(t.owner.quantity_ledger().material_cells==counts);
+        if (!reverse) reference=image();
+        else CHECK(reference==image());
+        check_population_balance(c);
+    }
+}
+
 void displacement_block_stops_a_sealed_owner_and_nothing_else() {
     using namespace displacement_block_test;
     Tank t{World(serial())};const std::array<std::pair<int,int>,1> one{{{30,30}}};fill(t,one);if (!t.ready) return;auto& c=*t.c;

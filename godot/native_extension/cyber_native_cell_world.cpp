@@ -26,6 +26,7 @@
 #include <bit>
 #include <chrono>
 #include <condition_variable>
+#include <cstring>
 #include <exception>
 #include <mutex>
 #include <charconv>
@@ -41,6 +42,7 @@
 #include <unordered_map>
 
 namespace godot {
+#include "material_span_pack.inc"
 #include "wave_hybrid_options.hpp"
 #include "pixeltanks_water_configuration.inc"
 namespace {
@@ -302,6 +304,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds", "compact_slots", "body_slots"), &CyberNativeCellWorld::object_shard_attach, DEFVAL(4), DEFVAL(16));
     ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
+    ClassDB::bind_method(D_METHOD("set_wave_task_timings", "enabled"), &CyberNativeCellWorld::set_wave_task_timings);
     ClassDB::bind_method(D_METHOD("object_shard_metrics"), &CyberNativeCellWorld::object_shard_metrics);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
@@ -312,6 +315,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("material_patch_pixels", "before", "payload", "rectangles", "width"), &CyberNativeCellWorld::material_patch_pixels);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("material_span_pack", "pixels", "retained", "rectangles", "width", "channels"), &CyberNativeCellWorld::material_span_pack);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("terrain_changes", "chunks", "standing", "maximum"), &CyberNativeCellWorld::terrain_changes);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("outline_match", "body", "placed"), &CyberNativeCellWorld::outline_match);
@@ -1016,6 +1021,11 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     return status;
 }
 
+void CyberNativeCellWorld::set_wave_task_timings(bool enabled) {
+    if (shard_owner() && !structures_in_flight_ && world_ && !world_->has_failed())
+        world_->set_wave_task_timings(enabled);
+}
+
 // The session's counters by themselves; a snapshot copies every piece to say the same.
 Dictionary CyberNativeCellWorld::object_shard_metrics() const {
     if (!shard_owner()) return {};
@@ -1024,6 +1034,22 @@ Dictionary CyberNativeCellWorld::object_shard_metrics() const {
     // These phases are already inside World::tick().
     if (world_ && world_->wave_flow_enabled()) {
         const auto wave = world_->wave_flow_diagnostics();
+        out["wave_column_job_max_ns"] = static_cast<std::int64_t>(wave.column_job_max_ns);
+        out["wave_column_job_sum_ns"] = static_cast<std::int64_t>(wave.column_job_sum_ns);
+        out["wave_flux_job_max_ns"] = static_cast<std::int64_t>(wave.flux_job_max_ns);
+        out["wave_flux_job_sum_ns"] = static_cast<std::int64_t>(wave.flux_job_sum_ns);
+        out["wave_apply_job_max_ns"] = static_cast<std::int64_t>(wave.apply_job_max_ns);
+        out["wave_apply_job_sum_ns"] = static_cast<std::int64_t>(wave.apply_job_sum_ns);
+        out["wave_wake_rest_ns"] = static_cast<std::int64_t>(wave.wake_rest_ns);
+        out["wave_columns_reused"] = static_cast<std::int64_t>(wave.columns_reused);
+        out["wave_column_rows"] = static_cast<std::int64_t>(wave.column_rows);
+        out["wave_deep_rows"] = static_cast<std::int64_t>(wave.deep_rows);
+        out["wave_deep_columns"] = static_cast<std::int64_t>(wave.deep_columns);
+        out["wave_internal_faces"] = static_cast<std::int64_t>(wave.internal_faces);
+        out["wave_boundary_faces"] = static_cast<std::int64_t>(wave.boundary_faces);
+        out["wave_boundary_transfers"] = static_cast<std::int64_t>(wave.boundary_transfers);
+        out["wave_body_columns"] = static_cast<std::int64_t>(wave.body_columns);
+        out["wave_body_presses"] = static_cast<std::int64_t>(wave.body_presses);
         out["wave_prepare_ns"] = static_cast<std::int64_t>(wave.prepare_nanoseconds);
         out["wave_column_ns"] = static_cast<std::int64_t>(wave.column_nanoseconds);
         out["wave_flux_ns"] = static_cast<std::int64_t>(wave.flux_nanoseconds);
@@ -1453,8 +1479,9 @@ Array CyberNativeCellWorld::body_configuration(const RID& body, Object* node) {
     result.push_back(shapes); result.push_back(places); result.push_back(slots);
     return result;
 }
-// Every piece with its cells, frozen and shared between equal reads: for the one
-// reader that draws them each turn. It carries no ledger or metrics.
+// Frozen cell data shared between equal reads by the owner. Drawing and
+// lay/crumble targeting both need current carriers without the full ledger.
+// Native checks edit witnesses again before mutation.
 Dictionary CyberNativeCellWorld::object_shard_presentation_snapshot() {
     if (!shard_owner()) return {};
     if (object_shard_m5_ && object_shard_m5_->pending()) return shard_lab_->snapshot(false, true);

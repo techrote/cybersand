@@ -5722,6 +5722,7 @@ int main() {
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
     deep_liquid_rises_when_a_sunk_body_shifts();
+    two_sweeps_retry_the_same_mixed_placement();
     displacement_block_stops_a_sealed_owner_and_nothing_else();
     displacement_block_leaves_free_owners_moving_and_carries_followers();
     displacement_block_bounds_its_search_and_repeats_exactly();

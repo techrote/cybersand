@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
 canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-28
+last-reviewed: 2026-12-29
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
@@ -14,6 +14,31 @@ What loose pieces of real material do when there are many of them, they land in
 liquid, and they have to become part of the World again. Ownership is unchanged:
 one native World owns cells, one Rapier space owns motion, and every cell has
 one owner at a time.
+
+## When can I stop a support walk or reuse a release witness?
+
+A continuous row proves support through a post only while that post
+still reaches the lower boundary. The discovery owner retains at most
+one such interval per row. A cut truncates or clears it. Every use
+rechecks the post. A shorter search can move admission across a budgeted
+physics boundary, so timed districts with active bodies keep the original
+walk. See [Busy Worlds](../operations/destruction-at-scale.md) for the
+six-room and unsupported-span controls.
+
+A Ready part is one complete four-connected frontier. Its padded carrier
+can use that fact until an edit invalidates it. Independent geometry,
+surface bits and payload digest work joins before ownership changes.
+Only the validated row-major member list drives contiguous World debits.
+The original state, terrain and activation receipts still gate the live
+body. The [source attestation](../audits/2026-12-29-busy-worlds-source-transition.md)
+pins the debit and earlier Wave implementation. The [next transition](../audits/2026-12-29-active-water-source-transition.md) covers active depth handling.
+
+During displacement planning, a local chunk cache expires before any
+write. The first clear seed is retained while the search continues for
+an empty cell in the same order. A reservation can be a surface without
+being a vacancy. Liquid relief visits a vertical chain directly and
+appends remaining cells to one bounded queue. Both the probe budget and
+the distinct-mark limit can refuse a plan before any material moves.
 
 ## Why did a slab in deep water stop the World?
 
@@ -60,6 +85,13 @@ pocket still refuses; the native test that expected it still does.
 | Shed | A part of at most `set_shed_limit` cells comes off | It never becomes a piece: it turns to rubble where it is |
 | Speck | Crumbs hang on nothing | Every `set_speck_pace` ticks they shatter |
 | Crumble | 64 cells or fewer, moving or not | Each cell becomes a grain: masonry to Stone, steel to Rust, glass to Cullet, timber to Ash |
+
+For lay and crumble the desktop owner asks native for the current
+immutable carriers. Each target still names a structural cell at a
+specific incarnation, owner generation, pose and pair of geometry and
+physics revisions. Native checks the request immediately before applying
+it. A stale public frame cannot authorize an edit. M5 still uses its
+fenced readback.
 
 Returning, laying and crumbling are the same acknowledged transaction: the body is frozen, the World
 is written, the terrain is read back, and only then is the body slot released.
@@ -202,7 +234,12 @@ These are opt-in, because they do change a result or a contract:
 - `counts: false` (`count_physics`): the event meters of the Physics panel stand still while a
   World comes down. A World that counts makes every visit; one that does not leaves out visits
   to cells that could do nothing (`World::at_rest`). Both are the same World, tick for tick.
-  Ordinary Worlds count, so nothing changes for them.
+  With a live event counter the World bypasses this shortcut. Uncharged BlastLaminate,
+  RetainedGlass, MeshConcrete, AblativeTile, CladdingPanel, LaggedPipe and
+  JacketCable can now use the existing quiet-neighbour test within the
+  same 24-slot limit. Every visit rechecks charge and eight neighbours. The full
+  kernel handles a possible thermal or pair reaction, a nearby body, an
+  edge or a missing table. See the [proof and exceptions](../audits/2026-12-29-cold-surfaces-source-transition.md).
 
 - `object_shard_set_geometry_pace(ticks)` permits a bounded lag in the solver's
   outline and mass for a connected piece with at least 64 cells. The loss

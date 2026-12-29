@@ -455,6 +455,62 @@ void bodies_block_water_and_receive_contacts() {
     check_well_formed(world, width, height, "body");
 }
 
+// A breach on a chunk boundary with a descending slab and airborne spray.
+// The reference recomputes every vertical row, including all deep heads.
+void active_depth_preserves_flux_and_body_pressure() {
+    auto setup = config(4, 2);
+    setup.wave_flow.spill.enabled = true;
+    setup.wave_flow.spill.full_face = 1;
+    setup.wave_flow.spill.fall = 3;
+    setup.wave_flow.spill.sheet_rate = 64;
+    setup.wave_flow.spill.launch_budget = 128;
+    setup.wave_flow.flux_smoothing = 16;
+    setup.wave_flow.body_push_by_mass = 1;
+    setup.ballistic_water.enabled = true;
+    World compact(setup), full(setup);
+    compact.set_wave_task_timings(true);
+    require(full.set_wave_full_solve(true), "full reference solve unavailable");
+    const auto both = [&](auto&& act) { act(compact); act(full); };
+    both([&](World& w) {
+        box(w, 256, 256);
+        rect(w, 127, 1, 1, 254, Material::Wall);
+        rect(w, 1, 35, 126, 220, Material::Water);
+        rect(w, 128, 168, 127, 87, Material::Water);
+        w.configure_transient_obstacles({0, 0, 256, 256});
+        (void)w.tick();
+        rect(w, 127, 35, 1, 160, Material::Empty);
+    });
+    const auto initial = compact.quantity_ledger().water_visible;
+    bool spray = false, press = false;
+    for (int tick = 0; tick < 96; ++tick) {
+        both([&](World& w) {
+            w.clear_transient_obstacles();
+            w.clear_transient_contact_observations();
+            const int top = 132 + tick / 2;
+            for (int y = top; y < top + 10; ++y)
+                for (int x = 169; x < 201; ++x) (void)w.set_transient_obstacle(x, y, 1);
+            (void)w.tick();
+        });
+        const auto q = compact.quantity_ledger();
+        require(q.water_visible + q.water_ballistic == initial && q == full.quantity_ledger(),
+                "compacted deep column changed airborne or grid water");
+        spray = spray || q.water_ballistic != 0;
+        press = press || compact.transient_contact_impulse_y(1) != 0;
+        require(compact.transient_contact_count(1) == full.transient_contact_count(1) &&
+                compact.transient_contact_impulse_x(1) == full.transient_contact_impulse_x(1) &&
+                compact.transient_contact_impulse_y(1) == full.transient_contact_impulse_y(1) &&
+                compact.physical_state_hash() == full.physical_state_hash(),
+                "compacted active flow diverged at tick " + std::to_string(tick));
+    }
+    const auto& work = compact.wave_flow_diagnostics();
+    require(spray && press && work.boundary_transfers > 0 && work.body_presses > 0,
+            "breach did not exercise spray, cross-chunk transfers and body pressure");
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+    require(work.deep_columns > 0 && work.column_rows > work.deep_rows && work.deep_rows > 0,
+            "active pool did not compact any deep rows");
+#endif
+}
+
 void other_materials_still_interact() {
     const int n = 128;
     World world(config());
@@ -1628,6 +1684,7 @@ void rest_equals_the_full_solve() {
         auto setup = config(4, 2);
         kind.tune(setup);
         World resting(setup), full(setup);
+        resting.set_wave_task_timings(true);
         require(full.set_wave_full_solve(true), "no full solve to compare with");
         std::uint64_t left_out = 0;
         const auto both = [&](auto&& act) { act(resting); act(full); };
@@ -1668,10 +1725,20 @@ void rest_equals_the_full_solve() {
                 (void)w.tick();
             });
             left_out += full.wave_flow_diagnostics().last_solved_chunks - resting.wave_flow_diagnostics().last_solved_chunks;
+            require(resting.transient_contact_count(1) == full.transient_contact_count(1) &&
+                    resting.transient_contact_impulse_x(1) == full.transient_contact_impulse_x(1) &&
+                    resting.transient_contact_impulse_y(1) == full.transient_contact_impulse_y(1),
+                std::string("body response differs from full solve: ") + kind.name + ", tick " + std::to_string(tick));
             require(resting.physical_state_hash() == full.physical_state_hash() &&
                     (tick % 10 != 9 || (resting.content_hash() == full.content_hash() && resting.state_hash() == full.state_hash())),
                 std::string("rest differs from the full solve: ") + kind.name + ", tick " + std::to_string(tick));
         }
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+        const auto& timing = resting.wave_flow_diagnostics();
+        require(timing.columns_reused > 0 && timing.column_job_sum_ns >= timing.column_job_max_ns &&
+                full.wave_flow_diagnostics().column_job_sum_ns == 0,
+                std::string("missing settled columns or invalid task accounting: ") + kind.name);
+#endif
 #if !defined(CYBERSAND_WAVE_VERIFY_REST) // That build solves what rests, to check it.
         require((left_out > 0) == (setup.wave_flow.wake_peak > 0),
             std::string("rest was used where it should not be, or not at all: ") + kind.name);
@@ -1701,6 +1768,7 @@ int main(int argc, char** argv) {
         {"quiet water sleeps and wakes", quiet_water_sleeps_and_wakes},
         {"sealed passage equalises", sealed_passage_equalises},
         {"bodies block water and receive contacts", bodies_block_water_and_receive_contacts},
+        {"active depth preserves flux and body pressure", active_depth_preserves_flux_and_body_pressure},
         {"other materials still interact", other_materials_still_interact},
         {"water-reactive solids start their own chemistry", water_reactive_solids_start_their_own_chemistry},
         {"ledger population follows spreading", ledger_population_follows_spreading},

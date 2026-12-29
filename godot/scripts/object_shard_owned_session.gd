@@ -2071,9 +2071,23 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 			return fenced
 	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb","lay","crumble"]:
 		return {"accepted":false,"reason":"material_action_boundary"}
-	if not _read_material_frame():
-		return _material_hold("native_action_readback")
-	var shard: Dictionary = _find_material(id)
+	var shard: Dictionary = {}
+	if not _m5_enabled and operation in ["lay","crumble"] \
+			and _native_world.has_method("object_shard_presentation_snapshot"):
+		# Same native material and pose witnesses as the full inspector. No
+		# public arrays are returned and the exact request is verified below.
+		var current: Dictionary = _native_world.object_shard_presentation_snapshot()
+		if not current.get("ok",false) or int(current.get("session",0)) != _material_session \
+				or int(current.get("world_incarnation",0)) != _material_incarnation:
+			return _material_hold("native_action_readback")
+		for row: Dictionary in current.get("shards",[]):
+			if int(row.id) == id:
+				shard = row
+				break
+	else:
+		if not _read_material_frame():
+			return _material_hold("native_action_readback")
+		shard = _find_material(id)
 	if shard.is_empty() or cell < 0 or cell >= shard.materials.size() or int(shard.roles[cell]) != 1:
 		return {"accepted":false,"reason":"structural_cell_required"}
 	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))

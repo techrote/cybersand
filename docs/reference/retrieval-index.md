@@ -981,7 +981,7 @@ production-default promotion.
 | How do I preview Satin sheet and review a pump repair? | [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art) |
 | How do I protect a doorway and revise Saltline with GEN brush? | [Local masks and locks](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline) |
 | Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
-| How do I compare acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
+| How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |

@@ -547,6 +547,8 @@ public:
     // Water at exact rest is left out of the solve. True solves it all the same, which
     // costs time and changes nothing: it is what the tests hold the ordinary way against.
     bool set_wave_full_solve(bool on);
+    // Owner-only, before dispatch. Per-strip clocks are off in ordinary play.
+    void set_wave_task_timings(bool enabled) noexcept;
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
     // Cells of another layer that growth in front of them holds on to: one byte a
     // cell, row by row, nonzero to hold. An empty span takes the layer away.
@@ -1282,6 +1284,10 @@ private:
     // The Water a Steam cell gives back if it condenses. See material_lifecycle::steam_water.
     [[nodiscard]] std::uint16_t carried_water(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] std::uint8_t state_b(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive, freshly validated ObjectShard transfer. One contiguous row
+    // of non-liquid structural witnesses in the same order as the journal.
+    [[nodiscard]] bool write_shard_debit(std::int64_t x, std::int64_t y,
+                                         std::span<detail::PrecisionStorage> destination);
     [[nodiscard]] bool write_cell(std::int64_t x, std::int64_t y, Material material,
                                   std::uint16_t state_a_value, std::uint8_t state_b_value,
                                  JobEffects* effects, bool external = false,

@@ -6502,14 +6502,11 @@ func _clear_pending_render_patches() -> void:
 func _refresh_published_render_payload() -> void:
 	if _published_render_payload_generation == _pending_render_payload_generation:
 		return
-	# A lone complete packet stays immutable. The first appended delta detaches
-	# it from the worker journal. Once the journal contains deltas, every
-	# publication needs its own bytes because subsequent appends mutate it.
-	_published_render_patch_rectangles = _pending_render_patch_rectangles.duplicate()
-	if _pending_render_baseline_bytes > 0 and _pending_render_patch_cells.size() == _pending_render_baseline_bytes:
-		_published_render_patch_cells = _pending_render_patch_cells
-	else:
-		_published_render_patch_cells = _pending_render_patch_cells.duplicate()
+	# Separate packed array handles protect a pending generation even
+	# from an accidental reader write. The next ACK drops both pending
+	# references. An append before that ACK rebases into private storage.
+	_published_render_patch_rectangles = PackedInt32Array(_pending_render_patch_rectangles)
+	_published_render_patch_cells = PackedByteArray(_pending_render_patch_cells)
 	_published_render_payload_generation = _pending_render_payload_generation
 
 
@@ -6559,22 +6556,24 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 					> patch_budget * RENDER_PATCH_METADATA_STRIDE:
 			_pending_render_recovery_required = true
 			return
-		if baseline_metadata > 0 and data_offset_base == _pending_render_baseline_bytes:
-			_pending_render_patch_cells = _pending_render_patch_cells.duplicate()
-		_pending_render_patch_cells.append_array(packet_cells)
-		for metadata_offset: int in range(
-			0,
-			packet_rectangles.size(),
-			RENDER_PATCH_METADATA_STRIDE
-		):
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 1])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 2])
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 3])
-			_pending_render_patch_rectangles.append(
-				packet_rectangles[metadata_offset + 4] + data_offset_base
-			)
-			_pending_render_patch_rectangles.append(packet_rectangles[metadata_offset + 5])
+		# A native exchange packet is detached from the World. With no
+		# backlog its offsets already refer to the start of this journal.
+		if data_offset_base == 0:
+			_pending_render_patch_rectangles = packet_rectangles
+			_pending_render_patch_cells = packet_cells
+		else:
+			# Never append in place to an incoming packet, baseline or
+			# published generation. This also protects a slow renderer
+			# when several edits arrive before the first consumption.
+			var merged_cells := _pending_render_patch_cells.duplicate()
+			var merged_rectangles := _pending_render_patch_rectangles.duplicate()
+			merged_cells.append_array(packet_cells)
+			var first := merged_rectangles.size()
+			merged_rectangles.append_array(packet_rectangles)
+			for i: int in range(first+4,merged_rectangles.size(),RENDER_PATCH_METADATA_STRIDE):
+				merged_rectangles[i] += data_offset_base
+			_pending_render_patch_cells = merged_cells
+			_pending_render_patch_rectangles = merged_rectangles
 
 	# Native exchange serials restart on validated World replacement. Desktop
 	# acknowledgements belong to the worker lifetime and must remain monotonic.

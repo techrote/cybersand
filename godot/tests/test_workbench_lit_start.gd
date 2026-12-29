@@ -79,3 +79,66 @@ func tiles_are_the_picture() -> void:
 	now.set_pixel(0,0,Color8(62,113,0))
 	check(narrow.publish(now,PackedInt32Array([0,0,1,1,0,0])) and seen.call(narrow.current) == seen.call(ImageTexture.create_from_image(now))
 		and narrow.last_update.submitted_bytes < now.get_data_size(),"RG8 wear keeps both channels with a bounded upload")
+
+	# Changing a tiny part of a restored nonidentical pair must also restore
+	# the rest of the recycled history. The two edits straddle a record and
+	# overlap. Keeping this same input after publication also checks that the
+	# publisher does not append the older patch list to its caller's array.
+	if not Tiles.span_support(): return
+	var plant := Image.create_empty(1024,704,false,Image.FORMAT_RGBA8)
+	plant.fill(Color8(15,0,1,255))
+	var other := plant.duplicate()
+	other.set_pixel(1023,703,Color8(22,197,0,255))
+	var compact: RefCounted = Tiles.create_pair(plant,other)
+	if not check(compact != null,"span publisher starts"): return
+	var start := plant.get_data()
+	plant.set_pixel(511,411,Color8(23,201,1,255))
+	plant.set_pixel(512,411,Color8(34,134,0,255))
+	var damage := PackedInt32Array([511,411,2,1,0,8,511,411,1,1,0,4])
+	if not check(compact.publish(plant,damage) and damage.size() == 12,"immutable patch union"): return
+	check(compact.last_update.get("span_count",0) == 3 and int(compact.last_update.submitted_bytes) == 112,
+		"two changed records and one missed from restore")
+	check(seen.call(compact.current)==plant.get_data() and seen.call(compact.previous)==start,"distinct restored histories")
+	var stable := plant.get_data()
+	if not check(compact.publish(plant,PackedInt32Array()),"missed cells follow the other slot"): return
+	check(int(compact.last_update.get("span_count",0)) == 2 and seen.call(compact.current)==stable and seen.call(compact.previous)==stable,
+		"empty publication repairs the recycled slot")
+	check(compact.publish(plant,damage) and int(compact.last_update.submitted_bytes)==0,
+		"redundant edit transmits nothing")
+	plant.fill(Color8(45,77,0,71))
+	check(compact.publish(plant,PackedInt32Array([0,0,1024,704,0,4096])) and seen.call(compact.current)==plant.get_data() \
+		and seen.call(compact.previous)==stable,"dense fallback preserves both pictures")
+	var dense := plant.get_data()
+	plant.set_pixel(8,0,Color8(20,66,1,17))
+	check(compact.publish(plant,PackedInt32Array([8,0,1,1,0,4])) and seen.call(compact.current)==plant.get_data() \
+		and seen.call(compact.previous)==dense,"a tiny repair after a full update retains every missed row")
+
+	# A large World retains the missed rectangles without CPU byte histories.
+	# Erasing material restores transparent Empty in sparse and dense updates.
+	var large := Image.create_empty(1024,1024,false,Image.FORMAT_RGBA8)
+	large.fill(Color8(37,72,1,255))
+	var pair: RefCounted = Tiles.create_pair(large,large)
+	if not check(pair != null,"large World starts"): return
+	var full := large.get_data()
+	large.set_pixel(1023,1023,Color8(0,0,0,0))
+	check(pair.publish(large,PackedInt32Array([1023,1023,1,1,0,4])) and seen.call(pair.current)==large.get_data() \
+		and seen.call(pair.previous)==full,"sparse large World erasure preserves Empty alpha")
+	var sparse := large.get_data()
+	large.fill(Color8(0,0,0,0))
+	check(pair.publish(large,PackedInt32Array([0,0,1024,1024,0,4096])) and seen.call(pair.current)==large.get_data() \
+		and seen.call(pair.previous)==sparse,"dense large World erasure preserves Empty alpha")
+
+	# Source rows are padded except for the last one. The second rectangle
+	# overlaps the first, and wins. Neither source can change on success or
+	# on a refusal after a valid prefix.
+	if not ClassDB.class_has_method(&"CyberNativeCellWorld",&"material_patch_pixels"): return
+	var empty := PackedByteArray()
+	empty.resize(24)
+	var payload := PackedByteArray([1,2,3,4,5,6,7,8,251,252,253,254,9,10,11,12,13,14,15,16,42,7,1,255])
+	var rows := PackedInt32Array([1,0,2,2,0,12,2,1,1,1,20,4])
+	var compacted: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_patch_pixels",empty,payload,rows,3)
+	check(compacted==PackedByteArray([0,0,0,0,1,2,3,4,5,6,7,8,0,0,0,0,9,10,11,12,42,7,1,255]) \
+		and empty.count(0)==24 and payload[8]==251,"padded rows and ordered overlap without modifying the previous frame")
+	rows[10] += 1
+	var refused: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_patch_pixels",empty,payload,rows,3)
+	check(refused.is_empty() and empty.count(0)==24,"a truncated packet cannot partially patch the old frame")

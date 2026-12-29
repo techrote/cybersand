@@ -10,6 +10,8 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+For stacked PR #1084 start with [Busy Worlds](destruction-at-scale.md). Compare d27811353e with the candidate. Preserve the three calibrated [source transitions](../audits/2026-12-29-busy-worlds-source-transition.md) and the runtime selection ancestry.
+
 For PR #1083 start with [Destruction at Scale II](destruction-at-scale.md). The second Windows evaluator uses 90865a1845 as Before and retains the #1082 merge as Original.
 
 On the 27 December draft start with the [Material District guide](material-district.md).

@@ -4,11 +4,25 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-29
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Busy Worlds · Windows candidate
+
+[Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083
+at 2e2cc89f35. This adds observation checks to the measured d27811353e
+without changing that runtime. The Windows evaluator retains Pass II, the first
+draft, the #1082 merge and the current candidate. Main and DevRig results
+are separate and identify which build ran. Compact views keep ordinary
+uploads. The default large RGBA8 Vulkan path has a direct two-image check.
+The blank ANGLE Workbench can prove both wide images empty at launch.
+Active Wave Flow columns can carry head through a full lower run.
+The existing rest tables test cold fixed surfaces against live neighbours.
+There is no new solver, quality setting, material rule, body limit, save
+field or authored seam.
 
 ## Destruction at Scale · Windows candidate
 

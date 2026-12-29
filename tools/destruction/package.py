@@ -9,7 +9,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
+BASE = "2e2cc89f35371a486583f8d1937e369a65b2b763"
+BUSY = "98c070a980d5950445de7af10e5ea04156b5b797"
 ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
 DLL = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
@@ -85,9 +86,10 @@ def main():
                       ("START HERE.md", "tools/destruction/README.md")]:
         (out / dest).write_bytes(git("show", rev + ":" + src))
     binding = dict(Original=game(out / "Original", ORIGINAL),
+                   Busy=game(out / "Busy", BUSY),
                    Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
                    engine=PLAYER, console=CONSOLE, capture=sha(out / "capture.gd"), bays=sha(out / "bays.gd"))
-    if binding["Before"]["native"] == binding["After"]["native"]:
+    if binding["After"]["native"] in {binding[name]["native"] for name in ("Original", "Before", "Busy")}:
         raise ValueError("Candidate native DLL required. Supply the source-matched build with --dll")
     (out / "binding.json").write_text(json.dumps(binding, indent=2), "utf8")
     # The engine carries its own third-party and component license texts.
@@ -101,7 +103,10 @@ def main():
                            cwd=scratch, stdout=f, timeout=60, check=True)
 
     def launch(title, params):
+        # A .cmd started from pwsh can pass PowerShell 7's Utility module
+        # to Windows PowerShell 5.1. Let the child find its own Get-FileHash.
         cmd = ('@echo off\nsetlocal DisableDelayedExpansion\n'
+               'set "PSModulePath="\n'
                'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0evaluator.ps1" ' + params +
                '\nif errorlevel 1 (pause & exit /b 1)\n')
         (out / (title + ".cmd")).write_bytes(cmd.replace("\n", "\r\n").encode("ascii"))
@@ -111,9 +116,14 @@ def main():
             launch(f"{i} {name.title()} - {side}", f"-Play -Case {name} -Side {side}")
     launch("Measure both", "-Side Both -Case scale")
     launch("Reverse order", "-Side Both -Case scale -Reverse")
+    launch("Busy vs candidate", "-Side Both -Case scale -AgainstBusy")
+    launch("Busy reverse", "-Side Both -Case scale -AgainstBusy -Reverse")
+    launch("Open Workbench", "-Side After -Case workbench")
+    launch("Verify Vulkan history", "-Side After -Case history")
+    launch("Flood", "-Side Both -Case flood")
     launch("Photograph both", "-Side Both -Case scale -Pictures")
     launch("Trace both", "-Side Both -Case scale -Ledger")
-    launch("Compare bays", "-Side Both -Case bay")
+    launch("Compare district", "-Side Both -Case district")
     print(json.dumps(binding, indent=2))
 
 

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-29
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -28,6 +28,23 @@ historical implementation evidence; the [Astra takeover record](../audits/2026-1
 and PR #631 ledger own resulting-source qualification. The
 [original evidence](../audits/2026-11-15-wave-mt-001-wave-flow.md) is historical:
 its timings and platform results do not qualify a later #618 candidate.
+
+## How does a live pool avoid a second vertical solve at depth?
+
+The gather in [world_wave.inc](../../native/src/world_wave.inc) proves
+a continuous full Water run ending at a supported bottom on this pass.
+The upper `active_rows + 1` full rows stay in the ordinary law. At least
+16 more must remain before using the shorter path. No mass can enter
+the full bottom. Propagate each row’s exact capped head, full flag,
+saturation and wet state, including across chunks. Lateral transfers
+still evaluate actual faces. Overfill that exhausts the band retries the
+whole column. No row is certified across turns by this proof.
+
+A partial strip, body in the column, full-solve reference, Hybrid or
+bulk pressure pocket uses the existing path. There is no saved state
+or additional public control. See the
+[protected source transition](../audits/2026-12-29-active-water-source-transition.md)
+and the [live breach evidence](../operations/destruction-at-scale.md).
 
 ## What it is, in one paragraph
 
