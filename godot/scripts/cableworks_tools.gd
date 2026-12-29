@@ -5,6 +5,7 @@ extends RefCounted
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const TOOLS := ["Seed Pod", "Bounce Canister", "Split Charge", "Tunnel Drone", "Brace Beam", "Sunfall"]
 enum { SEED, BOUNCE, SPLIT, DRONE, BEAM, SUNFALL }
+const BRACES := ["Post 24","Stub 12","Span 36","Elbow −","Elbow +"]
 const STEP := 1.0 / 60.0
 const LIMIT := 8
 const INK := [Color("abff6e"), Color("ffe883"), Color("ff845b"), Color("87efff"), Color("6dfdd3"), Color("fff3cb")]

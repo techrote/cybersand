@@ -6,11 +6,19 @@ const Settings = preload("res://scripts/cableworks_settings.gd")
 const Tools = preload("res://scripts/cableworks_tools.gd")
 const TITLES := ["Pure Rope","Sidejet","Hotkey Hauler","Winchbug","Trihex"]
 const SLOTS := [KEY_1, KEY_2, KEY_3]
-const KEYS := [KEY_SPACE, KEY_SHIFT, KEY_C, KEY_X, KEY_Z, KEY_Q, KEY_E, KEY_M, KEY_T]
+const KEYS := [KEY_SPACE, KEY_SHIFT, KEY_C, KEY_X, KEY_Z, KEY_Q, KEY_E, KEY_M, KEY_T, KEY_Y, KEY_O]
 var wb: Control
 var quick := true
 var latch := false
 var tuning := {}
+var alternate := {}
+var bank_b := false
+var brace := 0
+var _bank: Button
+var _shape: Button
+var _latch: Button
+var _bank_key := ""
+var _picker: PopupMenu
 var bindings := {}
 var tool := 0
 var _slot := 0
@@ -29,6 +37,8 @@ func mount(bench: Control) -> void:
 	wb = bench
 	name = "Cableworks"
 	hide()
+	for profile: String in Settings.IDS:
+		alternate[profile] = Settings.preset(profile,"Physical")
 	wb.add_child(self)
 	wb.actions.register_action("drive.cableworks","Cableworks · tune and remap",
 		"Profile-specific pump, reel, lockouts, thrusters, tripod and pilot bindings.",open_tuning)
@@ -47,12 +57,49 @@ func open_tuning() -> bool:
 		panel.mount(self)
 	return panel.present(_profile)
 
+func swap_banks() -> void:
+	var previous := tuning
+	tuning = alternate
+	alternate = previous
+	bank_b = not bank_b
+	_bank_key = ""
+
+func _update_bank(profile: String) -> void:
+	var key := "%s/%s/%d/%d" % [profile,bank_b,hash(tuning.get(profile,{})),bindings.get(KEY_Y,KEY_Y)]
+	if _bank_key == key: return
+	_bank_key = key
+	var current := Settings.resolve(profile,{"cw_tuning":tuning.get(profile,{})})
+	var label := "Custom"
+	for candidate: String in Settings.presets(profile):
+		if Settings.preset(profile,candidate) == current:
+			label = candidate
+			break
+	_bank.text = "%s · %s [%s]" % ["B" if bank_b else "A",label,legend(KEY_Y)]
+	_bank.tooltip_text = "Swap both banks live. Current reel %.0f cells/s, pump %.0f cells/s², range %.0f, catch assist %.1f°." % [
+		current.reel,current.pump,current.reach,current.assist]
+
+func _cycle_shape() -> void:
+	brace = (brace+1)%Tools.BRACES.size()
+
 func _build() -> void:
 	_title = wb._button(self,"",func() -> void: quick = not quick)
 	_title.focus_mode = FOCUS_NONE
 	_title.tooltip_text = "Toggle quick profiles. Off restores Workbench fleet selection. Swapping profiles keeps rope, reserve and motion."
 	_tools = wb._button(self,"",_next_tool)
 	_tools.focus_mode = FOCUS_NONE
+	_shape = wb._button(self,"",_cycle_shape)
+	_shape.focus_mode = FOCUS_NONE
+	_shape.tooltip_text = "Cycle the steel footprint. The preview is checked again on placement."
+	_picker = PopupMenu.new()
+	_tools.add_child(_picker)
+	for index in Tools.TOOLS.size(): _picker.add_item(Tools.TOOLS[index],index)
+	_picker.id_pressed.connect(func(index: int) -> void: tool = index)
+	_tools.gui_input.connect(func(event: InputEvent) -> void:
+		if _tools.disabled or not event is InputEventMouseButton: return
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			_tools.accept_event()
+			_picker.position = Vector2i(_tools.get_screen_position()+Vector2.DOWN*_tools.size.y)
+			_picker.popup())
 	_reserve = Label.new()
 	_reserve.add_theme_color_override("font_color",Color("70e5cf"))
 	add_child(_reserve)
@@ -61,7 +108,10 @@ func _build() -> void:
 	_state.size_flags_horizontal = SIZE_EXPAND_FILL
 	_state.mouse_filter = MOUSE_FILTER_PASS
 	add_child(_state)
+	_bank = wb._button(self,"",swap_banks)
+	_bank.focus_mode = FOCUS_NONE
 	var mode: Button = wb._button(self,"Latch",func() -> void: latch = not latch)
+	_latch = mode
 	mode.focus_mode = FOCUS_NONE
 	mode.toggle_mode = true
 	mode.tooltip_text = "Keep the rope after letting go. Use either release key to detach."
@@ -91,9 +141,12 @@ func cancel() -> void:
 func legend(key: Key) -> String:
 	return OS.get_keycode_string(bindings.get(key,key))
 
+static func valid_binding(to: Key) -> bool:
+	return to in KEYS or to in SLOTS or to in [KEY_I,KEY_L,KEY_COMMA,KEY_SLASH] or (to >= KEY_KP_0 and to <= KEY_KP_9)
+
 func rebind(key: Key, to: Key) -> bool:
 	if key not in KEYS and key not in SLOTS: return false
-	if to not in KEYS and to not in SLOTS and to not in [KEY_I,KEY_L,KEY_O,KEY_Y,KEY_COMMA,KEY_SLASH] and not (to >= KEY_KP_0 and to <= KEY_KP_9): return false
+	if not valid_binding(to): return false
 	for other: Key in KEYS + SLOTS:
 		if bindings.get(other,other) == to:
 			bindings[other] = bindings.get(key,key)
@@ -106,7 +159,7 @@ func held(key: Key) -> bool:
 	return wb.host._workbench_key(bindings.get(key,key))
 
 func awaiting_release(action: Dictionary) -> bool:
-	if action.primary or action.secondary or action.auxiliary or held(KEY_T): return true
+	if action.primary or action.secondary or action.auxiliary or held(KEY_T) or held(KEY_Y) or held(KEY_O): return true
 	for key: Key in SLOTS:
 		if held(key): return true
 	return false
@@ -132,6 +185,12 @@ func key_input(event: InputEvent) -> bool:
 	if slot:
 		if not event.pressed: return true
 		_slot = slot
+	elif key == KEY_Y:
+		if event.pressed: swap_banks()
+		return true
+	elif key == KEY_O:
+		if event.pressed and tool == Tools.BEAM: _cycle_shape()
+		return true
 	elif key == KEY_T:
 		if event.pressed: _next_tool()
 		return true
@@ -151,6 +210,7 @@ func extend_action(action: Dictionary, ports: Dictionary, view: Dictionary) -> v
 	action.cw_latch = latch
 	action.cw_tuning = tuning.get(profile,{})
 	action.cw_tool = tool
+	if tool == Tools.BEAM: action.cw_brace = brace
 
 func refresh() -> void:
 	var model := _model()
@@ -166,19 +226,30 @@ func refresh() -> void:
 	_profile = str(line.get("profile",model))
 	var i := Settings.IDS.find(_profile)
 	if i < 0: return
+	_update_bank(_profile)
+	_latch.set_pressed_no_signal(latch)
 	_title.disabled = i >= 3
 	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
 	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
 	var equipped: bool = view.equipment.has("salvage") and view.equipment.get("usable_id") == "seed_pod" and not view.equipment.get("released",false)
 	_tools.disabled = not equipped or view.equipment.get("drone",false)
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
-	_tools.tooltip_text = "Cycle tool here or press %s. %s uses it independently of the rope." % [legend(KEY_T),legend(KEY_M)]
+	_tools.tooltip_text = "Right-click to choose. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
+	_shape.visible = equipped and tool == Tools.BEAM
+	if _shape.visible: _shape.text = "%s [%s]" % [Tools.BRACES[brace],legend(KEY_O)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""
 	var event := str(line.get("event","")) if line.get("event_time",0.0) > 0 else ""
 	if event == "jet": event = "Burst left" if line.jet < 0 else "Burst right"
 	if event.is_empty() and line.get("length",0.0) > 0.0:
 		event = "Limit" if line.limited else ("Taut" if line.tension > 0 else "Slack")
 		event += " · %.0f cells" % line.length
+	if line.get("length",0.0) > 0:
+		if line.get("moving",false): event += " · Load"
+		var wraps: int = line.pivots.size()
+		if wraps: event += " · %d bend%s" % [wraps,"s" if wraps>1 else ""]
+		if line.get("braced",false):
+			event += " · Brake %.0f%% · slip %.1f" % [100.0*line.get("grip",0.0),absf(line.get("slip",0.0))]
+	if line.get("next_assisted",false): event += " · Assist"
 	if i == 4:
 		var motion: Dictionary = view.get("player_movement",{})
 		if not motion.is_empty():
@@ -197,7 +268,7 @@ func refresh() -> void:
 		status = status.replace("M finish",legend(KEY_M)+" finish")
 	if wb.host.paused: event = "Paused"
 	elif wb.host._actor_input_rearm: event = "Release keys"
-	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip"]
+	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip · %s/%s twist" % [legend(KEY_Q),legend(KEY_E)]]
 	var guide := "%s cast · %s/%s reel" % [legend(KEY_SPACE),legend(KEY_X),legend(KEY_Z)]
 	if latch: guide += " · %s/%s release" % [legend(KEY_SHIFT),legend(KEY_C)]
 	_state.text = "  ·  ".join([event,status,hint[i],guide].filter(func(s): return not s.is_empty()))

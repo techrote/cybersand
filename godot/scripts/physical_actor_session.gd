@@ -1354,6 +1354,9 @@ static func normalized_action(value: Variant, boat_axes: bool = false, cable_mod
 				"cw_latch":
 					if not item is bool: return {}
 					result[name] = item
+				"cw_brace":
+					if not _integer(item,0,CableTools.BRACES.size()-1): return {}
+					result[name] = int(item)
 				"cw_tool":
 					if not _integer(item,0,CableTools.TOOLS.size()-1): return {}
 					result[name] = int(item)
@@ -1479,6 +1482,7 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 				# The next sample can change both the payload and the aim
 				# before the trigger edge reaches the equipment owner.
 				edges.back()["cw_tool"] = action.cw_tool
+				edges.back()["cw_brace"] = action.get("cw_brace",0)
 				edges.back()["aim"] = equipment_action.aim
 	for button: String in BoatInput.EDGES:
 		var key: String = "boat_" + button
@@ -1716,6 +1720,7 @@ func advance(delta: float) -> void:
 				changed[edge.button] = true
 				if edge.has("cw_tool") and not command.equipment.is_empty():
 					command.cw_tool = edge.cw_tool
+					command.cw_brace = edge.cw_brace
 					command.equipment.aim = edge.aim
 			for button: String in BUTTON_KEYS:
 				command[button] = bool(_applied_buttons[index].get(button, false))
