@@ -35,6 +35,7 @@ foreach ($name in $cases) {
         $env:CYBERSAND_SOURCE_REVISION = $record.commit
         Assert-Identity "$project\addons\cybersand_native\bin\cybersand_native.windows.x86_64.dll" $record.native
         Assert-Identity "$project\addons\godot-rapier2d\bin\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" $record.rapier
+        Assert-Identity "$project\tools\gentek_reciprocal.exe" $record.gentek
         $profile = "$PSScriptRoot\Profiles\$edition"
         $env:APPDATA = (New-Item -ItemType Directory -Force "$profile\Data").FullName
         $env:LOCALAPPDATA = (New-Item -ItemType Directory -Force "$profile\Local").FullName

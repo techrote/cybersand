@@ -1,6 +1,6 @@
 # Destruction at Scale · Windows Vulkan
 
-Extract the complete folder on a local drive. The engine and both projects travel together. No Python or Godot installation is needed to run them. Keep the two launchers separate so they have the GPU to themselves. Profiles and captures are written beside the launchers. This is a development evaluator. Save experiments as new starts.
+Extract the complete folder on a local drive. The engine, Windows GEN helper and both projects travel together. The launchers check their runtime hashes against binding.json. No Python or Godot installation is needed to run them. Keep the two launchers separate so they have the GPU to themselves. Profiles and captures are written beside the launchers. This is a development evaluator. Save experiments as new starts.
 
 * **1 Acid** opens The Last City 5. Wait for **Breakable · live**, then press P. The starting camera is the map's ordinary camera. Zoom out to find the domes or use the automatic comparison below.
 * **2 Shutter** opens Tower XL. Blast the orange hanger at 1804,573 with radius 4 and press P.

@@ -13,6 +13,7 @@ BASE = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
 DLL = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+HELPER = "godot/tools/gentek_reciprocal.exe"
 PLAYER = "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
 CONSOLE = "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
 
@@ -27,7 +28,7 @@ def git(*args):
 
 def game(out, rev, replacement=None):
     out.mkdir()
-    # Materialize only the Windows LFS pair. Exclude other platforms from
+    # Materialize the Windows LFS libraries and authored map helper. Exclude other platforms from
     # this private evaluator, but keep the projects' packaged notices.
     env = dict(os.environ, GIT_LFS_SKIP_SMUDGE="1")
     with tempfile.TemporaryFile() as tar:
@@ -39,7 +40,8 @@ def game(out, rev, replacement=None):
         for path in (out / "godot/addons" / addon / "bin").rglob("*"):
             if path.is_file() and path.suffix.lower() not in {".md", ".txt", ".uid"}:
                 path.unlink()
-    for name in (DLL, RAPIER):
+    (out / "godot/tools/gentek_reciprocal").unlink(missing_ok=True)
+    for name in (DLL, RAPIER, HELPER):
         dest = out / name
         if replacement and name == DLL:
             shutil.copyfile(replacement, dest)
@@ -56,7 +58,7 @@ def game(out, rev, replacement=None):
             if sha(dest) != digest:
                 raise ValueError("Unmaterialized or mismatched " + name)
     return dict(commit=rev, native=sha(out / DLL), rapier=sha(out / RAPIER),
-                local_native=bool(replacement))
+                gentek=sha(out / HELPER), local_native=bool(replacement))
 
 
 def main():
