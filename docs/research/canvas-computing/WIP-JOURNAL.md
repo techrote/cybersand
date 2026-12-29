@@ -135,3 +135,52 @@ map caller needed an optional ID lookup. Headless Workbench passed 36
 checks, including oil delivery and the water ledger. A headless process
 can name Vulkan with an empty GPU and no frames. Package qualification
 therefore requires the named GPU and nine fresh viewport images.
+
+## 22:49 · Second checkpoint, 154d1477e9
+
+The [builder](../../../tools/worlds/logic_foundry.py) yields 1,536 × 896
+Play cells, three independent rear planes and a Workbench equipment block.
+The manifest SHA-256 is
+`de26c00fca2a4519d0ce5d2def8d809d01223b441d040cebc29c41a0a8e72933`.
+The compressed Play file SHA-256 is
+`70eeef9c2b91bb6e59fa48c5601fa6633fd2468965416041de48c0fd46f06200`.
+The uncompressed 4,128,768-byte stream SHA-256 is
+`afac7a0856eab5a22f54bd7c8fb513259d9b728ddb75d7169fee1c427fe79431`.
+The map and native runtime remain unchanged for the next trials.
+
+## 22:53 · Full-width display and full-plane storage
+
+On 154d1477e9 plus the two test changes, headless, two workers. Repeated
+the nine arithmetic cases in the upper 1,536 × 416 crop using
+`test_foundry.gd -- bus`. Each sample now also checks each of 25 leads,
+25 lenses, all four selection lamps and C8. All matched after 850 ticks
+per case. This catches both a wrong answer and a correct answer behind
+a wrong picture.
+
+The [bank test](../../../godot/tests/test_foundry_banks.gd) installed
+the entire Play plane. Real plugs alone changed the operands and row
+commands. Both data taps, both Seal rows and both lamp rows were read
+separately. The eight observations agreed over 4,900 ticks in 60.565 s.
+Each command used 200 wet ticks and 180 dry ticks.
+
+| Tick | Operation | Q | Data nibble | Stored A, B |
+|---|---|---|---|---|
+| 1000 | Initial | 171 | 11 | 0, 0 |
+| 1380 | WR A | 171 | 11 | 11, 0 |
+| 2380 | 32 + 20 | 52 | 4 | 11, 0 |
+| 2760 | WR B | 52 | 4 | 11, 4 |
+| 3140 | WR A without clearing | 52 | 4 | 15, 4 |
+| 4140 | 255 + 1 | 0 | 0 | 15, 4 |
+| 4520 | CLR A | 0 | 0 | 0, 4 |
+| 4900 | CLR B | 0 | 0 | 0, 0 |
+
+## 22:55 · Source corrections
+
+The [aperture table](materials.md) now distinguishes moving unchanged
+stock from converting Smoke or Steam under the device. A newly painted
+slat has its own b=48. A closed bare head can regrow only 48, even if
+the original curtain reached farther. The waste check on a charged
+Auger uses the old charge count. The first cut already leaves waste.
+The [machine-readable index](retrieval-index.json) separates observed
+cases, source-only behaviours, failed assumptions and an open question
+about sending results back to the input panel.

@@ -11,6 +11,7 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 # Retrieval question index
 
 [The Logic Foundry](../research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
+The [supplemental Foundry questions](retrieval-questions-logic-foundry.json) cover operation, circuit edits and troubleshooting.
 
 ## Can PixelBoats, PixelTanks, PixelFlyers and ObjectShard share one editable World?
 

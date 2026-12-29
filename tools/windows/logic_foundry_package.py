@@ -47,14 +47,15 @@ def build(out, editor_dir):
     # Include both the live editable map pair and its Python authoring inputs.
     paths = ["docs/research/canvas-computing", "native/include/cybersand/material.hpp",
              "native/include/cybersand/material_expansion.hpp",
-             "tools/worlds/kit.py", "tools/exemplar_maps", "tools/reaction_atlas/lab_core.py",
+             "tools/worlds/kit.py", "tools/worlds/stockworks.py", "tools/worlds/smartlab.py",
+             "tools/reaction_atlas/grid_expand.py", "tools/exemplar_maps", "tools/reaction_atlas/lab_core.py",
              "tools/material_finish/finishes.py", "tools/windows/logic_foundry_package.py",
              "docs/systems/strata-workbench.md", "docs/systems/actor-usables.md",
              "docs/systems/workbench-liquid-equipment.md", "docs/systems/material-appearance-and-rendering.md",
              "docs/architecture/mechanical-consumer-adapters.md", "docs/architecture/shared-workbench-authoring-data.md",
              "tools/destruction/package.py", "tools/windows/material_district_package.py"]
     paths += ["native/src/" + name + ".inc" for name in (
-        "world_rule_prelude", "world_compound_kernels", "world_expansion_kernels",
+        "world_rule_prelude", "world_base_kernels", "world_compound_kernels", "world_expansion_kernels",
         "material_renaissance_exotic", "material_renaissance002_living")]
     paths += ["tools/worlds/" + name + ".py" for name in (
         "logic_foundry", "foundry_art", "foundry_display", "foundry_logic", "foundry_memory", "foundry_plant")]

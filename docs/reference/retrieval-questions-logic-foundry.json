@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-29",
+  "purpose": "Check retrieval of operating instructions, native timing, editable circuits and physical automation for The Logic Foundry.",
+  "questions": [
+    {
+      "id": "LF-INPUT-001",
+      "query": "How do I set and erase the B0 Brine input in the Logic Foundry without damaging the probe?",
+      "canonical": ["research/canvas-computing/circuits.md", "research/canvas-computing/art-journal.md"],
+      "facts": [
+        "Pause, select Paint on Play, choose Brine 24 and set the brush radius to 2.",
+        "Centre the brush on (214,131). Left-click fills the 13-cell disc and right-click clears it. Resume to see B0 propagate."
+      ],
+      "sources": ["../tools/worlds/foundry_logic.py::pad", "../tools/worlds/foundry_logic.py::byte_slice", "../godot/tests/test_foundry_controls.gd::exercise"]
+    },
+    {
+      "id": "LF-CLOCK-001",
+      "query": "What pulse width and repeat interval should I expect from a Tick Relay and a Delay Cell held high in the Foundry?",
+      "canonical": ["research/canvas-computing/materials.md"],
+      "facts": [
+        "The native cadence test observed eight-tick pulses on both devices.",
+        "Tick Relay 299 repeated every 58 ticks and cleared when disabled. Delay Cell 222 repeated every 118 ticks including recovery."
+      ],
+      "sources": ["../godot/tests/test_foundry_cells.gd::cadence", "../native/src/world_compound_kernels.inc", "../native/src/world_expansion_kernels.inc"]
+    },
+    {
+      "id": "LF-ALU-001",
+      "query": "Does C8 mean borrow in SUB, and why is the Foundry carry lens dark in XOR even with a lit carry inside the mill?",
+      "canonical": ["research/canvas-computing/display.md", "research/canvas-computing/circuits.md"],
+      "facts": [
+        "SUB computes A plus inverted B plus one. High C8 means no borrow, so A is at least B for unsigned bytes.",
+        "BIT blocks carry into the next slice and masks the final C8 lens in XOR and XNOR. An internal generate signal can still be high."
+      ],
+      "sources": ["../tools/worlds/foundry_logic.py::byte_slice", "../tools/worlds/foundry_display.py::_carry", "../godot/tests/test_foundry.gd::test_bus"]
+    },
+    {
+      "id": "LF-ROM-001",
+      "query": "How can I turn on the top-left pixel of the ADD glyph on the Foundry matrix without changing the other three symbols?",
+      "canonical": ["research/canvas-computing/display.md"],
+      "facts": [
+        "Pause and erase just the Diode Plate at (1344,270) with radius zero. Keep the neighbouring Odd Gate intact.",
+        "The missing diode enables that pixel only for ADD. Refit Diode Plate 294 and allow the lamp to fade to restore the plus."
+      ],
+      "sources": ["../tools/worlds/foundry_display.py::_matrix", "../godot/tests/foundry_display.gd::verify"]
+    },
+    {
+      "id": "LF-STORE-001",
+      "query": "Why did writing 5 then 10 to a Foundry memory word give me 15, and how do I replace just that word?",
+      "canonical": ["research/canvas-computing/memory.md"],
+      "facts": [
+        "WR sets bits in the selected row. Zeros in the new value leave earlier ones set.",
+        "With stable data, wet that row's CLR for 200 ticks, erase it and wait 180 ticks. Repeat with WR and keep the data stable through settling."
+      ],
+      "sources": ["../tools/worlds/foundry_memory.py::bank", "../godot/tests/foundry_memory.gd::command", "../godot/tests/foundry_memory.gd::trial"]
+    },
+    {
+      "id": "LF-PROGRAM-001",
+      "query": "How can I disable the Foundry oil dose with the PGM patches while keeping the counter working?",
+      "canonical": ["research/canvas-computing/circuits.md", "research/canvas-computing/memory.md"],
+      "facts": [
+        "The default toggles at steps 2 and 5 make the settled program output high at counts 2 through 4.",
+        "Before starting, replace the two diodes at (338,770) and (497,770) with Odd Gates 297. This skips both toggles and preserves the binary readout."
+      ],
+      "sources": ["../tools/worlds/foundry_memory.py::program", "../tools/worlds/logic_foundry.py::oil_doser", "../godot/tests/foundry_memory.gd::test_program", "../godot/tests/test_foundry.gd::test_plant"]
+    },
+    {
+      "id": "LF-PLANT-001",
+      "query": "Why does the recovery drain keep running after the Dock Moss dries, and how can I stop it in Workbench?",
+      "canonical": ["research/canvas-computing/plant.md"],
+      "facts": [
+        "Root Tap 292 reads the wet Dock Moss to its left. The drain link requires a lamp level of at least 48 for five consecutive samples six ticks apart.",
+        "The link fires once. Drying the moss cannot turn the drain off. In Liquid equipment toggle Drain or use Stop all to close the devices."
+      ],
+      "sources": ["../tools/worlds/foundry_plant.py::greenhouse", "../godot/scripts/workbench_liquid_equipment.gd::_step_links", "../godot/scripts/workbench_liquid_equipment_panel.gd::toggle", "../godot/scripts/workbench_liquid_equipment_panel.gd::stop_all", "../native/src/world_compound_kernels.inc"]
+    }
+  ]
+}

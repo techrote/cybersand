@@ -21,7 +21,7 @@ decoder and memory use the same logic as the factory.
 ## LF-C01 · Radius-two switches
 
 Use [pad](../../../tools/worlds/foundry_logic.py#L40) with probe origin
-(x,y). Put a sealed nine-cell square at (x−4,y−7). Its 13-cell socket
+(x,y). Put a sealed 9 × 9 housing at (x−4,y−7). Its 13-cell socket
 is the integer disc of radius two about (x,y−3). Fill with Brine 24,
 or empty it. The probe row at y is five cells wide. Exit from the **middle**
 of the row. The centre's immediate north neighbour is the bottom tip of
@@ -32,7 +32,8 @@ level. Route east from the central probe for a horizontal bus.
 radius 2. Zoom until the pointer coordinate matches. Use the left button
 to set and the right button to erase. Restore the entire disc if a sliver
 remains. Inspect the probe or adjacent lamp after resuming. Shift-wheel
-permits finer zoom. See [the real gesture test](../../../godot/tests/test_foundry_controls.gd).
+permits finer zoom. Switch to **radius 0** for single-cell cuts, program
+patches and repairs. See [the real gesture test](../../../godot/tests/test_foundry_controls.gd).
 
 ## LF-C02 · The five-by-five crossing
 

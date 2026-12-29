@@ -102,8 +102,8 @@ have independent contracts.
 | ID | Stock | Drive, time, side effect and reset |
 |---|---|---|
 | 227 | Glow Plug | Live neighbour uses one of 12 ignitions, cooldown b=30. At zero accepts unlit Oil or Coal. Keep away from unintended fuel |
-| 228–229 | Shutter Cell and Slat | Closed head begins b=1. Signal or a newly toggled neighbouring head of opposite state toggles it and loads a=30. A held level can cycle. While closed, grows through empty cells below to a maximum 48. Unsupported slats retract. Blocked cells can prevent closure |
-| 230 | Auger Head | Signal or active neighbouring head starts finite descent. 24 dig charges, waste every fourth cut. Impassable stock or expenditure leaves Metal |
+| 228–229 | Shutter Cell and Slat | Closed head begins b=1. Signal or a newly toggled neighbouring head of opposite state toggles it and loads a=30. A held level can cycle. A bare head regrows up to 48 slats through empty cells below. Each prepainted slat starts b=48, allowing longer initial stacks. Unsupported slats retract. Blocked cells can prevent closure |
+| 230 | Auger Head | Signal or active neighbouring head starts finite descent. 24 dig charges, Nano Waste on cuts 1, 5, 9, 13, 17 and 21 from full charge. Impassable stock or expenditure leaves Metal |
 | 231 | Signal Lamp | Signal or recorded Mesh drives toward 100. Moore neighbours can propagate light with one-unit loss. Unsupported brightness decays one per lifecycle step, with holds near brighter peers. A diode cannot read the lamp. Liquid links can sample a ≥ 48 |
 | 232 | Charge Bank | Starts 192. Non-Spark, non-Metal commands or fresh neighbouring discharge can charge adjacent uncharged Metal. Sending costs 48, cooldown 60. Recharge consumes Spark or sufficiently charged Metal at a loss |
 | 253 | Trip Bolt | Signal arms a 12-step release. Inhibitor can cancel before conversion. Produces one tagged filing, replacement required |
@@ -117,6 +117,26 @@ have independent contracts.
 See [core power](../../../native/src/world_expansion_kernels.inc#L214).
 Spark is always live. Metal and Conductive Granules require nonzero b.
 Cathodes, optics and other metallic finishes do not acquire the Metal rule by
-appearance. For apertures 270–277 see [the plant](plant.md) and
-[the native transfer function](../../../native/src/world_compound_kernels.inc#L15).
+appearance. See [the plant](plant.md) for narrow glass, salt and metal chutes.
+
+## LF-S05 · Sorting apertures and conversions
+
+The [transfer helper](../../../native/src/world_compound_kernels.inc#L15)
+moves a matching grain to the **empty opposite port** on a lifecycle update.
+Unchanged materials keep their state and tag. A refused transfer restores
+the input. Leave one clear destination immediately beyond the aperture.
+Two conversions work directly below the aperture, with no opposite port.
+See the [individual rules](../../../native/src/world_compound_kernels.inc#L65).
+
+| ID | Stock | Intake, exit and failure mode |
+|---|---|---|
+| 270 | Smoke Baffle | Smoke below to Smoke above. Side contact is insufficient |
+| 271 | Steam Trap | Converts Steam below in place to its carried Water, or Empty at zero. No free north port required |
+| 272 | Salt Screen | Salt above to Salt below. Holds Sand |
+| 273 | Cullet Chute | Cullet above to Cullet below. Holds intact Glass |
+| 274 | Filings Grate | Alloy Filings above to Alloy Filings below. Holds Sand |
+| 275 | Oil Wick | Oil below to Oil above. Requires a free cell above |
+| 276 | Ember Screen | Fire below to fresh Smoke above. A blocked north port stops it |
+| 277 | Soot Bed | Consumes Smoke below. Increments a by 64 on each of the first three, converts to Coal on the fourth from a fresh bed |
+
 For actual station wiring see [circuits](circuits.md) and [the decoder](display.md).

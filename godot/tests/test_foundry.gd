@@ -1,5 +1,6 @@
 extends SceneTree
 ## Exercise the authored Play plane in a native World. No injected cell state.
+const DisplayTest = preload("res://tests/foundry_display.gd")
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
 var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
@@ -97,6 +98,13 @@ func test_bus() -> void:
 		require(word(211,355,48)==q and word(254,330,48)==255-q and word(270,357,48)==255,"Digit bleed or decay")
 		for i in 4:
 			require((level(1327-i*16,183)>=240)==(mode==i),"Decode %d"%i)
+			require((level(1361+i*35,226)>=48)==(mode==i),"Mode lamp %d"%i)
+		require((level(1461,286)>=48)==flag,"C8 lens")
+		for r in 5:
+			for c in 5:
+				var lit := bool(DisplayTest.GLYPHS[mode][r] & (1<<c))
+				require((level(1345+c*19,271+r*27)>=240)==lit,"Pixel lead %d,%d"%[r,c])
+				require((level(1345+c*19,274+r*27)>=48)==lit,"Pixel lamp %d,%d"%[r,c])
 
 
 func count_at(x: int,y: int,w: int,h: int,id: int) -> int:
@@ -109,6 +117,7 @@ func test_plant(case: String) -> void:
 		return
 	if case=="idle": set_inputs(0,0,0)
 	if case=="low": set_inputs(2,1,0)
+	if case=="b0": world.emit_disc(214,131,2,24)
 	if case=="cut": world.emit_disc(405,414,0,0)
 	if case=="blank":
 		for x in [338,497]: world.emit_disc(x,770,0,297)
@@ -121,22 +130,23 @@ func test_plant(case: String) -> void:
 	for j in 4:
 		if level(684,776+j*15)>=240: count |= 1<<j
 	print("counter ",count," steam latch ",level(1467,675)," nozzle enable ",level(1499,675))
-	require(count==(0 if case=="idle" else 8),"Q0 auto count "+case)
+	require(count==(0 if case in ["idle","b0"] else 8),"Q0 auto count "+case)
 	var dose := count_at(830,777,44,34,16)
 	print("PGM ",program," oil ",dose," arrived ",level(852,811))
-	var dosed := case not in ["idle","blank"]
+	require(word(214,390)==int({"idle":0,"b0":172,"low":3}.get(case,171)),"Settled byte "+case)
+	var dosed := case not in ["idle","blank","b0"]
 	require(program==dosed and (dose>0)==dosed and (level(852,811)>=240)==dosed,"Oil program "+case)
 	var on := case in ["live","low","blank"]
 	require((level(1467,675)>=240)==on and (level(1499,675)>=240)==(case in ["live","blank"]),"Steam and Q7 "+case)
 	require(count_at(819,499,96,1,300)==(0 if on else 96),"glass "+case)
 	require(count_at(1075,619,98,1,253)==(0 if on else 98),"bolts "+case)
 	require((count_at(1302,676,159,116,22)>0)==on,"steam "+case)
-	require((count_at(886,705,126,93,24)>0)==(case!="idle"),"brine "+case)
+	require((count_at(886,705,126,93,24)>0)==(case not in ["idle","b0"]),"brine "+case)
 
 
 func _initialize() -> void:
 	var cases := OS.get_cmdline_user_args()
-	if cases.is_empty(): cases = PackedStringArray(["bus","live","idle","cut","low","blank"])
+	if cases.is_empty(): cases = PackedStringArray(["bus","live","idle","cut","low","blank","b0"])
 	for name in cases:
 		if name=="bus": test_bus()
 		else: test_plant(name)
