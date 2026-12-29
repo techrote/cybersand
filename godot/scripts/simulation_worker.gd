@@ -6502,11 +6502,11 @@ func _clear_pending_render_patches() -> void:
 func _refresh_published_render_payload() -> void:
 	if _published_render_payload_generation == _pending_render_payload_generation:
 		return
-	# Publish the journal by ownership. A reader can retain any generation.
-	# The next ACK drops both pending references. Only an append before
-	# that ACK needs private writable storage (see below).
-	_published_render_patch_rectangles = _pending_render_patch_rectangles
-	_published_render_patch_cells = _pending_render_patch_cells
+	# Separate packed array handles protect a pending generation even
+	# from an accidental reader write. The next ACK drops both pending
+	# references. An append before that ACK rebases into private storage.
+	_published_render_patch_rectangles = PackedInt32Array(_pending_render_patch_rectangles)
+	_published_render_patch_cells = PackedByteArray(_pending_render_patch_cells)
 	_published_render_payload_generation = _pending_render_payload_generation
 
 

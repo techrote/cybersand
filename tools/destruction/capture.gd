@@ -216,8 +216,10 @@ func on_picture() -> void:
 	# Observe the actual transform of the largest loose piece separately.
 	var hero: Dictionary = layer._pieces.get(hero_id,{})
 	var contribution := -1
-	if hero.has("drawn") and hero.turn == layer._publication:
-		contribution = 2 if hero.from == hero.to else int(hero.drawn != hero.from)
+	if hero.has("drawn") and hero.turn == layer._publication and hero.turn == ctl.completed_intervals:
+		var drawn: Transform2D = hero.drawn
+		var previous: Transform2D = hero.from
+		contribution = 2 if previous.is_equal_approx(hero.to) else int(not drawn.is_equal_approx(previous))
 	frames.append([ctl.completed_intervals,Time.get_ticks_usec()-start,upload,layer.uploads,relief.frames,
 		relief.shadow_total if "shadow_total" in relief else lamp_rows*fixture_frames,layer.upload_bytes if "upload_bytes" in layer else -1,
 		relief.shadow_mask if "shadow_mask" in relief else -1,rear,

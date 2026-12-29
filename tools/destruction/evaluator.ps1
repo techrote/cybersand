@@ -160,7 +160,7 @@ foreach ($name in $cases) {
     if ($Pictures) { continue }
     foreach ($edition in $samples.Keys) {
         $row = $samples[$edition]
-        $fields = @(@{n="build";e={$edition}},@{n="scene";e={$name}},@{n="comparison";e={$status}})
+        $fields = @(@{n="build";e={$edition}},@{n="scene";e={$name}},@{n="comparison";e={$status}},@{n="instrumented";e={$row.profile}})
         if ($status -ne "COMPARABLE") {
             $row.summary | Select-Object -Property ($fields + "*") |
                 Export-Csv -NoTypeInformation -Append -LiteralPath "$base\exploratory.csv"

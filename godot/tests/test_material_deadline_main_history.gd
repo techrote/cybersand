@@ -226,6 +226,12 @@ func _held_journal() -> void:
 	var worker := AckProbe.new()
 	var first := _packet(worker,1,1,0)
 	var saved := first.render_patch_cells.duplicate()
+	first.render_patch_cells[0] ^= 1
+	first.render_patch_rectangles[4] = 9
+	check(worker._pending_render_patch_cells == saved and worker._pending_render_patch_rectangles[4] == 0,
+		"a stray reader write cannot poison a later cumulative packet")
+	first.render_patch_cells[0] ^= 1
+	first.render_patch_rectangles[4] = 0
 	var second := _packet(worker,2,1,1)
 	var merged := second.render_patch_cells.duplicate()
 	worker._clear_pending_render_patches()
