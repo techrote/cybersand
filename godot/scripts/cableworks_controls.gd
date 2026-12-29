@@ -23,6 +23,10 @@ var _adjust: Button
 var _latch: Button
 var _bank_key := ""
 var _picker: PanelContainer
+var _pick: Button
+var _choices: Array[Button] = []
+var _tool_note: Label
+var _range: Label
 var _down := {}
 var bindings := {}
 var tool := 0
@@ -77,9 +81,12 @@ func _update_bank(profile: String) -> void:
 	_bank_key = key
 	var current := Settings.resolve(profile,{"cw_tuning":tuning.get(profile,{})})
 	var label := "Custom"
-	for candidate: String in Settings.presets(profile):
+	for candidate: String in Settings.lab_presets(profile):
 		if Settings.preset(profile,candidate) == current:
 			label = candidate
+			if is_instance_valid(panel):
+				var names: Dictionary = panel.library.rides.get(profile,{})
+				while names.has(label): label = "• " + label
 			break
 	if label == "Custom" and is_instance_valid(panel):
 		for saved: String in panel.library.rides.get(profile,{}):
@@ -108,6 +115,10 @@ func _build() -> void:
 	_title.tooltip_text = "Toggle quick profiles. Off restores Workbench fleet selection. Swapping profiles keeps rope, reserve and motion."
 	_tools = wb._button(self,"",_next_tool)
 	_tools.focus_mode = FOCUS_NONE
+	_pick = wb._button(self,"▾",_toggle_picker)
+	_pick.focus_mode = FOCUS_NONE
+	_pick.custom_minimum_size.x = 24
+	_pick.tooltip_text = "Choose a tool, check stock or hide the aim guide."
 	_shape = wb._button(self,"",_cycle_shape)
 	_shape.focus_mode = FOCUS_NONE
 	_shape.tooltip_text = "Cycle the steel footprint. The preview is checked again on placement."
@@ -125,22 +136,32 @@ func _build() -> void:
 	for index in Tools.TOOLS.size():
 		var choice: Button = wb._button(options,Tools.TOOLS[index],_choose_tool.bind(index))
 		choice.focus_mode = FOCUS_NONE
+		choice.toggle_mode = true
+		choice.mouse_entered.connect(_describe_tool.bind(index))
+		choice.mouse_exited.connect(_describe_tool.bind(-1))
+		_choices.append(choice)
 	var guide := CheckButton.new()
 	guide.text = "Aim guide"
 	guide.focus_mode = FOCUS_NONE
 	guide.tooltip_text = "Estimated arcs include your velocity and the first bank. Brace placement is checked again on use."
 	guide.button_pressed = guide_on
-	guide.toggled.connect(func(enabled: bool) -> void:
-		guide_on = enabled
-		_picker.hide())
+	guide.toggled.connect(func(enabled: bool) -> void: guide_on = enabled)
 	options.add_child(guide)
+	_tool_note = Label.new()
+	_tool_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	options.add_child(_tool_note)
+	var close: Button = wb._button(options,"Done",_picker.hide)
+	close.focus_mode = FOCUS_NONE
 	_tools.gui_input.connect(func(event: InputEvent) -> void:
 		if _tools.disabled or not event is InputEventMouseButton: return
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			_live.hide()
 			_tools.accept_event()
-			_picker.position = _tools.global_position+Vector2.DOWN*_tools.size.y
-			_picker.visible = not _picker.visible)
+			_toggle_picker())
+	_range = Label.new()
+	_range.custom_minimum_size.x = 112
+	_range.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_range.tooltip_text = "Distance to the next catch / cast reach in cells. A coral bar marks the end of a clear miss."
+	add_child(_range)
 	_reserve = Label.new()
 	_reserve.add_theme_color_override("font_color",Color("70e5cf"))
 	add_child(_reserve)
@@ -155,7 +176,6 @@ func _build() -> void:
 	_latch = mode
 	mode.focus_mode = FOCUS_NONE
 	mode.toggle_mode = true
-	mode.tooltip_text = "Keep the rope after letting go. Use either release key to detach."
 	_live = preload("res://scripts/cableworks_live.gd").new()
 	_live.mount(self)
 	_adjust = wb._button(self,"±",func() -> void:
@@ -166,6 +186,31 @@ func _build() -> void:
 	var tune: Button = wb._button(self,"Tune",open_tuning)
 	tune.focus_mode = FOCUS_NONE
 	tune.tooltip_text = "Edit profile limits and keys. Opening settings releases controls and attachments."
+
+func _describe_tool(index: int) -> void:
+	var item := tool if index < 0 else index
+	_tool_note.text = ["Drop seeds","One ricochet","Three cuts","WASD steer",
+		"%s · shape" % legend(KEY_O),"One big cut"][item]
+
+func _toggle_picker() -> void:
+	if _picker.visible:
+		_picker.hide()
+		return
+	if _tools.disabled: return
+	_live.hide()
+	_describe_tool(-1)
+	_picker.show()
+	_refresh_picker(wb.host.physical_actor_session.workbench_input_view(wb.pilot_slot).equipment)
+	_picker.reset_size()
+
+func _refresh_picker(gear: Dictionary) -> void:
+	var stock: Array = gear.get("cw_stock",[])
+	for idx in _choices.size():
+		var button := _choices[idx]
+		var count := "  ×%d" % stock[idx] if idx < stock.size() and stock[idx] >= 0 else ""
+		button.text = Tools.TOOLS[idx]+count
+		button.set_pressed_no_signal(idx == tool)
+	_picker.position = _tools.global_position+Vector2.DOWN*_tools.size.y
 
 func _model() -> String:
 	var session: Node = wb.host.physical_actor_session
@@ -281,6 +326,19 @@ func extend_action(action: Dictionary, ports: Dictionary, view: Dictionary) -> v
 	action.cw_guide = guide_on
 	if tool == Tools.BEAM: action.cw_brace = brace
 
+func _refresh_range(line: Dictionary) -> void:
+	var reach: float = line.reach if line.has("reach") else Settings.settings(_profile).reach
+	var color := Color("bdcddd")
+	if line.get("next",Vector2.INF).is_finite():
+		var assisted: bool = line.get("next_assisted",false)
+		_range.text = "%s %.0f/%.0f" % ["Assist" if assisted else "Catch",line.catch_distance,reach]
+		color = Color("dfabff") if assisted else Color("70e5cf")
+	elif line.get("sampled",false):
+		_range.text = "No hit · %.0f" % reach if line.clear_end.is_finite() else "Blocked"
+		color = Color("ffab9b")
+	else: _range.text = "Reach %.0f" % reach
+	if _range.get_theme_color("font_color") != color: _range.add_theme_color_override("font_color",color)
+
 func refresh() -> void:
 	var model := _model()
 	visible = model in Settings.IDS and wb.workspace_layout.group_visible("instruments")
@@ -298,22 +356,29 @@ func refresh() -> void:
 	if _live.visible and _live.profile != _profile: _live.hide()
 	_update_bank(_profile)
 	_latch.set_pressed_no_signal(latch)
+	_latch.text = "Latch on" if latch else "Latch off"
+	_latch.tooltip_text = ("Tap %s to cast. %s or %s releases the line." % [legend(KEY_SPACE),legend(KEY_C),legend(KEY_SHIFT)] if latch else
+		"Hold %s to cast. Turn Latch on to keep the line after letting go." % legend(KEY_SPACE))
 	_title.disabled = i >= 3
 	if _title.disabled: _title.add_theme_color_override("font_disabled_color",Color("c6d9e5"))
 	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
 	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
 	var equipped: bool = view.equipment.has("salvage") and view.equipment.get("usable_id") == "seed_pod" and not view.equipment.get("released",false)
 	_tools.disabled = not equipped or view.equipment.get("drone",false)
+	_pick.disabled = _tools.disabled
 	if _tools.disabled: _picker.hide()
+	elif _picker.visible: _refresh_picker(view.equipment)
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
 	_tools.tooltip_text = "Right-click for tools and aim guide. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
 	_shape.visible = equipped and tool == Tools.BEAM
 	if _shape.visible: _shape.text = "%s [%s]" % [Tools.BRACES[brace],legend(KEY_O)]
-	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""
+	_refresh_range(line)
+	_reserve.visible = i == 1 or i == 4
+	_reserve.text = "Jet %.1f/%.0f" % [line.reserve,line.capacity] if i == 1 else ""
 	var event := str(line.get("event","")) if line.get("event_time",0.0) > 0 else ""
 	if event == "jet": event = "" if line.jet == 0 else ("Burst left" if line.jet < 0 else "Burst right")
 	if event == "empty" and line.reserve >= 1.0: event = "Jet cooling"
-	if event.is_empty() and line.get("length",0.0) > 0.0:
+	if event in ["","cast","taut"] and line.get("length",0.0) > 0.0:
 		event = "Limit" if line.limited else ("Taut" if line.tension > 0 else "Slack")
 		event += " · %.0f cells" % line.length
 	if line.get("length",0.0) > 0:
@@ -323,12 +388,15 @@ func refresh() -> void:
 		if line.get("braced",false):
 			if line.get("gear",1.0)>1.0: event += " · Low %.1f×" % line.gear
 			event += " · Brake %.0f%% · slip %.1f" % [100.0*line.get("grip",0.0),absf(line.get("slip",0.0))]
-	if line.get("next_assisted",false): event += " · Assist"
+	if not event.is_empty(): event = event.left(1).to_upper()+event.substr(1)
+	if line.get("latched",false): event = "Latched · "+event
+	if line.get("buffered",0.0) > 0.0: event = "Cast queued"
 	if i == 4:
 		var motion: Dictionary = view.get("player_movement",{})
 		if not motion.is_empty():
 			_reserve.text = "%s · %d feet · %.1f" % [motion.get("phase",""),motion.get("feet",0),motion.get("reserve",0)]
 			if motion.get("hold") != null: _reserve.text += " · grip"
+	if _reserve.visible: _reserve.text += "  "
 	var status := str(view.get("equipment",{}).get("salvage",""))
 	if not view.equipment.has("salvage"): status = "Toolkit needs Breakable"
 	elif view.equipment.get("usable_id") != "seed_pod": status = "Fit Seed Pod for salvage"
@@ -344,7 +412,12 @@ func refresh() -> void:
 	elif wb.host._actor_input_rearm: event = "Release keys"
 	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip · %s/%s twist" % [legend(KEY_Q),legend(KEY_E)]]
 	if i == 1 and tuning.get(_profile,{}).get("pump",0)>0: hint[1] = "A/D pump · "+hint[1]
-	var guide := "%s cast · %s/%s reel" % [legend(KEY_SPACE),legend(KEY_X),legend(KEY_Z)]
-	if latch: guide += " · %s/%s release" % [legend(KEY_SHIFT),legend(KEY_C)]
-	_state.text = "  ·  ".join([event,status,hint[i],guide].filter(func(s): return not s.is_empty()))
+	var cast := legend(KEY_SPACE)
+	var guide := "Tap %s to latch" % cast if latch else "Hold %s to cast" % cast
+	if line.get("length",0.0)>0:
+		guide = "%s/%s release" % [legend(KEY_C),legend(KEY_SHIFT)] if latch or line.latched else "Let go of %s" % cast
+	if wb.host.paused: guide = "P to play"
+	var reel := "%s in · %s out" % [legend(KEY_X),legend(KEY_Z)]
+	if view.equipment.get("drone",false): hint[i] = ""
+	_state.text = "  ·  ".join([event,guide,status,hint[i],reel].filter(func(s): return not s.is_empty()))
 	_state.tooltip_text = _state.text

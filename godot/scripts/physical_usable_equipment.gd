@@ -498,6 +498,7 @@ func observation() -> Dictionary:
 	if salvage != null:
 		result["salvage"] = salvage.status()
 		result["cw_tool"] = salvage.selected
+		result["cw_stock"] = salvage.stock.duplicate()
 		result["drone"] = salvage.drone
 	var definition_value: Dictionary = Catalog.entry(usable_index)
 	result.merge({"instance_id": instance_id, "equipment_epoch": equipment_epoch, "body_id": body_id,

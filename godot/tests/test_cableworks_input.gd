@@ -14,6 +14,10 @@ var rig: Node
 var session: Node
 var strip: Control
 var previous_pointer: Vector2
+var peak_tension := 0.0
+
+func sample_line() -> void:
+	if rig.rope_attached: peak_tension = maxf(peak_tension,rig.tension)
 
 func key_event(code: Key, down: bool) -> void:
 	var event := InputEventKey.new()
@@ -62,20 +66,41 @@ func run() -> void:
 	previous_pointer = root.get_mouse_position()
 	if host.paused: bench.toggle_pause()
 	await turns(4)
+	var camera = preload("res://scripts/cableworks_camera.gd")
+	var size := Vector2(320,192)
+	var rail := Vector2(7,-102)
+	var lead: Vector2 = camera.frame_catch(Vector2(10,24),rail,size)
+	check(lead.x==10 and absf(rail.y-lead.y)<size.y*0.40,"fast fall lead leaves the overhead catch in frame")
+	check(camera.frame_catch(Vector2.ZERO,Vector2(32,48),size)==Vector2.ZERO,"nearby aim leaves the camera still")
+	point_at(Vector2(48,217))
+	await turns(3)
+	strip.refresh()
+	check("No hit" in strip._range.text and rig.observation().cable.clear_end.is_finite(),"empty cast limit in unobstructed air")
+	await capture("cableworks-reach")
 	point_at(Vector2(150,158))
-	await turns(2)
+	await turns(3)
+	strip.refresh()
+	check(strip._range.text.begins_with("Catch ") and strip._range.text.ends_with("/112") and not strip._reserve.visible,"reachable surface and range, no Pure jet tank")
+	check("Hold Space" in strip._state.text and strip._latch.text=="Latch off","first cast hint")
+	await capture("cableworks-aim")
 	var actor: int = bench.pilot_id()
 	var generation: int = session._generations[0]
 	check(bench._submitted_pick_frame_valid(host.workbench_presentation_frame),"submitted aim frame")
+	# The line can go slack between loaded samples. Check actual force
+	# over the same eight turns, independent of render and capture timing.
+	controller.turn_finished.connect(sample_line)
 	key_event(KEY_SPACE,true)
 	key_event(KEY_X,true)
 	key_event(KEY_Q,true)
 	check(session._commands[0].get("primary",false) and session._commands[0].get("reel",0) == 1.0,"cast and reel admitted together")
 	await turns(8)
-	print("CW_INPUT catch ",rig.centre()," ",rig.observation().action.get('aim')," ",rig.rope_attached," ",rig.tension," ",rig.rope_length)
-	if not check(rig.rope_attached and rig.tension > 0.0,"real keyboard taut catch"):
+	controller.turn_finished.disconnect(sample_line)
+	print("CW_INPUT catch peak ",peak_tension," ",rig.centre()," ",rig.observation().action.get('aim')," ",rig.rope_attached," ",rig.tension," ",rig.rope_length)
+	if not check(rig.rope_attached and peak_tension > 0.0 and absf(rig.anchor.y-158.0)<1.0,"real keyboard taut catch on the indicated beam"):
 		root.warp_mouse(previous_pointer)
 		finish(); return
+	strip.refresh()
+	check("Let go of Space" in strip._state.text and not rig.observation().cable.latched,"momentary release cue")
 	var first: Vector2 = rig.anchor
 	var initial: float = rig.rope_length
 	tap(KEY_Y)
@@ -161,6 +186,8 @@ func run() -> void:
 	tap(KEY_I)
 	await turns(3)
 	check(rig.rope_attached,"remapped quick tap latches")
+	strip.refresh()
+	check("Latched" in strip._state.text and "C/Shift release" in strip._state.text and strip._latch.text=="Latch on","latch confirmation follows rig and bindings")
 	var fixed: Vector2 = rig.anchor
 	strip._adjust.pressed.emit()
 	await process_frame
@@ -180,7 +207,12 @@ func run() -> void:
 	strip._tools.gui_input.emit(menu)
 	await turns(2)
 	check(rig.rope_attached and strip._picker.visible and not pop.visible, "tool chooser keeps a live latch")
-	strip._picker.get_child(0).get_child(4).pressed.emit()
+	check(strip._choices[0].button_pressed and "×10" in strip._choices[4].text,"selected tool and unspent brace stock")
+	await capture("cableworks-tools")
+	strip._pick.pressed.emit()
+	check(not strip._picker.visible,"visible selector also dismisses")
+	strip._pick.pressed.emit()
+	strip._choices[4].pressed.emit()
 	tap(KEY_O)
 	await turns(2)
 	check(rig.rope_attached and strip.brace == 1 and rig.observation().action.cw_brace == 1,"brace shape and held hook")

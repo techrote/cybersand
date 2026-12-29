@@ -37,7 +37,7 @@ const COMMANDS := {KEY_SPACE:"Cast",KEY_SHIFT:"Release",KEY_C:"Release",KEY_X:"R
 	KEY_O:"Brace shape",KEY_1:"Pure",KEY_2:"Sidejet",KEY_3:"Hauler"}
 const PURPOSE := {
 	"Free":"Fast take-up, responsive line, exact aim.",
-	"Physical":"Weightier 9d5e43b motor values with current geometry.",
+	"Physical":"96 cells, softer tension and slower take-up. Centred camera.",
 	"Catch assist":"6° catch cone and 0.13 s buffer. Set Assist to zero for exact aim.",
 	"Tight turns":"76-cell reach and fast reel under low ceilings. Rehook immediately.",
 	"Steady lift":"Slower take-up, more damping and stronger deck braking.",
@@ -459,7 +459,7 @@ func _message(text: String, warn: bool = false) -> void:
 	_hint.add_theme_color_override("font_color",Color("ffcb80") if warn else Color("9fbfd3"))
 
 func _explain() -> void:
-	_message("Editing %s · Choose then Load. %s swaps banks in play with rope intact. Tune releases controls." % [
+	_message("Editing %s · Choose then Load. %s swaps banks in play. Opening Tune releases the rope." % [
 		"B" if strip.bank_b else "A",strip.legend(KEY_Y)])
 
 func _default_keys() -> void:
