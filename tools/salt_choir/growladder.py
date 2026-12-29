@@ -2,8 +2,11 @@
 tree on its yellow bracket, a tree fern up the light well, the vaulted orchid house, the wing whose water failed, and the hollows.
 
 The wet ladder is real. A header tank stands plugged at (262,262) above four trays of still water that step down to the pond. Break
-the plug and the head runs tray by tray over each right-hand lip into the pond, which has room for all of it. The riser beside the
-trays is how the crew would send it back up."""
+the sluice and the head runs tray by tray over each right-hand lip into the pond, which has room for all of it. Risen three rows, the
+pond finds the rim of a standpipe and wakes a sealed propagation case under it. Every other fall in the district has long been dry.
+
+Each bay is a shaft of its own let down from the orchard deck. The piers at 480 and 1572 are whole from there to the ground, so
+whatever is opened between them has somewhere to put its load."""
 from flora import *
 from lights import light, LIT, save
 from loads import settle
@@ -32,19 +35,52 @@ def basin(p, x0, x1, y, depth, level, wall=5, left=None, m=SEEP, floor=9):
     p.rect(x0+wall, y-level, x1-x0-2*wall, level, 'water'); return p
 
 
+def mast(m, x, y0, y1, side, first=22):
+    """a hung climbing mast from the underside of a deck, with ledges out to one side"""
+    p = m.P; p.rect(x, y0, 4, y1-y0, SCORED).rect(x, y0, 1, y1-y0, LIP).rect(x-1, y1-3, 6, 3, SCORED); [ledge(p, x+(4 if side > 0 else 0), y, side) for y in range(y0+first, y1, 28)]; return m
+
+
+def rake(p, x0, y0, x1, y1, t=14):
+    """a cast girder at a slope, its upper edge from (x0, y0) to (x1, y1)"""
+    p.poly([(x0, y0), (x1, y1), (x1, y1+t), (x0, y0+t)], CAST).line([(x0, y0), (x1, y1)], LIP, 2).line([(x0, y0+t-1), (x1, y1+t-1)], INK, 1)
+    for u in np.linspace(.06, .94, max(2, int((x1-x0)/44))): x, y = x0+(x1-x0)*u, y0+(y1-y0)*u; p.rect(x, y+3, 2, t-5, SCORED)
+    return p
+
+
+def dryfall(b, x, y, w, h, seed):
+    """where a fall used to be: lime crust and moss down the wall. The only bright water left in the district is water"""
+    r = rng(seed); b.rect(x, y, w, h, 'granite-block@granite-dark')
+    for q in range(x, x+w, 2): n = int(h*r.uniform(.45, 1)); b.rect(q, y, 2, n, ('salt-plaster', 'moss-wall@moss-deep', 'lime-plaster', 'moss-wall', 'chalk-block')[int(r.integers(5))])
+    b.rect(x-2, y+h-4, w+4, 3, 'chalk-block'); return b
+
+
 def structure(m):
     p = m.P; p.rect(0, GROUND, W, H-GROUND, SOOT).rect(0, GROUND, W, 2, LIP).rect(0, GROUND+3, W, 9, OLD)
     walk(m, [(0, 150), (96, 150), (146, 206), (480, 206)], 1); walk(m, [(480, 112), (566, 112), (638, 188), (1210, 188), (1236, 168), (1572, 168)], 2, cover=.3); walk(m, [(1572, 168), (1640, 196), (1866, 196), (1926, 140), (2048, 140)], 3, cover=.7)
+    deck(m, [(380, 206), (480, 112)], 8, plate=OLD, ribs=False)
     for y in (300, 410, 520): walk(m, [(0, y), (190, y)], y, cover=.35)
     walk(m, [(0, 690), (190, 690)], 5, cover=.8, hang=26); walk(m, [(190, 590), (500, 590)], 6); walk(m, [(190, 690), (300, 690), (330, 712), (500, 712)], 7)
-    walk(m, [(562, 336), (712, 336)], 8, 9, .3, rail=YEL); walk(m, [(684, 440), (936, 440)], 9, 13, .3)
-    walk(m, [(500, 646), (1110, 646)], 10, cover=.6); walk(m, [(500, 740), (906, 740), (942, 756), (1580, 756)], 11, cover=.8, hang=26)
-    walk(m, [(500, 905), (752, 905), (796, 872), (1004, 872), (1048, 905), (1322, 905), (1360, 878), (1580, 878)], 12, cover=.7, hang=22)
-    walk(m, [(1104, 440), (1580, 440)], 13, cover=.3); walk(m, [(1572, 330), (1650, 330), (1704, 384), (2048, 384)], 14, cover=.15, hang=8); walk(m, [(1572, 480), (2048, 480)], 15, cover=.3)
+    walk(m, [(562, 336), (686, 336)], 8, 9, .3, rail=YEL); walk(m, [(640, 440), (900, 440)], 9, 13, .3)
+    walk(m, [(490, 646), (1110, 646)], 10, 14, cover=.6, gaps=((480, 906),)); walk(m, [(490, 740), (906, 740), (942, 756), (1580, 756)], 11, cover=.8, hang=26)
+    walk(m, [(490, 905), (752, 905), (796, 872), (1004, 872), (1048, 905), (1322, 905), (1360, 878), (1580, 878)], 12, cover=.7, hang=22)
+    walk(m, [(1104, 440), (1580, 440)], 13, 13, cover=.3); walk(m, [(1572, 330), (1650, 330), (1704, 384), (2048, 384)], 14, 13, cover=.15, hang=8); walk(m, [(1572, 480), (2048, 480)], 15, 13, cover=.3)
     walk(m, [(1572, 604), (1636, 604), (1660, 622), (2048, 622)], 16, cover=.1, hang=8); walk(m, [(1572, 700), (1690, 700), (1732, 742), (2048, 742)], 17, cover=.4)
     walk(m, [(1572, 806), (1640, 806), (1684, 850), (1716, 850)], 18, cover=.8)
-    for x, y0, y1 in ((188, 206, GROUND), (480, 112, GROUND), (894, 188, GROUND), (1104, 188, GROUND), (1572, 0, GROUND), (1000, 756, 872), (1290, 756, 905), (700, 646, 740), (700, 905, GROUND), (1290, 905, GROUND), (1820, 384, 480), (1900, 742, GROUND), (60, 690, 760)): post(p, x, y0, y1, 12, OLD)
-    for x, y, n, s in ((200, 217, 24, 1), (480, 217, 22, -1), (492, 657, 26, 1), (894, 657, 26, -1), (1116, 199, 26, 1), (1572, 179, 24, -1), (1584, 491, 20, 1), (906, 767, 24, 1), (1104, 767, 24, -1), (1584, 753, 22, 1), (188, 311, 20, -1), (188, 421, 20, -1)): knee(p, x, y, n, s)
+    o = dict(w=12, body=OLD)
+    pier(m, 188, 206, 834, doors=(690,), shuts=(300, 410, 520, 590), cap=False, **o); pier(m, 480, 112, GROUND, shuts=(206, 590, 712, 905, GROUND), **o)
+    pier(m, 894, 188, GROUND, doors=(740, 872), shuts=(440, 646, GROUND), **o); pier(m, 1104, 188, GROUND, doors=(905,), shuts=(440, 646, 756, GROUND), **o); pier(m, 1572, 0, GROUND, doors=(168,), shuts=(440, 640, 756, 878, GROUND), **o)
+    pier(m, 1000, 756, 872, doors=(872,), **o); pier(m, 1290, 756, 905, doors=(905,), **o); pier(m, 1290, 905, GROUND, shuts=(GROUND,), **o); pier(m, 700, 905, GROUND, doors=(GROUND,), **o); pier(m, 1900, 742, GROUND, shuts=(930, GROUND), **o)
+    # The archive's column at 1820 is gone: its load crosses to either side in a deeper beam, as the wet ladder's does at 480
+    p.rect(1752, 397, 148, 11, WELD).rect(1752, 397, 148, 1, LIP).rect(1752, 405, 148, 3, SCORED); [p.rect(x, 399, 2, 6, SCORED) for x in range(1762, 1896, 18)]; [p.poly([(x, 397), (x+s*20, 397), (x, 408)], SCORED) for x, s in ((1752, -1), (1900, 1))]
+    for x, y, n, s in ((480, 217, 22, -1), (492, 660, 46, 1), (894, 660, 26, -1), (1116, 199, 26, 1), (1584, 493, 20, 1), (1584, 753, 22, 1), (188, 311, 20, -1), (188, 421, 20, -1)): knee(p, x, y, n, s)
+    # Ways down. West: the propagation rooms, then by the cisterns to the lily steps, or on down the hull to the ground under them.
+    for x0, x1, y, t, to, x, s in ((28, 54, 150, 11, 300, 0, 1), (28, 54, 410, 11, 520, 0, 1), (16, 42, 690, 11, GROUND, 0, 1), (152, 178, 300, 11, 410, 188, -1), (152, 178, 520, 11, 690, 188, -1),
+            (1076, 1102, 188, 11, 646, 1104, -1), (1076, 1102, 646, 14, 756, 1104, -1), (908, 934, 646, 14, 748, 906, 1), (1118, 1144, 905, 11, GROUND, 1116, 1), (908, 934, 872, 11, GROUND, 906, 1),
+            (1542, 1568, 168, 11, 296, 1572, -1), (1542, 1568, 878, 11, GROUND, 1572, -1), (2020, 2046, 140, 11, 384, 2048, -1), (2020, 2046, 480, 13, 622, 2048, -1), (1588, 1614, 700, 11, 806, 1584, 1), (1914, 1940, 742, 11, 930, 1912, 1), (2020, 2046, 930, 11, GROUND, 2048, -1)):
+        way_down(m, x0, x1, y, t, to, steps=range(y+t+20, to-14, 28), side=x)
+    for x0, x1, y, t, to in ((282, 308, 206, 11, 258), (398, 424, 712, 11, 872), (950, 976, 756, 11, 872), (846, 872, 872, 11, GROUND), (1812, 1838, 384, 24, 480), (1690, 1716, 622, 11, 716)): way_down(m, x0, x1, y, t, to)
+    mast(m, 428, 723, 840, -1); mast(m, 682, 345, 420, 1, 14); ladder(m.D, 696, 326, 440); mast(m, 980, 767, 836, -1, 18); mast(m, 876, 883, 980, -1); mast(m, 1842, 408, 458, -1, 14); mast(m, 1720, 633, 690, -1, 18)
+    # West of 480 the water garden and the lemon bay are one place: the last tray passes under the transfer beam and so can anyone else.
     # the lemon tree's bracket: yellow, riveted, off one post
     for x, y, n in ((574, 345, 1), (894, 453, -1)):
         far = 112 if n > 0 else 180
@@ -58,7 +94,7 @@ def orchard(m):
     """top deck: magenta strands and pitchers at the west end, the hung orchard under its awnings, the wisteria terrace"""
     b, d, p = m.B, m.D, m.P; infill(m, 0, 0, 480, 206, 21); infill(m, 480, 0, 1092, 188, 22); infill(m, 1572, 0, 476, 200, 23)
     room(m, 'works', 6, 100, 60, 150, ('stores', 50, 2), tubes=(24,), c=10); drape(b, 88, 334, 30, 3, 84, LEAF, ('cloner', 'tower-fungus', 'cloner')); drape(d, 96, 200, 32, 4, 52, LUSH, ('tower-fungus', 'cloner')); drape(d, 236, 330, 32, 14, 46, LUSH, ('tower-fungus', 'cloner')); truss(p, 84, 336, 18, 14); [p.rect(x, 0, 3, 18, SCORED) for x in (96, 206, 322)]; tubelight(d, 116, 33, 34, AMBER); tubelight(d, 262, 33, 34, AMBER)
-    pitcher(d, 252, 206, 92, 4, 1); pitcher(d, 318, 206, 66, -3, 2); pitcher(d, 206, 206, 50, 3, 3); bush(b, 214, 206, 140, 34, 5, LUSH); bed(m, 214, 344, 206, 7); bush(b, 350, 206, 60, 62, 6, WET); pot(d, 412, 206, 20); spikes(b, 412, 184, 20, 1, ('climbing-vine', 'plant', 'meadow-grass')); fill(m, 432, 206, ('cab', 20, 36, BRASS)); pendant(d, 382, 0, 118); bush(b, 8, 150, 70, 34, 7, LUSH, 'fan-coral')
+    pitcher(d, 252, 206, 92, 4, 1); pitcher(d, 318, 206, 66, -3, 2); pitcher(d, 206, 206, 50, 3, 3); bush(b, 214, 206, 140, 34, 5, LUSH); bed(m, 214, 274, 206, 7); bed(m, 316, 376, 206, 7); bush(b, 350, 206, 60, 62, 6, WET); pendant(d, 372, 0, 104); fill(m, 440, 206, ('stores', 34, 1)); bush(b, 8, 150, 70, 34, 7, LUSH, 'fan-coral')
     room(m, 'works', 492, 560, 40, 112, ('stores', 44, 2), c=10, tubes=(512,)); drape(b, 484, 566, 123, 8, 52)
     # awnings slung between masts; behind the vines a wall of warm glass
     masts = (642, 806, 974, 1140, 1206)
@@ -66,18 +102,18 @@ def orchard(m):
     for x in range(646, 1200, 35): b.rect(x, 78, 31, 74, WARM).rect(x, 114, 31, 2, SCORED); b.rect(x, 156, 31, 28, OLD)
     for k, (x0, x1, m0, hi, s) in enumerate(((642, 806, 'cardboard', 'straw-bale', 32), (806, 974, 'painted-steel@paint-enamel', 'quench-tile@quench-wave', 26), (974, 1140, 'cardboard', 'straw-bale', 28), (1140, 1206, 'oilcloth', 'copper', 14))):
         for x in range(x0, x1, 2): u = (x-x0)/(x1-x0); y = 8+4*s*u*(1-u); d.rect(x, y, 2, 20+3*np.sin(u*8), m0).rect(x, y, 2, 3, hi).rect(x, y+13+3*np.sin(u*8), 2, 2, hi)
-    for x in masts: p.rect(x, 0, 6, 188, SCORED).rect(x, 0, 1, 188, LIP)
+    for x in masts: p.rect(x, 0, 6, 66, SCORED).rect(x, 0, 1, 66, LIP).rect(x-3, 61, 12, 5, SCORED); d.rect(x+2, 66, 1, 114, 'thatch')          # hung, so that the floor between the beds is one floor
     p.rect(640, 56, 572, 5, SCORED).rect(640, 56, 572, 1, LIP); [tubelight(d, x, 61, 40, AMBER) for x in range(668, 1180, 84)]
-    for x0, x1, seed, fr in ((654, 800, 1, ('fan-coral', 'shelf-fungus', 'quick-match')), (818, 966, 2, ('climbing-vine', 'fan-coral', 'sulfur-block')), (986, 1134, 3, ('fan-coral', 'quick-match', 'shelf-fungus')), (1150, 1204, 4, ('shelf-fungus', 'sulfur-block', 'fan-coral'))): crop(b, x0, x1, 62, 96, seed, fr, 14); tufts(d, x0, x1, 180, seed); bed(m, x0, x1, 188, 8)
+    for x0, x1, seed, fr in ((654, 800, 1, ('fan-coral', 'shelf-fungus', 'quick-match')), (818, 966, 2, ('climbing-vine', 'fan-coral', 'sulfur-block')), (986, 1134, 3, ('fan-coral', 'quick-match', 'shelf-fungus')), (1150, 1204, 4, ('shelf-fungus', 'sulfur-block', 'fan-coral'))): crop(b, x0, x1, 62, 96, seed, fr, 18); tufts(d, x0, x1, 180, seed); bed(m, x0, x1, 188, 8)
     # racks and a hatch between orchard and terrace
-    room(m, 'works', 1232, 1330, 86, 168, ('lockers', 38), ('slab', 20, 40), c=12, tubes=(1250, 1290)); trays(m, 1346, 168, 96, 5, 27, 3); tubelight(d, 1360, 8, 50, AMBER); fan(d, 1480, 60, 30); drape(b, 1446, 1566, 0, 9, 70, LUSH); bush(b, 1452, 168, 104, 66, 9, WET); bush(d, 1500, 168, 50, 26, 10, LUSH); ladder(d, 1546, 90, 168)
+    room(m, 'works', 1232, 1330, 86, 168, ('lockers', 38), ('slab', 20, 40), c=12, tubes=(1250, 1290)); trays(m, 1346, 168, 96, 5, 27, 3); tubelight(d, 1360, 8, 50, AMBER); fan(d, 1480, 60, 30); drape(b, 1446, 1566, 0, 9, 70, LUSH); bush(b, 1452, 168, 104, 66, 9, WET);  pilot(d, 1530, 120)
     # wisteria on a rock terrace, water running down from the high deck
     b.rect(1584, 20, 464, 176, 'granite-block@granite-dark'); None
     r = rng(12)
     for x in range(1588, 1870, 13): h = int(r.integers(8, 24)); p.poly([(x-3, 196), (x+2, 196-h), (x+11, 196-h-3), (x+17, 196-h*.4), (x+18, 196)], ('granite-block@granite-faceted', 'granite-block@granite-dark')[int(r.integers(2))])
     tips = gnarl(p, 1668, 180, 150, 9, 17, spread=1.5, ramp=OAK, roots=False); [clumps(b, x, y-6, 21, 9, i, LILAC[1:], 9) for i, (x, y) in enumerate(tips)]; wisteria(d, tips, 3, 46); wisteria(d, [(x+14, y+4) for x, y in tips[::2]], 5, 34)
     bush(b, 1590, 178, 54, 22, 11, LUSH, 'mycelium'); bush(b, 1730, 182, 70, 24, 13, LUSH, 'mycelium'); moss(m, 1590, 1860, 176, 14, .8, 0)
-    basin(p, 1800, 1868, 187, 14, 11); fall(d, 1816, 116, 24, 60, 4); p.rect(1806, 104, 122, 12, 'granite-block@granite-faceted').rect(1806, 104, 122, 2, LIP); d.rect(1812, 102, 108, 2, 'water'); p.poly([(1868, 106), (1870, 42), (1882, 42), (1878, 80), (1884, 106)], 'granite-block@granite-dark'); fall(d, 1888, 44, 18, 58, 5); p.rect(1870, 34, 178, 10, 'granite-block@granite-dark').rect(1870, 34, 178, 1, LIP); d.rect(1876, 32, 172, 2, 'water')
+    basin(p, 1800, 1868, 187, 14, 11); dryfall(b, 1816, 116, 24, 60, 4); p.rect(1806, 104, 122, 12, 'granite-block@granite-faceted').rect(1806, 104, 122, 2, LIP);  p.poly([(1868, 106), (1870, 42), (1882, 42), (1878, 80), (1884, 106)], 'granite-block@granite-dark'); dryfall(b, 1888, 44, 18, 58, 5); p.rect(1870, 34, 178, 10, 'granite-block@granite-dark').rect(1870, 34, 178, 1, LIP)
     fronds(b, 1990, 92, 46, 4, ('fern-bracken', 'meadow-grass', 'climbing-vine', 'shore-creeper'), 9); tube(p, [(1990, 140), (1986, 94)], 8, OAK); bush(b, 1932, 140, 40, 30, 15, WET); clumps(b, 1920, 96, 24, 14, 16, LILAC[1:], 9); drape(d, 1936, 2048, 44, 17, 44, LUSH); tubelight(d, 1700, 20, 50, WHITE); tubelight(d, 1960, 45, 34, AMBER); tubelight(d, 1600, 20, 34, AMBER)
     return m
 
@@ -85,25 +121,47 @@ def orchard(m):
 def wet_ladder(m):
     """header, four steps and the pond they feed. All the water here is Play"""
     b, d, p = m.B, m.D, m.P; infill(m, 200, 217, 300, 373, 24); b.rect(200, 217, 280, 373, 'slate@slate-sawn'); [b.rect(200, y, 280, 2, INK) for y in (300, 500)]
-    p.rect(206, 230, 6, 66, WELD).rect(262, 230, 6, 32, WELD).rect(206, 288, 62, 8, WELD).rect(206, 226, 62, 5, WELD).rect(206, 226, 62, 1, LIP).rect(212, 240, 50, 48, 'water')
-    p.rect(262, 262, 6, 26, SIGNAL).rect(268, 288, 18, 4, SCORED).rect(268, 288, 18, 1, LIP); d.rect(259, 258, 12, 3, SCORED); handwheel(d, 278, 250, 6, OXIDE)
+    p.rect(204, 230, 8, 66, CAST).rect(262, 230, 6, 32, CAST).rect(204, 288, 64, 8, CAST).rect(210, 296, 46, 5, CAST).rect(204, 222, 64, 9, CAST).rect(204, 222, 64, 1, 'reinforced-concrete@concrete-worn').rect(204, 230, 2, 58, SEEP).rect(212, 240, 50, 48, 'water')
+    # The release. A guillotine sluice in its own frame, the one orange thing in the bay, reached from a hung stage with a hatch over it
+    p.rect(262, 262, 6, 26, SIGNAL).rect(268, 288, 18, 4, SCORED).rect(268, 288, 18, 1, LIP); d.rect(259, 257, 13, 4, SCORED).rect(259, 257, 13, 1, LIP).rect(262, 262, 12, 26, SIGNAL).rect(262, 262, 12, 5, HAZ).rect(262, 282, 12, 6, HAZ).rect(268, 236, 3, 26, SHEET).rect(264, 231, 11, 5, SIGNAL).rect(273, 262, 1, 26, 'copper'); bulkhead(d, 270, 222, AMBER)
+    p.rect(276, 258, 62, 5, SCORED).rect(276, 258, 62, 2, CHEQUER).rect(334, 217, 4, 41, SCORED).rect(312, 217, 4, 41, SCORED); rail_(d, 310, 258, 26); tubelight(d, 312, 217, 16, WHITE)
     for x in (210, 256): p.rect(x, 296, 7, 294, SCORED).rect(x, 296, 1, 294, LIP)
-    [p.line([(214, y+40), (258, y)], SCORED, 2).line([(214, y), (258, y+40)], SCORED, 2) for y in (310, 380, 450, 520)]
+    m.bulk += [(206, 263, 590)]
+    [d.line([(214, y+40), (258, y)], SCORED, 2).line([(214, y), (258, y+40)], SCORED, 2) for y in (310, 380, 450, 520)]
+    rake(p, 288, 350, 486, 489)                  # one girder under all four, off the pier below the last of them: the floor beneath is clear
     for i, (x, y) in enumerate(TRAYS):
-        basin(p, x, x+68, y, 9, 8, left=32); p.rect(x+26, y+9, 14, 590-y-9, SEEP).rect(x+26, y+9, 2, 590-y-9, SCORED).poly([(x+14, y+9), (x+52, y+9), (x+40, y+24), (x+26, y+24)], SEEP) if x < 456 else p.rect(x+4, y+9, 14, 590-y-9, SEEP)
+        basin(p, x, x+68, y, 9, 8, left=32); p.rect(x+26, y+9, 14, 34, SEEP).rect(x+26, y+9, 2, 34, SCORED)
         reeds(d, x+4, x+62, y-6, (62, 84, 58, 72)[i], 30+i, head=(None, 'straw-bale', None, 'thatch')[i], tones=((('fern-bracken', 'meadow-grass', 'climbing-vine')), ('reed-knot', 'marsh-reed', 'ash-fern'), ('meadow-grass', 'shore-creeper', 'fern-bracken'), ('marsh-reed', 'reed-knot', 'fern-bracken'))[i], gap=2)
         moss(m, x, x+68, y, 40+i, .6, 22)
-    tube(d, [(230, 580), (230, 604), (204, 604), (204, 224), (232, 224), (232, 238)], 9, COPPER, 8, collar=48); pump(d, 214, 590, 44, 26); fill(m, 300, 590, ('valves', 48, 40)); bush(b, 356, 590, 36, 24, 18, WET); fill(m, 410, 590, ('stores', 40, 2)); [tubelight(d, x, 217, 40, WHITE if x > 300 else AMBER) for x in (292, 380, 430)]; bush(b, 270, 590, 30, 16, 19, LUSH, 'mycelium')
+    tube(d, [(230, 580), (230, 604), (204, 604), (204, 224), (232, 224), (232, 238)], 9, COPPER, 8, collar=48); pump(d, 214, 590, 44, 26); fill(m, 300, 590, ('valves', 48, 40)); bush(b, 356, 590, 36, 24, 18, WET); fill(m, 410, 590, ('stores', 40, 2)); [tubelight(d, x, 217, 40, WHITE) for x in (380, 430)]; bush(b, 270, 590, 30, 16, 19, LUSH, 'mycelium')
     # The last step passes under the ship's own column: that load goes round it, over a transfer beam to the yellow bracket's post
     p.rect(476, 389, 20, 59, 0); d.rect(476, 389, 20, 59, 0); p.rect(478, 372, 96, 17, WELD).rect(478, 372, 96, 2, LIP).rect(478, 386, 96, 3, SCORED); [p.rect(x, 376, 2, 9, SCORED) for x in range(488, 566, 18)]; p.rect(461, 448, 58, 8, 'water')
     # the pond
     infill(m, 500, 451, 394, 195, 25, near=2); b.rect(500, 480, 394, 80, 'slate@slate-sawn'); basin(p, 500, 892, 556, 36, 20, wall=8, floor=12)
-    for x in (512, 690, 868): p.rect(x, 568, 12, 78, SEEP)
+    for x in (512, 712, 868): p.rect(x, 568, 12, 78, SEEP)
     [p.rect(q-20, 536, 40, 20, SEEP).rect(q-17, 532, 34, 5, 'moss-wall@moss-deep') for q in (606, 800)]
-    for x0, x1, h, s, hd in ((512, 560, 70, 1, None), (560, 592, 44, 2, 'mycelium'), (628, 690, 58, 3, 'straw-bale'), (744, 786, 48, 4, None), (822, 880, 66, 5, 'straw-bale')): reeds(d, x0, x1, 538, h, s, head=hd)
-    lilies(d, 540, 600, 536, 6); lilies(d, 624, 790, 536, 7); lilies(d, 816, 880, 536, 8); bush(b, 588, 534, 36, 26, 20, LUSH, 'mycelium'); bush(b, 782, 534, 40, 20, 21, WET); fall(d, 724, 453, 22, 83, 6); d.rect(716, 451, 38, 4, SCORED); tube(d, [(735, 446), (735, 424), (690, 424), (690, 380)], 10, DARK, 8, collar=28)
-    room(m, 'works', 520, 600, 582, 646, ('rack', 34, 40), ('cab', 18, 36), c=8, tubes=(544,)); trays(m, 610, 646, 74, 2, 28, 5, lamp=AMBER); room(m, 'works', 712, 862, 582, 646, ('stores', 60, 2), ('drum', 18, 30, COPPER), ('bottles', 36), c=8, tubes=(740, 800)); drape(d, 530, 600, 569, 22, 22); drape(d, 780, 860, 569, 23, 20, LUSH)
-    return m
+    for x0, x1, h, s, hd in ((512, 560, 70, 1, None), (560, 592, 44, 2, 'mycelium'), (640, 690, 58, 3, 'straw-bale'), (744, 786, 48, 4, None), (822, 880, 66, 5, 'straw-bale')): reeds(d, x0, x1, 538, h, s, head=hd)
+    lilies(d, 540, 600, 536, 6); lilies(d, 640, 790, 536, 7); lilies(d, 816, 880, 536, 8); bush(b, 588, 534, 36, 26, 20, LUSH, 'mycelium'); bush(b, 782, 534, 40, 20, 21, WET)
+    # Under the pond is no room but the space between its legs, and the one thing kept there
+    b.rect(500, 568, 394, 78, OLD); [b.rect(x, 568, 3, 78, INK) for x in range(540, 890, 58)]; tube(d, [(740, 610), (860, 610)], 9, COPPER, 8, collar=30); fill(m, 790, 646, ('valves', 48, 40)); fill(m, 528, 646, ('drum', 18, 30, COPPER)); [bulkhead(d, x, 572, AMBER) for x in (560, 840)]
+    case(m); return m
+
+
+def case(m):
+    """The propagation case, dark until the pond spills into it. Reference: the nursery in Stockworks, where water beside Dock Moss on
+    red brick wakes a Root Tap and the lamp strip wired to it. There a valve is opened; here a standpipe in the pond has its rim three
+    rows over the still level, so only the header's release can spill down it.
+
+    A tile wall keeps the water on the left. Three roots are set in it like corks: wetted, each creeps ten cells along its own brick
+    shelf on the dry side and stops at the tap that lights the lamps. The case is closed for good and taller than all the water that
+    could ever reach it, so nothing gets out, and the moss has nowhere to go but its shelf."""
+    p, d, b = m.P, m.D, m.B; T = 'ceramic-tile'; x0, x1, top, y, q = 598, 700, 580, 636, 646
+    b.rect(x0, top, x1-x0, y-top, INK); reeds(b, 604, 642, y, 26, 9, ('thatch', 'spent-loam', 'peat-block'), gap=4); b.rect(604, 588, 88, 1, SCORED)
+    p.rect(x0, top, x1-x0, y+10-top, T).rect(x0+4, top+4, x1-x0-8, y-top-4, 0).rect(x0, top, x1-x0, 1, SHEET).rect(x0-3, 568, 6, 78, SCORED).rect(x1-3, 568, 6, 78, SCORED).rect(x0+4, y, q-x0-4, 4, 'rich-loam')
+    p.rect(q, 602, x1-q-4, y-602, T).rect(q, top+4, 3, 22, T).rect(616, 580, 22, 1, SHEET).rect(622, 533, 10, 51, T).rect(622, 533, 10, 1, SHEET).rect(625, 533, 4, 51, 0)
+    for r in (633, 621, 609):            # each shelf is a recess in solid tile
+        p.rect(q+3, r-6, 45, 7, 0).rect(q+1, r, 2, 1, 0).rect(q, r+1, 12, 2, 'red-brick').rect(q, r, 1, 1, 'dock-moss').rect(q+11, r, 1, 1, 'root-tap').rect(q+12, r, 36, 1, 'signal-lamp@lamp-frost').rect(q+3, r-6, 45, 1, SCORED)
+    p.rect(q+5, top+7, 43, 3, 'signal-lamp@lamp-frost').rect(692, top+7, 2, y-top-9, 'signal-lamp@lamp-frost'); return m
 
 
 def west(m):
@@ -117,9 +175,11 @@ def west(m):
     b.rect(200, 601, 280, 111, OLD); [cylinder(d, x, 690 if x < 290 else 712, 40, h, VESSEL, 12, bands=(.3, .6), gauge=(30, 26, 4, 34, 'water')) for x, h in ((214, 70), (258, 70), (338, 84), (384, 84))]; tube(d, [(234, 622), (234, 610), (404, 610), (404, 630)], 9, COPPER, 8, collar=40); handwheel(d, 320, 640, 8, OXIDE); fill(m, 432, 712, ('cab', 20, 40)); [bulkhead(d, x, 602) for x in (300, 440)]; bush(b, 304, 690, 26, 30, 25, WET)
     # lily steps: four still pools, dressed falls between them
     b.rect(0, 701, 480, 229, 'granite-block@granite-dark'); [b.rect(0, y, 480, 2, INK) for y in (780, 860)]
-    for i, (x, y) in enumerate(((72, 770), (150, 808), (232, 846), (314, 884))): basin(p, x, x+104, y, 13, 11, floor=10); p.rect(x+40, y+10, 22, GROUND-y-10, SEEP); lilies(d, x+6, x+98, y-11, 50+i, ('tower-fungus', 'puffball-colony', 'cloner')); fall(d, x+104, y-12, 14, 38, 20+i); moss(m, x, x+104, y, 60+i, .8, 26)
-    fall(d, 84, 701, 16, 58, 9); basin(p, 396, 480, 940, 24, 20, floor=10); p.rect(396, 950, 84, GROUND-950, SEEP); lilies(d, 402, 474, 920, 55); fall(d, 418, 872, 14, 48, 24)
-    drape(b, 0, 188, 701, 41, 60); drape(b, 200, 330, 723, 42, 44, LUSH); [(bush(b, x, y, w, h, 80+i, t), b.poly([(x+4, y-3), (x+w-6, y-2), (x+w-16, y+7), (x+w//2, y+11), (x+14, y+6)], 'granite-block@granite-faceted')) for i, (x, y, w, h, t) in enumerate(((60, 930, 90, 60, WET), (176, 940, 70, 50, LUSH), (250, 940, 70, 44, LEAF), (330, 1000, 70, 46, WET), (200, 800, 70, 40, LEAF), (300, 838, 60, 36, LUSH)))]; fronds(b, 34, 726, 44, 8, n=9); tube(p, [(34, GROUND), (30, 860), (36, 728)], 9, OAK); clumps(b, 390, 760, 30, 34, 26, ['charred-timber', 'ember-bloom', 'smoke-eye', 'cloner', 'tower-fungus'], 16); limb(d, [(396, 884), (390, 820), (392, 770)], 6, 3); bush(b, 420, 866, 50, 40, 27, LUSH); spikes(b, 60, 930, 34, 2, ('ember-bloom', 'fan-coral', 'quick-match')); spikes(b, 448, 912, 30, 2, ('ember-bloom', 'fan-coral', 'quick-match')); [tubelight(d, x, 713 if x > 330 else 702, 40, AMBER) for x in (130, 250, 420)]
+    rake(p, 60, 768, 486, 966, 18)
+    for i, (x, y) in enumerate(((72, 770), (150, 808), (232, 846), (314, 884))): basin(p, x, x+104, y, 13, 11, floor=10); lilies(d, x+6, x+98, y-11, 50+i, ('tower-fungus', 'puffball-colony', 'cloner')); dryfall(b, x+104, y-12, 14, 38, 20+i); moss(m, x, x+104, y, 60+i, .8, 26)
+    post(p, 188, 701, 836, 12, OLD, False)              # the cistern deck's column comes down through the second pool onto the girder
+    dryfall(b, 84, 701, 16, 58, 9); basin(p, 396, 480, 940, 24, 20, floor=10); lilies(d, 402, 474, 920, 55); dryfall(b, 418, 872, 14, 48, 24)
+    drape(b, 0, 188, 701, 41, 60); drape(b, 200, 330, 723, 42, 44, LUSH); [(bush(b, x, y, w, h, 80+i, t), b.poly([(x+4, y-3), (x+w-6, y-2), (x+w-16, y+7), (x+w//2, y+11), (x+14, y+6)], 'granite-block@granite-faceted')) for i, (x, y, w, h, t) in enumerate(((60, 930, 90, 60, WET), (176, 940, 70, 50, LUSH), (250, 940, 70, 44, LEAF), (330, 1000, 70, 46, WET), (200, 800, 70, 40, LEAF), (300, 838, 60, 36, LUSH)))]; fronds(b, 34, 726, 44, 8, n=9); tube(b, [(34, GROUND), (30, 860), (36, 728)], 9, OAK); clumps(b, 390, 760, 30, 34, 26, ['charred-timber', 'ember-bloom', 'smoke-eye', 'cloner', 'tower-fungus'], 16); limb(d, [(396, 884), (390, 820), (392, 770)], 6, 3); bush(b, 420, 866, 50, 40, 27, LUSH); spikes(b, 60, 930, 34, 2, ('ember-bloom', 'fan-coral', 'quick-match')); spikes(b, 448, 912, 30, 2, ('ember-bloom', 'fan-coral', 'quick-match')); [tubelight(d, x, 713 if x > 330 else 702, 40, AMBER) for x in (130, 250, 420)]
     return m
 
 
@@ -129,15 +189,15 @@ def well(m):
     b.rect(498, 210, 390, 226, 'industrial-brick@brick-grime'); fan(d, 528, 262, 24); fan(d, 612, 402, 28); tube(d, [(560, 200), (560, 226), (512, 226), (512, 470)], 12, STEEL, 12, collar=50); tube(b, [(860, 199), (860, 440)], 16, VESSEL, collar=60)
     tips = gnarl(p, 770, 440, 196, 21, 19, spread=1.1); [clumps(b, x, y, 34, 22, 70+i, LEAF+['bloom-climber', 'meadow-grass']) for i, (x, y) in enumerate(tips)]; r = rng(3)
     for x, y in tips: [d.rect(x+int(r.uniform(-24, 24)), y+int(r.uniform(-8, 18)), 5, 5, 'sulfur-block') for _ in range(5)]
-    bed(m, 724, 824, 440, 9); bush(b, 690, 436, 76, 34, 28, LUSH, 'mycelium'); bush(b, 796, 436, 92, 44, 29, WET, 'mycelium'); fill(m, 572, 336, ('table', 50)); pot(d, 648, 336, 22); pot(d, 672, 336, 16); bush(b, 684, 336, 26, 22, 30)
+    bed(m, 724, 824, 440, 9); bush(b, 690, 436, 76, 34, 28, LUSH, 'mycelium'); bush(b, 796, 436, 92, 44, 29, WET, 'mycelium'); fill(m, 572, 336, ('table', 50)); pot(d, 648, 336, 22); pot(d, 672, 336, 16); bush(b, 604, 336, 26, 22, 30)
     for x, y, n in ((588, 345, 28), (660, 345, 22), (846, 453, 24)): d.rect(x, y, 1, n, 'thatch'); ball(d, x, y+n+5, 8, 6, BRASS); bush(b, x-9, y+n+3, 18, 10, x)
     drape(d, 498, 556, 199, 31, 110); drape(b, 556, 660, 199, 33, 60, LUSH); drape(d, 852, 894, 199, 32, 150, LEAF, ('gypsum-board', 'puffball-colony')); [tubelight(d, x, 200, 40, AMBER) for x in (660, 820)]; tubelight(d, 590, 346, 34, AMBER)
 
-    p.rect(532, 440, 32, 8, OLD).rect(532, 440, 32, 2, LIP); pot(d, 542, 440, 22); bush(b, 498, 446, 40, 30, 33, LUSH)
+    p.rect(532, 440, 66, 8, OLD).rect(532, 440, 66, 2, LIP); overlook(m, 598, 440, 1, 8); overlook(m, 640, 440, -1, 13); pot(d, 542, 440, 22); bush(b, 498, 446, 40, 30, 33, LUSH)
     # light well
     b.rect(912, 204, 186, 436, OLD); [b.rect(912, y, 186, 3, INK) for y in range(260, 640, 62)]; [b.rect(x, 210, 20, 46, WARM).rect(x+9, 210, 2, 46, SCORED).rect(x, 232, 20, 2, SCORED) for x in (930, 960, 1040, 1070)]
     limb(p, [(1004, 648), (1018, 560), (986, 470), (1004, 392), (996, 336)], 34, 20); [limb(p, [(1004+s*6, 600), (1004+s*q*.5, 626), (1004+s*q, 648)], 13, 4) for s, q in ((-1, 84), (1, 78), (-1, 52), (1, 46), (1, 22))]; [limb(d, [(1010+s*8, 470+k), (1004+s*24, 540+k), (1004+s*w, 646)], 5, 2) for s, k, w in ((-1, 0, 70), (1, 10, 62), (1, -30, 34), (-1, 30, 30))]
-    fronds(d, 996, 334, 118, 6, n=11, droop=.62, leaf=.19); fronds(b, 998, 340, 92, 7, n=7, a0=.3, a1=2.8, droop=.5, tones=('glazed-lining', 'tide-kelp', 'quench-tile', 'branchite')); bush(b, 908, 646, 84, 58, 34, LUSH, 'fan-coral'); bush(b, 1030, 646, 72, 66, 35, WET); spikes(b, 1076, 646, 24, 3, ('ember-bloom', 'fan-coral', 'quick-match')); drape(d, 1060, 1104, 199, 36, 110); drape(d, 906, 934, 199, 37, 130, LUSH); drape(d, 934, 1062, 199, 38, 26, LUSH); tubelight(d, 960, 657, 40, AMBER)
+    fronds(d, 996, 334, 118, 6, n=11, droop=.62, leaf=.19); fronds(b, 998, 340, 92, 7, n=4, a0=.3, a1=2.8, droop=.5, tones=('glazed-lining', 'tide-kelp', 'quench-tile', 'branchite')); bush(b, 908, 646, 84, 58, 34, LUSH, 'fan-coral'); bush(b, 1030, 646, 72, 66, 35, WET); spikes(b, 1076, 646, 24, 3, ('ember-bloom', 'fan-coral', 'quick-match')); drape(d, 1060, 1104, 199, 36, 110); drape(d, 906, 934, 199, 37, 130, LUSH); drape(d, 934, 1062, 199, 38, 26, LUSH); tubelight(d, 960, 657, 40, AMBER)
     return m
 
 
@@ -152,13 +212,15 @@ def orchids(m):
     for a in np.linspace(0, np.pi, 9): ribs_ |= np.abs(ang-a) < .022
     p.mask(glass, 'tempered-pane@tempered-clear'); p.mask((q >= .915) & (q < 1.035) & low & ribs_, SCORED); p.mask((q >= 1.0) & (q < 1.025) & low, LIP)
     for x in (cx-rx-4, cx+rx-10): p.rect(x, 404, 14, 36, SCORED).rect(x, 404, 14, 2, LIP)
+    # the vault's east foot is a door frame: the rib lands on its lintel
+    p.rect(1460, 394, 34, 46, 0).rect(1456, 385, 40, 9, CAST).rect(1456, 385, 40, 1, LIP).rect(1456, 393, 40, 1, INK).rect(1460, 440, 34, 2, CHEQUER); d.rect(1469, 394, 14, 2, SHEET).rect(1470, 396, 12, 1, WHITE)
     p.rect(cx-9, base-ry-10, 18, 16, SCORED).rect(cx-9, base-ry-10, 18, 2, LIP).rect(cx-5, 179, 10, 34, SCORED)
     for y, w in ((300, 116),): p.rect(cx-w, y, 2*w, 4, SCORED).rect(cx-w, y, 2*w, 1, LIP); [p.rect(cx+s*w*.62, 238, 2, 62, SCORED) for s in (-1, 1)]
     drape(d, cx-114, cx+114, 302, 40, 62, ['charred-timber', 'ember-bloom', 'ember-bloom', 'quick-match', 'fan-coral', 'fan-coral'], ('fan-coral', 'quick-match', 'ember-bloom'), 4, 17); [bush(b, x, 300, 44, 16, x, ['ember-bloom', 'ember-bloom', 'fan-coral', 'quick-match', 'fan-coral']) for x in range(cx-112, cx+80, 46)]
-    bed(m, cx-150, cx-8, 440, 12); bed(m, cx+8, cx+150, 440, 12); [orchid(d, x, 430, h, c, x) for x, h, c in ((1172, 46, 'tower-fungus'), (1196, 60, 'tower-fungus'), (1222, 54, 'cloner'), (1250, 62, 'tower-fungus'), (1276, 44, 'cloner'), (1330, 58, 'shelf-fungus'), (1356, 50, 'ember-screen'), (1384, 62, 'shelf-fungus'), (1412, 48, 'ember-screen'), (1438, 40, 'fan-coral'))]; bush(b, 1160, 428, 130, 20, 41, LUSH); bush(b, 1320, 428, 130, 20, 42, LUSH)
+    bed(m, cx-150, cx-20, 440, 12); bed(m, cx+20, cx+146, 440, 12); way_down(m, cx-13, cx+13, 440, 13, 640); mast(m, cx+18, 453, 606, -1); [orchid(d, x, 430, h, c, x) for x, h, c in ((1172, 46, 'tower-fungus'), (1196, 60, 'tower-fungus'), (1222, 54, 'cloner'), (1250, 62, 'tower-fungus'), (1336, 58, 'shelf-fungus'), (1356, 50, 'ember-screen'), (1384, 62, 'shelf-fungus'), (1412, 48, 'ember-screen'))]; bush(b, 1160, 428, 130, 20, 41, LUSH); bush(b, 1320, 428, 130, 20, 42, LUSH)
     [pendant(d, x, 304, 6, AMBER) for x in (1236, 1306, 1376)]
     # leaning against it: the propagation frames and a glazed lean-to
-    bush(b, 1118, 440, 26, 44, 43, WET); room(m, 'works', 1490, 1568, 210, 296, ('stores', 40, 2), c=14, tubes=(1510,)); p.rect(1486, 296, 86, 7, OLD).rect(1486, 296, 86, 2, LIP); rail_(d, 1486, 296, 86); bush(b, 1506, 296, 50, 30, 44, LUSH, 'fan-coral'); pot(d, 1510, 440, 26); pot(d, 1536, 440, 20); clumps(b, 1512, 400, 22, 18, 45, ['ember-bloom', 'ember-bloom', 'fan-coral', 'cloner', 'quick-match'], 12); drape(d, 1486, 1530, 303, 46, 40); tubelight(d, 1500, 304, 34, AMBER); drape(b, 1118, 1180, 179, 47, 90); tubelight(d, 1140, 180, 34, AMBER); drape(b, 1430, 1486, 179, 48, 80, LUSH)
+    bush(b, 1118, 440, 26, 44, 43, WET); room(m, 'works', 1490, 1568, 210, 296, ('stores', 40, 2), c=14, tubes=(1510,)); deck(m, [(1486, 296), (1572, 296)], 8, plate=OLD, ribs=False); overlook(m, 1486, 296, -1, 8); way_down(m, 1500, 1526, 296, 8, 440); mast(m, 1530, 304, 404, -1); bush(b, 1506, 296, 50, 30, 44, LUSH, 'fan-coral'); pot(d, 1546, 440, 20); clumps(b, 1512, 400, 22, 18, 45, ['ember-bloom', 'ember-bloom', 'fan-coral', 'cloner', 'quick-match'], 12); drape(d, 1486, 1530, 303, 46, 40); tubelight(d, 1500, 304, 34, AMBER); drape(b, 1118, 1180, 179, 47, 90); tubelight(d, 1140, 180, 34, AMBER); drape(b, 1430, 1486, 179, 48, 80, LUSH)
     return m
 
 
@@ -206,7 +268,7 @@ def dryhouse(m):
     antler(d, 1724, 610, 62, 7, 'spent-loam', 'cardboard', 4, 5); [clumps(b, x, y, a, c, x, SILVER, 14, 5) for x, y, a, c in ((1850, 552, 34, 18), (1960, 582, 34, 24), (1790, 572, 18, 12))]; spikes(b, 1908, 582, 28, 1); spikes(b, 1768, 610, 26, 1); spikes(b, 2012, 610, 34, 1, ('sulfur-block', 'thatch', 'straw-bale')); [tubelight(d, x, 492, 40, WHITE if x > 1750 else AMBER) for x in (1610, 1760, 1880, 1980)]
     # succulent shelf
     b.rect(1584, 633, 464, 109, OLD); bed(m, 1590, 1680, 700, 9, 'sandstone-block'); [spikes(b, x, 691, h, x, t) for x, h, t in ((1606, 24, ('fan-coral', 'shelf-fungus', 'quick-match')), (1636, 30, ('shelf-fungus', 'fan-coral', 'cloner')), (1664, 22, ('thatch', 'shelf-fungus', 'straw-bale')))]
-    bed(m, 1744, 1884, 742, 9, 'sandstone-block'); spikes(b, 1766, 733, 40, 2, ('ember-bloom', 'fan-coral', 'quick-match'), 15); spikes(b, 1838, 733, 56, 3, n=17); room(m, 'works', 1914, 2040, 654, 742, ('valves', 48, 42), ('stores', 44, 2), c=14, tubes=(1930, 1990)); [tubelight(d, x, 634, 36, AMBER) for x in (1612, 1748, 1830)]; drape(b, 1690, 1744, 633, 55, 44)
+    bed(m, 1744, 1884, 742, 9, 'sandstone-block'); spikes(b, 1766, 733, 40, 2, ('ember-bloom', 'fan-coral', 'quick-match'), 11); spikes(b, 1838, 733, 56, 3, n=13); room(m, 'works', 1914, 2040, 654, 742, ('valves', 48, 42), ('stores', 44, 2), c=14, tubes=(1930, 1990)); [tubelight(d, x, 634, 36, AMBER) for x in (1612, 1748, 1830)]; drape(b, 1690, 1744, 633, 55, 44)
     return m
 
 
@@ -228,9 +290,9 @@ def hollows(m):
         if k == 1: antler(d, 760, GROUND, 56, 9, 'myco-network', 'mycelium', 5, 6); antler(d, 812, GROUND, 40, 10, 'myco-network', 'mycelium', 4, 5); [cap(d, x, GROUND, h, w, ('ember-bloom', 'ember-screen', 'shelf-fungus', 'shelf-fungus'), ('cast-wax', 'cast-wax'), 'straw-bale') for x, h, w in ((852, 40, 20), (880, 26, 13))]; room(m, 'works', 902, 986, 912, GROUND, ('stores', 60, 3), c=20, tubes=(920,)); pendant(d, 800, 884, 14)
         if k == 2: roots(b, 1060, 1180, 916, GROUND, 9, 12); fill(m, 1190, GROUND, ('stores', 70, 2)); jars(m, 1016, 1000, 40, 3, 22, 8, ('cured-resin', 'thatch', 'sulfur-block'), AMBER); bulkhead(d, 1220, 920)
         if k == 3: room(m, 'works', 1320, 1404, 912, GROUND, ('stores', 60, 3), c=18, tubes=(1338,)); [cap(d, x, GROUND, h, w, ('smoke-eye', 'memory-mesh', 'myco-network', 'mycelium'), ('smoke-baffle', 'mycelium'), 'mycelium') for x, h, w in ((1440, 46, 26), (1476, 30, 17), (1424, 22, 12))]; slab(d, 1520, GROUND, 24, 44, OXIDE, AMBER); bulkhead(d, 1480, 892)
-    fill(m, 200, GROUND, ('stores', 60, 2)) ; tufts(d, 10, 60, GROUND, 62, h=9); [bulkhead(d, x, 958) for x in (30, 240)]; fill(m, 276, GROUND, ('hatch', 24, 42)); d.rect(424, 960, 50, 1, INK)
+    fill(m, 200, GROUND, ('stores', 60, 2)); tufts(d, 10, 60, GROUND, 62, h=9); [bulkhead(d, x, 958) for x in (30, 240)]; fill(m, 276, GROUND, ('hatch', 24, 42)); d.rect(424, 960, 50, 1, INK)
     # silver garden round the lowest pool, east
-    b.rect(1584, 753, 464, 177, 'granite-block@granite-faceted'); b.rect(1584, 753, 464, 10, INK); basin(p, 1700, 1902, 940, 26, 22, floor=12); p.rect(1736, 952, 14, GROUND-952, SEEP).rect(1840, 952, 14, GROUND-952, SEEP); fall(d, 1752, 838, 34, 80, 12); p.rect(1716, 826, 100, 12, 'granite-block@granite-faceted').rect(1716, 826, 100, 2, LIP); d.rect(1722, 824, 90, 2, 'water'); p.poly([(1708, 852), (1716, 836), (1734, 836), (1722, 852)], 'granite-block@granite-faceted'); lilies(d, 1800, 1890, 918, 63)
+    b.rect(1584, 753, 464, 177, 'granite-block@granite-faceted'); b.rect(1584, 753, 464, 10, INK); basin(p, 1700, 1902, 940, 26, 22, floor=12); p.rect(1736, 952, 14, GROUND-952, SEEP).rect(1840, 952, 14, GROUND-952, SEEP); dryfall(b, 1752, 838, 34, 80, 12); p.rect(1716, 826, 100, 12, 'granite-block@granite-faceted').rect(1716, 826, 100, 2, LIP);  p.poly([(1708, 852), (1716, 836), (1734, 836), (1722, 852)], 'granite-block@granite-faceted'); lilies(d, 1800, 1890, 918, 63)
     [clumps(b, x, y, a, c, x, SILVER, 20, 7) for x, y, a, c in ((1850, 830, 42, 26), (1826, 866, 22, 14), (1990, 860, 34, 40))]; limb(d, [(1852, 918), (1846, 870), (1852, 836)], 7, 3, GREY); limb(d, [(1992, 930), (1986, 890), (1990, 860)], 6, 3, GREY); bush(b, 1880, 918, 60, 40, 64, LUSH); spikes(b, 1690, 912, 26, 4); bush(b, 1590, 806, 80, 30, 65, LUSH, 'sulfur-block'); drape(b, 1690, 1900, 753, 66, 50); drape(d, 1914, 2048, 753, 67, 60, LUSH); [tubelight(d, x, 753, 44, WHITE) for x in (1770, 1960)]; tubelight(d, 1610, 754, 34, AMBER)
     walk(m, [(1902, 930), (2048, 930)], 67, cover=.7); room(m, 'works', 1920, 2040, 946, GROUND, ('stores', 80, 2), c=8, tubes=(1950,)); room(m, 'works', 1590, 1690, 910, GROUND, ('stores', 40), ('slab', 20, 42), c=14, tubes=(1620,)); bed(m, 1914, 2040, 930, 8); bush(b, 1960, 922, 80, 26, 68, WET); [bulkhead(d, x, 954) for x in (1790, 1870)]; stores(d, 1760, GROUND, 70, 3, 2)
     return m
@@ -238,7 +300,7 @@ def hollows(m):
 
 def draw():
     m = Map('growladder', 'Grow Ladder · Terraces', W, H, version=2); m.fog, m.par, m.view = .22, .10, [180, 180, 960, 540]
-    m.about = 'Blast the orange plug at 266,274 with radius 8: the header tank runs down the four trays and into the pond.'
+    m.about = 'Blast the orange sluice at 266,274 with radius 8: the header runs down four trays, the pond rises, and the dark case under it wakes.'
     m.lighting = LIT | dict(ambient=.56, foliage=1., haze=.25)
     hull(m); structure(m); orchard(m); west(m); wet_ladder(m); well(m); orchids(m); dry_wing(m); dryhouse(m); hollows(m)
     settle(m)

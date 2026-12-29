@@ -13,7 +13,7 @@ def run(m, cuts=()):
     tmp = Path(tempfile.gettempdir()); exe, plane = tmp/'salt-strain', tmp/f'salt-strain-{os.getpid()}.u16'
     if not exe.exists() or exe.stat().st_mtime < (HERE/'strain.cpp').stat().st_mtime: subprocess.run(['wsl', '-d', 'Ubuntu-24.04', '--', 'g++', '-std=c++20', '-O2', '-I', wsl(HERE.parents[1]/'native/include'), wsl(HERE/'strain.cpp'), '-o', wsl(exe)], check=True)
     (m.P.a & 65535).astype('<u2').tofile(plane); h, w = m.P.a.shape
-    go = lambda c: subprocess.run(['wsl', '-d', 'Ubuntu-24.04', '--', wsl(exe), wsl(plane), str(w), str(h), *map(str, c)], capture_output=True, text=True, check=True).stdout.splitlines()
+    go = lambda c: subprocess.run(['wsl', '-d', 'Ubuntu-24.04', '--', 'env', 'PROBE='+os.environ.get('PROBE', ''), wsl(exe), wsl(plane), str(w), str(h), *map(str, c)], capture_output=True, text=True, check=True).stdout.splitlines()
     try:
         with ThreadPoolExecutor(4) as pool: return list(pool.map(go, [()]+[tuple(c) for c in cuts]))
     finally: plane.unlink()

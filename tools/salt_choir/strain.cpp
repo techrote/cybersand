@@ -20,6 +20,16 @@ int main(int argc, char** argv) {
     std::sort(hot.begin(), hot.end(), [](const Hot& p, const Hot& q) { return p.v > q.v; });
     std::printf("hot %zu\n", hot.size()); for (std::size_t i = 0; i < hot.size() && i < 60; ++i) std::printf("h %.2f %d %d %s\n", hot[i].v, hot[i].x, hot[i].y, hot[i].below ? "below" : "side");
     s.settled();
+    // PROBE="x,y x,y": the load at a cell's node, how far it is from the hull, and where the load goes next
+    const auto probe = [&](const char* when) {
+        const char* q = std::getenv("PROBE"); int x, y, n;
+        while (q && std::sscanf(q, "%d,%d%n", &x, &y, &n) == 2) {
+            q += n; const auto i = std::size_t(y / 8) * s.wide_ + x / 8; const auto& b = s.blocks_[i]; const auto part = b.part[(y & 7) * 8 + (x & 7)]; if (!part) { std::printf("  %s %d,%d empty\n", when, x, y); continue; }
+            const auto v = b.first + part - 1U; std::printf("  %s %d,%d load %.0f way %u ->", when, x, y, s.nodes_[v].load, s.nodes_[v].way);
+            s.each(v, [&](const StrainField::Edge& e, std::uint32_t u) { if (s.nodes_[u].way < s.nodes_[v].way) std::printf(" %s %.0f/%u", e.below ? (e.a == v ? "down" : "up") : (e.a == v ? "right" : "left"), e.load, s.nodes_[u].way); }); std::printf("\n");
+        }
+    };
+    probe("drawn");
     const auto clear = [&](int x, int y) { if (x >= 0 && y >= 0 && x < W && y < H && a[std::size_t(y) * W + x] != 0U) { a[std::size_t(y) * W + x] = 0U; s.touch(x, y); return 1; } return 0; };
     int cut = 0; for (int q = 4; q + 2 < argc; q += 3) { const int cx = std::atoi(argv[q]), cy = std::atoi(argv[q + 1]), r = std::atoi(argv[q + 2]); for (int y = -r; y <= r; ++y) for (int x = -r; x <= r; ++x) if (x * x + y * y <= r * r && kStrain.carries[a[std::size_t(cy + y) * W + cx + x]]) cut += clear(cx + x, cy + y); }
     if (argc < 5) return 0;
@@ -33,7 +43,7 @@ int main(int argc, char** argv) {
     };
     drop(); std::printf("cut %d, first fall %ld\n", cut, fell);
     for (int turn = 0; turn < 240; ++turn) {
-        s.taken(); s.answer(read); const auto found = std::vector<StrainField::Fracture>(s.fractures().begin(), s.fractures().end());
+        s.taken(); s.answer(read); if (turn == 0 || turn == 9) probe(turn ? "turn 9" : "after"); const auto found = std::vector<StrainField::Fracture>(s.fractures().begin(), s.fractures().end());
         for (const auto& q : found) { ++breaks; if (shown++ < 14) std::printf("  turn %d gives %.2f at %d %d %s\n", turn, q.stress, int(q.x), int(q.y), q.upright ? "side" : "below"); for (int k = 0; k < q.width; ++k) for (int t = 0; t < 2; ++t) clear(int(q.x) + (q.upright ? t : k), int(q.y) + (q.upright ? k : t)); }
         if (!found.empty()) drop();
     }
