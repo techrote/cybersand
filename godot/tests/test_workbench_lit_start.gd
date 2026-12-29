@@ -79,3 +79,36 @@ func tiles_are_the_picture() -> void:
 	now.set_pixel(0,0,Color8(62,113,0))
 	check(narrow.publish(now,PackedInt32Array([0,0,1,1,0,0])) and seen.call(narrow.current) == seen.call(ImageTexture.create_from_image(now))
 		and narrow.last_update.submitted_bytes < now.get_data_size(),"RG8 wear keeps both channels with a bounded upload")
+
+	# Changing a tiny part of a restored nonidentical pair must also restore
+	# the rest of the recycled history. The two edits straddle a record and
+	# overlap. Keeping this same input after publication also checks that the
+	# publisher does not append the older patch list to its caller's array.
+	if not Tiles.span_support(): return
+	var plant := Image.create_empty(1024,704,false,Image.FORMAT_RGBA8)
+	plant.fill(Color8(15,0,1,255))
+	var other := plant.duplicate()
+	other.set_pixel(1023,703,Color8(22,197,0,255))
+	var compact: RefCounted = Tiles.create_pair(plant,other)
+	if not check(compact != null,"span publisher starts"): return
+	var start := plant.get_data()
+	plant.set_pixel(511,411,Color8(23,201,1,255))
+	plant.set_pixel(512,411,Color8(34,134,0,255))
+	var damage := PackedInt32Array([511,411,2,1,0,8,511,411,1,1,0,4])
+	if not check(compact.publish(plant,damage) and damage.size() == 12,"immutable patch union"): return
+	check(compact.last_update.get("span_count",0) == 3 and int(compact.last_update.submitted_bytes) == 112,
+		"two changed records and one missed from restore")
+	check(seen.call(compact.current)==plant.get_data() and seen.call(compact.previous)==start,"distinct restored histories")
+	var stable := plant.get_data()
+	if not check(compact.publish(plant,PackedInt32Array()),"missed cells follow the other slot"): return
+	check(int(compact.last_update.get("span_count",0)) == 2 and seen.call(compact.current)==stable and seen.call(compact.previous)==stable,
+		"empty publication repairs the recycled slot")
+	check(compact.publish(plant,damage) and int(compact.last_update.submitted_bytes)==0,
+		"redundant edit transmits nothing")
+	plant.fill(Color8(45,77,0,255))
+	check(compact.publish(plant,PackedInt32Array([0,0,1024,704,0,4096])) and seen.call(compact.current)==plant.get_data() \
+		and seen.call(compact.previous)==stable,"dense fallback preserves both pictures")
+	var dense := plant.get_data()
+	plant.set_pixel(8,0,Color8(20,66,1,255))
+	check(compact.publish(plant,PackedInt32Array([8,0,1,1,0,4])) and seen.call(compact.current)==plant.get_data() \
+		and seen.call(compact.previous)==dense,"a tiny repair after a full update retains every missed row")

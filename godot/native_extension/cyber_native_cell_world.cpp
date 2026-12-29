@@ -26,6 +26,7 @@
 #include <bit>
 #include <chrono>
 #include <condition_variable>
+#include <cstring>
 #include <exception>
 #include <mutex>
 #include <charconv>
@@ -41,6 +42,7 @@
 #include <unordered_map>
 
 namespace godot {
+#include "material_span_pack.inc"
 #include "wave_hybrid_options.hpp"
 #include "pixeltanks_water_configuration.inc"
 namespace {
@@ -312,6 +314,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("material_span_pack", "pixels", "retained", "rectangles", "width", "channels"), &CyberNativeCellWorld::material_span_pack);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("terrain_changes", "chunks", "standing", "maximum"), &CyberNativeCellWorld::terrain_changes);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("outline_match", "body", "placed"), &CyberNativeCellWorld::outline_match);

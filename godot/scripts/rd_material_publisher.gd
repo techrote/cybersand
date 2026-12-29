@@ -35,6 +35,7 @@ void main() {
 class Picture extends Texture2DRD:
 	var held := RID()
 	var missed := PackedByteArray()
+	var retained := PackedByteArray()
 	func _notification(what: int) -> void:
 		if what != NOTIFICATION_PREDELETE or not held.is_valid(): return
 		texture_rd_rid = RID()
@@ -94,7 +95,9 @@ func _setup(now: Image, before: Image) -> bool:
 	if not _pixels.is_valid() or not _addresses.is_valid(): return false
 	current = _plane(now)
 	previous = _plane(before) if before != null else current
-	return _pipeline.is_valid() and current != null and previous != null
+	if not _pipeline.is_valid() or current == null or previous == null: return false
+	_prepare_spans(now,before,count*TILE*TILE*(4 if _format == Image.FORMAT_RGBA8 else 2))
+	return true
 
 
 func _kind(size: Vector2i, format: int, usage: int) -> RDTextureFormat:
@@ -119,9 +122,129 @@ func _plane(image: Image) -> Picture:
 	return plane
 
 
+# One address and eight data words per record. The data words hold either
+# eight RGBA8 cells or sixteen RG8 cells. Source pixels are already in final
+# publication order. Even intersecting patches write each destination once.
+const SPANS := """#version 450
+layout(local_size_x = 64) in;
+layout(set = 0, binding = 0, std430) readonly buffer Staging { uint count; uint words[]; };
+layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
+layout(push_constant, std430) uniform Run { uint width; uint wide; uint keep_alpha; uint pad; } run;
+void main() {
+	uint lane = gl_GlobalInvocationID.x;
+	uint i = lane / 8u;
+	if (i >= count) return;
+	uint k = lane & 7u;
+	uint index = words[9u*i] + k*(run.wide != 0u ? 1u : 2u);
+	uint word = words[9u*i + 1u + k];
+	ivec2 at = ivec2(index % run.width, index / run.width);
+	vec4 cell = unpackUnorm4x8(word);
+	if (run.wide != 0u) {
+		if (run.keep_alpha == 0u) cell.a = 1.0;
+		imageStore(picture,at,cell);
+	} else {
+		imageStore(picture,at,vec4(cell.rg,0.0,1.0));
+		imageStore(picture,at + ivec2(1,0),vec4(cell.ba,0.0,1.0));
+	}
+}
+"""
+
+const SPAN_CAPACITY := 4*1024*1024
+var _span_shader := RID()
+var _span_pipeline := RID()
+var _span_capacity := 0
+var _retaining := false
+var _missed_rectangles := PackedInt32Array()
+
+
+static func span_support() -> bool:
+	return ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_has_method(&"CyberNativeCellWorld",&"material_span_pack")
+
+
+func _prepare_spans(now: Image, before: Image, buffer_bytes: int) -> void:
+	if not span_support(): return
+	var device := RenderingServer.get_rendering_device()
+	var source := RDShaderSource.new()
+	source.language = RenderingDevice.SHADER_LANGUAGE_GLSL
+	source.source_compute = SPANS
+	var spirv := device.shader_compile_spirv_from_source(source)
+	if not spirv.compile_error_compute.is_empty(): return
+	_span_shader = device.shader_create_from_spirv(spirv)
+	if not _span_shader.is_valid(): return
+	_span_pipeline = device.compute_pipeline_create(_span_shader)
+	if not _span_pipeline.is_valid(): return
+	_span_capacity = mini(buffer_bytes,SPAN_CAPACITY)
+	# Small Worlds already retain immutable CPU bytes. For the large private
+	# image path, taking another long-lived reference would force a full copy
+	# on mutation. Use the last two patch lists alone there.
+	_retaining = before != null and _size.x*_size.y < 1048576
+	if _retaining:
+		current.retained = now.get_data()
+		previous.retained = before.get_data()
+	# A restored pair may have started at two unrelated contents.
+	if before != null and not is_same(now,before):
+		_missed_rectangles = PackedInt32Array([0,0,_size.x,_size.y,0,0])
+
+
+func _send_spans(target: Picture, packet: PackedByteArray, count: int) -> bool:
+	var device := RenderingServer.get_rendering_device()
+	if device.buffer_update(_pixels,0,packet.size(),packet) != OK: return false
+	var pixels := RDUniform.new()
+	pixels.binding = 0
+	pixels.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER
+	pixels.add_id(_pixels)
+	var plane := RDUniform.new()
+	plane.binding = 1
+	plane.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
+	plane.add_id(target.held)
+	var bindings: Array[RDUniform] = [pixels,plane]
+	var bound := UniformSetCacheRD.get_cache(_span_shader,0,bindings)
+	if not bound.is_valid(): return false
+	var push := PackedInt32Array([_size.x,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining),0]).to_byte_array()
+	var list := device.compute_list_begin()
+	device.compute_list_bind_compute_pipeline(list,_span_pipeline)
+	device.compute_list_bind_uniform_set(list,bound,0)
+	device.compute_list_set_push_constant(list,push,push.size())
+	device.compute_list_dispatch(list,(count+7)/8,1,1)
+	device.compute_list_end()
+	return true
+
+
+func publish(image: Image, rectangles: PackedInt32Array) -> bool:
+	if image == null or image.get_size() != _size or image.get_format() != _format or image.has_mipmaps(): return false
+	if rectangles.size()%6 != 0: return false
+	if not _span_pipeline.is_valid(): return _publish_tiles(image,rectangles)
+	var started := Time.get_ticks_usec()
+	var due := rectangles
+	if not _missed_rectangles.is_empty():
+		due = rectangles.duplicate()
+		due.append_array(_missed_rectangles)
+	var target := previous
+	var data := image.get_data()
+	var packet: PackedByteArray = ClassDB.class_call_static(&"CyberNativeCellWorld",&"material_span_pack",
+		data,target.retained,due,_size.x,4 if _format == Image.FORMAT_RGBA8 else 2)
+	if packet.is_empty() or packet.size() > _span_capacity:
+		# Dense updates may exceed one buffer. The existing batched tile
+		# path installs the same union before any history is advanced.
+		if not _publish_tiles(image,due): return false
+		last_update.tile_assembly_usec = Time.get_ticks_usec()-started-int(last_update.backend_submit_usec)
+	else:
+		var count := packet.decode_u32(0)
+		if 4 + count*36 != packet.size(): return false
+		var submitting := Time.get_ticks_usec()
+		if count and not _send_spans(target,packet,count): return false
+		previous = current
+		current = target
+		last_update = {"mode":"spans","span_count":count,"submitted_bytes":packet.size() if count else 0,
+			"staged_bytes":packet.size(),"tile_assembly_usec":submitting-started,"backend_submit_usec":Time.get_ticks_usec()-submitting}
+	if _retaining: current.retained = data
+	if current != previous: _missed_rectangles = rectangles.duplicate()
+	return true
+
+
 # `rectangles` are Main's render patches, six numbers each: x, y, width, height first. The
 # older picture takes everything it has missed and becomes the current one.
-func publish(image: Image, rectangles: PackedInt32Array) -> bool:
+func _publish_tiles(image: Image, rectangles: PackedInt32Array) -> bool:
 	if image == null or image.get_size() != _size or image.get_format() != _format or image.has_mipmaps(): return false
 	var started := Time.get_ticks_usec()
 	for at: int in range(0,rectangles.size(),6):
@@ -210,5 +333,5 @@ func _notification(what: int) -> void:
 	if what != NOTIFICATION_PREDELETE: return
 	var device := RenderingServer.get_rendering_device()
 	if device == null: return
-	for rid: RID in [_pixels,_addresses,_shader]: # The pipeline goes with its shader.
+	for rid: RID in [_pixels,_addresses,_shader,_span_shader]: # The pipeline goes with its shader.
 		if rid.is_valid(): device.free_rid(rid)

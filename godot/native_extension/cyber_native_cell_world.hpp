@@ -108,6 +108,9 @@ public:
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
+    [[nodiscard]] static PackedByteArray material_span_pack(
+        const PackedByteArray& pixels, const PackedByteArray& retained,
+        const PackedInt32Array& rectangles, std::int32_t width, std::int32_t channels);
     [[nodiscard]] static Array body_configuration(const RID& body, Object* node);
     [[nodiscard]] static Dictionary terrain_changes(const Array& chunks, const Array& standing, int maximum);
     [[nodiscard]] static Dictionary roster_read(const Array& members, const RID& space, const Dictionary& known, std::int64_t maximum_shapes);

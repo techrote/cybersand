@@ -9457,7 +9457,11 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	_material_publication_fallback = ""
 	_material_full_ring = null
 	_material_rd_publisher = null
-	if OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" and current.get_width()*current.get_height() >= 1048576 \
+	# The batched tile path remains for large Worlds. A smaller lit Workbench
+	# may use the native exact span encoder and its existing two byte histories.
+	var compact_spans := shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
+		and not _legacy_render_cadence() and RdMaterialPublisher.span_support()
+	if OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" and (current.get_width()*current.get_height() >= 1048576 or compact_spans) \
 			and not _exact_material_upload.enabled and not _palette_domain_owner_supported() and not _emission_certificate_owner_supported() \
 			and not _vapour_certificate_owner_supported() and RdMaterialPublisher.supported():
 		_material_rd_publisher = RdMaterialPublisher.create_pair(current,previous)
@@ -9571,7 +9575,7 @@ func _bind_material_texture_consumers() -> void:
 func material_publication_status() -> Dictionary:
 	var result: Dictionary = _material_publication_last.duplicate()
 	result["requested_mode"] = _material_publication_mode
-	result["backend"] = "tiles" if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
+	result["backend"] = "spans" if _material_rd_publisher != null and _material_rd_publisher._span_pipeline.is_valid() else "tiles" if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
 	result["full_image_slots_requested"] = OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS")
 	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if _material_blit_publisher != null else 2)
 	result["fallback_reason"] = _material_publication_fallback

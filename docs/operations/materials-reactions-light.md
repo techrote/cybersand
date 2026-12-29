@@ -63,6 +63,12 @@ still uses its material traits. These skips leave the directional shadow
 rays and soft-light samples unchanged. The Vulkan publisher sends packed tile batches to the current World
 history or the single wearing Strata surface, including two-byte planes.
 The other World history remembers missed tiles for its next turn.
+On the Busy Worlds branch, compatible Vulkan images can instead receive
+32-byte spans. Each history accounts for the writes it missed. The small
+World path compares against that target's retained bytes. Larger images
+avoid retaining a CPU image copy. The authoritative, resolved patch order
+is unchanged. Unsupported sizes, formats and packet limits fall back to
+the full or tile path. The cutover is internal and keeps all presets.
 See [Tower XL and Last City measurements](destruction-at-scale.md).
 
 ## Backdrops
