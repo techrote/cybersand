@@ -155,6 +155,15 @@ pointer assignment overload while retaining the 3.4.30 requirement.
 The earlier package and timing records above describe the measured
 build before this parser change. No solver or rendering inputs changed.
 
+The [replacement build](https://github.com/techrote/cybersand/actions/runs/52628175238)
+at `4a45d2381a54532edbcf67304cd76afaf795ad81` produced Windows
+`4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`
+and Linux
+`132a5d154c14fccf8d9a7a8dab6a7d6d2bb860680dfa7262e37aacc854de7201`.
+On 29 December, running `bash tools/check_linux_runtime_floor.sh` under
+WSL against that staged Linux library and the pinned Rapier library
+passed with GLIBC 2.34, GLIBCXX 3.4.30 and CXXABI 1.3.9.
+
 ## Busy Worlds · How do I compare the builds?
 
 Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
