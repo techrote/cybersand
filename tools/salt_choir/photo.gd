@@ -2,6 +2,8 @@ extends SceneTree
 # Opens one district the way Maps does and carries out JOB in lit Vulkan: photographs, blasts, brush strokes, turns.
 # JOB = {"map":id,"breakable":bool,"w":px,"h":px,"acts":[{"shot":name,"view":[x,y,w,h]},{"blast":[x,y],"r":n},
 #        {"turns":n},{"dab":[x,y],"r":n,"m":material id},{"count":[x,y,w,h],"m":material id,"name":text},
+#        {"watch":[{"name":text,"area":[x,y,w,h],"m":material id,"min":n,"lit":bool,"below":bool},...]},   first turn each comes true
+#        {"dump":name},                   the live Play plane as OUT/name.u16, for tools/matterworks/follow.py
 #        {"save":name},{"digest":name},{"live":true}],"start":name of a saved start to open instead}
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
@@ -51,6 +53,24 @@ func cells_of(area: Array, m: int) -> int:
 		var c := image.get_pixel(x,y)
 		if c.r8+(c.b8 << 8) == m: n += 1
 	return n
+# Read every watched thing off the picture the Workbench is showing. "lit" counts only cells with a live state, "below" waits for fewer.
+var watched: Array = []
+var watch_from := 0
+func look(now: int) -> void:
+	if watched.is_empty(): return
+	var image: Image = host.world_shader.get_shader_parameter("current_world_texture").get_image()
+	image.convert(Image.FORMAT_RGBA8)
+	var data := image.get_data()
+	var wide := image.get_width()
+	for w: Dictionary in watched.duplicate():
+		var a: Array = w.area
+		var n := 0
+		for y: int in range(a[1],a[1]+a[3]): for x: int in range(a[0],a[0]+a[2]):
+			var i := (y*wide+x)*4
+			if data[i]+(data[i+2] << 8) == int(w.m) and (not w.get("lit",false) or data[i+1] > 0): n += 1
+		if (n < int(w.min)) if w.get("below",false) else (n >= int(w.min)):
+			print("SALT stage ",w.name," at turn ",now-watch_from," (",n,")")
+			watched.erase(w)
 func digest_of(kept: Dictionary) -> String:
 	if kept.has("error"): return "ERROR "+str(kept.error)
 	return (kept.baseline.cells.hex_encode().sha256_text() if kept.baseline.cells.size() < 100 else PackedByteArray(kept.baseline.cells).compress(FileAccess.COMPRESSION_DEFLATE).hex_encode().sha256_text()).left(16)+" "+JSON.stringify(kept.document,"",true).sha256_text().left(16)
@@ -127,8 +147,10 @@ func run() -> void:
 			await pause(false)
 			var from := ticks()
 			var began := Time.get_ticks_msec()
+			var next := from
 			while ticks()-from < int(act.turns) and not host.simulation_worker.has_failed() and Time.get_ticks_msec()-began < 60000:
 				if host.workbench_mechanical_active() and not str(host.workbench_mechanics.fault).is_empty(): print("SALT FAULT ",host.workbench_mechanics.fault); break
+				if not watched.is_empty() and ticks() >= next: next = ticks()+20; look(ticks())
 				await process_frame
 			var note := ""
 			if host.workbench_mechanical_active(): note = " gave %d loose %d" % [host.workbench_mechanics.gave,host.workbench_mechanics.material._frame.get("shards",[]).filter(func(q: Dictionary) -> bool: return q.get("has_body",false)).size()]
@@ -146,6 +168,15 @@ func run() -> void:
 			for i: int in kept.baseline.cells.size(): if kept.baseline.cells[i] != row.baseline.cells[i]: other += 1
 			print("SALT bytes of Play that differ from the map ",other)
 			print("SALT same Play cells as the map ",kept.baseline.cells == row.baseline.cells," lamps ",kept.document.presentation.lights.size()," of ",row.lights.size()," layers ",kept.document.planes.map(func(p: Dictionary) -> int: return p.get("rectangles",[]).size()))
+		elif act.has("watch"): watched = act.watch.duplicate(true); watch_from = ticks()
+		elif act.has("dump"):                  # what the Workbench holds now, one 16-bit material for each cell
+			var picture: Image = host.world_shader.get_shader_parameter("current_world_texture").get_image()
+			picture.convert(Image.FORMAT_RGBA8)
+			var from_ := picture.get_data()
+			var plane := PackedByteArray(); plane.resize(from_.size()/2)
+			for i: int in from_.size()/4: plane[i*2] = from_[i*4]; plane[i*2+1] = from_[i*4+2]
+			FileAccess.open(out.path_join(str(act.dump)+".u16"),FileAccess.WRITE).store_buffer(plane)
+		elif act.has("missed"): print("SALT never reached ",watched.map(func(w: Dictionary) -> String: return str(w.name)))
 		elif act.has("live"): print("SALT live ",live())
 		elif act.has("count"):
 			print("SALT count ",act.get("name","")," ",cells_of(act.count,int(act.m)))
