@@ -655,9 +655,31 @@ void terrain_claim_and_row_order() {
         {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
     CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
     const auto restored=c.snapshot(false).terrain_chunks;
-    CHECK(c.metrics().terrain_tiles_checked-before==2);
+    CHECK(c.metrics().terrain_tiles_checked-before==3); // Install, verify live claims, remove.
     CHECK(restored[64].rectangles==initial_cover && restored[64].identity.digest==digest);
     CHECK(restored[71].identity.revision==other);
+
+    // A payload can change without any hardness or coordinate change.
+    // Revoke only its exclusion, then accept a new claim at the same site.
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    const auto revision=world.hard_surface_revision();
+    world.set_temperature(64,449,350);
+    CHECK(world.hard_surface_revision()==revision);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{0,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Stale);
+    const std::array renewed{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    world.set_temperature(127,449,351);
+    world.set_temperature(127,449,200);
+    CHECK(c.inspect_world(127,449)==renewed[1].payload);
+    CHECK(c.set_protected_motion_claims(renewed).outcome==Outcome::Stale);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,63,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    CHECK(c.snapshot(false).terrain_chunks[64].identity.digest==digest);
 }
 
 int main() {

@@ -606,6 +606,44 @@ void disjoint_shapes_can_share_a_raster_cell() {
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 2);
 }
 
+// Single-worker chunk geometry can leave a short final activity block.
+// An offset strain block may also include cells from four different chunks.
+void partial_chunk_strain_and_still_mask() {
+    WorldConfig config;
+    config.backend=SimulationBackend::SerialInPlace;config.worker_threads=1;
+    config.chunk_size=30;config.activity_block_size=16;
+    World world(config);
+    const RectI64 region{1,1,64,64};
+    world.reserve_region(region);world.set_simulation_region(region);
+    world.configure_transient_obstacles(region,true);
+    world.set(30,26,Material::RedBrick);world.set(26,30,Material::Sand);
+    world.set(30,30,Material::Acid);
+    std::array<Material,64> cells{};
+    const auto verify=[&](float extra) {
+        const auto weight=world.strain_block(25,25,cells);
+        float loose=0;
+        for (int j=0;j<8;++j) for (int i=0;i<8;++i) {
+            const auto expected=world.stored_material(25+i,25+j);
+            CHECK(cells[static_cast<std::size_t>(j*8+i)]==expected);
+            loose+=kStrain.loose[static_cast<std::uint16_t>(expected)];
+        }
+        CHECK(weight==loose+extra);
+    };
+    verify(0.F); // Top-left chunk is still empty.
+    world.set(26,26,Material::SteelPlate);
+    const std::array mask{World::TransientCompositionCell{29,29,2}};
+    const std::array<std::uint8_t,1> still{1};
+    for (int pass=0;pass<2;++pass) {
+        const auto receipt=world.compose_transient_obstacles({},mask,2,true,still);
+        CHECK(world.transient_composition_current(receipt));
+        CHECK(world.transient_obstacle_at(29,29)==2);
+        verify(1.F);
+    }
+    CHECK(world.transient_composition_current(world.compose_transient_obstacles({},{},2,true)));
+    CHECK(!world.transient_obstacle_at(29,29));
+    verify(0.F);
+}
+
 // Two disjoint pieces share a carrier at the edge of a 64-bit mask word.
 // Moving the earlier owner away must expose the other, with unrelated words
 // untouched. Returning must restore the original owner in slot order.
@@ -5755,6 +5793,7 @@ int main() {
     pose_refusal_keeps_pose_and_mask_coherent();
     disjoint_shapes_can_share_a_raster_cell();
     sparse_mask_keeps_overlapping_owners();
+    partial_chunk_strain_and_still_mask();
     one_mutation_discovers_every_disconnected_component();
     burning_world_capture_continues_while_sleeping_and_moving();
     blocked_product_lifetime_and_draining_inventory();

@@ -3159,7 +3159,10 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     };
     // Both lists come from the one coordinator that sorted and separated them,
     // so the pass that writes them can also be the pass that checks them.
-    if (ordered_by_owner && !settled_discovery_ && state.body_ids.size()==static_cast<std::size_t>(state.region.width)*static_cast<std::size_t>(state.region.height)) {
+    // The fast sweep uses one global lattice of complete activity blocks.
+    // A single-worker World can instead end each chunk with a partial block.
+    if (ordered_by_owner && !settled_discovery_ && config_.chunk_size % config_.activity_block_size == 0 &&
+        state.body_ids.size()==static_cast<std::size_t>(state.region.width)*static_cast<std::size_t>(state.region.height)) {
         if (!compose_ordered(immutable_gcr, mutable_shards, first_shard_body_id, still)) return receipt;
         state.composition_live = true;
         receipt.revision = ++state.composition_revision;
@@ -3225,6 +3228,7 @@ bool World::run_owner_tasks(std::size_t count, void* context, void (*task)(void*
 bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
                          std::span<const TransientCompositionCell> mutable_shards,
                          std::uint16_t first_shard_body_id, std::span<const std::uint8_t> still) {
+    if (config_.chunk_size % config_.activity_block_size != 0) return false;
     const auto at_rest = [still, first_shard_body_id](std::uint16_t id) {
         return id >= first_shard_body_id && static_cast<std::size_t>(id - first_shard_body_id) < still.size() &&
             still[static_cast<std::size_t>(id - first_shard_body_id)] != 0U;
@@ -3477,10 +3481,17 @@ float World::strain_block(std::int64_t x, std::int64_t y, std::array<Material, 6
     const bool masked = !masks.occupied_indices.empty() && x >= masks.region.x && y >= masks.region.y &&
         x + 8 <= masks.region.x + masks.region.width && y + 8 <= masks.region.y + masks.region.height;
     float loose = 0.F;
-    // Blocks lie on the chunk grid, so one chunk holds all of it.
+    // Strain uses the attachment origin. An offset region or a custom chunk
+    // size can place this block over up to four independent storage chunks.
     const auto first = address(x, y);
     const auto* chunk = find_chunk(first.chunk);
-    if (chunk == nullptr || chunk->non_empty_cell_count == 0U) cells.fill(Material::Empty);
+    if (first.local_x + 8 > config_.chunk_size || first.local_y + 8 > config_.chunk_size) {
+        for (std::int64_t j = 0; j < 8; ++j) for (std::int64_t i = 0; i < 8; ++i) {
+            const auto m = stored_material(x + i, y + j);
+            cells[static_cast<std::size_t>(j * 8 + i)] = m;
+            loose += object_shard::kStrain.loose[static_cast<std::uint16_t>(m)];
+        }
+    } else if (chunk == nullptr || chunk->non_empty_cell_count == 0U) cells.fill(Material::Empty);
     else for (std::size_t j = 0; j < 8; ++j) {
         const auto* row = chunk->cells.data() + first.index + j * static_cast<std::size_t>(config_.chunk_size);
         for (std::size_t i = 0; i < 8; ++i) {

@@ -154,7 +154,9 @@ func on_picture() -> void:
 		relief.shadow_total if "shadow_total" in relief else lamp_rows*fixture_frames,layer.upload_bytes if "upload_bytes" in layer else -1,
 		relief.shadow_mask if "shadow_mask" in relief else -1,rear,
 		layer.caster_draws if "caster_draws" in layer else -1,
-		layer._publication,serial,host.latest_snapshot.tick_index])
+		layer._publication,serial,host.latest_snapshot.tick_index,host.latest_snapshot.render_tick_index,
+		host.latest_snapshot.world_revision,host.latest_snapshot.simulation_world_revision,
+		host.latest_snapshot.render_snapshot_serial])
 
 func snap() -> void:
 	await RenderingServer.frame_post_draw
@@ -269,8 +271,13 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 	var last := -1
 	var repeated := 0
 	var texture_changes := 0
+	var material_current := 0
+	var material_lag := PackedInt32Array()
 	var prior_serial: int = f[0][11]
 	for row: Array in f:
+		if row[11] == row[16]:
+			if row[14] == row[15]: material_current += 1
+			material_lag.append(0 if row[14] == row[15] else maxi(0,row[12]-row[13]))
 		if row[11] != prior_serial: texture_changes += 1
 		prior_serial = row[11]
 		var shown: int = row[10]
@@ -280,6 +287,7 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 		last = shown
 		if completion.has(shown): latency.append((row[1]-completion[shown])/1000.0)
 	latency.sort()
+	material_lag.sort()
 	var intervals := PackedFloat64Array()
 	for i: int in range(1,f.size()): intervals.append((f[i][1]-f[i-1][1])/1000.0)
 	intervals.sort()
@@ -298,6 +306,8 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 		"p95":intervals[ceili(intervals.size()*0.95)-1],"p99":intervals[ceili(intervals.size()*0.99)-1],
 		"worst_second_tps":worst if is_finite(worst) else null,
 		"slowest_30_from":where if slow else null,"slowest_30_ms":slow/30000.0 if slow else null,
+		"world_current":material_current,"world_observed":material_lag.size(),
+		"world_lag_p95":material_lag[ceili(material_lag.size()*0.95)-1] if material_lag.size() else null,
 		"world_serial_changes":texture_changes,"fresh_draws":latency.size(),"repeat_draws":repeated,"turns":t.size(),
 		"completion_to_draw_p95":latency[ceili(latency.size()*0.95)-1] if latency.size() else null,
 		"max_frame":intervals[-1],

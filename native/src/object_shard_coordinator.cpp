@@ -2710,8 +2710,13 @@ void Coordinator::rebuild_terrain(bool bites_may_wait) {
     const auto source_revision=world_->hard_surface_revision();
     const auto now=world_->completed_tick_index();
     bool waiting=false;
+    // Neither revision sees all changes of custody. Even a temperature
+    // edit can invalidate a stationary exclusion, and a fresh witness can
+    // restore it at the same address. Revisit just the affected tiles below.
     if (terrain_source_revision_==source_revision && !terrain_waits_ &&
-        terrain_claim_geometry_revision_==protected_claim_geometry_revision_) return;
+        terrain_claim_geometry_revision_==protected_claim_geometry_revision_ &&
+        std::none_of(protected_motion_claims_.begin(),protected_motion_claims_.end(),
+            [](const auto& claim) {return claim.relocatable;})) return;
     const auto start=now_ns(); const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
     const bool may_defer=attached_ && bites_may_wait && geometry_pace_!=0 &&
