@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet("Original","Busy","Before","After","Both")] [string]$Side = "Both",
-    [ValidateSet("spillway","flood","wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","district","shelter","scale","all")] [string]$Case = "scale",
+    [ValidateSet("workbench","history","spillway","flood","wide","acid","dense","dry","water","shutter","theatre","extreme","bay","span","district","shelter","scale","all")] [string]$Case = "scale",
     [ValidateSet("performance","balanced","high")] [string]$Quality = "balanced",
     [ValidateSet(0,1,2,4,6)] [int]$Workers = 0,
     [switch]$Reverse, [switch]$Play, [switch]$Pictures, [switch]$Ledger, [switch]$CompactSpans, [switch]$AgainstBusy
@@ -13,7 +13,16 @@ $Quality = $Quality.ToLowerInvariant()
 $binding = Get-Content -LiteralPath binding.json -Raw | ConvertFrom-Json
 $engine = "$PSScriptRoot\Engine\Godot_v4.7-stable_win64"
 Get-ChildItem Env:CYBERSAND_* | ForEach-Object { Remove-Item -LiteralPath ("Env:\" + $_.Name) }
-$env:CYBERSAND_MATERIAL_PUBLICATION = "blit"
+# The portable comparison retains its measured transport. The two direct
+# checks must let the player choose the backend without an override.
+$direct = $Case -in "workbench","history"
+if ($direct) {
+    if ($Side -ne "After" -or $Play -or $Pictures -or $Ledger -or $CompactSpans -or $Workers) {
+        throw "Use -Side After with default settings for Workbench or Vulkan history"
+    }
+} else {
+    $env:CYBERSAND_MATERIAL_PUBLICATION = "blit"
+}
 $env:PHOTOS = [int]$Pictures.IsPresent
 $env:LEDGER = [int]$Ledger.IsPresent
 $env:CASCADE_WORKERS = "$Workers"
@@ -93,6 +102,15 @@ foreach ($name in $cases) {
         $env:LOCALAPPDATA = (New-Item -ItemType Directory -Force "$profile\Local").FullName
         $env:TEMP = (New-Item -ItemType Directory -Force "$profile\Temp").FullName
         $env:TMP = $env:TEMP
+        if ($name -eq "workbench") {
+            & "$engine.exe" --path $project @video --log-file "$profile\workbench.log" -- --workbench --preserve-window-geometry --lighting --rapier-production-owned
+            return
+        }
+        if ($name -eq "history") {
+            $ErrorActionPreference = "Continue"
+            & "$($engine)_console.exe" --path $project @video --audio-driver Dummy --log-file "$profile\history.log" --script res://tests/verify_sparse_material_history.gd -- @game
+            exit $LASTEXITCODE
+        }
         if ($Play) {
             if ($Side -eq "Both" -or $name -notin "acid","shutter","theatre","extreme","shelter") { throw "Choose one side and a playable map" }
             # The desktop launcher recognizes a map shortcut only as its first argument.

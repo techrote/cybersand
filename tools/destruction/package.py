@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "d27811353e2aeb5f4c91e14baecaa2c5e9ce5152"
+BASE = "2e2cc89f35371a486583f8d1937e369a65b2b763"
 BUSY = "98c070a980d5950445de7af10e5ea04156b5b797"
 ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
 ENGINE = "Godot_v4.7-stable_win64"
@@ -115,6 +115,8 @@ def main():
     launch("Reverse order", "-Side Both -Case scale -Reverse")
     launch("Busy vs candidate", "-Side Both -Case scale -AgainstBusy")
     launch("Busy reverse", "-Side Both -Case scale -AgainstBusy -Reverse")
+    launch("Open Workbench", "-Side After -Case workbench")
+    launch("Verify Vulkan history", "-Side After -Case history")
     launch("Flood", "-Side Both -Case flood")
     launch("Photograph both", "-Side Both -Case scale -Pictures")
     launch("Trace both", "-Side Both -Case scale -Ledger")

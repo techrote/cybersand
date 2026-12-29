@@ -9360,7 +9360,7 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 func update_render_texture() -> void:
 	if (_palette_domain_owner_supported() or _emission_certificate_owner_supported()) and texture is ImageTexture:
 		var domain_started := Time.get_ticks_usec()
-		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate):
+		if _palette_domain_certificate.publish(texture as ImageTexture, image, _vapour_source_certificate, _blank_palette_opening()):
 			var exact_reused: bool = _palette_domain_certificate.last_exact_upload_reused
 			_material_publication_last = {"mode":"full", "submitted_bytes":0 if exact_reused else image.get_width()*image.get_height()*render_channels,
 				"authoritative_bytes":image.get_width()*image.get_height()*render_channels,"exact_upload_reused":exact_reused,
@@ -9439,6 +9439,7 @@ func update_render_texture() -> void:
 	# a payload of its own to vouch for.
 	var certified: bool = _vapour_certificate_owner_supported()
 	var vapour_payload: Image = image.duplicate() if certified or not RenderingServer.is_on_render_thread() else image
+	if render_channels == 4: _palette_domain_certificate.retire_opening(texture)
 	var vapour_token: int = _vapour_source_certificate.begin_publication(texture, image, vapour_payload,
 		certified)
 	(texture as ImageTexture).update(vapour_payload)
@@ -9476,15 +9477,17 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	# The small Workbench path sends more bytes with the regular uploader,
 	# but its normal frame tails were lower in both orders. Retain direct
 	# CPU patching there. The optional comparison uses identical pixels.
-	var compact_spans := OS.get_cmdline_user_args().has("--compact-spans") \
-		and shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
+	var rgba_spans := shared_workbench != null and current.get_format() == Image.FORMAT_RGBA8 \
 		and not _legacy_render_cadence() and RdMaterialPublisher.span_support()
+	var compact_spans := OS.get_cmdline_user_args().has("--compact-spans") and rgba_spans
 	# Unconfigured launches historically default to full for the R8/RG8
 	# vapour proof. RGBA8 cannot use that proof. Keep explicit controls,
 	# diagnostics and every supported certificate on their existing route.
 	var large := current.get_width()*current.get_height() >= 1048576
 	var automatic := _material_publication_default and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
-	var automatic_spans := compact_spans and automatic and not _workbench_submission_requested
+	var large_vulkan_spans := large and rgba_spans and RenderingServer.get_current_rendering_driver_name() == "vulkan" \
+		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS").is_empty()
+	var automatic_spans := (compact_spans or large_vulkan_spans) and automatic and not _workbench_submission_requested
 	var selected := _material_publication_mode != "full" or (automatic and large) or automatic_spans
 	if selected and (large or compact_spans) and OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" \
 			and not _exact_material_upload.enabled and not _palette_domain_owner_supported() and not _emission_certificate_owner_supported() \
@@ -9526,8 +9529,9 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		if _palette_domain_owner_supported() or _emission_certificate_owner_supported():
 			if _palette_static_region_requested:
 				_palette_domain_certificate.set_region_capture(PaletteStaticRegionCache.capture_for_extent(current.get_size()), true)
-			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate)
-			previous_texture = _palette_domain_certificate.create_texture(previous)
+			var opening := _blank_palette_opening()
+			texture = _palette_domain_certificate.create_texture(current, _vapour_source_certificate, opening)
+			previous_texture = _palette_domain_certificate.create_texture(previous, null, opening)
 			if texture != null and previous_texture != null:
 				domain_pair_created = true
 				_vapour_source_certificate.register_created(texture as ImageTexture)
@@ -9660,6 +9664,12 @@ func _strata_borrows_play_palette() -> bool:
 	if not is_instance_valid(shared_workbench): return false
 	var controller: Variant = shared_workbench.get("strata")
 	return is_instance_valid(controller) and controller.borrows_play_palette()
+
+
+func _blank_palette_opening() -> bool:
+	# Keep the initial ANGLE compilation on the existing Empty-only path.
+	# The first subsequent publication restores the full palette before upload.
+	return _initial_workbench_presentation_pending and _palette_domain_owner_supported()
 
 
 func _palette_domain_owner_supported() -> bool:

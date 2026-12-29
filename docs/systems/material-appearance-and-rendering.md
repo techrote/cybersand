@@ -3,12 +3,26 @@ title: Material appearance and rendering
 document-kind: contract
 canonical-for: [material-visual-projection, palette-program-appearance, render-upload-cost]
 status: Current
-scope: Native RG8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
-last-reviewed: 2026-12-10
+scope: Native RG8 and RGBA8 presentation, palette/program LUTs, shader flair, temporal smoothing, glow, and current GPU upload limitation
+last-reviewed: 2026-12-29
 related-documents: [material-visual-pattern-library.md, ../reference/material-effects-register.md, themed-construction-materials.md, materials-and-rule-kernels.md, ../architecture/rendering-and-gameplay-bridges.md, ../architecture/item-authored-material-programs.md]
 ---
 
 # Material appearance and rendering
+
+## Which material publisher does Workbench select?
+
+On Vulkan, an unconfigured RGBA8 Workbench at or above 1,048,576 cells
+uses [span uploads](../../godot/scripts/rd_material_publisher.gd) when
+the native packer, device and private image history are available. A
+large patch can exceed the 4 MiB packet budget. The publisher then
+installs whole tiles, including any changes still owed to the recycled
+slot. The following small edit may also need tiles. Main rotates the
+two images only after a successful publication. Compact Worlds keep the
+regular path unless the operator explicitly requests compact spans.
+Full-image diagnostics, other source formats and unsupported devices
+keep their own selection rules. The [Vulkan readback](../../godot/tests/verify_sparse_material_history.gd)
+compares both entire images at each step, including transparent pixels.
 
 ## Building envelopes in Material District, 27 December 2026
 
@@ -232,6 +246,15 @@ families proved absent from both histories may have their unreachable finish
 bodies replaced. The canonical shader digest seals the dispatch proof. All
 other source expressions, arbitrary live appearance/LUT arms, precision stages,
 effects and current/previous selection remain unchanged.
+
+For the opening ANGLE Workbench only, [the certificate](../../godot/scripts/palette_material_domain_certificate.gd)
+also accepts two complete RGBA8 uploads when **every byte** in each is
+zero. The bound is 4,194,304 pixels or 16 MiB per plane. An alpha of zero
+alone proves nothing about either byte of the material ID. This path
+cannot supply a regional proof. A nonzero opening image, missing evidence
+or a later upload restores the full shader before a new image can be drawn.
+This can move compilation of the general program to the first edit on
+ANGLE. See [the launch checks](../operations/destruction-at-scale.md).
 
 Mask31 excludes all five optional finish families; mask7 excludes building,
 exotic and living finishes while retaining laboratory and megaflora. Any other

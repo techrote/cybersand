@@ -10,13 +10,16 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
-## Busy Worlds · Windows draft
+## Busy Worlds · Windows candidate
 
 [Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083
-at d27811353e. The Windows evaluator retains that reference, the first
+at 2e2cc89f35. This adds observation checks to the measured d27811353e
+without changing that runtime. The Windows evaluator retains Pass II, the first
 draft, the #1082 merge and the current candidate. Main and DevRig results
 are separate and identify which build ran. Compact views keep ordinary
-uploads. Active Wave Flow columns can carry head through a full lower run.
+uploads. The default large RGBA8 Vulkan path has a direct two-image check.
+The blank ANGLE Workbench can prove both wide images empty at launch.
+Active Wave Flow columns can carry head through a full lower run.
 The existing rest tables test cold fixed surfaces against live neighbours.
 There is no new solver, quality setting, material rule, body limit, save
 field or authored seam.

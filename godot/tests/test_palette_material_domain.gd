@@ -114,6 +114,7 @@ func run() -> void:
 	expect(native_available, "current native domain helper required for lifecycle controls")
 	if native_available:
 		test_certificate()
+		test_wide_opening()
 		test_repeated_binding()
 		test_binding_transfer()
 		test_measured_policy_transitions()
@@ -172,6 +173,41 @@ func test_measured_policy_transitions() -> void:
 			and Selector.material_domain_identity(material.shader).is_empty(), "explicit0 retires measured7 immediately")
 		proof.retire()
 		drawable.free()
+
+
+func test_wide_opening() -> void:
+	var blank := Image.create_empty(4, 2, false, Image.FORMAT_RGBA8)
+	expect(not Certificate.valid_plane(blank), "ordinary wide publications stay outside the byte-ID proof")
+	var proof := Certificate.new()
+	var current := proof.create_texture(blank, null, true)
+	var previous := proof.create_texture(blank, null, true)
+	var material := ShaderMaterial.new()
+	material.shader = Selector.palette_for_driver(Palette, "opengl3_angle")
+	material.set_shader_parameter("current_world_texture", current)
+	material.set_shader_parameter("previous_world_texture", previous)
+	material.set_shader_parameter("world_size_px", Vector2(current.get_size()))
+	var drawable := TextureRect.new()
+	drawable.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	drawable.texture = current
+	drawable.material = material
+	expect(proof.pair_domain(current, previous) == mask([0]) and proof.pair_region(current, previous).is_empty(),
+		"the opening proof covers both whole planes only")
+	for target: ImageTexture in [previous, current]:
+		expect(proof.bind(material, drawable, current, previous, "opengl3_angle", "measured")
+			and proof.status().absent_families == 31, "owned blank pair admits measured ANGLE shader")
+		var edited := blank.duplicate() as Image
+		edited.set_pixel(3, 1, Color8(0, 0, 1, 0) if target == previous else Color8(81, 0, 0, 255))
+		expect(proof.publish(target, edited, null, true) and proof.pair_domain(current, previous).is_empty()
+			and Selector.material_domain_identity(material.shader).is_empty(), "either ID byte in either plane restores full shader")
+		expect(proof.publish(target, blank, null, true), "blank opening recheck")
+	current.set_block_signals(true)
+	expect(not proof.publish(current, blank) and proof.pair_domain(current, previous).is_empty(),
+		"post-opening fallback revokes before notification")
+	current.set_block_signals(false)
+	expect(proof.publish(current, blank, null, true), "fresh observation after refusal")
+	proof.retire_opening(previous)
+	expect(proof.pair_domain(current, previous).is_empty(), "direct fallback retires even without a changed signal")
+	drawable.free()
 
 
 func test_certificate() -> void:

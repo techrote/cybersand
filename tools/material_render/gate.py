@@ -6,12 +6,17 @@ from pathlib import Path
 import bench, lab_core
 out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True); HERE = Path(__file__).resolve().parent; root = lab_core.player()
 SUITES = {'test_workbench_lit_start': ['--lighting', '--require-vulkan'], 'test_workbench_hold_override': [], 'test_workbench_workspace_audit': ['--pilot-by-instance'], 'test_waterlab_owner_transition_007': [],
-          'test_light_fixtures_render': ['--desk', '--lighting', '--require-vulkan']}
+          'test_light_fixtures_render': ['--desk', '--lighting', '--require-vulkan'],
+          'verify_sparse_material_history': ['--desk', '--pilot-by-instance', '--lighting', '--picture=balanced']}
 def script(name, *args):
     t = time.time(); r = subprocess.run([sys.executable, str(HERE/name), str(out/name[:-3]), *args], capture_output=True, text=True, encoding='utf8', errors='replace', cwd=HERE)
     return name+' '+' '.join(args), r.returncode, time.time()-t, (r.stdout+r.stderr)[-5000:]
 def suite(name):
     t = time.time(); p = out/name; p.mkdir(exist_ok=True); env = dict(os.environ, CYBERSAND_MATERIAL_PUBLICATION='blit', CYBERSAND_PIXELBOATS_OUTPUT=str(p))
+    if name == 'verify_sparse_material_history':
+        # The large-map oracle must exercise the unconfigured player.
+        env.pop('CYBERSAND_MATERIAL_PUBLICATION', None)
+        env.pop('CYBERSAND_DIAG_FULL_IMAGE_SLOTS', None)
     for q in ('APPDATA', 'LOCALAPPDATA', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME'): (p/'profile').mkdir(exist_ok=True); env[q] = str(p/'profile')
     r = lab_core.play([lab_core.engine(), *bench.ARMS['forward'], '--audio-driver', 'Dummy', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', f'res://tests/{name}.gd', '--', *SUITES[name]], int(os.environ.get('BENCH_SECONDS', 200)), env=env); s = r.stdout+r.stderr
     (p/'console.log').write_text(s, encoding='utf8'); real = re.search(r'^Vulkan \d.*Forward\+.*$', s, re.M)

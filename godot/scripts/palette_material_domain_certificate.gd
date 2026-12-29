@@ -10,6 +10,9 @@ const CompanionScript = preload("res://scripts/vapour_source_certificate.gd")
 const ExactUpload = preload("res://scripts/exact_material_upload.gd")
 const MAX_PIXELS := 4194304
 const MAX_BYTES := 8388608
+# Only the ANGLE opening proof reads a full RGBA8 plane (at most 16 MiB).
+# It counts zero bytes in the queued payload without a second decoded buffer.
+const MAX_OPENING_BYTES := MAX_PIXELS * 4
 const MAX_TEXTURES := 2
 const MAX_REGION_EXTENT := Vector2i(1040, 528)
 const MAX_REGION_PIXELS := 549120
@@ -65,11 +68,13 @@ func publication_boundary_profile() -> Dictionary:
 	return _profile_last.duplicate(true)
 
 
-static func valid_plane(plane: Image) -> bool:
+static func valid_plane(plane: Image, opening: bool = false) -> bool:
 	if plane == null or plane.get_class() != "Image" or plane.get_script() != null \
-			or plane.is_empty() or plane.has_mipmaps() \
-			or plane.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]: return false
+			or plane.is_empty() or plane.has_mipmaps(): return false
 	var size := plane.get_size()
+	if opening and plane.get_format() == Image.FORMAT_RGBA8:
+		return size.x * size.y <= MAX_PIXELS and plane.get_data_size() <= MAX_OPENING_BYTES
+	if plane.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]: return false
 	if size.x <= 0 or size.y <= 0 or size.x > MAX_PIXELS or size.y > MAX_PIXELS: return false
 	var channels := 1 if plane.get_format() == Image.FORMAT_R8 else 2
 	return size.x * size.y <= MAX_PIXELS and size.x * size.y * channels <= MAX_BYTES
@@ -89,6 +94,20 @@ static func frame_callbacks_are_owned(owner: Object, connections: Array) -> bool
 	return true
 
 
+# The ordinary blank Workbench uses a wide ID (R + 256*B). The legacy
+# classifier cannot read this format. Only a completely zero payload proves
+# Empty on both bytes, including in cells with zero alpha. Inspect the very
+# same private Image passed to set_image/update, never a World or a preview.
+static func _opening_domain(plane: Image) -> PackedByteArray:
+	var bytes := plane.get_data()
+	if bytes.size() != plane.get_width() * plane.get_height() * 4 or bytes.count(0) != bytes.size():
+		return PackedByteArray()
+	var empty := PackedByteArray()
+	empty.resize(VariantSource.MASK_BYTES)
+	empty[0] = 1
+	return empty
+
+
 static func classify(plane: Image) -> PackedByteArray:
 	if not valid_plane(plane) or not ClassDB.class_exists("CyberNativeCellWorld") \
 			or not ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
@@ -97,6 +116,13 @@ static func classify(plane: Image) -> PackedByteArray:
 	var result: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
 		plane.get_data(), plane.get_size(), channels)
 	return result if result is PackedByteArray and result.size() == VariantSource.MASK_BYTES else PackedByteArray()
+
+
+# A direct ImageTexture fallback may bypass publish() after ownership
+# changes. Drop the entire opening pair even if notifications are blocked.
+func retire_opening(value: Texture2D) -> void:
+	if _known(value).get("format") == Image.FORMAT_RGBA8:
+		retire()
 
 
 func retire() -> void:
@@ -230,8 +256,8 @@ func _valid_record(value: Texture2D) -> Dictionary:
 	return record
 
 
-func create_texture(source: Image, companion: RefCounted = null) -> ImageTexture:
-	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not valid_plane(source) \
+func create_texture(source: Image, companion: RefCounted = null, opening: bool = false) -> ImageTexture:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not valid_plane(source, opening) \
 			or _records.size() >= MAX_TEXTURES or _active_id != 0 or _restoring: return null
 	var value := ImageTexture.new()
 	var id := value.get_instance_id()
@@ -241,11 +267,11 @@ func create_texture(source: Image, companion: RefCounted = null) -> ImageTexture
 		"region":Rect2i(), "region_bytes":PackedByteArray(), "region_domain":PackedByteArray(),
 		"bytes":PackedByteArray(), "content_revision":0}
 	value.changed.connect(callback)
-	return value if _publish(value, source, true, companion) else null
+	return value if _publish(value, source, true, companion, opening) else null
 
 
-func publish(value: ImageTexture, source: Image, companion: RefCounted = null) -> bool:
-	return _publish(value, source, false, companion)
+func publish(value: ImageTexture, source: Image, companion: RefCounted = null, opening: bool = false) -> bool:
+	return _publish(value, source, false, companion, opening)
 
 
 func _publication_callbacks_are_owned(value: ImageTexture, companion: RefCounted) -> bool:
@@ -296,7 +322,7 @@ func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, compa
 		and program_absent == identity.absent_families
 
 
-func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted) -> bool:
+func _publish(value: ImageTexture, source: Image, initializing: bool, companion: RefCounted, opening: bool) -> bool:
 	var profile_started := Time.get_ticks_usec() if _profile_publication else 0
 	var profile_mark := profile_started
 	var profile: Dictionary = _profile_last
@@ -305,8 +331,12 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 		_profile_last = profile
 	last_exact_upload_reused = false
 	var record := _known(value)
+	# A refused update normally falls through to a direct upload. Invalidate
+	# the opening proof before that write, even if signals will be blocked.
+	if not initializing and not opening and record.get("format") == Image.FORMAT_RGBA8:
+		record.valid = false
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
-			or record.is_empty() or not valid_plane(source) \
+			or record.is_empty() or not valid_plane(source, opening) \
 			or (companion != null and companion.get_script() != CompanionScript) \
 			or source.get_size() != record.extent or source.get_format() != record.format:
 		if _active_id != 0: _active_poisoned = true
@@ -339,7 +369,8 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	if _profile_publication:
 		profile["exact_upload_precheck_usec"] = Time.get_ticks_usec() - profile_mark
 	var started := Time.get_ticks_usec()
-	var domain: PackedByteArray = record.domain if identical else classify(payload)
+	var domain: PackedByteArray = record.domain if identical else (
+		_opening_domain(payload) if payload.get_format() == Image.FORMAT_RGBA8 else classify(payload))
 	classification_usec = Time.get_ticks_usec() - started
 	if not identical: classified_bytes += payload.get_data_size()
 	var region_started := Time.get_ticks_usec()
@@ -348,7 +379,7 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	if identical and record.region == _capture_region:
 		region_bytes = record.region_bytes
 		region_domain = record.region_domain
-	elif _capture_region.has_area() and Rect2i(Vector2i.ZERO, payload.get_size()).encloses(_capture_region):
+	elif payload.get_format() != Image.FORMAT_RGBA8 and _capture_region.has_area() and Rect2i(Vector2i.ZERO, payload.get_size()).encloses(_capture_region):
 		var region_payload := payload.get_region(_capture_region)
 		region_bytes = region_payload.get_data()
 		region_domain = classify(region_payload)
@@ -692,7 +723,7 @@ func status() -> Dictionary:
 		"exact_upload_engine_supported":_exact_upload_engine_supported,
 		"exact_upload_avoided_bytes":exact_upload_avoided_bytes, "exact_upload_comparison_usec":exact_upload_comparison_usec,
 		"last_exact_upload_reused":last_exact_upload_reused,
-		"scope":"complete owned current/previous R8/RG8 planes; arbitrary live appearance LUTs retained"}
+		"scope":"complete owned R8/RG8 or all-zero opening RGBA8 planes, live appearance LUTs retained"}
 	if identity.has("construction"):
 		result["program_construction"] = identity.construction
 		result["program_sha256"] = identity.variant_sha256
