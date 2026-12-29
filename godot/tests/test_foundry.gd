@@ -25,8 +25,8 @@ func word(x: int, y: int, threshold := 240) -> int:
 	return v
 
 
-func install(workers: int, deck_only := false) -> bool:
-	var row := Maps.read("foundry")
+func install(workers: int, deck_only := false, map_id := "foundry") -> bool:
+	var row := Maps.read(map_id)
 	if row.has("error"):
 		push_error(row.error)
 		return false

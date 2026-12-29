@@ -124,7 +124,7 @@ static func draw(canvas: Control, id: String) -> void:
 			_sun(canvas,48,44,12,BRONZE)
 			_sun(canvas,48,44,8,HULL)
 			_r(canvas,0,55,168,9,GULF)
-		"foundry":
+		"foundry2","foundry":
 			# Eight bit slices, the addressable plus sign and the cullet hopper.
 			_r(canvas,0,0,168,64,HULL)
 			_r(canvas,4,6,160,51,INK)
@@ -143,6 +143,14 @@ static func draw(canvas: Control, id: String) -> void:
 			for i: int in 5:
 				for j: int in 5:
 					_r(canvas,72+i*6,17+j*6,4,4,FOAM if i==2 or j==2 else HULL)
+			if id=="foundry2":
+				for i: int in 5:
+					for j: int in 5:
+						var on := i==3 or (i==1 and j<3) or (i==2 and j==2)
+						_r(canvas,72+i*6,17+j*6,4,4,CITRUS if on else HULL)
+				_r(canvas,6,53,156,2,FOAM)
+				for i: int in 8:
+					_r(canvas,9+i*8,52,5,5,CITRUS if i<4 else STEEL)
 			_r(canvas,103,30,31,2,CITRUS)
 			for i: int in 15:
 				_r(canvas,112+i,13+i,46-2*i,1,BRONZE)
