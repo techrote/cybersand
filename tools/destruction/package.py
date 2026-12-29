@@ -89,7 +89,7 @@ def main():
                    Busy=game(out / "Busy", BUSY),
                    Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
                    engine=PLAYER, console=CONSOLE, capture=sha(out / "capture.gd"), bays=sha(out / "bays.gd"))
-    if binding["Before"]["native"] == binding["After"]["native"]:
+    if binding["After"]["native"] in {binding[name]["native"] for name in ("Original", "Before", "Busy")}:
         raise ValueError("Candidate native DLL required. Supply the source-matched build with --dll")
     (out / "binding.json").write_text(json.dumps(binding, indent=2), "utf8")
     # The engine carries its own third-party and component license texts.
