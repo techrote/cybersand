@@ -81,7 +81,13 @@ turn in cells/s. **Impact transfer** controls the share passed to the floor.
 Three probes under the moving body approximate a strike. Explicit impact
 tuning enables local punching failure when the blow exceeds capacity.
 **Mass**, **Inertia** and centre offsets apply on body creation using the
-first structural cell in row order. Motor torque stays in actor settings.
+first structural cell in row order. Pause and pick a moving slab in Inspect.
+**Tune body source** stages a one-cell override at the original capture
+location or selects its foreground panel. Check the local centre, mass and
+inertia on the live body. Apply and restore before testing the next release.
+The shortcut is unavailable for split children and unverified geometry.
+A region stays in the start even if its material changes. Motor torque stays
+in actor settings.
 
 **Undo** and **Redo** stage Lab edits. **Apply** updates the start and
 active mechanics while paused. **Try live** changes only this experiment.
@@ -167,6 +173,21 @@ receiver kept all 1,920 cells and the deck stopped at y = 231. At 55 only
 the two seats remained (384 cells). The deck had passed y = 285 after
 reopen and again after reset. Both runs reached 178.68 cells/s in the
 published body samples.
+
+The integrated Vulkan run on 29 December 2026 at `37ea90698e` used
+Windows Godot 4.7 stable, Forward+, balanced lighting, Auto workers and
+a TITAN RTX at 1600 × 900. All 232 checks passed with `--proof=all`
+and DLL SHA-256
+`9cfa34e56bdf7006bccf84d5ab30b9df758dbbe0dcf398bd32af243f3835b099`.
+The surviving tie carried 8,405.02 concrete-cell equivalents. The slab
+released one turn after the last cut. It stopped at y = 231 or passed
+y = 290 according to onset, including after reopening and resetting.
+The physical door waited behind the occupied footprint until the pilot
+cleared it. The brass shutter trial compared the same geometry and material
+with and without collision. Only the physical shutter lost speed at the
+floor and produced subsequent overloads. The gantry released its load and
+its own 1,470-cell body. The receipt SHA-256 was
+`ffd027bbb56bf6bd46ef7b53fc3b3547fde432ce4fc75220379f2f7a1e014a85`.
 
 Run the command below to capture the weak drop with Vulkan. Repeat with
 `--proof=drop` and a separate output folder for the catch. For the headless

@@ -55,6 +55,7 @@ var _physical: CheckBox
 var _fixed: CheckBox
 var _front_material: OptionButton
 var _break: Button
+var _body_source: Button
 var _pause: Button
 var _breakable: CheckBox
 var _save: Button
@@ -186,6 +187,9 @@ func _build_inspection(page: Control) -> void:
 	_pause = _button(actions,"Pause",wb.toggle_pause)
 	_button(actions,"Step",wb.step_once)
 	_break = _button(actions,"Cut join",break_selected)
+	_body_source = _button(actions,"Tune body source",tune_body_source)
+	_body_source.tooltip_text = "Edit the original panel or stage a one-cell region at the captured source. Applies on the next release."
+	_body_source.hide()
 	_details = _label(page,"")
 	page.add_child(HSeparator.new())
 	_label(page,"WHY DID THIS FALL?",Color("ffcd7d"))
@@ -424,6 +428,49 @@ func break_selected() -> void:
 	var accepted: bool = ctl.structures.cut_join(selected) if table == "joins" else ctl.structures.release(selected)
 	_say("Live cut only. Again restores the authored start." if accepted else "No live attachment released. Check selection, occupancy and Apply.")
 	_due = 0
+
+
+# Never put a live handle in a start. Only intact, original capture geometry
+# still identifies the first source cell. Split children inherit their parent.
+func _body_origin(body: Dictionary) -> Dictionary:
+	if not body.get("has_body",false): return {}
+	for panel: Dictionary in draft.foreground:
+		var state: Dictionary = wb.foreground.state(panel.id)
+		if state.get("phase") == "physical" and state.body_id == body.id and state.generation == body.generation:
+			return {"panel":panel.id}
+	if body.get("fragment",true) or body.get("geometry_revision",0) != 1 or not body.has("roles"): return {}
+	var index: int = body.roles.find(1)
+	if index < 0: return {}
+	var cell := Vector2i(body.origin_x+index%body.width,body.origin_y+floori(float(index)/body.width))
+	var kind := Doc.material_at(wb,cell)
+	if not kind or kind != body.materials[index]: return {}
+	return {"cell":cell,"material":kind}
+
+
+func tune_body_source() -> void:
+	if not _ready_to_edit() or picked == NONE: return
+	var body: Dictionary = ctl.structures.inspect(picked).get("body",{})
+	var prior: Dictionary = _observed.get("body",{})
+	for field: String in ["session","id","generation","geometry_revision"]:
+		if not body.has(field) or body[field] != prior.get(field): return
+	var source := _body_origin(body)
+	if source.is_empty(): return
+	if source.has("panel"):
+		select("foreground",source.panel)
+	else:
+		var cell: Vector2i = source.cell
+		var key := ""
+		for row: Dictionary in draft.regions:
+			if Doc.rect(row) == Rect2i(cell,Vector2i.ONE): key = row.id
+		if key.is_empty():
+			var next := draft.duplicate(true)
+			key = _id("Area")
+			next.regions.append({"id":key,"name":"Body "+str(cell),"box":[cell.x,cell.y,1,1],
+				"fixed":Doc.effective(draft,cell,source.material).fixed})
+			if not _stage(next): return
+		select("regions",key)
+	show_page("Tune")
+	_say("Source selected. Apply and restore the start to test the next release.")
 
 func arm(next: String) -> void:
 	if next == "Paste" and _clipboard.is_empty():
@@ -771,12 +818,21 @@ func _sample() -> void:
 	_status()
 	var lines := PackedStringArray()
 	var route: Dictionary = _observed.get("route",{})
+	_body_source.hide()
 	if cell != NONE:
 		lines.append("Play %s · material %d" % [cell,_observed.get("material",0)])
 		var body: Dictionary = _observed.get("body",{})
 		if not body.is_empty():
-			lines.append("Body %s · mass %s · inertia %s" % [body.get("id","?"),body.get("mass","?"),body.get("inertia","?")])
-		if _observed.has("fixed"): lines.append("Fixed %s · rooted %s · stress %s" % [_observed.fixed,_observed.get("rooted","?"),_observed.get("stress","unknown")])
+			var source := _body_origin(body)
+			_body_source.visible = not source.is_empty()
+			_body_source.disabled = not ctl.host.paused
+			lines.append("Body %d · mass %.2f · inertia %.2f" % [body.id,body.mass,body.inertia])
+			lines.append("Local centre (%.2f, %.2f) · source %s" % [body.com_x,body.com_y,source.get("panel",source.get("cell","unavailable"))])
+			lines.append("Settings below refer to the selected start location.")
+			route = {}
+		elif _observed.has("fixed"):
+			var stress := "%.3f" % _observed.stress if ctl.strength and _observed.has("stress") else "unknown"
+			lines.append("Fixed %s · rooted %s · stress %s" % [_observed.fixed,_observed.get("rooted","?"),stress])
 		if not route.is_empty():
 			var carrier := "root block (%d, %d)" % [route.root_x,route.root_y] if route.complete else "partial path"
 			if not str(route.get("id","")).is_empty(): carrier += " via "+_short(route.id)

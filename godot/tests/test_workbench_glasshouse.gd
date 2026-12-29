@@ -227,6 +227,21 @@ func _drop(weak: bool, suffix := "") -> bool:
 	if not await _play(47): return false
 	await _photo(prefix+"-air")
 	if not check(not _bond("east").active and _play_cell(184,121)==0 and _first>=0,"last tie releases the steel body"): return false
+	if not weak:
+		ctl.open_panel()
+		var lab: Window = ctl._panel
+		await process_frame
+		lab.show_page("Inspect")
+		for body: Dictionary in ctl.material._frame.shards:
+			if body.get("has_body",false) and body.structural==2560:
+				lab.pick(Vector2i(184,floori(body.position_y)+8))
+		await process_frame
+		if not check(lab._body_source.visible,"pick airborne deck / "+lab._details.text): return false
+		lab.tune_body_source()
+		if not check(lab.table=="regions" and lab.picked==Vector2i(104,120),"body source uses the original material cell"): return false
+		lab.history(false)
+		if not check(lab.draft==lab.applied,"undo body adjustment leaves no live reference"): return false
+		lab.hide()
 	if not await _play(80): return false
 	await _photo(prefix+"-landed")
 	if weak and suffix.is_empty(): await _inspect("inspect-impact","regions","catch")
