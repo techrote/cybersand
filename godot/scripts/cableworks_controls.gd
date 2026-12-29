@@ -21,28 +21,38 @@ var _state: Label
 var _reserve: Label
 var _pilot := 0
 var _session := 0
+var _pilot_model := ""
+var _profile := ""
+var panel: Window
 
 func mount(bench: Control) -> void:
 	wb = bench
 	name = "Cableworks"
 	hide()
 	wb.add_child(self)
-	wb.actions.register_action("drive.cableworks","Cableworks · pilot strip",
-		"Show the Cableworks pilot status, equipment and quick slots.",_show)
+	wb.actions.register_action("drive.cableworks","Cableworks · tune and remap",
+		"Profile-specific pump, reel, lockouts, thrusters, tripod and pilot bindings.",open_tuning)
+	wb.actions.register_action("drive.cableworks.strip","Cableworks · pilot strip",
+		"Show pilot status, equipment and quick slots. Hide via Pilot instruments.",_show)
 
 func _show() -> bool:
+	if _model() not in Settings.IDS: return wb.refuse("Pilot a Cableworks actor first.")
 	if wb.workspace_layout.canvas_only: wb.workspace_layout.toggle_canvas()
 	if not wb.workspace_layout.group_visible("instruments"): wb.workspace_layout.toggle_group("instruments")
-	if _model() not in Settings.IDS: return wb.refuse("Pilot a Cableworks actor first.")
 	return true
+
+func open_tuning() -> bool:
+	if panel == null:
+		panel = preload("res://scripts/cableworks_tuning.gd").new()
+		panel.mount(self)
+	return panel.present(_profile)
 
 func _build() -> void:
 	_title = wb._button(self,"",func() -> void: quick = not quick)
 	_title.focus_mode = FOCUS_NONE
-	_title.tooltip_text = "Toggle lightweight profile keys. Holds, reserve and motion carry over."
+	_title.tooltip_text = "Toggle quick profiles. Off restores Workbench fleet selection. Swapping profiles keeps rope, reserve and motion."
 	_tools = wb._button(self,"",_next_tool)
 	_tools.focus_mode = FOCUS_NONE
-	_tools.tooltip_text = "Cycle equipment. M uses it independently of the rope."
 	_reserve = Label.new()
 	_reserve.add_theme_color_override("font_color",Color("70e5cf"))
 	add_child(_reserve)
@@ -54,11 +64,21 @@ func _build() -> void:
 	var mode: Button = wb._button(self,"Latch",func() -> void: latch = not latch)
 	mode.focus_mode = FOCUS_NONE
 	mode.toggle_mode = true
-	mode.tooltip_text = "Keep the line after letting go of Space. Shift or C detaches."
+	mode.tooltip_text = "Keep the rope after letting go. Use either release key to detach."
+	var tune: Button = wb._button(self,"Tune",open_tuning)
+	tune.focus_mode = FOCUS_NONE
+	tune.tooltip_text = "Edit profile limits and keys. Opening settings releases controls and attachments."
 
 func _model() -> String:
-	if wb.pilot_slot < 0 or wb.host.physical_actor_session == null: return ""
-	return str(wb.actor(wb.applied,wb.pilot_id()).get("model",""))
+	var session: Node = wb.host.physical_actor_session
+	if wb.pilot_slot < 0 or session == null: return ""
+	if _session != session.get_instance_id() or _pilot != wb.pilot_id():
+		if _session != session.get_instance_id(): tool = 0
+		_session = session.get_instance_id()
+		_pilot = wb.pilot_id()
+		_pilot_model = str(wb.actor(wb.applied,_pilot).get("model",""))
+		_profile = _pilot_model
+	return _pilot_model
 
 func _next_tool() -> void:
 	tool = (tool+1) % Tools.TOOLS.size()
@@ -67,7 +87,21 @@ func cancel() -> void:
 	_slot = 0
 	_last_jets = Vector2i.ZERO
 
+func legend(key: Key) -> String:
+	return OS.get_keycode_string(bindings.get(key,key))
+
+func rebind(key: Key, to: Key) -> bool:
+	if key not in KEYS and key not in SLOTS: return false
+	if to not in KEYS and to not in SLOTS and to not in [KEY_I,KEY_L,KEY_O,KEY_Y,KEY_COMMA,KEY_SLASH] and not (to >= KEY_KP_0 and to <= KEY_KP_9): return false
+	for other: Key in KEYS + SLOTS:
+		if bindings.get(other,other) == to:
+			bindings[other] = bindings.get(key,key)
+			break
+	bindings[key] = to
+	return true
+
 func held(key: Key) -> bool:
+	if key in [KEY_X,KEY_Z,KEY_Q,KEY_E,KEY_M] and (Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) or Input.is_key_pressed(KEY_ALT)): return false
 	return wb.host._workbench_key(bindings.get(key,key))
 
 func awaiting_release(action: Dictionary) -> bool:
@@ -81,15 +115,18 @@ func key_input(event: InputEvent) -> bool:
 	var model := _model()
 	if model not in Settings.IDS: return false
 	var host: Control = wb.host
-	if not host._actor_window_has_focus() or wb.busy() or wb.actor_interaction.blocks_human_input(): return false
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
 	var code: Key = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
+	# No fleet replacement on an intercepted number, even while blocked.
+	var reserved := code in SLOTS and quick and model in Settings.QUICK
+	if not host._actor_window_has_focus() or wb.busy() or wb.actor_interaction.blocks_human_input(): return reserved
+	if bindings.has(code) and not code in bindings.values(): return reserved
 	var key: Key = bindings.find_key(code) if code in bindings.values() else code
 	var slot := SLOTS.find(key)+1
 	if slot and (not quick or model not in Settings.QUICK or event.shift_pressed): return false
 	if not slot and key not in KEYS: return false
-	if host.paused: return slot > 0 # Do not replace the paused pilot with a fleet actor.
+	if host.paused: return reserved # Retain paused editor and placement controls.
 	if event.echo or host._actor_input_rearm: return true
 	if slot:
 		if not event.pressed: return true
@@ -120,23 +157,32 @@ func refresh() -> void:
 	if not visible: return
 	if not is_instance_valid(_title): _build()
 	var session: Node = wb.host.physical_actor_session
-	if _session != session.get_instance_id() or _pilot != wb.pilot_id():
-		_session = session.get_instance_id()
-		_pilot = wb.pilot_id()
-		tool = 0
 	var view: Dictionary = session.workbench_input_view(wb.pilot_slot)
 	var line: Dictionary = view.get("cable",{})
-	var profile := str(line.get("profile",model))
-	var i := Settings.IDS.find(profile)
+	_profile = str(line.get("profile",model))
+	var i := Settings.IDS.find(_profile)
 	if i < 0: return
 	_title.disabled = i >= 3
-	_title.text = TITLES[i] + (("  ·  1 2 3" if quick else "  ·  slots off") if i < 3 else "")
-	_tools.text = "T ▸ %s [M]" % Tools.TOOLS[tool]
+	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
+	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
+	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
+	_tools.tooltip_text = "Cycle tool here or press %s. %s uses it independently of the rope." % [legend(KEY_T),legend(KEY_M)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""
 	var event := str(line.get("event","")) if line.get("event_time",0.0) > 0 else ""
+	if event == "jet": event = "Burst left" if line.jet < 0 else "Burst right"
+	if event.is_empty() and line.get("length",0.0) > 0.0:
+		event = "Limit" if line.limited else ("Taut" if line.tension > 0 else "Slack")
+		event += " · %.0f cells" % line.length
+	if i == 4:
+		var motion: Dictionary = wb.actor_observation(_pilot).get("player_movement",{})
+		if not motion.is_empty():
+			_reserve.text = "%s · %d feet · %.1f" % [motion.get("phase",""),motion.get("feet",0),motion.get("reserve",0)]
+			if motion.get("hold") != null: _reserve.text += " · grip"
 	var status := str(view.get("equipment",{}).get("salvage",""))
 	if wb.host.paused: event = "Paused"
 	elif wb.host._actor_input_rearm: event = "Release keys"
-	var hint := ["A/D pump","Q/E burst","S brake","S brake","W leap · S grab"]
-	_state.text = "  ·  ".join([event,status,hint[i],"Space cast · X/Z reel"].filter(func(s): return not s.is_empty()))
+	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip"]
+	var guide := "%s cast · %s/%s reel" % [legend(KEY_SPACE),legend(KEY_X),legend(KEY_Z)]
+	if latch: guide += " · %s/%s release" % [legend(KEY_SHIFT),legend(KEY_C)]
+	_state.text = "  ·  ".join([event,status,hint[i],guide].filter(func(s): return not s.is_empty()))
 	_state.tooltip_text = _state.text
