@@ -986,6 +986,8 @@ production-default promotion.
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
+| How do I start the Matterworks machine? | [Start it](../operations/matterworks.md#how-do-i-start-it) |
+| How do I send the Matterworks water to the sump instead? | [The other outcome](../operations/matterworks.md#how-do-i-choose-the-other-outcome) |
 | How do I open or edit the Salt Choir districts? | [Open and edit](../operations/salt-choir.md#how-do-i-open-and-edit-one) |
 | Which parts of Greenglass, Grow Ladder and Instrument Wells break? | [Real or paint](../operations/salt-choir.md#what-is-real-and-what-is-paint) |
 | How are the Salt Choir floors joined, and what do the lintels, braces and hatches mean? | [Getting about](../operations/salt-choir.md#how-does-one-get-about) |

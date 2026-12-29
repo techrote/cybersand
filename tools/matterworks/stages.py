@@ -23,7 +23,7 @@ def lost(out):
 def main(out, *how):
     late = int(os.environ.get('LATE', 60)); plain = 'plain' in how; cut = 'cut' in how; shots = [int(v) for v in os.environ.get('AT', '1500,2900,3300,5000').split(',')]
     hit = lambda at, r: dict(paint=[at[0]-r//2, at[1]-r//2, r, r], m=0) if plain else dict(blast=list(at), r=r)
-    acts = [dict(turns=late), dict(shot='before', view=ALL)]+([hit(LINK, 14), dict(turns=60)] if cut else [])+[dict(watch=STAGES), hit(RELEASE, 14)]; t = 0
+    acts = [dict(turns=late), dict(shot='before', view=ALL)]+([hit(LINK, 14), dict(turns=60)] if cut else [])+[dict(watch=STAGES), hit(json.loads(os.environ.get('AIM', json.dumps(RELEASE))), 14)]; t = 0
     for k in shots: acts += [dict(turns=k-t), dict(shot=f't{k}', view=ALL)]; t = k
     acts += [dict(missed=True), dict(dump='end')]+[dict(count=a, m=ID[m], name=n) for n, a, m in COUNTS]
     print(session(out, dict(map='matterworks', acts=acts, breakable=not plain, w=int(os.environ.get('SALT_W', 2300)), h=int(os.environ.get('SALT_H', 1240))), timeout=400)); lost(out)

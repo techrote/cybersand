@@ -40,8 +40,8 @@ def water(m):
     """tank, fall, basin with its drain under the fall, swell-clay plug, sump, weir and launder"""
     p = m.P
     # tank. The wall over the gate hangs from the roof girder and not on the curtain; the hood turns the jet down short of the weir
-    p.rect(340, 90, 212, 44, LIGHT_).rect(340, 134, 12, 186, CAST).rect(540, 134, 12, 114, LIGHT_).rect(340, 296, 212, 24, CAST).poly([(486, 320), (552, 320), (486, 386)], CAST)
-    p.rect(352, 150, 188, 146, 'water').rect(540, 248, 12, 48, 0); gate(p, 544, 248, 47)
+    p.rect(340, 90, 212, 44, LIGHT_).rect(340, 134, 20, 186, CAST).rect(540, 134, 12, 114, LIGHT_).rect(340, 296, 212, 24, CAST).poly([(486, 320), (552, 320), (486, 386)], CAST)
+    p.rect(360, 150, 180, 146, 'water').rect(540, 248, 12, 48, 0); gate(p, 544, 248, 47)
     p.rect(552, 224, 60, 6, LIGHT_).rect(606, 230, 6, 104, LIGHT_)
     # the plug: swell clay in a hopper on the pier, its mouth over the drain
     p.rect(490, 546, 70, 224, CAST).rect(490, 522, 5, 24, LIGHT_).rect(486, 500, 74, 22, LIGHT_).rect(552, 522, 8, 88, LIGHT_).rect(536, 700, 24, 306, CAST); p.poly([(495, 522), (552, 522), (552, 648), (495, 552)], 'swell-clay')

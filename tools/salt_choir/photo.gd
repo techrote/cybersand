@@ -3,6 +3,7 @@ extends SceneTree
 # JOB = {"map":id,"breakable":bool,"w":px,"h":px,"acts":[{"shot":name,"view":[x,y,w,h]},{"blast":[x,y],"r":n},
 #        {"turns":n},{"dab":[x,y],"r":n,"m":material id},{"count":[x,y,w,h],"m":material id,"name":text},
 #        {"watch":[{"name":text,"area":[x,y,w,h],"m":material id,"min":n,"lit":bool,"below":bool},...]},   first turn each comes true
+#        {"again":true},                  Restore, as the Breakable bar's Again does it
 #        {"dump":name},                   the live Play plane as OUT/name.u16, for tools/matterworks/follow.py
 #        {"save":name},{"digest":name},{"live":true}],"start":name of a saved start to open instead}
 class FocusHost extends "res://scripts/main.gd":
@@ -176,6 +177,13 @@ func run() -> void:
 			var plane := PackedByteArray(); plane.resize(from_.size()/2)
 			for i: int in from_.size()/4: plane[i*2] = from_[i*4]; plane[i*2+1] = from_[i*4+2]
 			FileAccess.open(out.path_join(str(act.dump)+".u16"),FileAccess.WRITE).store_buffer(plane)
+		elif act.has("again"):                 # the bar's own Again: the authored start, breakable, from the beginning
+			print("SALT again ",wb.breakable.again())
+			for i: int in 30: await process_frame
+			if not await until(func() -> bool: return ready_now() and wb.breakable.awake): return fail("Again never came back: "+str(wb.message))
+			for i: int in 30: await process_frame
+			take()
+			await pause(true)
 		elif act.has("missed"): print("SALT never reached ",watched.map(func(w: Dictionary) -> String: return str(w.name)))
 		elif act.has("live"): print("SALT live ",live())
 		elif act.has("count"):

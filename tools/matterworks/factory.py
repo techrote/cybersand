@@ -6,6 +6,8 @@ from spine import *
 from ship import *
 from lights import LIT, light, save
 from loads import settle
+import dress
+import stock
 
 GROUND = 954
 def structure(m):
@@ -30,6 +32,7 @@ def structure(m):
     p.rect(1120, 784, 104, 14, LIGHT_); deck(m, [(1272, 786), (1290, 786)], 12); deck(m, [(1272, 640), (1290, 640)], 12)
     # --- recovery: cold side
     p.rect(1642, 928, 238, 26, SEAM); [deck(m, [(1642, y), (1880, y)], 13) for y in (846, 740, 610)]
+    post(p, 1740, 316, 954, 18, CAST, False); post(p, 1868, 316, 954, 26, CAST, False); p.poly([(1722, 334), (1776, 334), (1758, 360), (1740, 360)], CAST).poly([(1846, 334), (1868, 334), (1868, 360)], CAST).poly([(1642, 334), (1668, 334), (1642, 364)], CAST)          # the wing's middle pier: every floor in it is loaded
     return m
 def garden(m):
     p = m.P; p.rect(1026, 940, 198, 14, 'red-brick').rect(1100, 930, 124, 24, 'red-brick').rect(1164, 918, 60, 36, 'red-brick')
@@ -37,10 +40,10 @@ def garden(m):
     return m
 def draw():
     m = Map('matterworks', 'Matterworks · Domino Run', W, H, version=2)
-    structure(m); feed(m); water(m); heat(m); recovery(m); garden(m); line(m)
+    structure(m); feed(m); water(m); heat(m); recovery(m); garden(m); stock.fill(m); dress.signals(m); line(m); dress.dress(m)
     m.fog, m.par, m.view, m.lighting = .30, .10, [96, 40, 960, 540], LIT | dict(ambient=.42, haze=.25, shafts=1.)
     m.about = 'Blast the orange plate at 216,219 with radius 14 and watch it travel right. Cut the bright link at 416,474 first and the water goes to the left sump.'
-    m.lights = []; return m
+    m.lights = dress.lit(); return m
 
 
 if __name__ == '__main__': print(save(draw()))

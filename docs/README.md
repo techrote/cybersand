@@ -252,6 +252,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
 
+**Matterworks Domino Run — Current:** [start it, choose the other outcome, reset it, and what was measured](operations/matterworks.md).
+
 **Salt Choir districts — Current:** [Greenglass Annex, Grow Ladder and Instrument Wells: what is real, the prepared cuts, and how to edit them](operations/salt-choir.md).
 
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
