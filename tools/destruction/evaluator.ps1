@@ -22,6 +22,7 @@ $cases = if ($Case -eq "scale") { "acid","extreme","shelter","shutter" } elseif 
 $sides = if ($Side -eq "Both") { "Before","After" } else { $Side }
 if ($Reverse -and $Side -eq "Both") { [array]::Reverse($sides) }
 $starts = @{}
+$falls = @{}
 $base = "$PSScriptRoot\Runs\$(Get-Date -Format yyyyMMdd-HHmmss)-$PID"
 $game = @("--desk","--pilot-by-instance","--lighting","--picture=$Quality")
 $video = @("--rendering-method","forward_plus","--rendering-driver","vulkan","--windowed","--resolution","1920x1080")
@@ -93,6 +94,31 @@ foreach ($name in $cases) {
             if ($starts.ContainsKey($name) -and $starts[$name] -ne $key) { throw "Incompatible starts for $name" }
             $starts[$name] = $key
             if (!$Pictures -and !$row.summary.frames) { throw "Missing timing window in $json" }
+            # Ignore timestamps. Compare the visible census and the sequence of
+            # new loose bodies, even in reverse order. Keep unmatched runs.
+            $turns = @($row.turns | ForEach-Object { $_[2..7] -join "," })
+            $released = @($row.releases | ForEach-Object { $_ -join "," }) -join "|"
+            $floors = @($row.events | Where-Object { $_.kind -eq "cut" -and $_.gone -contains "L0" -and $_.gone -contains "R0" } | ForEach-Object { $_.tick })
+            if ($name -eq "extreme" -and $edition -ne "Original" -and $floors -notcontains 242) {
+                Write-Warning "The two extra floors did not release together at 242. Inspect $json before comparing performance."
+            }
+            if ($falls.ContainsKey($name)) {
+                $prior = $falls[$name]
+                $different = $null
+                $count = [Math]::Min($turns.Count,$prior.turns.Count)
+                for ($j = 0; $j -lt $count; $j++) {
+                    if ($turns[$j] -ne $prior.turns[$j]) { $different = $j+1; break }
+                }
+                if (!$different -and $turns.Count -ne $prior.turns.Count) { $different = $count+1 }
+                [pscustomobject]@{
+                    scene=$name; first=$prior.side; second=$edition; first_changed_census=$different
+                    same_releases=($released -eq $prior.released)
+                    first_floor_turns=$prior.floors; second_floor_turns=($floors -join ",")
+                } | Export-Csv -NoTypeInformation -Append -LiteralPath "$base\falls.csv"
+                if ($different -or $released -ne $prior.released) { Write-Warning "Fall changed in $name. See falls.csv." }
+            } else {
+                $falls[$name] = @{side=$edition; turns=$turns; released=$released; floors=($floors -join ",")}
+            }
         } else {
             if ($row.native -ne $record.native -or $row.driver -ne "vulkan" -or !$row.lit -or $row.start -ne 61) {
                 throw "Unexpected bay fixture runtime or intervention. See $json"
