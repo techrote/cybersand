@@ -15,13 +15,15 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const Cableworks = preload("res://scripts/cableworks_map.gd")
 const DISTRICTS := {
 	"cableworks":[preload("res://scripts/cableworks_yard.gd"),"Cableworks"],
+	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["cableworks","hanging-city","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["cableworks","flooded-foundry","hanging-city","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
+	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
 	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
@@ -296,6 +298,9 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if id == "cableworks" and model == "cw_trihex" and "--throat" in OS.get_cmdline_user_args():
 		row.actors[0].x = 98
 		row.actors[0].y = 216
+	if id == "hanging-city" and "--signal-box" in OS.get_cmdline_user_args():
+		row.actors[0].x = 322
+		row.view[0] = 201
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
@@ -322,4 +327,6 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
+	if row.id in DISTRICTS and str(row.actors[0].model) in ActorCatalog.Cableworks.NAMES:
+		wb._select_camera_mode(1)
 	wb.message = str(row.title)+" · "+str(row.about)

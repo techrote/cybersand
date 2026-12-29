@@ -88,7 +88,7 @@ func _use(ctl,rig,request: Dictionary) -> String:
 	if kind == BEAM: return _brace(ctl,rig,origin,aim)
 	if shots.size() + (3 if kind == SPLIT else 1) > LIMIT: return "Wait for impact"
 	var base: Dictionary = Catalog.entry(Catalog.index_for(&"seed_pod"))
-	var speed := [12.0,116.0,113.0,44.0,0.0,90.0]
+	var speed := [12.0,116.0,113.0,44.0,0.0,142.0]
 	for i in ([-1,0,1] if kind == SPLIT else [0]):
 		var direction: Vector2 = Vector2.DOWN if kind == SEED else aim.rotated(i * 0.19)
 		var motion: Vector2 = request.velocity + direction * speed[kind]

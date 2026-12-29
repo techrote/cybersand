@@ -42,6 +42,10 @@ func run() -> void:
 	cargo = session._equipment[0].salvage
 	check(bench.pilot_id() == 1 and controller.material._owner._space == PhysicsServer2D.body_get_space(rig.bodies()[0].get_rid()), "pilot and pieces share a space")
 	print("CABLEWORKS open ",rig.rig_id, " ",rig.centre()," ",host.current_view_size)
+	await exercise()
+	finish()
+
+func exercise() -> void:
 	controller.turn_finished.connect(play)
 	if host.paused: bench.toggle_pause()
 	await until(func() -> bool: return turn >= 55 or not controller.active(), "completed play",20000)
@@ -54,7 +58,6 @@ func run() -> void:
 		check(moving and pulled,"body-local catch and reaction")
 		check(not cargo.history.is_empty() and cargo.history[0].ok, "Seed reached actual cells")
 	print("CABLEWORKS result ",initial," -> ",shortest," release ",released," piece ",saw_piece)
-	finish()
 
 func play() -> void:
 	turn += 1

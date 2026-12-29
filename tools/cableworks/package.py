@@ -26,7 +26,9 @@ def build(out, engine):
     (out / "Read me.txt").write_bytes(git("show", rev + ":tools/cableworks/controls.txt"))
     for title, args in {
         "01 Cableworks": "--map=cableworks",
-        "02 Hanging City": "--map=hanging-city",
+        "02 Flooded Foundry": "--map=flooded-foundry",
+        "03 The Hanging City": "--map=hanging-city",
+        "Signal box": "--map=hanging-city --signal-box",
         "Winchbug": "--map=cableworks --ride=cw_winchbug",
         "Trihex": "--map=cableworks --ride=cw_trihex",
         "Trihex throat": "--map=cableworks --ride=cw_trihex --throat",

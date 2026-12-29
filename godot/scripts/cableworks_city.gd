@@ -50,9 +50,9 @@ static func _viaduct(k: RefCounted) -> void:
 	# The signal box hangs over the missing span. Sunfall on the centre
 	# rosette takes both straps. Small cuts can pick them off separately.
 	_balcony(k,342,481,142)
-	_sling(k,390,493,562)
-	_sling(k,418,493,562)
-	k.play(386,520,36,9,PAINT,31)
+	_sling(k,397,493,562)
+	_sling(k,411,493,562)
+	k.play(394,520,20,9,PAINT,31)
 	k.play(399,518,10,13,AMBER)
 	k.play(397,520,14,9,AMBER)
 	k.play(401,522,6,5,BRASS,42)
