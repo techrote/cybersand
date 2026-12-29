@@ -20,9 +20,20 @@ const BOUNDS := {
 }
 
 
+# This list also reserves names in the v1 library. Keep it stable so a later
+# built-in cannot invalidate an existing library with a matching user name.
 static func presets(profile: String) -> Array[String]:
 	var names: Array[String] = ["Free", "Physical", "Catch assist"]
 	if profile == "cw_sidejet": names.append_array(["Blended", "Jet only", "Overdrive"])
+	return names
+
+
+static func lab_presets(profile: String) -> Array[String]:
+	var names := presets(profile)
+	match profile:
+		"cw_pure": names.append("Tight turns")
+		"cw_hauler","cw_winchbug": names.append("Steady lift")
+		"cw_trihex": names.append("Roll")
 	return names
 
 
@@ -67,6 +78,22 @@ static func preset(profile: String, label: String) -> Dictionary:
 				"aggression":1.4,"seek":0.24,"twist":1.18,"burn":0.105,"gyro":0.9},true)
 	if label == "Catch assist":
 		result.merge({"assist":6.0,"buffer":0.13},true)
+	elif label == "Tight turns" and profile == "cw_pure":
+		# Short, quick transfers underneath a lip. Moderate pump gives more
+		# time to reverse, and a clear line sheds its last corner immediately.
+		result.merge({"reach":76.0,"reel":87.0,"pump":235.0,"cast":0.016,
+			"rehook":0.0,"unwrap":0.0,"buffer":0.125,"lead":0.55},true)
+	elif label == "Steady lift" and (hauler or heavy):
+		# Trade take-up speed for finer control as a load clears the deck.
+		# The heavy chassis keeps its own traction and downward gearing.
+		result.merge({"reel":32.0 if hauler else 26.0,"stiffness":16.0,
+			"response":24.0,"damping":1.25,"pump":45.0 if hauler else 20.0,
+			"brake":760.0 if hauler else 1500.0},true)
+	elif label == "Roll" and profile == "cw_trihex":
+		# Less vertical commitment, more room for angular momentum to carry
+		# the chassis around a planted claw. Purchase still requires contact.
+		result.merge({"leap":64.0,"boost":28.0,"burn":0.075,"gyro":0.35,
+			"twist":1.75,"seek":0.32,"grab":1.25,"aggression":1.05},true)
 	return result
 
 

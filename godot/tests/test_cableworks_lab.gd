@@ -37,10 +37,39 @@ func choose(label: String) -> void:
 			return
 	check(false,"Offer preset "+label)
 
+func check_presets() -> void:
+	for profile: String in Settings.IDS:
+		for preset: String in Settings.lab_presets(profile):
+			check(Settings.valid(Settings.preset(profile,preset)),profile+" bounds for "+preset)
+	panel._select(0)
+	var before: Dictionary = panel._values(strip.tuning)
+	choose("Tight turns")
+	check(panel._values(strip.tuning) == before and panel._load_button.text == "Load → A","Preview leaves A unchanged")
+	panel.fields.reach.value = 67
+	panel._name.text = "Tight turns"
+	panel._save()
+	panel.library.refresh(strip)
+	panel._select(0)
+	choose("• Tight turns")
+	panel._load_choice()
+	check(strip.tuning.cw_pure.reach == 76 and strip.tuning.cw_pure.rehook == 0,"Built-in short transfers")
+	choose("Tight turns")
+	panel._load_choice()
+	check(strip.tuning.cw_pure.reach == 67,"A saved name overlapping a newer built-in still loads")
+	for index in [2,3,4]:
+		panel._select(index)
+		var profile: String = Settings.IDS[index]
+		var preset := "Roll" if index == 4 else "Steady lift"
+		choose(preset)
+		panel._load_choice()
+		check(strip.tuning[profile] == Settings.preset(profile,preset) and strip.tuning[profile] != Settings.settings(profile),
+			profile+" loads "+preset)
+
 func exercise() -> void:
 	await process_frame
 	check(bench.modal_input_blocked(),"Modal input isolation")
 	check(panel.fields.size() == Settings.BOUNDS.size(),"Bounded control for every motor parameter")
+	check_presets()
 	panel._select(1)
 	choose("Blended")
 	panel._load_choice()
@@ -68,6 +97,7 @@ func exercise() -> void:
 	panel._latch.button_pressed = true
 	panel._quick.button_pressed = false
 	check(strip.bindings.get(KEY_SPACE) == KEY_I and not strip.quick and strip.latch,"Edited pilot actions")
+	check("Tap I to latch." in panel._release_hint.text,"Latch help follows the cast binding")
 	panel._name.text = "High wire"
 	panel._save()
 	if not check(FileAccess.file_exists(path),"Save named handling · " + panel._hint.text): return
@@ -115,6 +145,10 @@ func exercise() -> void:
 	choose("Catch assist")
 	panel._load_choice()
 	check(panel.fields.leap.visible and not panel.fields.jet.visible and strip.tuning.cw_trihex.assist == 6,"Tripod controls and catch assist")
+	# The dummy display reports no usable desktop, so popup_centered_clamped
+	# opens at the scrollable minimum. Exercise the normal desktop size here.
+	if DisplayServer.get_name() == "headless":
+		panel.size = panel.get_node("WorkbenchLabWindowPolicy").preferred_physical
 	await process_frame
 	await process_frame
 	print("CW_LAB ",panel.size," last field ",panel.fields.grab.get_global_rect()," population ",panel.fields.size())

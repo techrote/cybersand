@@ -21,7 +21,7 @@ const LINE := {
 const RIDE := {
 	"brake":["Brake · cells/s²",10.0,"Maximum braking on a support while S is held."],
 	"traction":["Traction · 0–1",0.01,"Counter line pull along the deck while braced. Zero allows more slip."],
-	"jet":["Jet · cells/s",1.0,"Velocity change per fresh Q/E burst. Always screen-relative."],
+	"jet":["Jet · cells/s",1.0,"Velocity change per lateral burst. Always screen-relative."],
 	"reserve":["Reserve · shots",1.0,"Capacity shared by both directions. Bank changes do not refill it."],
 	"recharge":["Recharge · shots/s",0.05,"Sidejet recharges outside burst lock. Trihex needs purchase."],
 	"leap":["Leap · cells/s",1.0,"Initial launch from two feet."],
@@ -35,6 +35,16 @@ const RIDE := {
 const COMMANDS := {KEY_SPACE:"Cast",KEY_SHIFT:"Release",KEY_C:"Release",KEY_X:"Reel in",KEY_Z:"Pay out",
 	KEY_Q:"Jet / twist left",KEY_E:"Jet / twist right",KEY_M:"Use tool",KEY_T:"Cycle tool",KEY_Y:"Swap A/B",
 	KEY_O:"Brace shape",KEY_1:"Pure",KEY_2:"Sidejet",KEY_3:"Hauler"}
+const PURPOSE := {
+	"Free":"Fast take-up, responsive line, exact aim.",
+	"Physical":"Weightier 9d5e43b motor values with current geometry.",
+	"Catch assist":"6° catch cone and 0.13 s buffer. Set Assist to zero for exact aim.",
+	"Tight turns":"76-cell reach and fast reel under low ceilings. Rehook immediately.",
+	"Steady lift":"Slower take-up, more damping and stronger deck braking.",
+	"Roll":"Lower kicks, less gyro and stronger twists around a planted claw.",
+	"Blended":"Combine A/D swing pump with lateral jets.",
+	"Jet only":"No swing pump. Aim short 32 cells/s bursts left or right.",
+	"Overdrive":"No swing pump. 75 cells/s bursts and faster recharge."}
 
 var strip: Control
 var profiles: OptionButton
@@ -50,6 +60,8 @@ var _impacts: Control
 var _log: TextEdit
 var _tabs: TabContainer
 var _choices: OptionButton
+var _load_button: Button
+var _release_hint: Label
 var _name: LineEdit
 var _with_keys: CheckBox
 var _left: Button
@@ -115,7 +127,7 @@ func mount(controls: Control) -> void:
 	_choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_choices.item_selected.connect(_choose)
 	row.add_child(_choices)
-	strip.wb._button(row,"Load",_load_choice)
+	_load_button = strip.wb._button(row,"Load",_load_choice)
 	_with_keys = CheckBox.new()
 	_with_keys.text = "Load keys"
 	_with_keys.tooltip_text = "Also restore the saved pilot keys, latch and quick-slot preferences for every ride."
@@ -141,8 +153,10 @@ func mount(controls: Control) -> void:
 	for key: String in RIDE: _field(grid,key,RIDE[key])
 	var compare := HBoxContainer.new()
 	handling.add_child(compare)
-	_punch = strip.wb._button(compare,"Punch 32",_set_jet.bind(32.0))
-	_boost = strip.wb._button(compare,"Overdrive 75",_set_jet.bind(75.0))
+	_punch = strip.wb._button(compare,"Jet 32",_set_jet.bind(32.0))
+	_boost = strip.wb._button(compare,"Jet 75",_set_jet.bind(75.0))
+	for button in [_punch,_boost]:
+		button.tooltip_text = "Change only burst speed in cells/s. Keep the current pump and recharge."
 	_description = _label(compare,"")
 	_description.clip_text = true
 	_description.add_theme_color_override("font_color",Color("70e5cf"))
@@ -202,7 +216,9 @@ func _build_keys(parent: Control) -> void:
 	row.add_child(_quick)
 	_latch = CheckBox.new()
 	_latch.text = "Latch rope"
-	_latch.toggled.connect(func(on): strip.latch = on)
+	_latch.toggled.connect(func(on):
+		strip.latch = on
+		_show_keys())
 	row.add_child(_latch)
 	_label(row,"All rides and both banks")
 	strip.wb._button(row,"Default keys",_default_keys)
@@ -213,8 +229,9 @@ func _build_keys(parent: Control) -> void:
 		var button: Button = strip.wb._button(grid,"",_listen.bind(key))
 		button.custom_minimum_size.x = 95
 		keys[key] = button
-	_label(parent,"Select a key and press its replacement. Occupied keys swap. Esc cancels.")
-	_label(parent,"A/D steer   ·   S brake or grip   ·   W leap   ·   aim with the mouse.")
+	_label(parent,"Select a key, then press its replacement. Occupied keys swap. Esc cancels.")
+	_label(parent,"A/D steer   ·   S brake or grip   ·   W leap   ·   1/2/3 swap only with each other.")
+	_release_hint = _label(parent,"")
 
 func _snapshot_impacts() -> void:
 	var session: Node = strip.wb.host.physical_actor_session
@@ -279,11 +296,16 @@ func _values(bank: Dictionary) -> Dictionary:
 	return Settings.resolve(_profile,{"cw_tuning":bank.get(_profile,{})})
 
 func _match(values: Dictionary) -> String:
-	for label: String in Settings.presets(_profile):
-		if Settings.preset(_profile,label) == values: return label
+	for label: String in Settings.lab_presets(_profile):
+		if Settings.preset(_profile,label) == values: return _factory_label(label)
 	for label: String in _saved():
 		if _saved()[label].tune == values: return label
 	return "Custom"
+
+func _factory_label(label: String) -> String:
+	# Preserve v1 user names, even those identical to a newer preset.
+	while _saved().has(label): label = "• " + label
+	return label
 
 func _saved() -> Dictionary:
 	return library.rides.get(_profile,{})
@@ -298,6 +320,7 @@ func _update_banks() -> void:
 		bank.text = ("B · " if is_b else "A · ") + _match(current if active else other)
 		bank.tooltip_text = bank.text + (" · active" if active else " · activate all rides in this bank")
 	_copy.text = "Copy B → A" if strip.bank_b else "Copy A → B"
+	_load_button.text = "Load → B" if strip.bank_b else "Load → A"
 	_copy.disabled = current == other
 	for key: String in fields:
 		var differs: bool = not is_equal_approx(current[key],other[key])
@@ -331,11 +354,15 @@ func _change(value: float, key: String) -> void:
 
 func _refresh_choices(preferred: String) -> void:
 	_choices.clear()
-	var labels := Settings.presets(_profile)
+	var labels: Array[String] = []
+	for preset: String in Settings.lab_presets(_profile):
+		labels.append(_factory_label(preset))
+		_choices.add_item(labels.back())
+		_choices.set_item_metadata(_choices.item_count-1,preset)
 	var names := _saved().keys()
 	names.sort()
 	labels.append_array(names)
-	for label in labels: _choices.add_item(label)
+	for label in names: _choices.add_item(label)
 	var index := maxi(0,labels.find(preferred))
 	_choices.select(index)
 	_choose(index)
@@ -353,18 +380,15 @@ func _choose(index: int) -> void:
 	_delete.disabled = not custom
 	_with_keys.disabled = not custom
 	_with_keys.button_pressed = false
-	if choice == "Physical":
-		_message("Load 9d5e43b motor values with current geometry. Use Stock Swinger for the original rig.")
-	elif choice == "Catch assist":
-		_message("Load a 6° catch cone and 0.13 s buffer. Set Assist to zero for exact aim.")
-	elif custom:
-		_message("Load “%s” into the active bank. Check Load keys to replace shared bindings." % choice)
-	else: _explain()
+	if custom:
+		_message("Saved preset · Load to apply. Check Load keys to replace shared bindings.")
+	else:
+		_message("Built-in · Load to apply. " + PURPOSE[_choices.get_item_metadata(index)])
 
 func _load_choice() -> void:
 	var label := _choice()
 	var row: Dictionary = _saved().get(label,{})
-	strip.tuning[_profile] = Settings.preset(_profile,label) if row.is_empty() else row.tune.duplicate()
+	strip.tuning[_profile] = Settings.preset(_profile,_choices.get_item_metadata(_choices.selected)) if row.is_empty() else row.tune.duplicate()
 	_original[strip.bank_b][_profile] = strip.tuning[_profile].duplicate()
 	var restore: bool = not row.is_empty() and _with_keys.button_pressed
 	if restore:
@@ -379,7 +403,7 @@ func _load_choice() -> void:
 func _target() -> String:
 	var label := _name.text.strip_edges()
 	if not Library.valid_name(_profile,label):
-		_message("Use a new preset name of 1–36 characters. Built-in names are reserved.",true)
+		_message("Use a name of 1–36 characters. Original preset names and Custom are reserved.",true)
 		return ""
 	return label
 
@@ -435,7 +459,8 @@ func _message(text: String, warn: bool = false) -> void:
 	_hint.add_theme_color_override("font_color",Color("ffcb80") if warn else Color("9fbfd3"))
 
 func _explain() -> void:
-	_message("Edit the active bank. %s swaps banks in play without dropping the rope. Tune releases held controls." % strip.legend(KEY_Y))
+	_message("Editing %s · Choose then Load. %s swaps banks in play with rope intact. Tune releases controls." % [
+		"B" if strip.bank_b else "A",strip.legend(KEY_Y)])
 
 func _default_keys() -> void:
 	strip.bindings.clear()
@@ -459,6 +484,9 @@ func _show_keys() -> void:
 		keys[key].text = "…" if key == _waiting else strip.legend(key)
 	_latch.set_pressed_no_signal(strip.latch)
 	_quick.set_pressed_no_signal(strip.quick)
+	var cast := "Tap %s to latch." if strip.latch else "Hold %s to cast. Let go to release."
+	_release_hint.text = "Mouse aims   ·   " + cast % strip.legend(KEY_SPACE) + "   ·   %s or %s releases." % [
+		strip.legend(KEY_SHIFT),strip.legend(KEY_C)]
 
 func _capture_key(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
@@ -471,7 +499,8 @@ func _capture_key(event: InputEvent) -> void:
 	elif _waiting != KEY_NONE:
 		set_input_as_handled()
 		if event.ctrl_pressed or event.meta_pressed or event.alt_pressed or not strip.rebind(_waiting,event.keycode):
-			_message("Reserved. Try a pilot key, I, L, comma, slash or a keypad digit.",true)
+			_message("Quick slots swap only among 1, 2 and 3." if _waiting in strip.SLOTS else
+				"Reserved. Try a pilot key, I, L, comma, slash or a keypad digit.",true)
 			return
 		_waiting = KEY_NONE
 		_show_keys()
