@@ -1,19 +1,24 @@
 """Greenglass headworks, west end. Coordinates local to the port keel.
 
-The high water main comes from the east. Below the wreck the assay instead
+The wash signal comes from the east. Below the wreck the assay instead
 works on brine from a finite etch. The catch for the big spill has no outlet.
 """
 import hashlib
 import json
 import zlib
 
-from ship import (REPO, Map, np, deck, pier, post, truss, knee, tube, tubelight,
-                  sourlight, panels, ladder, lift, cables, room, fill, way_down,
-                  still, pump, cylinder, handwheel, pilot, manifold, pendant, lab,
+if __name__ == '__main__':
+    import sys
+    from pathlib import Path
+    tools = Path(__file__).resolve().parents[1]
+    sys.path[:0] = [str(tools/'salt_choir'), str(tools/'matterworks')]
+
+from ship import (REPO, Map, np, deck, post, truss, knee, tube, tubelight,
+                  sourlight, panels, lift, cables, room, fill, way_down,
+                  still, pump, cylinder, handwheel, manifold, pendant, lab,
                   CHEQUER, CAST, COPPER, STEEL, DARK, BRASS, VESSEL, GLOW, BLACK,
-                  INK, SEAM, SOOT, WELD, LIP, SCORED, SIGNAL, HAZ, CLEAR, OXIDE,
-                  SHEET, TILE, BONE, WHITE, AMBER, GREEN, YEL)
-from lights import light
+                  INK, SEAM, SOOT, WELD, LIP, SCORED, SIGNAL, HAZ, OXIDE,
+                  SHEET, WHITE, AMBER, GREEN, YEL)
 
 LINER = 'glazed-lining'
 GOLD = 'signal-lamp@lamp-amber'
@@ -29,7 +34,7 @@ def landmarks(m):
     west = Map('', '', 2048, 1024, version=2)
     a = np.frombuffer(raw, np.uint8).reshape(1024, 2048, 3).astype(np.uint32)
     west.P.a[:] = a[:,:,0] + (a[:,:,1] << 8) + (a[:,:,2] << 16)
-    for k, p in zip(('scripted', 'effects', 'background'), (west.D, west.B, west.F)):
+    for k, p in zip(('scripted', 'effects'), (west.D, west.B)):
         for x, y, w, h, colour in doc['planes'][k]:
             p.a[y:y+h, x:x+w] = colour
     # An octagonal room open through both girders, the inspection gallery
@@ -72,8 +77,22 @@ def drumhouse(m):
     # Each top beam delivers its load to the outer hull or the two top stays.
     post(p, 662, 0, 220, 18, CAST, False)
     p.rect(348, 0, 388, 10, CAST)
-    for x in (355, 397, 439, 481, 523, 565, 607, 649, 691):
-        tube(f, [(x, 9), (x, 66)], 23, STEEL if x%3 else BRASS, collar=36)
+    # The return stubs are close enough to read against their header.
+    # Keep them on the same wall so panning cannot detach the ends.
+    b.rect(354,10,382,56,INK)
+    for x in (374, 412, 483, 514, 586, 629, 700):
+        tube(b, [(x,10),(x,66)], 22, STEEL if x%2 else BRASS, collar=0)
+        d.rect(x-13,31,26,4,SCORED).rect(x-13,31,26,1,SHEET)
+    for x in (365,491,683):
+        tubelight(d,x,10,31,AMBER)
+    # Load the eaves visually with a low stepped return plenum.
+    b.rect(754,140,216,40,SOOT).rect(754,140,216,4,LIP)
+    b.rect(754,162,216,13,INK).rect(754,162,216,2,SCORED)
+    b.rect(751,118,112,24,WELD).rect(751,118,112,3,LIP)
+    for x in (766,810,854,898,942):
+        d.rect(x,145,18,32,SCORED).rect(x+3,148,12,26,INK)
+        d.rect(x+5,152,8,16,'bronze').rect(x+5,156,8,2,AMBER)
+    tubelight(d,786,210,40)
     for x in (152,190,264,304):
         cylinder(b, x, 220, 25, 87, STEEL, 12, bands=(.25,.6,.84))
         d.rect(x+8, 160, 7, 36, INK).rect(x+9, 162, 5, 32, GREEN)
@@ -85,7 +104,7 @@ def drumhouse(m):
     tubelight(d, 420, 168, 64)
     tubelight(d, 548, 168, 64)
     for x in (686, 710):
-        tube(m.F, [(x,83),(x,220)], 16, COPPER, collar=62)
+        tube(b, [(x,83),(x,220)], 16, COPPER, collar=0)
     deck(m, [(0,300), (110,300)], 13)
     deck(m, [(238,300), (336,300)], 13)
     deck(m, [(920,300), (1024,300)], 13)
@@ -140,6 +159,12 @@ def drumhouse(m):
     tube(m.F, [(62,1102),(62,1302)], 28, COPPER, collar=54)
     tube(m.F, [(301,1102),(301,1382)], 28, VESSEL, collar=54)
     cables(b, [(0,1074),(336,1074)],4)
+    for y in (354,590,834):
+        for x in (136,192):
+            d.rect(x,y,38,2,INK).rect(x+2,y+2,34,1,AMBER)
+            b.rect(x,y-18,38,16,SCORED).rect(x+2,y-16,34,12,INK)
+            for a in range(x+6,x+34,6):
+                b.rect(a,y-16,2,12,'bronze')
     for x in (156,212):
         cylinder(d,x-14,1090,28,26,STEEL,bands=(.4,.8))
     return m
@@ -183,7 +208,10 @@ def assay(m):
     pump(d,361,1061,46,30)
     manifold(d,360,1106,60,35)
     tubelight(d, 360, 856, 32)
-    tubelight(d, 582, 852, 26)
+    tubelight(d, 384, 880, 40, AMBER)
+    tubelight(d, 582, 855, 26)
+    tubelight(d, 474, 1015, 37, AMBER)
+    tubelight(d, 372, 1004, 30, AMBER)
     for y in (922,1002,1080):
         still(b,584,y,22,57)
     room(m,'works',678,737,852,1000,('drum',34,106,BRASS,6),c=0)
@@ -200,6 +228,7 @@ def launder(m):
         b.rect(x,935,6,412,INK).rect(x+1,935,2,412,SCORED)
     for x in (786,926):
         tubelight(d,x,930,44)
+        d.rect(x-4,930,4,31,SCORED).rect(x+44,930,4,31,SCORED)
     # Catch the upper gallery on its own full-height piers. Walkways on
     # the east side have an open hatch out to the motor access throat.
     p.rect(772,968,156,14,CAST).rect(772,968,156,2,LIP)
@@ -212,22 +241,23 @@ def launder(m):
     p.rect(782,1169,113,9,'toxic-sludge')
     p.rect(799,1178,92,1,'hydraulic-lime')
     p.rect(782,1178,16,1,'drench-pad')
-    # Dropping the loose salt first delays the wash. It is a finite charge,
+    # A small salt dose can enter the wash. It is a finite charge,
     # held over the same open chute, not a separate demonstration box.
     p.rect(772,977,54,5,CAST).rect(778,982,5,38,CAST).rect(818,982,5,38,CAST)
     p.rect(783,996,35,18,'salt')
     p.rect(783,1014,35,6,SIGNAL).rect(783,1016,35,2,HAZ)
-    p.rect(779,1204,9,41,CAST)
+    p.rect(777,1204,18,42,CAST)
     p.rect(772,1186,130,18,CAST).line([(773,1256),(856,1198)],CAST,12)
-    p.rect(772,1328,164,14,CAST).rect(772,1321,164,7,LINER)
+    # Keep the clay one block above the slab. Across a strain-block
+    # boundary its weak contact must not carry the high gallery as well.
+    p.rect(772,1320,164,22,CAST)
     for x in range(772,925,29):
         post(p,x,1342,1384,15,CAST,False)
     p.rect(932,1056,7,274,LINER).rect(772,1246,6,75,LINER)
-    p.rect(828,1314,20,7,'swell-clay')
-    p.rect(798,1321,64,1,'copper-laminate')
-    p.rect(862,1321,40,1,'sea-cement')
+    p.rect(828,1313,20,7,'swell-clay')
+    p.rect(916,1299,4,21,'copper-laminate')
     post(p,920,918,1384,12,CAST,False)
-    p.rect(920,1316,1,1,'float-switch').rect(921,1316,21,1,MESH)
+    p.rect(916,1316,1,1,'float-switch').rect(917,1316,25,1,MESH)
     p.rect(942,1314,12,5,'signal-lamp@lamp-green')
     # A diagonal jump passes the pulse across the seam without a load path.
     # Overhead routing leaves the whole water column free below the lid.
@@ -248,14 +278,17 @@ def launder(m):
     d.rect(931,994,93,22,INK).rect(931,1000,92,13,SCORED)
     cables(b,[(938,990),(1024,990)],3)
     handwheel(d,960,1010,8)
-    tubelight(d,847,969,32)
+    tubelight(d,858,982,43)
     handwheel(d,880,969,8)
     d.rect(815,1055,23,2,YEL).rect(815,1058,23,2,OXIDE)
     for y in (1018,1040):
         d.rect(845,y,16,2,SHEET)
     for y in (1202,1226,1250,1274,1298):
         d.rect(922,y,6,2,SHEET)
-    tubelight(d,823,1203,30,WHITE)
+    tubelight(d,826,1208,40,WHITE)
+    tubelight(d,865,1342,31,AMBER)
+    tubelight(d,882,1083,24,AMBER)
+    d.rect(892,1057,4,26,SCORED).rect(892,1057,1,26,SHEET)
     tubelight(d,954,1210,32,AMBER)
     cylinder(d,959,1302,28,69,COPPER,12,bands=(.2,.8))
     pump(d,946,1384,47)
@@ -273,6 +306,7 @@ def build(m):
         post(p,x,761,1384,14,CAST,False)
     post(p,496,1134,1151,14,CAST,False)
     post(p,645,1134,1151,14,CAST,False)
+    p.rect(628,1326,13,4,LINER)
     for x in (757,906):
         post(p,x,500,918,14,CAST,False)
     post(p,757,918,1384,17,CAST,False)
@@ -313,6 +347,7 @@ def build(m):
     tube(m.F,[(996,313),(996,792),(960,828),(960,918)],22,COPPER,collar=52)
     for y in (314,493,628,739,842):
         tubelight(d,935,y,24,AMBER)
+        d.rect(973,y+22,5,24,INK).rect(974,y+24,3,20,'copper')
     for y in (302,478,918,1110):
         d.rect(747,y,20,4,SHEET).rect(747,y+2,20,1,INK)
     for y in (780,792):
@@ -343,3 +378,65 @@ def check_acid():
             plate = (a[y+36:y+42,x+22:x+46] == ID[name]).sum()
             below = (a[y+42:y+74,x+4:x+64] == ID['acid']).sum()
             print(tick,name,plate,below)
+
+
+def check_wash():
+    """Native material test, no mechanical owner. Compare water arrival,
+    salt dosing, a cut input, and independent hand releases in this geometry.
+    These are test edits on a cropped plane. No runtime controller is shipped.
+    """
+    import bench
+    from ship import ID
+    local = Map('', '', 1024, 1408, version=2)
+    local.lights = []
+    build(local)
+    # Preserve the port geometry and stub the external lead up to the spark.
+    crop = np.zeros((576,768), dtype=np.uint32)
+    crop[:,:704] = local.P.a[832:,320:]
+    crop[178,704:744] = ID[MESH]
+    power = (100,717,178,3,1,'spark')
+    modes = {
+        'wash+assay': [power, (100,182,78,12,9,'empty'), (100,227,484,10,11,'empty'),
+                       (1650,304,395,9,10,'empty'), (100,646,272,9,10,'empty')],
+        'salt': [(86,475,181,10,9,'empty'), power],
+        'open-circuit': [(96,690,178,4,1,'empty'), power],
+    }
+    ticks = [0,80,360,420,480,560,770,980,1280,1650,2300]
+    for mode, edits in modes.items():
+        for tick,frame in bench.run(crop,ticks,edits):
+            a = bench.material(frame)
+            wash = a[118:,454:620]
+            base = a[366:500,454:620]
+            assay = a[:288,:270]
+            spill = a[300:560,175:340]
+            brine = a[278:350,620:]
+            def count(region, name):
+                return int((region == ID[name]).sum())
+            row = dict(sludge=count(wash,'toxic-sludge'), saltwater=count(wash,'brine'),
+                       lime=count(wash,'hydraulic-lime'), catch=count(base,'water'),
+                       seal=count(base,'swollen-clay'), control=count(brine,'toxic-sludge'),
+                       brine_arrived=count(brine,'brine'), patina=count(assay,'verdigris-copper'),
+                       tar=count(assay,'tar-block'), assay_acid=count(assay,'acid'),
+                       sump_acid=count(spill,'acid'), prop=count(spill,'copper'),
+                       lining=count(spill,LINER))
+            print(mode, tick, row)
+            if tick == 0:
+                untouched = row
+            if tick == 80 or mode == 'open-circuit':
+                assert row == untouched, (mode, tick, row)
+            if tick == 1650:
+                before_ash = row
+            if tick == 2300 and mode != 'open-circuit':
+                assert row['sludge'] == 0 and row['catch'] > 0 and row['seal'] > 0
+                assert row['control'] == untouched['control']
+                if mode == 'salt':
+                    assert row['saltwater'] > 0 and row['tar'] == 0
+                else:
+                    assert row['brine_arrived'] > 0 and row['patina'] > 0 and row['tar'] > 0
+                    assert row['prop'] < untouched['prop'] and row['lining'] == untouched['lining']
+                    assert row['sump_acid'] < before_ash['sump_acid']
+
+
+if __name__ == '__main__':
+    check_acid()
+    check_wash()

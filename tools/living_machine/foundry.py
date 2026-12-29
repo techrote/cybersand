@@ -80,6 +80,7 @@ def loft(m):
     stock.beat(p, 397, 235)
     stock.pair(p, 472, 235, 45, 52, 'water', 'quicklime-block')
     tubelight(d, 423, 151)
+    post(p, 820, 76, 235, 14, CAST, False)
     # This is the only broad uninterrupted floor over the falling charge.
     deck(m, [(2, 300), (WIDTH-2, 300)], 21, plate=CAST)
     truss(p, 8, WIDTH-10, 321, 21, 32, CAST)
@@ -87,8 +88,15 @@ def loft(m):
         way_down(m, x, x+28, 300, 44, to=floor, hang=True)
     post(p, 16, 320, 504, 9, CAST, False)
     post(p, 1710, 320, 1338, 14, CAST, False)
+    # An armoured jamb at the top of the turbine. The east and west
+    # galleries end here. Keep all of this load off the smoke stack.
+    post(p, 1030, 0, 350, 24, CAST, False)
+    for y in (262, 280):
+        p.rect(1030, y, 24, 4, HAZ)
+    bulkhead(d, 1022, 258, AMBER)
+    bulkhead(d, 1062, 258, AMBER)
     # Long-span braces leave the inspection landing and the mast free.
-    for x, end in [(104, 120), (1224, 1252), (1290, 1322), (1618, 1642)]:
+    for x, end in [(104, 120), (1224, 1252), (1618, 1642)]:
         foot = 420 if x == 104 else 668
         post(p, x, 339, foot, end-x, CAST, False)
         p.poly([(x-42, 341), (end+42, 341), (end, 386), (x, 386)], CAST)
@@ -98,6 +106,13 @@ def loft(m):
     post(p, 1110, 336, 674, 22, CAST, False)
     # Bone-white sampler on one side of the gap, the warm rebuild shop on the other.
     room(m, 'lab', 698, 1016, 86, 235, ('mill', 66, 75), ('desk', 42), tubes=(724, 860, 947))
+    # Grow a quartz blank for the arm, and foam the maintenance wick in the oil locker.
+    for x, y in ((790, 572), (1514, 203)):
+        p.rect(x, y, 48, 32, WELD).rect(x+3, y+3, 42, 26, 0)
+    p.rect(793, 575, 42, 26, 'crystal-solution').rect(814, 600, 1, 1, 'quartz-crystal')
+    p.rect(1517, 224, 42, 8, 'oil').rect(1536, 209, 4, 23, 'wick-fibre')
+    for q in (9, 24, 39):
+        p.rect(1514+q, 206, 1, 1, 'reactive-foam')
     arm(d, 904, 90, [(904, 97), (876, 132), (919, 178)], t=12)
     # Morph-gel casting sockets under the arm. The two end pins inhibit setting.
     p.rect(850, 210, 132, 25, WELD).rect(850, 210, 132, 2, LIP)
@@ -156,7 +171,19 @@ def pressure_frame(m):
     p.rect(1120, 784, 104, 14, spine.LIGHT_)
     for y in (640, 786):
         deck(m, [(1272, y), (1290, y)], 12)
+    # Integral bunker ribs. The falling mass bears on the chute cheeks
+    # as well as the contacts. Cradle the whole chute on the buried footing.
+    for x in (168, 242):
+        p.rect(x, 226, 22, 190, CAST)
+        p.rect(x+2, 228, 4, 188, SCORED)
+    p.rect(154, 227, 30, 189, CAST).rect(248, 227, 28, 189, CAST)
+    # The tray is open on both sides below the glazing. Do not extend
+    # either rib into the final ninety rows containing the four-cell gap.
     spine.feed(m)
+    p.rect(154, 500, 144, 38, CAST)
+    p.rect(182, 538, 80, 416, CAST)
+    p.rect(186, 548, 72, 52, 0).rect(186, 630, 72, 76, 0)
+    p.rect(186, 726, 72, 104, 0).rect(186, 864, 72, 90, 0)
     spine.water(m)
     spine.heat(m)
     spine.recovery(m)
@@ -168,21 +195,10 @@ def pressure_frame(m):
     stock.vat(p, 198, 706, 48, 66, 'alloy-filings', window='filings-grate')
     stock.pair(p, 252, 404, 32, 44, 'brine', 'quicklime-block')
     # Return water wakes the lime works. A wetted float reads actual arrival.
-    p.rect(1026, 936, 198, 18, 'glazed-lining').rect(1078, 920, 108, 16, 'quicklime-block')
+    p.rect(1026, 936, 198, 18, 'glazed-lining').rect(1078, 920, 108, 16, 'hydraulic-lime')
     p.rect(1186, 934, 38, 2, 'float-switch').rect(1186, 936, 38, 4, 'signal-lamp@lamp-green')
     dress.signals(m)
     spine.line(m)
-    # Both takeoffs are branches, no closed circuit around the cut link.
-    spine.cable(p, [(326, 505), (326, 626), (0, 626)])
-    # A corner contact passes a pulse without cantilevering the starter off
-    # the first wire. Each side is fixed independently to the nearest pier.
-    for x in (70, 134, 230, 310):
-        p.rect(x, 626, 1, 1, 0).rect(x, 625, 2, 1, 'memory-mesh')
-    spine.cable(p, [(1624, 766), (WIDTH-1, 766)])
-    for x in (12, 50, 106, 204, 242, 282, 1650, 1694):
-        y = 627 if x < 330 else 767
-        p.rect(x, y, 15, 3, 'signal-lamp@lamp-amber')
-        d.rect(x-2, y-4, 19, 10, WELD)
     p.rect(1387, 104, 15, 4, 'smoke-eye')
     spine.cable(p, [(1386, 105), (1347, 105), (1347, 146)])
     p.rect(1300, 146, 47, 34, 'powered-louvre').rect(1300, 180, 48, 4, CAST)
@@ -190,6 +206,9 @@ def pressure_frame(m):
     dress.tower(m)
     dress.relay(m)
     dress.basin(m)
+    # This gantry is outside the pressure vessel behind the fall.
+    m.F.a[321:471, 620:1160] = b.a[321:471, 620:1160]
+    b.a[321:471, 620:1160] = 0
     dress.foundry(m)
     dress.trim(m)
 
@@ -198,7 +217,7 @@ def build(m):
     # The foundry has its own change of datum, at the underside of the hanging concourse.
     steel = Map('cast', '', WIDTH, 1024, version=2)
     pressure_frame(steel)
-    for layer in 'PDB':
+    for layer in 'PDBF':
         getattr(m, layer).a[OFFSET:] = getattr(steel, layer).a
     loft(m)
     p, b, d = m.P, m.B, m.D
@@ -211,6 +230,7 @@ def build(m):
     deck(m, [(8, 963), (104, 963)], 12)
     for y in (450, 610, 840, 1050, 1280):
         tubelight(d, 32, y, 23, AMBER)
+
     # The receiving side of the mould is a wet, bright airlock.
     for y in (690, 828, 972, 1110, 1236):
         deck(m, [(1642, y), (1680, y)], 9)
@@ -219,6 +239,8 @@ def build(m):
     ladder(d, 1694, 670, 1338)
     for y in range(704, 1320, 31):
         ledge(p, 1642, y, 1)
+    # The jib lives above a clear heat break, on its own two legs.
+    p.rect(770, 572, 20, 32, CAST)
     # A raked turbine overlooks the fall, and a high inspection gantry hangs
     # from the roof, well above the catch and cut off from its load path.
     for x in (768, 1036):
@@ -232,7 +254,17 @@ def build(m):
         def point(r, off=0):
             return round(958+r*np.cos(a+off)), round(516+r*np.sin(a+off))
         d.line([point(28), point(47, .25)], LIP, 3)
-    stock.vat(p, 794, 604, 44, 54, 'oil', lid='ember-screen')
+    exchange(m)
+    # Run the two branches on the finished stock. Mesh accepts a corner
+    # pulse but two structural parts touching at a corner are independent.
+    spine.cable(p, [(326, 889), (326, 906), (84, 906), (84, 1010), (0, 1010)])
+    spine.cable(p, [(1624, 1150), (WIDTH-1, 1150)])
+    for x, y in ((70, 1010), (1667, 1150), (1726, 1150)):
+        p.rect(x, y, 1, 1, 0).rect(x, y-1, 2, 1, 'memory-mesh')
+    for x, y in ((30, 1011), (50, 1011), (1650, 1151), (1694, 1151)):
+        p.rect(x, y, 15, 3, 'signal-lamp@lamp-amber')
+        d.rect(x-2, y-4, 19, 10, WELD)
+    tubelight(d, 808, 527, 24, WHITE)
     trunk(b, [(970, 450), (970, 414), (1020, 364), (1152, 364), (1190, 402), (1190, 672)], 25, COPPER)
     for x, y, w in ((348, 362, 68), (780, 618, 40), (1024, 618, 42), (1238, 687, 44)):
         tubelight(d, x, y, w, AMBER)
@@ -243,3 +275,63 @@ def build(m):
                      light('spot', 1420, 880, 90, spread=55, reach=440, falloff=.45,
                            colour='ffcd95', strength=1.9, name='Pour')])
 
+def exchange(m):
+    """Counterflow heat exchangers and the service crane above the open water.
+    The swing of the hook and the pipes stay behind both flow paths.
+    """
+    p, d, b = m.P, m.D, m.B
+    # Deep angled return from below the cold store to the two knock-out drums.
+    for x, height in ((1484, 190), (1552, 214)):
+        cylinder(b, x, 678, 61, height, VESSEL, 24, 8, (.2, .7, .85))
+        tube(b, [(x+28, 678-height+3), (x+28, 397), (x-12, 357),
+                 (x-120, 357)], 13, STEEL, collar=40)
+        d.rect(x+8, 560, 8, 69, INK).rect(x+10, 568, 3, 58, 'copper')
+        for y in range(568, 632, 10):
+            d.rect(x+14, y, 4, 1, YEL)
+        pendant(d, x+30, 345, 69)
+    for y in (398, 510, 621):
+        b.rect(1248, y, 354, 5, SCORED).rect(1248, y, 354, 1, LIP)
+    tube(b, [(1609, 924), (1609, 704), (1574, 669), (1574, 619)], 16, COPPER, collar=47)
+    for x in (1274, 1458, 1600):
+        tubelight(d, x, 687, 40, AMBER)
+    # A dark arch gives the water a silhouette. Leave the shaft free of
+    # traversable-looking ledges. A screen of steam pipes sits well behind.
+    panels(b, 630, 738, 392, 270, 'industrial-brick@brick-soot', INK, 98, 45)
+    for x in (660, 735, 960):
+        tube(b, [(x, 740), (x, 1020)], 23, DARK, collar=70)
+    trunk(b, [(606, 742), (697, 742), (794, 839), (1000, 839), (1060, 779),
+              (1060, 632), (1204, 488)], 27, COPPER, every=46)
+    crane(d, 782, 1060, 722, 892, 150)
+    for x in (661, 805, 980):
+        pendant(d, x, 717, 34, WHITE if x == 661 else AMBER)
+    tube(b, [(663, 340), (663, 406), (594, 475), (593, 590)], 13, COPPER, collar=47)
+    panels(b, 752, 346, 296, 94, 'cladding-panel@cladding-slate', INK, 62)
+    cylinder(b, 782, 439, 46, 71, BRASS, 8, bands=(.2, .75))
+    pump(b, 845, 439, 68, 52)
+    tube(b, [(802, 367), (802, 353), (879, 353), (879, 388)], 8, STEEL)
+    tubelight(d, 851, 345, 42, AMBER)
+    tubelight(d, 944, 440, 32, AMBER)
+    # Housings in the head of the high bridge. Two different processes can
+    # be examined through the same slot. A tube across the seams carries nothing.
+    for x in (94, 441, 900, 1380, 1634):
+        b.rect(x, 249, 44, 51, SEAM).rect(x+9, 256, 26, 44, INK)
+        b.rect(x+14, 264, 16, 28, SCORED).rect(x+14, 264, 16, 2, LIP)
+    for x in (982, 1202):
+        tubelight(d, x, 250, 29, WHITE)
+    for x in (740, 990, 1466):
+        cables(b, [(x, 264), (x+85, 264), (x+105, 284)], 3)
+    b.rect(136, 29, 198, 2, SCORED)
+    for x in (220, 328):
+        tubelight(d, x, 30, 27, WHITE)
+    for x in (56, 422, 820, 1100, 1392):
+        bulkhead(d, x, 322)
+    # Trays and nacelles along the lime return and the shaded glass screen.
+    for x in (1062, 1176):
+        tubelight(d, x, 1230, 28, AMBER)
+    for x, y in ((1343, 909), (1584, 909), (1370, 1082), (1555, 1082)):
+        pendant(d, x, y, 18, AMBER)
+    for x in (1355, 1565):
+        tube(b, [(x, 887), (x, 1075), (x-16, 1091), (x-16, 1186)], 14, DARK, collar=61)
+    # Cover the movement joint, but keep the steel out of Play.
+    tube(d, [(65, 906), (113, 906)], 6, COPPER)
+    tube(d, [(1650, 1146), (1728, 1146)], 5, BRASS)

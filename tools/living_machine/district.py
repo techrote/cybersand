@@ -9,8 +9,8 @@ from loads import loose
 import importlib
 
 HEIGHT = 1408
-BAYS = (('containment', 1024), ('foundry', 1728))
-TITLE = 'Salt Choir Â· The Living Machine'
+BAYS = (('containment', 1024), ('foundry', 1728), ('gardens', 1344), ('research', 768))
+TITLE = 'Salt Choir · The Living Machine'
 
 
 def blank(width):
@@ -25,7 +25,7 @@ def deep(m):
     f = m.F
     f.rect(0, 0, m.w, m.h, SOOT)
     r = rng(109)
-    for x in range(4, m.w, 96):
+    for x in range(1028, min(m.w, 2752), 96):
         w = int(r.integers(20, 50))
         f.rect(x, 52, w, 1332, INK).rect(x, 52, 3, 1332, SEAM)
         f.rect(x+6, 52, 5, 1332, SCORED).rect(x+w-6, 52, 5, 1332, SEAM)
@@ -35,9 +35,9 @@ def deep(m):
             f.rect(x, y, w, 12, SEAM).rect(x, y, w, 2, SCORED)
             if x%7 > 1:
                 f.rect(x+16, y+26, w-20, 63, SEAM)
-    for y in (194, 332, 810, 1260):
-        tube(f, [(0, y), (m.w, y)], 16, DARK, collar=76)
-    for x in range(16, m.w, 524):
+    for y in (332, 1260):
+        tube(f, [(1024, y), (min(2752, m.w), y)], 16, DARK, collar=76)
+    for x in range(1100, min(m.w, 2752), 524):
         trunk(f, [(x, 1384), (x, 882), (x+72, 810), (x+72, 412),
                   (x+180, 304), (x+180, 162), (x+280, 62)], 26, DARK, every=62)
 
@@ -84,6 +84,16 @@ def draw(parts=BAYS):
         offset += width
         seams.append(offset)
     joins(m, seams[:-1])
+    m.lights = [o for o in m.lights if o['name'] != 'Sluice']
+    # Reduce embedded flecks on the second wall while drawing. Leave all light
+    # sources, Play, fixtures and the immediate trim plane at full resolution.
+    b = m.B.a
+    for x, y, w, h, v in rects(b):
+        if w*h <= 4 and 0 < x < m.w-w and 0 < y < HEIGHT-h:
+            border = (b[y-1,x], b[y+h,x], b[y,x-1], b[y,x+w])
+            shade = max(border, key=border.count)
+            if shade and border.count(shade) >= 2 and v & 65535 not in (ID[AMBER], ID[WHITE], ID[GREEN], ID[CYAN]):
+                b[y:y+h,x:x+w] = shade
     return m
 
 
@@ -91,6 +101,5 @@ if __name__ == '__main__':
     m = draw()
     print('lights', [o['name'] for o in m.lights])
     print('loose', sorted(loose(m), key=lambda q: -q[-1])[:24])
-    print('planes', [len(rects(c.a)) for c in (m.D, m.B, m.F)])
-    print(save(m))
 
+    print(save(m))
