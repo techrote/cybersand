@@ -222,7 +222,24 @@ func _rate(hz: int) -> void:
 	host.free()
 
 
+func _held_journal() -> void:
+	var worker := AckProbe.new()
+	var first := _packet(worker,1,1,0)
+	var saved := first.render_patch_cells.duplicate()
+	var second := _packet(worker,2,1,1)
+	var merged := second.render_patch_cells.duplicate()
+	worker._clear_pending_render_patches()
+	var third := _packet(worker,3,1,2)
+	check(first.render_patch_cells == saved and first.render_patch_rectangles.size() == 6,
+		"appending and acknowledging a delta cannot mutate a retained packet")
+	check(second.render_patch_cells == merged and second.render_patch_rectangles.size() == 12
+		and second.render_patch_rectangles[10] == saved.size(), "cumulative offsets and bytes survive a later ACK")
+	check(third.render_patch_rectangles.size() == 6 and third.render_patch_rectangles[4] == 0,
+		"delivery after ACK starts its own byte range")
+
+
 func _run() -> void:
+	_held_journal()
 	check(DisplayServer.get_name() != "headless", "graphical backend required")
 	check(OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION") == "full", "explicit Full material selection")
 	if failures.is_empty():
