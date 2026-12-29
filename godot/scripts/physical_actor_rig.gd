@@ -815,7 +815,10 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 		movement = Vector2.ZERO
 	var slew: float = clampf(float(_profile.get("slew", 10.0)), 2.0, 40.0)
 	_smoothed_move = _smoothed_move.move_toward(movement, slew * dt)
-	_smoothed_trim = move_toward(_smoothed_trim, clampf(float(action.get("trim", 0.0)), -1.0, 1.0), slew * dt)
+	if _cable != null and (action.get("cw_slot",0) == 2 or (action.get("cw_slot",0) == 0 and _cable.slot == 2)):
+		_smoothed_trim = 0.0 # Sidejet uses these keys for discrete bursts.
+	else:
+		_smoothed_trim = move_toward(_smoothed_trim, clampf(float(action.get("trim", 0.0)), -1.0, 1.0), slew * dt)
 	if absf(movement.x) > 0.1:
 		_facing = signf(movement.x)
 	var desired_aim: Vector2 = action.get("aim", Vector2(_facing, -0.2))
@@ -925,6 +928,7 @@ func _advance_flight(action: Dictionary, delta: float, allowed: bool) -> void:
 
 
 func complete_step() -> void:
+	if _cable != null: _cable.refresh_hook(self)
 	if _boat_controller != null:
 		for body: RigidBody2D in _parts:
 			PhysicsServer2D.body_set_constant_force(body.get_rid(),Vector2.ZERO)

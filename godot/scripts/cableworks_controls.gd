@@ -73,7 +73,7 @@ func _model() -> String:
 	var session: Node = wb.host.physical_actor_session
 	if wb.pilot_slot < 0 or session == null: return ""
 	if _session != session.get_instance_id() or _pilot != wb.pilot_id():
-		if _session != session.get_instance_id(): tool = 0
+		tool = session.workbench_input_view(wb.pilot_slot).get("equipment",{}).get("cw_tool",0)
 		_session = session.get_instance_id()
 		_pilot = wb.pilot_id()
 		_pilot_model = str(wb.actor(wb.applied,_pilot).get("model",""))
@@ -81,6 +81,7 @@ func _model() -> String:
 	return _pilot_model
 
 func _next_tool() -> void:
+	if wb.host.physical_actor_session.workbench_input_view(wb.pilot_slot).equipment.get("drone",false): return
 	tool = (tool+1) % Tools.TOOLS.size()
 
 func cancel() -> void:
@@ -165,6 +166,7 @@ func refresh() -> void:
 	_title.disabled = i >= 3
 	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
 	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
+	_tools.disabled = view.equipment.get("drone",false)
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
 	_tools.tooltip_text = "Cycle tool here or press %s. %s uses it independently of the rope." % [legend(KEY_T),legend(KEY_M)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""

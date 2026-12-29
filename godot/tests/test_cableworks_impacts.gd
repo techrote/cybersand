@@ -87,6 +87,9 @@ func pilot() -> void:
 				action.aim = Vector2.LEFT
 				action.move = Vector2(-0.5,-1).normalized() if turn < 101 else Vector2(-1,0)
 			if cargo.drone: spent = true
+			if turn == 114:
+				session._equipment[0].charge = 0.0 # A return must never require a second launch.
+			if turn == 117: check(not cargo.drone,"empty mount can still bore and return")
 			if turn in [6,13,36,61,90,117]:
 				print("CW_TOOL ",turn," ",cargo.message," ",session._equipment[0].last_result," shots ",cargo.shots.size())
 	host.command = action

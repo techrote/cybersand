@@ -107,6 +107,7 @@ func advance(rig, action: Dictionary, dt: float, pressed: Vector3i, released: bo
 	var requested: int = action.get("cw_slot", 0)
 	var swapped := slot > 0 and requested > 0 and requested != slot
 	if swapped:
+		_cast_buffer = 0.0
 		slot = requested
 		profile = Settings.QUICK[slot - 1]
 	tune = Settings.resolve(profile, action)
@@ -305,14 +306,23 @@ func _pull_line(rig, action: Dictionary, dt: float) -> void:
 		rig._apply_rig_impulse(tangent * pump * tune.pump * dt * rig._total_mass)
 
 
+func refresh_hook(rig) -> void:
+	# Presentation follows the post-step pose. Never run the solver again
+	# here or emit a second pair of impulses for the same physics step.
+	if rig.rope_attached and not _refresh_anchor(rig):
+		_break(rig, rig.anchor)
+
+
 func observation(rig) -> Dictionary:
 	var points := PackedVector2Array()
+	var span := 0.0
 	if rig.rope_attached:
 		points.append(rig.centre())
 		points.append_array(_pivots)
 		points.append(rig.anchor)
+		for i in range(1, points.size()): span += points[i-1].distance_to(points[i])
 	return {"next":_next, "profile": profile, "slot": slot, "points": points, "pivots": _pivots.duplicate(),
-		"length": _length, "tension": rig.tension, "event": _event, "serial": _serial,
+		"length": span, "force_length": _length, "tension": rig.tension, "event": _event, "serial": _serial,
 		"event_time": _event_time, "event_point": _event_point, "reserve": reserve,
 		"capacity": capacity, "jet": _jet, "local": rig._anchor_local, "moving": _moving,
 		"pull": _pull, "reaction": _reaction, "limited": _limited}

@@ -14,6 +14,7 @@ var selected := 0
 var message := ""
 var steering := Vector2.ZERO
 var drone := false
+var _vertical_rearm := false
 var pending := {}
 var flash := {}
 var history: Array[Dictionary] = []
@@ -24,6 +25,12 @@ func cancel() -> void:
 		shots = shots.filter(func(s): return s.kind != DRONE)
 		drone = false
 		message = "Drone recalled"
+
+# This spends the payload already in flight, even if the mount has
+# since run out of charge, entered cooldown or moved against a wall.
+func bore() -> void:
+	for shot in shots:
+		if shot.kind == DRONE: shot.life = 0
 
 func status() -> String:
 	if drone: return "Drone · WASD steer · M bore & return"
@@ -39,7 +46,12 @@ func pilot(command: Dictionary) -> void:
 		selected = next
 		message = ""
 	steering = Vector2(command.get("move",Vector2.ZERO)).limit_length(1.0)
-	if drone: command.move = Vector2.ZERO
+	if drone:
+		_vertical_rearm = true
+		command.move = Vector2.ZERO
+	elif _vertical_rearm:
+		_vertical_rearm = absf(steering.y) > 0.3
+		command.move = Vector2(steering.x,0.0)
 
 func consume(gear, request: Dictionary) -> void:
 	pending = request.duplicate()
@@ -58,29 +70,25 @@ func finish_turn(ctl, gear) -> void:
 		pending = {}
 		if gear._pending.get("request_id") == request.request_id and gear._tick < gear._deadline:
 			var kind: int = request.kind
-			var returning := drone
 			var refused := _use(ctl,rig,request)
 			var ok := refused.is_empty()
-			if ok and stock[kind] > 0 and not returning: stock[kind] -= 1
+			if ok and stock[kind] > 0: stock[kind] -= 1
 			message = (TOOLS[kind] + " away" if kind != BEAM else "Brace seated") if ok else refused
 			var base: Dictionary = Catalog.entry(gear.usable_index)
 			request.merge({"accepted":ok,"consumed":ok,"reason":message,
-				"charge":gear.charge - (float(base.cost) if ok and not returning else 0.0),
+				"charge":gear.charge - (float(base.cost) if ok else 0.0),
 				"cooldown":float(base.cooldown) if ok else 0.0})
 			gear.accept_receipt(request,gear._generation,gear._tick,gear._deadline)
 	if not ctl.active(): return
 	for index in range(shots.size()-1,-1,-1):
-		if _fly(ctl,rig,shots[index]):
+		var spent := _fly(ctl,rig,shots[index])
+		if not ctl.active(): return # A failed edit can revoke this pilot and recall its drone.
+		if spent:
 			if shots[index].kind == DRONE: drone = false
 			shots.remove_at(index)
-		if not ctl.active(): break
 
 func _use(ctl,rig,request: Dictionary) -> String:
 	var kind: int = request.kind
-	if drone:
-		for shot in shots:
-			if shot.kind == DRONE: shot.life = 0
-		return ""
 	if stock[kind] == 0: return "Empty · restore start to restock"
 	var origin: Vector2 = request.origin
 	var aim: Vector2 = request.direction

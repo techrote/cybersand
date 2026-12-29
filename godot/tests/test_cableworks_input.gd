@@ -81,7 +81,7 @@ func run() -> void:
 	tap(KEY_2)
 	await turns(2)
 	var view: Dictionary = rig.observation().cable
-	check(view.slot == 2 and view.jet == 0 and view.reserve == view.capacity, "held Q did not fire on swap")
+	check(is_zero_approx(rig._smoothed_trim) and view.slot == 2 and view.jet == 0 and view.reserve == view.capacity, "held Q did not fire on swap")
 	check(rig.rope_attached and rig.anchor == first and rig.rope_length < initial,"continuous reel through switch")
 	await capture("cableworks-sidejet-held")
 	key_event(KEY_Q,false)
@@ -150,6 +150,13 @@ func run() -> void:
 	tap(KEY_2)
 	await turns(2)
 	check(rig.observation().action.cw_tuning.get("jet") == 75.0,"tuned packet reaches rig")
+	tap(KEY_T)
+	tap(KEY_M)
+	tap(KEY_T)
+	host._publish_workbench_keyboard()
+	await turns(3)
+	var cargo: RefCounted = session._equipment[0].salvage
+	check(cargo.stock[1] == 7 and cargo.stock[2] == 6 and cargo.selected == 2,"tool and aim captured on trigger edge")
 	bench.toggle_pause()
 	check(not rig.rope_attached and session._commands[0].is_empty(),"pause revokes pending input")
 	root.warp_mouse(previous_pointer)

@@ -1470,6 +1470,11 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
 			edges.append({"button": key, "pressed": bool(equipment_action.get(button, false))})
+			if button == "trigger" and edges.back().pressed and action.has("cw_tool"):
+				# The next sample can change both the payload and the aim
+				# before the trigger edge reaches the equipment owner.
+				edges.back()["cw_tool"] = action.cw_tool
+				edges.back()["aim"] = equipment_action.aim
 	for button: String in BoatInput.EDGES:
 		var key: String = "boat_" + button
 		var pressed := bool(action.get("boat",{}).get(button,false))
@@ -1704,6 +1709,9 @@ func advance(delta: float) -> void:
 				_button_edges[index].pop_front()
 				_applied_buttons[index][edge.button] = edge.pressed
 				changed[edge.button] = true
+				if edge.has("cw_tool") and not command.equipment.is_empty():
+					command.cw_tool = edge.cw_tool
+					command.equipment.aim = edge.aim
 			for button: String in BUTTON_KEYS:
 				command[button] = bool(_applied_buttons[index].get(button, false))
 			if command.has("boat"):

@@ -70,11 +70,22 @@ func around_lip() -> void:
 		check(change.rope_attached and change.cable.slot == slot and change.cable.jet == 0 \
 			and change.cable.reserve == wrap.cable.reserve and change.anchor == wrap.anchor \
 			and change.rope_length == wrap.rope_length and change.cable.pivots == wrap.cable.pivots, "taut switch %d" % slot)
+	place(Vector2(222, 169))
+	var chain := command(cast)
+	check(chain.rope_attached and chain.cable.pivots.size() == 2 and chain.cable.points.size() == 4, "both lower corners")
+	check(chain.cable.pull == Vector2.ZERO and chain.cable.length < chain.rope_length, "slack wrapped line is passive")
+	print("CW_CHAIN ",chain.cable)
 	place(START)
+	command(cast) # Unwind one lip at a time.
 	var free := command(cast)
 	check(free.rope_attached and free.cable.pivots.is_empty() and free.cable.pull == Vector2.ZERO, "clear unwrap without kick")
 	var release := command({"cw_slot": 2})
 	check(not release.rope_attached and release.cable.event == "release" and release.applied_impulse == Vector2.ZERO, "release on same tick as swap")
+	command(cast) # Inside rehook window.
+	command({"primary":true,"cw_slot":3})
+	for i in 5: command(cast)
+	check(not rig.rope_attached,"held cast buffer cleared on swap")
+	command({"cw_slot":2})
 	var jet := command({"cw_jet": -1})
 	check(jet.cable.jet == -1 and jet.cable.reserve == 2.0 and jet.applied_impulse.x < 0, "fresh left jet")
 	for slot: int in [3, 1, 2]:
