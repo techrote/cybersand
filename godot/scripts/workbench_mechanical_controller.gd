@@ -606,7 +606,10 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if strength: _give_way()
 	if not structures.doc.is_empty(): structures.completed()
 	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
-	if _walls != null: _walls.turn(completed_intervals)
+	if _walls != null:
+		_walls.turn(completed_intervals)
+		if _walls.last_fall.get("turn",-1) == completed_intervals and structures.last_event.get("turn",-1) != completed_intervals:
+			structures.last_event = _walls.last_fall
 	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
 	turn_finished.emit()
 

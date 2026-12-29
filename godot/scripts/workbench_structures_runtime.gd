@@ -95,7 +95,7 @@ func _observe() -> void:
 func fractured(cell: Vector2i) -> void:
 	if not doc.is_empty(): _observe()
 	if last_event.get("turn",-1) != ctl.completed_intervals:
-		_event("overload after redistribution","",cell)
+		_event("strain fracture · trigger unknown","",cell)
 
 
 func cut_join(id: String) -> bool:

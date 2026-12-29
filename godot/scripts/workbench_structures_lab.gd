@@ -248,7 +248,7 @@ func _build_tuning(page: Control) -> void:
 		var field := SpinBox.new()
 		field.min_value = Doc.LIMITS[key][0]
 		field.max_value = Doc.LIMITS[key][1]
-		field.step = 0.01
+		field.step = 0.001
 		field.custom_minimum_size.x = 148
 		field.prefix = "" if key in ["impact_threshold","com_x","com_y"] else "×"
 		field.suffix = "cells/s" if key == "impact_threshold" else "cells" if key.begins_with("com_") else ""
@@ -749,8 +749,8 @@ func _settings_for(row: Dictionary) -> void:
 		controls.field.set_value_no_signal(row[key] if on else local[key])
 		controls.source.text = "override" if on else _short(local.sources[key])
 		controls.source.tooltip_text = local.sources[key]
-		var unit := "%.2f cells/s" if key == "impact_threshold" else "%.2f cells" if key.begins_with("com_") else "×%.2f"
-		lines.append("%s %s · %s" % [LABELS[key],unit % values[key],_short(values.sources[key])])
+		var unit := "%s cells/s" if key == "impact_threshold" else "%s cells" if key.begins_with("com_") else "×%s"
+		lines.append("%s %s · %s" % [LABELS[key],unit % str(values[key]),_short(values.sources[key])])
 	_settings.text = ("Staged · " if draft != applied else "Start · ")+"   /   ".join(lines)
 
 

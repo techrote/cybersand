@@ -57,6 +57,9 @@ func run() -> void:
 	check(lab.draft.joins.size() == 2,"Redo")
 	lab.select("joins",first)
 	lab.show_page("Tune")
+	lab._fields.bending.enabled.button_pressed = true
+	lab._fields.bending.field.value = 0.025
+	check(is_equal_approx(lab.draft.joins[0].bending,0.025) and lab._settings.text.contains("×0.025"),"fractional bending remains exact in Tune and Inspect")
 	lab._fields.strength.enabled.button_pressed = true
 	lab._fields.strength.field.value = 6.0
 	lab.arm("Foreground")

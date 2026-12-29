@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-29",
+  "purpose": "Additional shared Workbench checks for structural authoring and Glasshouse.",
+  "questions": [
+    {
+      "id": "WB-STRUCTURES-001",
+      "query": "How do I build a suspended deck from a Fixed to hull hardpoint and copy the second join in the Structures and Mechanics Lab?",
+      "canonical": ["operations/breakable-worlds.md"],
+      "facts": ["Drag a join from a fixed Play cell to the deck.", "A copied join uses a fresh key. Paste leaves the Play material alone.", "Losing either endpoint retires the live attachment."],
+      "sources": ["../godot/scripts/workbench_structures_lab.gd::draw_join", "../godot/scripts/workbench_structures_lab.gd::paste", "../native/src/object_shard_coordinator.cpp::check_joins"]
+    },
+    {
+      "id": "WB-STRUCTURES-002",
+      "query": "Which settings win when I paint a seam, change a material rule and use Try live instead of Apply?",
+      "canonical": ["operations/breakable-worlds.md"],
+      "facts": ["Per field, local overrides precede the last covering region with a value, material and map.", "Zero transfer on a region isolates its perimeter.", "Save start excludes the live trial."],
+      "sources": ["../godot/scripts/workbench_structures_document.gd::effective", "../godot/scripts/workbench_structures_lab.gd::apply_draft", "../native/include/cybersand/object_shard_structure.hpp::compile"]
+    },
+    {
+      "id": "WB-STRUCTURES-003",
+      "query": "How do I attach a foreground panel, release a physical gantry and still let the pilot walk behind a doorway?",
+      "canonical": ["operations/breakable-worlds.md"],
+      "facts": ["Link a join for load and choose physical release independently.", "An attached panel leaves the Play path clear. A released body waits for room.", "Scenic fallout cannot deliver an impact."],
+      "sources": ["../godot/scripts/workbench_foreground.gd::_try_entry", "../godot/scripts/workbench_structures_runtime.gd::release", "../godot/tests/test_workbench_glasshouse.gd::_front"]
+    },
+    {
+      "id": "WB-STRUCTURES-004",
+      "query": "How do I repeat the Glasshouse matched drop after changing Impact onset, saving the catch floor and reopening it?",
+      "canonical": ["operations/breakable-worlds.md"],
+      "facts": ["Cut west then east in bay 01.", "Lower Impact onset from 260 to 55 cells/s on catch, apply, save and reopen.", "Again restores the applied construction."],
+      "sources": ["../tools/worlds/glasshouse.py::make", "../godot/tests/test_workbench_glasshouse.gd::_weak_start", "../godot/tests/test_workbench_glasshouse.gd::_drop"]
+    }
+  ]
+}
