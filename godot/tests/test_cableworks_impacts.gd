@@ -6,7 +6,7 @@ var mode := ""
 var peaks := 0
 var wrap := false
 var spent := false
-var before := 0
+var clean_unwrap := false
 var frames := 0
 var elapsed: Array[int] = []
 var old_time := 0
@@ -38,7 +38,7 @@ func exercise() -> void:
 			check(peaks > 0 and cargo.stock[5] == 0,"one Sunfall, released material")
 			check(cargo.history.size() == 1 and cargo.history[0].ok,"local change only")
 		"swing":
-			check(wrap,"first lip turns a real swing")
+			check(wrap and clean_unwrap,"first lip turns a real swing and clears on return")
 		"tools":
 			check(cargo.stock == [-1,7,5,2,9,1],"one legal use per tool with free refusal")
 			check(cargo.history.filter(func(r): return r.ok and r.label == "Brace").size() == 1,"one native brace")
@@ -72,6 +72,8 @@ func pilot() -> void:
 			if not line.pivots.is_empty() and not wrap:
 				wrap = true
 				print("CW_WRAP_REAL ",turn," ",line)
+			if wrap and line.event == "unwrap" and line.pivots.is_empty() and rig.rope_attached:
+				clean_unwrap = true
 			if turn % 12 == 0:
 				print("CW_SWING ",turn," ",rig.centre()," ",rig._velocities[0]," ",line.event," ",line.tension)
 		"tools":
@@ -86,5 +88,5 @@ func pilot() -> void:
 				action.move = Vector2(-0.5,-1).normalized() if turn < 101 else Vector2(-1,0)
 			if cargo.drone: spent = true
 			if turn in [6,13,36,61,90,117]:
-				print("CW_TOOL ",turn," ",cargo.message," ",session._equipment[0].last_result," ",cargo.shots)
+				print("CW_TOOL ",turn," ",cargo.message," ",session._equipment[0].last_result," shots ",cargo.shots.size())
 	host.command = action

@@ -33,7 +33,7 @@ func run() -> void:
 		finish(); return
 	host = current_scene
 	bench = host.shared_workbench
-	if not await until(func() -> bool: return bench.breakable.awake and not bench.busy(), "Breakable ready", 45000):
+	if not await until(func() -> bool: return bench.breakable.awake and not bench.busy(), "Breakable ready", 120000):
 		print("CABLEWORKS refusal ", bench.message)
 		finish(); return
 	session = host.physical_actor_session

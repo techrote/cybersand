@@ -174,11 +174,14 @@ func refresh() -> void:
 		event = "Limit" if line.limited else ("Taut" if line.tension > 0 else "Slack")
 		event += " · %.0f cells" % line.length
 	if i == 4:
-		var motion: Dictionary = wb.actor_observation(_pilot).get("player_movement",{})
+		var motion: Dictionary = view.get("player_movement",{})
 		if not motion.is_empty():
 			_reserve.text = "%s · %d feet · %.1f" % [motion.get("phase",""),motion.get("feet",0),motion.get("reserve",0)]
 			if motion.get("hold") != null: _reserve.text += " · grip"
 	var status := str(view.get("equipment",{}).get("salvage",""))
+	if not view.equipment.has("salvage"): status = "Toolkit needs Breakable"
+	elif view.equipment.get("usable_id") != "seed_pod": status = "Fit Seed Pod for salvage"
+	elif view.equipment.get("released",false): status = "U to reattach"
 	if wb.host.paused: event = "Paused"
 	elif wb.host._actor_input_rearm: event = "Release keys"
 	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip"]
