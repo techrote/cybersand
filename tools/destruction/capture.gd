@@ -394,6 +394,7 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 	var completion := {}
 	for row: Array in t: completion[row[0]] = row[1]
 	var latency := PackedFloat64Array()
+	var cycle := PackedFloat64Array()
 	var last := -1
 	var repeated := 0
 	var previous_pose := 0
@@ -415,9 +416,14 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 		last = shown
 		if completion.has(shown):
 			latency.append((row[1]-completion[shown])/1000.0)
+			# A faster solver can finish earlier in a presentation interval.
+			# Also measure a whole turn plus the wait for its first draw.
+			if completion.has(shown-1):
+				cycle.append((row[1]-completion[shown-1])/1000.0)
 			if row[18] == 0: previous_pose += 1
 			if row[18] == 1: changed_pose += 1
 	latency.sort()
+	cycle.sort()
 	material_lag.sort()
 	var release_turns := {}
 	for event: Array in releases: release_turns[event[0]] = true
@@ -467,6 +473,7 @@ func summarize(lo: int = -1, hi: int = -1) -> Dictionary:
 		"world_current":material_current,"world_observed":material_lag.size(),
 		"world_lag_p95":material_lag[ceili(material_lag.size()*0.95)-1] if material_lag.size() else null,
 		"world_serial_changes":texture_changes,"fresh_draws":latency.size(),"repeat_draws":repeated,"turns":t.size(),
+		"previous_completion_to_draw_p95":cycle[ceili(cycle.size()*0.95)-1] if cycle.size() else null,
 		"completion_to_draw_p95":latency[ceili(latency.size()*0.95)-1] if latency.size() else null,
 		"max_frame":intervals[-1],"release_frame":release_ms,"release_turn":release_at,
 		"world_bytes":f[-1][2]-f[0][2],"piece_uploads":f[-1][3]-f[0][3],"rear_bytes":f[-1][8]-f[0][8],

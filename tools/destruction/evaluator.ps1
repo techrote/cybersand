@@ -52,7 +52,8 @@ function Get-FallWitness($row) {
     }
     if ($row.case -eq "flood") {
         $valid = $valid -and $row.removed -eq 15632 -and $row.initial_water.total -eq 354984480 -and
-            $row.final_water.airborne -gt 0 -and $row.final_water.vented -eq 0 -and $row.releases.Count -eq 2
+            $row.final_water.airborne -gt 0 -and $row.final_water.vented -eq 0 -and $row.releases.Count -eq 2 -and
+            ($row.releases[0] -join ",") -eq "1,1,5184,679,393" -and ($row.releases[1] -join ",") -eq "1,2,5184,2139,393"
     }
     return @{
         turns = @($row.turns | ForEach-Object { $_[0,2,3,4,5,6,7] -join "," })
