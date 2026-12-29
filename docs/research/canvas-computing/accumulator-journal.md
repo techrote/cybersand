@@ -283,3 +283,15 @@ the cropped deck. It excludes the delivery registers, factory timing,
 Vulkan frame latency and brightness across entire lamp faces. It
 does not bound every operand transition, cell placement, world size,
 or interaction with further edits.
+
+### 23:41 · Repeat with a single worker
+
+The one-worker run passed the same 11,900 ticks in 352,184 ms.
+All 14 trace lines matched the two-worker run exactly, including
+each intermediate Q or C8 change, first matches and group timings.
+To compare a replay, retain the lines containing `changes[t,Q,C8]`
+in order, each ending in one LF, and compute SHA-256 over their UTF-8
+bytes. Both runs yielded
+`68c46086af9f7780f283a90a259258f6b2defbe7b5788f899213785bce11e791`.
+Concurrent desktop work varied during the runs. Elapsed times are
+included for reproduction only.

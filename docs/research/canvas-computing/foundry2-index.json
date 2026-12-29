@@ -1,0 +1,371 @@
+{
+  "version": 2,
+  "as_of": "2026-12-29",
+  "v1": "715a66ae7849b21e7b304df7b7c9f1ba2ebefca1",
+  "first_controller": "85c0b2db9de8642aa312dccf49896948c113ee52",
+  "runtime": {
+    "platform": "Windows x64",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "native_sha256": "2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447",
+    "liquids": "Wave Flow, bridge default policy"
+  },
+  "play_sha256": "5f6bca77eb0f44367797d7b6d5076d2a864cbd66facf40c0ee9634c2c84cbcbb",
+  "generator_sha256_lf": {
+    "tools/worlds/foundry2_accumulator.py": "de8dea01d06b77adbfef255335262ccce4101bb501b98c429511fa81c1e26e27",
+    "tools/worlds/foundry2_control.py": "f4e00f1ef7e99fe5b869922ff5c3af372288d70bb07664c175d79da8b5c29f32",
+    "tools/worlds/foundry2_display.py": "bca7f52fa4b392a12f2a628b6d4c3e5cf9a3b01a76f72998247d8987910e0e0b",
+    "tools/worlds/foundry2_press.py": "9b1c89c30f4356972fbe891439413e9c957e13ee882624597a51e7b29a5fbd54",
+    "tools/worlds/logic_foundry2.py": "5369ba9dfb8d09e50bf408337d7ee42692808ee4affb7c8ec0254cc3d573e8fd"
+  },
+  "resolution": "Paths use the repository root except guide and journal names relative to this document. Shared devices and individual native IDs use retrieval-index.json at v1. Match this edition by Play and LF-normalized source hashes. The bundle receipt pins the packaged commit. Use the shift journal for dated observations. A bench verifies only the specified geometry and stimuli.",
+  "records": [
+    {
+      "id": "LF2-O01",
+      "keywords": [
+        "Workbench",
+        "Oil",
+        "AUTO",
+        "STEP",
+        "MIX",
+        "LIMIT",
+        "live",
+        "socket",
+        "16",
+        "brush"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/logic_foundry2.py#L17",
+        "godot/scripts/workbench_exemplar_maps.gd#L303"
+      ],
+      "guide": "foundry2.md LF2-O01",
+      "text": "Oil with radius two sets a socket on Play. Dry AUTO before single stepping. Restore start retains edits.",
+      "evidence": [
+        "godot/tests/test_foundry2_controls.gd#L96",
+        "press-journal.md"
+      ]
+    },
+    {
+      "id": "LF2-J01",
+      "keywords": [
+        "Synaptech",
+        "146",
+        "west",
+        "north",
+        "refractory",
+        "return",
+        "pulse",
+        "reverse"
+      ],
+      "status": "verified",
+      "sources": [
+        "native/src/material_renaissance_exotic.inc#L308",
+        "tools/worlds/foundry2_control.py#L141"
+      ],
+      "guide": "foundry2-journal.md LF2-J01",
+      "text": "Separate excitable rails with directional pickups. Tick drives a return around a corner in two placements.",
+      "evidence": [
+        "godot/tests/test_foundry2_return.gd#L3"
+      ]
+    },
+    {
+      "id": "LF2-P01",
+      "keywords": [
+        "meter",
+        "shutter",
+        "slat",
+        "228",
+        "229",
+        "222",
+        "open",
+        "close"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_press.py#L11",
+        "native/src/world_expansion_kernels.inc#L1197"
+      ],
+      "guide": "press-journal.md LF2-P01",
+      "text": "One command feeds direct and delayed shutter inputs. The dose varies.",
+      "evidence": [
+        "godot/tests/foundry2_press.gd#L35"
+      ]
+    },
+    {
+      "id": "LF2-P02",
+      "keywords": [
+        "Moist",
+        "224",
+        "Oil",
+        "286",
+        "Brine",
+        "287",
+        "qualification",
+        "dry",
+        "298",
+        "rearm"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_press.py#L27",
+        "native/src/world_expansion_kernels.inc#L1133",
+        "native/src/world_compound_kernels.inc#L116"
+      ],
+      "guide": "press-journal.md LF2-P02",
+      "text": "An identity hold and a wet edge must coincide. The hold test separated two arrivals with 315 dry ticks.",
+      "evidence": [
+        "godot/tests/foundry2_press.gd#L111"
+      ]
+    },
+    {
+      "id": "LF2-P03",
+      "keywords": [
+        "95",
+        "264",
+        "Oilcloth",
+        "Tar",
+        "54",
+        "267",
+        "Verdigris",
+        "Copper",
+        "Laminate",
+        "stock",
+        "failure"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_press.py#L43",
+        "native/src/world_compound_kernels.inc#L45"
+      ],
+      "guide": "press-journal.md LF2-P03",
+      "text": "Fluid persists as contact transforms finite bed tiles. A blocked or wrong stream can move a shutter without earning credit.",
+      "evidence": [
+        "godot/tests/foundry2_press.gd#L35",
+        "godot/tests/test_workbench_foundry2.gd#L75"
+      ]
+    },
+    {
+      "id": "LF2-NEG01",
+      "keywords": [
+        "occupancy",
+        "overcount",
+        "Glass",
+        "Counter",
+        "droplets"
+      ],
+      "status": "disproven",
+      "sources": [
+        "native/src/world_compound_kernels.inc#L116",
+        "tools/worlds/foundry2_press.py#L27"
+      ],
+      "guide": "press-journal.md LF2-P02",
+      "text": "One raw rising identity level per command is false. A single batch gave fourteen edges.",
+      "evidence": [
+        "press-journal.md"
+      ]
+    },
+    {
+      "id": "LF2-C02",
+      "keywords": [
+        "prefix",
+        "295",
+        "Fork",
+        "296",
+        "Coincidence",
+        "297",
+        "Odd",
+        "298",
+        "Seal",
+        "decode",
+        "address",
+        "limit",
+        "program"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_control.py#L33",
+        "tools/worlds/foundry2_control.py#L86",
+        "native/src/world_compound_kernels.inc#L116"
+      ],
+      "guide": "foundry2-control.md LF2-C02",
+      "text": "Wet cutoff inhibits future reads. Previous stage AND NOT current selects one MIX. Long clears, short advances.",
+      "evidence": [
+        "godot/tests/test_foundry2.gd#L34"
+      ]
+    },
+    {
+      "id": "LF2-C03",
+      "keywords": [
+        "branch",
+        "return",
+        "receipt",
+        "WAIT",
+        "ACK",
+        "cut",
+        "repair",
+        "retry"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_control.py#L141",
+        "tools/worlds/foundry2_control.py#L116"
+      ],
+      "guide": "foundry2-control.md LF2-C03",
+      "text": "Cut x1072 y1082 loses credit despite Oil delivered. Repair with 294 before manual retry.",
+      "evidence": [
+        "godot/tests/test_foundry2.gd#L34",
+        "foundry2-journal.md"
+      ]
+    },
+    {
+      "id": "LF2-O02",
+      "keywords": [
+        "RAM",
+        "B1",
+        "branch",
+        "inversion",
+        "LOOP",
+        "SWAP",
+        "Oil",
+        "rewind"
+      ],
+      "status": "experimental",
+      "sources": [
+        "tools/worlds/foundry2_control.py#L173",
+        "tools/worlds/foundry_memory.py#L25"
+      ],
+      "guide": "foundry2.md LF2-O02",
+      "text": "Stored bit one can invert MIX. LOOP routes the Oil receipt back as a separate long reset. Keep manual events apart.",
+      "evidence": [
+        "godot/tests/test_foundry2.gd#L34",
+        "foundry2-journal.md"
+      ]
+    },
+    {
+      "id": "LF2-A01",
+      "keywords": [
+        "PRICE",
+        "HEAT",
+        "accumulator",
+        "writeback",
+        "next",
+        "operand",
+        "accumulator"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_accumulator.py#L95",
+        "tools/worlds/foundry2_control.py#L141"
+      ],
+      "guide": "accumulator-journal.md LF2-A01",
+      "text": "Four rows of stored additions per rack. PRICE accepts both fluids. HEAT accepts Brine.",
+      "evidence": [
+        "godot/tests/foundry2_accumulator.gd#L68",
+        "godot/tests/test_foundry2.gd#L34"
+      ]
+    },
+    {
+      "id": "LF2-A03",
+      "keywords": [
+        "arithmetic",
+        "timing",
+        "850",
+        "strobe",
+        "crossing",
+        "carry",
+        "lamps"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L59",
+        "tools/worlds/logic_foundry2.py#L17"
+      ],
+      "guide": "accumulator-journal.md LF2-A03",
+      "text": "Fourteen transitions on the deck crop reached last sampled stability by tick 354. A first match is insufficient.",
+      "evidence": [
+        "godot/tests/test_foundry2_fast.gd#L42"
+      ]
+    },
+    {
+      "id": "LF-V2-D02",
+      "keywords": [
+        "ROM",
+        "bitmap",
+        "360",
+        "294",
+        "297",
+        "display",
+        "pixel",
+        "CHARGE",
+        "animation"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_display.py#L26",
+        "tools/worlds/foundry2_display.py#L49"
+      ],
+      "guide": "matrix-journal.md LF-V2-D02",
+      "text": "Nine groups of forty contacts. A diode includes the frame term. An Odd Gate suppresses it. Preserve the through path.",
+      "evidence": [
+        "godot/tests/foundry2_display.gd#L80"
+      ]
+    },
+    {
+      "id": "LF2-NEG02",
+      "keywords": [
+        "cold",
+        "STEP",
+        "startup",
+        "8",
+        "delays",
+        "Q0"
+      ],
+      "status": "disproven",
+      "sources": [
+        "tools/worlds/foundry2_control.py#L86"
+      ],
+      "guide": "foundry2-journal.md LF2-J03",
+      "text": "Eight initial Delay Cells plus eight shared did not deliver the cold default order in preview. Keep fourteen initial cells.",
+      "evidence": [
+        "foundry2-journal.md"
+      ]
+    },
+    {
+      "id": "LF2-EXT01",
+      "keywords": [
+        "stock",
+        "replenishment",
+        "level",
+        "interlock",
+        "future"
+      ],
+      "status": "proposed",
+      "sources": [
+        "tools/worlds/foundry2_press.py#L11"
+      ],
+      "guide": "foundry2-control.md LF2-C03",
+      "text": "Use a qualified low stock latch ahead of dispatch. Current header levels are local indicators and failed arrival stalls the next request.",
+      "evidence": [
+        "press-journal.md"
+      ]
+    },
+    {
+      "id": "LF-V2-D04",
+      "keywords": [
+        "eight",
+        "dry",
+        "saturation",
+        "reset"
+      ],
+      "status": "verified",
+      "sources": [
+        "tools/worlds/foundry2_control.py#L80"
+      ],
+      "guide": "matrix-journal.md LF-V2-D04",
+      "text": "Eight receipts fill the bank. A ninth cannot pass the terminal interlock. A long reset restores zero.",
+      "evidence": [
+        "godot/tests/test_foundry2_eight.gd#L16"
+      ]
+    }
+  ]
+}

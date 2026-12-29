@@ -84,3 +84,69 @@ the vertical lead at x598. Shortened it to leave the lead clear.
 Added individual MIX and LIMIT lamps, moved the title and changed the
 starting view to the order deck. The presentation checks now inspect
 both control strips and the opposed lamps.
+
+## LF2-J03 · 23:38–23:46 UTC · Stored branch and conditional rewind
+
+The first recoverable controller is
+`85c0b2db9de8642aa312dccf49896948c113ee52`. That panel used a different
+ZERO location. With the RUN lead clear, the Vulkan preview passed 54
+checks including RUN alone, wet MIX mask 166 and LIMIT mask 8.
+It measured 99 Oil and 71 Tar in the trays by tick 1202. After repairing
+the receipt link in the longer two-worker native test the matrix settled
+to one at 6500. A long ZERO at the old socket cleared the counter, kept
+PRICE 46 and a separate rack clear erased that byte.
+
+A second pass tested using RAM B bit one as the inversion input of a
+two-way dispatch. The first exchange lamp broke the line by replacing
+seventeen cells near (554,700). A redundant diode row also overwrote
+the last XOR at (581,836). Moved the lamp off the wire and removed
+the duplicate row. The unlit side of an XOR crossing does not make
+it safe to pave over either branch. Read permission farther east.
+
+Measured [upper-deck latency](accumulator-journal.md) was low enough
+to try eight initial delays rather than fourteen. The combined short
+start and partially revised branch gave zero Oil and Tar at 1202 in
+a cold Vulkan preview. A manual STEP with the ALU already stable did
+fire a press on the corrected eight-delay variant. Long vertical travel
+to (214,715) makes the timing of Q0 at the panel different from Q0
+at the ALU. The exact cause of the failed preview was not isolated.
+Retain fourteen delays at start, eight on the recurring path.
+
+In the first stored inversion run the Oil stroke at 4649 followed the
+Brine stroke at 1921. On the second return the prefix reached 3 at
+7000 and the third request was Oil again at 7013. The expected rewind
+never arrived. The northbound excitable strip had been overwritten
+by its own southbound pickup at x54. Stopped the stale trials, shifted
+the strip west to x49 and fitted a five-cell turn. A port experiment
+on an 800 × 640 crop of y640…1279 with an Oil-driven Moist Cell on
+the Oil line at (750,1255) then observed an eight-tick high on (94,755)
+at 1490, count one at 1553, a long pulse at 1626–1711 and count zero
+at 1687. The inverted selection was back at 1810, before the read
+at 1812 and the Bath pulse on y911 at 1924. This is a timing probe,
+not a test of real transport through both presses.
+
+## Reproduce the installation
+
+Open a Windows PowerShell prompt at the checkout with the LFS DLLs
+present and the Godot project imported. The same console executable
+as in the [press log](press-journal.md) ran the native trials. No
+scenario timeouts were applied to those trials. Two workers ran the
+full 1536 × 1664 native cases with the Wave Flow bridge defaults.
+The desktop trial uses its normal worker policy, a 1200-second packaging
+limit and a local profile. Its waits are for native ticks and completed
+Workbench operations. It does not trigger delivery or advance memory.
+
+```powershell
+python tools/worlds/logic_foundry2.py
+$engine = 'C:\Godot47\Godot_v4.7-stable_win64_console.exe'
+& $engine --headless --path godot -s res://tests/test_foundry2_return.gd
+& $engine --headless --path godot -s res://tests/test_foundry2.gd -- default bath cut loop
+& $engine --headless --path godot -s res://tests/test_foundry2_controls.gd
+& $engine --path godot --windowed --resolution 1600x900 --rendering-driver vulkan --rendering-method forward_plus -s res://tests/test_workbench_foundry2.gd -- --lighting --panorama --independent-simulation
+```
+
+The [compact reference](foundry2-control.md) maps both rails, all
+slots and the incoming event ports. The [index](foundry2-index.json)
+binds the generator and Play hashes for this revision. See the
+[bundle builder](../../../tools/windows/logic_foundry2_package.py)
+for the independent archive and saved-plane checks.

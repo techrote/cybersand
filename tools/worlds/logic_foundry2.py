@@ -71,16 +71,21 @@ def console(m):
     d.text(266,667,'04  /  BATCH PROGRAM',AM,2)
     d.rect(830,863,632,34,PANEL)
     d.text(839,874,'OIL 16    /    RADIUS 2    /    SET L    CLEAR R',CY,2)
-    for x,y,txt in [(113,689,'AUTO'),(155,689,'STEP'),(66,735,'ZERO')]:
+    for x,y,txt in [(113,689,'AUTO'),(155,689,'STEP')]:
         d.text(x-12,y-21,txt,CY if txt=='STEP' else AM,1)
     d.text(245,687,'Q0    /    PERMIT',CY,2)
     mark(m,214,676,21,9)
-    d.text(484,687,'RETURN   TO   REPEAT',EDGE,2)
-    for x in range(240,600,40):
+    d.text(531,686,'SWAP IF B1',CY,1)
+    d.text(57,708,'LOOP',CY,1)
+    d.text(77,741,'ZERO',AM,1)
+    d.text(105,726,'LOOP = TAR RESET',CY,1)
+    d.text(610,687,'AUTO REPEAT',EDGE,1)
+    p.rect(557,701,15,7,LG)
+    for x in range(240,560,40):
         p.rect(x,716,28,4,LG)
     for x in range(134,500,53):
         p.rect(x+3,750,19,4,LA)
-    d.text(157,730,'ONE COUNT PER DELIVERY   /   NO RECEIPT   NO ADVANCE',EDGE,1)
+    d.text(212,730,'ONE COUNT PER DELIVERY   /   NO RECEIPT   NO ADVANCE',EDGE,1)
     for i,t in enumerate(TAPS):
         d.rect(t+2,769,47,62,PANEL).rect(t+4,799,43,31,MATTE)
         d.text(t+21,767,str(i+1),CY,2)
@@ -100,7 +105,6 @@ def console(m):
     d.text(594,756,'WET LIMIT = LAST',CY,1)
     d.text(594,768,'MIX 0 TAR  1 BATH',CY,1)
     # A high permit lights RUN. Its complement lights the limit stop.
-    east(p,580,836,600)
     south(p,598,836,859)
     ref(p,586,860)
     east(p,586,860,597)

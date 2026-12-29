@@ -33,7 +33,7 @@ def widen(p,x,y,n=2):
 def reader(m, target=4, recipe='OBBOOBOB'):
     """Thermometer address. Per-row cutoffs and one-hot ingredient selection."""
     p = m.P
-    east(p,50,755,520)
+    east(p,94,755,520)
     ref(p,115,836)
     east(p,115,836,620)
     ref(p,116,864)
@@ -86,8 +86,8 @@ def reader(m, target=4, recipe='OBBOOBOB'):
 def inputs(m):
     p=m.P
     # Synaptech delivers each receipt to this isolated southbound pickup.
-    south(p,50,707,755)
-    east(p,50,715,163)
+    south(p,94,696,755)
+    east(p,94,715,163)
     plug(m,113,689,True)
     south(p,113,689,714)
     p.rect(113,715,1,1,AND)
@@ -95,11 +95,12 @@ def inputs(m):
     south(p,155,689,714)
     p.rect(155,715,1,1,XOR)
     # Long ZERO, separate from the short pulse used by a delivery.
-    plug(m,66,735,False,True)
-    south(p,66,735,737)
-    widen(p,66,737,3)
-    south(p,77,744,754)
-    p.rect(77,755,1,1,XOR)
+    plug(m,80,735,False,True)
+    south(p,80,735,737)
+    widen(p,80,737,3)
+    south(p,91,744,755)
+    east(p,91,755,93)
+    p.rect(94,755,1,1,XOR)
     # Leave time for a new address, the lamp is never read as a clock.
     p.rect(155,695,1,14,DELAY)
     east(p,163,715,177)
@@ -156,8 +157,8 @@ def feedback(m):
         south(p,x+3,1194,1232)
         p.rect(x-32,1212,35,14,LA)
     p.rect(36,1276,683,1,RETURN)
-    p.rect(36,707,1,570,RETURN)
-    p.rect(36,707,15,1,RETURN)
+    p.rect(36,696,1,581,RETURN)
+    p.rect(36,696,59,1,RETURN)
     # Independent readings on the PRICE and HEAT rails.
     for x,y in ((38,1276),(768,1264)):
         south(p,x,y,1316)
@@ -169,8 +170,36 @@ def feedback(m):
         p.rect(37,y,6,22,LA)
 
 
+def branches(m):
+    p=m.P
+    # A second take-off from Oil runs alone, inside the common rail.
+    # Optional terminal word. Count its receipt first, then automatically
+    # rewind the order via the same long clear that the operator uses.
+    p.rect(49,1256,657,1,RETURN)
+    p.rect(49,731,1,526,RETURN)
+    p.rect(49,731,6,1,RETURN)
+    south(p,54,731,737)
+    east(p,54,737,79)
+    p.rect(56,737,10,1,DELAY)
+    plug(m,68,730,False)
+    south(p,68,730,736)
+    p.rect(68,737,1,1,AND).rect(80,737,1,1,XOR)
+    # RAM B bit one can exchange both recipe destinations. Its stored
+    # value survives subsequent edits to the ALU and its write line.
+    south(p,398,639,700)
+    east(p,398,700,579)
+    plug(m,516,689,False)
+    south(p,516,689,699)
+    p.rect(516,700,1,1,AND)
+    south(p,579,700,900)
+    cross(p,579,715)
+    cross(p,579,836)
+    p.rect(579,901,1,1,XOR)
+
+
 def controller(m,target=4,recipe='OBBOOBOB'):
     reader(m,target,recipe)
     inputs(m)
     routes(m)
     feedback(m)
+    branches(m)

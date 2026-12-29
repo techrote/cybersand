@@ -1,7 +1,7 @@
 {
   "version": 1,
   "frozen_date": "2026-12-29",
-  "purpose": "Check retrieval of operating instructions, native timing, editable circuits and physical automation for The Logic Foundry.",
+  "purpose": "Check retrieval of operating instructions, native timing, editable circuits and physical automation for The Logic Foundry and The Logic Foundry II.",
   "questions": [
     {
       "id": "LF-INPUT-001",
@@ -72,6 +72,76 @@
         "The link fires once. Drying the moss cannot turn the drain off. In Liquid equipment toggle Drain or use Stop all to close the devices."
       ],
       "sources": ["../tools/worlds/foundry_plant.py::greenhouse", "../godot/scripts/workbench_liquid_equipment.gd::_step_links", "../godot/scripts/workbench_liquid_equipment_panel.gd::toggle", "../godot/scripts/workbench_liquid_equipment_panel.gd::stop_all", "../native/src/world_compound_kernels.inc"]
+    },
+    {
+      "id": "LF2-LIVE-001",
+      "query": "How do I flip B0 in the running Logic Foundry II, and why did Restore Start keep my edited Oil switches?",
+      "canonical": ["research/canvas-computing/press-journal.md", "research/canvas-computing/foundry2.md"],
+      "facts": [
+        "On Play use Oil 16 at radius two. Left-click (214,131) to fill the 13-cell disc. Right-click there to clear it. With the initial ADD operands, Q0 falls on filling B0 and rises on clearing it.",
+        "The running brush records authored stamps. Restore Start restarts the edited setup at tick zero. Reopen The Logic Foundry II from Maps to recover the original switches."
+      ],
+      "sources": ["../tools/worlds/logic_foundry2.py::load_switches", "../godot/scripts/shared_workbench.gd::paint", "../godot/scripts/shared_workbench.gd::restore_start", "../godot/tests/test_foundry2_controls.gd::exercise"]
+    },
+    {
+      "id": "LF2-ORDER-001",
+      "query": "How can I program the first MIX socket for a Brine bath and set LIMIT to stop after one receipt in The Logic Foundry II?",
+      "canonical": ["research/canvas-computing/foundry2.md", "research/canvas-computing/foundry2-journal.md"],
+      "facts": [
+        "Before starting, use radius-two Oil to fill MIX 1 at (170,878). A wet MIX selects the Brine bath and a dry MIX selects the Oil press.",
+        "Fill LIMIT 1 at (163,815). The first completed stage with a wet limit blocks further dispatch. Q0 must be high for the request to pass."
+      ],
+      "sources": ["../tools/worlds/foundry2_control.py::reader", "../tools/worlds/foundry2_control.py::inputs", "../tools/worlds/foundry2_control.py::routes", "../tools/worlds/logic_foundry2.py::console", "../godot/tests/test_foundry2.gd::trial"]
+    },
+    {
+      "id": "LF2-PRESS-001",
+      "query": "Why does a stream of Oil droplets give just one ARRIVED pulse on the metering press, and how does Moist Cell 224 rearm?",
+      "canonical": ["research/canvas-computing/press-journal.md"],
+      "facts": [
+        "The Oil Float sets a temporary Seal. Its captured identity and the first wet pulse from Moist Cell 224 must coincide at the AND gate. A Delay shapes the receipt. The lower raw probe can pulse many times.",
+        "Moist needs 24 dry slow updates to rearm. The sustained-contact test saw one receipt during 600 wet ticks, none on departure and one more on a new delivery after 315 consecutive dry ticks."
+      ],
+      "sources": ["../tools/worlds/foundry2_press.py::delivery", "../native/src/world_expansion_kernels.inc", "../godot/tests/foundry2_press.gd::rearm"]
+    },
+    {
+      "id": "LF2-FAULT-001",
+      "query": "The shutter moved but the Foundry II press is still waiting for a receipt. How do I distinguish a blocked throat from a wrong liquid or broken identity probe?",
+      "canonical": ["research/canvas-computing/press-journal.md"],
+      "facts": [
+        "Check the stock port at local (299,91), the wet detector, raw flow at (299,180) and the collection tray. An obstruction above the detector can leave stock high while nothing reaches the tray.",
+        "The wrong liquid can trigger Moist while failing the identity test and leaving the bed unchanged. A blinded upper probe can suppress the receipt even when the correct liquid reached the tray and transformed tiles. Inspect the tray before retrying."
+      ],
+      "sources": ["../tools/worlds/foundry2_press.py::delivery", "../tools/worlds/foundry2_control.py::feedback", "../godot/tests/foundry2_press.gd::trial"]
+    },
+    {
+      "id": "LF2-PIXEL-001",
+      "query": "How do I add one top-right pixel to frame three of the Foundry II CHARGE matrix without changing frame four?",
+      "canonical": ["research/canvas-computing/matrix-journal.md"],
+      "facts": [
+        "Pause on Play and use radius zero. Replace the Odd Gate at matrix-local (173,46) with Diode Plate 294. Erasing the contact would interrupt earlier frame signals.",
+        "The upper row byte changes from E0 to E1 only in frame three. Refit Odd Gate 297 to switch the dot off and allow the lamp to fade."
+      ],
+      "sources": ["../tools/worlds/foundry2_display.py::_row", "../tools/worlds/foundry2_display.py::matrix", "../godot/tests/foundry2_display.gd::trial"]
+    },
+    {
+      "id": "LF2-TOTALS-001",
+      "query": "After one Oil delivery followed by one Brine delivery, why do the PRICE and HEAT accumulators show different numbers of stored rows?",
+      "canonical": ["research/canvas-computing/accumulator-journal.md", "research/canvas-computing/foundry2.md"],
+      "facts": [
+        "PRICE accepts every delivery. HEAT accepts Brine receipts only. Their row indices advance independently.",
+        "With the initial operands, PRICE stores 5 + 41 = 46 and then 46 + 59 = 105. HEAT stores only its first sum, 9 + 7 = 16."
+      ],
+      "sources": ["../tools/worlds/foundry2_control.py::feedback", "../tools/worlds/logic_foundry2.py::build", "../tools/worlds/foundry2_accumulator.py::accumulator", "../godot/tests/foundry2_accumulator.gd::test", "../godot/tests/test_foundry2.gd::trial"]
+    },
+    {
+      "id": "LF2-RESET-001",
+      "query": "I changed the HEAT seed after four deliveries. Why are all the stored bytes unchanged and how do I clear that rack?",
+      "canonical": ["research/canvas-computing/accumulator-journal.md"],
+      "facts": [
+        "The four rows hold their bytes in Seal Relays. A seed edit changes the live first sum but a fifth delivery cannot overwrite the stored sequence.",
+        "Stop deliveries and wet that rack's ZERO socket at local (20,4) with Oil. Erase it and wait for the clear signal to traverse the rack before sending a new event. The standalone test used 48 wet ticks and 612 dry ticks."
+      ],
+      "sources": ["../tools/worlds/foundry2_accumulator.py::stage", "../tools/worlds/foundry2_accumulator.py::accumulator", "../godot/tests/foundry2_accumulator.gd::command", "../godot/tests/foundry2_accumulator.gd::test"]
     }
   ]
 }

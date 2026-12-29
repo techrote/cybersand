@@ -175,3 +175,30 @@ Allow 500 ticks from an input change for these layouts. The integrated
 machine can take longer from physical arrival to a visible result because
 its counter and cables precede the display. The headless evidence here
 measures cell state. It cannot establish the brightness of a Vulkan view.
+
+## LF-V2-D04 · 23:45 UTC · Eight receipts and a dry limit bank
+
+The [order bench](../../../godot/tests/test_foundry2_eight.gd#L16) loaded
+Play x32…799, y660…1251 into an 800 × 640 World, shifted up 640.
+A test-only Oil socket at (70,692) drove Moist Cell 224 over the existing
+Synaptech return to (94,696). Move LIMIT from (322,815) to (534,815).
+Eight 48-tick wettings, 760 ticks apart, each gave one eight-tick pulse at
+(94,755). The address selected Oil, Bath, Bath, Oil, Oil, Bath, Oil, Bath.
+Every frame from zero through eight matched all 40 drivers and lenses.
+
+At tick 6,840 all eight count Seals were high, the address empty and RUN low.
+Drying the last LIMIT and sending a ninth pulse left frame eight and
+the [terminal stop](../../../tools/worlds/foundry2_control.py#L80) intact.
+ZERO at (80,732) produced an 86-tick command and restored zero, RUN and
+address one. The [qualifier](../../../tools/worlds/foundry_memory.py#L15)
+uses delayed overlap. Closely spaced or overlapping commands and actual
+press throughput are outside this crop test.
+
+Windows runtime and settings as above, two workers, no timeout. Local
+delta over `85c0b2db9d`, Play SHA-256
+`b387e426bba269a0c70431fd8b9c1ae708458566d5d39cd57bb717f6426f695e`.
+Passed 8,560 ticks in 103,089 ms. From the source root run
+
+```powershell
+& 'C:\Godot_v4.7-stable_win64_console.exe' --headless --path godot --script res://tests/test_foundry2_eight.gd
+```
