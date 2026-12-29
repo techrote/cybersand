@@ -36,6 +36,7 @@ def source():
     art.latch(m)
     assert not loose(m)
     np.testing.assert_array_equal(a, m.P.a)
+    assert m.view == doc['view']
     assert m.lights == doc['lights'] and m.keep_walls == doc['keep_walls']
     for k, layer in zip(('scripted', 'effects', 'background'), (m.D, m.B, m.F)):
         copy = np.zeros_like(a)

@@ -71,7 +71,9 @@ def joins(m, seams):
 def draw(parts=BAYS):
     m = blank(sum(w for _, w in parts))
     deep(m)
-    m.view = [720, 255, 1920, 1080]
+    # Leave space for the Desk controls at one pixel per cell. A taller
+    # request can force a half-scale whole-pixel view above the light budget.
+    m.view = [1000, 500, 1180, 480]
     m.about = ('One ship, two outcomes. Click blasts at 1240,603 radius 14. '
                'Cut the cyan link at 1440,858 first to divert the header to the sump.')
     m.lighting = LIT | dict(ambient=.48, haze=.19, shafts=1., foliage=1.)
