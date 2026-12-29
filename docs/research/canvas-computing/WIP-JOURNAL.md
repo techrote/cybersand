@@ -223,3 +223,71 @@ passed another 14,320 ticks in each placement. Pulse widths remained
 eight and periods 118. Two STEP commands still survived each of four taps,
 ZERO cleared all stages and the deliberate cut still limited the count
 to three. The [earlier timing table](memory-journal.md) remains historical.
+
+## 23:07 · Windows Vulkan evaluator
+
+The tested source is `f6c929079733dc8bf337e219bc05f5f4fda4159f`, with
+the same gameplay and test files and map pair as the preceding
+correction. Run the [guide commands](README.md) with
+`C:\Godot47\Godot_v4.7-stable_win64_console.exe`. The package command
+was `python tools/windows/logic_foundry_package.py C:\Users\_\CyberSand-Logic-Foundry-f6c9290797 C:\Godot47`.
+Godot 4.7 stable official `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`,
+Windows x64, Vulkan 1.4.312 Forward+, TITAN RTX, 1600 × 900, Rapier
+0.35.2, Wave Flow, independent simulation, lighting and panorama.
+The native DLL hash is the one above. The builder verifies both Godot
+binaries and the actual Git LFS hashes for the native DLL, Rapier and
+GEN helper. It allows 60 s for regeneration, 300 s per import or license
+command and 240 s for the graphical run. The standalone native trials
+have fixed tick budgets and no wall time cutoff.
+
+- The original byte crop and 850-tick windows are unaffected by the change
+  at y=705. The corrected Play trials ran in groups `-- b0 live blank`
+  and `-- idle cut low` with the worker counts used above, each to
+  2,200 ticks. All passed. The earlier five-row results reproduced,
+  including 275 Oil for the default and zero for the blank program.
+  The added B0 case stayed at 172 with count zero and both stocks intact.
+- On the corrected source the complete two-worker bank test repeated
+  all eight rows above in 4,900 ticks. The catalogue test
+  `res://tests/test_visual_overhaul.gd` passed 1,248 checks.
+- The freshly imported Workbench passed 55 checks using automatic worker
+  selection. The 1,802-tick sample had 96 Cullet, 98 bolts spent, all
+  three links fired, 1,194 ballistic nozzle emissions, zero outside supply
+  and 350,065 drained = 304,470 injected + 45,595 stored Water units.
+  The Oil sample was **331** here versus **275** in the diagnostic World.
+  The hosts, installation and sample times differ. No single cause has
+  been isolated. The program controls a window, with actual transport
+  setting the dose. The shutter started closed in both cases.
+- The archive contains `receipt.json` (GPU, timestamps in native ticks,
+  stock counts, water ledger and hashes), `SHA256SUMS.txt` and nine
+  captured views. See `Views/06-overview.png`, `Views/07-reactors.png`
+  and `Views/08-memory.png`. The UI saves the original authored layers
+  before running. The test verifies load, cut, undo and replenishment.
+  It supplies inputs and reads snapshots. It never drives a production
+  signal. This is Windows evidence only.
+
+| File | SHA-256 |
+|---|---|
+| CyberSand-Logic-Foundry-f6c9290797.zip | `98daf09594ed4bb8bf46aba5f3a591057194d333c20eb374f8a6ca1792c82605` |
+| Logic Foundry.cysstrat | `50449676d748ad76fe22d991a05c777345bd8342ca5d0290e0b80846cc44188f` |
+| receipt.json | `bb3dbb9b93a129cffcbb2dcc22746d827ac99f2c17097d8b8e142526e2f57379` |
+| Views/06-overview.png | `9cff4149f40b712b1db7cfc60f60aee8f6585f105c4e9977298ae8afe60d5472` |
+
+## 23:09 · Extracted launcher and search checks
+
+ZIP CRC passed. Re-extracted under a path containing spaces, verified
+all 5,047 entries in SHA256SUMS before launch and ran a copy of the
+launcher with a startup observer and a 220-second process limit.
+The observer used the project launcher scene and normal map arguments,
+read the layered Foundry-copy via the Workbench loader and inspected
+the opening viewport. The local Profile was used. Workbench reported
+foundry, extent 1536 × 896, paused, radius 2, material 24, Vulkan,
+TITAN RTX. No GPU compatibility fallback was exercised.
+
+The [seven retrieval questions](../../reference/retrieval-questions-logic-foundry.json)
+cover operation, timing, arithmetic, glyphs, storage, the program and
+recycling. Run `python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-logic-foundry.json --output build/retrieval-foundry.json`.
+A separate comparison using the base revision's manifest and original
+documents had 31 of 33 default routes in the top five. Q19 and Q32
+missed on that baseline as well as in the initial Foundry evaluation.
+Rank is a document discovery measure. The fixtures and journals carry
+the actual behaviour evidence.
