@@ -52,10 +52,14 @@ void two_sweeps_retry_the_same_mixed_placement() {
     using namespace displacement_block_test;
     using Image=std::vector<std::pair<Payload,std::uint32_t>>;
     Image reference;
-    for (const bool reverse:{false,true}) {
+    for (const auto trial:{0,1,2}) {
+        const bool reverse=trial==1,limited=trial==2;
         Tank t{World(serial())};
         const std::array<std::pair<int,int>,2> two{{{30,30},{34,30}}};
-        fill(t,two);if (!t.ready) return;auto& c=*t.c;
+        auto config=small_config();
+        if (limited) config.relocation_probe_budget=1;
+        fill(t,two,128,config);if (!t.ready) return;auto& c=*t.c;
+        if (limited) c.set_keep_sides(true);
         CHECK(c.edit(33,31,{Material::Oil,0,0,213}).outcome==Outcome::Accepted);
         const auto image=[&] {
             Image cells;
@@ -72,6 +76,16 @@ void two_sweeps_retry_the_same_mixed_placement() {
         const auto before=image();
         auto corrected=next_poses(c);
         const auto jam=squeeze();
+        if (limited) {
+            // Even the 37-way same-side lookup must obey the owner's budget.
+            const auto probes=c.metrics().relocation_probes;
+            const auto refusals=c.metrics().relocation_probe_limit_hits;
+            CHECK(c.accept_motion(jam).outcome==Outcome::Capacity && c.paused());
+            CHECK(c.metrics().relocation_probes-probes<=config.relocation_probe_budget);
+            CHECK(c.metrics().relocation_probe_limit_hits==refusals+1);
+            CHECK(image()==before && c.metrics().relocated_cells==0);
+            continue;
+        }
         CHECK(c.accept_motion(jam).outcome==Outcome::DestinationUnavailable && c.paused());
         CHECK(image()==before && c.metrics().relocated_cells==0);
         for (auto& p:corrected) p.pose_serial=jam[0].pose_serial+1;

@@ -193,8 +193,8 @@ public:
     [[nodiscard]] std::uint64_t peeled_cells() const noexcept { return peeled_; }
     [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
-    std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
-        std::uint32_t used = settle(admission_epoch, material_at, budget);
+    std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at, bool deck_proof = true) noexcept {
+        std::uint32_t used = settle(admission_epoch, material_at, budget, deck_proof);
         while (stage_ == Stage::Idle && used < budget && !exhausted_) {
             if (!active_) {
                 if (count_ == 0) break;
@@ -417,7 +417,7 @@ private:
     // free takes a walk over all of it. Until it is through, complete() is false and no
     // further change may be noted; what changes in the World meanwhile waits in its queue.
     template<class MaterialAt>
-    std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at, std::uint32_t budget) noexcept {
+    std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at, std::uint32_t budget, bool deck_proof) noexcept {
         const auto structural = [&](std::uint32_t at) { return cohesive(material_at(at)); };
         if (stage_ == Stage::Idle) {
             if (cut_.empty() && grown_.empty()) return 0;
@@ -502,7 +502,7 @@ private:
                 const auto x = at % width;
                 const auto& d = deck_[row_];
                 if (on_edge(at) || row_ >= foot_[x] ||
-                    (x >= d.left && x < d.right && row_ >= foot_[d.post])) { edge = true; break; }
+                    (deck_proof && x >= d.left && x < d.right && row_ >= foot_[d.post])) { edge = true; break; }
                 visit_neighbours(at, [&](std::uint32_t next) {
                     if (queued_[next] == kReaches) edge = true;
                     else if (!queued_[next] && grounded(next)) put(next);

@@ -2327,9 +2327,14 @@ std::uint32_t Coordinator::survey_step(std::uint32_t budget) {
     if (discovery_->settling() || world_->object_shard_mutations_->pending()==0) {
         const auto before=discovery_->visited_cells();
         const auto finalized=discovery_->finalized_cells();
+        // A shorter survey can advance a timed promotion across a solver
+        // boundary. Keep the original work order while a loose body could
+        // feed back into terrain or the liquid in a budgeted district.
+        const bool idle=!survey_share_ || std::none_of(bodies_.begin(),bodies_.end(),
+            [](const auto& body) {return body.has_body;});
         const auto advanced=discovery_->advance(budget-work,metrics_.promotions,[&](std::uint32_t at) {
             return world_->stored_material(b.x+at%b.width,b.y+at/b.width);
-        });
+        },idle);
         work+=advanced;
         metrics_.frontier_work+=advanced;
         metrics_.frontier_finalized+=discovery_->finalized_cells()-finalized;
@@ -5894,10 +5899,6 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             const auto own=contact::to_local(before,{static_cast<double>(x)+.5,static_cast<double>(y)+.5});
             const auto carried=contact::to_world(here,own);
             const auto cx=static_cast<std::int64_t>(std::floor(carried.x)),cy=static_cast<std::int64_t>(std::floor(carried.y));
-            const auto open=[&](std::int64_t tx,std::int64_t ty) { // Neither a piece nor the ground.
-                return resident(tx,ty) && !proposed_mask_[static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x)] &&
-                    !immutable_occupied(tx,ty) && !MaterialRules::is_hard_surface(stored(tx,ty));
-            };
             // Nothing of the body lies between two points of its own frame.
             const auto clear=[&](contact::Vec from,contact::Vec to) {
                 const auto steps=std::max(1,static_cast<int>(std::ceil(std::max(std::abs(to.x-from.x),std::abs(to.y-from.y))*2.)));
@@ -5926,34 +5927,45 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             const auto ox=std::floor(own.x),oy=std::floor(own.y);
             if (ox>=0 && oy>=0 && ox<shard->bounds().width && oy<shard->bounds().height &&
                 shard->occupied(static_cast<std::size_t>(oy)*shard->bounds().width+static_cast<std::size_t>(ox))) {
-                probes+=static_cast<std::uint32_t>(around.size());
-                metrics_.relocation_probes+=around.size();
+                const auto cost=std::min(config_.relocation_probe_budget-probes,static_cast<std::uint32_t>(around.size()));
+                if (cost<around.size() && !may_lose) {
+                    ++metrics_.relocation_probe_limit_hits;
+                    return reject(Outcome::Capacity,"displacement_plan","relocation_probe_budget",at,true);
+                }
+                probes+=cost;
+                metrics_.relocation_probes+=cost;
                 crowded_.push_back(static_cast<std::uint32_t>(at));
                 continue;
             }
-            // Whether a cell is free is one look; whether a wall lies between is several.
+            // A vacancy wins over every wet seed. Remember only the first
+            // eligible seed while testing vacancies in their original order.
+            // Reservations forbid placement but are valid relief surfaces.
+            auto& deep=material_definition(material).lateral_flow!=LateralFlowMode::None ? relief_sources_ : grain_sources_;
+            std::uint32_t seed=UINT32_MAX;
             for (const auto& [dx,dy]:around) {
+                if (probes==config_.relocation_probe_budget) {
+                    if (may_lose) break;
+                    ++metrics_.relocation_probe_limit_hits;
+                    return reject(Outcome::Capacity,"displacement_plan","relocation_probe_budget",at,true);
+                }
                 const auto tx=cx+dx,ty=cy+dy;
                 ++probes;++metrics_.relocation_probes;
                 if (!resident(tx,ty)) continue;
                 const auto dest=cell_of(tx,ty);
-                if (proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||
-                    stored(tx,ty)!=Material::Empty || immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
+                if (proposed_mask_[dest]) continue;
+                const auto target=stored(tx,ty);
+                const bool free=target==Material::Empty && !reserved_destinations_[dest] && !ingress_exclusion_[dest];
+                if (!free && (seed!=UINT32_MAX || deep.size()==deep.capacity() || MaterialRules::is_hard_surface(target))) continue;
+                if (immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
+                if (!free) {seed=static_cast<std::uint32_t>(dest);continue;}
                 mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
                 relocations_.push_back({x,y,tx,ty,payload});found=true;++metrics_.sided_relocations;
                 break;
             }
-            // What has no free cell beside it searches to its surface: a liquid all the
-            // way, a grain in a second search that gives up on a large heap.
-            auto& deep=material_definition(material).lateral_flow!=LateralFlowMode::None ? relief_sources_ : grain_sources_;
-            if (!found && deep.size()<deep.capacity())
-                for (const auto& [dx,dy]:around) {
-                    const auto tx=cx+dx,ty=cy+dy;
-                    if (!open(tx,ty) || !same_side(tx,ty)) continue;
-                    ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=static_cast<std::uint32_t>(cell_of(tx,ty));
-                    deep.push_back(source);found=true;
-                    break;
-                }
+            if (!found && seed!=UINT32_MAX) {
+                ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=seed;
+                deep.push_back(source);found=true;
+            }
             if (!found) crowded_.push_back(static_cast<std::uint32_t>(at));
             continue;
         }
@@ -6325,6 +6337,7 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
     for (std::uint32_t i=0;i<relief_sources_.size();++i) {
         const auto seed=relief_sources_[i].seed;
         if (relief_step_[seed]) {join(i,relief_root_[seed]);continue;} // Carried to the same cell.
+        if (relief_seen_.size()==relief_seen_.capacity()) return exhausted(seed);
         relief_step_[seed]=5;relief_root_[seed]=static_cast<std::uint16_t>(i);
         relief_seen_.push_back(seed);
     }
