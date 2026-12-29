@@ -3604,21 +3604,26 @@ void World::masked_blocks(RectI64 region, std::vector<std::uint32_t>& out, std::
             if (x<0 || x>=region.width || y<0 || y>=region.height) continue;
             const auto id=static_cast<std::uint32_t>((y/8)*columns+x/8);
             if (counts[id]++==0) out.push_back(id);
+            if ((at%width&7U)==0U || (at/width&7U)==0U) counts[id]|=0x80U;
         }
         return;
     }
     // The only body term in strain_block is one per occupied cell. Group
     // contiguous row runs and retain their exact count, including tiny pieces
     // between grid lines. The two ordered domains may share a block.
-    std::uint32_t start=0, end=0, base=0;
+    // Preserve the original legacy wake witness (an occupied cell at a
+    // multiple of eight on either axis) separately from actual load.
+    std::uint32_t start=0, end=0, base=0, row_witness=0;
     for (const auto index : masks.occupied_indices) {
         const auto at=static_cast<std::uint32_t>(index);
         if (at<start || at>=end) {
             const auto row=at/width;
             start=row*width; end=start+width; base=(row>>3U)*columns;
+            row_witness=(row&7U)==0U ? 0x80U : 0U;
         }
         const auto block=base+((at-start)>>3U);
         if (counts[block]++==0) out.push_back(block);
+        counts[block]|=static_cast<std::uint8_t>(row_witness | (((at-start)&7U)==0U ? 0x80U : 0U));
     }
 }
 

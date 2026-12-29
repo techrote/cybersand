@@ -92,6 +92,9 @@ public:
         load_columns_=(width_+7U)/8U;
         load_changed_.assign(enabled ? load_columns_*((height_+7U)/8U) : 0U,1U);
     }
+    void moved_load(std::size_t block) noexcept {
+        if (block < load_changed_.size()) load_changed_[block]=1U;
+    }
     [[nodiscard]] bool take_load(std::int64_t x, std::int64_t y) noexcept {
         if (!contains(x,y) || load_changed_.empty()) return true;
         auto& flag=load_changed_[load_index(x,y)];

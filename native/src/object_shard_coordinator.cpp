@@ -7133,24 +7133,29 @@ void Coordinator::answer_strain() {
     // residual blows. Skip a block read only when BOTH inputs are unchanged.
     auto& journal=*world_->object_shard_mutations_;
     bool awake=false;
-    world_->awake_blocks([&](std::int64_t x,std::int64_t y) {
-        if (x<b.x || y<b.y || x>=b.x+b.width || y>=b.y+b.height) return;
-        awake=true;
-        if (journal.take_load(x,y)) strain_.touch(x,y);
-    });
     const auto wide=static_cast<std::uint32_t>((b.width+7)/8);
     world_->masked_blocks({b.x,b.y,b.width,b.height},next_bodies_,next_counts_);
     const auto check=[&](std::uint32_t at) {
         const auto x=b.x+(at%wide)*8, y=b.y+(at/wide)*8;
-        if (journal.take_load(x,y) || strain_counts_[at]!=next_counts_[at]) strain_.touch(x,y);
+        const auto before=strain_counts_[at], after=next_counts_[at];
+        if ((before&0x7fU)!=(after&0x7fU)) journal.moved_load(at);
+        // A corner of a body by itself never woke sleeping legacy terrain.
+        // Retain its new weight for the next actual read, even after it leaves.
+        if (structure_.empty() && ((before|after)&0x80U)==0U) return;
+        awake=true;
+        if (journal.take_load(x,y)) strain_.touch(x,y);
     };
     for (const auto at:next_bodies_) if (!strain_counts_[at]) check(at);
     for (const auto at:strain_bodies_) {
         check(at);
         strain_counts_[at]=0;
     }
-    awake=awake || !strain_bodies_.empty() || !next_bodies_.empty();
     strain_bodies_.swap(next_bodies_); strain_counts_.swap(next_counts_);
+    world_->awake_blocks([&](std::int64_t x,std::int64_t y) {
+        if (x<b.x || y<b.y || x>=b.x+b.width || y>=b.y+b.height) return;
+        awake=true;
+        if (journal.take_load(x,y)) strain_.touch(x,y);
+    });
     if (strain_.answers()!=0 && !awake && !strain_.waiting()) return;
     const auto read=[&](std::int64_t x,std::int64_t y,std::array<Material,64>& cells) {return world_->strain_block(x,y,cells);};
     if (strain_.answers()==0) {strain_.answer(read);publish_loads();return;}

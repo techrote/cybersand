@@ -808,6 +808,9 @@ void authored_structure_and_physical_impact() {
     StructuralPlan p;
     p.authored=true;
     p.defaults.bending=2.F;
+    StructuralRule slab;
+    slab.mass=2.F; slab.inertia=3.F; slab.com_x=1.25F; slab.com_y=-0.5F;
+    p.regions.push_back({{16,32,57,8},slab});
     StructuralRule timber; timber.bending=3.F;
     p.materials.emplace_back(Material::Wood,timber);
     StructuralRule root; root.fixed=true;
@@ -880,6 +883,13 @@ void authored_structure_and_physical_impact() {
     CHECK(released.outcome==Outcome::Accepted);
     if (released.outcome!=Outcome::Accepted) return;
     CHECK(c.registry().find(released.shard)->counts().structural==57U*8U);
+    // One-cell padding is outside the 57 by 8 material rectangle. Changing
+    // mass must not multiply the independently authored moment a second time.
+    const auto& body=c.registry().find(released.shard)->geometry().mass;
+    CHECK(body.mass==2.*57.*8.);
+    CHECK(body.com_x==1.+28.5+1.25 && body.com_y==1.+4.-0.5);
+    const auto inertia=3.*57.*8.*(57.*57.+8.*8.)/12.;
+    CHECK(body.inertia>inertia-.001 && body.inertia<inertia+.001);
     CHECK(activate(c,released.shard));
     CHECK(c.inspect_world(24,8).material==Material::Wall);
     CHECK(c.inspect_world(56,8).material==Material::Wall);
