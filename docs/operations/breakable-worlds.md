@@ -60,6 +60,10 @@ and lift on the drop deck. Keep a gap at the sides and clearance underneath.
 
 ## Which worlds were made for it?
 
+[Cableworks](cableworks.md) adds three editable districts and a linked
+Expedition to Maps. Its Seed Pod loadout uses the accepted mechanical
+turn for pilot cuts and placement. Again discards the evolved run.
+
 In the map list, best with Lighting on. `--map=ID` opens one at the start. You fly a small
 lander through them; the runner and the gyrocube are under Ride when a map is opened.
 

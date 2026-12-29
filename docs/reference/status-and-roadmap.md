@@ -10,6 +10,14 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Cableworks · Windows candidate
+
+[Issue 1086](../operations/cableworks.md) extends the admitted #1084 Workbench
+with a rope motor, five opt-in rides, pilot tools and three editable districts.
+The linked Expedition is an additional start. Evidence covers scripted Windows
+play and intact saves. Final routes remain with the owner. This draft makes
+no changes to the separate ObjectShard Structures or Living Machine work.
+
 ## Busy Worlds · Windows candidate
 
 [Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083

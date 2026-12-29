@@ -242,6 +242,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+[Cableworks](operations/cableworks.md) covers swing controls, moving hooks, the salvage kit, district authoring and the portable Vulkan evaluator.
+
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 
 **Materials, reactions and light, 28 December 2026** · [Placed lights, backdrops, picture settings, reactions and measurements](operations/materials-reactions-light.md).

@@ -10,6 +10,14 @@ related-documents: [physical-free-flight.md, actor-usables.md, actor-rigs.md, th
 
 # Articulated Rapier actors and shared physical control
 
+## What about Cableworks?
+
+The [Cableworks Workbench extension](../operations/cableworks.md)
+derives five optional models through the composition catalogue. It retains
+the physical session and rig owner. Its bounded rope path and Trihex grip
+apply only to those models. The following set counts describe the original
+catalogue at their recorded checkpoints.
+
 ## Which actors are physical?
 
 **Current experimental desktop source:** all 29 original actor identities have

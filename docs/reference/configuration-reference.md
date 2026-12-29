@@ -10,6 +10,8 @@ related-documents: [../operations/configuration-and-capacity-budgets.md, ../syst
 
 # Configuration reference
 
+[Cableworks profile limits](../operations/cableworks.md#what-changes-at-a-profile-switch) cover the session reel, pump, cast, rehook, burst, reserve, recharge, gyro and grip settings.
+
 ## Workbench material deadline experiment
 
 **Current PUBPRES-PLAYABILITY-FINAL source, Draft/HOLD:**

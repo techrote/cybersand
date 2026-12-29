@@ -3,12 +3,12 @@ Extract to a writable folder. Run 01 Cableworks.cmd. The other entries share
 saves under Profile. The built-in starts stay intact. Source and binary hashes
 are in binding.json.
 
-Use Controls to unfold the editor and Workspace for performance readings.
+Use Desk > Show full controls for the editor. View changes the camera.
 Wait for Breakable · live. P plays or pauses. Aim at a surface with the mouse.
 The white ring marks a target within 96 cells. Hold Space to throw, release to
 let go. Latch keeps the line until Shift or C. X hauls in, Z pays out.
 An amber line is under load. A red cross means a miss or broken hold.
-A/D walk. Starts follow your pilot. Pan and zoom in Free camera.
+A/D walk. Cableworks rides use Follow. Pan and zoom in Free camera.
 Again restores the authored start, including tools and hangers. Save start
 keeps the editable layers and cast. It does not record the evolved run.
 
@@ -27,8 +27,8 @@ T cycles equipment. M uses it while the rope stays independent. Keep the
 Seed Pod loadout fitted and Breakable live. Click blasts is a separate map tool.
 Seed Pod drops with your motion. Bounce Canister banks once. Split Charge
 fans out for several narrow hits. Steer Tunnel Drone with WASD. Keep driving
-into a face to cut up to three notches. M finishes the cut and returns. Brace Beam grows 24 cells out of
-a fixed face, three wide. Leave it clear of your body. Sunfall breaks a
+into a face to cut up to three notches. M finishes the cut and returns.
+Brace Beam grows 24 cells out of a fixed face, three wide. Leave it clear of your body. Sunfall breaks a
 single large patch once per start. Amber collars carry the rust-red loads.
 
 Expedition joins all three maps. The western hoist and eastern tram crossing
