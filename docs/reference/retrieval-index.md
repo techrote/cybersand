@@ -988,6 +988,8 @@ production-default promotion.
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
 | How do I open or edit the Salt Choir districts? | [Open and edit](../operations/salt-choir.md#how-do-i-open-and-edit-one) |
 | Which parts of Greenglass, Grow Ladder and Instrument Wells break? | [Real or paint](../operations/salt-choir.md#what-is-real-and-what-is-paint) |
+| How are the Salt Choir floors joined, and what do the lintels, braces and hatches mean? | [Getting about](../operations/salt-choir.md#how-does-one-get-about) |
+| Where is the live acid in Greenglass and what stops it? | [Prepared cuts](../operations/salt-choir.md#what-does-each-prepared-cut-do) |
 | Which file do I edit for a map, and which are generated? | [Sources and generated files](../operations/handoff-2026-12-26.md#which-files-do-i-edit-and-which-are-generated) |
 | Where does the broader Workbench pass start? | [Starting points](../operations/handoff-2026-12-26.md#where-does-the-broader-workbench-pass-start) |
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |

@@ -63,6 +63,8 @@ Last gone through on 26 December 2026. L22, L23, B16, A12 and A13 were added on 
 | B14 | Bloomboings help flowers on sand but not on a hard floor, and grey goo dies in a thick door | Reaction pockets R33C and R41D | None | Left open by the reaction pass. Example: the same two pockets, passing |
 | B15 | Gypsum turns to paste and rammed earth washes out wherever still water touches them, so a natural lake bed dissolves | GEN Places, first lakes and caves | Marble dripstone; a stone lining under all open water | Bed and bank materials that hold still water and give only to a current. Example: one lake on five beds, untouched for 5 minutes |
 | B16 | Megaflora looks like timber and bears nothing, so a trunk striped with it falls in slices the moment Breakable starts | Grow Ladder, first trees | Oak and pitch pine only | The picker saying so, or bark finishes on oak in more tones. Example: one trunk in each |
+| B17 | A blast turns Enamel Steel into plain plate, so an acid vessel loses its resistance exactly where it is breached | Greenglass acid cell | Glazed Lining inside, Chemical Glass at the outlet | Enamel that chips to a weaker enamel. Example: one vessel breached and left with acid in it for 5 minutes |
+| B18 | Reed Knot grows only into air beside water, so a bed that floods never sprouts | Grow Ladder case, first version | Dock Moss on a dry shelf with its root in the wet wall | A water plant that grows up through standing water to its surface. Example: one bed flooded to four depths |
 
 ## Drawing and authoring
 
@@ -81,6 +83,8 @@ Last gone through on 26 December 2026. L22, L23, B16, A12 and A13 were added on 
 | A11 | Back walls that fall are only a picture: they do not pile up or carry | Every breakable world | Said so in the guide | Optional debris in front of a fallen back wall. Example: one torn wall with a heap at its foot |
 | A12 | A lamp set to go out with its mount opens dark, without a word, when its mount is more than three cells away | Salt Choir, all bolted lamps at first | Measured by hand | The Lights dock marking an unmounted lamp. Example: one lamp at two, four and six cells |
 | A13 | A strip light close to a wall shows the three points it is drawn from as three peaks | Grow Ladder light well | Foliage hung in front of it | A strip that starts as a line. Example: 150 cells of strip against a plain wall |
+| A14 | The Workbench does not show what carries what. A brace or a bed across a gap can quietly hold up half a map | All three Salt Choir districts, second pass | `strain.py` runs the engine's load field offline | An overlay of the load field while painting, with the hardest worked joints marked. Example: the header tank before and after its braces were loosened |
+| A15 | A ladder can only be painted, and a hatch is always a hole | Every hatch in the Salt Choir | Ledges beside the ladder, at most 40 rows apart | A ladder that can be climbed and a trapdoor that can be stood on. Example: one shaft with each |
 
 ## Looked at and struck out
 
