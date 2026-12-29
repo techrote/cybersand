@@ -11,6 +11,8 @@ var caught := false
 var lowest_y := 0.0
 var returning := false
 var standing := 0
+var frames := 0
+var film := ""
 
 func _initialize() -> void:
 	ProjectSettings.set_setting("cybersand/native_worker_threads",6)
@@ -23,15 +25,24 @@ func exercise() -> void:
 	bench.cableworks.refresh()
 	for cycle in 4: bench.cableworks._tools.pressed.emit()
 	if not check(controller.material.inspect(Vector2i(TIP)).get("material") == 0, "no authored hold at the tip"): return
+	if "--film" in OS.get_cmdline_user_args():
+		film = OS.get_environment("CYBERSAND_CUMULATIVE_CAPTURE")
+		if not film.is_empty(): RenderingServer.frame_post_draw.connect(photo)
 	controller.turn_finished.connect(rescue)
 	if host.paused: bench.toggle_pause()
 	await until(func() -> bool: return standing >= 8 or turn >= 275 or not controller.active(), "brace and return",90000)
 	controller.turn_finished.disconnect(rescue)
+	if not film.is_empty(): RenderingServer.frame_post_draw.disconnect(photo)
 	if not check(controller.active() and controller.fault.is_empty(),"live owner "+controller.fault): return
-	check(fired and cargo.stock[4] == 9 and cargo.history.size() == 1 and cargo.history[0].ok 		and cargo.history[0].count == 72, "placed one airborne 24 by 3 brace")
+	check(fired and cargo.stock[4] == 9 and cargo.history.size() == 1 and cargo.history[0].ok and cargo.history[0].count == 72, "placed one airborne 24 by 3 brace")
 	check(caught and lowest_y < 270 and returning, "caught the extension and arrested the fall above the wet deck")
 	check(standing >= 8, "released and stood back on the apprentice deck")
 	print("SAVE result ",turn," ",cargo.history," low ",lowest_y," home ",rig.centre())
+
+func photo() -> void:
+	if turn < 42 or frames >= 250: return
+	frames += 1
+	root.get_texture().get_image().save_png(film.path_join("brace-%04d.png" % frames))
 
 func rescue() -> void:
 	turn += 1

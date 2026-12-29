@@ -20,6 +20,8 @@ var _punch: Button
 var _grid: GridContainer
 var _profile := ""
 var _profile_hint: Label
+var _impacts: Button
+var _log: TextEdit
 
 func mount(controls: Control) -> void:
 	strip = controls
@@ -80,6 +82,26 @@ func mount(controls: Control) -> void:
 		keys[key] = button
 	_hint = _label(column,"")
 	_hint.add_theme_color_override("font_color",Color("ffcb80"))
+	var footer := HBoxContainer.new()
+	column.add_child(footer)
+	_impacts = strip.wb._button(footer,"Impacts",func() -> void: _log.visible = not _log.visible)
+	_impacts.tooltip_text = "Last 12 material edits by this pilot, captured when Tune opened."
+	_log = TextEdit.new()
+	_log.editable = false
+	_log.custom_minimum_size.y = 120
+	_log.add_theme_font_size_override("font_size",13)
+	column.add_child(_log)
+	strip.wb._button(footer,"Copy table",func() -> void: DisplayServer.clipboard_set(_log.text))
+
+func _snapshot_impacts() -> void:
+	var session: Node = strip.wb.host.physical_actor_session
+	var rows: Array = session.salvage_impacts(strip.wb.pilot_slot) if session != null else []
+	_impacts.text = "Impacts (%d)" % rows.size()
+	_log.hide()
+	var lines := PackedStringArray(["Turn\tTool\tX\tY\tRadius or width\tCells\tAccepted"])
+	for row: Dictionary in rows:
+		lines.append("%d\t%s\t%d\t%d\t%d\t%d\t%s" % [row.turn,row.tool,row.at.x,row.at.y,row.radius,row.count,row.ok])
+	_log.text = "\n".join(lines)
 
 func _label(parent: Control, caption: String) -> Label:
 	var label := Label.new()
@@ -99,6 +121,7 @@ func present(profile: String) -> bool:
 	_waiting = KEY_NONE
 	_show_keys()
 	_select(maxi(0,Settings.IDS.find(profile)))
+	_snapshot_impacts()
 	strip.wb._cancel()
 	if not Policy.open(self): return strip.wb.refuse("The pilot settings need a larger window.")
 	return true

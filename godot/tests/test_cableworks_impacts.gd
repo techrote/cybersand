@@ -23,7 +23,9 @@ func exercise() -> void:
 	if not dest.is_empty(): RenderingServer.frame_post_draw.connect(photo)
 	if "--six" in args:
 		print("CW_WORKERS ",host.latest_snapshot.native_worker_request)
-	if mode == "city": bench._select_camera_mode(0)
+	if mode == "city":
+		bench.cableworks.tool = 5
+		bench._select_camera_mode(0)
 	if mode == "city": bench._set_view(Vector2(207,465),Vector2i(320,208))
 	controller.turn_finished.connect(pilot)
 	if host.paused: bench.toggle_pause()
@@ -43,6 +45,11 @@ func exercise() -> void:
 			check(cargo.stock == [-1,7,5,2,9,1],"one legal use per tool with free refusal")
 			check(cargo.history.filter(func(r): return r.ok and r.label == "Brace").size() == 1,"one native brace")
 			check(not cargo.drone and spent,"guided payload returned control")
+			check(cargo.history.any(func(r): return r.radius == 4 and r.count > 0),"sustained steering cut the pocket")
+			bench.cableworks.open_tuning()
+			var panel: Window = bench.cableworks.panel
+			check("Tunnel Drone" in panel._log.text and "Brace Beam" in panel._log.text,"tool edit table")
+			panel.hide()
 			check(cargo.history.filter(func(r): return r.label == "Impact" and r.ok).size() >= 3,"bank and spread impacts")
 	if not dest.is_empty(): RenderingServer.frame_post_draw.disconnect(photo)
 
@@ -78,7 +85,7 @@ func pilot() -> void:
 				print("CW_SWING ",turn," ",rig.centre()," ",rig._velocities[0]," ",line.event," ",line.tension)
 		"tools":
 			action.cw_tool = 4 if turn < 29 else 1 if turn < 55 else 2 if turn < 80 else 3
-			action.tool = turn in [3,9,32,58,84,115]
+			action.tool = turn in [3,9,32,58,84,136]
 			if turn < 8: action.aim = Vector2.DOWN
 			elif turn < 29: action.aim = Vector2(-0.32,-1).normalized()
 			elif turn < 55: action.aim = Vector2(0.36,1).normalized()
@@ -87,9 +94,10 @@ func pilot() -> void:
 				action.aim = Vector2.LEFT
 				action.move = Vector2(-0.5,-1).normalized() if turn < 101 else Vector2(-1,0)
 			if cargo.drone: spent = true
-			if turn == 114:
+			if turn == 135:
 				session._equipment[0].charge = 0.0 # A return must never require a second launch.
-			if turn == 117: check(not cargo.drone,"empty mount can still bore and return")
-			if turn in [6,13,36,61,90,117]:
+			if turn == 138: check(not cargo.drone,"empty mount can still bore and return")
+			if turn in [6,13,36,61,90,138]:
 				print("CW_TOOL ",turn," ",cargo.message," ",session._equipment[0].last_result," shots ",cargo.shots.size())
+	if action.has("cw_tool"): bench.cableworks.tool = action.cw_tool
 	host.command = action

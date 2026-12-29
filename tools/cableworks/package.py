@@ -36,6 +36,8 @@ def build(out, engine):
         "Stock Swinger": "--map=cableworks --ride=swinger",
         "Open Workbench": "--workbench",
     }.items():
+        if args.startswith("--map="):
+            args += " --cable-desk"
         script = (
             '@echo off\nsetlocal\ncd /d "%~dp0"\n'
             'set "APPDATA=%CD%\\Profile\\Data"\nset "LOCALAPPDATA=%CD%\\Profile\\Local"\n'

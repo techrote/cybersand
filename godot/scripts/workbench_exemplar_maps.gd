@@ -331,4 +331,7 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
 	if row.id in DISTRICTS and str(row.actors[0].model) in ActorCatalog.Cableworks.NAMES:
 		wb._select_camera_mode(1)
+	if row.id in DISTRICTS and "--cable-desk" in OS.get_cmdline_user_args():
+		wb.workspace_layout.set_collapsed(true)
+		if wb.workspace_layout.group_visible("performance"): wb.workspace_layout.toggle_group("performance")
 	wb.message = str(row.title)+" · "+str(row.about)

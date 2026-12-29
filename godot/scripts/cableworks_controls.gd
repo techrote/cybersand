@@ -81,7 +81,7 @@ func _model() -> String:
 	return _pilot_model
 
 func _next_tool() -> void:
-	if wb.host.physical_actor_session.workbench_input_view(wb.pilot_slot).equipment.get("drone",false): return
+	if wb.host.physical_actor_session.workbench_input_view(wb.pilot_slot).get("equipment",{}).get("drone",false): return
 	tool = (tool+1) % Tools.TOOLS.size()
 
 func cancel() -> void:
@@ -159,6 +159,9 @@ func refresh() -> void:
 	if not is_instance_valid(_title): _build()
 	var session: Node = wb.host.physical_actor_session
 	var view: Dictionary = session.workbench_input_view(wb.pilot_slot)
+	if view.is_empty():
+		hide()
+		return
 	var line: Dictionary = view.get("cable",{})
 	_profile = str(line.get("profile",model))
 	var i := Settings.IDS.find(_profile)
@@ -166,7 +169,8 @@ func refresh() -> void:
 	_title.disabled = i >= 3
 	var slots := "  ·  %s %s %s" % [legend(KEY_1),legend(KEY_2),legend(KEY_3)]
 	_title.text = TITLES[i] + ((slots if quick else "  ·  slots off") if i < 3 else "")
-	_tools.disabled = view.equipment.get("drone",false)
+	var equipped: bool = view.equipment.has("salvage") and view.equipment.get("usable_id") == "seed_pod" and not view.equipment.get("released",false)
+	_tools.disabled = not equipped or view.equipment.get("drone",false)
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
 	_tools.tooltip_text = "Cycle tool here or press %s. %s uses it independently of the rope." % [legend(KEY_T),legend(KEY_M)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""
@@ -184,6 +188,13 @@ func refresh() -> void:
 	if not view.equipment.has("salvage"): status = "Toolkit needs Breakable"
 	elif view.equipment.get("usable_id") != "seed_pod": status = "Fit Seed Pod for salvage"
 	elif view.equipment.get("released",false): status = "U to reattach"
+	elif not view.equipment.drone:
+		var cooldown := float(view.equipment.cooldown)
+		var charge := " · %.0f%%" % view.equipment.charge
+		if cooldown > 0.0: charge += " · %.1fs" % cooldown
+		_tools.text += charge
+	if view.equipment.get("drone",false):
+		status = status.replace("M finish",legend(KEY_M)+" finish")
 	if wb.host.paused: event = "Paused"
 	elif wb.host._actor_input_rearm: event = "Release keys"
 	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip"]

@@ -40,6 +40,7 @@ func run() -> void:
 	controller = host.workbench_mechanics
 	rig = session._rigs[0]
 	cargo = session._equipment[0].salvage
+	host._actor_input_rearm = false # The scripted driver owns the keyboard sampler.
 	check(bench.pilot_id() == 1 and controller.material._owner._space == PhysicsServer2D.body_get_space(rig.bodies()[0].get_rid()), "pilot and pieces share a space")
 	print("CABLEWORKS open ",rig.rig_id, " ",rig.centre()," ",host.current_view_size)
 	await exercise()

@@ -1048,6 +1048,11 @@ func hand_over_tracks() -> void:
 		if "live_anchors" in rig: rig.live_anchors = true
 
 
+func salvage_impacts(slot: int) -> Array:
+	if not _active or slot not in _salvage_slots: return []
+	return _equipment[slot].salvage.history.duplicate(true)
+
+
 func complete_salvage(ctl: Node) -> void:
 	for slot in _salvage_slots:
 		if not ctl.active(): break

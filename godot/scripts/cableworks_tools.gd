@@ -18,6 +18,8 @@ var _vertical_rearm := false
 var pending := {}
 var flash := {}
 var history: Array[Dictionary] = []
+var _turn := 0
+var _teeth := 0
 
 func cancel() -> void:
 	pending.clear()
@@ -33,7 +35,7 @@ func bore() -> void:
 		if shot.kind == DRONE: shot.life = 0
 
 func status() -> String:
-	if drone: return "Drone · WASD steer · M bore & return"
+	if drone: return "Drone · WASD · %d cuts · M finish" % _teeth
 	var count := "%d left · " % stock[selected] if stock[selected] >= 0 else ""
 	return count + message
 
@@ -62,6 +64,7 @@ func consume(gear, request: Dictionary) -> void:
 
 func finish_turn(ctl, gear) -> void:
 	var rig = gear._rig
+	_turn = gear._tick
 	if not flash.is_empty():
 		flash.ticks -= 1
 		if flash.ticks <= 0: flash.clear()
@@ -101,8 +104,9 @@ func _use(ctl,rig,request: Dictionary) -> String:
 		var direction: Vector2 = Vector2.DOWN if kind == SEED else aim.rotated(i * 0.19)
 		var motion: Vector2 = request.velocity + direction * speed[kind]
 		shots.append({"kind":kind,"at":origin,"from":origin,"velocity":motion,"banks":0,
-			"life":240 if kind == DRONE else roundi(float(base.ttl)*60)})
+			"pressure":0, "life":240 if kind == DRONE else roundi(float(base.ttl)*60)})
 	drone = kind == DRONE
+	if drone: _teeth = 3
 	return ""
 
 # A separate bounded sweep per active payload. Never spend a locomotion ray
@@ -120,6 +124,10 @@ func _fly(ctl,rig,s: Dictionary) -> bool:
 		s.velocity.y += 65.0 * STEP
 	var next: Vector2 = s.at + s.velocity * STEP
 	var hit := _sweep(rig,s.at,next)
+	# Sliding clears the hull by 0.65 cell. Keep sensing that face across
+	# low-speed steering steps until the nose actually loses contact.
+	if hit.is_empty() and s.kind == DRONE and s.pressure > 0 and s.life > 0:
+		hit = _sweep(rig,s.at,s.at + steering * 0.9)
 	s.from = s.at
 	if not hit.is_empty():
 		s.at = hit.position + hit.normal * 0.65
@@ -129,9 +137,20 @@ func _fly(ctl,rig,s: Dictionary) -> bool:
 			message = "Banked"
 			return false
 		if s.kind == DRONE and s.life > 0:
+			# A glancing approach slides. Sustained drive into a face
+			# spends a tooth. Each notch is an ordinary small World cut.
+			if _teeth > 0 and steering.dot(hit.normal) < -0.55 and rig._static_hit(hit):
+				s.pressure += 1
+				if s.pressure >= 7:
+					s.pressure = 0
+					_teeth -= 1
+					_blast(ctl, Vector2i(Vector2(hit.position).floor()), 4, DRONE)
+			else:
+				s.pressure = 0
 			s.velocity = Vector2(s.velocity).slide(hit.normal)
 			return false
 	else:
+		s.pressure = 0
 		s.at = next
 		if s.life > 0 and ctl.material._bounds.has_point(Vector2i(next.floor())): return false
 	var at := Vector2i(Vector2(s.at).floor())
@@ -146,10 +165,10 @@ func _fly(ctl,rig,s: Dictionary) -> bool:
 					break
 		_stamp(ctl,cells,int(base.material),"Seed")
 	else:
-		_blast(ctl,at,[0,9,5,10,0,22][s.kind])
+		_blast(ctl,at,[0,9,5,10,0,22][s.kind],s.kind)
 	return true
 
-func _blast(ctl,at: Vector2i,radius: int) -> void:
+func _blast(ctl,at: Vector2i,radius: int,kind: int) -> void:
 	var cells: Array[Vector2i] = []
 	for y in range(-radius,radius+1):
 		for x in range(-radius,radius+1):
@@ -158,14 +177,14 @@ func _blast(ctl,at: Vector2i,radius: int) -> void:
 	if cells.is_empty(): return
 	var result: Dictionary = ctl.blast(at,radius,cells)
 	if result.get("accepted",false): ctl.hit_walls(Vector2(at),radius*0.85)
-	_record(at,radius,result,"Impact")
+	_record(at,radius,result,"Impact",kind)
 
-func _record(at: Vector2i,radius: int,result: Dictionary,label: String) -> void:
+func _record(at: Vector2i,radius: int,result: Dictionary,label: String,kind: int) -> void:
 	var ok: bool = result.get("accepted",false)
 	var count := int(result.get("placed",result.get("removed_cells",0)))
 	message = "%s · %d cells" % [label,count] if ok else str(result.get("reason","No purchase")).replace("_"," ")
 	flash = {"at":Vector2(at),"ticks":12,"radius":radius,"ok":ok}
-	history.append({"at":at,"radius":radius,"ok":ok,"count":count,"label":label})
+	history.append({"turn":_turn,"tool":TOOLS[kind],"at":at,"radius":radius,"ok":ok,"count":count,"label":label})
 	if history.size() > 12: history.pop_front()
 
 func _empty(material,cell: Vector2i) -> bool:
@@ -202,5 +221,5 @@ func _stamp(ctl,cells: Array[Vector2i],material: int,label: String) -> bool:
 		return false
 	var result: Dictionary = ctl._live_edit(func() -> Dictionary:
 		return ctl.material.place_salvage(cells,material),label)
-	_record(cells[0],3,result,label)
+	_record(cells[0],3,result,label,BEAM if label == "Brace" else SEED)
 	return result.get("accepted",false)
