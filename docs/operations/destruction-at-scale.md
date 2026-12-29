@@ -52,12 +52,17 @@ The initial baseline showed a lot of repeated occupancy work. An unchanged
 comparison has no new wake. Cover differences and sweep samples count
 reasons for work and may revisit a block. They cannot be added up to
 obtain unique awake cells. In both matched traces the following totals
-were identical across builds.
+include the initial census and were identical across builds.
 
 | Scene | Cells visited in discovery | Unchanged mask comparisons | Cover / sweep / contact | Terrain / batch geometry rebuilds | Releases / peak bodies |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Shelter | 4,586,890 | 71,806,049 | 2,296,882 / 145,464 / 0 | 2,408 / 0 | 61 / 61 |
 | Extreme | 254,549 | 12,516,604 | 1,305,544 / 40,719 / 3,166 | 3,406 / 42 | 62 / 47 |
+
+Subtracting the turn 1 samples leaves 1,663,677 discovery visits and
+594 terrain rebuilds in Shelter, 122,010 and 3,225 in Extreme. Peak
+moving bodies were 54 and 45 respectively. The renderer replayed 2,593
+and 2,242 rasters. These workloads matched in each pair.
 
 The [input filter](../architecture/objectshard-under-collapse.md#which-changes-require-fresh-strain-input)
 reduced actual Shelter strength block reads from 2,332,269 to 454,308
@@ -65,7 +70,9 @@ reduced actual Shelter strength block reads from 2,332,269 to 454,308
 separate diagnostic replay of `05ad706070` with both `journal.take_load`
 guards on `strain_.touch` in `answer_strain` made unconditional. Its
 Windows DLL was `d62a315a7b5da3de57fddf0e4be8b97f832cb7be3507611f4c12dd4a4954362b`.
-Both performed 41 graph builds, matched every census and release, and left
+Excluding initialisation, reads went from 2,216,493 to 338,532 over
+the 40 subsequent graph builds. Including initialisation, both performed
+41 graph builds, matched every census and release, and left
 313,969 loose cells including a 60,901-cell hero. The first ordinary
 fracture and release arrived on turn 10. The final Breakable count was
 455 in both. Before the bulk Water fix, `a50b26affe` and `05ad706070`
@@ -73,10 +80,10 @@ diverged at turn 38 and ended with 63 bodies. Those timings are excluded.
 The Wave merge now marks the affected load rectangle after a transition.
 Water mass, transport and corrosion rules are unchanged.
 
-Shelter remained expensive. In the paired traces, occupancy took
-1,674 → 1,657 ms including 1,312 → 1,294 ms of relocation. Wave columns
-took 1,765 → 1,765 ms. Discovery took 298 → 331 ms. Extreme used
-790 → 814 ms of occupancy including 561 → 578 ms of relocation.
+Shelter remained expensive. In the paired traces from turn 1, occupancy took
+1,674 → 1,656 ms including 1,312 → 1,294 ms of relocation. Wave columns
+took 1,737 → 1,737 ms. Discovery took 84 → 99 ms. Extreme used
+790 → 813 ms of occupancy including 561 → 578 ms of relocation.
 These are cumulative, overlapping scopes. Extreme runs the Theatre's
 intentional cascade and uses zero ordinary strain block reads. Both runs
 released L1 at 157, the bridge at 170, the crown and upper right at 187,
