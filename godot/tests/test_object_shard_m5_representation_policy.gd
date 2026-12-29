@@ -69,7 +69,7 @@ func paused_policy_probe(label: String) -> bool:
 		"answers":answers,"after":after,"state_after_repeats":workshop._representation_policy.status()}
 	policy_evidence.paused_probes.append(result)
 	return check(first.get("accepted",false) and state==result.state_after_repeats and
-		promotion_authority(before)==promotion_authority(after),label+":paused reads preserve material, physical time and policy history")
+		unchanged_tool_authority(before,after),label+":paused reads preserve material, physical time and policy history")
 
 
 func policy_cut_route(id: int, label: String) -> bool:
