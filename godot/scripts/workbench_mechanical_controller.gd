@@ -387,6 +387,10 @@ func _pump() -> bool:
 	return true
 
 var _background: bool = OS.get_name() == "Windows" and (OS.get_cmdline_user_args().has("--structures-async") or OS.get_cmdline_user_args().has("--independent-simulation")) and DisplayServer.get_name() != "headless"
+# Optional timestamps on the main clock. Worker service is measured by
+# the native owner. The wait inside collect is included in that service.
+var trace_turns := false
+var turn_trace := {}
 var _pending_started: int = 0
 var _pending_frame: int = -1 # The drawn frame whose physics tick handed the World step over.
 var worker_submissions: int = 0
@@ -440,13 +444,26 @@ func has_provisional_step() -> bool:
 # admitted interval before suspending input, even on a slow worker.
 func settle_for_pause() -> bool:
 	if active() and material.pending():
-		_finish_turn(material.collect(),false,_pending_started,weakref(self))
+		_collect_turn()
 	return active()
+
+
+func _collect_turn() -> void:
+	var lifetime: WeakRef = weakref(self)
+	if trace_turns:
+		turn_trace.collect = Time.get_ticks_usec()
+		turn_trace.ready_at_collect = material.ready_to_publish()
+	var interval: Dictionary = material.collect()
+	if lifetime.get_ref() == null: return
+	if trace_turns:
+		turn_trace.collected = Time.get_ticks_usec()
+		turn_trace.service_us = roundi(material._world.get_simulation_time_ms()*1000.0)
+	_finish_turn(interval,false,_pending_started,lifetime)
 
 
 func _collect_if_ready() -> void:
 	if active() and material.ready_to_publish():
-		_finish_turn(material.collect(),false,_pending_started,weakref(self))
+		_collect_turn()
 
 
 func physics_tick() -> void:
@@ -467,7 +484,7 @@ func physics_tick() -> void:
 			throttled_callbacks += 1
 			return
 		# Retain the ordinary wait for pilots, single steps and fast turns.
-		if waits: _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		if waits: _collect_turn()
 		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
@@ -530,9 +547,11 @@ func _run_turn(single: bool) -> void:
 	var shared: bool = updates_a_turn() == 1 and segment_count > 1 and commands.is_empty()
 	material._owner.solver_steps = segment_count if shared else 1
 	_shared_turn = shared
+	if trace_turns: turn_trace = {"start":started}
 	var interval: Dictionary = material.advance(1 if shared else segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):
+		if trace_turns: turn_trace.submitted = Time.get_ticks_usec()
 		_pending_started = started
 		_pending_frame = Engine.get_process_frames()
 		worker_submissions += 1
@@ -560,6 +579,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		sample,material._owner.shared_result if _actors!=null else {},
 		_accept_shared_response if _actors != null else Callable())
 	material._owner._cost("publish_usec", Time.get_ticks_usec() - publishing)
+	if trace_turns: turn_trace.published = Time.get_ticks_usec()
 	if not published.get("accepted",false):
 		# The solver did advance. It cannot be rewound, retried or credited
 		# to the player. Retain raw evidence separately from public progress.
@@ -587,8 +607,11 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
+	if trace_turns: turn_trace.strain = Time.get_ticks_usec()
 	if strength: _give_way()
+	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
 	if _walls != null: _walls.turn(completed_intervals)
+	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
 	turn_finished.emit()
 
 # ---- the collapse preset. One place for how a World that is coming down is solved, so

@@ -134,11 +134,14 @@ func publish(image: Image, rectangles: PackedInt32Array) -> bool:
 	previous = current
 	current = target
 	var due: int = target.missed.count(1)
+	var remaining := due
+	var submit_usec := 0
 	var bytes := 0
 	var runs := 0
 	var at := target.missed.find(1)
 	while at >= 0: # One buffer holds a thousand tiles; a whole World takes a few of them.
-		var count: int = mini(target.missed.count(1),ACROSS*CAPACITIES[-1])
+		var count: int = mini(remaining,ACROSS*CAPACITIES[-1])
+		remaining -= count
 		var stage := _stage(count)
 		var copies := PackedInt32Array()
 		copies.resize(count*2)
@@ -162,9 +165,12 @@ func publish(image: Image, rectangles: PackedInt32Array) -> bool:
 		var occupied := ((count-1)/ACROSS*TILE+TILE-1)*ACROSS*TILE+((count-1)%ACROSS+1)*TILE
 		var amount := occupied*(4 if _format == Image.FORMAT_RGBA8 else 2)
 		bytes += amount+copies.size()*4
-		if not _place(stage.get_data(),amount,target.held,copies): return false
+		var data := stage.get_data()
+		var submitting := Time.get_ticks_usec()
+		if not _place(data,amount,target.held,copies): return false
+		submit_usec += Time.get_ticks_usec()-submitting
 	last_update = {"mode":"tiles","submitted_bytes":bytes,"candidate_tiles":_tiles.x*_tiles.y,"updated_tiles":due,"tile_count":_tiles.x*_tiles.y,
-		"copy_run_count":runs,"tile_assembly_usec":0,"backend_submit_usec":Time.get_ticks_usec()-started}
+		"copy_run_count":runs,"tile_assembly_usec":Time.get_ticks_usec()-started-submit_usec,"backend_submit_usec":submit_usec}
 	return true
 
 

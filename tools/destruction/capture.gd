@@ -5,7 +5,7 @@ class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
-const END := {"wide":620,"acid":620,"water":620,"dry":360,"dense":620,"shutter":160,"theatre":480,"extreme":480}
+const END := {"wide":620,"acid":620,"water":620,"dry":360,"dense":620,"shutter":160,"theatre":480,"extreme":480,"shelter":280}
 var kind := OS.get_environment("CASCADE")
 var out := OS.get_environment("CASCADE_OUT")
 var photos := OS.get_environment("PHOTOS") == "1"
@@ -30,6 +30,9 @@ var initial_lighting := 0
 var fixture_frames := 0
 var missed_light := false
 var ready_limit := 0
+var stages := []
+var releases := []
+var known := {}
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -70,7 +73,7 @@ func prepare() -> bool:
 				for fill: Dictionary in spec.fills: fill.material = 3
 			row = Maps._variant(spec)
 		else:
-			row = Maps.read("shutter" if kind == "shutter" else "acidfall")
+			row = Maps.read({"shutter":"shutter","shelter":"bunker-xl"}.get(kind,"acidfall"))
 		if kind == "dense":
 			for i: int in 11:
 				var lamp := CyberLightFixtures.fresh("strip" if i < 6 else "spot",Vector2(2750+i%4*325,590+i/4*300))
@@ -85,9 +88,13 @@ func prepare() -> bool:
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
 	if kind == "shutter": wb._set_view(Vector2(1640,556),Vector2i(450,100))
+	elif kind == "shelter": wb._set_view(Vector2(2749,901),Vector2i(1024,576))
 	elif kind == "wide" or is_show: wb._set_view(Vector2.ZERO,host.world_extent)
 	else: wb._set_view(Vector2(2600,445),Vector2i(1460,882))
 	ctl = host.workbench_mechanics
+	if profile:
+		if "trace_turns" in ctl: ctl.trace_turns = true
+		if is_show and "trace_costs" in wb.theatre: wb.theatre.trace_costs = true
 	layer = ctl._overlay.layer
 	relief = host.material_relief
 	for i: int in 35: await process_frame
@@ -101,6 +108,9 @@ func on_turn() -> void:
 	var largest := 0
 	for b: Dictionary in ctl.material._frame.get("shards",[]):
 		if not b.get("has_body",false): continue
+		if not known.has(b.id):
+			known[b.id] = true
+			releases.append([n,b.id,b.structural,b.origin_x,b.origin_y])
 		count += 1
 		cells += int(b.structural)
 		largest = maxi(largest,b.structural)
@@ -108,9 +118,14 @@ func on_turn() -> void:
 	peak = maxi(count,peak)
 	turns.append([n,Time.get_ticks_usec()-start,count,moving,cells,largest,ctl.gave,wb.theatre.model.held() if is_show else -1])
 	if profile:
-		ledger.append([n,ctl.material._owner.segment_cost_status(true)])
+		var costs: Dictionary = ctl.material._owner.segment_cost_status(true)
+		if is_show and "turn_costs" in wb.theatre: costs.merge(wb.theatre.turn_costs)
+		ledger.append([n,costs])
+		if "turn_trace" in ctl: stages.append([n,ctl.turn_trace])
+
 		var first := 500 if kind in ["acid","wide","dense","water"] else 1
-		if n == first or n == END[kind]:
+		if n == first or n == END[kind] or (kind == "shelter" and n in range(82,102)) \
+				or (kind == "extreme" and n in [215,241,412,463]):
 			native_samples.append([n,ctl.material._world.object_shard_metrics()])
 
 func on_picture() -> void:
@@ -125,12 +140,16 @@ func on_picture() -> void:
 			rear += surface.uploaded_bytes
 	if profile:
 		render_samples.append([ctl.completed_intervals,serial,relief.pass_ms if relief.visible else -1.0,
-			host._material_publication_last.get("backend_submit_usec",-1)])
+			host._material_publication_last.get("backend_submit_usec",-1),
+			host._material_publication_last.get("tile_assembly_usec",-1),
+			relief.pass_breakdown if "pass_breakdown" in relief else {},
+			layer.caster_ms if "caster_ms" in layer else -1, layer.piece_upload_usec if "piece_upload_usec" in layer else -1])
 	fixture_frames = relief.frames-initial_lighting
 	frames.append([ctl.completed_intervals,Time.get_ticks_usec()-start,upload,layer.uploads,relief.frames,
 		relief.shadow_total if "shadow_total" in relief else lamp_rows*fixture_frames,layer.upload_bytes if "upload_bytes" in layer else -1,
 		relief.shadow_mask if "shadow_mask" in relief else -1,rear,
-		layer.caster_draws if "caster_draws" in layer else -1])
+		layer.caster_draws if "caster_draws" in layer else -1,
+		layer._publication,serial,host.latest_snapshot.tick_index])
 
 func snap() -> void:
 	await RenderingServer.frame_post_draw
@@ -159,9 +178,9 @@ func run() -> void:
 	ctl.turn_finished.connect(on_turn)
 	RenderingServer.frame_post_draw.connect(on_picture)
 	start = Time.get_ticks_usec()
-	if kind == "shutter":
-		wb.breakable.radius = 4
-		if not wb.breakable.blast(Vector2i(1804,573)):
+	if kind in ["shutter","shelter"]:
+		wb.breakable.radius = 12 if kind == "shelter" else 4
+		if not wb.breakable.blast(Vector2i(3285,1196) if kind == "shelter" else Vector2i(1804,573)):
 			quit(5)
 			return
 	if kind == "dry":
@@ -175,6 +194,8 @@ func run() -> void:
 	if is_show: wb.theatre.play()
 	else: wb.toggle_pause()
 	var shots := [1,5,30,90,145] if kind == "shutter" else ([60,160,260,330] if is_show or kind == "dry" else [360,500,555,615])
+	if kind == "shelter": shots = [82,88,91,98,130,230]
+	if kind == "extreme": shots = [210,232,242,270,427,463]
 	while ctl.completed_intervals < int(END[kind]):
 		await process_frame
 		if not ctl.active() or not ctl.fault.is_empty() or Time.get_ticks_usec()-start > 360000000:
@@ -198,11 +219,13 @@ func run() -> void:
 	if not photos:
 		data.summary = summarize()
 		print("RESULT ",JSON.stringify(data.summary))
-	data.merge({"turns":turns,"frames":frames,"ledger":ledger,"peak":peak,"final_view":str(host.current_view_size),
+	data.merge({"releases":releases,"turns":turns,"frames":frames,"ledger":ledger,"peak":peak,"final_view":str(host.current_view_size),
 		"final_camera":str(host.camera_origin),"final_lit":relief.visible,"error":relief.error})
 	if profile:
 		data.native_samples = native_samples
 		data.render_samples = render_samples
+		data.stages = stages
+		data.start_us = start
 	if is_show:
 		data.broken = wb.theatre.model.broken
 		data.events = wb.theatre.events

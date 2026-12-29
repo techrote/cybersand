@@ -12,6 +12,9 @@ var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
+# Extra GPU timestamps need separate compute lists. Keep normal captures on one list.
+var _profile_pass := OS.get_environment("LEDGER") == "1"
+var pass_breakdown := {}
 var frames := 0
 var _tile_world := -1 # render thread, identity of the submitted light field
 var _tile_preview := 0
@@ -326,9 +329,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	held.add_id(_carried); set_.append(held)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	# What this pass costs, from the frames the GPU has finished. Read by the Lighting panel.
-	for i: int in _device.get_captured_timestamps_count()-1:
-		if _device.get_captured_timestamp_name(i) == "light begin" and _device.get_captured_timestamp_name(i+1) == "light end":
-			pass_ms = (_device.get_captured_timestamp_gpu_time(i+1)-_device.get_captured_timestamp_gpu_time(i))/1000000.0
+	_read_pass_times()
 	_device.capture_timestamp("light begin")
 	var list := _device.compute_list_begin()
 	if shadow_rows > 0 or placed[1] > 0:
@@ -355,10 +356,15 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 			_device.compute_list_set_push_constant(list,reach,reach.size())
 			_device.compute_list_dispatch(list,(_bins+63)/64,shadow_rows,1)
 			_device.compute_list_add_barrier(list)
-	_device.compute_list_bind_compute_pipeline(list,_pipeline)
-	_device.compute_list_bind_uniform_set(list,bound,0)
+	if _profile_pass:
+		_device.compute_list_end()
+		_device.capture_timestamp("light shadow")
+		list = _device.compute_list_begin()
 	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
 	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4,2]):
+		if stage == 0 or (_profile_pass and stage != 3):
+			_device.compute_list_bind_compute_pipeline(list,_pipeline)
+			_device.compute_list_bind_uniform_set(list,bound,0)
 		var area := size_+Vector2i.ONE*19 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
@@ -369,5 +375,33 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
+		if _profile_pass and stage != 2 and (stage != 0 or not layers & 8):
+			_device.compute_list_end()
+			_device.capture_timestamp("light tile" if stage == 1 else "light gas" if stage == 4 else "light surface")
+			list = _device.compute_list_begin()
 	_device.compute_list_end()
 	_device.capture_timestamp("light end")
+
+
+func _read_pass_times() -> void:
+	var start := -1
+	var last := -1
+	var times: Dictionary
+	for i: int in _device.get_captured_timestamps_count():
+		var label := _device.get_captured_timestamp_name(i)
+		if label == "light begin":
+			start = _device.get_captured_timestamp_gpu_time(i)
+			last = start
+			if _profile_pass: times = {"gpu_frame":_device.get_captured_timestamps_frame()}
+		elif start >= 0 and label == "light end":
+			var end := _device.get_captured_timestamp_gpu_time(i)
+			pass_ms = (end-start)/1000000.0
+			if _profile_pass:
+				times.light_ms = (end-last)/1000000.0
+				times.total_ms = pass_ms
+				if times.size() == 7: pass_breakdown = times
+			start = -1
+		elif start >= 0 and _profile_pass and label.begins_with("light "):
+			var next := _device.get_captured_timestamp_gpu_time(i)
+			times[label.trim_prefix("light ")+"_ms"] = (next-last)/1000000.0
+			last = next

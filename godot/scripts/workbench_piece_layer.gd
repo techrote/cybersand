@@ -15,6 +15,13 @@ var _shading: ImageTexture
 var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
 var uploads := 0
 var upload_bytes := 0
+var _profile_pass := OS.get_environment("LEDGER") == "1"
+var piece_upload_usec := 0
+# Last measured draw of the silhouette viewport. A held viewport can reuse this sample.
+var caster_ms: float:
+	get:
+		if not _profile_pass or _casters == null: return -1.0
+		return RenderingServer.viewport_get_measured_render_time_gpu(_casters.get_viewport_rid())
 var caster_draws := 0
 var _changes: Array[Rect2i] = []
 var _caster_frame := -1
@@ -45,6 +52,7 @@ func begin_rear_shadows(extent: Vector2i) -> Texture2D:
 	_casters.transparent_bg = true
 	_casters.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_casters)
+	if _profile_pass: RenderingServer.viewport_set_measure_render_time(_casters.get_viewport_rid(),true)
 	_ink = ShaderMaterial.new()
 	_ink.shader = preload("res://shaders/strata_caster.gdshader")
 	for p: Dictionary in _pieces.values(): _add_caster(p)
@@ -180,6 +188,7 @@ func publish(rows: Array, turn: int) -> void:
 		if p.from.origin.distance_to(pose.origin) > MAX_TRAVEL or absf(angle_difference(p.from.get_rotation(),pose.get_rotation())) > MAX_TURN: p.from = pose
 		var rev := [row.generation,row.material_revision,row.width,row.height,row.get("authored_origin")]
 		if p.rev == rev: continue
+		var start := Time.get_ticks_usec() if _profile_pass else 0
 		var size_ := Vector2i(row.width,row.height)
 		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RGBA8,row.render_cells)
 		if p.tex != null and Vector2i(p.tex.get_size()) == size_: p.tex.update(image)
@@ -189,6 +198,7 @@ func publish(rows: Array, turn: int) -> void:
 			if _casters != null:
 				if p.has("caster"): p.caster.texture = p.tex
 				else: _add_caster(p)
+		if _profile_pass: piece_upload_usec += Time.get_ticks_usec()-start
 		if p.has("caster"): _move_caster(p,p.caster.transform)
 		uploads += 1
 		upload_bytes += row.render_cells.size()
