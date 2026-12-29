@@ -1,45 +1,56 @@
-CABLEWORKS  /  Windows x64 · Godot 4.7 Vulkan
-Extract to a writable folder. Run 01 Cableworks.cmd. The other entries share
-saves under Profile. The built-in starts stay intact. Source and binary hashes
-are in binding.json.
+CABLEWORKS   /   Freeform handling   /   Windows x64 · Godot 4.7 Vulkan
+Extract to a writable folder. Open 01 Cableworks.cmd. Wait for Breakable · live.
+P starts or pauses. Saves live in Profile. Read Guide.md for limits and evidence.
 
-Use Desk > Show full controls for the editor. View changes the camera.
-Wait for Breakable · live. P plays or pauses. Aim at a surface with the mouse.
-The white ring marks a target within 96 cells. Hold Space to throw, release to
-let go. Latch keeps the line until Shift or C. X hauls in, Z pays out.
-An amber line is under load. A red cross means a miss or broken hold.
-A/D walk. Cableworks rides use Follow. Pan and zoom in Free camera.
-Again restores the authored start, including tools and hangers. Save start
-keeps the editable layers and cast. It does not record the evolved run.
+Swing
+  Aim with the mouse. The ring marks a possible catch. Hold Space to cast,
+  let go to release. X reels in, Z pays out. Latch makes Space a tap. Use
+  Shift or C to let go. Blue slack, amber load, dots at bends, red for a miss
+  or break. A lost hook needs a fresh cast. A/D walks on a deck.
 
-1  Pure Rope       Pump with A/D. Reel above the catch deck and time the release.
-2  Sidejet         Q or E taps spend one shared burst, left or right.
-3  Hotkey Hauler   Shorten the line faster. S brakes on a deck.
-Change between these on the same line. Click the profile to disable hotkeys.
-Tune adjusts each profile and the session key bindings. Try Punch 32 and
-Overdrive 75 on Sidejet with the same launch. Reserves do not reset on swap.
-Winchbug has a wider weighted chassis and stronger ground braking.
-Trihex uses W to coil and leap, S to grip nearby with one foot, then W with
-A/D to twist loose. Two feet need purchase for a committed leap.
-Stock Swinger is the original. Space casts and Shift or C releases.
+  1  Pure Rope       Pump A/D in the air. Release while crossing the low point.
+  2  Sidejet         Tap Q or E mid-flight, even after release. One shared tank.
+  3  Hotkey Hauler   Reel fast. S brakes on a deck. This chassis can still slip.
+  Swap while swinging. Click the profile name to return 1/2/3 to fleet selection.
 
-T cycles equipment. M uses it while the rope stays independent. Keep the
-Seed Pod loadout fitted and Breakable live. Click blasts is a separate map tool.
-Seed Pod drops with your motion. Bounce Canister banks once. Split Charge
-fans out for several narrow hits. Steer Tunnel Drone with WASD. Keep driving
-into a face to cut up to three notches. M finishes the cut and returns.
-Brace Beam grows 24 cells out of a fixed face, three wide. Leave it clear of your body. Sunfall breaks a
-single large patch once per start. Amber collars carry the rust-red loads.
+Tune
+  Y swaps A and B without dropping the line. A starts Free with 112 cells
+  of reach. B starts Physical with 96 and a softer response. Tap ± beside
+  Tune for live changes and Undo. Full Tune and pause release held controls.
+  In Tune, pick a ride to edit, choose a preset and press Load. Copy sends
+  that ride to the other bank. Revert restores opening, loaded or saved values.
+  Save a name to keep it across launches. Check Load keys to restore its
+  shared bindings, quick slots and latch too. Pilot keys swap on conflict.
+  Try Catch assist for a visible 6° second chance. Zero gives exact aim.
+  Sidejet Blended adds A/D pump. Compare Jet only (32) and Overdrive (75).
+  Stock Swinger.cmd opens the original rig. Space casts, Shift or C releases.
 
-Expedition joins all three maps. The western hoist and eastern tram crossing
-can fall. You can revisit them in the same live world. Lighting uses four
-fixtures per district in this larger start. Signal box opens near a city load.
-Trihex throat opens under the service lip instead of on the main deck.
+Salvage
+  05 and 06 start at the same pit with Winchbug and light Hauler. Try a small
+  Click blast on the narrow foot of the casting to the right. Hook the freed
+  piece, then hold S on solid ground and tap X. Look for Low and watch slip.
+  Pay out or release to set it down. Gravity, swing and contact decide the rest.
+  Trihex springs from two loaded feet with W. Aim near a surface and hold S
+  for one short claw. Release S to let go. Q/E rotate. W with A/D can twist
+  under a lip. The long rope works at the same time.
 
-Tune > Impacts shows the last 12 tool edits with turn and coordinates.
-Copy table keeps a tab-separated record for tuning your own encounters.
-Opening Tune releases held controls. Pause first to freeze the action.
+Tools
+  Fit Seed Pod and keep Breakable live. T cycles, M fires. Right-click the
+  tool for a direct pick and Aim guide. Arcs estimate the path and first bank.
+  Seed Pod drops with your motion. Bounce banks once. Split fans three cuts.
+  Steer Tunnel Drone with WASD. Push into a face for up to three notches.
+  M finishes the cut. Sunfall breaks one large patch per start.
+  Brace Beam needs a clear fixed face within 96. O cycles a post, stub,
+  span and two elbows. Your own body can obstruct it. Catch the steel or
+  cut its support. Tune > Impacts records the last 12 edits and copies TSV.
 
-Open Maps to choose another starting ride. Pause and use the normal Workbench
-authoring controls to change materials, actors and layers. Choose Test copy
-for disposable play. Do not save over a start you want to keep.
+Author
+  The Workbench saves include CW-Yard, CW-Foundry, CW-City and CW-Expedition.
+  Use a new name for a personal copy. The built-in Maps entries stay intact.
+  Maps changes district or starting ride. Expedition joins all three.
+  Signal box and Trihex throat are alternate perches in the same worlds.
+  View > Free allows pan and zoom. Desk > Show full controls opens the editor.
+  Pause to work on materials, actors and layers. Test copy is disposable.
+  Again restores the authored start. Save start keeps editable layers and
+  cast. Wreckage, live holds and tool usage belong to the current run.
+  Engine and library hashes are in binding.json.

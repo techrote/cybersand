@@ -1,12 +1,38 @@
 """Stage a committed Cableworks build in a new, portable Windows directory."""
 import argparse
 import json
+import os
 import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
 from package import CONSOLE, ENGINE, PLAYER, game, git, sha
+
+
+def stage_starts(out, console):
+    """Open the committed maps and export normal named Strata starts."""
+    library = Path("Godot/app_userdata/Cyber Sand Reference Sandbox/workbench")
+    target = out / "Profile" / "Data" / library
+    target.mkdir(parents=True)
+    receipts = {}
+    with tempfile.TemporaryDirectory() as temp:
+        data = Path(temp) / "Data"
+        local = Path(temp) / "Local"
+        data.mkdir()
+        local.mkdir()
+        env = dict(os.environ, APPDATA=str(data), LOCALAPPDATA=str(local),
+                   CYBERSAND_STAGE_CABLEWORKS=str(data / library))
+        subprocess.run([console, "--headless", "--path", out / "Play/godot",
+                        "--script", "res://tests/test_cableworks_documents.gd",
+                        "--", "--stage-cableworks"], env=env, timeout=120, check=True)
+        for label in ["CW-Yard", "CW-Foundry", "CW-City", "CW-Expedition"]:
+            name = f"setup-{label}.json"
+            shutil.copyfile(data / library / name, target / name)
+            receipts[(target / name).relative_to(out).as_posix()] = sha(target / name)
+    return receipts
 
 
 def build(out, engine):
@@ -22,8 +48,13 @@ def build(out, engine):
         if sha(binary) != expected:
             raise ValueError("Expected the official Godot 4.7 Windows x64 engine")
         info[name] = expected
+    info["editable_starts"] = stage_starts(out, binaries / (ENGINE + "_console.exe"))
     (out / "binding.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     (out / "Read me.txt").write_bytes(git("show", rev + ":tools/cableworks/controls.txt"))
+    guide = git("show", rev + ":docs/operations/cableworks.md").decode("utf-8")
+    guide = guide.replace("](../../godot/", "](Play/godot/")
+    guide = guide.replace("](../../tools/", f"](https://github.com/techrote/cybersand/blob/{rev}/tools/")
+    (out / "Guide.md").write_text(guide, encoding="utf-8")
     for title, args in {
         "01 Cableworks": "--map=cableworks",
         "02 Flooded Foundry": "--map=flooded-foundry",
