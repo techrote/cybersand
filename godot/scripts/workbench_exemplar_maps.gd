@@ -2,7 +2,7 @@ extends RefCounted
 
 ## Large authored maps, one for each way of moving. A map is an ordinary four-layer start: its Play
 ## cells, looks, actors and Course are all editable, and nothing here ticks, spawns or draws.
-## See tools/exemplar_maps, tools/worlds and tools/gen_places/flagships.py.
+## See tools/exemplar_maps, tools/worlds, tools/salt_choir and tools/gen_places/flagships.py.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -14,8 +14,9 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
-	"bunker-l","bunker-xl","tower-l","tower-xl"]
+	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass"]
 const MAPS := [
+	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
