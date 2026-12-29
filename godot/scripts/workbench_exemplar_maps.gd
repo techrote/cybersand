@@ -16,7 +16,7 @@ const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
-	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. The west line washes the beds. The east line goes to the mould. Cut the cyan link at 1440,858 first for the sump."],
+	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. Alt+1–5 inspect switchyard, assay, pour, nursery and recovery. Cut the cyan link at 1440,858 first for the sump."],
 	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
 	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange sluice at 266,274 with radius 8. The header runs down four planted trays, the pond rises, and the dark case under it wakes."],
@@ -300,5 +300,6 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if row.has("start_breakable"): wb.breakable.want(row.start_breakable)
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
+	if row.get("inspection_views") is Array: wb.camera_navigation.offer_views(row.inspection_views)
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
 	wb.message = str(row.title)+" · "+str(row.about)

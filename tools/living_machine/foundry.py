@@ -15,7 +15,7 @@ KX, KY = 162, 42
 
 
 def switchyard(m):
-    """The Atlas K2 valve. The ignition chase and the carrier share one service pad.
+    """The Atlas K2 valve. The water shutter and the carrier share one service pad.
     A lower drain goes to a deep bowl. A second, shallow bowl catches the overflow.
     Both have glass inspection faces and a separate gauge at the bottom.
     """
@@ -24,7 +24,7 @@ def switchyard(m):
     class Valve:
         def rect(self, x, y, w, h, material):
             # End the spill in clean recovery stock, before the Atlas sodium bed.
-            if material not in ('sodium', 'phosphor-panel'):
+            if material not in ('sodium', 'phosphor-panel', 'gunpowder', 'magnesium-plate'):
                 p.rect(KX+x, KY+y, w, h, material)
             return self
 
@@ -47,13 +47,90 @@ def switchyard(m):
     d.rect(174, 138, 2, 2, CYAN)
     p.rect(210, 38, 4, 27, CAST).rect(206, 60, 124, 5, CAST)
     p.rect(259, 154, 6, 34, 'glazed-lining')
-    p.rect(164, 146, 4, 13, 'glazed-lining')
-    # Narrow brass flutes enclose the descending fuse. Keep the wire visible.
+    # Underpin both cantilevers. A four-cell unsupported floor buckled
+    # below the Edge Weaver in Breakable before it could seal the notch.
+    p.rect(162, 146, 32, 14, CAST).rect(203, 146, 59, 14, CAST)
+    p.poly([(162, 158), (189, 158), (162, 181)], CAST)
+    p.poly([(215, 158), (262, 158), (262, 185)], CAST)
+    # Two full-height bearing piers leave the catch float and the
+    # vertical chute between them, with no load path through the valve.
+    p.rect(162, 158, 28, 73, CAST).rect(234, 158, 28, 73, CAST)
+    p.rect(186, 146, 8, 38, CAST).rect(205, 146, 30, 27, CAST)
+    p.poly([(212, 172), (235, 172), (235, 197)], CAST)
+    for x in (168, 244):
+        p.rect(x, 166, 10, 61, SCORED).rect(x, 173, 4, 47, WELD)
+    p.rect(164, 154, 29, 2, LIP).rect(204, 154, 55, 2, LIP)
+    # Narrow brass flutes enclose the descending water. Keep the wire visible.
     tube(b, [(184, 66), (184, 88), (232, 88), (232, 112)], 12, COPPER, collar=22)
     manifold(d, 251, 124, 62, 43)
     d.rect(164, 141, 32, 1, YEL).rect(197, 141, 3, 1, SIGNAL)
     bezel(b, 146, 30, 237, 209, 18, 8, STEEL)
     return m
+
+
+def pilot(m):
+    """A brine ampoule opens the supply gate and arms the same wire
+    as the manual Spark pad. Only the wet catch can send its output."""
+    p, d = m.P, m.D
+    case = 'glazed-lining'
+    mesh = 'memory-mesh'
+    # Probe lives in a dry toe. The orange cap at (1150,94) is the only cut.
+    p.rect(97, 61, 55, 89, case).rect(101, 65, 47, 81, 0)
+    p.rect(101, 69, 47, 23, 'brine').rect(101, 92, 47, 5, SIGNAL)
+    p.rect(116, 93, 21, 3, HAZ)
+    p.rect(148, 132, 1, 13, 'brine-probe')
+    # The original powder chase also blasted the valve apart under
+    # Breakable. A pilot line now admits water through the same throat.
+    p.rect(162, 42, 4, 8, case).rect(162, 50, 4, 1, 'shutter-cell')
+    p.rect(162, 51, 4, 21, 'shutter-slat')
+    p.rect(166, 62, 3, 10, case)
+    p.rect(162, 72, 2, 67, 0)
+    # Carry the two tank cheeks on their own uprights. Give the overflow
+    # guard a heel right down to the instrument deck.
+    p.rect(335, 40, 6, 195, CAST).rect(332, 44, 2, 151, LIP)
+    p.rect(154, 38, 4, 197, CAST)
+    # Suspend the right tank cheek and the return gallery independently
+    # of the disappearing slats. The head hangs from the crosshead.
+    p.rect(147, 0, 15, 60, CAST).rect(206, 0, 18, 79, CAST)
+    p.rect(171, 62, 46, 20, CAST).rect(171, 81, 10, 48, CAST)
+    p.poly([(180, 82), (214, 82), (180, 113)], CAST)
+    p.rect(154, 28, 67, 14, CAST).rect(154, 38, 56, 3, LIP)
+    p.rect(219, 53, 117, 11, CAST).rect(275, 0, 14, 54, CAST)
+    p.rect(333, 0, 10, 233, CAST)
+    for x in (154, 213, 282, 337):
+        p.rect(x, 5, 3, 43, SCORED)
+    p.rect(160, 50, 2, 1, mesh).rect(160, 50, 1, 90, mesh)
+    p.rect(91, 50, 10, 185, CAST)
+    p.rect(88, 147, 66, 17, CAST)
+    p.rect(89, 151, 65, 2, LIP)
+    p.rect(145, 149, 8, 87, CAST)
+    p.rect(92, 68, 6, 48, SCORED)
+    spine.cable(p, [(149, 139), (164, 139)])
+    p.rect(149, 146, 10, 2, 'signal-lamp@lamp-amber')
+    p.rect(152, 146, 6, 2, mesh).rect(149, 139, 1, 8, mesh)
+    d.rect(103, 97, 43, 2, BRASS[1])
+    for x in (107, 143):
+        p.rect(x, 150, 5, 85, WELD)
+    # Left catch feeds a narrow lime press. The water sits over a dry
+    # working space so the glass and the liquid can actually drop through.
+    p.rect(95, 164, 60, 71, 'enamel-steel').rect(99, 168, 52, 63, 0)
+    p.rect(99, 170, 52, 21, 'water').rect(99, 191, 52, 1, 'drop-glass')
+    p.rect(99, 218, 52, 13, 'hydraulic-lime')
+    spine.cable(p, [(200, 232), (200, 236), (151, 236), (151, 191)])
+    p.rect(155, 215, 3, 14, 'signal-lamp@lamp-amber')
+    p.rect(152, 219, 3, 1, mesh)
+    # Right gauge takes the line into the return pier. The west half
+    # of this cable steps diagonally through the expansion joint.
+    spine.cable(p, [(305, 232), (305, 242), (44, 242), (44, 244)])
+    # A removable service panel behind the rising conduit.
+    p.rect(37, 249, 14, 51, 'steel-plate@steel-teal')
+    for y in (252, 290):
+        p.rect(37, y, 14, 4, HAZ)
+    spine.cable(p, [(44, 245), (44, 312), (19, 312), (19, 850), (0, 850)])
+    for y in (379, 533, 706, 831):
+        p.rect(20, y, 3, 12, 'signal-lamp@lamp-green')
+    for x, colour in [(101, AMBER), (207, WHITE), (301, GREEN)]:
+        tubelight(d, x, 249, 24, colour)
 
 
 def loft(m):
@@ -269,6 +346,7 @@ def build(m):
             return round(958+r*np.cos(a+off)), round(516+r*np.sin(a+off))
         d.line([point(28), point(47, .25)], LIP, 3)
     exchange(m)
+    pilot(m)
     # Run the two branches on the finished stock. Mesh accepts a corner
     # pulse but two structural parts touching at a corner are independent.
     spine.cable(p, [(326, 889), (326, 906), (84, 906), (84, 1010), (0, 1010)])

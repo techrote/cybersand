@@ -1,8 +1,8 @@
 """The east tower, drawn in local cells. The dark well hangs over a meltwater relay.
 
-Three separate outputs can be seen without a probe. Lime sets at the toe of
-the ice, an upper header empties into the flume, and a glass comb sheds into
-the weigh basket. Only the first plug is an edit. Nothing runs a clock here.
+A signal entering on the keel opens the crucible's side. Its toe still
+serves as a manual release. One grain has to fall before the output comb
+can empty. Only a real delivery to the basket opens the brine return.
 """
 if __name__ == '__main__':
     from district import blank  # also selects the admitted drawing and native bench kits
@@ -29,16 +29,35 @@ def recast(m):
     # The pot hangs from the cast header. The little orange toe is outside
     # its load path. A sill keeps the first crust back from the receiver.
     p.rect(116, 1030, 85, 33, CAST).rect(197, 1062, 10, 62, CAST)
-    p.rect(110, 1062, 5, 62, 0)
+    p.rect(110, 1062, 5, 62, 0).rect(101, 1070, 10, 46, CAST)
     p.rect(115, 1114, 84, 10, FIRE).rect(115, 1062, 84, 56, TRIM)
     p.rect(121, 1066, 72, 48, 0).rect(121, 1076, 72, 38, 'lava')
-    p.rect(165, 1114, 24, 10, 'fireclay').rect(165, 1120, 24, 3, SIGNAL)
+    # Carry the lip back to the riser. A hot fireclay toe lost its edge
+    # as the side opened and dropped heavy stock onto the ice.
+    p.rect(115, 1114, 92, 10, CAST).rect(115, 1114, 92, 2, TRIM)
+    p.rect(165, 1120, 24, 2, SIGNAL)
+    p.rect(115, 1124, 35, 8, CAST)
+    p.poly([(150, 1124), (163, 1124), (150, 1163)], CAST)
+    p.rect(115, 1062, 6, 62, CAST)
+    # The keel lead comes up beside the ladder, never across an open hatch.
+    p.rect(193, 1078, 14, 36, 0).rect(194, 1078, 4, 1, 'shutter-cell')
+    p.rect(194, 1079, 4, 35, 'shutter-slat')
+    conductor(p, [(0, 1391), (104, 1391), (104, 1044), (196, 1044), (196, 1077)])
+    p.rect(105, 1292, 7, 16, 'signal-lamp@lamp-amber')
+    p.rect(172, 1045, 16, 5, 'signal-lamp@lamp-amber')
     p.rect(115, 1132, 28, 252, CAST).rect(143, 1132, 7, 144, TRIM)
     p.rect(142, 1276, 121, 18, TRIM).rect(143, 1294, 120, 90, CAST)
-    p.rect(150, 1250, 80, 26, TILE).rect(150, 1190, 80, 60, 'ice')
+    # Ice can freeze a through-bearing as the stream moves. Both edges
+    # of the charge have clearance from the piers at the start.
+    p.rect(150, 1250, 80, 26, TILE).rect(157, 1190, 67, 60, 'ice')
     p.rect(230, 1272, 24, 4, 'hydraulic-lime').rect(253, 1240, 10, 36, TILE)
     p.rect(253, 1266, 1, 6, 'float-switch@float-ribs')
-    # A low float alongside the lime, not the set concrete, trips the tank.
+    # Read both banks. Lava can cap the trench before water reaches the
+    # far wall. The near pickup wraps the sill and faces the first lime
+    # to set. Its buried wire passes underneath all 23 exposed lime cells.
+    p.rect(224, 1250, 6, 1, 'float-switch@float-ribs')
+    p.rect(229, 1251, 1, 21, 'float-switch@float-ribs')
+    conductor(p, [(228, 1251), (228, 1277), (254, 1277), (254, 1269)])
     # It is deliberately possible to cut the exposed carrier under the tank.
     p.rect(263, 1168, 34, 216, CAST).rect(297, 1168, 104, 20, CAST)
     # Landing the well on the slats instead tore the machine apart.
@@ -59,27 +78,44 @@ def recast(m):
     # Steam must rise directly under the bell. The adjacent blind stack
     # first receives smoke through a baffle and retains soot in its crown.
     p.rect(528, 1120, 82, 10, FIRE).rect(528, 1130, 6, 74, FIRE)
-    p.rect(534, 1129, 37, 1, 'steam-bell').rect(571, 1129, 12, 1, 'boiler-scale')
+    p.rect(534, 1129, 37, 1, 'steam-bell').rect(571, 1129, 6, 1, 'boiler-scale')
+    p.rect(577, 1129, 6, 1, 'steam-trap')
     p.rect(583, 1120, 27, 10, 0).rect(583, 1129, 27, 1, 'smoke-baffle')
     p.rect(578, 1064, 5, 56, FIRE).rect(583, 1064, 27, 4, FIRE)
     p.rect(583, 1068, 27, 1, 'soot-bed')
     p.rect(571, 1128, 39, 1, 0)
-    p.rect(571, 1128, 12, 1, 'steam-trap')
+    p.rect(571, 1128, 12, 1, FIRE)
     p.rect(684, 1058, 18, 6, 'signal-lamp@lamp-amber')
     p.rect(565, 1046, 175, 11, CAST).rect(565, 1057, 12, 63, CAST)
     p.rect(610, 1058, 22, 6, CAST).rect(720, 1058, 13, 326, CAST)
     # The lead follows the west jamb and loops over the smoke gallery.
     conductor(p, [(534, 1128), (545, 1128), (545, 1110), (577, 1110),
-                  (577, 1057), (720, 1057), (720, 1120), (645, 1120)])
-    p.rect(632, 1111, 88, 9, ARMOUR).rect(645, 1121, 67, 1, 'drop-glass@drop-carmine')
+                  (577, 1057), (720, 1057), (720, 1120), (637, 1120)])
+    # The steam bell spends one pilot only. Its one-cell sealed chute ends
+    # on a counter, which feeds the *separate* diode bus over the carmine bank.
+    p.rect(632, 1111, 88, 9, ARMOUR).rect(637, 1121, 1, 1, 'drop-glass')
+    p.rect(632, 1121, 5, 66, CLEAR).rect(638, 1121, 5, 66, CLEAR)
+    p.rect(632, 1187, 5, 2, ARMOUR).rect(637, 1187, 1, 1, 'glass-counter')
+    p.rect(638, 1187, 82, 1, 'diode-plate').rect(645, 1188, 67, 1, 'drop-glass@drop-carmine')
+    p.rect(645, 1182, 10, 5, 'signal-lamp@lamp-amber')
     p.rect(632, 1192, 88, 1, 'cullet-chute@chute-jade')
     p.rect(632, 1320, 88, 20, ARMOUR).rect(632, 1319, 88, 1, 'glass-counter')
     p.rect(643, 1320, 68, 1, MESH).rect(660, 1321, 32, 6, 'signal-lamp@lamp-green')
     p.rect(658, 1340, 34, 44, CAST)
+    # Real arrival in the deep basket releases the polishing bath back
+    # under the first header. This return uses neither upstream signal.
+    p.rect(354, 1196, 57, 47, ARMOUR).rect(360, 1201, 45, 36, 0)
+    p.rect(360, 1207, 45, 30, 'brine')
+    p.rect(354, 1205, 6, 32, 0).rect(355, 1205, 4, 1, 'shutter-cell')
+    p.rect(355, 1206, 4, 31, 'shutter-slat')
+    p.rect(297, 1279, 114, 5, 'copper-laminate').rect(302, 1278, 90, 1, 'sea-cement')
+    conductor(p, [(644, 1320), (626, 1320), (626, 1375), (422, 1375),
+                  (422, 1198), (357, 1198), (357, 1204)])
+    p.rect(415, 1253, 7, 14, 'signal-lamp@lamp-green')
 
 
 def plenum(m):
-    """Hand-operated firebox. A spike through the red seal starts it.
+    """A cast-rack discharge or a cut through the orange seal starts this firebox.
 
     The far oil pocket has a full Metal lid. The live pocket has an open
     throat below the thermite blades, then one row of smoke baffles to a
@@ -93,7 +129,10 @@ def plenum(m):
     p.poly([(390, 184), (455, 184), (390, 243)], CAST)
     p.rect(362, 52, 112, 11, CAST)
     p.rect(362, 70, 113, 6, 'condenser-fin').rect(362, 76, 113, 26, 'steam')
-    p.rect(475, 70, 8, 52, ARMOUR).rect(362, 164, 121, 10, ARMOUR)
+    # A deeper cantilever on a full pier keeps the east end of this tray
+    # intact when the original gas load returns as liquid.
+    p.rect(475, 70, 8, 52, ARMOUR).rect(362, 164, 121, 27, CAST)
+    p.rect(438, 191, 24, 80, CAST)
     p.rect(477, 122, 4, 1, 'shutter-cell').rect(477, 123, 4, 41, 'shutter-slat')
     p.rect(455, 271, 54, 29, TILE).rect(455, 201, 7, 70, TILE)
     p.rect(462, 265, 39, 6, 'sea-cement').rect(501, 265, 5, 6, 'float-switch')
@@ -113,7 +152,16 @@ def plenum(m):
     # A cast crown hangs the water jar clear of the hot shelf.
     p.rect(606, 126, 65, 15, CAST)
     p.rect(608, 141, 63, 38, TILE).rect(613, 145, 53, 27, 'water')
-    p.rect(608, 165, 5, 7, SIGNAL)
+    p.rect(608, 165, 5, 7, 0).rect(609, 165, 3, 1, 'shutter-cell')
+    p.rect(609, 166, 3, 6, 'shutter-slat')
+    p.rect(608, 172, 5, 3, SIGNAL).rect(608, 161, 5, 3, SIGNAL)
+    # Only water *below* the cast plug rack can request ignition. The
+    # amber pilot visible at the far corner is on this lead, before the gate.
+    p.rect(250, 292, 30, 1, 'float-switch@float-ribs')
+    conductor(p, [(264, 293), (264, 305), (718, 305),
+                  (718, 143), (610, 143), (610, 164)])
+    p.rect(674, 144, 17, 4, 'signal-lamp@lamp-amber')
+    p.rect(265, 293, 16, 5, 'signal-lamp@lamp-green')
     p.rect(531, 194, 100, 4, 'glass-block')
     p.rect(541, 185, 70, 9, 'sodium').rect(542, 183, 64, 2, 'quick-match')
     for x in range(544, 600, 5):
@@ -124,12 +172,20 @@ def plenum(m):
 def sockets(m):
     """Removable copper backing under the optical shop's twenty cast beads."""
     p = m.P
-    p.rect(201, 190, 8, 110, 'metal').rect(327, 190, 8, 110, 'metal')
-    p.rect(209, 292, 118, 8, TILE)
+    # Float the rack on one centre foot. A connection through the roof
+    # or the side pier makes cooling the plugs a building load change.
+    p.rect(201, 196, 8, 102, CAST).rect(327, 196, 8, 102, CAST)
+    p.rect(199, 190, 2, 110, 0).rect(335, 190, 1, 110, 0)
+    p.rect(209, 211, 20, 10, CAST).rect(303, 211, 24, 10, CAST)
+    p.rect(209, 254, 37, 38, CAST).rect(287, 254, 40, 38, CAST)
+    p.rect(209, 292, 118, 6, TILE).rect(251, 298, 26, 2, CAST)
     p.rect(229, 192, 4, 31, 'metal').rect(299, 192, 4, 31, 'metal')
     p.rect(233, 201, 66, 19, 'water').rect(233, 220, 66, 3, 'copper')
     p.rect(209, 221, 20, 2, 'metal').rect(303, 221, 24, 2, 'metal')
-    p.rect(209, 251, 118, 3, 'metal')
+    # Permanent glass shoulders establish the rack's material strength
+    # before the twenty separate molten beads cool into glass.
+    p.rect(201, 251, 45, 3, CAST).rect(287, 251, 48, 3, CAST)
+    p.rect(239, 251, 7, 3, 'glass').rect(287, 251, 10, 3, 'glass')
     for x in range(246, 286, 2):
         p.rect(x, 251, 1, 3, 'copper-pipe').rect(x+1, 251, 1, 1, 0)
         p.rect(x+1, 252, 1, 1, 'molten-glass').rect(x+1, 253, 1, 1, 'copper')
@@ -231,7 +287,7 @@ def clean_deck(m):
         d.rect(x, 242, 2, 17, 'brass-panel').rect(x-3, 245, 8, 2, YEL)
     panels(b, 359, 70, 149, 224, CHAMBER, INK, 27, 60)
     panels(b, 518, 70, 196, 224, 'industrial-brick@brick-soot', INK, 36)
-    # The empty gap under the condenser is a valve room, not another sump.
+    # The space under the condenser is a valve room.
     lab(m, 390, 184, 65, 116, tubes=(415,))
     wells.column(b, 398, 300, 54)
     wells.dewar(d, 414, 300, 24, 58, AMBER)
@@ -257,8 +313,9 @@ def hot_shop(m):
     wells.press(d, 312, BASE, 38, 75)
     wells.kiln(d, 354, BASE, 53, 69)
     wells.welder(b, 327, 1284)
-    p.rect(297, 1284, 114, 9, CAST).rect(297, 1284, 114, 2, LIP)
-    p.rect(300, 1293, 10, 91, CAST)
+    p.rect(297, 1188, 22, 90, CAST).rect(399, 1243, 12, 36, CAST)
+    p.rect(297, 1284, 114, 12, CAST).rect(300, 1293, 23, 91, CAST)
+    p.rect(401, 1293, 10, 91, CAST)
     for x in (322, 365):
         b.rect(x, 1072, 4, 95, SCORED)
     for y in (1094, 1120, 1140, 1160):
@@ -290,6 +347,40 @@ def hot_shop(m):
     b.rect(641, 1124, 60, 192, SOOT)
 
 
+def fittings(m):
+    """Valve jaws flank the actual slats. Keep the sightlines down both chutes."""
+    p, b, d = m.P, m.B, m.D
+    for x, top, foot in ((196, 1078, 1114), (397, 1124, 1168),
+                         (357, 1205, 1237), (479, 122, 164), (610, 165, 172)):
+        for y in (top-4, foot):
+            d.rect(x-10, y, 20, 4, 'brass-panel@brass-rivet')
+            d.rect(x-10, y, 20, 1, SHEET).rect(x-5, y+1, 10, 2, HAZ)
+        if foot-top > 10:
+            b.rect(x-3, top, 6, foot-top, INK)
+            d.rect(x+6, top+1, 2, foot-top-2, 'bronze')
+    # Three water contacts. Read top to bottom as the header drains.
+    # None touches the control lead or the valve head.
+    for y in (1104, 1131, 1158):
+        p.rect(283, y, 1, 5, 'float-switch').rect(281, y, 2, 5, 'signal-lamp@lamp-frost')
+    # The upper lamp reads the steam lead. The lower one waits for glass.
+    p.rect(646, 1121, 13, 4, 'signal-lamp@lamp-frost')
+    b.rect(643, 1134, 76, 45, 'steel-plate@steel-grease')
+    for x in (663, 683, 703):
+        cylinder(b, x-5, 1179, 11, 39, BRASS, top=4, bands=(.35, .79))
+    for y in (1126, 1144, 1162, 1180):
+        d.rect(643, y, 5, 1, SHEET)
+    # The new salt charge sits directly above its copper bed.
+    for x, y, w in ((119, 1059, 79), (284, 1083, 109),
+                    (362, 1203, 42), (232, 196, 67), (365, 78, 105)):
+        b.rect(x, y, w, 3, SCORED).rect(x, y, w, 1, LIP)
+    for x in (304, 327, 350, 373, 396):
+        b.rect(x, 1268, 2, 8, 'copper').rect(x-2, 1267, 6, 2, 'bronze')
+    d.rect(634, 1189, 9, 2, YEL)
+    for x in (241, 289):
+        d.rect(x, 245, 3, 14, HAZ)
+    d.rect(243, 240, 46, 2, 'brass-panel@brass-rivet')
+
+
 def build(m):
     m.P.rect(0, BASE, m.w, 24, CAST)
     infill(m, 2, 310, 751, 1074, 406, dense=.47, near=1)
@@ -300,6 +391,7 @@ def build(m):
     instrument(m)
     recast(m)
     hot_shop(m)
+    fittings(m)
     return settle(m)
 
 
@@ -307,7 +399,7 @@ def check():
     """Run from the command line with SALT_PLAYER set as for tools/matterworks/bench.py.
 
     Workbench headless World crops, four workers, finite edits, no Breakable.
-    The negative controls change a single strip without moving either receiver.
+    The two controls for the lower line interrupt different physical handoffs.
     """
     import hashlib
     import bench as native
@@ -322,42 +414,76 @@ def check():
     def count(a, mat):
         return int(np.count_nonzero(a == ID[mat]))
 
-    for blocked in (False, True):
-        p = build(blank(768)).P
-        if blocked:
-            p.rect(531, 125, 140, 1, 'metal')
-            p.rect(534, 1129, 37, 1, TILE)
-        print('sealed flue + no bell' if blocked else 'working flue + bell')
-        upper = frames(p.a[:512], [120, 360, 480, 820, 1000, 1250, 2000], [
-            (120, 608, 163, 5, 10, 'empty'),
-            (820, 260, 220, 14, 3, 'empty'),
-            (1000, 246, 251, 12, 3, 'empty')])
-        # Open the water header after the plugs have cooled, then cut six sockets.
+    plane = build(blank(768)).P.a
+    for sealed in (False, True):
+        crop = plane[:512].copy()
+        if sealed:
+            crop[125, 531:671] = ID['metal']
+        print('sealed flue' if sealed else 'working flue')
+        # Remove the carrier pins after cooling to check the *cast glass*
+        # holds water independently. Then release six plugs without removing
+        # the interleaved pipe separators or touching the firebox.
+        edits = [(820, 260, 220, 14, 3, 'empty')]
+        edits += [(820, x, 253, 1, 1, 'empty') for x in range(247, 287, 2)]
+        edits += [(1000, x, 252, 1, 1, 'empty') for x in range(247, 259, 2)]
+        upper = frames(crop, [820, 1000, 1250, 1850, 2000, 3200], edits)
         assert count(upper[820][251:254, 246:286], 'glass') == 20
+        assert count(upper[1000][253, 246:286], 'copper') == 0
         assert count(upper[1000][254:292, 209:327], 'water') == 0
+        assert count(upper[1000][223:251, 209:327], 'water') > 500
+        assert count(upper[1000][165:172, 608:613], 'shutter-slat') == 18
+        assert count(upper[1250][251:254, 246:286], 'glass') == 14
         downstream = count(upper[1250][254:292, 209:327], 'water')
         assert downstream > 500
-        assert count(upper[120][164:272, 460:508], 'water') == 0
-        oil = count(upper[2000][:, 518:620], 'oil')
-        shielded = count(upper[2000][:, 629:714], 'oil')
-        smoke = count(upper[360][71:119, 518:714], 'smoke')
-        coal = count(upper[2000], 'coal')
-        discharge = count(upper[1250][164:272, 460:508], 'water')
+        assert count(upper[1850][165:172, 608:613], 'shutter-slat') == 0
+        assert count(upper[1850], 'fire') > 0
+        oil = count(upper[3200][:, 518:620], 'oil')
+        shielded = count(upper[3200][:, 629:714], 'oil')
+        smoke = count(upper[2000][71:119, 518:714], 'smoke')
+        coal = count(upper[3200], 'coal')
+        discharge = count(upper[3200][164:272, 460:508], 'water')
         print('casting run-off', downstream, 'oil open/sealed', oil, shielded,
               'hood smoke', smoke, 'coal', coal, 'condensate', discharge)
         assert oil < 700 and shielded == 765
-        assert (smoke == coal == discharge == 0) if blocked else (smoke and coal and discharge > 500)
-        lower = frames(p.a[896:], [120, 840, 1250, 1500, 2100, 2400],
-                       [(120, 169, 218, 16, 10, 'empty')])
+        assert (smoke == coal == discharge == 0) if sealed else (smoke and coal and discharge > 500)
+
+    for mode in ('keel', 'blocked pilot', 'missing bell', 'manual'):
+        print(mode)
+        crop = plane[896:].copy()
+        if mode == 'blocked pilot':
+            crop[1154-896, 637] = ID['metal']
+        if mode == 'missing bell':
+            crop[1129-896, 534:571] = ID['ceramic-tile']
+        # A local pulse on the keel tests the port. The full-length buried
+        # lead is exercised separately by the integrated Workbench take.
+        edits = [(120, 169, 218, 16, 10, 'empty')] if mode == 'manual' else [(120, 4, 494, 2, 1, 'spark')]
+        lower = frames(crop, [120, 900, 1500, 1850, 2450, 3400], edits)
         assert count(lower[120], 'sodium') == 1304 and count(lower[120], 'cullet') == 0
-        lime = count(lower[840], 'concrete')
-        jets = count(lower[1250][294:, 447:608], 'water')
-        fire = count(lower[1500], 'fire')
-        steam = count(lower[1500], 'steam')
-        glass = count(lower[2400][304:, 632:720], 'cullet')
-        print('lime set', lime, 'water', jets, 'fire', fire, 'steam', steam, 'basket', glass)
-        assert lime and jets and fire and steam and count(lower[2100], 'sodium') < 100
-        assert glass == (0 if blocked else 67)
+        assert count(lower[120], 'drop-glass') == 68
+        assert count(lower[900][:, 194:198], 'shutter-slat') == (140 if mode == 'manual' else 0)
+        hot = lower[1500 if mode == 'manual' else 1850]
+        lime = count(lower[900], 'concrete')
+        jets = count(hot[294:, 447:608], 'water')
+        fire = count(hot, 'fire')
+        steam = count(hot, 'steam')
+        final = lower[3400]
+        assert lime and jets and fire and steam and count(final, 'sodium') < 100
+        grain = count(final[225:291, 637], 'cullet')
+        glass = count(final[304:, 632:720], 'cullet')
+        bank = count(final[1188-896, 645:712], 'drop-glass')
+        brine = count(final[347:383, 297:411], 'brine')
+        patina = count(final[347:388, 297:411], 'verdigris-copper')
+        paving = count(final[347:388, 297:411], 'cobblestone')
+        print('lime set', lime, 'water', jets, 'fire', fire, 'steam', steam,
+              'pilot/bank/basket', grain, bank, glass, 'return brine/patina/paving', brine, patina, paving)
+        assert grain == (0 if mode == 'missing bell' else 1)
+        if mode == 'blocked pilot':
+            assert final[1153-896, 637] == ID['cullet']
+        if mode in ('blocked pilot', 'missing bell'):
+            assert bank == 67 and glass == brine == patina == paving == 0
+        else:
+            assert final[1186-896, 637] == ID['cullet']
+            assert bank == 0 and glass == 67 and brine and patina and paving
 
 
 if __name__ == '__main__':

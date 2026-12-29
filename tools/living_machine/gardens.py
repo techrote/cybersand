@@ -300,6 +300,16 @@ def cellars(m):
     )
 
 
+def tide_bell(p, x, y, floor, height):
+    """The dry throat sees the rising liquid at its bottom right corner.
+    A two-cell throat supports both diagonal and upright buds. A lone diagonal
+    first child is usually lost as ash in Breakable.
+    """
+    p.rect(x - 4, y - height, 8, height + 1, CAST)
+    p.rect(x - 4, y + 1, 5, floor - y - 1, CAST)
+    p.rect(x - 1, y - height + 3, 2, height - 3, 0).rect(x, y, 1, 1, 'tide-kelp')
+
+
 def nursery(m):
     """West intake from the mould, separate brackish reserve to its east."""
     p, b, d = m.P, m.B, m.D
@@ -325,7 +335,7 @@ def nursery(m):
     pump(d, 225, 1150)
     fan(d, 248, 1068, 23)
     # Gravity empties the suspended header directly over the eastern seeds.
-    # The three stems begin either side of the expected, final waterline.
+    # The bells expose successive ports to the rising water.
     panels(b, 24, 1163, 277, 221, SOOT, step=53)
     p.rect(28, 1163, 156, 221, CAST).rect(36, 1172, 140, 178, 0)
     p.rect(36, 1202, 119, 8, CAST).rect(36, 1176, 115, 26, 'water')
@@ -337,17 +347,24 @@ def nursery(m):
     p.rect(0, 1150, 154, 1, 'memory-mesh').rect(153, 1151, 1, 25, 'memory-mesh')
     for x in (34, 88, 126):
         p.rect(x, 1151, 14, 3, 'signal-lamp@lamp-green')
-    for x, y in [(61, 1326), (99, 1328), (144, 1330)]:
-        p.rect(x, y + 1, 1, 1349 - y, 'metal').rect(x, y, 1, 1, 'tide-kelp')
+    for x, y, h in [(60, 1337, 51), (99, 1335, 64), (144, 1339, 43)]:
+        tide_bell(p, x, y, 1350, h)
     p.rect(36, 1350, 140, 3, TILE).rect(31, 1316, 1, 28, LIP)
     p.rect(35, 1345, 1, 1, 'float-switch').rect(26, 1345, 9, 1, 'memory-mesh')
     p.rect(15, 1341, 11, 9, 'signal-lamp@lamp-frost')
+    # Raking task lamps above each stand illuminate the stem without
+    # putting any solid or painted foliage in the growth volume.
+    for x, y, w, tone in [(53, 1274, 17, WHITE), (86, 1259, 26, AMBER),
+                          (133, 1284, 21, WHITE), (265, 1270, 24, WHITE)]:
+        d.rect(x-2, y-5, w+4, 5, SCORED)
+        tubelight(d, x, y, w, tone)
     tubelight(d, 62, 1210, 52)
     # Brine returns through three bores of its own, one open at launch.
     p.rect(208, 1222, 86, 162, CAST).rect(212, 1228, 78, 126, 0)
     p.rect(212, 1229, 78, 21, 'brine').rect(212, 1250, 78, 4, 'metal')
-    for x, y in [(227, 1330), (251, 1332), (275, 1334)]:
-        p.rect(x, y + 1, 1, 1353 - y, 'metal').rect(x, y, 1, 1, 'tide-kelp')
+    for x, y, h in [(226, 1337, 47), (251, 1340, 61), (277, 1336, 53)]:
+        tide_bell(p, x, y, 1354, h)
+    for x in (227, 251, 275):
         p.rect(x - 2, 1250, 5, 4, 0 if x == 251 else 'copper')
     tubelight(d, 223, 1256, 40, AMBER)
     tube(d, [(214, 1186), (235, 1186), (235, 1222)], 9, COPPER, collar=26)
@@ -355,7 +372,7 @@ def nursery(m):
 
 def crop_press(p, x, y):
     """A wider dry separator. A grazer meets a newly rooted bed without
-    intervention. The well on the left collects spent solids. Nano Seed
+    intervention. The well on the left receives feed. Nano Seed
     covers the other face, leaving a free volume for upward branching."""
     p.rect(x, y, 180, 128, CAST).rect(x + 5, y + 6, 170, 116, 0)
     p.rect(x + 4, y + 62, 172, 6, SCORED).rect(x + 118, y + 62, 21, 6, 0)
@@ -364,6 +381,16 @@ def crop_press(p, x, y):
     p.rect(x + 105, y + 22, 10, 1, 'nibblebyte').rect(x + 117, y + 96, 9, 1, 'lanternsnail')
     p.rect(x + 96, y + 96, 4, 26, 'red-brick').rect(x + 100, y + 96, 1, 26, 'nano-seed')
     p.rect(x + 101, y + 121, 72, 1, 'nano-seed')
+    # Two intakes share the seed bed. Recovered feed can pay for further
+    # coral growth on the other side of the brick divider, via the sill.
+    for slot in (124, 134):
+        p.rect(x + slot, y + 121, 1, 4, 'nutrient-vein')
+    # Feed from the crown downward. A pipe at the base pays the already
+    # crowded bottom cells and leaves very little room for further growth.
+    p.rect(x + 74, y + 72, 2, 50, 'glass').rect(x + 78, y + 72, 3, 50, 'glass')
+    p.rect(x + 80, y + 124, 55, 1, 'nutrient-vein').rect(x + 80, y + 93, 1, 32, 'nutrient-vein')
+    p.rect(x + 78, y + 93, 3, 1, 'nutrient-vein').rect(x + 78, y + 93, 1, 12, 'nutrient-vein')
+    p.rect(x + 77, y + 121, 1, 1, 'lumen-coral')
 
 
 def glassworks(m):
@@ -507,6 +534,7 @@ def witness():
     zones = {
         'crop': (422, 1050, 180, 68, 'branch-vine nibblebyte nano-waste'),
         'pan': (427, 1118, 170, 54, 'nano-waste lanternsnail nano-feed nano-seed branchite'),
+        'return': (427, 1118, 91, 54, 'lumen-coral'),
         'birth': (579, 858, 127, 105, 'living-lattice'),
         'nursery': (36, 1210, 140, 140, 'water tide-kelp'),
         'brackish': (212, 1254, 78, 100, 'brine tide-kelp'),
@@ -520,11 +548,13 @@ def witness():
         'sand': (214, 879, 82, 128, 'seed plant'),
     }
     print('Panel columns', {k: v[-1] for k, v in zones.items()})
-    for run in ('open', 'capped', 'no-seed', 'no-snail', 'no-vine'):
+    for run in ('open', 'cut-return', 'capped', 'no-seed', 'no-snail', 'no-vine'):
         plane = m.P.a.copy()
         edits = [(150, 870, 1133, 1, 1, 'nano-feed')]
         if run == 'open':
             edits += [(15, 132, 360, 12, 16, 'empty'), (250, 0, 1150, 1, 1, 'spark')]
+        if run == 'cut-return':
+            plane[1174, 526:529] = m.P.ids[CAST]
         if run == 'capped':
             plane[1112:1118, 540:561] = m.P.ids[SCORED]
             plane[935:943, 586:698] = ID['glass']
@@ -545,8 +575,11 @@ def witness():
             print(run, t, last, flush=True)
             # Compare before critters expire. At 1500 even the closed
             # pan can recycle waste from its own expired snails.
+            if t == 150:
+                early = last['return'][0]
             if t == 1000:
-                if run == 'open':
+                if run in ('open', 'cut-return'):
+                    assert (last['return'][0] > early) == (run == 'open')
                     assert last['pan'][2] > 0 and last['pan'][4] > 0
                 else:
                     assert last['pan'][4] == 0
@@ -558,7 +591,7 @@ def witness():
             assert last['pan'][4] > 0 and last['nursery'][1] > 3
             assert last['case'][1] > 3 and last['dry'][0] == 0
         else:
-            assert last['nursery'][0] == last['case'][0] == 0
+            assert last['nursery'] == [0, 3] and last['case'][0] == 0
         if run in ('no-snail', 'no-seed'):
             assert last['pan'][4] == 0
 

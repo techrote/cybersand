@@ -1,7 +1,8 @@
 """Greenglass headworks, west end. Coordinates local to the port keel.
 
-The wash signal comes from the east. Below the wreck the assay instead
-works on brine from a finite etch. The catch for the big spill has no outlet.
+The east sends separate wash and recovery signals. Below the wreck either
+an acid etch or a brine bypass can trip the oil seal and the ash hopper.
+The catch for the big spill has no outlet.
 """
 import hashlib
 import json
@@ -179,12 +180,21 @@ def assay(m):
     fill(m,367,842,('bench',48),('hood',36,42),('slide',32),('sink',34),('cab',20,34))
     # Two openings separated by a service stair. The etching bath and
     # steel gauze are both inside the lined thimble, outside the pier.
+    # Keep the lid independent of the upper gallery. A pair of outer webs
+    # carries it when the shutter and the glass are both open.
+    p.rect(444,858,6,263,CAST).rect(574,858,7,263,CAST)
     p.rect(448,858,126,7,CAST)
     p.rect(448,865,126,230,LINER).rect(454,871,114,218,0)
-    p.rect(454,911,114,7,LINER).rect(487,911,46,7,'chemical-glass')
-    p.rect(454,894,114,17,'acid')
+    p.rect(454,911,114,7,LINER).rect(487,911,38,7,'chemical-glass')
+    p.rect(454,894,71,17,'acid')
+    # A service charge of brine can prime the lower assay without opening
+    # the acid. Keep the vulnerable curtain on the dry side of the divider.
+    p.rect(525,870,5,48,LINER).rect(530,873,38,38,'brine')
+    p.rect(545,871,6,1,'shutter-cell').rect(545,872,6,46,'shutter-slat')
     p.rect(454,958,114,4,LINER).rect(479,958,58,4,'rusted-steel')
     p.rect(454,1004,114,3,LINER).rect(482,1004,52,3,'steel-plate@steel-burnt')
+    p.rect(544,958,14,4,0).rect(562,1004,6,3,0)
+    p.rect(568,938,1,57,'bare-iron')
     p.rect(454,1079,114,10,'soda-ash')
     p.rect(461,1089,100,1,'copper-laminate')
     p.rect(453,1058,1,31,'copper-laminate').rect(568,1058,1,31,'sea-cement')
@@ -204,7 +214,20 @@ def assay(m):
     p.rect(350,954,5,34,LINER).rect(433,954,5,34,LINER)
     p.rect(355,984,78,4,'oilcloth')
     p.line([(508,1087),(508,1093),(443,1093),(443,885),(382,885),(382,917)],MESH)
+    p.rect(453,1077,1,1,'brine-probe').rect(444,1077,9,1,MESH)
     p.rect(444,982,4,34,GOLD)
+    # A separate return runs under the ladder wells within the existing
+    # keel, leaving the two open hatches above it unobstructed. Step across
+    # each structural seam on a diagonal to avoid a face contact.
+    p.line([(548,870),(548,865),(571,865),(571,1124),(651,1124),
+            (651,1390),(748,1390),(748,922),(754,922)],MESH)
+    p.line([(755,921),(1013,921),(1013,850),(1021,850)],MESH)
+    p.rect(1022,849,1,1,MESH).rect(1023,849,1,2,MESH)
+    # Only arrival of oil at the far wall of the seal pan releases the
+    # powder. Keep both shoulders of the breakable plate for hand dosing.
+    p.rect(433,982,1,1,'oil-float')
+    p.line([(434,982),(436,982),(436,1130),(628,1130),(628,1185)],MESH)
+    p.rect(626,1186,4,1,'shutter-cell').rect(626,1187,4,47,'shutter-slat')
     pump(d,361,1061,46,30)
     manifold(d,360,1106,60,35)
     tubelight(d, 360, 856, 32)
@@ -351,8 +374,9 @@ def build(m):
         d.rect(747,y,20,4,SHEET).rect(747,y+2,20,1,INK)
     for y in (780,792):
         tube(d,[(706,y),(790,y)],8,COPPER,collar=26)
-    assay(m)
     launder(m)
+    # Lay the return through the launder's post after the post is in place.
+    assay(m)
     return m
 
 
@@ -379,6 +403,67 @@ def check_acid():
             print(tick,name,plate,below)
 
 
+def west_crop():
+    """Stub each external lead on the east edge of the headless crop."""
+    from ship import ID
+    local = Map('', '', 1024, 1408, version=2)
+    local.lights = []
+    build(local)
+    crop = np.zeros((576,768), dtype=np.uint32)
+    crop[:,:704] = local.P.a[832:,320:]
+    for y in (850,1010):
+        crop[y-832,704:744] = ID[MESH]
+    return crop
+
+
+def check_recovery():
+    """Compare brine priming, the same start with a severed return and
+    independent chemical etching. Every trial manually opens the big sump.
+    The ash outlet receives no edits in any trial.
+    """
+    import bench
+    from ship import ID
+    crop = west_crop()
+    power = (100,717,18,3,1,'spark')
+    spill = (100,227,484,10,11,'empty')
+    modes = {
+        'prime': [power, spill],
+        'cut-return': [(96,225,298,6,1,'empty'), power, spill],
+        'etch': [(100,182,78,12,9,'empty'), spill],
+    }
+    for mode, edits in modes.items():
+        for tick,frame in bench.run(crop,[0,80,600,1750,2300,3000,3800,4200,5000],edits):
+            a = bench.material(frame)
+            def count(x,y,w,h,name):
+                return int((a[y-832:y-832+h,x-320:x-320+w] == ID[name]).sum())
+            row = dict(primer=count(530,871,38,47,'brine'),
+                       rust=count(479,958,58,4,'rusted-steel'),
+                       plate=count(482,1004,52,3,'steel-plate'),
+                       patina=count(453,1058,116,32,'verdigris-copper'),
+                       tar=count(355,984,78,4,'tar-block'),
+                       ash=count(510,1257,135,121,'soda-ash'),
+                       prop=count(596,1218,4,160,'copper'),
+                       acid=count(510,1257,135,121,'acid'),
+                       lining=count(510,1257,135,127,LINER))
+            print(mode,tick,row)
+            if tick == 0:
+                initial = row
+            if tick == 600:
+                assert row['prop'] < initial['prop'] and row['ash'] == 0
+                exposed = row
+            if tick == 5000:
+                assert row['lining'] == initial['lining'] and row['tar'] > 0
+                if mode == 'etch':
+                    assert row['primer'] == initial['primer']
+                    assert row['rust'] < initial['rust'] and row['plate'] < initial['plate']
+                else:
+                    assert row['primer'] == 0 and row['patina'] > 0
+                if mode == 'cut-return':
+                    assert row['ash'] == 0
+                else:
+                    assert row['ash'] > 0 and row['acid'] < exposed['acid']
+
+
 def check_wash():
     """Native material test, no mechanical owner. Compare water arrival,
     salt dosing, a cut input, and independent hand releases in this geometry.
@@ -386,13 +471,7 @@ def check_wash():
     """
     import bench
     from ship import ID
-    local = Map('', '', 1024, 1408, version=2)
-    local.lights = []
-    build(local)
-    # Preserve the port geometry and stub the external lead up to the spark.
-    crop = np.zeros((576,768), dtype=np.uint32)
-    crop[:,:704] = local.P.a[832:,320:]
-    crop[178,704:744] = ID[MESH]
+    crop = west_crop()
     power = (100,717,178,3,1,'spark')
     modes = {
         'wash+assay': [power, (100,182,78,12,9,'empty'), (100,227,484,10,11,'empty'),
@@ -439,3 +518,4 @@ def check_wash():
 if __name__ == '__main__':
     check_acid()
     check_wash()
+    check_recovery()

@@ -4,6 +4,7 @@ All interventions are test inputs into fresh maps. No test is loaded by the game
 """
 import hashlib
 import json
+import os
 import sys
 import zlib
 from pathlib import Path
@@ -80,6 +81,14 @@ def valve():
 
 def measure(b):
     zones = {
+        'brackish': (2964, 1254, 78, 100, 'brine tide-kelp'),
+        'press-coral': (3179, 1118, 91, 54, 'lumen-coral'),
+        'lime': (1123, 218, 52, 13, 'concrete'),
+        'pilot': (4733, 1121, 1, 66, 'cullet'),
+        'reclaim': (4393, 1243, 114, 41, 'brine cobblestone verdigris-copper'),
+        'sockets': (4305, 254, 118, 38, 'water'),
+        'tray': (496, 1325, 163, 59, 'acid soda-ash'),
+        'primer': (530, 873, 38, 38, 'brine'),
         'left': (1187, 160, 96, 71, 'water'),
         'right': (1289, 186, 102, 45, 'water'),
         'valve': (1222, 142, 1, 4, 'scar-tissue'),
@@ -150,6 +159,11 @@ def verify(out, name):
 
 
 def run(out, name):
+    player = Path(os.environ['SALT_PLAYER']) / 'godot/data/exemplar_maps'
+    for ext in ('.json', '.play'):
+        source = MAP.with_suffix(ext)
+        assert (player/source.name).read_bytes() == source.read_bytes(), source
+        print('Opening', source.name, hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=False)
     def session(folder, acts, **opts):
@@ -157,10 +171,19 @@ def run(out, name):
         result = photo.session(out/folder, job, timeout=480, profile=out/'data')
         print(result, flush=True)
         assert 'driver vulkan' in result and 'DONE healthy true' in result
-        assert 'SALT FAULT' not in result and 'ERROR' not in result
+        assert 'SALT FAIL' not in result and 'SALT FAULT' not in result and 'ERROR' not in result
         return result
     (out/'data').mkdir()
-    if name == 'edit':
+    if name == 'navigate':
+        photo.HERE = HERE
+        shots = [dict(shot='view'+str(i)) for i in range(1, 6)]
+        log = session('run', [*shots, dict(blast=[1240, 603], r=14), dict(turns=150),
+                              dict(again=True), dict(shot='restored1'), dict(dump='reset')], breakable=True)
+        assert 'SALT again true' in log and log.count('SALT bookmark') == 6
+        _, a = read()
+        after = np.fromfile(out/'run/reset.u16', '<u2').reshape(a.shape)
+        np.testing.assert_array_equal(after[593:613,1230:1250], a[593:613,1230:1250] & 65535)
+    elif name == 'edit':
         edit = 'MachinePatch'
         paint = dict(paint=[1228, 717, 6, 4], m=ID['red-brick'])
         first = session('write', [paint, dict(save=edit)])
@@ -189,7 +212,7 @@ def run(out, name):
         assert digest(first, 'SALT saved '+edit) == digest(second, 'SALT file') == digest(second, 'SALT saved MachineCopy')
     else:
         actions = json.loads((HERE/'takes.json').read_text('utf8'))[name]
-        session('run', actions, breakable=name not in ('k2', 'sever'))
+        session('run', actions, breakable=name not in ('k2', 'sever', 'sockets'))
         verify(out/'run', name)
 
 

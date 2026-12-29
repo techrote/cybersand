@@ -7,6 +7,8 @@ from ship import *
 from lights import LIT, save
 from loads import loose
 import importlib
+import json
+from plates import pack
 
 HEIGHT = 1408
 BAYS = (('containment', 1024), ('foundry', 1728), ('gardens', 1344), ('research', 768))
@@ -64,8 +66,10 @@ def joins(m, seams):
         tubelight(m.D, x-18, 249, 36)
         for y in (470, 790, 1200):
             trunk(m.B, [(x-48, y-48), (x-16, y-48), (x+22, y-10), (x+50, y-10)], 11, DARK)
+    leads = (m.P.a[1384:] & 65535) == ID["memory-mesh"]
     for y, h, mat in [(1384, 24, SEAM), (1386, 3, INK), (1395, 2, SCORED), (1404, 4, INK)]:
         m.P.rect(0, y, m.w, h, mat)
+    m.P.a[1384:][leads] = ID["memory-mesh"]
 
 
 def draw(parts=BAYS):
@@ -86,6 +90,14 @@ def draw(parts=BAYS):
         offset += width
         seams.append(offset)
     joins(m, seams[:-1])
+    if m.w == 4864:
+        # Keep the pulse inside load-bearing stock. A wire across a lift
+        # or the wet stairs would also introduce an invisible floor.
+        import spine
+        spine.cable(m.P, [(2740, 1150), (2740, 1391), (4200, 1391), (4200, 1383)])
+        for x in range(2816, 4140, 160):
+            m.P.rect(x, 1392, 24, 3, 'signal-lamp@lamp-frost')
+            m.D.rect(x-3, 1388, 30, 9, WELD)
     m.lights = [o for o in m.lights if o['name'] != 'Sluice']
     # Reduce embedded flecks on the second wall while drawing. Leave all light
     # sources, Play, fixtures and the immediate trim plane at full resolution.
@@ -99,9 +111,25 @@ def draw(parts=BAYS):
     return m
 
 
+def save_district(m):
+    """Apply the shared writer, then coalesce its ordered rear stamps."""
+    before, _, size = save(m)
+    path = REPO/'godot/data/exemplar_maps/livingmachine.json'
+    doc = json.loads(path.read_text('utf8'))
+    for key, plane in zip(('scripted', 'effects', 'background'), (m.D, m.B, m.F)):
+        doc['planes'][key] = pack(doc['planes'][key], plane.a)
+    # Alt+1 through Alt+5. Explicitly scoped to this built-in start.
+    doc['inspection_views'] = [
+        [1056, 20, 520, 274], [322, 836, 700, 548], [1900, 832, 1084, 568],
+        [2760, 848, 810, 556], [4104, 1008, 752, 384],
+    ]
+    path.write_text(json.dumps(doc, separators=(',', ':'), ensure_ascii=False)+'\n', 'utf8', newline='\n')
+    return before, {k: len(v) for k, v in doc['planes'].items()}, size
+
+
 if __name__ == '__main__':
     m = draw()
     print('lights', [o['name'] for o in m.lights])
     print('loose', sorted(loose(m), key=lambda q: -q[-1])[:24])
 
-    print(save(m))
+    print(save_district(m))

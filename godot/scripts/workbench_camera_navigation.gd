@@ -11,6 +11,7 @@ var fine_zoom := false
 var zoom_step := 1.25
 var history: Array[Dictionary] = []
 var bookmarks: Dictionary = {}
+var _map_views: Array = []
 var _identity := -1
 var _last_zoom_usec := 0
 
@@ -49,7 +50,38 @@ func _sync_world() -> void:
 	_identity = current
 	history.clear()
 	bookmarks.clear()
+	_map_views.clear()
 	_last_zoom_usec = 0
+
+
+# An exemplar can propose framing for the ordinary bookmark slots.
+# Keep originals apart from Ctrl+Alt overrides. Again offers the originals
+# in the replacement World, without carrying any user history or follows.
+func map_views() -> Array:
+	_sync_world()
+	return _map_views.duplicate(true)
+
+
+func offer_after_install(frames: Array, serial: int) -> void:
+	# Installed runs before the replacement's first texture upload.
+	while is_instance_valid(wb) and wb.is_inside_tree() and wb._pending_request_serial == serial:
+		await wb.get_tree().process_frame
+	if is_instance_valid(wb) and wb.is_inside_tree() and wb.host._microscenario_request_serial == serial:
+		offer_views(frames)
+
+
+func offer_views(frames: Array) -> void:
+	_sync_world()
+	_map_views.clear()
+	for i: int in mini(frames.size(), BOOKMARK_COUNT):
+		var frame: Variant = frames[i]
+		if not frame is Array or frame.size() != 4: return
+		for n: Variant in frame:
+			if not (n is int or n is float) or not is_finite(float(n)) or n < 0 or n > 16384: return
+		var size := Vector2i(int(frame[2]), int(frame[3]))
+		if size.x < 1 or size.y < 1: return
+		_map_views.append(frame.duplicate())
+		bookmarks[i+1] = {"origin":Vector2(frame[0], frame[1]), "size":size, "world":_identity}
 
 
 func current_view() -> Dictionary:
