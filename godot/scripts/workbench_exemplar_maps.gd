@@ -12,10 +12,12 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const Cableworks = preload("res://scripts/cableworks_map.gd")
+const DEMOLITION := ["cableworks","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
+	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
@@ -115,6 +117,11 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
+	if id == "cableworks":
+		var yard = preload("res://scripts/cableworks_yard.gd")
+		var kit := Cableworks.new(yard.EXTENT)
+		yard.build(kit)
+		return kit.start(id, "Cableworks", yard.SPAWN, "swinger")
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
 	if row is Dictionary and row.get("format") == "cybersand-exemplar-map-variant": return _variant(row)
 	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):

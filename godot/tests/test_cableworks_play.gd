@@ -1,0 +1,68 @@
+extends "res://tests/test_cumulative_mechanical_workbench.gd"
+
+# Scripted play. Run with -- --map=cableworks. Use the ordinary launched
+# Workbench, including the initial handoff to the Breakable owner.
+var session: Node
+var rig: Node
+var turn := 0
+var initial := 0.0
+var shortest := INF
+var released := false
+var saw_piece := false
+class Driver extends Main:
+	var command := {}
+	func _publish_workbench_keyboard() -> void:
+		if command.is_empty(): return
+		var ports := {"q":false, "e":false, "s":false, "boost":false}
+		if not physical_actor_session.submit_workbench_action(1,command,ports,false):
+			push_error(physical_actor_session.last_error)
+
+var ports := {"q":false, "e":false, "s":false, "boost":false}
+
+func run() -> void:
+	root.size = Vector2i(1440,900)
+	set_meta("cybersand_feature","shared_workbench")
+	var scene := load("res://main.tscn").instantiate() as Node
+	scene.set_script(Driver)
+	root.add_child(scene)
+	current_scene = scene
+	if not await until(func() -> bool: return current_scene != null and current_scene.get("shared_workbench") != null, "open Workbench"):
+		finish(); return
+	host = current_scene
+	bench = host.shared_workbench
+	if not await until(func() -> bool: return bench.breakable.awake and not bench.busy(), "Breakable ready", 45000):
+		print("CABLEWORKS refusal ", bench.message)
+		finish(); return
+	session = host.physical_actor_session
+	controller = host.workbench_mechanics
+	rig = session._rigs[0]
+	check(bench.pilot_id() == 1 and controller.material._owner._space == PhysicsServer2D.body_get_space(rig.bodies()[0].get_rid()), "pilot and pieces share a space")
+	print("CABLEWORKS open ",rig.rig_id, " ",rig.centre()," ",host.current_view_size)
+	controller.turn_finished.connect(play)
+	if host.paused: bench.toggle_pause()
+	await until(func() -> bool: return turn >= 55 or not controller.active(), "completed play",20000)
+	check(controller.active(),controller.fault)
+	check(initial > 0.0 and shortest < initial - 2.0 and released, "cast, reel, release")
+	check(saw_piece, "ordinary rig ray sees detached ObjectShard")
+	print("CABLEWORKS result ",initial," -> ",shortest," release ",released," piece ",saw_piece)
+	finish()
+
+func play() -> void:
+	turn += 1
+	var view: Dictionary = rig.observation()
+	if turn in [1,5,10,20,30,40,50]:
+		print("CABLEWORKS ",turn," ",rig.centre()," ",view.rope_attached," ",view.rope_length," ",view.tension)
+	if view.rope_attached:
+		if initial == 0: initial = view.rope_length
+		shortest = minf(shortest,view.rope_length)
+	elif turn > 24 and initial > 0: released = true
+	if turn == 28:
+		bench.breakable.radius = 6
+		check(bench.breakable.blast(Vector2i(228,186)), "sever billet")
+	if turn > 28 and not saw_piece:
+		var hit: Dictionary = rig._ray(rig.centre(),Vector2(228,207))
+		if hit.get("collider") is RigidBody2D:
+			saw_piece = str(hit.collider.name).begins_with("CoherentMaterial_")
+			if saw_piece: print("CABLEWORKS collider ", hit.collider.name," ",hit.position, " mass ",hit.collider.mass," eligible ",rig._holds(hit))
+	var action := {"aim":Vector2.UP, "primary":turn >= 3 and turn < 23, "secondary":turn == 23, "reel":1.0 if turn < 23 else 0.0}
+	host.command = action
