@@ -12,7 +12,7 @@ related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-
 
 ## How do I compare the builds?
 
-The second pass compares **Before** at [90865a1845](https://github.com/techrote/cybersand/commit/90865a18453dbf673bcbad8b73d8614c198dbb8f) against **After**. Use **Original** for the #1082 merge. The [native checkpoint](https://github.com/techrote/cybersand/commit/a387404f1ee8736d33fbf5d28a88a7dd10a29f2a) includes the second pass's live code and shaders. The local Windows DLL has SHA-256 `53ee04592f692f77a9585cf5e5e679c113c4f4706798158788455d83c29b27ea`. The engine and Rapier pins in the first comparison are unchanged.
+The second pass compares **Before** at [90865a1845](https://github.com/techrote/cybersand/commit/90865a18453dbf673bcbad8b73d8614c198dbb8f) against **After**. Use **Original** for the #1082 merge. The [native checkpoint](https://github.com/techrote/cybersand/commit/a387404f1ee8736d33fbf5d28a88a7dd10a29f2a) includes the second pass's live code and shaders. The verified Windows DLL has SHA-256 `53ee04592f692f77a9585cf5e5e679c113c4f4706798158788455d83c29b27ea`. The engine and Rapier pins in the first comparison are unchanged.
 
 Run `Measure both.cmd` for the four main cases or `Reverse order.cmd` to run After first. Use `Trace both.cmd` separately to record worker, native, solver and GPU timings. See the [operator notes](../../tools/destruction/README.md) for the address, radius and camera of each intervention. Overlay publication and World texture serial are separate observations. The first draw using a published pair of poses can interpolate between them. A repeated draw may still move the slab. The trace ends at Godot's post-draw callback. It cannot measure monitor scanout.
 
@@ -22,6 +22,78 @@ Run `Measure both.cmd` for the four main cases or `Reverse order.cmd` to run Aft
 * Terrain updates consume the dirty, deferred and protected tile sets. The live solver checks changed shapes immediately. Reusing a terrain entry requires the same solver slot. A large release seeds its private inventory once and refreshes the contour at the end. The tests cover a partial edge, a claim that loses its witness and the first pressure on a hollowed block.
 * In [Extreme](collapse-theatre.md) the comparison requires **L0 and R0 to release together on turn 242**. The early window ends on 241. The late pile has its own window at 413–463. A faster fall with either floor still held would fail the comparison.
 * [Lighting](materials-reactions-light.md) classifies light paths and skips empty neighbourhoods in the existing passes. The shutter, moving silhouette and quality checks include smoke beyond the computed window. No preset changes are required.
+
+## Second comparison on Main, 29 December 2026
+
+The repeatable gain is **Shelter XL after the roof comes loose**. Extreme's pre-release p95 also improved. Across reversed runs the whole Theatre, its late pile and the late acidfall did **not** show a dependable frame or throughput gain. Keep DevRig's GTX 1650 SUPER pending. The lit test on Main used a window of 1920 × 1080, Forward+ Vulkan, Balanced, TITAN RTX driver 32.0.15.8180, Ryzen 5 5600X and six World workers. Godot 4.7 stable `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88` and Rapier2D 0.35.2 were common. No changes to presets, simulation pace, worker default, 128-slot Breakable or 48-slot Extreme capacity.
+
+The two orders below use uninstrumented normal presentation. Each arrow goes from 90865a1845 to the second pass, even where After ran first. Values are milliseconds per displayed frame at p95 and p99, lowest completed turns/s over intervals spanning at least one second, and the slowest 30-turn interval as start turn and ms/turn. Last column gives extra draws of a previously displayed pose pair. All 121, 480, 280 and 160 measured turn publications respectively reached a draw on both builds. Frame counts include incoming turn-zero pictures outside the late acid window.
+
+| Scene and order | p95 / p99 | Worst second | Slowest 30 | Repeats |
+| --- | --- | --- | --- | --- |
+| Lit acid 500–620, Before first | 47.7 / 56.6 → 44.2 / 55.1 | 25.3 → 26.1 | 553 at 39.0 → 590 at 38.0 | 0 → 0 |
+| Lit acid, After first | 47.6 / 53.4 → 50.1 / 55.3 | 25.5 → 23.7 | 590 at 38.9 → 590 at 41.7 | 0 → 0 |
+| Extreme 1–480, Before first | 21.1 / 24.3 → 21.3 / 25.3 | 57.4 → 51.4 | 320 at 17.6 → 320 at 19.6 | 1 → 4 |
+| Extreme, After first | 21.2 / 24.1 → 21.4 / 24.0 | 55.6 → 53.3 | 267 at 18.5 → 267 at 19.6 | 1 → 5 |
+| Shelter 1–280, Before first | 43.6 / 57.3 → 43.0 / 52.7 | 19.8 → 21.0 | 209 at 48.9 → 217 at 47.3 | 185 → 165 |
+| Shelter, After first | 47.3 / 58.4 → 43.6 / 55.9 | 17.7 → 20.6 | 199 at 52.8 → 202 at 47.2 | 157 → 144 |
+| Shutter 1–160, Before first | 18.0 / 45.7 → 17.9 / 38.0 | 57.8 → 57.6 | 1 at 17.9 → 1 at 18.0 | 4 → 5 |
+| Shutter, After first | 18.0 / 36.2 → 17.9 / 38.4 | 57.9 → 57.6 | 6 at 17.8 → 1 at 18.0 | 5 → 5 |
+
+One additional check of the two disputed cases gave acid 44.5 / 53.2 → 51.6 / 57.6 and 25.4 → 23.5 turns/s. Extreme gave 23.3 / 27.8 → 21.8 / 24.9 and 48.8 → 48.6 turns/s. Treat small differences with caution. The original #1082 Extreme check ran at 22.7 / 27.7 and 46.8 turns/s, with **two sections still held** and 21,525 loose cells. That is a different fall.
+
+### What happened on the expensive turns?
+
+| Frame window | Before first, p95 / p99 | After first, p95 / p99 |
+| --- | --- | --- |
+| Extreme 216–241 | 24.6 / 26.0 → 19.9 / 25.1 | 21.0 / 24.0 → 18.7 / 21.8 |
+| Extreme 413–463 | 20.1 / 21.2 → 20.3 / 21.3 | 20.0 / 23.1 → 22.2 / 23.0 |
+| Shelter 82–101 | 58.8 / 75.6 → 53.2 / 76.5 | 58.4 / 67.5 → 56.3 / 64.6 |
+| Shelter 102–280 | 43.8 / 56.4 → 42.7 / 51.4 | 47.3 / 56.8 → 42.8 / 50.9 |
+
+The short windows give few samples. Their p99 is often the single longest gap. In both orders, both photo passes and both trace passes all four scenes matched 90865a1845 at **every completed turn** on loose count, moving count, cells, largest body, broken faces and held sections. First-seen body ID, turn, size and source position matched in order too. These checks allow subcell pose, particles and interpolation differences.
+
+* Extreme's L0–R0 tie was struck, R0.2 overloaded and both floors went in the same 662-cell cut at 242 with zero turns queued. New pieces held 2,837 and 224 cells at 242 and 2,610 at 243. Long beams were still visible over the burning pile at 427. At 480, 45 bodies held 22,990 cells with none left supported by the show. Peak was 47. The candidate's turn 242 frame gap was 21.0 or 24.0 ms. It cannot explain the earlier slowdown.
+* Shelter's header spill made a 60,901-cell section at (2494,435) on turn 88. More slabs of 49,596 and 39,390 cells followed on 91 and 93. The same liquid and descending roof remain visible. The first draw showing 88 took 19.4 or 23.7 ms from completion. That frame remained costly at 64.6 or 76.5 ms. At 280 there were 61 bodies and 313,969 cells.
+* Both lit domes fell in Last City 5. A 19,961-cell release at 615 coincided with the largest frame in both Before runs. After still had 99 bodies, 77 moving, and 120,697 loose cells at 620. Completion-to-first-draw p95 was 27.4 → 26.0 ms and 26.8 → 29.7 ms. Extreme stayed near 15 ms. Shelter improved from 29.9 to 29.1 and 31.8 to 29.4. Where the serial was observable, p95 World texture lag stayed zero ticks on acid and Shelter, one on Theatre and Tower.
+* Tower's 480-cell shutter came free on turn 1. The cyan beam responded on the first draw in the focused Vulkan test. The fill did not retrace until turn 93. The static, glass, smoke edge and quality checks ran separately. In the adjacent-bay control, the neighbouring lit bay lost zero of 2,464 cells, with 8,057 visits, 6,987 invalidations, one activation, no wake from sleep and damage ending at x304. The span released 10,976 cells at +1 and moved at +5. A 574-cell timber slab exchanged a peak impulse of 5,954 with the Scout. This is a direct contact check. No new grapple or controller test ran.
+
+### Which work actually got cheaper?
+
+Timing is a **separate** pass. The portable package includes the raw normal data in `Evidence/normal.csv`, plus `falls.csv`, both orders, post-draw and turn timestamps, 27 pairs of separate stills and the focused checks. `Trace` uses the shipping runtimes. For counters absent on Before, `Diagnostic` contains a [90865a1845](https://github.com/techrote/cybersand/commit/90865a18453dbf673bcbad8b73d8614c198dbb8f) instrumentation patch, a run with its Windows DLL `ab4edc6d7338e2778c621bddb89e294f03abcccde0f13b9225cc318bee16148a` and the corresponding After run. Both match the normal fall. The diagnostic patch applies to Before and includes the pass timers. Keep that DLL out of play and normal comparisons. These are elapsed times for one matched pair, sensitive to machine load.
+
+| Late acid, means over 120 intervals | Instrumented Before | After |
+| --- | ---: | ---: |
+| Occupancy including relocation, ms | 5.177 | 4.904 |
+| Of which relocation | 3.679 | 3.440 |
+| Raster generation / replay | 0.634 / 0.581 | 0.636 / 0.557 |
+| Material scan / destination / composition | 0.161 / 1.529 / 1.339 | 0.152 / 1.332 / 1.328 |
+| Swift / Head Flow / falling growth | 0.898 / 1.521 / 0.335 | 0.918 / 1.145 / 0.349 |
+| Terrain tiles checked / native rebuilds | 4,829.9 / 12.37 | 15.8 / 12.37 |
+| Terrain scan / rectangle build, ms | 0.073 / 0.103 | 0.053 / 0.046 |
+| Solver physics / synchronization / commit | 4.07 / 5.19 / 5.98 | 3.98 / 4.92 / 5.65 |
+
+* One body moving used to clear a shared layer, forcing cached rasters back through it. Dense activity still warrants the full pass. In late acid partial repaint ran on 17 of 120 intervals. Mean replay count fell from 29.50 to 27.94. The current material scan under **stationary** pieces stays live. Of roughly 133,645 occupied cells per turn, 132,132 retained the same owner and 104 changed owner while covered. The symmetric difference in cover was 2,771 cells counting both additions and removals. The sweep marked 306 resident blocks per turn and reactive material under still pieces added 8.93. These count sources of work, not transitions from sleeping to awake. All five counts agree. A separate block-summary trial saved about 0.014 ms of scanning, at the cost of maintaining it across pressure and Wave writes. It was dropped.
+* Wave preparation, column, flux and apply timers averaged 0.82, 0.62, 0.47 and 0.43 ms. The submerged-run shortcut avoids redundant Head Flow probes. The run did not establish enough inactive pool work to justify altering eligibility. Starting the longest wet strip first gave no dependable improvement. In a separate four then six worker comparison the same Shelter fall averaged 43.3 then 40.7 ms/turn, but worst seconds were 16.9 then 16.1 turns/s. Acid gave 39.6 then 38.1 ms/turn and worst seconds of 23.3 then 24.9. Neither justified changing defaults.
+* The live solver still replaced **1,447 terrain chunks** in late acid. The list patched those slots with zero full rebuilds in the window. Install took 1.02 ms including 0.27 ms of placement. Shape reads across installation and standing verification took 1.14 ms. List maintenance took 0.015 ms. The claim timer was zero here. The sparse witness, stale witness and partial-edge regressions cover that path separately.
+* Shelter turn 88 included 114,204 search visits and **134,457** finalization visits. Native discovery took 11.26 ms. Capture preparation took 7.40 ms, including 1.90 ms seeding and 4.03 ms building the contour. Debit took 4.27 ms. Forty-eight chunks were installed and verified with 3.29 ms inside terrain installation. Worker join took 16.82 ms on that turn and averaged 6.28 ms after turn 101. The immediate release remains expensive.
+* In Extreme 216–241 the piece, pile, joint, model and edit means were 0.09, 0.14, 0.13, 0.40 and 2.52 ms. In 413–463 they were 0.21, 0.28, 0.01, 0.09 and 0.52 ms. The latter includes infrequent 5–9 ms edits on 458 and 459. Respective physics and commit means were 1.01 / 2.31 and 1.46 / 3.72 ms. Average worker join was under 0.1 ms in each window. Tests of earlier post-draw collection, a private single-cell witness for handback and reusing a settled admission after edits did not recover pile p99 consistently. None shipped. The pile algorithm and fracture schedule are unchanged.
+
+### What reached the display?
+
+In the paired diagnostic acid window, start to submit averaged 13.63 ms. The worker queued for 0.015 ms, ticked for 9.21 ms and completed 2.70 ms of post-tick work. Main began collecting 10.48 ms after submission. Collect lasted 10.41 ms including join (1.28 ms mean, 4.03 p95). Publication followed in 2.68 ms. These means **overlap** worker service. Turn listeners, presentation, render submission and Godot's post-draw signal complete the path. Summing these values with GPU timings would overstate frame time.
+
+GPU timestamps arrive later. Across 120 distinct device reports the median lighting interval was 7.36 → 6.00 ms. Median caster, tile, directional/placed shadow, surface, gas and composition times were 0.020 / 0.410 / 1.126 / 0.368 / 0.126 / 4.535 ms before and 0.020 / 0.411 / 1.127 / 0.370 / 0.151 / 3.169 ms after. The caster is a separate viewport. The full runtime traces also showed lower median lighting at 7.33 → 5.63 ms. Foreground and haze classification paid off in composition. The old directional trace stayed in place. A reduced-bin experiment saved little and a ray-prefetch trial changed bytes. A wall shortcut changed 82 half-float pixels and was discarded. The retained static comparison was byte-equal across the three quality presets. In the Vulkan trial log, `path` names this shader. The first original on each quality establishes the reference and `class` is a discarded variant.
+
+Acid still refreshed the caster and one placed row 120 times. In both normal orders, World / rear / pieces sent 184.2 / 2.1 / 36.8 MiB on each side. The candidate's CPU World assembly, submit and piece update averaged 0.34 / 0.15 / 0.16 ms. Shelter after 101 spent 1.11 / 0.38 / 0.01 ms. Full World updates in Theatre still moved 847–905 MiB over 480 turns, and its 706 piece updates moved 15.4 MiB. The evidence did not justify a new threshold, lowered lighting or a deferred refresh.
+
+### Which executable produced these results?
+
+The [code and shaders](https://github.com/techrote/cybersand/commit/a387404f1ee8736d33fbf5d28a88a7dd10a29f2a) are identical in the [packaging preflight](https://github.com/techrote/cybersand/commit/c52a8c5b285fb2e25c0f47cd4328d9da7e442c51). The first normal pair, trace and stills used the code commit. The Before-first pair used the packaging commit. Both used `capture.gd` SHA-256 `b0ded3d12b3f39aa58c96c1ac956650a52ae9385f00c11c22a5c6d0a5248f632`. The Windows native DLL built locally with LLVM-MinGW 23.1.0 and godot-cpp `101ae38034304346a46ea9ea84ae156d3e860496` matched the [hosted build](https://github.com/techrote/cybersand/actions/runs/52422784495) byte for byte. The [selection](https://github.com/techrote/cybersand/commit/72af2f45712f8ed657380a6c55e4c5d1ef4085d1) pins Windows archive 18104411960 and Linux archive 18103504208. The [pinned application run](https://github.com/techrote/cybersand/actions/runs/52424160884) supplied Windows 18103819425 and Linux 18104812458. [Publication 95af7fa05c](https://github.com/techrote/cybersand/commit/95af7fa05cb29062c5aa849a4ce1772245c53559) installs both DLL and SO with the receipts. Linux SHA-256 is `4df5de24449a43c781e5a3ae1c297c6700212b95a2ef84da9ba2386fdc6575da`. The three Windows native hashes, engine, Rapier and helper digests are in the package's `binding.json`. The package's full source commit can include later documentation.
+
+Run `Measure both.cmd`, then `Reverse order.cmd` with the GPU free. `Trace both.cmd` uses the same cases and `Photograph both.cmd` saves separate PNGs. Each game has a 150-second readiness guard and a 360-second capture limit. `Compare bays.cmd` and `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\evaluator.ps1 -Case span -Side Both` check locality. See [the launcher and case reference](../../tools/destruction/README.md) for the build command, deliberate cuts and the Original arm. The [material source audit](../audits/2026-12-29-destruction-source-transition.md) retains the two new World input hashes and predecessor checks.
+
+Focused verification used g++ 13.3.0 in WSL, C++20, `-O2 -pthread -DCYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN`, with 180 seconds per binary at `72af2f4571`. Strain (220), quick liquids (46,227), admission (34,709), storage (34,376) and coordinator (637,983) passed. The portable `Evidence/Controls` directory has the native test script and output. Run `bash verify.sh` from the repository root in WSL. In the Godot project run `--headless --script res://tests/test_destruction_contacts.gd -- --desk --lighting` or `--rendering-method forward_plus --rendering-driver vulkan --script res://tests/test_light_fixtures_render.gd -- --desk --lighting --require-vulkan` with the packaged console engine. Use the Windows source binding and project selected by the launcher. These checks do not replace hosted application or hardware qualification.
 
 ## First comparison against the #1082 merge
 
