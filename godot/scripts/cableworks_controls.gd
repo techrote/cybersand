@@ -18,6 +18,8 @@ var brace := 0
 var guide_on := true
 var _bank: Button
 var _shape: Button
+var _live: PanelContainer
+var _adjust: Button
 var _latch: Button
 var _bank_key := ""
 var _picker: PanelContainer
@@ -62,6 +64,7 @@ func open_tuning() -> bool:
 	return panel.present(_profile)
 
 func swap_banks() -> void:
+	if is_instance_valid(_live): _live.hide()
 	var previous := tuning
 	tuning = alternate
 	alternate = previous
@@ -90,6 +93,15 @@ func _update_bank(profile: String) -> void:
 func _cycle_shape() -> void:
 	brace = (brace+1)%Tools.BRACES.size()
 
+static func style_popup(box: PanelContainer) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0c1724f7")
+	style.border_color = Color("405d70")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.set_content_margin_all(6.0)
+	box.add_theme_stylebox_override("panel",style)
+
 func _build() -> void:
 	_title = wb._button(self,"",func() -> void: quick = not quick)
 	_title.focus_mode = FOCUS_NONE
@@ -102,6 +114,7 @@ func _build() -> void:
 	# A popup Window would revoke the pilot lease on focus change. Keep
 	# direct tool selection in the same viewport with focusless controls.
 	_picker = PanelContainer.new()
+	style_popup(_picker)
 	_picker.top_level = true
 	_picker.z_index = 50
 	_tools.add_child(_picker)
@@ -124,6 +137,7 @@ func _build() -> void:
 	_tools.gui_input.connect(func(event: InputEvent) -> void:
 		if _tools.disabled or not event is InputEventMouseButton: return
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			_live.hide()
 			_tools.accept_event()
 			_picker.position = _tools.global_position+Vector2.DOWN*_tools.size.y
 			_picker.visible = not _picker.visible)
@@ -142,6 +156,13 @@ func _build() -> void:
 	mode.focus_mode = FOCUS_NONE
 	mode.toggle_mode = true
 	mode.tooltip_text = "Keep the rope after letting go. Use either release key to detach."
+	_live = preload("res://scripts/cableworks_live.gd").new()
+	_live.mount(self)
+	_adjust = wb._button(self,"±",func() -> void:
+		_picker.hide()
+		_live.toggle())
+	_adjust.focus_mode = FOCUS_NONE
+	_adjust.tooltip_text = "Adjust this ride live. Keep the current line, pilot and momentum."
 	var tune: Button = wb._button(self,"Tune",open_tuning)
 	tune.focus_mode = FOCUS_NONE
 	tune.tooltip_text = "Edit profile limits and keys. Opening settings releases controls and attachments."
@@ -170,6 +191,7 @@ func _next_tool() -> void:
 
 func cancel() -> void:
 	_down.clear()
+	if is_instance_valid(_live): _live.hide()
 	if is_instance_valid(_picker): _picker.hide()
 	_slot = 0
 	_last_jets = Vector2i.ZERO
@@ -273,6 +295,7 @@ func refresh() -> void:
 	_profile = str(line.get("profile",model))
 	var i := Settings.IDS.find(_profile)
 	if i < 0: return
+	if _live.visible and _live.profile != _profile: _live.hide()
 	_update_bank(_profile)
 	_latch.set_pressed_no_signal(latch)
 	_title.disabled = i >= 3
@@ -288,7 +311,8 @@ func refresh() -> void:
 	if _shape.visible: _shape.text = "%s [%s]" % [Tools.BRACES[brace],legend(KEY_O)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""
 	var event := str(line.get("event","")) if line.get("event_time",0.0) > 0 else ""
-	if event == "jet": event = "Burst left" if line.jet < 0 else "Burst right"
+	if event == "jet": event = "" if line.jet == 0 else ("Burst left" if line.jet < 0 else "Burst right")
+	if event == "empty" and line.reserve >= 1.0: event = "Jet cooling"
 	if event.is_empty() and line.get("length",0.0) > 0.0:
 		event = "Limit" if line.limited else ("Taut" if line.tension > 0 else "Slack")
 		event += " · %.0f cells" % line.length
@@ -319,6 +343,7 @@ func refresh() -> void:
 	if wb.host.paused: event = "Paused"
 	elif wb.host._actor_input_rearm: event = "Release keys"
 	var hint := ["A/D pump","%s/%s burst" % [legend(KEY_Q),legend(KEY_E)],"S brake","S brake","W leap · S grip · %s/%s twist" % [legend(KEY_Q),legend(KEY_E)]]
+	if i == 1 and tuning.get(_profile,{}).get("pump",0)>0: hint[1] = "A/D pump · "+hint[1]
 	var guide := "%s cast · %s/%s reel" % [legend(KEY_SPACE),legend(KEY_X),legend(KEY_Z)]
 	if latch: guide += " · %s/%s release" % [legend(KEY_SHIFT),legend(KEY_C)]
 	_state.text = "  ·  ".join([event,status,hint[i],guide].filter(func(s): return not s.is_empty()))

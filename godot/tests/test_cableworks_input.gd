@@ -161,12 +161,25 @@ func run() -> void:
 	tap(KEY_I)
 	await turns(3)
 	check(rig.rope_attached,"remapped quick tap latches")
+	var fixed: Vector2 = rig.anchor
+	strip._adjust.pressed.emit()
+	await process_frame
+	var pop: PanelContainer = strip._live
+	check(pop.is_visible_in_tree() and Rect2(Vector2.ZERO,Vector2(root.size)).encloses(pop.get_global_rect()),"live panel fits")
+	pop.rows.jet.minus.pressed.emit()
+	pop.rows.assist.plus.pressed.emit()
+	await turns(3)
+	check(rig.rope_attached and rig.anchor == fixed and rig.observation().action.cw_tuning.jet == 70 and rig.observation().cable.assist == 1,"live adjustment on actual rig")
+	await capture("cableworks-live")
+	pop.undo.pressed.emit()
+	await turns(2)
+	check(rig.rope_attached and rig.anchor == fixed and rig.observation().action.cw_tuning.jet == 75 and rig.observation().cable.assist == 0,"undo while hanging")
 	var menu := InputEventMouseButton.new()
 	menu.button_index = MOUSE_BUTTON_RIGHT
 	menu.pressed = true
 	strip._tools.gui_input.emit(menu)
 	await turns(2)
-	check(rig.rope_attached and strip._picker.visible, "tool chooser keeps a live latch")
+	check(rig.rope_attached and strip._picker.visible and not pop.visible, "tool chooser keeps a live latch")
 	strip._picker.get_child(0).get_child(4).pressed.emit()
 	tap(KEY_O)
 	await turns(2)
