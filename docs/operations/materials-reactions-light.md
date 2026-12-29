@@ -64,9 +64,12 @@ rays and soft-light samples unchanged. The Vulkan publisher sends packed tile ba
 history or the single wearing Strata surface, including two-byte planes.
 The other World history remembers missed tiles for its next turn.
 On the Busy Worlds branch, compatible Vulkan images can instead receive
-32-byte spans. Each history accounts for the writes it missed. The small
-World path compares against that target's retained bytes. Larger images
-avoid retaining a CPU image copy. The authoritative, resolved patch order
+32-byte or 128-byte spans. Each history accounts for the writes it missed.
+Small Worlds compare the resolved image with the actual target’s retained
+bytes. Larger images pack longer spans inside the touched union without
+another retained CPU image. A zero count means no changes. Refused or
+oversized packets use the existing tiled transfer. RGBA8 keeps Empty
+alpha even on the dense fallback. The authoritative, resolved patch order
 is unchanged. Unsupported sizes, formats and packet limits fall back to
 the full or tile path. The cutover is internal and keeps all presets.
 See [Tower XL and Last City measurements](destruction-at-scale.md).

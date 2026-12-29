@@ -2,7 +2,7 @@
 title: Destruction at Scale
 document-kind: guide
 status: Current
-scope: Windows Vulkan comparison for PR 1083, December 2026. TITAN RTX measurements, DevRig capture recipe and limits
+scope: Windows Vulkan comparisons for PRs 1083 and 1084, December 2026. TITAN RTX measurements, DevRig capture recipe and limits
 canonical-for: [destruction-scale-evaluator, adjacent-bay-evidence, acidfall-scale-comparison]
 last-reviewed: 2026-12-29
 related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-theatre.md, ../architecture/objectshard-under-collapse.md]
@@ -10,7 +10,16 @@ related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-
 
 # Destruction at Scale
 
-## How do I compare the builds?
+## Busy Worlds · How do I compare the builds?
+
+Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
+**Before** is [Pass II](https://github.com/techrote/cybersand/commit/d27811353e2aeb5f4c91e14baecaa2c5e9ce5152).
+**After** is Busy Worlds. The [operator guide](../../tools/destruction/README.md)
+specifies all six starts. Keep pictures and detailed timing separate.
+A mismatched census, release list, authored event, floor timing or wet
+control excludes both samples from the comparative CSV files.
+
+## Destruction at Scale II · retained comparison
 
 The second pass compares **Before** at [90865a1845](https://github.com/techrote/cybersand/commit/90865a18453dbf673bcbad8b73d8614c198dbb8f) against **After**. Use **Original** for the #1082 merge. The [native checkpoint](https://github.com/techrote/cybersand/commit/a387404f1ee8736d33fbf5d28a88a7dd10a29f2a) includes the second pass's live code and shaders. The verified Windows DLL has SHA-256 `53ee04592f692f77a9585cf5e5e679c113c4f4706798158788455d83c29b27ea`. The engine and Rapier pins in the first comparison are unchanged.
 

@@ -4,11 +4,19 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-29
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Busy Worlds · Windows draft
+
+[Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083
+at d27811353e. The portable pair compares the same releases on Main with
+a separate wet district and turn-to-post-draw observations. The GTX 1650
+SUPER still needs both launch orders. No new solver, quality setting,
+material rule, body limit, save field or authored seam is required.
 
 ## Destruction at Scale · Windows candidate
 

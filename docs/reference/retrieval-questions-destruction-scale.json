@@ -37,6 +37,13 @@
       "canonical": ["operations/destruction-at-scale.md"],
       "facts": ["L0 and R0 release on turn 242.", "Overlay publication and World texture serial are separate observations."],
       "sources": ["../tools/destruction/capture.gd", "../godot/scripts/workbench_collapse_theatre.gd"]
+    },
+    {
+      "id": "DS-006",
+      "query": "How does Busy Worlds compare the spillway surge, water balance and six supported rooms on Windows Vulkan?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["Water accounting includes airborne spray.", "Changed events exclude both samples from the comparative CSV files."],
+      "sources": ["../tools/destruction/capture.gd", "../tools/destruction/evaluator.ps1", "../godot/tests/test_workbench_destruction_bays.gd"]
     }
   ]
 }
