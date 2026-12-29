@@ -334,10 +334,14 @@ func _draw() -> void:
 			outline.append(_point(source_origin + delta))
 		draw_polyline(outline,Color("80e9d1"),1.0)
 	if not equipment_markers.is_empty(): _draw_equipment()
+	var braking := {}
 	for part: Dictionary in _parts:
 		if not _is_water_layer and part.has("cue") and part.cue.has("cable"):
 			if _cable_art == null: _cable_art = CableArt.new()
 			_cable_art.draw(self,part)
+			if painted and part.cue.cable.braced: braking[part.actor_id] = part.cue.cable
+		if braking.has(part.actor_id) and str(part.part_id).begins_with("shoe_"):
+			_cable_art.brake_shoe(self,part,braking[part.actor_id])
 		if not _is_water_layer and (part.get("water_composed", false) or not _may_draw_part(part)): continue
 		if painted and part.has("cue") and part.cue.has("tripod"): continue
 		if not _is_water_layer and _painted_by_art(part):
