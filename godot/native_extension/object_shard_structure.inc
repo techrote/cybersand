@@ -72,7 +72,9 @@ bool CyberNativeCellWorld::object_shard_set_structure(const Dictionary& doc) {
                     !structural_location(row.get("a",Variant()),j.ax,j.ay) || !structural_location(row.get("b",Variant()),j.bx,j.by) ||
                     (j.ax == j.bx && j.ay == j.by) || !in_bounds(j.ax,j.ay) || !in_bounds(j.bx,j.by) ||
                     !structural_material(row.get("ma",Variant()),j.ma) || !structural_material(row.get("mb",Variant()),j.mb)) return false;
-                j.id = static_cast<String>(id).utf8().get_data();
+                // Construct once. GCC 13's assignment from const char* imports
+                // _M_replace_cold, which is newer than our Linux runtime floor.
+                j.id = std::string(static_cast<String>(id).utf8().get_data());
                 if (std::any_of(plan.joins.begin(),plan.joins.end(),[&](const auto& other) {return j.id == other.id;})) return false;
                 j.rule = rule;
                 plan.joins.push_back(std::move(j));

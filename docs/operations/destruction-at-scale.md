@@ -144,6 +144,17 @@ The Godot regression launcher now supplies Glasshouse's map and pilot
 options for its full headless interaction test. The visual proof still
 uses Windows Vulkan.
 
+### Why was the first Linux library replaced?
+
+The [first full Linux gate](https://github.com/techrote/cybersand/actions/runs/52618841077/job/162827841886)
+on `f64c14d255` rejected the initial library at the ABI check. The
+Windows shards passed. On Linux, `objdump -T` and `objdump -d` found
+one call to `_M_replace_cold` (GLIBCXX 3.4.31) in the new join parser.
+Constructing the owned ID string from the same UTF-8 bytes avoids the
+pointer assignment overload while retaining the 3.4.30 requirement.
+The earlier package and timing records above describe the measured
+build before this parser change. No solver or rendering inputs changed.
+
 ## Busy Worlds · How do I compare the builds?
 
 Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
