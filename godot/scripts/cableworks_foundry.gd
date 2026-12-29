@@ -34,10 +34,11 @@ static func build(k: RefCounted) -> void:
 static func _receiving(k: RefCounted) -> void:
 	# Ninety-six cells of bridge hang over sixty-eight cells of open water.
 	# Both ends have fourteen cells to land on if released straight.
-	_pier(k,116,108,290,12)
+	_pier(k,116,0,202,20)
+	_pier(k,116,202,290,12)
 	_pier(k,116,290,662,24)
-	_pier(k,184,290,662,24)
-	_pier(k,280,290,662,24)
+	_pier(k,177,290,662,31)
+	_pier(k,280,290,662,28)
 	_deck(k,14,114,114)
 	_deck(k,132,577,56)
 	k.play(126,300,84,9,CAST,4)
@@ -47,6 +48,8 @@ static func _receiving(k: RefCounted) -> void:
 	_deck(k,116,290,94)
 	_deck(k,278,290,124)
 	_deck(k,116,190,266)
+	k.play(124,182,232,8,STEEL,6)
+	for beam in range(134,352,22): k.play(beam,184,12,4,STEEL,5)
 	_load(k,244,200,246,96,8)
 	# Upper header, western sluice and its grated bypass. The amber sill
 	# opens down into the trench, even with the bridge on its seats.
@@ -55,13 +58,22 @@ static func _receiving(k: RefCounted) -> void:
 	_plug(k,90,266,16,8)
 	_deck(k,92,106,96)
 	_deck(k,305,122,77)
-	_pier(k,370,122,190,12)
+	# The travelling crane runs from a separate roof head. Sending the
+	# upper sluice away must not sever the only load path to the pump.
+	_pier(k,352,0,198,30)
+	for ledge in [35,78,154]:
+		k.play(349,ledge,36,6,STEEL,45)
+		k.play(350,ledge+1,34,1,BRASS,42)
+	# A spillway lip feeds the adjacent cistern when the header comes down.
+	k.play(116,337,24,27,0)
+	k.play(116,364,24,3,70,59)
+	_plug(k,177,345,31,16)
 	k.play(16,385,374,14,BRICK,8)
 	k.play(16,385,374,3,CAST,39)
 	k.play(16,367,100,18,WATER)
-	k.play(140,367,44,18,WATER)
+	k.play(140,367,37,18,WATER)
 	k.play(208,367,72,18,WATER)
-	k.play(304,367,86,18,WATER)
+	k.play(308,367,82,18,WATER)
 	_plug(k,318,385,18,14)
 	_plug(k,80,385,18,14)
 	_plug(k,232,385,18,14)
@@ -158,7 +170,7 @@ static func _cast_house(k: RefCounted) -> void:
 	_pier(k,661,211,277,13)
 	_pier(k,964,174,277,12)
 	_deck(k,625,402,383)
-	# The two sumps run toward each other. Neither needs to be opened.
+	# The two crucibles drain toward each other. Neither needs to be opened.
 	# A slug of real Lava can be quenched here or spilled into the moulds.
 	_crucible(k,653,304,114,false)
 	_crucible(k,812,304,134,true)
@@ -219,9 +231,17 @@ static func _tailrace(k: RefCounted) -> void:
 	_deck(k,16,583,214)
 	_pier(k,221,593,662,9)
 	_deck(k,322,579,68)
-	_load(k,162,399,451,32,17)
+	_load(k,158,399,451,26,17)
 	_load(k,247,399,457,41,9)
-	# An outlet recess with a clay cap and a buried pocket of sand.
+	# The west inspection door opens onto two sealed maintenance ports.
+	# Breaking a port cuts into the load path of the landing directly above.
+	k.play(116,464,24,39,0)
+	_plug(k,177,535,31,16)
+	_plug(k,280,554,28,16)
+	k.play(116,460,24,4,STEEL,45)
+	k.play(184,520,24,4,STEEL,45)
+	k.play(280,541,24,4,STEEL,45)
+	# An outlet recess with a painted cap and a buried pocket of sand.
 	k.play(30,543,69,40,43,51)
 	k.play(30,550,60,33,2)
 	k.play(87,555,12,15,OXIDE,31)
@@ -239,9 +259,9 @@ static func _tailrace(k: RefCounted) -> void:
 	k.play(490,626,136,36,WATER)
 	k.play(424,636,40,26,WATER)
 	k.play(230,637,50,25,WATER)
-	k.play(304,637,86,25,WATER)
+	k.play(308,637,82,25,WATER)
 	k.play(30,647,86,15,WATER)
-	k.play(140,647,44,15,WATER)
+	k.play(140,647,37,15,WATER)
 	k.play(208,647,13,15,WATER)
 	_plug(k,390,632,34,14)
 	k.light(164,410,173,MINT,1.4)
