@@ -184,3 +184,27 @@ Auger uses the old charge count. The first cut already leaves waste.
 The [machine-readable index](retrieval-index.json) separates observed
 cases, source-only behaviours, failed assumptions and an open question
 about sending results back to the input panel.
+
+## 23:01 · A correct answer that still counted once
+
+At `53f3f55aca677a46adcc92b273633a05b9c55d9d` the clean Vulkan
+evaluator passed its 55 checks but a new native negative control failed.
+From cold, add only one disc at B0 (214,131). The `-- b0` trial held
+Q=172 from the 300-tick sample through tick 2,200. The two dispatch rails
+stayed inactive, all 96 glass and 98 bolts remained, and the Oil Float
+stayed low. Yet the stored count was **one**. A Delay already started
+can finish after a brief input disappears. The early edge is consistent
+with unequal arrival times. The individual arrival order was not measured.
+A correct settled result was insufficient evidence for automatic control.
+The pre-fix archive is superseded.
+
+## 23:03 · Check permission twice
+
+Branched the output of AUTO AND Q0 at (216,699). A short direct leg
+feeds the west port of a new 296 at (225,705), with the existing pulse
+on the north. The same 2,200-tick cold B0 trial now reads count zero,
+no program and no Oil. This changes the admission test without making
+the clock slower. No extra native rule or delay duration was needed.
+The initial extracted launch also exposed Sand as the first brush.
+On opening the exemplar, select Brine in the paused editor only. Leave
+the legacy saved material list and the user's restore behaviour intact.

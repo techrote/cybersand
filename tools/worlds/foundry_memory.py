@@ -86,6 +86,11 @@ def counter(m, x, y):
     p.rect(x+180, y+37, 1, 1, DELAY)
     east(p, x+180, y+37, x+185)
     south(p, x+185, y+37, clk)
+    # An input edge may briefly make Q0 high while A0 and B0 settle.
+    # Require the direct permission again when the delayed pulse arrives.
+    south(p, x+176, y+37, y+43)
+    east(p, x+176, y+43, x+184)
+    p.rect(x+185, y+43, 1, 1, AND)
     east(p, x+77, clk, x+184)
     east(p, x+185, clk, x+628)
     # Starter bypasses the previous-stage gate. Each later pulse advances

@@ -83,6 +83,7 @@ func exercise() -> bool:
 	if not check(editor.paint_mode_active() and editor.radius()==2,"Paint cursor and radius 2"): return false
 	var index: int = ui._material.get_item_index(24)
 	if not check(index>=0,"Brine in material dropdown"): return false
+	if not check(ui._material.selected==index and editor.material_id==24,"Open with the paused Brine brush"): return false
 	ui._material.select(index)
 	ui._material.item_selected.emit(index)
 	if not check(editor.material_id==24,"Select Brine"): return false

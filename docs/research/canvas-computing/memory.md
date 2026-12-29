@@ -36,7 +36,7 @@ simulation area.
 | STEP | (117,695) | Admit one short command |
 | AUTO | (168,695) | Enable the clock while arithmetic result bit Q0 is high |
 
-CLR, WR and AUTO use the centred pickup on a [sealed socket](../../../tools/worlds/foundry_logic.py#L39).
+CLR, WR and AUTO use the centred pickup on a [sealed socket](../../../tools/worlds/foundry_logic.py#L40).
 The bottom Brine cell sits above Brine Probe 287. The outermost probes
 in the row of five have no contact with that circular plug. A wire exiting
 through one of them can stay dark.
@@ -110,8 +110,11 @@ combine Q0 from above with AUTO from the west at (214,699). Their AND
 drives a Delay Cell at (220,699). Its cooldown leaves room between commands
 for all eight count stages to settle. Under a held high input the observed
 clock is high for 8 of 118 ticks. A Delay already counting down can still
-finish after its feed disappears. A high AUTO with Q0 low blocks new
-clock admissions. In the default mill 93 + 78 = 171, so Q0 enables it.
+finish after its feed disappears. A direct permission branches at
+(216,699) and meets that pulse from the west at Coincidence Gate
+(225,705). If Q0 or AUTO has fallen by then the pulse cannot advance the
+counter. This rejects the short false Q0 on a cold 93 + 79 start. The
+gate tests two instants, so dry AUTO before changing a running byte. In the default mill 93 + 78 = 171, so Q0 enables it.
 
 Erase AUTO and allow 300 ticks to drain the line before manual work.
 Wet ZERO to reset, or STEP to count once. For either pad a 100-tick
@@ -151,7 +154,7 @@ The remaining stages fill to eight. The count saturates until cleared.
 
 ## LF-M06 · Four-tap serial command tape
 
-The [command tape](../../../tools/worlds/foundry_memory.py#L126) branches
+The [command tape](../../../tools/worlds/foundry_memory.py#L131) branches
 from (117,716) before the automatic merge. Hand commands enter a line
 of four groups of eight Delay Cells. Group j, starting at zero, spans
 x = 118 + 25j through 125 + 25j on y = 753. Probe the diode at
@@ -187,7 +190,7 @@ at (497,770) instead turns the output back on. The
 edits in place. Changes take effect on the current count, even while
 AUTO is off.
 
-The [program row](../../../tools/worlds/foundry_memory.py#L194) is
+The [program row](../../../tools/worlds/foundry_memory.py#L199) is
 another pass through the stored stages. Each ordinary crossing computes
 H XOR V and restores each output by a second XOR with the other input.
 The patch lies at the eastern correction only. A diode passes H XOR V

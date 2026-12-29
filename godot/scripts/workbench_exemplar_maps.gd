@@ -297,4 +297,11 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
+	# Brine is a paused Paint choice outside the live Setup material list.
+	# Only set the brush when opening this exemplar, never during restore.
+	if row.id == "foundry" and wb.paint_editor != null:
+		var brine: int = wb._material.get_item_index(24)
+		if brine >= 0:
+			wb._material.select(brine)
+			wb.paint_editor.select_material(24)
 	wb.message = str(row.title)+" · "+str(row.about)
