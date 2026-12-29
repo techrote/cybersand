@@ -59,14 +59,13 @@ func frame_view(prefix: String, name: String, origin := Vector2i.ZERO) -> void:
 
 
 func exercise() -> bool:
-	if not check(RenderingServer.get_current_rendering_method()=="forward_plus" and RenderingServer.get_current_rendering_driver_name()=="vulkan","Vulkan Forward+"): return false
+	if DisplayServer.get_name()!="headless" and not check(RenderingServer.get_current_rendering_method()=="forward_plus" and RenderingServer.get_current_rendering_driver_name()=="vulkan","Vulkan Forward+"): return false
 	if not check(Maps._install(ui,"foundry",""),"Open Foundry - "+ui.message): return false
 	if not await until(func() -> bool: return still() and ui._name.text=="foundry","Layered start installed"): return false
 	if not check(native_tick()==0 and ui.applied.actors.is_empty(),"Paused without a pilot"): return false
 	await capture("workbench")
 	var original := await sample(MILL)
-	if not check(original.count(24)==13,"One wet A socket"):
-		print("Brine census ",original.count(24))
+	if not check(original.count(24)==13,"One wet A socket"): return false
 	var editor: Control = ui.paint_editor
 	if not check(editor.commit_cells(PackedInt32Array([214,384,0]),"Cut Q0"),"Player can sever the trunk"): return false
 	if not await until(still,"Cut accepted"): return false
@@ -107,7 +106,11 @@ func exercise() -> bool:
 	var after := await sample(PROCESS)
 	receipts.append({"tick":native_tick(),"glass":after.count(213),"before_bolts":before.count(253),"after_bolts":after.count(253)})
 	var eq: Dictionary = host.tower_context.get("workbench_equipment",{})
-	receipts.append({"equipment":eq})
+	var tray := await sample(Rect2i(830,777,44,34))
+	receipts.append({"equipment":eq,"oil":tray.count(16)})
+	check(tray.count(16)>0,"Program opened the oil shutter")
+	if eq.has("pipe"):
+		check(eq.pipe.supplied==0 and eq.drain.drained_water==eq.pipe.stock+eq.nozzle.injected_water,"Closed pipe ledger")
 	check(int(eq.get("nozzle",{}).get("emitted",0))>0,"Zero-stock nozzle reuses the drained feed")
 	check(after.count(213)==96 and before.count(253)==98 and after.count(253)==0,"Glass sorted and alloy released")
 	var old: int = host.last_uploaded_world_generation

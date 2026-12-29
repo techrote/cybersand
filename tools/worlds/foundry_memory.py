@@ -4,7 +4,7 @@ The public memory() draws exclusively on an exemplar Map. The CLI emits
 the very same Play cells as a compact diagnostic input for foundry_memory.gd.
 """
 from kit import Map, AM, CY, EDGE, LG, LA, MATTE, SOOT, SCORED, rects
-from foundry_logic import east, south, cross, pad, mark, XOR, AND
+from foundry_logic import east, south, cross, pad, mark, XOR, AND, EAST
 
 DELAY = 'delay-cell'
 SEAL = 'seal-relay'
@@ -191,6 +191,26 @@ def count_frames(m, x, y):
     command_tape(m, x, y)
 
 
+def program(m, x, y, toggles=(2, 5)):
+    """Toggle the horizontal output at selected count transitions.
+
+    Each crossing still restores the southbound stage. Replacing only the
+    east correction with a Diode passes H XOR V instead of cancelling V.
+    """
+    p, d = m.P, m.D
+    row = y+108
+    east(p, x+236, row, x+680)
+    for i in range(8):
+        tap = x+243+53*i
+        cross(p, tap, row)
+        d.rect(tap, row-2, 5, 5, CY).rect(tap+1, row-1, 3, 3, MATTE)
+        if i+1 in toggles:
+            p.rect(tap+2, row, 1, 1, EAST)
+    d.text(x+642, y+63, 'PGM', CY, 2)
+    d.rect(x+641, y+80, 37, 22, EDGE).rect(x+643, y+82, 33, 18, MATTE)
+    p.rect(x+645, y+84, 29, 14, LG).rect(x+659, y+98, 1, 10, LG)
+
+
 def memory(m, x=40, y=458):
     for bit in range(BITS):
         south(m.P, x+174+bit*PITCH, y-1, y+201)
@@ -199,6 +219,7 @@ def memory(m, x=40, y=458):
         bank(m, x, y+idx*103, idx)
     counter(m, x, y+204)
     count_frames(m, x, y+204)
+    program(m, x, y+204)
 
 
 if __name__ == '__main__':

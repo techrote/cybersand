@@ -85,6 +85,8 @@ func track() -> void:
 	var high := false
 	var first_seen: Array[int] = []
 	var pulse_widths: Array[int] = []
+	var program_edges: Array[int] = []
+	var active := false
 	for i in 1450:
 		advance(1)
 		var now := probe(225,306)>=240
@@ -93,6 +95,10 @@ func track() -> void:
 		if high and not now:
 			pulse_widths.append(world.tick_index-edges.back())
 		high = now
+		var enabled := probe(720,360)>=240
+		if active!=enabled:
+			program_edges.append(world.tick_index)
+		active=enabled
 		var current := unary()
 		if current!=previous:
 			stages.append(world.tick_index)
@@ -100,6 +106,8 @@ func track() -> void:
 			previous=current
 		if first_seen.size()<8 and binary()==first_seen.size()+1:
 			first_seen.append(world.tick_index)
+	print("PGM edge ticks ",program_edges)
+	check(program_edges.size()>=2 and not active,"program changed and settled low")
 	print("clock=",edges," width=",pulse_widths," shifts=",stages," binary=",first_seen)
 	check(edges.size()>=9 and pulse_widths.size()>=9,"repeated trigger")
 	for width in pulse_widths:
@@ -138,6 +146,34 @@ func tape() -> void:
 				check(gap>=220 and gap<=280,"8-delay transit")
 	count_is(2,"second STEP")
 
+func program_is(expected: bool, label: String) -> void:
+	var wire := probe(720,360)
+	var lamp := probe(699,349)
+	print("%s PGM=%d lamp=%d" % [label,wire,lamp])
+	check((wire>=240)==expected and (lamp>=48)==expected,label+" program output")
+
+func test_program() -> void:
+	# The tape trial has just shifted steps 1 and 2. Change a physical patch.
+	program_is(true,"steps 2 and 5 patched, count 2")
+	world.emit_disc(338+dx,360+dy,0,297)
+	advance(420)
+	program_is(false,"step 2 unpatched")
+	count_is(2,"count unaffected")
+	world.emit_disc(338+dx,360+dy,0,294)
+	advance(300)
+	program_is(true,"step 2 repaired")
+	for n in range(3,6):
+		press(117)
+		count_is(n,"STEP to "+str(n))
+		program_is(n<5,"count "+str(n))
+	world.emit_disc(497+dx,360+dy,0,297)
+	advance(300)
+	program_is(true,"step 5 unpatched")
+	world.emit_disc(497+dx,360+dy,0,294)
+	advance(420)
+	program_is(false,"step 5 repaired")
+	count_is(5,"count still retained")
+
 func trial(rects: Array, workers: int) -> void:
 	print("origin offset=",dx,",",dy," workers=",workers)
 	world=ClassDB.instantiate(&"CyberNativeCellWorld")
@@ -158,6 +194,7 @@ func trial(rects: Array, workers: int) -> void:
 	count_is(0,"ZERO")
 	advance(640)
 	tape()
+	test_program()
 	press(65)
 	count_is(0,"ZERO again")
 	put(400,306,1,1,0)

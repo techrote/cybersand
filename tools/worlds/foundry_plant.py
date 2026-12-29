@@ -7,7 +7,7 @@ In the full installation the loom adds a Q7 gate after the steam latch.
 """
 from kit import (Map, Path, AM, CY, LED, LA, LG, MATTE, SCORED, SOOT,
                  EDGE, HAZ, OXIDE, KILN, ibeam, bolt, rects, preview, cable,
-                 ladder, rail, fan, conduit, valve)
+                 rail, conduit, valve)
 
 W, H = 720, 384
 DIODE = 'diode-plate'
@@ -275,8 +275,6 @@ def dress_plant(b, d):
         cable(b, x, 200, x+24, 200, 8, BLACK)
     b.rect(5, 297, 91, 51, BURN)
     b.rect(8, 300, 85, 45, MATTE)
-    fan(d, 31, 322, 19)
-    ladder(d, 67, 298, 50, BRASS)
     b.rect(263, 266, 142, 70, SLATE)
     b.rect(270, 271, 128, 60, MATTE)
     for start in (278, 374):

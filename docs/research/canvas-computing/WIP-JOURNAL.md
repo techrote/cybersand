@@ -80,3 +80,58 @@ With one worker, Q=171 by tick 300. Both startup keys low at 700, high at
 800. The first cassette was spent by 800, the bolts by 900, the second
 command live by 1000. At 2200 the inspected boiler and leach windows held
 949 Steam and 122 Brine cells. These are sampled counts, not throughput guarantees.
+
+## 22:39 · A cropped socket and an empty pipe
+
+After the actual PAINT cut, Undo, Save and Load the first assertion reported
+12 Brine cells in the A0 socket. The captured rectangle started at y=130
+and excluded y=129, the tip of the disc. Extended observation to y=127.
+No change to the socket. The next 1600 by 900 Vulkan run passed all 51
+then-current checks including the recirculating greenhouse. At the paused
+sample the nozzle had emitted 1,194 times. The native units closed exactly,
+350,065 drained = 304,470 injected + 45,595 in the pipe. The cistern,
+wet moss and Steam link all mattered.
+
+## 22:41 · First pushed integration, 7e526015bd
+
+Added a Q7 AND Steam interlock to the integrated plant and a separate
+Tick Relay pilot on Q7. On a full 2,200-tick fresh World, 2+1 and 93+78
+gave identical Steam latch readings (255) but command outputs 0 and 255.
+Zero inputs held both cassettes and the counter at zero. Cutting just
+(405,414) left Q=171, count=8 and 122 Brine cells at 2,200 but no Steam,
+with all 96 Drop Glass and 98 Trip Bolt cells intact. See the
+[plant journal](plant-journal.md) for apparatus controls and longer runs.
+
+## 22:43 · A sequencer with a real load
+
+Replaced the small fan under the cold-water feed with an Oil shutter
+and catch pan. Program steps 2 and 5 select a sustained level at counts
+2 through 4. A delayed pulse and direct copy must coincide before the
+shutter responds. Fresh integrated results over 7e526015bd plus the
+program and dosing changes, sampled every 100 ticks to 2,200.
+
+| Trial | Q | Count | Program seen | Oil in tray | Steam latch / nozzle command |
+|---|---|---|---|---|---|
+| Default | 171 | 8 | yes | 275 | 255 / 255 |
+| Empty two patches, two workers | 171 | 8 | no | 0 | 255 / 255 |
+| All operands dry | 0 | 0 | no | 0 | 0 / 0 |
+| Low sum | 3 | 8 | yes | 277 | 255 / 0 |
+| Cut glass line only | 171 | 8 | yes | 275 | 0 / 0 |
+
+One worker unless specified. The deliberately cut line retains both
+inputs and isolates a single downstream consequence. Timing varies with
+placement. The [memory journal](memory-journal.md) includes the two-worker
+translation, the pulse tape and the patch changes on held counts.
+
+## 22:46 · Authored edits in a running session
+
+Real Workbench gestures showed that Brine is refused by the live brush.
+Pause first. Paused fill, undo, refill and resume drove a probe high and
+Q0 low. Erasing the socket restored Q0 high in the same World. See
+[the display and controls journal](art-journal.md). The displayed 12-cell
+crop issue did not recur. 1,248 visual catalogue checks passed after
+classifying this actor-free start as Observer. An anonymous existing
+map caller needed an optional ID lookup. Headless Workbench passed 36
+checks, including oil delivery and the water ledger. A headless process
+can name Vulkan with an empty GPU and no frames. Package qualification
+therefore requires the named GPU and nine fresh viewport images.

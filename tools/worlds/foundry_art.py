@@ -106,6 +106,7 @@ def _bridge(m):
     x = w - 517
     d.rect(x - 7, 15, 32, 32, CY).text(x, 21, 'P', BLACK, 3)
     d.text(x + 38, 21, 'RUN', CY, 3)
+    d.text(x+151, 46, 'PAUSE TO EDIT     /     BRUSH RADIUS 2', CY, 1)
     for dx, label, value, ink in ((144, 'BRINE', '1', CY), (344, 'ERASE', '0', AM)):
         d.rect(x + dx - 24, 14, 2, 34, SCORED)
         d.text(x + dx, 21, label, EDGE, 3)

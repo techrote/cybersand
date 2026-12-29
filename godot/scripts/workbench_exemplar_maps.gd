@@ -152,7 +152,7 @@ static func with_ride(row: Dictionary, model: String) -> Dictionary:
 static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
-	setup.brush = 2 if row.id == "foundry" else 4
+	setup.brush = 2 if row.get("id","") == "foundry" else 4
 	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
 	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as

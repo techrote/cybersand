@@ -42,7 +42,7 @@ def loom(m):
 
 
 def reflux_control(m):
-    # Close the return path only for high-byte results AND actual Steam.
+    # Close the return path only for results with bit 7 high AND actual Steam.
     # Local panel and transfer lamps are downstream of the AND. The pump
     # still needs real drained Water, which only Q1 can release.
     p = m.P
@@ -64,10 +64,37 @@ def reflux_control(m):
     m.D.text(983,416,'TICK  >',AM,2)
 
 
+def oil_doser(m):
+    """The counter program releases a finite batch into a lower assay tray."""
+    p, d = m.P, m.D
+    # Both halves of the duration test must be active. A mere crossover
+    # spike on the patch strip is insufficient to start a shutter cycle.
+    east(p,720,770,743)
+    p.rect(744,770,1,1,'delay-cell')
+    south(p,744,770,775)
+    south(p,738,770,776)
+    east(p,738,776,743)
+    p.rect(744,776,1,1,AND)
+    east(p,744,776,828)
+    p.rect(751,777,29,7,LA)
+    d.rect(781,753,103,17,MATTE)
+    d.text(787,755,'OIL DOSE',AM,2)
+    shell = 'steel-plate@steel-rolled'
+    p.rect(790,777,4,37,shell).rect(790,811,88,4,shell)
+    p.rect(874,776,4,36,shell).rect(793,797,36,4,shell)
+    p.rect(829,776,1,1,'shutter-cell').rect(829,777,1,24,'shutter-slat')
+    p.rect(794,780,35,17,'oil')
+    p.rect(852,811,1,1,'oil-float')
+    east(p,852,811,868)
+    p.rect(852,812,17,6,LG)
+    d.text(836,780,'SEEN',CY,1)
+    d.rect(832,790,39,1,AM)
+
+
 def build():
     m = Map('foundry', 'The Logic Foundry', 1536, 896, version=2)
     m.view = [0, 0, m.w, m.h]
-    m.about = 'P runs the mill. Fill or empty the brine pads. Read bits from the left, least significant first. Q0 and Q1 feed the two recovery lines.'
+    m.about = 'P runs the mill. Pause to paint or erase Brine at radius 2. Read bits from the left, least significant first. Q0 and Q1 feed the two recovery lines.'
     dress(m, BAYS)
     end = arithmetic(m)
     for row in (SUB,LOGIC,CARRY):
@@ -77,6 +104,7 @@ def build():
     memory(m, 40, 458)
     plant(m, 780, 458)
     reflux_control(m)
+    oil_doser(m)
     return m
 
 
