@@ -611,7 +611,48 @@ void standing_posts_do_not_hide_a_cut() {
     std::printf("Supported deck walk: %llu visits\n",static_cast<unsigned long long>(visited));
 }
 
+// A full-width run in tile 64, beside two partial boundaries. Another
+// edit, or a returning claim, may not force a scan of the other 71 tiles.
+void terrain_claim_and_row_order() {
+    World world;
+    world.reserve_region({-32,-32,608,544});
+    world.reserve_temperature_region({-32,-32,608,544});
+    world.set_simulation_region(RectI64{0,0,544,480});
+    world.configure_transient_obstacles({0,0,544,480},true);
+    (void)world.tick();
+    auto settings=config();settings.world_bounds={0,0,544,480};
+    Coordinator c(world,settings);
+    const auto initial=c.metrics().terrain_tiles_checked;
+    rectangle(c,64,448,64,4,Material::RedBrick);
+    rectangle(c,64,453,64,2,Material::RedBrick);
+    rectangle(c,542,478,2,2,Material::RedBrick);
+    const auto grid=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-initial==2);
+    CHECK(grid.size()==72);
+    if (grid.size()!=72) return;
+    const std::vector<Rect> initial_cover{{0,0,64,4},{0,5,64,2}};
+    CHECK(grid[64].rectangles==initial_cover);
+    CHECK((grid[71].rectangles==std::vector<Rect>{{30,30,2,2}}));
+    const auto digest=grid[64].identity.digest;
+    const auto other=grid[71].identity.revision;
+    const auto before=c.metrics().terrain_tiles_checked;
+    const auto claim=[&](int x) {
+        return ProtectedMotionClaim{x,449,c.inspect_world(x,449),static_cast<std::uint64_t>(x),
+            0,0,0,world.stored_mutation_witness(x,449),true};
+    };
+    const std::array claims{claim(64),claim(127)};
+    CHECK(c.set_protected_motion_claims(claims).outcome==Outcome::Accepted);
+    CHECK((c.snapshot(false).terrain_chunks[64].rectangles==std::vector<Rect>{
+        {0,0,64,1},{1,1,62,1},{0,2,64,2},{0,5,64,2}}));
+    CHECK(c.set_protected_motion_claims({}).outcome==Outcome::Accepted);
+    const auto restored=c.snapshot(false).terrain_chunks;
+    CHECK(c.metrics().terrain_tiles_checked-before==2);
+    CHECK(restored[64].rectangles==initial_cover && restored[64].identity.digest==digest);
+    CHECK(restored[71].identity.revision==other);
+}
+
 int main() {
+    terrain_claim_and_row_order();
     standing_posts_do_not_hide_a_cut();
     an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();

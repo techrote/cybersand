@@ -247,6 +247,13 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(sweep_samples); COPY_METRIC(world_ns); COPY_METRIC(chemistry_ns);
     COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns); COPY_METRIC(raster_replays); COPY_METRIC(plan_reuses);
     COPY_METRIC(discovery_ns); COPY_METRIC(terrain_ns); COPY_METRIC(exchange_ns); COPY_METRIC(relocation_ns);
+    COPY_METRIC(raster_generate_ns); COPY_METRIC(raster_replay_ns); COPY_METRIC(material_scan_ns);
+    COPY_METRIC(destination_ns); COPY_METRIC(compose_ns); COPY_METRIC(swift_ns); COPY_METRIC(head_flow_ns);
+    COPY_METRIC(growth_ns); COPY_METRIC(wake_cover); COPY_METRIC(wake_overlap); COPY_METRIC(wake_unchanged);
+    COPY_METRIC(wake_sweep); COPY_METRIC(wake_contact); COPY_METRIC(mask_blocks_read); COPY_METRIC(mask_blocks_skipped);
+    COPY_METRIC(terrain_scan_ns); COPY_METRIC(terrain_build_ns); COPY_METRIC(terrain_claim_ns);
+    COPY_METRIC(terrain_rebuilt); COPY_METRIC(terrain_tiles_checked); COPY_METRIC(terrain_deferred);
+    COPY_METRIC(frontier_finalized); COPY_METRIC(frontier_work);
     COPY_METRIC(snapshot_ns); COPY_METRIC(maximum_pause_ns); COPY_METRIC(maximum_geometry_age);
     COPY_METRIC(maximum_geometry_wait_ns);
     COPY_METRIC(maximum_product_age); COPY_METRIC(coordinator_bytes); COPY_METRIC(world_bytes);

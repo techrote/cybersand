@@ -568,7 +568,8 @@ public:
     // First x in [x,last] of row y holding `material`; last+1 when there is none.
     [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
     // Materials of ascending row-major cells of `region`.
-    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint16_t* out) const noexcept;
+    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint16_t* out,
+                        std::size_t* read = nullptr, std::size_t* skipped = nullptr) const noexcept;
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
@@ -925,6 +926,10 @@ private:
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
     friend class object_shard::Coordinator;
+    // Owner-only work ledger. Cell-level old/new comparisons run only in diagnostic captures.
+    bool trace_shard_wakes_{};
+    std::uint64_t wake_cover_{}, wake_overlap_{}, wake_unchanged_{}, wake_sweep_{}, wake_contact_{};
+    std::uint64_t swift_ns_{}, head_flow_ns_{}, growth_ns_{};
 
     // Optional standalone ObjectShard Lab witness. Disabled in ordinary Worlds.
     // It observes committed serial writes and owner-merged worker effects only;

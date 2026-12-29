@@ -459,6 +459,13 @@ struct Metrics {
     std::uint64_t world_ns{}, chemistry_ns{}, contact_ns{}, occupancy_ns{}, geometry_ns{}, snapshot_ns{};
     std::uint64_t raster_replays{}, plan_reuses{};
     std::uint64_t discovery_ns{},terrain_ns{},exchange_ns{},relocation_ns{};
+    std::uint64_t terrain_scan_ns{},terrain_build_ns{},terrain_claim_ns{};
+    std::uint64_t terrain_rebuilt{},terrain_tiles_checked{},terrain_deferred{};
+    std::uint64_t frontier_finalized{},frontier_work{};
+    std::uint64_t raster_generate_ns{},raster_replay_ns{},material_scan_ns{},destination_ns{},compose_ns{};
+    std::uint64_t swift_ns{},head_flow_ns{},growth_ns{};
+    std::uint64_t wake_cover{},wake_overlap{},wake_unchanged{},wake_sweep{},wake_contact{};
+    std::uint64_t mask_blocks_read{},mask_blocks_skipped{};
     std::uint64_t maximum_pause_ns{}, maximum_geometry_age{}, maximum_geometry_wait_ns{},maximum_product_age{};
     std::size_t coordinator_bytes{}, world_bytes{}, live_bytes{}, retained_bytes{}, peak_bytes{};
 };
@@ -1182,7 +1189,7 @@ private:
     };
     std::vector<BodyRaster> body_rasters_;
     // The painted list cut into row bands of like size, for the idle World's workers.
-    struct Band {std::uint32_t low{},high{};std::size_t first{},count{},loose{},hard{},overlaps{},out{};};
+    struct Band {std::uint32_t low{},high{};std::size_t first{},count{},loose{},hard{},overlaps{},out{},read{},skipped{};};
     static constexpr std::size_t kBands=24,kWorthBands=16384;
     std::array<Band,kBands> bands_{};
     std::size_t band_count_{};
@@ -1339,7 +1346,8 @@ private:
     std::uint64_t terrain_source_revision_{UINT64_MAX};
     std::uint64_t protected_claim_geometry_revision_{};
     std::uint64_t terrain_claim_geometry_revision_{UINT64_MAX};
-    std::vector<std::uint8_t> terrain_scratch_;
+    std::vector<std::uint64_t> terrain_pending_; // Deferred tiles and those with a claim to revisit.
+    std::vector<std::uint16_t> terrain_claim_heads_,terrain_claim_next_; // 1-based claim links per tile.
     Snapshot snapshot_{};
     Metrics metrics_{};
     Metrics historical_metrics_{};

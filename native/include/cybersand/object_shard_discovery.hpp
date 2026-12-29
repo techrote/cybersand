@@ -87,7 +87,7 @@ public:
         roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); head_ = count_ = cursor_ = 0;
         stage_ = Stage::Idle; walking_ = false; next_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
-        completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = grafted_ = 0;
+        completed_ = invalidations_ = interrupted_ = finalized_ = visited_ = peeled_ = grafted_ = 0;
     }
     void invalidate(std::uint32_t at) noexcept {
         if (at >= labels_.size()) return;
@@ -229,6 +229,7 @@ public:
                 }
             });
             if (cursor_ == frontier_.size()) {
+                finalized_ += frontier_.size();
                 list(root_, admission_epoch);
                 active_ = false;
             }
@@ -244,6 +245,8 @@ public:
         return active_ ? static_cast<std::uint32_t>(frontier_.size() - cursor_) : 0;
     }
     [[nodiscard]] std::uint64_t completed_components() const noexcept { return completed_; }
+    // Size of the completed frontiers processed outside the incremental walk budget.
+    [[nodiscard]] std::uint64_t finalized_cells() const noexcept { return finalized_; }
     [[nodiscard]] std::uint64_t visited_cells() const noexcept { return visited_; }
     [[nodiscard]] std::uint64_t invalidations() const noexcept { return invalidations_; }
     [[nodiscard]] std::uint64_t interrupted_searches() const noexcept { return interrupted_; }
@@ -435,7 +438,7 @@ private:
                 invalidate_label(next); queued_[next] = 1; frontier_.push_back(next);
             });
             if (cursor_ < frontier_.size()) break;
-            walking_ = false; cursor_ = 0; visited_ += frontier_.size();
+            walking_ = false; cursor_ = 0; visited_ += frontier_.size(); finalized_ += frontier_.size();
             for (const auto at : frontier_) queued_[at] = 0;
             if (ground_ == kNone) { name_part(); continue; }
             auto& c = candidates_[ground_];
@@ -482,7 +485,7 @@ private:
             if (!edge && !through) break; // Out of cells for now.
             walking_ = false;
             for (auto y = top_; y <= bottom_; ++y) lowest_[y] = kNone;
-            visited_ += frontier_.size();
+            visited_ += frontier_.size(); finalized_ += frontier_.size();
             if (edge) {
                 for (auto it = frontier_.rbegin(); it != frontier_.rend(); ++it) {
                     extend_post(*it); queued_[*it] = kReaches; reached_.push_back(*it);
@@ -580,7 +583,7 @@ private:
     bool walking_{}; // One walk of settle() is under way, with what follows.
     std::size_t next_{};
     std::uint32_t ground_{}, row_{}, top_{}, bottom_{};
-    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{}, grafted_{};
+    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, finalized_{}, visited_{}, peeled_{}, grafted_{};
 };
 
 } // namespace cybersand::object_shard
