@@ -3216,6 +3216,11 @@ void World::advance_wave_flow(TickStats& stats) {
         chunk.non_empty_cell_count = static_cast<std::size_t>(static_cast<std::int64_t>(chunk.non_empty_cell_count) + delta);
         population += delta;
         if (bounds.max_x < bounds.min_x) continue;
+        // Bulk Water changes material without individual cell notifications.
+        // Publish its changed footprint to strain only, after joining workers.
+        if (object_shard_mutations_ && transitions != 0U)
+            object_shard_mutations_->load_rect(entry.coord.x * size + bounds.min_x, entry.coord.y * size + bounds.min_y,
+                entry.coord.x * size + bounds.max_x, entry.coord.y * size + bounds.max_y);
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
         invalidate_botanical_noops(entry.coord.x * size + bounds.min_x, entry.coord.y * size + bounds.min_y,
             entry.coord.x * size + bounds.max_x, entry.coord.y * size + bounds.max_y);

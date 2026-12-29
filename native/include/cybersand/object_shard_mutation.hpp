@@ -92,6 +92,16 @@ public:
         load_columns_=(width_+7U)/8U;
         load_changed_.assign(enabled ? load_columns_*((height_+7U)/8U) : 0U,1U);
     }
+    void load_rect(std::int64_t left, std::int64_t top, std::int64_t right, std::int64_t bottom) noexcept {
+        if (load_changed_.empty()) return;
+        left=std::max(left,x_); top=std::max(top,y_);
+        right=std::min(right,x_+width_-1); bottom=std::min(bottom,y_+height_-1);
+        if (right<left || bottom<top) return;
+        const auto last=load_index(left,bottom);
+        const auto width=load_index(right,top)-load_index(left,top)+1U;
+        for (auto at=load_index(left,top); at<=last; at+=load_columns_)
+            std::fill_n(load_changed_.begin()+static_cast<std::ptrdiff_t>(at),width,1U);
+    }
     void moved_load(std::size_t block) noexcept {
         if (block < load_changed_.size()) load_changed_[block]=1U;
     }
