@@ -4,10 +4,12 @@ SALT_PLAYER names a folder with Godot 4.7 and a godot project beside it. Everyth
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-def session(out, job, timeout=240):
+def session(out, job, timeout=240, profile=None):
+    """profile: a Data folder to keep between runs, such as an evaluator's own; otherwise a new one that is thrown away"""
     out = Path(out).resolve(); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); root = Path(os.environ['SALT_PLAYER'])
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (out/'profile'/q).mkdir(parents=True); env[q] = str(out/'profile'/q)
+    if profile: env.update(APPDATA=str(Path(profile).resolve()))
     env.update(JOB=json.dumps(job), OUT=str(out), CYBERSAND_MATERIAL_PUBLICATION='blit')
     r = subprocess.run([str(root/'Godot_v4.7-stable_win64.exe'), '--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--windowed', '--resolution', f"{job.get('w', 1920)}x{job.get('h', 1080)}", '--path', str(root/'godot'), '--script', str(HERE/'photo.gd')],
                        capture_output=True, text=True, encoding='utf8', errors='replace', timeout=timeout, env=env)

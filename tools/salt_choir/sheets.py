@@ -13,7 +13,7 @@ def materials(folder):
 def fittings(folder):
     from ship import Map as _; import ship as s
     m = Map('sheet-salt-fittings', 'Salt Choir fittings', 1280, 768, version=2); m.fog, m.par = .2, 0.; m.lighting = dict(ambient=.42, shadow=.8, relief=1., bloom=.35, haze=.12); P, D, B = m.P, m.D, m.B
-    s.hull(m, 3); s.infill(m, 0, 0, 1280, 768, 5)
+    s.hull(m); s.infill(m, 0, 0, 1280, 768, 5)
     s.deck(m, [(0, 130), (330, 130), (380, 170), (640, 170), (690, 130), (1280, 130)]); s.deck(m, [(0, 262), (500, 262), (560, 300), (900, 300), (960, 262), (1280, 262)]); s.deck(m, [(0, 400), (1280, 400)]); s.deck(m, [(0, 540), (1280, 540)]); P.rect(0, 720, 1280, 48, s.WELD)
     s.lab(m, 20, 58, 300, 72); s.bench(D, 30, 130, 90); s.glassware(D, 34, 113, 84, 4); s.cabinet(D, 130, 130, 24, 44, s.PALE); s.desk(D, 164, 130, 70, 3); s.hatch(D, 262, 130)
     s.lab(m, 392, 96, 240, 74); s.jars(m, 400, 168, 220, 3)

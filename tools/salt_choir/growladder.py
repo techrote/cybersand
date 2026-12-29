@@ -90,7 +90,7 @@ def wet_ladder(m):
     for x in (210, 256): p.rect(x, 296, 7, 294, SCORED).rect(x, 296, 1, 294, LIP)
     [p.line([(214, y+40), (258, y)], SCORED, 2).line([(214, y), (258, y+40)], SCORED, 2) for y in (310, 380, 450, 520)]
     for i, (x, y) in enumerate(TRAYS):
-        basin(p, x, x+68, y, 9, 8, left=24); p.rect(x+26, y+9, 14, 590-y-9, SEEP).rect(x+26, y+9, 2, 590-y-9, SCORED).poly([(x+14, y+9), (x+52, y+9), (x+40, y+24), (x+26, y+24)], SEEP) if x < 456 else p.rect(x+4, y+9, 14, 590-y-9, SEEP)
+        basin(p, x, x+68, y, 9, 8, left=32); p.rect(x+26, y+9, 14, 590-y-9, SEEP).rect(x+26, y+9, 2, 590-y-9, SCORED).poly([(x+14, y+9), (x+52, y+9), (x+40, y+24), (x+26, y+24)], SEEP) if x < 456 else p.rect(x+4, y+9, 14, 590-y-9, SEEP)
         reeds(d, x+4, x+62, y-6, (62, 84, 58, 72)[i], 30+i, head=(None, 'straw-bale', None, 'thatch')[i], tones=((('fern-bracken', 'meadow-grass', 'climbing-vine')), ('reed-knot', 'marsh-reed', 'ash-fern'), ('meadow-grass', 'shore-creeper', 'fern-bracken'), ('marsh-reed', 'reed-knot', 'fern-bracken'))[i], gap=2)
         moss(m, x, x+68, y, 40+i, .6, 22)
     tube(d, [(230, 580), (230, 604), (204, 604), (204, 224), (232, 224), (232, 238)], 9, COPPER, 8, collar=48); pump(d, 214, 590, 44, 26); fill(m, 300, 590, ('valves', 48, 40)); bush(b, 356, 590, 36, 24, 18, WET); fill(m, 410, 590, ('stores', 40, 2)); [tubelight(d, x, 217, 40, WHITE if x > 300 else AMBER) for x in (292, 380, 430)]; bush(b, 270, 590, 30, 16, 19, LUSH, 'mycelium')

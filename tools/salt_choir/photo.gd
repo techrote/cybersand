@@ -1,10 +1,13 @@
 extends SceneTree
 # Opens one district the way Maps does and carries out JOB in lit Vulkan: photographs, blasts, brush strokes, turns.
 # JOB = {"map":id,"breakable":bool,"w":px,"h":px,"acts":[{"shot":name,"view":[x,y,w,h]},{"blast":[x,y],"r":n},
-#        {"turns":n},{"dab":[x,y],"r":n,"m":material id},{"count":[x,y,w,h],"m":material id,"name":text},{"save":path}]}
+#        {"turns":n},{"dab":[x,y],"r":n,"m":material id},{"count":[x,y,w,h],"m":material id,"name":text},
+#        {"save":name},{"digest":name},{"live":true}],"start":name of a saved start to open instead}
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 var host: Node
 var wb: Control
 var out := ""
@@ -48,6 +51,16 @@ func cells_of(area: Array, m: int) -> int:
 		var c := image.get_pixel(x,y)
 		if c.r8+(c.b8 << 8) == m: n += 1
 	return n
+func digest_of(kept: Dictionary) -> String:
+	if kept.has("error"): return "ERROR "+str(kept.error)
+	return (kept.baseline.cells.hex_encode().sha256_text() if kept.baseline.cells.size() < 100 else PackedByteArray(kept.baseline.cells).compress(FileAccess.COMPRESSION_DEFLATE).hex_encode().sha256_text()).left(16)+" "+JSON.stringify(kept.document,"",true).sha256_text().left(16)
+func live() -> String:
+	var image: Image = host.world_shader.get_shader_parameter("current_world_texture").get_image()
+	image.convert(Image.FORMAT_RGBA8)
+	var data := image.get_data()
+	var out_ := PackedByteArray()
+	for i: int in range(0,data.size(),4): out_.append(data[i])
+	return out_.compress(FileAccess.COMPRESSION_DEFLATE).hex_encode().sha256_text().left(16)
 var job := {}
 func run() -> void:
 	job = JSON.parse_string(OS.get_environment("JOB"))
@@ -63,8 +76,13 @@ func run() -> void:
 	if not await until(ready_now): return fail("no Workbench")
 	await pause(true)
 	var t := Time.get_ticks_msec()
-	if not Maps._install(wb,str(job.map),"","",bool(job.get("breakable",false))): return fail("refused: "+str(wb.message))
-	if not await until(func() -> bool: return wb._name.text == str(job.map) and ready_now() and not wb.presenting): return fail("timeout: "+str(wb.message))
+	if job.has("start"):                    # a start saved in this profile, opened the way My starts opens it
+		wb._name.text = str(job.start)
+		if not wb.load_setup(): return fail("refused: "+str(wb.message))
+		if not await until(func() -> bool: return ready_now() and str(wb.message).begins_with("Loaded authored start") and Setup.extent_of(wb.applied) == Vector2i(int(Maps.read(str(job.map)).extent[0]),int(Maps.read(str(job.map)).extent[1]))): return fail("timeout: "+str(wb.message))
+	else:
+		if not Maps._install(wb,str(job.map),"","",bool(job.get("breakable",false))): return fail("refused: "+str(wb.message))
+		if not await until(func() -> bool: return wb._name.text == str(job.map) and ready_now() and not wb.presenting): return fail("timeout: "+str(wb.message))
 	if job.get("breakable",false) and not await until(func() -> bool: return wb.breakable.awake): return fail("not live: "+str(wb.message))
 	for i: int in 20: await process_frame
 	take()
@@ -104,6 +122,17 @@ func run() -> void:
 			var note := ""
 			if host.workbench_mechanical_active(): note = " gave %d loose %d" % [host.workbench_mechanics.gave,host.workbench_mechanics.material._frame.get("shards",[]).filter(func(q: Dictionary) -> bool: return q.get("has_body",false)).size()]
 			print("SALT turns ",ticks()-from," in ms ",Time.get_ticks_msec()-began,note)
+		elif act.has("save"):                   # the Workbench's own Save, then a digest of what the file holds
+			if not await until(func() -> bool: return wb._save_block_reason().is_empty()): return fail("cannot save: "+wb._save_block_reason())
+			wb._name.text = str(act.save)
+			if not wb.save_setup(): return fail("not saved: "+str(wb.message))
+			print("SALT saved ",act.save," ",digest_of(Document.read_named(str(act.save))))
+		elif act.has("digest"):
+			var kept: Dictionary = Document.read_named(str(act.digest))
+			print("SALT file ",digest_of(kept))
+			var row := Maps.read(str(job.map))
+			print("SALT same Play cells as the map ",kept.baseline.cells == row.baseline.cells," lamps ",kept.document.presentation.lights.size()," of ",row.lights.size()," layers ",kept.document.planes.map(func(p: Dictionary) -> int: return p.get("rectangles",[]).size()))
+		elif act.has("live"): print("SALT live ",live())
 		elif act.has("count"):
 			print("SALT count ",act.get("name","")," ",cells_of(act.count,int(act.m)))
 	print("SALT DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
