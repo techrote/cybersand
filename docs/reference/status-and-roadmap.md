@@ -10,6 +10,15 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Salt Choir · The Living Machine · Windows candidate
+
+The [combined district](../operations/living-machine.md) adds one editable
+4864 × 1408 Observer start above the #1085 and #1087 maps. Windows Vulkan
+witnesses include both water routes, the west wash, the independent crop
+press and the steam-operated cullet return. The press is finite. There is
+no claim of a perpetual harvest or an actor route. This uses the existing
+native materials and Breakable seams without the separate #1088 work.
+
 ## Busy Worlds · Windows candidate
 
 [Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083

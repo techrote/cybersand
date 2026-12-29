@@ -94,6 +94,9 @@ def measure(b):
         'lattice': (3331, 858, 127, 105, 'living-lattice'),
         'case': (3222, 674, 102, 66, 'water dock-moss'),
         'dry': (3270, 674, 54, 66, 'water'),
+        'hood': (4096, 0, 768, 512, 'coal smoke'),
+        'still': (4556, 164, 48, 108, 'water'),
+        'glassworks': (4096, 896, 768, 512, 'sodium concrete drop-glass'),
         'recovery': (4728, 1200, 88, 208, 'cullet'),
         'vessel': (496, 1151, 163, 233, 'acid soda-ash copper glazed-lining'),
         'etch': (350, 850, 260, 271, 'acid tar-block')
@@ -136,8 +139,11 @@ def verify(out, name):
         assert s['case']['dock-moss'] > 3 and s['case']['water'] > 0
         assert s['dry']['water'] == 0
     if name == 'east':
-        assert s['recovery']['cullet'] > 0
+        assert s['recovery']['cullet'] > 0 and s['glassworks']['concrete'] > 0
+        assert s['glassworks']['sodium'] < 100 and s['glassworks']['drop-glass'] == 0
+        assert s['hood']['coal'] > 0 and s['still']['water'] > 500
     if name == 'west':
+        assert s['etch']['tar-block'] > 0 and s['vessel']['copper'] < 640
         assert stats['ash']['vessel']['acid'] < stats['acid']['vessel']['acid']
         assert s['vessel']['glazed-lining'] == measure(a & 65535)['vessel']['glazed-lining']
 
