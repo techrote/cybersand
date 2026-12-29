@@ -13,11 +13,16 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const Cableworks = preload("res://scripts/cableworks_map.gd")
-const DEMOLITION := ["cableworks","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DISTRICTS := {
+	"cableworks":[preload("res://scripts/cableworks_yard.gd"),"Cableworks"],
+	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
+}
+const DEMOLITION := ["cableworks","hanging-city","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
+	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
@@ -117,11 +122,11 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
-	if id == "cableworks":
-		var yard = preload("res://scripts/cableworks_yard.gd")
+	if id in DISTRICTS:
+		var yard: Script = DISTRICTS[id][0]
 		var kit := Cableworks.new(yard.EXTENT)
 		yard.build(kit)
-		var row := kit.start(id, "Cableworks", yard.SPAWN, "cw_pure")
+		var row := kit.start(id, DISTRICTS[id][1], yard.SPAWN, "cw_pure")
 		row.rides = []
 		for key: String in ActorCatalog.Cableworks.NAMES:
 			if key != row.actors[0].model: row.rides.append([key,ActorCatalog.Cableworks.NOTES[key]])
@@ -217,7 +222,7 @@ static func asked(tree: SceneTree) -> String:
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty():
 		var ride := ""
-		if id == "cableworks":
+		if id in DISTRICTS:
 			for arg in OS.get_cmdline_user_args():
 				if not arg.begins_with("--ride="): continue
 				var model := arg.trim_prefix("--ride=")
@@ -288,6 +293,9 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if row.has("error"): return wb.refuse(row.error)
 	row["start_breakable"] = id in DEMOLITION if start_breakable == null else bool(start_breakable)
 	with_ride(row,model)
+	if id == "cableworks" and model == "cw_trihex" and "--throat" in OS.get_cmdline_user_args():
+		row.actors[0].x = 98
+		row.actors[0].y = 216
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
