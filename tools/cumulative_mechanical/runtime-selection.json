@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "57a8a3d1faedc2bb21e5bebb767df8099227f50d",
-        "run_id": 52433988169,
-        "artifact_id": 18107999448,
-        "zip_sha256": "2241213d5cbe76ff6465c6849ed2eef08321d52d0d820a3c147c63c085f282f7",
-        "artifact_name": "cumulative-runtime-native-linux-52433988169-1",
+        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
+        "run_id": 52443948541,
+        "artifact_id": 18112364359,
+        "zip_sha256": "170b6066206d0c57548563a8fdad41978033b02918680b8160451323619ef37e",
+        "artifact_name": "cumulative-runtime-native-linux-52443948541-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "57a8a3d1faedc2bb21e5bebb767df8099227f50d",
-        "run_id": 52433988169,
-        "artifact_id": 18108707610,
-        "zip_sha256": "56ac7d9005cf0396c0b6f466b7905427a0fe8337a1391014129639f7593a5757",
-        "artifact_name": "cumulative-runtime-native-windows-52433988169-1",
+        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
+        "run_id": 52443948541,
+        "artifact_id": 18112846634,
+        "zip_sha256": "8703d2b149c6a3a385745786dc36a088c9b1ac3f558e729650b735418b7241b1",
+        "artifact_name": "cumulative-runtime-native-windows-52443948541-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Busy Worlds selects Windows and Linux archives from run 52433988169 at 57a8a3d1faedc2bb21e5bebb767df8099227f50d. The Rapier selection is unchanged. Application qualification is recorded separately.",
+  "scope": "Busy Worlds selects Windows and Linux archives from run 52443948541 at a43bcb1d2786d37a89ea2bacbf6859a4439660e1. The Rapier selection is unchanged. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -570,5 +570,29 @@
       }
     },
     "scope": "Destruction at Scale II selects Windows and Linux archives from run 52422784495 at c52a8c5b285fb2e25c0f47cd4328d9da7e442c51. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_busy_worlds_52433988169": {
+    "native_source": "57a8a3d1faedc2bb21e5bebb767df8099227f50d",
+    "native_run_id": 52433988169,
+    "selection_sha256": "fe50735188055cd88eff167902db11924aefb10a44eec86c8ff69ff08836c523",
+    "platforms": {
+      "linux": {
+        "source": "57a8a3d1faedc2bb21e5bebb767df8099227f50d",
+        "run_id": 52433988169,
+        "artifact_id": 18107999448,
+        "zip_sha256": "2241213d5cbe76ff6465c6849ed2eef08321d52d0d820a3c147c63c085f282f7",
+        "artifact_name": "cumulative-runtime-native-linux-52433988169-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "57a8a3d1faedc2bb21e5bebb767df8099227f50d",
+        "run_id": 52433988169,
+        "artifact_id": 18108707610,
+        "zip_sha256": "56ac7d9005cf0396c0b6f466b7905427a0fe8337a1391014129639f7593a5757",
+        "artifact_name": "cumulative-runtime-native-windows-52433988169-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Busy Worlds selects Windows and Linux archives from run 52433988169 at 57a8a3d1faedc2bb21e5bebb767df8099227f50d. The Rapier selection is unchanged. Application qualification is recorded separately."
   }
 }
