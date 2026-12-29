@@ -1,0 +1,193 @@
+"""Focused regression checks. SALT_PLAYER contains Godot 4.7 beside godot/.
+check.py source | valve | OUT {start,cut,east,west,grow,views,panorama,edit,k2,sever}
+All interventions are test inputs into fresh maps. No test is loaded by the game.
+"""
+import hashlib
+import json
+import sys
+import zlib
+from pathlib import Path
+import numpy as np
+from district import ID, HERE, REPO, draw, loose
+import art
+import bench
+import photo
+
+KEY = 'livingmachine'
+MAP = REPO/'godot/data/exemplar_maps'/KEY
+
+
+def read():
+    doc = json.loads(MAP.with_suffix('.json').read_text('utf8'))
+    assert doc['version'] == 2 and doc['extent'] == [4864, 1408]
+    assert not any(doc[k] for k in ('actors', 'route', 'rides'))
+    assert len(doc['lights']) == 12
+    assert all(len(rows) < 30720 for rows in doc['planes'].values())
+    data = zlib.decompress(MAP.with_suffix('.play').read_bytes())
+    assert hashlib.sha256(data).hexdigest() == doc['play']['sha256']
+    print('Play', doc['play']['sha256'])
+    a = np.frombuffer(data, np.uint8).reshape(1408, 4864, 3).astype(np.uint32)
+    return doc, a[:, :, 0] | (a[:, :, 1] << 8) | (a[:, :, 2] << 16)
+
+
+def source():
+    doc, a = read()
+    m = draw()
+    art.latch(m)
+    assert not loose(m)
+    np.testing.assert_array_equal(a, m.P.a)
+    assert m.lights == doc['lights'] and m.keep_walls == doc['keep_walls']
+    for k, layer in zip(('scripted', 'effects', 'background'), (m.D, m.B, m.F)):
+        copy = np.zeros_like(a)
+        for x, y, w, h, v in doc['planes'][k]:
+            copy[y:y+h, x:x+w] = v
+        np.testing.assert_array_equal(copy, layer.a)
+    # Four-cell landing, alternate spill and the inter-room wires are easy
+    # to overwrite with a rib. Inspect the authored Play after all drawing.
+    ids = a & 65535
+    assert not ids[882:884, 1202:1206].any()
+    assert (ids[883, 1174:1202] == ID['synaptech']).all()
+    assert (ids[883, 1206:1338] == ID['synaptech']).all()
+    assert ids[858, 1440] == ID['memory-mesh']
+    for seam in (1024, 2752, 4096):
+        assert not ids[276:300, seam-13:seam+13].any()
+    for x, y in ((1024, 1010), (2752, 1150), (1108, 963), (1118, 906), (2741, 1150)):
+        assert ids[y, x] == ID['memory-mesh']
+    print('Exact recipe, 16-bit materials, finishes, lights, seams and service leads verified')
+
+
+def valve():
+    # Crop on the same 64-cell grid as the full start. Use a brush, no
+    # preloaded ignition. The cut changes two cells and leaves the floor.
+    _, a = read()
+    for mode in ('idle', 'armed', 'cut'):
+        v = a[:512, 1024:1536].copy()
+        if mode == 'cut':
+            v[141, 174:176] = 0
+        edits = [] if mode == 'idle' else [(0, 162, 137, 3, 3, 'spark')]
+        for tick, frame in bench.run(v, [0, 60, 600, 1200], edits):
+            b = bench.material(frame)
+            left = (b[160:231, 163:259] == ID['water']).sum()
+            right = (b[186:231, 265:367] == ID['water']).sum()
+            scar = (b[142:146, 198] == ID['scar-tissue']).sum()
+            print(mode, tick, 'scar', scar, 'left', left, 'right', right)
+            if tick == 60:
+                assert scar == (4 if mode == 'armed' else 0)
+        assert (left > 0) == (mode == 'cut')
+        assert (right > 0) == (mode == 'armed')
+
+
+def measure(b):
+    zones = {
+        'left': (1187, 160, 96, 71, 'water'),
+        'right': (1289, 186, 102, 45, 'water'),
+        'valve': (1222, 142, 1, 4, 'scar-tissue'),
+        'wash': (770, 965, 160, 390, 'toxic-sludge water swollen-clay shutter-slat'),
+        'sump': (1584, 1168, 200, 222, 'water'),
+        'basin': (1576, 970, 212, 182, 'swollen-clay water'),
+        'hearth': (2074, 984, 174, 130, 'sodium water'),
+        'charge': (2368, 804, 150, 62, 'thermite-brick'),
+        'mould': (2346, 1204, 298, 97, 'lava lava-crust sentry-tripped'),
+        'return': (2050, 1227, 198, 100, 'water hydraulic-lime'),
+        'tide': (2788, 1210, 140, 140, 'water tide-kelp'),
+        'press': (3179, 1118, 170, 54, 'nano-waste nano-feed branchite'),
+        'lattice': (3331, 858, 127, 105, 'living-lattice'),
+        'case': (3222, 674, 102, 66, 'water dock-moss'),
+        'dry': (3270, 674, 54, 66, 'water'),
+        'recovery': (4728, 1200, 88, 208, 'cullet'),
+        'vessel': (496, 1151, 163, 233, 'acid soda-ash copper glazed-lining'),
+        'etch': (350, 850, 260, 271, 'acid tar-block')
+    }
+    return {label: {n: int((b[y:y+h, x:x+w] == ID[n]).sum()) for n in names.split()}
+            for label, (x, y, w, h, names) in zones.items()}
+
+
+def verify(out, name):
+    doc, a = read()
+    stats = {}
+    for file in sorted(out.glob('*.u16')):
+        b = np.fromfile(file, '<u2').reshape(a.shape)
+        stats[file.stem] = measure(b)
+    (out/'observed.json').write_text(json.dumps(stats, indent=2), 'utf8')
+    if name in ('views', 'panorama'):
+        return
+    s = stats['end']
+    print(json.dumps(s))
+    if name in ('start', 'cut'):
+        assert s['wash']['toxic-sludge'] == 0
+        assert s['wash']['swollen-clay'] > 0
+        assert s['press']['branchite'] > 0
+        if name == 'start':
+            assert s['basin']['swollen-clay'] > 0
+            assert s['mould']['sentry-tripped'] > 0
+            assert s['mould']['lava'] + s['mould']['lava-crust'] > 0
+            assert s['return']['water'] > 0 and s['return']['hydraulic-lime'] < 1728
+            assert s['tide']['water'] > 0 and s['sump']['water'] == 0
+        else:
+            assert s['sump']['water'] > 1000
+            assert s['charge']['thermite-brick'] == 3300
+            assert not sum(s['mould'].values())
+            assert s['hearth']['sodium'] == 1312 and s['return']['water'] == s['tide']['water'] == 0
+    if name in ('k2', 'sever'):
+        assert (s['valve']['scar-tissue'] > 0) == (name == 'k2')
+        assert (s['left']['water'] > 0) == (name == 'sever')
+        assert (s['right']['water'] > 0) == (name == 'k2')
+    if name == 'grow':
+        assert s['case']['dock-moss'] > 3 and s['case']['water'] > 0
+        assert s['dry']['water'] == 0
+    if name == 'east':
+        assert s['recovery']['cullet'] > 0
+    if name == 'west':
+        assert stats['ash']['vessel']['acid'] < stats['acid']['vessel']['acid']
+        assert s['vessel']['glazed-lining'] == measure(a & 65535)['vessel']['glazed-lining']
+
+
+def run(out, name):
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    def session(folder, acts, **opts):
+        job = dict(map=KEY, acts=acts, w=1690, h=972, **opts)
+        result = photo.session(out/folder, job, timeout=480, profile=out/'data')
+        print(result, flush=True)
+        assert 'driver vulkan' in result and 'DONE healthy true' in result
+        assert 'SALT FAULT' not in result and 'ERROR' not in result
+        return result
+    (out/'data').mkdir()
+    if name == 'edit':
+        edit = 'MachinePatch'
+        paint = dict(paint=[1228, 717, 6, 4], m=ID['red-brick'])
+        first = session('write', [paint, dict(save=edit)])
+        second = session('read', [dict(digest=edit), dict(dump='live'),
+                                  dict(shot='patch', view=[1050, 550, 420, 315]),
+                                  dict(save='MachineCopy')], start=edit)
+        def digest(log, key):
+            return next(s.split(key)[1].strip() for s in log.splitlines() if key in s)
+        # CYSSTRAT retains the exact ID16/finish8 baseline. Strokes are
+        # separate setup records, applied when the World is restored.
+        doc, a = read()
+        raw = zlib.decompress(MAP.with_suffix('.play').read_bytes())
+        for key in (edit, 'MachineCopy'):
+            file = next((out/'data').rglob('setup-'+key+'.json')).read_bytes()
+            assert file.startswith(b'CYSSTRAT') and file.endswith(raw)
+            saved = json.loads(file[52:-len(raw)])
+            assert saved['starting_setup']['edits'] == [paint['paint']+[paint['m']]]
+            scene = saved['scene']
+            assert scene['presentation']['lights'] == doc['lights']
+            assert scene['presentation']['keep_walls'] == doc['keep_walls']
+            for layer in scene['planes'][1:]:
+                assert layer['rectangles'] == doc['planes'][layer['id']]
+        live = np.fromfile(out/'read/live.u16', '<u2').reshape(a.shape)
+        assert (live[717:721, 1228:1234] == ID['red-brick']).all()
+        assert 'SALT same Play cells as the map true' in second
+        assert digest(first, 'SALT saved '+edit) == digest(second, 'SALT file') == digest(second, 'SALT saved MachineCopy')
+    else:
+        actions = json.loads((HERE/'takes.json').read_text('utf8'))[name]
+        session('run', actions, breakable=name not in ('k2', 'sever'))
+        verify(out/'run', name)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] in ('source', 'valve'):
+        {'source': source, 'valve': valve}[sys.argv[1]]()
+    else:
+        run(*sys.argv[1:])

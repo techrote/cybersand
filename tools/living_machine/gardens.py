@@ -74,7 +74,7 @@ def framework(m):
         (306, 863, 1007, None),
         (306, 1007, 1150, None),
         (306, 1150, KEEL, None),
-        (381, 740, 963, 368),
+        (398, 740, 963, None),
         (383, 963, 1178, 368),
         (386, 1178, KEEL, 368),
         (716, 740, 963, 766),
@@ -129,8 +129,7 @@ def sunroom(m):
         clumps(b, x, y, 30, 18, 37 + i, LILAC[1:])
     wisteria(d, tips, 26, 51)
     bed(m, 569, 708, 300, 6, 'packed-earth')
-    for x in (584, 613, 670):
-        p.rect(x, 293, 1, 1, 'meadow-grass')
+    # Keep the overhead beds dormant. Active roots here sever the deck's load path.
     for a, c in [(0, 150), (1172, 1344)]:
         room(m, 'works', a, c, 171, 300, c=12, tubes=(a + 18, a + 88))
         trays(m, a + 13, 300, 76, 4, 26, 22)
@@ -172,8 +171,7 @@ def glasshouses(m):
         for k in range(4):
             d.rect(x + k * 7 - 13, y + 6 * k % 13, 4, 4, 'sulfur-block')
     bed(m, 510, 705, 495, 7, 'packed-earth')
-    for x in (547, 566, 653):
-        p.rect(x, 487, 1, 1, 'bramble-shrub')
+
     bush(b, 603, 488, 65, 26, 117, LUSH)
     drape(b, 433, 539, 313, 234, 35, LUSH, step=8)
     m.lights.extend(
@@ -216,10 +214,10 @@ def glasshouses(m):
     panels(b, 828, 588, 464, 186, 'reinforced-concrete@concrete-oilstain', step=69)
     for x in (852, 1210):
         tubelight(d, x, 588, 34, AMBER if x < 1100 else WHITE)
-    p.line([(859, 773), (991, 602)], 'rusted-steel', 11)
+    p.line([(875, 773), (991, 602)], 'rusted-steel', 11)
     p.line([(843, 660), (972, 772)], OXIDE, 7)
     p.rect(841, 588, 8, 172, CAST)
-    bed(m, 1052, 1272, 774, 13, 'spent-loam')
+    bed(m, 1052, 1228, 774, 13, 'spent-loam')
     cactus(d, 1084, 761, 96)
     cactus(d, 1130, 761, 69, 8, 2)
     for x in (1190, 1238):
@@ -280,7 +278,8 @@ def cellars(m):
     for x in (446, 494, 559):
         p.rect(x, 1356, 1, 1, 'carpet-moss')
     p.line([(425, 1270), (561, 1356)], 'steel-grating', 6).rect(422, 1270, 5, 95, 'rusted-steel')
-    p.rect(888, 1350, 89, 34, 'packed-earth').rect(930, 1348, 2, 2, 'tower-fungus')
+    p.rect(888, 1350, 89, 34, CAST).rect(890, 1342, 73, 8, 'packed-earth')
+    p.rect(930, 1340, 2, 2, 'tower-fungus')
     antler(d, 1044, 1384, 124, 36, 'fan-coral', 'ember-screen', 8, 5)
     antler(b, 1085, 1384, 73, 34, 'fan-coral', 'quick-match', 4, 3)
     tube(d, [(1166, 1226), (1202, 1226), (1202, 1384)], 27, VESSEL, collar=46)
@@ -314,8 +313,8 @@ def nursery(m):
         tubelight(d, x, 698, 42, WHITE)
         bulkhead(d, x, 877)
         tubelight(d, x - 29, 1021, 28, AMBER)
-    # Long neck grown through a throat in the cistern shelf.
-    p.rect(74, 997, 108, 10, 'packed-earth').rect(128, 995, 2, 2, 'fern-bracken')
+    # Dormant earth shelf opposite a live sand bed. The hatch stays clear.
+    p.rect(74, 997, 72, 10, 'packed-earth')
     p.rect(214, 999, 82, 8, 'sandstone-block').rect(219, 991, 72, 8, 'sand')
     for x in (227, 253, 279):
         p.rect(x, 990, 1, 1, 'seed')
@@ -330,6 +329,9 @@ def nursery(m):
     panels(b, 24, 1163, 277, 221, SOOT, step=53)
     p.rect(28, 1163, 156, 221, CAST).rect(36, 1172, 140, 178, 0)
     p.rect(36, 1202, 119, 8, CAST).rect(36, 1176, 115, 26, 'water')
+    # Suspend the long shelf from its dry side. The discharge must not
+    # take the shelf with it when the right shutter releases.
+    p.poly([(36, 1210), (124, 1210), (36, 1280)], CAST)
     p.rect(151, 1172, 4, 4, CAST).rect(151, 1176, 4, 1, 'shutter-cell')
     p.rect(151, 1177, 4, 25, 'shutter-slat')
     p.rect(0, 1150, 154, 1, 'memory-mesh').rect(153, 1151, 1, 25, 'memory-mesh')
@@ -484,6 +486,10 @@ def build(m):
     cellars(m)
     nursery(m)
     glassworks(m)
+    # The living fungus eats its wood. Keep a cast spine between each
+    # pair of exposed faces, separate from the substrate of the next room.
+    for x, y, w, h in [(1196, 682, 12, 79), (1034, 838, 14, 101), (1094, 838, 14, 101), (462, 797, 20, 166)]:
+        m.P.rect(x + 3, y, w - 6, h, CAST)
     service_detail(m)
     return m
 

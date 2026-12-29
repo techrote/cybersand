@@ -86,6 +86,11 @@ def loft(m):
     truss(p, 8, WIDTH-10, 321, 21, 32, CAST)
     for x, floor in [(60, 840), (684, 716), (1674, 678)]:
         way_down(m, x, x+28, 300, 44, to=floor, hang=True)
+    # An inspection basket over the spill. It hangs off the mast and
+    # is separated from the flow and the crane behind.
+    p.rect(713, 681, 4, 30, SCORED)
+    deck(m, [(670, 710), (717, 710)], 8, plate=CAST)
+    overlook(m, 670, 710, 1, t=8)
     post(p, 16, 320, 504, 9, CAST, False)
     post(p, 1710, 320, 1338, 14, CAST, False)
     # An armoured jamb at the top of the turbine. The east and west
@@ -164,6 +169,10 @@ def pressure_frame(m):
     p.line([(1172, 334), (1224, 386)], CAST, 8)
     p.rect(1504, 466, 114, 26, CAST).rect(1504, 466, 114, 1, LIP)
     post(p, 1618, 334, 954, 24, CAST, False)
+    p.poly([(1550, 334), (1650, 334), (1642, 390), (1618, 390)], CAST)
+    p.rect(1536, 332, 28, 134, CAST)
+    p.rect(1504, 334, 32, 66, CAST)
+    p.rect(1464, 314, 176, 36, CAST)
     p.rect(1436, 314, 182, 20, CAST).poly([(1530, 492), (1618, 492), (1618, 580)], CAST)
     p.rect(1393, 26, 52, 290, 'firebrick').rect(1402, 26, 34, 310, 0)
     for y in range(48, 290, 46):
@@ -185,6 +194,8 @@ def pressure_frame(m):
     p.rect(186, 548, 72, 52, 0).rect(186, 630, 72, 76, 0)
     p.rect(186, 726, 72, 104, 0).rect(186, 864, 72, 90, 0)
     spine.water(m)
+    # A deep nose here throttles the bypass. Keep the original throat clear.
+    p.rect(606, 699, 86, 17, CAST)
     spine.heat(m)
     spine.recovery(m)
     stock.hot(p)
@@ -199,6 +210,9 @@ def pressure_frame(m):
     p.rect(1186, 934, 38, 2, 'float-switch').rect(1186, 936, 38, 4, 'signal-lamp@lamp-green')
     dress.signals(m)
     spine.line(m)
+    # Either tripped plate can call for cooling. Route through the solid
+    # base so neither steam nor a fragment in the mould can sever the lead.
+    spine.cable(p, [(1315, 892), (1315, 928), (1624, 928), (1624, 920)])
     p.rect(1387, 104, 15, 4, 'smoke-eye')
     spine.cable(p, [(1386, 105), (1347, 105), (1347, 146)])
     p.rect(1300, 146, 47, 34, 'powered-louvre').rect(1300, 180, 48, 4, CAST)
@@ -332,6 +346,7 @@ def exchange(m):
         pendant(d, x, y, 18, AMBER)
     for x in (1355, 1565):
         tube(b, [(x, 887), (x, 1075), (x-16, 1091), (x-16, 1186)], 14, DARK, collar=61)
+    d.rect(191, 596, 50, 16, SIGNAL).rect(199, 609, 34, 3, AMBER)
     # Cover the movement joint, but keep the steel out of Play.
     tube(d, [(65, 906), (113, 906)], 6, COPPER)
     tube(d, [(1650, 1146), (1728, 1146)], 5, BRASS)

@@ -55,7 +55,7 @@ def service(m, x0, x1, floors):
     """Put holds under an alternating series of real holes in the slabs."""
     for i, (top, bottom) in enumerate(zip(floors, floors[1:])):
         x = x0+8 if i%2 == 0 else x1-41
-        way_down(m, x, x+29, top, 13, bottom, hang=True)
+        way_down(m, x, x+29, top, 13, bottom-4 if top == 726 else bottom, hang=True)
 
 
 def drumhouse(m):
@@ -316,11 +316,10 @@ def build(m):
     deck(m,[(906,480),(1004,480)],13,plate=CAST)
     service(m,920,1004,[300,480,615,726,829,918])
     service(m,771,906,[615,726,829,918])
-    way_down(m,775,805,478,22,615,hang=True)
+    way_down(m,775,805,478,22,608,hang=True)
     deck(m,[(350,842),(740,842)],13,plate=CAST)
     way_down(m,625,655,842,13,1121,hang=True)
     deck(m,[(350,1121),(740,1121)],13,plate=CAST)
-    way_down(m,536,566,1121,13,1190,hang=True)
     way_down(m,378,408,1121,13,1244,hang=True)
     for y in (1244,1316):
         deck(m,[(350,y),(496,y)],12)
