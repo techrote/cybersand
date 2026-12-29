@@ -208,3 +208,18 @@ the clock slower. No extra native rule or delay duration was needed.
 The initial extracted launch also exposed Sand as the first brush.
 On opening the exemplar, select Brine in the paused editor only. Leave
 the legacy saved material list and the user's restore behaviour intact.
+
+## 23:04 · Corrected Play and control checkpoint
+
+At `ed480b1d4111401b095c4b7251473d90d11eaa6f`, the manifest SHA-256 is
+`780b7e2e86a7cd2a06b11ae01632f468e34c28a3d53e8ec3c424ebaccd19bf3e`,
+compressed Play is
+`a32152bce78fd826250680d0447d1ca425aeeba0242fe1ea51350e89bace3d31`
+and decoded Play is
+`d9689efb7ed76b8a3ab606454e39af1532ae7cba52887a9ed96dde3b8bfcc308`.
+The pre-commit headless controls run on this delta passed 42 checks,
+including the initial material and radius. The [memory replay](memory.md#reproduce)
+passed another 14,320 ticks in each placement. Pulse widths remained
+eight and periods 118. Two STEP commands still survived each of four taps,
+ZERO cleared all stages and the deliberate cut still limited the count
+to three. The [earlier timing table](memory-journal.md) remains historical.

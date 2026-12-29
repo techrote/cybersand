@@ -44,7 +44,7 @@ There is no map script running the calculation.
 ## Change the calculation
 
 **Pause before every edit.** Select Paint, the **Play** plane, **Brine 24**
-and **radius 2**. Left-click a socket centre once to set it. Right-click to
+and **radius 2**. The map opens with these brush defaults. Left-click a socket centre once to set it. Right-click to
 empty it. The running brush rejects Brine. Undo with **Ctrl+Z** while paused.
 Use radius **0** for one-cell repairs and patches. Return to radius 2 for pads.
 
@@ -109,7 +109,7 @@ Recheck timing after moving a crossing or changing a liquid policy.
 
 Windows evidence uses integrated source
 `99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b` with the complete authored map at
-`154d1477e929be2eaf6dfe68879c371e8170560c`. Native DLL SHA-256
+`ed480b1d4111401b095c4b7251473d90d11eaa6f`. Native DLL SHA-256
 `2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447`.
 The package's **receipt.json** identifies its exact revision, runtime,
 GPU and trial. **Views** contains nine captured frames. **SHA256SUMS.txt**

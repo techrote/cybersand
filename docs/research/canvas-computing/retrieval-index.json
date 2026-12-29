@@ -2,7 +2,7 @@
   "version": 1,
   "as_of": "2026-12-29",
   "base": "99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b",
-  "map_and_fixtures": "154d1477e929be2eaf6dfe68879c371e8170560c",
+  "map_and_fixtures": "ed480b1d4111401b095c4b7251473d90d11eaa6f",
   "runtime": {
     "platform": "Windows x64",
     "godot": "4.7.stable.official.5b4e0cb0f",
@@ -1169,7 +1169,9 @@
       "text": "Clear then set each row. A second write alone accumulates set bits.",
       "evidence": [
         "godot/tests/foundry_memory.gd",
-        "memory-journal.md"
+        "memory-journal.md",
+        "godot/tests/test_foundry_banks.gd",
+        "WIP-JOURNAL.md"
       ]
     },
     {
@@ -1203,10 +1205,12 @@
         "tools/worlds/foundry_memory.py#L64"
       ],
       "guide": "memory.md LF-M04",
-      "text": "Duration separates reset from step. AUTO admits a slower recurrent pulse while Q0 is high.",
+      "text": "A short STEP and long ZERO share the counter wire. AUTO with Q0 high starts the Delay clock. The gate at (225,705) checks permission again at pulse delivery.",
       "evidence": [
         "godot/tests/foundry_memory.gd",
-        "memory-journal.md"
+        "memory-journal.md",
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
       ]
     },
     {
@@ -1237,7 +1241,7 @@
       ],
       "status": "witnessed",
       "sources": [
-        "tools/worlds/foundry_memory.py#L126"
+        "tools/worlds/foundry_memory.py#L131"
       ],
       "guide": "memory.md LF-M06",
       "text": "Four groups of eight delays move two distinct hand commands through a pulse tape.",
@@ -1256,7 +1260,7 @@
       ],
       "status": "witnessed",
       "sources": [
-        "tools/worlds/foundry_memory.py#L194",
+        "tools/worlds/foundry_memory.py#L199",
         "tools/worlds/logic_foundry.py#L67"
       ],
       "guide": "memory.md LF-M07",
@@ -1555,6 +1559,27 @@
       "text": "A return path to a west input would need separate directional and timing evidence. There is no such write-back in this start.",
       "evidence": [
         "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-X06",
+      "keywords": [
+        "cold start",
+        "B0",
+        "phantom count",
+        "settling",
+        "AUTO"
+      ],
+      "status": "disproven",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L86",
+        "godot/tests/test_foundry.gd#L120"
+      ],
+      "guide": "memory.md LF-M04",
+      "text": "A settled even result guarantees no earlier clock event. At 53f3f55aca, 93 + 79 read 172 but counted once. The second permission test in ed480b1d41 rejects that false start.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
       ]
     }
   ]
