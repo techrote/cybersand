@@ -476,15 +476,15 @@ def ceiling(p, x, y):
     return q+1
 
 
-def portal(m, x, f, w=14, h=CLEAR_H, lamp=True, reach=10):
+def portal(m, x, f, w=14, h=CLEAR_H, lamp=True, reach=10, gus=22):
     """open a pier at floor row f: a cast lintel on splayed gussets hands its load to the deck above, clear of the way through"""
     p, d = m.P, m.D; top = f-h; c = max(ceiling(p, x-reach-14, top-10), ceiling(p, x+w+reach+13, top-10)); p.rect(x-reach-14, top, w+2*reach+28, h, 0)
     if top-9-c > 44: p.poly([(x, top-40), (x+w, top-40), (x+w+reach, top-8), (x-reach, top-8)], CAST).line([(x, top-40), (x-reach, top-8)], LIP, 1)                 # a tall storey: corbels on the pier itself
-    else: n = max(4, min(22, top-9-c)); p.poly([(x-reach-n, c), (x+w+reach+n, c), (x+w+reach, top-8), (x-reach, top-8)], CAST).line([(x-reach-n, c), (x-reach, top-8)], LIP, 1).line([(x+w+reach+n-1, c), (x+w+reach-1, top-8)], INK, 1)
+    else: n = max(4, min(gus, top-9-c)); p.poly([(x-reach-n, c), (x+w+reach+n, c), (x+w+reach, top-8), (x-reach, top-8)], CAST).line([(x-reach-n, c), (x-reach, top-8)], LIP, 1).line([(x+w+reach+n-1, c), (x+w+reach-1, top-8)], INK, 1)
     p.rect(x-reach-2, top-9, w+2*reach+4, 9, CAST).rect(x-reach-2, top-9, w+2*reach+4, 1, LIP).rect(x-reach-2, top-1, w+2*reach+4, 1, INK); [p.rect(q, top-6, 2, 2, SCORED) for q in (x-reach+1, x+w+reach-3)]
-    p.rect(x-reach, f, w+2*reach, 2, CHEQUER)
+    q = [i for i in range(x-reach, x+w+reach) if p.a[f, i] and not p.a[f-1, i]]; p.a[f:f+2, q] = p.ids[CHEQUER]               # only where the floor is at that row: on a stair it would be a lip
     if lamp: d.rect(x+w//2-7, top, 14, 2, SHEET).rect(x+w//2-6, top+2, 12, 1, WHITE)
-    return m
+    m.__dict__.setdefault('ways', []).append(('door', x, x+w, f)); return m
 
 
 def shut(m, x, f, w=14, c=None):
@@ -500,14 +500,28 @@ def pier(m, x, y0, y1, w=14, doors=(), shuts=(), body=WELD, cap=True):
     post(m.P, x, y0, y1, w, body, cap); [shut(m, x, f, w) for f in shuts]; [portal(m, x, f, w) for f in doors]; return m
 
 
-def way_down(m, x0, x1, y, t=11, to=None, ladder_=True, steps=None, side=0):
-    """a hatch in a deck, x0 to x1, with a coaming; its ladder is paint, the ledges beside it are Play. steps: rows for ledges on the wall at `side`"""
+def way_down(m, x0, x1, y, t=11, to=None, ladder_=True, steps=None, side=0, hang=False):
+    """a hatch in a deck, x0 to x1, with a coaming; its ladder is paint, the ledges beside it are Play. steps: rows for ledges on the wall at `side`.
+    hang: no wall is near, so the ledges are on a mast let down from the hatch's own east edge"""
     p, d = m.P, m.D; p.rect(x0, y, x1-x0, t+1, 0); d.rect(x0-2, y-13, x1-x0+4, 13, 0)
     for q in (x0-3, x1): p.rect(q, y, 3, t, CAST).rect(q, y, 3, 2, YEL)
     d.rect(x0-3, y-12, 1, 12, YEL).rect(x1+2, y-12, 1, 12, YEL)
     if ladder_ and to: ladder(d, (x0+x1)//2-4, y-10, to)
     if steps: [ledge(p, side, j, 1 if side < (x0+x1)/2 else -1) for j in steps]
+    if hang and to and to-y-t > 34: p.rect(x1+1, y+t, 4, to-30-y-t, SCORED).rect(x1+1, y+t, 1, to-30-y-t, LIP); [ledge(p, x1+1, j, -1, 10) for j in range(to-34, y+t+3, -28)]
+    m.__dict__.setdefault('ways', []).append(('hatch', x0, x1, y)); return m
+
+
+def reopen(m, up=16):
+    """last of all: whatever was planted or stood across a hatch after it was cut is taken off again, on Play and on the dressing"""
+    for kind, x0, x1, y in getattr(m, 'ways', ()):
+        if kind == 'hatch': m.P.rect(x0, y-up, x1-x0, up+4, 0)
     return m
+
+
+def rungs(top, floor):
+    """rows for holds between the underside of a deck and the floor below, never more than 28 apart, the lowest clear of a vehicle"""
+    a, b = top+15, floor-26; n = max(1, int(np.ceil((b-a)/28))) if b > a else 0; return [int(round(a+(b-a)*i/n)) for i in range(n+1)] if n else [b] if b > top+4 else []
 
 
 def ledge(p, x, y, s, n=13):
@@ -523,3 +537,8 @@ def overlook(m, x, y, s, t=11, lamp=AMBER):
 def flight(m, x0, y0, x1, y1, t=8, **o):
     """a stair by itself, from one floor row to another"""
     return deck(m, [(x0, y0), (x1, y1)] if x0 < x1 else [(x1, y1), (x0, y0)], t, ribs=False, **o)
+
+
+def mast(m, x, y0, y1, side, first=22):
+    """a hung climbing mast from the underside of a deck, with ledges out to one side"""
+    p = m.P; p.rect(x, y0, 4, y1-y0, SCORED).rect(x, y0, 1, y1-y0, LIP).rect(x-1, y1-3, 6, 3, SCORED); [ledge(p, x+(4 if side > 0 else 0), y, side) for y in range(y0+first, y1, 28)]; return m

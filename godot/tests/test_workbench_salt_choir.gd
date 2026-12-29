@@ -1,16 +1,30 @@
 extends "res://tests/test_workbench_world_reactions.gd"
-## The three Salt Choir districts. Each stands untouched, answers one cut the way its author meant, and comes back
-## from an ordinary save cell for cell with its layers and lamps. -- --world=ID runs one of them.
+## The three Salt Choir districts. Each stands untouched, answers its cuts the way its author meant, each on a fresh
+## copy, and comes back from an ordinary save cell for cell with its layers and lamps. -- --world=ID runs one of them.
+const COPPER := 53
+const MOSS := 246
 const DISTRICTS := {
-	# One hanger. Bay A's gallery falls inside its own bay; Bay B, its gallery and the roof over both stay.
-	"greenglass":{"cut":[1318,357,8],"turns":200,"stays":[Rect2i(1402,304,172,696),Rect2i(1236,304,160,8),Rect2i(1236,482,160,20)],
-		"goes":Rect2i(1290,392,56,9)},
-	# One plug. The header runs down four trays to the pond and none of it reaches the floor beneath them.
-	"growladder":{"cut":[266,274,8],"turns":900,"stays":[Rect2i(276,320,250,150)],"solids":true,
-		"drains":Rect2i(212,240,50,48),"fills":Rect2i(508,500,376,56),"dry":Rect2i(290,480,186,110)},
-	# One rod. The shutter lands on the bridge below it, clear of the lamp's line; the prototype hangs on.
-	"instrumentwells":{"cut":[1066,440,5],"turns":200,"stays":[Rect2i(1200,350,120,350),Rect2i(990,482,38,36)],
-		"goes":Rect2i(1058,480,17,40),"arrives":Rect2i(1050,550,40,62)},
+	"greenglass":[
+		# One hanger. Bay A's gallery falls to the cast floor of its own bay; Bay B, both legs and the viewport stay.
+		{"name":"hanger","cut":[1318,357,8],"turns":200,"stays":[Rect2i(1402,304,172,696),Rect2i(1385,504,14,496),Rect2i(1236,482,160,20),Rect2i(846,315,390,211)],
+			"goes":Rect2i(1290,392,40,9)},
+		# One drain. The charge stays in its glazed sump, eats the prop that stands there and lets the lid down.
+		{"name":"acid","cut":[1292,937,5],"turns":700,"stays":[Rect2i(1385,756,14,244),Rect2i(1236,756,14,244),Rect2i(1402,752,172,248),Rect2i(1250,994,135,6)],
+			"goes":Rect2i(1304,828,41,6),"holds":[ACID,Rect2i(1250,873,135,127),1200],"gone":[COPPER,Rect2i(1336,960,4,30)]},
+		# One plug, with nothing spilled: the hopper empties and moves nothing else.
+		{"name":"soda ash","cut":[1368,847,4],"turns":400,"stays":[Rect2i(1385,756,14,244),Rect2i(1236,482,160,20),Rect2i(1258,897,68,44)],"rests":true},
+	],
+	# One sluice. The header runs down four trays, the pond spills into the sealed case, the moss grows; every floor stays dry.
+	"growladder":[
+		{"name":"header","cut":[266,274,8],"turns":1500,"stays":[Rect2i(276,320,250,170),Rect2i(480,112,14,250)],"rests":true,
+			"drains":Rect2i(212,240,50,48),"fills":Rect2i(508,500,376,56),"wakes":Rect2i(598,580,102,66),
+			"dry":[Rect2i(290,500,186,90),Rect2i(647,584,50,52),Rect2i(200,590,280,122),Rect2i(492,568,100,340),Rect2i(704,568,190,340)]},
+	],
+	# One rod. The shutter lands in its own tray, under the lamp's line and over the bridge; the way in stays open.
+	"instrumentwells":[
+		{"name":"shutter","cut":[1066,440,5],"turns":300,"stays":[Rect2i(1200,350,120,350),Rect2i(990,482,38,36),Rect2i(990,592,110,40),Rect2i(990,664,162,14)],
+			"goes":Rect2i(1058,472,17,36),"clear":[Rect2i(1000,634,90,30),Rect2i(1030,496,190,8)]},
+	],
 }
 
 
@@ -51,24 +65,37 @@ func keeps(id: String) -> bool:
 
 
 func answers(id: String) -> bool:
-	var plan: Dictionary = DISTRICTS[id]
+	for plan: Dictionary in DISTRICTS[id]: if not await answer(id,plan): return false
+	return true
+
+
+func answer(id: String, plan: Dictionary) -> bool:
+	var what: String = id+", "+str(plan.name)
 	if not await awake_in(id): return false
 	await spend(90)
-	check(ctl.fault.is_empty() and ctl.gave == 0 and loose() == 0,"%s stands untouched: %d gave, %d loose %s" % [id,ctl.gave,loose(),ctl.fault])
+	check(ctl.fault.is_empty() and ctl.gave == 0 and loose() == 0,"%s: stands untouched: %d gave, %d loose %s" % [what,ctl.gave,loose(),ctl.fault])
 	ctl.settle_for_pause()
 	var wide: int = host.world_extent.x
 	var before := matter()
 	ui.breakable.radius = plan.cut[2]
-	if not check(ui.breakable.blast(Vector2i(plan.cut[0],plan.cut[1])),id+" takes the cut"): return false
+	if not check(ui.breakable.blast(Vector2i(plan.cut[0],plan.cut[1])),what+": takes the cut"): return false
 	await spend(plan.turns)
 	ctl.settle_for_pause()
 	var after := matter()
-	check(ctl.fault.is_empty() and ctl.gave == 0,"%s: nothing else gave way: %d %s" % [id,ctl.gave,ctl.fault])
-	for area: Rect2i in plan.stays: check(solid(after,wide,area) == solid(before,wide,area),"%s: %s still stands" % [id,area])
-	if plan.has("goes"): check(loose() == 1 and solid(after,wide,plan.goes) < solid(before,wide,plan.goes)/4,id+": the one piece came down")
+	check(ctl.fault.is_empty() and ctl.gave == 0,"%s: nothing else gave way: %d %s" % [what,ctl.gave,ctl.fault])
+	for area: Rect2i in plan.stays: check(solid(after,wide,area) >= solid(before,wide,area)-int(plan.get("scratch",0)),"%s: %s still stands: %d of %d" % [what,area,solid(after,wide,area),solid(before,wide,area)])
+	if plan.has("rests"): check(loose() == 0,"%s: nothing came down: %d" % [what,loose()])
+	if plan.has("goes"): check(loose() == 1 and solid(after,wide,plan.goes) < solid(before,wide,plan.goes)/4,"%s: the one piece came down: %d loose, %d left" % [what,loose(),solid(after,wide,plan.goes)])
+	if plan.has("holds"):
+		var kept := within(after,wide,plan.holds[0],plan.holds[1])
+		check(kept > plan.holds[2] and kept == within(after,wide,plan.holds[0],Rect2i(Vector2i.ZERO,host.world_extent)),"%s: the spill is all in its sump: %d" % [what,kept])
+	if plan.has("gone"): check(within(before,wide,plan.gone[0],plan.gone[1]) > 0 and within(after,wide,plan.gone[0],plan.gone[1]) == 0,what+": the prop's foot is eaten")
+	for area: Rect2i in plan.get("clear",[]): check(solid(after,wide,area) == 0,"%s: %s is open" % [what,area])
 	if plan.has("drains"):
 		var gone: int = within(before,wide,WATER,plan.drains)-within(after,wide,WATER,plan.drains)
-		var came: int = within(after,wide,WATER,plan.fills)-within(before,wide,WATER,plan.fills)
-		check(gone > 1800 and came > 1300,"%s: %d cells left the header, %d reached the pond" % [id,gone,came])
-		check(within(after,wide,WATER,plan.dry) == 0,id+": the floor under the trays is dry")
+		var rose: int = within(after,wide,WATER,plan.fills)-within(before,wide,WATER,plan.fills)
+		check(gone > 1800 and rose > 200,"%s: %d cells left the header and the pond rose by %d" % [what,gone,rose])
+		check(within(before,wide,WATER,plan.wakes) == 0 and within(after,wide,WATER,plan.wakes) > 700,"%s: the case took %d" % [what,within(after,wide,WATER,plan.wakes)])
+		check(within(after,wide,MOSS,plan.wakes) >= 24,"%s: moss grew to %d" % [what,within(after,wide,MOSS,plan.wakes)])
+		for area: Rect2i in plan.dry: check(within(after,wide,WATER,area) == 0,"%s: %s is dry" % [what,area])
 	return await lets_go(id)

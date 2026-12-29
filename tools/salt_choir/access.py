@@ -3,6 +3,7 @@
 A walk is a floor a small body can follow: steps of up to four cells, 24 rows of clear height, no deeper than a tray of still water.
 Every end of a walk is a wall, a drop or the edge of the canvas. A wall with a matching floor behind it is either a deliberate bulkhead,
 noted by the recipe through ship.shut, or a mistake. Platforms that hang or cantilever are not joins. Nothing here says how anyone should get about."""
+from loads import BEARS
 import importlib, sys
 from ship import np, MAT
 HEAD, STEP = 24, 4
@@ -74,6 +75,45 @@ def overlay(m, picture, out, view=None):
     im.save(out); return r
 
 
+def carried(s, x, f, w, h, to, up=4, down=12):
+    """slide a box w by h, left edge x and feet on row f, along the floor to left edge `to`; None if it gets there, else where it stops"""
+    step = 1 if to > x else -1
+    while x != to:
+        x += step; rows = [q for q in range(f-up, f+down+1) if s[q, x:x+w].any()]
+        if not rows: return x, f, 'no floor'
+        q = rows[0]
+        if s[q-h:q, x:x+w].any(): return x, q, 'blocked'
+        f = q
+    return None
+
+
+def openings(m, big=(26, 20), small=(15, 14)):
+    """every opening the kit drew, tried on the finished cells. A door: the buggy's box from either side, or only as far as the doorway where a hatch lies on the other side. A hatch: footing
+    beside it, a clear drop for someone on foot, and no more than 40 rows between one foothold and the next on the way back up"""
+    s = np.isin(m.P.a & 65535, BEARS); s[-1] = True; bad = []; n = {'door': 0, 'hatch': 0}
+    def floor(x, w, y): r = [q for q in range(max(20, y-30), min(m.h, y+40)) if s[q, x:x+w].any() and not s[q-14:q, x:x+w].any()]; return min(r, key=lambda q: abs(q-y)) if r else None
+    for kind, x0, x1, y in getattr(m, 'ways', ()):
+        n[kind] = n.get(kind, 0)+1
+        if kind == 'door':
+            shaft = any(k != 'door' and abs(v-y) < 3 and (0 <= q-x1 < 14 or 0 <= x0-r < 14) for k, q, r, v in m.ways)
+            for w, h in (small,) if shaft else (big, small):
+                for a, b in ((x0-6-w, x1-w), (x1-w, x0-6-w)) if shaft else ((x0-12-w, x1+12), (x1+12, x0-12-w)):
+                    f = floor(a, w, y); r = (a, y, 'no footing') if f is None else carried(s, a, f, w, h, b)
+                    if r: bad.append((kind, x0, y, f'{w}x{h}', 'from the '+('west' if a < b else 'east'), r))
+        else:
+            sides = [q for q in (x0-3-small[0], x1+3) if 0 <= q <= m.w-small[0] and s[y:y+3, q:q+small[0]].any(1).any()]
+            if not sides: bad.append((kind, x0, y, 'no footing beside it'))
+            x = next((q for q in range(x0, x1-small[0]+1) if not s[y-2:y+38, q:q+small[0]].any()), None)
+            if x is None: bad.append((kind, x0, y, 'no clear drop')); continue
+            b = y+38
+            while b < m.h-1 and not s[b, x:x+small[0]].any(): b += 1
+            lo, hi = max(0, x0-22), min(m.w, x1+22); feet = sorted({q for c in range(lo, hi) for q in np.flatnonzero(s[y:b+1, c] & ~s[y-1:b, c])+y}); gaps = [(int(q-p), int(p)) for p, q in zip(feet, feet[1:]) if q-p > 40]
+            if gaps: bad.append((kind, x0, y, 'climb', max(gaps)))
+    return n, bad
+
+
 if __name__ == '__main__':
     mod = importlib.import_module(sys.argv[1]); m = mod.draw(); r = overlay(m, sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else report(m)
     print(sys.argv[1], len(r['walks']), 'walks,', len(r['shut']), 'walled at both ends,', len(r['joins']), 'unexplained walls,', len(r['bulkheads']), 'bulkheads,', len(r['lips']), 'gaps that look continuous'); [print('  wall x %d-%d rows %d | %d' % j) for j in r['joins']]; [print('  gap  x %d-%d rows %d | %d' % j) for j in r['lips']]
+
+    n, bad = openings(m); print('openings', n, 'faults', len(bad)); [print('  ', *q) for q in bad]

@@ -121,6 +121,8 @@ func run() -> void:
 			editor.clipboard = {"size":Vector2i(int(act.paint[2]),int(act.paint[3])),"materials":cells,"origin":Vector2i.ZERO,"generation":int(editor._current().generation)}
 			print("SALT paint ",act.paint," ",editor.paste_at(Vector2i(int(act.paint[0]),int(act.paint[1])))," ",editor._message)
 			await until(func() -> bool: return not editor.busy() and not host.simulation_worker.paint_state().busy and not wb.busy(true))
+			for i: int in 12: await process_frame
+			print("SALT painted ",editor.last_result.get("status","?")," ",editor.last_result.get("applied",0)," ",editor._message)
 		elif act.has("turns"):
 			await pause(false)
 			var from := ticks()
@@ -140,6 +142,9 @@ func run() -> void:
 			var kept: Dictionary = Document.read_named(str(act.digest))
 			print("SALT file ",digest_of(kept))
 			var row := Maps.read(str(job.map))
+			var other := 0
+			for i: int in kept.baseline.cells.size(): if kept.baseline.cells[i] != row.baseline.cells[i]: other += 1
+			print("SALT bytes of Play that differ from the map ",other)
 			print("SALT same Play cells as the map ",kept.baseline.cells == row.baseline.cells," lamps ",kept.document.presentation.lights.size()," of ",row.lights.size()," layers ",kept.document.planes.map(func(p: Dictionary) -> int: return p.get("rectangles",[]).size()))
 		elif act.has("live"): print("SALT live ",live())
 		elif act.has("count"):

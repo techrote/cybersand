@@ -35,11 +35,6 @@ def basin(p, x0, x1, y, depth, level, wall=5, left=None, m=SEEP, floor=9):
     p.rect(x0+wall, y-level, x1-x0-2*wall, level, 'water'); return p
 
 
-def mast(m, x, y0, y1, side, first=22):
-    """a hung climbing mast from the underside of a deck, with ledges out to one side"""
-    p = m.P; p.rect(x, y0, 4, y1-y0, SCORED).rect(x, y0, 1, y1-y0, LIP).rect(x-1, y1-3, 6, 3, SCORED); [ledge(p, x+(4 if side > 0 else 0), y, side) for y in range(y0+first, y1, 28)]; return m
-
-
 def rake(p, x0, y0, x1, y1, t=14):
     """a cast girder at a slope, its upper edge from (x0, y0) to (x1, y1)"""
     p.poly([(x0, y0), (x1, y1), (x1, y1+t), (x0, y0+t)], CAST).line([(x0, y0), (x1, y1)], LIP, 2).line([(x0, y0+t-1), (x1, y1+t-1)], INK, 1)
@@ -56,7 +51,7 @@ def dryfall(b, x, y, w, h, seed):
 
 def structure(m):
     p = m.P; p.rect(0, GROUND, W, H-GROUND, SOOT).rect(0, GROUND, W, 2, LIP).rect(0, GROUND+3, W, 9, OLD)
-    walk(m, [(0, 150), (96, 150), (146, 206), (480, 206)], 1); walk(m, [(480, 112), (566, 112), (638, 188), (1210, 188), (1236, 168), (1572, 168)], 2, cover=.3); walk(m, [(1572, 168), (1640, 196), (1866, 196), (1926, 140), (2048, 140)], 3, cover=.7)
+    walk(m, [(0, 150), (96, 150), (146, 206), (480, 206)], 1); walk(m, [(480, 112), (566, 112), (638, 188), (1210, 188), (1236, 168), (1572, 168)], 2, cover=.3); walk(m, [(1572, 168), (1590, 168), (1640, 196), (1866, 196), (1926, 140), (2048, 140)], 3, cover=.7)
     deck(m, [(380, 206), (480, 112)], 8, plate=OLD, ribs=False)
     for y in (300, 410, 520): walk(m, [(0, y), (190, y)], y, cover=.35)
     walk(m, [(0, 690), (190, 690)], 5, cover=.8, hang=26); walk(m, [(190, 590), (500, 590)], 6); walk(m, [(190, 690), (300, 690), (330, 712), (500, 712)], 7)
@@ -66,18 +61,20 @@ def structure(m):
     walk(m, [(1104, 440), (1580, 440)], 13, 13, cover=.3); walk(m, [(1572, 330), (1650, 330), (1704, 384), (2048, 384)], 14, 13, cover=.15, hang=8); walk(m, [(1572, 480), (2048, 480)], 15, 13, cover=.3)
     walk(m, [(1572, 604), (1636, 604), (1660, 622), (2048, 622)], 16, cover=.1, hang=8); walk(m, [(1572, 700), (1690, 700), (1732, 742), (2048, 742)], 17, cover=.4)
     walk(m, [(1572, 806), (1640, 806), (1684, 850), (1716, 850)], 18, cover=.8)
+    walk(m, [(1902, 930), (2048, 930)], 67, cover=.7)
     o = dict(w=12, body=OLD)
     pier(m, 188, 206, 834, doors=(690,), shuts=(300, 410, 520, 590), cap=False, **o); pier(m, 480, 112, GROUND, shuts=(206, 590, 712, 905, GROUND), **o)
     pier(m, 894, 188, GROUND, doors=(740, 872), shuts=(440, 646, GROUND), **o); pier(m, 1104, 188, GROUND, doors=(905,), shuts=(440, 646, 756, GROUND), **o); pier(m, 1572, 0, GROUND, doors=(168,), shuts=(440, 640, 756, 878, GROUND), **o)
     pier(m, 1000, 756, 872, doors=(872,), **o); pier(m, 1290, 756, 905, doors=(905,), **o); pier(m, 1290, 905, GROUND, shuts=(GROUND,), **o); pier(m, 700, 905, GROUND, doors=(GROUND,), **o); pier(m, 1900, 742, GROUND, shuts=(930, GROUND), **o)
     # The archive's column at 1820 is gone: its load crosses to either side in a deeper beam, as the wet ladder's does at 480
     p.rect(1752, 397, 148, 11, WELD).rect(1752, 397, 148, 1, LIP).rect(1752, 405, 148, 3, SCORED); [p.rect(x, 399, 2, 6, SCORED) for x in range(1762, 1896, 18)]; [p.poly([(x, 397), (x+s*20, 397), (x, 408)], SCORED) for x, s in ((1752, -1), (1900, 1))]
-    for x, y, n, s in ((480, 217, 22, -1), (492, 660, 46, 1), (894, 660, 26, -1), (1116, 199, 26, 1), (1584, 493, 20, 1), (1584, 753, 22, 1), (188, 311, 20, -1), (188, 421, 20, -1)): knee(p, x, y, n, s)
+    for x, y, n, s in ((480, 217, 22, -1), (492, 660, 46, 1), (894, 660, 26, -1), (1116, 199, 26, 1), (1584, 493, 20, 1), (1584, 753, 22, 1)): knee(p, x, y, n, s)
     # Ways down. West: the propagation rooms, then by the cisterns to the lily steps, or on down the hull to the ground under them.
     for x0, x1, y, t, to, x, s in ((28, 54, 150, 11, 300, 0, 1), (28, 54, 410, 11, 520, 0, 1), (16, 42, 690, 11, GROUND, 0, 1), (152, 178, 300, 11, 410, 188, -1), (152, 178, 520, 11, 690, 188, -1),
-            (1076, 1102, 188, 11, 646, 1104, -1), (1076, 1102, 646, 14, 756, 1104, -1), (908, 934, 646, 14, 748, 906, 1), (1118, 1144, 905, 11, GROUND, 1116, 1), (908, 934, 872, 11, GROUND, 906, 1),
-            (1542, 1568, 168, 11, 296, 1572, -1), (1542, 1568, 878, 11, GROUND, 1572, -1), (2020, 2046, 140, 11, 384, 2048, -1), (2020, 2046, 480, 13, 622, 2048, -1), (1588, 1614, 700, 11, 806, 1584, 1), (1914, 1940, 742, 11, 930, 1912, 1), (2020, 2046, 930, 11, GROUND, 2048, -1)):
-        way_down(m, x0, x1, y, t, to, steps=range(y+t+20, to-14, 28), side=x)
+            (1076, 1102, 188, 11, 646, 1104, -1), (1076, 1102, 646, 14, 756, 1104, -1), (1118, 1144, 905, 11, GROUND, 1116, 1), (908, 934, 872, 11, GROUND, 906, 1),
+            (1542, 1568, 878, 11, GROUND, 1572, -1), (2020, 2046, 140, 11, 384, 2048, -1), (2020, 2046, 480, 13, 622, 2048, -1), (1588, 1614, 700, 11, 806, 1584, 1), (1914, 1940, 742, 11, 930, 1912, 1), (2020, 2046, 930, 11, GROUND, 2048, -1)):
+        way_down(m, x0, x1, y, t, to, steps=rungs(y+t, to), side=x)
+    way_down(m, 1506, 1532, 168, 11, 296, hang=True)
     for x0, x1, y, t, to in ((282, 308, 206, 11, 258), (398, 424, 712, 11, 872), (950, 976, 756, 11, 872), (846, 872, 872, 11, GROUND), (1812, 1838, 384, 24, 480), (1690, 1716, 622, 11, 716)): way_down(m, x0, x1, y, t, to)
     mast(m, 428, 723, 840, -1); mast(m, 682, 345, 420, 1, 14); ladder(m.D, 696, 326, 440); mast(m, 980, 767, 836, -1, 18); mast(m, 876, 883, 980, -1); mast(m, 1842, 408, 458, -1, 14); mast(m, 1720, 633, 690, -1, 18)
     # West of 480 the water garden and the lemon bay are one place: the last tray passes under the transfer beam and so can anyone else.
@@ -110,8 +107,8 @@ def orchard(m):
     # wisteria on a rock terrace, water running down from the high deck
     b.rect(1584, 20, 464, 176, 'granite-block@granite-dark'); None
     r = rng(12)
-    for x in range(1588, 1870, 13): h = int(r.integers(8, 24)); p.poly([(x-3, 196), (x+2, 196-h), (x+11, 196-h-3), (x+17, 196-h*.4), (x+18, 196)], ('granite-block@granite-faceted', 'granite-block@granite-dark')[int(r.integers(2))])
-    tips = gnarl(p, 1668, 180, 150, 9, 17, spread=1.5, ramp=OAK, roots=False); [clumps(b, x, y-6, 21, 9, i, LILAC[1:], 9) for i, (x, y) in enumerate(tips)]; wisteria(d, tips, 3, 46); wisteria(d, [(x+14, y+4) for x, y in tips[::2]], 5, 34)
+    for x in range(1700, 1790, 13): h = int(r.integers(4, 10)); p.poly([(x-3, 196), (x+2, 196-h), (x+11, 196-h-3), (x+17, 196-h*.4), (x+18, 196)], ('granite-block@granite-faceted', 'granite-block@granite-dark')[int(r.integers(2))])
+    tips = gnarl(b, 1668, 192, 162, 9, 17, spread=1.5, ramp=OAK, roots=False); [clumps(b, x, y-6, 21, 9, i, LILAC[1:], 9) for i, (x, y) in enumerate(tips)]; wisteria(d, tips, 3, 46); wisteria(d, [(x+14, y+4) for x, y in tips[::2]], 5, 34)
     bush(b, 1590, 178, 54, 22, 11, LUSH, 'mycelium'); bush(b, 1730, 182, 70, 24, 13, LUSH, 'mycelium'); moss(m, 1590, 1860, 176, 14, .8, 0)
     basin(p, 1800, 1868, 187, 14, 11); dryfall(b, 1816, 116, 24, 60, 4); p.rect(1806, 104, 122, 12, 'granite-block@granite-faceted').rect(1806, 104, 122, 2, LIP);  p.poly([(1868, 106), (1870, 42), (1882, 42), (1878, 80), (1884, 106)], 'granite-block@granite-dark'); dryfall(b, 1888, 44, 18, 58, 5); p.rect(1870, 34, 178, 10, 'granite-block@granite-dark').rect(1870, 34, 178, 1, LIP)
     fronds(b, 1990, 92, 46, 4, ('fern-bracken', 'meadow-grass', 'climbing-vine', 'shore-creeper'), 9); tube(p, [(1990, 140), (1986, 94)], 8, OAK); bush(b, 1932, 140, 40, 30, 15, WET); clumps(b, 1920, 96, 24, 14, 16, LILAC[1:], 9); drape(d, 1936, 2048, 44, 17, 44, LUSH); tubelight(d, 1700, 20, 50, WHITE); tubelight(d, 1960, 45, 34, AMBER); tubelight(d, 1600, 20, 34, AMBER)
@@ -220,7 +217,7 @@ def orchids(m):
     bed(m, cx-150, cx-20, 440, 12); bed(m, cx+20, cx+146, 440, 12); way_down(m, cx-13, cx+13, 440, 13, 640); mast(m, cx+18, 453, 606, -1); [orchid(d, x, 430, h, c, x) for x, h, c in ((1172, 46, 'tower-fungus'), (1196, 60, 'tower-fungus'), (1222, 54, 'cloner'), (1250, 62, 'tower-fungus'), (1336, 58, 'shelf-fungus'), (1356, 50, 'ember-screen'), (1384, 62, 'shelf-fungus'), (1412, 48, 'ember-screen'))]; bush(b, 1160, 428, 130, 20, 41, LUSH); bush(b, 1320, 428, 130, 20, 42, LUSH)
     [pendant(d, x, 304, 6, AMBER) for x in (1236, 1306, 1376)]
     # leaning against it: the propagation frames and a glazed lean-to
-    bush(b, 1118, 440, 26, 44, 43, WET); room(m, 'works', 1490, 1568, 210, 296, ('stores', 40, 2), c=14, tubes=(1510,)); deck(m, [(1486, 296), (1572, 296)], 8, plate=OLD, ribs=False); overlook(m, 1486, 296, -1, 8); way_down(m, 1500, 1526, 296, 8, 440); mast(m, 1530, 304, 404, -1); bush(b, 1506, 296, 50, 30, 44, LUSH, 'fan-coral'); pot(d, 1546, 440, 20); clumps(b, 1512, 400, 22, 18, 45, ['ember-bloom', 'ember-bloom', 'fan-coral', 'cloner', 'quick-match'], 12); drape(d, 1486, 1530, 303, 46, 40); tubelight(d, 1500, 304, 34, AMBER); drape(b, 1118, 1180, 179, 47, 90); tubelight(d, 1140, 180, 34, AMBER); drape(b, 1430, 1486, 179, 48, 80, LUSH)
+    bush(b, 1118, 440, 26, 44, 43, WET); room(m, 'works', 1490, 1568, 210, 296, ('stores', 40, 2), c=14, tubes=(1510,)); deck(m, [(1486, 296), (1572, 296)], 8, plate=OLD, ribs=False); p.rect(1488, 179, 4, 117, SCORED).rect(1488, 179, 1, 117, LIP); overlook(m, 1486, 296, -1, 8); way_down(m, 1542, 1568, 296, 8, 440, steps=(324, 352, 380, 408), side=1572); bush(b, 1506, 296, 50, 30, 44, LUSH, 'fan-coral'); pot(d, 1546, 440, 20); clumps(b, 1512, 400, 22, 18, 45, ['ember-bloom', 'ember-bloom', 'fan-coral', 'cloner', 'quick-match'], 12); drape(d, 1486, 1530, 303, 46, 40); tubelight(d, 1500, 304, 34, AMBER); drape(b, 1118, 1180, 179, 47, 90); tubelight(d, 1140, 180, 34, AMBER); drape(b, 1430, 1486, 179, 48, 80, LUSH)
     return m
 
 
@@ -294,7 +291,7 @@ def hollows(m):
     # silver garden round the lowest pool, east
     b.rect(1584, 753, 464, 177, 'granite-block@granite-faceted'); b.rect(1584, 753, 464, 10, INK); basin(p, 1700, 1902, 940, 26, 22, floor=12); p.rect(1736, 952, 14, GROUND-952, SEEP).rect(1840, 952, 14, GROUND-952, SEEP); dryfall(b, 1752, 838, 34, 80, 12); p.rect(1716, 826, 100, 12, 'granite-block@granite-faceted').rect(1716, 826, 100, 2, LIP);  p.poly([(1708, 852), (1716, 836), (1734, 836), (1722, 852)], 'granite-block@granite-faceted'); lilies(d, 1800, 1890, 918, 63)
     [clumps(b, x, y, a, c, x, SILVER, 20, 7) for x, y, a, c in ((1850, 830, 42, 26), (1826, 866, 22, 14), (1990, 860, 34, 40))]; limb(d, [(1852, 918), (1846, 870), (1852, 836)], 7, 3, GREY); limb(d, [(1992, 930), (1986, 890), (1990, 860)], 6, 3, GREY); bush(b, 1880, 918, 60, 40, 64, LUSH); spikes(b, 1690, 912, 26, 4); bush(b, 1590, 806, 80, 30, 65, LUSH, 'sulfur-block'); drape(b, 1690, 1900, 753, 66, 50); drape(d, 1914, 2048, 753, 67, 60, LUSH); [tubelight(d, x, 753, 44, WHITE) for x in (1770, 1960)]; tubelight(d, 1610, 754, 34, AMBER)
-    walk(m, [(1902, 930), (2048, 930)], 67, cover=.7); room(m, 'works', 1920, 2040, 946, GROUND, ('stores', 80, 2), c=8, tubes=(1950,)); room(m, 'works', 1590, 1690, 910, GROUND, ('stores', 40), ('slab', 20, 42), c=14, tubes=(1620,)); bed(m, 1914, 2040, 930, 8); bush(b, 1960, 922, 80, 26, 68, WET); [bulkhead(d, x, 954) for x in (1790, 1870)]; stores(d, 1760, GROUND, 70, 3, 2)
+    room(m, 'works', 1920, 2040, 946, GROUND, ('stores', 80, 2), c=8, tubes=(1950,)); room(m, 'works', 1590, 1690, 910, GROUND, ('stores', 40), ('slab', 20, 42), c=14, tubes=(1620,)); bed(m, 1914, 2040, 930, 8); bush(b, 1960, 922, 80, 26, 68, WET); [bulkhead(d, x, 954) for x in (1790, 1870)]; stores(d, 1760, GROUND, 70, 3, 2)
     return m
 
 
@@ -303,7 +300,7 @@ def draw():
     m.about = 'Blast the orange sluice at 266,274 with radius 8: the header runs down four trays, the pond rises, and the dark case under it wakes.'
     m.lighting = LIT | dict(ambient=.56, foliage=1., haze=.25)
     hull(m); structure(m); orchard(m); west(m); wet_ladder(m); well(m); orchids(m); dry_wing(m); dryhouse(m); hollows(m)
-    settle(m)
+    settle(reopen(m))
     m.lights = [light('strip', 1004, 203, 90, spread=70, reach=470, length=150, strength=2.2, soft=.35, falloff=.3, colour='ffe2a6', name='Light well'),
                 light('spot', 1306, 312, 90, spread=150, reach=160, strength=1.5, soft=.5, colour='ffe9c4', name='Orchid house'),
                 light('spot', 1352, 456, 108, spread=38, reach=300, strength=1.7, soft=.35, falloff=.5, colour='b9cdf2', name='Torn roof'),

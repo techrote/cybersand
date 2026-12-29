@@ -46,26 +46,27 @@ def structure(m):
     pier(m, 1236, 315, GROUND, shuts=(482, 660, 752, 776, 860, 1000)); pier(m, 1385, 315, GROUND, shuts=(482, 660, 752, 860, 1000)); pier(m, 1402, 315, GROUND, shuts=(482, 556, 640, 752, 860, 950)); pier(m, 1560, 315, GROUND, doors=(860, GROUND), shuts=(482, 556, 640, 752))
     pier(m, 1960, 142, 820, shuts=(250, 380, 500, 620), cap=False); pier(m, 1690, 741, 884, doors=(884,)); pier(m, 1776, 895, GROUND, doors=(GROUND,)); pier(m, 1108, 837, GROUND, shuts=(GROUND,)); pier(m, 640, 859, GROUND, doors=(926,), shuts=(1000,)); pier(m, 1924, 895, GROUND, doors=(GROUND,))
     for y in (448, 560, 742): p.rect(314, y, 56, 13, CAST).rect(314, y, 56, 1, LIP)                 # struts across the flue, between its two piers
-    for x, y, n, s in ((846, 673, 22, 1), (832, 354, 20, -1), (496, 253, 20, 1), (1122, 873, 24, 1), (1790, 897, 22, 1), (1574, 241, 20, 1)): knee(p, x, y, n, s)
+    for x, y, n, s in ((846, 673, 22, 1), (496, 253, 20, 1), (1122, 873, 24, 1), (1790, 897, 22, 1), (1574, 241, 20, 1)): knee(p, x, y, n, s)
     p.rect(1770, 741, 6, 100, SCORED).rect(1770, 741, 1, 100, LIP); [ledge(p, 1776, y, 1) for y in (758, 786, 814, 838)]; ladder(m.D, 1792, 726, 884)         # down from the settling tank
     # the great viewport: its frame stands in two cast saddles, so nothing under it looks like a floor
     bezel(p, 846, 315, 390, 211, 56, 22, RUST); bezel(p, 850, 319, 382, 203, 54, 8, STEEL); p.poly([(846, 526), (904, 526), (846, 468)], CAST).line([(846, 468), (904, 526)], LIP, 2).poly([(1236, 526), (1178, 526), (1236, 468)], CAST).line([(1236, 468), (1178, 526)], LIP, 2)
     for x, y in ((1041, 320), (1041, 509), (853, 420), (1217, 420)): p.rect(x-7, y-3, 14, 14, SCORED).rect(x-7, y-3, 14, 1, LIP).rect(x-3, y+1, 6, 6, SHEET)
     # In by the roof, down a hung mast to the gantry, out by the floor beside the rupture. Each cut is in the middle of its span: half goes to either pier.
     way_down(m, 1040, 1066, 304, 42, 452); p.rect(1068, 340, 5, 146, SCORED).rect(1068, 340, 1, 146, LIP); [ledge(p, 1068, y, -1) for y in (356, 384, 412, 478)]; p.rect(1040, 452, 72, 5, SCORED).rect(1040, 452, 72, 2, CHEQUER)
-    way_down(m, 1084, 1112, 498, 46, 640); p.rect(1114, 540, 5, 88, SCORED).rect(1114, 540, 1, 88, LIP); [ledge(p, 1114, y, -1) for y in (566, 594, 622)]
+    way_down(m, 1084, 1112, 504, 40, 640); p.rect(1114, 540, 5, 88, SCORED).rect(1114, 540, 1, 88, LIP); [ledge(p, 1114, y, -1) for y in (538, 566, 594, 622)]
     # ramp from the ground to the west door and the stores behind it
     p.poly([(384, 979), (520, 926), (640, 926), (640, 938), (524, 938), (384, 993)], WELD); p.line([(384, 978), (520, 925), (640, 925)], LIP, 2); [p.line([(q, 1000-(q-330)*74/190+2), (q, 1000-(q-330)*74/190+11)], INK, 1) for q in range(388, 520, 16)]
+    for q in range(478, 501): p.a[926:926+round((520-q)*53/136), q] = 0             # the door at 482 is cut down to the ramp
     deck(m, [(640, 926), (656, 926), (668, 938), (832, 938)], 9)
     for x, y, s in ((1698, 304, 1), (1652, 412, 1), (1776, 730, 1)): overlook(m, x, y, s)
     for x, y, to in ((40, 318, 424), (40, 532, 648), (22, 770, 846)): ladder(m.D, x, y-12, to); [ledge(p, 0, q, 1) for q in range(y+22, to-12, 28)]                 # the service stair turns back on itself round the open ends of these three
     # hatches, so that every storey has a way up and a way down
-    for x0, x1, y, to, steps, side in ((262, 292, 136, 236, None, 0), (206, 236, 236, 342, None, 0), (206, 236, 448, 560, None, 0), (206, 236, 672, 742, None, 0), (262, 290, 862, 1000, (892, 922, 952), 300),
-            (706, 738, 118, 212, None, 0), (1254, 1284, 118, 212, (148, 180), 1250), (1590, 1620, 142, 228, (172, 200), 1574), (1640, 1670, 228, 304, None, 0),
+    for x0, x1, y, to, steps, side in ((244, 274, 136, 236, None, 0), (206, 236, 236, 342, None, 0), (206, 236, 448, 560, None, 0), (206, 236, 672, 742, None, 0), (262, 290, 862, 1000, (892, 922, 952), 300),
+            (706, 738, 118, 212, None, 0), (1160, 1190, 118, 212, None, 0), (1606, 1636, 142, 228, None, 0), (1640, 1670, 228, 304, None, 0),
             (752, 782, 212, 340, None, 0), (800, 828, 340, 424, (396,), 832), (752, 782, 424, 512, None, 0), (800, 828, 512, 660, (544, 576, 608, 636), 832),                    # the ladderway beside the viewport
             (744, 774, 660, 748, None, 0), (596, 626, 748, 848, None, 0), (980, 1010, 748, 826, None, 0), (1200, 1230, 860, 936, (890, 912), 1236), (850, 880, 826, 1000, (858, 890, 922, 954, 978), 846), (700, 730, 848, 938, None, 0), (770, 800, 938, 1000, None, 0),
-            (1926, 1956, 250, 380, (282, 314, 346), 1960), (1926, 1956, 380, 500, (410, 440, 470), 1960), (1926, 1956, 500, 620, (530, 560, 590), 1960), (1926, 1956, 620, 884, (650, 682, 714, 746, 778, 806), 1960),
-            (1338, 1368, 304, 392, None, 0), (1254, 1284, 482, 570, (512, 540), 1250), (1256, 1286, 752, 860, (782, 808, 834), 1250), (1292, 1322, 660, 752, None, 0), (1527, 1557, 556, 640, (584, 612), 1560), (1480, 1510, 640, 752, None, 0), (1527, 1557, 752, 860, (780, 808, 836), 1560), (1426, 1456, 860, 936, None, 0)): way_down(m, x0, x1, y, 22 if y == 482 else 15, to, steps=steps, side=side)
+            (1926, 1956, 250, 380, (282, 314, 346), 1960), (1926, 1956, 380, 500, (410, 440, 470), 1960), (1926, 1956, 500, 620, (530, 560, 590), 1960), (1926, 1956, 620, 884, (650, 682, 714, 746, 778, 810, 848), 1960),
+            (1338, 1368, 304, 392, None, 0), (1254, 1284, 482, 570, (512, 540), 1250), (1256, 1286, 752, 860, (782, 808, 834), 1250), (1292, 1322, 660, 752, None, 0), (1527, 1557, 556, 640, (584, 612), 1560), (1480, 1510, 640, 752, None, 0), (1500, 1530, 752, 860, None, 0), (1426, 1456, 860, 936, None, 0)): way_down(m, x0, x1, y, 22 if y == 482 else 15, to, steps=steps, side=side, hang=not steps)
     p.rect(1172, 673, 6, 70, SCORED).rect(1172, 673, 1, 70, LIP); [ledge(p, 1172, y, -1) for y in (694, 716, 738)]      # the way up through the broken floor
     return m
 
@@ -201,7 +202,7 @@ def bays(m):
     # bay A stands on a filter hall two storeys high, bay B on ordinary rooms at levels of its own
     b.rect(1250, 500, 136, 160, 'fire-door@door-armour'); [b.rect(1250, y, 136, 2, INK) for y in (540, 600)]; [cylinder(d, x, 656, 36, 118, VESSEL, 16, bands=(.24, .5, .76)) for x in (1262, 1304, 1346)]
     for x in (1280, 1322, 1364): tube(d, [(x, 541), (x, 526), (x-20, 516), (x-20, 502)], 9, COPPER, 10, collar=26); d.rect(x-3, 584, 7, 34, INK).rect(x-2, 585, 5, 32, 'acid'); d.rect(x-18, 656, 36, 4, INK)
-    deck(m, [(1250, 570), (1385, 570)], 8, every=40, ribs=False); way_down(m, 1318, 1348, 570, 8, 660); [tubelight(d, x, 504, 30) for x in (1262, 1334)]; bulkhead(d, 1322, 622)
+    deck(m, [(1250, 570), (1385, 570)], 8, every=40, ribs=False); way_down(m, 1318, 1348, 570, 8, 660, hang=True); [tubelight(d, x, 504, 30) for x in (1262, 1334)]; bulkhead(d, 1322, 622)
     room(m, 'lab', 1420, 1554, 504, 556, ('sink', 30), ('bench', 52), ('cab', 20, 40, PALE), c=12); room(m, 'cell', 1420, 1490, 570, 640, ('still', 20, 58), ('cab', 16, 38, VESSEL), c=12, tubes=(1436,)); crane(d, 1494, 1558, 568, 1526, 34); ball(d, 1526, 618, 11, 9, COPPER)
     room(m, 'cell', 1254, 1380, 680, 752, ('bench', 50), ('still', 22, 58), c=14, tubes=(1268, 1330)); room(m, 'works', 1420, 1554, 666, 752, ('slab', 22), ('stores', 72), tubes=(1440, 1510), wall='industrial-brick@brick-firebox')
     neutraliser(m); room(m, 'works', 1420, 1554, 784, 860, ('valves', 54, 44), ('pump', 44), tubes=(1440, 1510))
@@ -255,7 +256,8 @@ def acid_cell(m):
 
 def neutraliser(m):
     """the room over the acid cell: its hatch, the lid held up on the copper prop, and the soda-ash hopper with a drop tube into the sump"""
-    p, b, d = m.P, m.B, m.D; works(m, 1254, 784, 126, 76, 'reinforced-concrete@concrete-oilstain', (1262,)); way_down(m, 1312, 1344, 860, 13, None, ladder_=False)
+    p, b, d = m.P, m.B, m.D; works(m, 1254, 784, 126, 76, 'reinforced-concrete@concrete-oilstain', (1262,)); way_down(m, 1312, 1344, 860, 13, None, ladder_=False); m.ways[-1] = ('propped', *m.ways[-1][1:])          # the prop stands in this one: reopen() must leave it
+   
     p.rect(1336, 834, 4, 160, 'copper@copper-roll'); p.rect(1304, 828, 41, 6, "steel-plate@steel-pale").rect(1304, 828, 41, 1, SHEET).rect(1304, 832, 41, 2, "steel-plate@steel-matte")
     # The hopper is hung off the bay leg alone, clear of the floor, so that pulling its plug takes weight off everything and moves nothing else
     p.rect(1351, 784, 34, 9, SCORED).rect(1351, 784, 34, 1, LIP).rect(1351, 793, 3, 39, SCORED).rect(1379, 793, 3, 39, SCORED).poly([(1351, 828), (1354, 828), (1364, 844), (1364, 850), (1360, 850)], SCORED).poly([(1382, 828), (1379, 828), (1373, 844), (1373, 850), (1376, 850)], SCORED)
@@ -271,9 +273,9 @@ def undercroft(m):
     room(m, 'works', 384, 478, 884, 944, tubes=(410,), c=10); fill(m, 392, 944, ('valves', 48, 40)); [cylinder(d, x, 1000, 14, h, VESSEL, 5, bands=(.4,)) for x, h in ((452, 40), (470, 46), (488, 50))]; bulkhead(d, 470, 948); b.rect(314, 822, 56, 178, WELD); fan(d, 342, 905, 24); fan(d, 342, 960, 24)
     room(m, 'works', 658, 826, 876, 1000, tubes=(676, 740, 786), wall=WELD); fill(m, 668, 938, ('stores', 60, 2), ('lockers', 38), ('slab', 20, 38)); fill(m, 664, 1000, ('stores', 76), ('xfmr', 44))
     blastdoor(m, 882, 1000, 180, 122); tubelight(d, 950, 840, 44); stores(d, 1066, 1000, 34, 41, 2)
-    room(m, 'lab', 1128, 1232, 876, 936, ('bench', 36), ('hatch', 20, 38), c=10); deck(m, [(1122, 936), (1236, 936)], 8, ribs=False); way_down(m, 1138, 1168, 936, 8, 1000); fill(m, 1174, 1000, ('valves', 48, 42)); bulkhead(d, 1180, 944)
+    room(m, 'lab', 1128, 1232, 876, 936, ('bench', 36), ('hatch', 20, 38), c=10); deck(m, [(1122, 936), (1236, 936)], 8, ribs=False); way_down(m, 1138, 1168, 936, 8, 1000, hang=True); fill(m, 1174, 1000, ('valves', 48, 42)); bulkhead(d, 1180, 944)
     # pump gallery: three tanks stand in a lit sump behind a walkway
-    acid_cell(m); panels(b, 1416, 874, 144, 126, 'industrial-brick@brick-grime', INK, 48); deck(m, [(1416, 936), (1560, 936)], 8, ribs=False); way_down(m, 1480, 1510, 936, 8, 1000)
+    acid_cell(m); panels(b, 1416, 874, 144, 126, 'industrial-brick@brick-grime', INK, 48); deck(m, [(1416, 936), (1560, 936)], 8, ribs=False); way_down(m, 1480, 1510, 936, 8, 1000, hang=True)
     ball(b, 1482, 904, 24, 22, VESSEL); b.rect(1480, 872, 5, 10, SCORED); cylinder(b, 1518, 936, 34, 54, RUST, 10, bands=(.3, .6)); tubelight(d, 1500, 874, 34)
     fill(m, 1424, 1000, ('pump', 44, 30), ('stores', 40, 2)); tubelight(d, 1440, 946, 30, AMBER); pass
     tube(d, [(2060, 934), (1980, 934), (1960, 916), (1600, 916)], 30, STEEL, 30, collar=60, parts=((190, 268, GLOW), (330, 408, GLOW)))
@@ -285,7 +287,7 @@ def draw():
     m = Map('greenglass', 'Greenglass Annex · Containment Decks', W, H, version=2); m.fog, m.par, m.view = .30, .10, [704, 280, 960, 540]
     m.about = 'Blast the orange hanger in the left bay at 1318,357 with radius 8: its gallery and lamp fall, the bay beside it stays lit.'
     m.lighting = LIT | dict(ambient=.40)
-    hull(m); structure(m); west(m); centre_west(m); centre(m); bays(m); east(m); undercroft(m); settle(m)
+    hull(m); structure(m); west(m); centre_west(m); centre(m); bays(m); east(m); undercroft(m); settle(reopen(m))
     m.lights = [light('spot', 1318, 407, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay A work lamp', mounted=True), light('spot', 1488, 391, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay B work lamp', mounted=True),
                 light('projector', 1041, 338, 90, spread=110, reach=250, strength=1.0, soft=.4, colour='c8ff3a', pattern='caustic', scale=1.6, drift=.2, name='Viewport process light'),
                 light('spot', 1078, 558, 134, spread=100, reach=230, strength=3.4, soft=.2, colour='fff0d0', name='Vessel inspection lamp', mounted=True), light('spot', 912, 652, -28, spread=80, reach=170, strength=1.8, soft=.3, colour='ffc46a', name='Vessel floor flood')]

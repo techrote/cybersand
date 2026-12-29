@@ -2,8 +2,12 @@
 it and a black optics gallery off one side. The same ship as Greenglass, better kept: brushed alloy, enamel, smoked glass, white
 task light, and amber only where an instrument says something.
 
-The shutter is real. It hangs in front of the well lamp from one orange rod at (1066,440). Cut the rod and it drops on to the bridge
-below: the beam then passes the prototype's glass core and throws the rings of it on the far wall. The lamp, the prototype and the bridges stay put."""
+The shutter is real. It hangs in front of the well lamp from one orange rod at (1066,440). Cut the rod and it drops into a buffered
+tray of its own: the beam then passes the prototype's glass core and throws the rings of it on the far wall. The lamp, the prototype
+and the bridges stay put, and the way in under the tray stays open.
+
+Work moves left to right: parts are cut and fired west of x 640, put together in the tall hall, and go through the door in the well
+jamb at row 664 on one level floor to the bridge beside the prototype. A narrow service shaft between hall and well serves every storey."""
 from ship import *
 from lights import light, LIT, save
 from loads import settle
@@ -92,27 +96,54 @@ def shop(m, x, y, w, h, tubes=None, wall=None, tint=AMBER): return works(m, x, y
 
 def structure(m):
     p = m.P; p.rect(0, GROUND, W, H-GROUND, SOOT).rect(0, GROUND, W, 2, LIP).rect(0, GROUND+2, W, 1, INK).rect(0, GROUND+3, W, 9, ALLOY)
-    walk(m, [(0, 90), (60, 90), (108, 42), (640, 42), (694, 92), (952, 92), (994, 126), (1560, 126), (1636, 52), (2048, 52)])
-    walk(m, [(0, 206), (60, 206), (92, 236), (600, 236), (634, 206), (970, 206)])
+    walk(m, [(0, 90), (60, 90), (108, 42), (640, 42), (694, 92), (952, 92), (994, 126), (1560, 126), (1636, 52), (2048, 52)], 13)
+    walk(m, [(0, 206), (60, 206), (92, 236), (600, 236), (634, 206), (970, 206)], 13)
     for pts in ([(0, 438), (46, 438), (90, 398), (170, 398), (222, 350), (330, 350)], [(0, 640), (40, 640), (90, 592), (170, 592), (206, 560), (330, 560)], [(84, 690), (220, 690), (272, 740), (330, 740)], [(0, 806), (90, 806), (134, 850), (640, 850), (668, 872), (1800, 872), (1838, 838), (2048, 838)]): walk(m, pts)
-    for pts in ([(446, 322), (650, 322), (676, 300), (970, 300)], [(446, 412), (620, 412), (656, 446), (970, 446)], [(446, 520), (600, 520), (638, 556), (970, 556)], [(446, 622), (560, 622), (604, 664), (970, 664)], [(446, 730), (640, 730), (682, 770), (970, 770)]): walk(m, pts)
+    for pts, k in (([(446, 322), (650, 322), (676, 300), (970, 300)], 11), ([(446, 412), (620, 412), (656, 446), (970, 446)], 15), ([(446, 520), (600, 520), (638, 556), (690, 556)], 11), ([(446, 622), (560, 622), (604, 664), (970, 664)], 13), ([(446, 730), (640, 730), (682, 770), (970, 770)], 11)): walk(m, pts, k)
     for pts in ([(1550, 236), (1740, 236), (1768, 262), (2048, 262)], [(1550, 372), (1892, 372), (1936, 330), (2048, 330)], [(1550, 494), (1880, 494), (1928, 540), (2048, 540)], [(1550, 616), (1868, 616), (1904, 650), (2048, 650)], [(1550, 730), (1756, 730), (1798, 770), (2048, 770)]): walk(m, pts)
-    # the well: a cast frame, posts under it, rails and bridges inside it
+    # the well: a cast frame on two legs, rails and bridges inside it
+    o = dict(body=ALLOY); post(p, 1226, 820, GROUND, 14, ALLOY); post(p, 1452, 820, GROUND, 14, ALLOY)
     bezel(p, 956, 137, 604, 694, 88, 34, STONE); bezel(p, 962, 143, 592, 682, 85, 10, STONE[:4])
     for x, y in ((956, 330), (956, 560), (1526, 330), (1526, 560)): p.rect(x, y, 34, 22, SCORED).rect(x, y, 34, 2, LIP).rect(x, y+20, 34, 2, INK); [p.rect(q, y+8, 4, 4, SHEET) for q in (x+7, x+22)]
     for x in (990, 1512): p.rect(x, 250, 14, 6, SCORED)
-    for x, y0, y1 in ((330, 0, GROUND), (446, 0, GROUND), (760, 92, 206), (780, 206, 300), (560, 850, GROUND), (840, 446, 556), (720, 556, 664), (964, 831, GROUND), (1238, 831, GROUND), (1540, 831, GROUND), (1574, 137, 236), (1566, 236, GROUND), (1800, 262, 372), (1720, 616, 730), (1840, 838, GROUND), (1240, 0, 126), (832, 872, GROUND)): post(p, x, y0, y1, 14, ALLOY)
-    for x, y, n, s in ((344, 247, 26, 1), (344, 101-48, 20, 1), (446, 861, 26, -1), (460, 861, 26, 1), (1580, 247, 24, 1), (1580, 383, 22, 1), (1580, 505, 22, 1), (1580, 627, 22, 1), (1580, 741, 22, 1), (330, 571, 22, -1), (330, 361, 22, -1)): knee(p, x, y, n, s)
-    # inspection bridges
-    for pts, x, n, s in (([(990, 400), (1152, 400)], 990, 40, 1), ([(990, 612), (1152, 612)], 990, 44, 1), ([(1384, 588), (1526, 588)], 1526, 44, -1), ([(1410, 352), (1526, 352)], 1526, 34, -1)): walk(m, pts, 11, every=40); knee(p, x, pts[0][1]+11, n, s, 8)
-    for x, y in ((1149, 400), (1149, 612), (1384, 588), (1410, 352)): p.rect(x, y-3, 4, 14, SCORED).rect(x, y-3, 4, 1, LIP)
+    # The top deck is the trunk. A shaft at x 910 lets the fabrication side and the well down from it; everything east of that cut stands
+    # on the well's right jamb and legs, everything west of it on the shaft piers at 330 and 446.
+    pier(m, 330, 0, 42, doors=(42,), cap=False, **o); pier(m, 446, 0, 42, doors=(42,), cap=False, **o); pier(m, 1240, 0, 126, doors=(126,), **o)
+    pier(m, 330, 236, GROUND, doors=(850,), shuts=(350, 560, 740, GROUND), **o); pier(m, 446, 236, GROUND, shuts=(322, 412, 520, 622, 730, 850, GROUND), **o); pier(m, 636, 60, 220, shuts=(206,), cap=False, **o)
+    pier(m, 896, 92, GROUND, doors=(206, 446, 664, 872), shuts=(300, 770, GROUND), **o); pier(m, 760, 92, 206, doors=(206,), **o); pier(m, 780, 206, 300, doors=(300,), **o);
+    pier(m, 560, 850, GROUND, shuts=(GROUND,), **o); pier(m, 832, 872, GROUND, shuts=(GROUND,), **o); m.bulk += [(1226, 1240, 872), (1226, 1240, GROUND), (1452, 1466, 872), (1452, 1466, GROUND)]
+    pier(m, 1566, 137, GROUND, doors=(872,), shuts=(236, 372, 494, 616, 730, GROUND), **o); pier(m, 1800, 262, 372, doors=(372,), **o); pier(m, 1720, 616, 730, doors=(730,), **o); pier(m, 1840, 838, GROUND, doors=(GROUND,), **o)
+    for x, y, n, s in ((344, 249, 26, 1), (446, 861, 26, -1), (1580, 383, 22, 1), (1580, 627, 22, 1), (330, 361, 22, -1)): knee(p, x, y, n, s)
+    # the door through the well jamb, level with the hall on one side and the bridge on the other
+    portal(m, 956, 664, 34)
+    # inspection bridges. Each stops at an end post with a lamp on it
+    for pts, x, n, s in (([(1030, 400), (1152, 400)], 990, 0, 1), ([(990, 664), (1152, 664)], 990, 40, 1), ([(1384, 588), (1526, 588)], 1526, 0, -1), ([(1410, 352), (1498, 352)], 1526, 0, -1)): walk(m, pts, 14, every=40); (knee(p, x, pts[0][1]+14, n, s, 8) if n else None)
+    for x, y, s in ((1152, 400, 1), (1152, 664, 1), (1384, 588, -1), (1410, 352, -1), (1030, 400, -1), (1498, 352, 1)): overlook(m, x, y, s, 14)
+    # The two upper bridges hang from the crane rail, clear of the jambs, so there is a way up behind each of them
+    for x, y in ((1036, 400), (1142, 400), (1416, 352), (1488, 352)): p.rect(x, 268, 4, y-266, SCORED).rect(x, 268, 1, y-266, SHEET)
+    for x, y0, y1, s in ((990, 414, 470, 1), (1526, 366, 576, -1)): [ledge(p, x, y, s) for y in range(y0, y1, 28)]
+    ladder(m.D, 1008, 390, 482); ladder(m.D, 1508, 342, 588); ladder(m.D, 698, 546, 664); ladder(m.D, 66, 680, 806); ladder(m.D, 1108, 582, 664)
+    # the shutter's tray: cast, buffered, clear over the bridge
+    p.poly([(990, 592), (1100, 592), (1100, 600), (1062, 606), (1012, 622), (990, 622)], CAST).rect(990, 592, 110, 2, 'reinforced-concrete@concrete-worn').rect(1042, 584, 5, 8, SCORED).rect(1092, 584, 5, 8, SCORED); [p.rect(x, 589, 8, 3, 'rubber') for x in (1050, 1062, 1074)]; m.D.rect(1046, 595, 40, 4, HAZ)
+    # ways down
+    for x0, x1, y, t, to, x, s in ((14, 40, 90, 13, 206, 0, 1), (14, 40, 438, 11, 640, 0, 1), (14, 40, 806, 11, GROUND, 0, 1), (298, 324, 560, 11, 740, 330, -1),
+            (914, 940, 92, 13, 206, 910, 1), (914, 940, 206, 13, 300, 910, 1), (914, 940, 300, 11, 446, 910, 1), (914, 940, 446, 15, 664, 910, 1), (914, 940, 872, 11, GROUND, 910, 1), (800, 826, 872, 11, GROUND, 832, -1), (464, 490, 850, 11, GROUND, 460, 1),
+            (2018, 2044, 52, 13, 262, 2048, -1), (1584, 1610, 236, 11, 372, 1580, 1), (2018, 2044, 330, 11, 540, 2048, -1), (1584, 1610, 494, 11, 616, 1580, 1), (2018, 2044, 650, 11, 770, 2048, -1), (2018, 2044, 838, 11, GROUND, 2048, -1),
+            (1422, 1448, 797, 36, GROUND, 1452, -1)):
+        way_down(m, x0, x1, y, t, to, steps=rungs(y+t, to), side=x)
+    for x0, x1, y, t, to in ((112, 138, 236, 13, 398), (700, 726, 206, 13, 300), (800, 826, 770, 11, 872)): way_down(m, x0, x1, y, t, to)
+    way_down(m, 1616, 1642, 730, 11, 872, hang=True); way_down(m, 646, 672, 664, 13, 744, hang=True)
+    for y in (273, 419): ledge(p, 956, y, -1)              # past the doors at 896 the holds change sides
+    p.rect(944, 188, 12, 18, CAST).rect(944, 188, 12, 2, CHEQUER); mast(m, 944, 461, 636, -1, 138); ledge(p, 1452, 834, -1)
+    mast(m, 144, 249, 370, -1); mast(m, 732, 219, 272, -1, 18); mast(m, 686, 567, 646, 1, 18); mast(m, 84, 701, 780, -1, 18); p.rect(1096, 600, 3, 34, 'aluminium-panel@aluminium-sheet'); ledge(p, 1099, 630, 1); mast(m, 832, 781, 838, -1, 18); mast(m, 1140, 678, 772, -1); mast(m, 1392, 602, 770, 1)
+    ledge(p, 990, 556, 1); p.rect(1028, 520, 14, 4, CHEQUER).rect(1024, 518, 6, 6, SCORED)
     # travelling bridge and hoist
     p.rect(1004, 244, 508, 26, 'bloom-steel').rect(1004, 244, 508, 3, SHEET).rect(1004, 266, 508, 4, INK).rect(1004, 253, 508, 2, 'zinc-sheet'); [p.rect(x, 249, 3, 15, INK) for x in range(1030, 1500, 34)]; [p.rect(x, 240, 26, 34, SCORED).rect(x, 240, 26, 2, LIP) for x in (1004, 1486)]
     p.rect(1222, 234, 76, 46, 'zinc-sheet').rect(1222, 234, 76, 3, SHEET).rect(1222, 276, 76, 4, INK).rect(1230, 244, 24, 22, SCORED).rect(1266, 244, 24, 22, SCORED).rect(1244, 280, 32, 14, SCORED).rect(1244, 280, 32, 1, LIP)
     cylinder(p, 1250, 352, 20, 60, CHROME, bands=(.3, .6)); p.rect(1242, 346, 36, 9, 'zinc-sheet').rect(1242, 346, 36, 2, SHEET)
     # lamp housing in the west jamb, and the shutter that hangs before it
     p.rect(990, 482, 34, 36, 'bloom-steel').rect(990, 482, 34, 2, SHEET).rect(990, 516, 34, 2, INK).rect(1024, 486, 4, 5, SCORED).rect(1024, 509, 4, 5, SCORED)
-    p.rect(1064, 411, 5, 58, SIGNAL).rect(1064, 411, 1, 58, 'copper').rect(1058, 411, 17, 4, SCORED).rect(1059, 465, 15, 5, SCORED).rect(1062, 470, 9, 62, 'zinc-sheet').rect(1062, 470, 2, 62, SHEET).rect(1062, 496, 9, 7, HAZ).rect(1060, 528, 13, 4, SCORED)
+    p.rect(1064, 414, 5, 55, SIGNAL).rect(1064, 414, 1, 55, 'copper').rect(1058, 414, 17, 4, SCORED).rect(1060, 466, 13, 4, 'aluminium-panel@aluminium-sheet').rect(1060, 470, 13, 50, 'aluminium-panel@aluminium-sheet').rect(1060, 470, 2, 50, FROST).rect(1060, 492, 13, 9, HAZ).rect(1057, 517, 19, 4, 'aluminium-panel@aluminium-sheet').rect(1057, 520, 19, 1, 'rubber')
     return m
 
 
@@ -145,9 +176,9 @@ def well(m):
     # plinth on its isolators
     p.rect(1120, 756, 278, 41, 'bloom-steel').rect(1120, 756, 278, 3, SHEET).rect(1120, 793, 278, 4, INK).rect(1150, 738, 218, 10, 'zinc-sheet').rect(1150, 738, 218, 2, SHEET).rect(1190, 726, 138, 12, SCORED).rect(1190, 726, 138, 2, LIP); [p.rect(x, 748, 16, 8, SCORED) for x in range(1158, 1350, 36)]
     for x in range(1130, 1390, 37): cylinder(p, x, 790, 22, 26, BRASS if x % 2 else CHROME, bands=(.4,))
-    [pilot(d, x, 731, AMBER) for x in (1204, 1259, 1312)]; p.rect(1096, 784, 326, 13, ALLOY).rect(1096, 784, 326, 2, LIP)
-    fill(m, 1006, 797, ('desk', 48, AMBER), ('cab', 20, 42)); fill(m, 1436, 797, ('cab', 22, 40, STEEL, 2, AMBER), ('desk', 46, AMBER)); display(d, 1100, 378, 16, 11, AMBER, 3); d.rect(1107, 391, 2, 9, SCORED); display(d, 1440, 566, 16, 11, AMBER, 5); d.rect(1447, 579, 2, 9, SCORED); fill(m, 1010, 400, ('cab', 18, 30, STEEL, 1, AMBER)); fill(m, 1012, 612, ('stores', 34, 1)); fill(m, 1476, 352, ('cab', 18, 30))
-    for x, y in ((1040, 412), (1104, 624), (1440, 600), (1462, 364)): bulkhead(d, x, y, AMBER)
+    [pilot(d, x, 731, AMBER) for x in (1204, 1259, 1312)]; p.rect(1096, 784, 320, 13, ALLOY).rect(1096, 784, 320, 2, LIP)
+    fill(m, 1016, 797, ('desk', 48, AMBER), ('cab', 20, 42)); display(d, 1100, 378, 16, 11, AMBER, 3); d.rect(1107, 391, 2, 9, SCORED); display(d, 1440, 566, 16, 11, AMBER, 5); d.rect(1447, 579, 2, 9, SCORED); fill(m, 1040, 400, ('cab', 18, 30, STEEL, 1, AMBER)); fill(m, 1470, 352, ('cab', 18, 30))
+    for x, y in ((1090, 416), (1104, 680), (1440, 604), (1462, 368)): bulkhead(d, x, y, AMBER)
     d.rect(1190, 178, 138, 3, SCORED); tubelight(d, 1238, 172, 44); d.rect(1020, 494, 5, 12, WHITE); fan(d, 1100, 208, 22); fan(d, 1416, 208, 22); return m
 
 
@@ -159,9 +190,6 @@ def ceramics(m):
     r = rng(2); [b.rect(int(r.integers(96, 610)), int(r.integers(60, 220)), int(r.integers(8, 30)), 1, 'reinforced-concrete@concrete-worn') for _ in range(50)]
     cleanroom(m, 104, 128, 146, 102, 18); fill(m, 120, 225, ('cab', 20, 44, WHITEWARE), ('bench', 40)); stepper(d, 190, 225, 48, 48)
     cleanroom(m, 262, 76, 196, 154, 26, tubes=(296, 382), t=9); b.rect(276, 100, 168, 100, 'dark-glass@glass-float'); arm(d, 306, 216, [(296, 160), (336, 138), (346, 164)], WHITEWARE, CHROME, 14); arm(d, 414, 216, [(424, 160), (384, 138), (374, 164)], WHITEWARE, CHROME, 14); cylinder(d, 332, 216, 56, 24, CHROME, bands=(.3, .7)); d.rect(338, 189, 44, 3, SHEET).rect(346, 187, 28, 2, 'dark-glass@glass-lit-cool').rect(358, 178, 4, 9, WHITE)
-    p.rect(330, 53, 14, 183, 0); p.rect(446, 53, 14, 183, 0)                 # the shaft posts stop at the hull and start again under it
-    for x in (330, 446): p.rect(x, 53, 14, 20, SCORED).rect(x, 53, 14, 1, LIP)
-    p.rect(330, 226, 14, 10, SCORED).rect(446, 226, 14, 10, SCORED)
     cleanroom(m, 474, 60, 142, 76, 16, t=6); fill(m, 492, 131, ('scopes', 50), ('cab', 18, 40, WHITEWARE), ('slab', 16, 38, BONE)); cleanroom(m, 474, 148, 142, 84, 16, t=6); fill(m, 490, 227, ('lockers', 50, 40, BONE), ('slide', 34, 44))
     room(m, 'works', 4, 82, 118, 206, c=10, tubes=(22,)); fill(m, 10, 206, ('stores', 54, 2)); room(m, 'works', 150, 320, 0, 42, c=0, tubes=(170, 250)); fill(m, 160, 42, ('rack', 48, 34), ('stores', 60, 1)); room(m, 'lab', 470, 620, 0, 42, c=0); fill(m, 480, 42, ('bench', 60), ('desk', 46))
     # white rooms on to the well
@@ -179,15 +207,32 @@ def west(m):
     return m
 
 
+def hall(m):
+    """the assembly hall: two storeys of height, a runway under its roof, the next mast on its stand and a sail frame going across"""
+    b, d, p = m.B, m.D, m.P; panels(b, 700, 461, 256, 203, PLATES[1], INK, 52, 50); b.rect(700, 461, 256, 9, INK).rect(700, 652, 256, 12, SCORED); [b.rect(x, 470, 7, 182, SCORED) for x in (760, 826)]; b.poly([(704, 470), (720, 470), (704, 486)], SCORED)
+    # a tall window on to the shaft and the well jamb behind it, so the two spaces read as one line
+    b.rect(912, 470, 44, 194, BLACKOUT); [b.rect(912, y, 44, 1, SCORED) for y in range(490, 660, 34)]
+    p.rect(716, 474, 176, 7, YEL).rect(716, 474, 176, 1, LIP).rect(716, 479, 176, 2, 'bronze'); [p.rect(x, 461, 8, 13, SCORED) for x in (728, 800, 876)]
+    p.rect(816, 481, 26, 8, SCORED).rect(822, 489, 2, 22, SHEET).rect(834, 489, 2, 22, SHEET)
+    # the sail frame on the hoist: open ribs, one panel of foil on
+    f = [(804, 511), (854, 511), (864, 556), (848, 594), (806, 584)]; p.line(f+[f[0]], 'zinc-sheet', 3); c = np.mean(f, 0); [p.line([tuple(c), q], 'zinc-sheet', 2) for q in f]; p.poly([f[0], f[1], tuple(c)], FOIL); p.rect(c[0]-3, c[1]-3, 7, 7, GOLDFOIL)
+    # the mast on its stand, half its bays laced
+    d.rect(712, 648, 104, 5, SCORED).rect(712, 648, 104, 1, SHEET); [d.rect(x, 653, 6, 11, 'bloom-steel') for x in (720, 762, 802)]
+    for y in (620, 634): d.rect(716, y, 98, 3, 'zinc-sheet').rect(716, y, 98, 1, SHEET)
+    [d.line([(716+i*14, 634), (730+i*14, 622)], 'aluminium-panel@aluminium-sheet', 2) for i in range(4)]; [d.rect(x, 618, 3, 30, SCORED) for x in (716, 758, 800)]; ball(d, 822, 632, 12, 14, CHROME); d.rect(812, 630, 22, 4, GOLDFOIL)
+    welder(d, 742, 618) if False else None; arm(d, 836, 664, [(828, 626), (806, 600), (786, 612)], BRASS, STEEL, 10); d.rect(784, 616, 3, 3, WHITE).rect(781, 619, 8, 1, AMBER)
+    [tubelight(d, x, 482, 44, WHITE) for x in (736, 852)]; pendant(d, 772, 481, 74, AMBER); fill(m, 846, 664, ('cab', 16, 42, STEEL, 2)); return m
+
+
 def fabrication(m):
     b, d, p = m.B, m.D, m.P; infill(m, 460, 217, 500, 633, 75)
     room(m, 'works', 470, 600, 254, 322, ('lockers', 38), ('stores', 50, 2), c=10, tubes=(490, 550)); room(m, 'lab', 650, 770, 226, 300, ('bench', 48), ('slide', 32, 44), c=12); room(m, 'lab', 800, 946, 226, 300, c=12); fill(m, 812, 300, ('sink', 30)); vac(d, 850, 300, 84, 26)
-    room(m, 'works', 466, 610, 338, 412, c=12, tubes=(484, 550)); lathe(d, 478, 412, 76); fill(m, 566, 412, ('cab', 22, 40, BRASS, 2, AMBER)); room(m, 'lab', 690, 948, 326, 446, c=18, tubes=(716, 790, 870)); stepper(d, 706, 446, 92, 72); stepper(d, 806, 446, 70, 62); fill(m, 886, 446, ('rack', 34, 58))
-    room(m, 'works', 466, 596, 430, 520, c=12, tubes=(486, 548), wall='industrial-brick@brick-firebox'); kiln(d, 476, 520, 52, 58); kiln(d, 536, 520, 48, 50); room(m, 'works', 650, 832, 464, 556, c=14, tubes=(676, 780)); welder(d, 684, 556); fill(m, 760, 556, ('stores', 54, 2)); room(m, 'works', 862, 948, 474, 556, c=12, tubes=(884,)); press(d, 876, 556, 48, 58)
-    room(m, 'works', 466, 560, 540, 622, c=12, tubes=(490,)); mill(d, 474, 622, 70, 54); room(m, 'works', 600, 712, 574, 664, c=12, tubes=(620,)); lathe(d, 616, 664, 80); room(m, 'works', 744, 948, 574, 664, c=14, tubes=(764, 836, 900)); mill(d, 756, 664, 62, 54); mill(d, 826, 664, 84, 60); fill(m, 918, 664, ('bottles', 20))
-    room(m, 'works', 466, 640, 646, 730, c=12, tubes=(486, 560)); fill(m, 474, 730, ('valves', 54, 46), ('pump', 46), ('xfmr', 40)); room(m, 'works', 690, 948, 684, 770, c=14, tubes=(712, 790, 870)); fill(m, 700, 770, ('rack', 48, 50), ('desk', 72, AMBER), ('cab', 22, 42), ('stores', 60, 2))
+    room(m, 'works', 466, 610, 338, 412, c=12, tubes=(484, 550)); mill(d, 474, 412, 62, 54); mill(d, 544, 412, 56, 50); room(m, 'lab', 690, 948, 326, 446, c=18, tubes=(716, 790, 870)); stepper(d, 706, 446, 92, 72); stepper(d, 806, 446, 70, 62)
+    room(m, 'works', 466, 596, 430, 520, c=12, tubes=(486, 548), wall='industrial-brick@brick-firebox'); kiln(d, 476, 520, 52, 58); kiln(d, 536, 520, 48, 50); hall(m)
+    room(m, 'works', 466, 560, 540, 622, c=12, tubes=(490,)); mill(d, 474, 622, 70, 54); room(m, 'works', 574, 684, 574, 664, c=12, tubes=(600,)); lathe(d, 574, 664, 62)
+    room(m, 'works', 466, 640, 646, 730, c=12, tubes=(486, 560)); fill(m, 474, 730, ('valves', 54, 46), ('pump', 46), ('xfmr', 40)); room(m, 'works', 690, 948, 684, 770, c=14, tubes=(712, 790, 870)); fill(m, 700, 770, ('rack', 48, 50), ('desk', 40, AMBER))
     room(m, 'works', 466, 660, 754, 850, c=12, tubes=(490, 600)); fill(m, 474, 850, ('drum', 26, 40, COPPER), ('drum', 26, 48, CHROME), ('drum', 26, 40, STEEL), ('stores', 70, 3)); room(m, 'works', 690, 948, 788, 872, c=12, tubes=(716, 890), wall='steel-plate@steel-splice'); fill(m, 700, 872, ('xfmr', 44), ('xfmr', 44), ('valves', 64, 44), ('stores', 52, 2))
-    [bulkhead(d, x, y) for x, y in ((640, 533), (590, 634), (664, 744))]; return m
+    [bulkhead(d, x, y) for x, y in ((640, 533), (590, 634), (664, 744), (930, 240), (930, 470), (930, 560))]; return m
 
 
 def optics(m):
@@ -204,10 +249,10 @@ def optics(m):
 
 def east(m):
     b, d, p = m.B, m.D, m.P; infill(m, 1580, 262, 468, 742, 76)
-    room(m, 'works', 1586, 1640, 290, 372, c=10, tubes=(1602,)); fill(m, 1592, 372, ('slab', 20, 42)); room(m, 'lab', 1650, 1794, 262, 372, c=16, tubes=(1676, 1740)); vac(d, 1662, 372, 96, 34); fill(m, 1766, 372, ('cab', 18, 46, WHITEWARE)); room(m, 'lab', 1822, 1900, 292, 372, c=12, tubes=(1842,)); fill(m, 1830, 372, ('slide', 34, 46), ('cab', 16, 40, WHITEWARE)); room(m, 'works', 1950, 2044, 274, 330, c=0, tubes=(1980,)); fill(m, 1956, 330, ('stores', 70, 2))
-    room(m, 'lab', 1590, 1862, 394, 494, c=18, tubes=(1616, 1690, 1764)); vac(d, 1604, 494, 100, 40); chamber(d, 1744, 494, 25); vac(d, 1786, 494, 62, 26, 2); tube(d, [(1936, 346), (1936, 420), (1990, 474), (1990, 540)], 26, CHROME, 30, collar=60); tube(d, [(1974, 346), (1974, 400), (2024, 452), (2024, 540)], 20, CHROME, 30, collar=60)
+    room(m, 'works', 1586, 1640, 290, 372, c=10, tubes=(1602,)); fill(m, 1614, 372, ('slab', 20, 42)); room(m, 'lab', 1650, 1794, 262, 372, c=16, tubes=(1676, 1740)); vac(d, 1662, 372, 96, 34); fill(m, 1766, 372, ('cab', 18, 46, WHITEWARE)); room(m, 'lab', 1822, 1900, 292, 372, c=12, tubes=(1842,)); fill(m, 1830, 372, ('slide', 34, 46), ('cab', 16, 40, WHITEWARE)); room(m, 'works', 1950, 2044, 274, 330, c=0, tubes=(1980,)); fill(m, 1956, 330, ('stores', 70, 2))
+    room(m, 'lab', 1590, 1862, 394, 494, c=18, tubes=(1616, 1690, 1764)); vac(d, 1616, 494, 90, 40); chamber(d, 1744, 494, 25); vac(d, 1786, 494, 62, 26, 2); tube(d, [(1936, 346), (1936, 420), (1990, 474), (1990, 540)], 26, CHROME, 30, collar=60); tube(d, [(1974, 346), (1974, 400), (2024, 452), (2024, 540)], 20, CHROME, 30, collar=60)
     room(m, 'lab', 1590, 1700, 512, 616, c=16, tubes=(1614,)); dewar(d, 1602, 616, 38, 72); dewar(d, 1646, 616, 38, 72, AMBER); room(m, 'lab', 1716, 1862, 522, 616, c=14, tubes=(1734, 1800)); column(d, 1728, 616, 62); fill(m, 1792, 616, ('scopes', 50)); room(m, 'works', 1936, 2044, 560, 650, c=12, tubes=(1960,)); fill(m, 1944, 650, ('rack', 48, 52), ('slab', 20, 40))
-    room(m, 'works', 1590, 1710, 640, 730, c=12, tubes=(1614, 1670)); fill(m, 1600, 730, ('rack', 64, 54), ('slab', 22, 42)); room(m, 'works', 1826, 2044, 672, 770, c=16, tubes=(1850, 1920, 1990)); fill(m, 1838, 770, ('xfmr', 44), ('xfmr', 44), ('rack', 64, 54)); room(m, 'works', 1738, 1792, 640, 730, c=10, tubes=(1752,)); fill(m, 1744, 730, ('bottles', 36))
+    room(m, 'works', 1590, 1710, 640, 730, c=12, tubes=(1614, 1670)); fill(m, 1654, 730, ('rack', 48, 54)); room(m, 'works', 1826, 2044, 672, 770, c=16, tubes=(1850, 1920, 1990)); fill(m, 1838, 770, ('xfmr', 44), ('xfmr', 44), ('rack', 64, 54)); room(m, 'works', 1738, 1792, 640, 730, c=10, tubes=(1752,)); fill(m, 1744, 730, ('bottles', 36))
     room(m, 'works', 1590, 1780, 754, 872, c=16, tubes=(1614, 1690, 1740)); press(d, 1606, 872, 50, 70); fill(m, 1666, 872, ('lockers', 38), ('stores', 60, 3))
     tube(d, [(2060, 806), (1900, 806), (1870, 826), (1800, 826), (1773, 806), (1773, 748)], 26, CHROME, 26, collar=70); return m
 
@@ -215,10 +260,10 @@ def east(m):
 def vaults(m):
     b, d, p = m.B, m.D, m.P; infill(m, 0, 861, W, 143, 77)
     tube(d, [(-10, 878), (54, 878), (84, 910), (84, 1010)], 28, CHROME, 30, collar=60); room(m, 'works', 120, 322, 884, GROUND, c=16, tubes=(150, 220, 280)); fill(m, 132, GROUND, ('rack', 32, 60)); vac(d, 172, GROUND, 96, 34, ramp=BRASS); fill(m, 282, GROUND, ('slab', 24, 48)); room(m, 'works', 350, 440, 890, GROUND, c=14, tubes=(376,)); fill(m, 356, GROUND, ('xfmr', 40), ('stores', 30, 3))
-    room(m, 'works', 470, 550, 890, GROUND, c=14, tubes=(494,)); fill(m, 478, GROUND, ('drum', 28, 56, CHROME), ('cab', 24, 48, BRASS)); infill(m, 580, 883, 250, 121, 78); blastdoor(m, 640, GROUND, 116, 98); fill(m, 786, GROUND, ('cab', 24, 48, STEEL, 2, AMBER)); tubelight(d, 680, 886, 40)
+    room(m, 'works', 470, 550, 890, GROUND, c=14, tubes=(494,)); fill(m, 478, GROUND, ('drum', 28, 56, CHROME), ('cab', 24, 48, BRASS)); infill(m, 580, 883, 250, 121, 78); blastdoor(m, 640, GROUND, 116, 98); tubelight(d, 680, 886, 40)
     # the reference collection: instruments no longer in use, kept lit
-    bezel(b, 852, 884, 374, 120, 22, 12, STONE, BLACKOUT); shelves(m, 872, 994, 98, 2, 46, 5); shelves(m, 990, 994, 98, 2, 46, 9); shelves(m, 1108, 994, 98, 2, 46, 14); [tubelight(d, x, 884, 50) for x in (890, 1014, 1138)]
-    b.rect(1254, 883, 284, 121, PLATES[1]); [rack(d, x, GROUND, 4, 78, x) for x in (1264, 1336, 1408)]; fill(m, 1482, GROUND, ('xfmr', 44)); [tubelight(d, x, 884, 26, AMBER) for x in (1284, 1356, 1428)]; cables(d, [(1270, 912), (1530, 912)], 5)
+    bezel(b, 910, 884, 316, 120, 22, 12, STONE, BLACKOUT); shelves(m, 950, 994, 122, 2, 46, 5); shelves(m, 1086, 994, 122, 2, 46, 9); [tubelight(d, x, 884, 50) for x in (980, 1120)]
+    b.rect(1254, 883, 284, 121, PLATES[1]); [rack(d, x, GROUND, 4, 78, x) for x in (1256, 1328)]; fill(m, 1482, GROUND, ('xfmr', 44)); [tubelight(d, x, 884, 26, AMBER) for x in (1284, 1356, 1428)]; cables(d, [(1270, 912), (1530, 912)], 5)
     room(m, 'works', 1590, 1700, 890, GROUND, c=14, tubes=(1616, 1664)); fill(m, 1598, GROUND, ('rack', 48, 66), ('cab', 28, 60)); room(m, 'works', 1716, 1830, 890, GROUND, c=14, tubes=(1750,)); fill(m, 1724, GROUND, ('slab', 26, 50), ('stores', 60, 3)); tube(d, [(2060, 880), (1920, 880), (1890, 910), (1890, 1010)], 30, CHROME, 30, collar=60); room(m, 'works', 1926, 2044, 906, GROUND, c=14, tubes=(1960,)); fill(m, 1934, GROUND, ('drum', 30, 60, COPPER), ('stores', 60, 3)); return m
 
 
@@ -226,13 +271,14 @@ def draw():
     m = Map('instrumentwells', 'R&D Department · Instrument Wells', W, H, version=2); m.fog, m.par, m.view = .30, .10, [780, 130, 960, 540]
     m.about = 'Blast the orange rod at 1066,440 with radius 5: the shutter drops and the well lamp crosses the prototype.'
     m.lighting = LIT | dict(ambient=.40, haze=.3, shafts=1.)
-    hull(m); structure(m); ceramics(m); west(m); fabrication(m); optics(m); east(m); vaults(m); well(m); settle(m)
+    hull(m); structure(m); ceramics(m); west(m); fabrication(m); optics(m); east(m); vaults(m); well(m); settle(reopen(m))
     m.keep_walls = [[1036, 404, 200, 200]]          # the wall the beam falls on, behind the shutter
     m.lights = [light('spot', 1030, 500, 0, spread=30, reach=700, falloff=.1, soft=.02, strength=4.0, colour='eaf4ff', name='Well lamp behind shutter'),
                 light('spot', 1420, 272, 121, spread=44, reach=470, falloff=.45, soft=.25, strength=1.9, colour='ffdcae', name='Bridge work light', mounted=True),
                 light('projector', 1660, 186, 0, spread=5, reach=390, falloff=.1, soft=.02, strength=3.2, colour='ff2a1c', shadows=False, name='Alignment beam'),
                 light('spot', 360, 90, 90, spread=110, reach=150, strength=1.2, soft=.5, colour='ffffff', name='Cleanroom fill'),
-                light('spot', 723, 536, 270, spread=200, reach=110, strength=1.4, soft=.4, colour='ffb45a', name='Welding flare'),
+                light('spot', 786, 618, 270, spread=200, reach=120, strength=1.5, soft=.4, colour='ffb45a', name='Welding flare'),
+                light('spot', 758, 490, 72, spread=70, reach=230, strength=1.5, soft=.3, falloff=.4, colour='fff0d8', name='Hall work light', mounted=True),
                 light('spot', 1039, 890, 90, spread=140, reach=150, strength=1.0, soft=.4, colour='f0f4ff', name='Collection light')]
     return m
 
