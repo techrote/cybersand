@@ -606,10 +606,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if strength: _give_way()
 	if not structures.doc.is_empty(): structures.completed()
 	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
-	if _walls != null:
-		_walls.turn(completed_intervals)
-		if _walls.last_fall.get("turn",-1) == completed_intervals and structures.last_event.get("turn",-1) != completed_intervals:
-			structures.last_event = _walls.last_fall
+	if _walls != null: _walls.turn(completed_intervals)
 	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
 	turn_finished.emit()
 
@@ -678,7 +675,7 @@ func _give_way() -> void:
 		now[int(shard.id)] = speed
 		if not _speeds.has(int(shard.id)): continue
 		var lost: Vector2 = _speeds[int(shard.id)]+Vector2(0,2.6)-speed
-		var authored: bool = not structures.doc.is_empty()
+		var authored: bool = structures.authored
 		if lost.length() < (0.01 if authored else BLOW): continue
 		var box: Rect2 = Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))*Rect2(0,0,float(shard.width),float(shard.height))
 		if authored:

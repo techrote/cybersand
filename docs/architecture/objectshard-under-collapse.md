@@ -2,7 +2,7 @@
 title: ObjectShard under collapse
 status: Current
 document-kind: contract
-scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
+scope: Shared Structures in the Workbench, authored support, ordinary collapse, foreground release and theatre
 canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
 last-reviewed: 2026-12-29
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
@@ -14,6 +14,69 @@ What loose pieces of real material do when there are many of them, they land in
 liquid, and they have to become part of the World again. Ownership is unchanged:
 one native World owns cells, one Rapier space owns motion, and every cell has
 one owner at a time.
+
+## Who owns a foreground support?
+
+The [Lab](../operations/breakable-worlds.md) edits the optional version 1
+`structures` value in a start. Apply validates a detached copy while paused,
+after collecting any outstanding turn. The GDExtension takes numeric values
+and material witnesses into `StructuralPlan`. Godot retains the foreground
+to bond association, the staged history, the saved start and the view.
+There are at most 512 region rules, 512 material rules, 256 joins and 128
+non-overlapping rectangular foreground assemblies. A physical rectangle
+has at most 4,096 cells. These are construction limits. Runtime scheduling
+and body slots remain session controls.
+
+* The coordinator bakes exact fixed and isolated membership in two bytes
+  per authored Play cell. A fixed mark roots existing coherent material.
+  It confers no damage resistance. A join requires a real fixed A and a
+  coherent B with the saved endpoint materials. Loss at either location
+  retires the join even across a same-turn refill. Withdraw B as a root
+  only after its last active tie and its own fixed mark are both absent.
+  A moved joint gets a fresh key. The native attachment retains up to
+  4,096 retired keys, then refuses changes. Restore reconstructs the start.
+* Discovery checks zero-transfer perimeters cell by cell. The strain
+  calculation remains an 8 × 8 block approximation. The load path follows a
+  dominant carrier for at most 4,096 hops. It cannot give all reactions of
+  a multiply supported beam. Redistribution and the three-point impact
+  estimate are distinct from the Theatre's Pancake script. Explicit impact
+  settings permit an ordinary sever of up to 8 × 8 cells at each probe.
+* Foreground pixels use the piece material shader without a Play mask or
+  collision body. The Vulkan cue intersects the covered pilot shape
+  (up to 64 submitted parts) with clear Play texels. The conservative mask
+  suppresses the cue in occupied fluid too. A local fade is optional.
+* On release, retire the owned bonds before changing the picture. Visual
+  fallout follows a 90-turn presentation track. Rear-layer wear is reported
+  separately. Neither writes an impulse. Physical entry waits in front at
+  reduced opacity until Play, moving masks and actor shapes clear. The
+  coordinator reserves a material shard directly. The ordinary synchronized
+  body handoff replaces the front picture with a generation-checked owner.
+  A failed handoff after commitment holds the session. There is no retry
+  that can emit a second piece. Restoring starts a fresh World.
+
+The implementation spans `object_shard_structure.hpp`,
+`object_shard_coordinator.cpp`, `object_shard_structure.inc`,
+`workbench_structures_runtime.gd` and `workbench_foreground.gd`.
+The admission, strain and coordinator tests exercise native ownership.
+`test_workbench_structures_lab.gd` and `test_workbench_glasshouse.gd`
+exercise the shared entry point.
+
+## Which changes require fresh strain input?
+
+The mutation journal flags a block on material change, including merged
+worker writes. Thermal and timer changes alone cannot change that input.
+The terrain row comparison still catches topology changes. For moving
+occupancy, `World::masked_blocks` counts the actual covered cells in each
+8 × 8 block. The coordinator compares the union of the previous and next
+sets once per block, including vacated blocks and small pieces between
+grid lines. Equal counts leave the moving weight unchanged. No global
+distance limit, delayed split, change in settling cadence or early exit
+from a live strain solve follows from that comparison.
+
+The ledger's `strain_block_visits` counts block reads and
+`strain_graph_builds` counts connectivity rebuilds. Neither measures a
+fracture. The topology and strength passes can still reach an entire real
+span. Editing root membership can explicitly reseed the census on Apply.
 
 ## When can I stop a support walk or reuse a release witness?
 

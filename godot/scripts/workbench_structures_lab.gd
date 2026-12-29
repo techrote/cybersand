@@ -810,4 +810,8 @@ func _sample() -> void:
 	_event.text = "No recorded failure." if event.is_empty() else "%s · %s (%s, %s) · turn %s" % [
 		label,_short(str(event.get("id",""))),event.get("x","?"),event.get("y","?"),event.get("turn","?")]
 	if kind == "impact" and event.has("speed"): _event.text += " · %.1f cells/s" % event.speed
+	# A delayed sheet in a rear layer must not obscure the last mechanical cause.
+	if ctl._walls != null and not ctl._walls.last_fall.is_empty():
+		var fall: Dictionary = ctl._walls.last_fall
+		_event.text += "\nCosmetic fallout · %s (%d, %d) · turn %d" % [fall.id,fall.x,fall.y,fall.turn]
 	_due = Time.get_ticks_msec()+300

@@ -6,6 +6,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/workbench_structures_document.gd")
 var ctl: Node
 var doc := {}
+var authored := false
 var last_event := {}
 var _native_event := {}
 var _attached := {}
@@ -46,6 +47,7 @@ func apply(next: Dictionary) -> Dictionary:
 		if not world.object_shard_set_structure(next):
 			return {"accepted":false,"reason":"Native support update refused. Check bounds and the current turn."}
 	doc = next.duplicate(true)
+	authored = doc != Document.fresh()
 	ctl.bench.foreground.install(doc.foreground)
 	_attached.clear()
 	_joined.clear()
