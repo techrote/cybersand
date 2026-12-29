@@ -1628,6 +1628,7 @@ void rest_equals_the_full_solve() {
         auto setup = config(4, 2);
         kind.tune(setup);
         World resting(setup), full(setup);
+        resting.set_wave_task_timings(true);
         require(full.set_wave_full_solve(true), "no full solve to compare with");
         std::uint64_t left_out = 0;
         const auto both = [&](auto&& act) { act(resting); act(full); };
@@ -1668,10 +1669,20 @@ void rest_equals_the_full_solve() {
                 (void)w.tick();
             });
             left_out += full.wave_flow_diagnostics().last_solved_chunks - resting.wave_flow_diagnostics().last_solved_chunks;
+            require(resting.transient_contact_count(1) == full.transient_contact_count(1) &&
+                    resting.transient_contact_impulse_x(1) == full.transient_contact_impulse_x(1) &&
+                    resting.transient_contact_impulse_y(1) == full.transient_contact_impulse_y(1),
+                std::string("body response differs from full solve: ") + kind.name + ", tick " + std::to_string(tick));
             require(resting.physical_state_hash() == full.physical_state_hash() &&
                     (tick % 10 != 9 || (resting.content_hash() == full.content_hash() && resting.state_hash() == full.state_hash())),
                 std::string("rest differs from the full solve: ") + kind.name + ", tick " + std::to_string(tick));
         }
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+        const auto& timing = resting.wave_flow_diagnostics();
+        require(timing.columns_reused > 0 && timing.column_job_sum_ns >= timing.column_job_max_ns &&
+                full.wave_flow_diagnostics().column_job_sum_ns == 0,
+                std::string("missing settled columns or invalid task accounting: ") + kind.name);
+#endif
 #if !defined(CYBERSAND_WAVE_VERIFY_REST) // That build solves what rests, to check it.
         require((left_out > 0) == (setup.wave_flow.wake_peak > 0),
             std::string("rest was used where it should not be, or not at all: ") + kind.name);

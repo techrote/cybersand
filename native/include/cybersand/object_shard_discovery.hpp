@@ -71,7 +71,8 @@ public:
         : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), every_solid_(every_solid), labels_(bounds.area(), kNone),
           generations_(bounds.area()), queued_(bounds.area()), queue_(bounds.area()),
           candidates_(bounds.area()), laid_(bounds.area()), lowest_(bounds.height, kNone),
-          foot_(rooted_architecture ? bounds.width : 0U, bounds.height) {
+          foot_(rooted_architecture ? bounds.width : 0U, bounds.height),
+          deck_(rooted_architecture ? bounds.height : 0U) {
         frontier_.reserve(bounds.area()); roots_.reserve(bounds.area());
     }
     // Whether cells of this material hold together as one part.
@@ -84,6 +85,7 @@ public:
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
         std::fill(lowest_.begin(), lowest_.end(), kNone);
         std::fill(foot_.begin(), foot_.end(), bounds_.height);
+        std::fill(deck_.begin(), deck_.end(), Deck{});
         roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); head_ = count_ = cursor_ = 0;
         stage_ = Stage::Idle; walking_ = false; next_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
@@ -327,7 +329,7 @@ public:
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return sizeof(*this) + (labels_.capacity() + generations_.capacity() + queue_.capacity() +
             frontier_.capacity() + roots_.capacity() + lowest_.capacity() + foot_.capacity() + cut_.capacity() + grown_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
-            candidates_.capacity() * sizeof(Candidate) + laid_.capacity();
+            candidates_.capacity() * sizeof(Candidate) + laid_.capacity() + deck_.capacity() * sizeof(Deck);
     }
     static constexpr std::uint32_t kNone = std::numeric_limits<std::uint32_t>::max();
 private:
@@ -365,13 +367,32 @@ private:
     // A loss truncates the proof in O(1) before any walks. An addition only
     // extends an adjacent proof, so missed extensions cost work, never a split.
     // No assumption about the support of a neighbouring column or shared label.
+    // Remember one gap-free horizontal run [left,right) per row. The run
+    // proves support only while its own post still reaches the floor. Cuts
+    // truncate the run at once, and checking the post on use invalidates
+    // every floor above a broken column without walking any of those rows.
+    struct Deck { std::uint16_t left{}, right{}, post{}; };
     void extend_post(std::uint32_t at) noexcept {
-        auto& foot = foot_[at % bounds_.width];
-        if (at / bounds_.width + 1U == foot) --foot;
+        const auto x = static_cast<std::uint16_t>(at % bounds_.width);
+        const auto y = at / bounds_.width;
+        auto& foot = foot_[x];
+        if (y + 1U == foot) --foot;
+        auto& d = deck_[y];
+        if (d.right && y >= foot_[d.post]) {
+            if (x + 1U == d.left) --d.left;
+            if (x == d.right) ++d.right;
+        } else if (y >= foot) d = {x,static_cast<std::uint16_t>(x+1U),x};
     }
     void forget_post(std::uint32_t at) noexcept {
-        auto& foot = foot_[at % bounds_.width];
-        foot = std::max(foot, at / bounds_.width + 1U);
+        const auto x = static_cast<std::uint16_t>(at % bounds_.width);
+        const auto y = at / bounds_.width;
+        auto& foot = foot_[x];
+        foot = std::max(foot, y + 1U);
+        auto& d = deck_[y];
+        if (x < d.left || x >= d.right) return;
+        if (x == d.post) d = {};
+        else if (x < d.post) d.left = static_cast<std::uint16_t>(x+1U);
+        else d.right = x;
     }
     [[nodiscard]] bool on_edge(std::uint32_t at) const noexcept {
         const auto x = at % static_cast<std::uint32_t>(bounds_.width), y = at / static_cast<std::uint32_t>(bounds_.width);
@@ -418,7 +439,10 @@ private:
             c.generation = generation_; c.material = material_at(frontier_.front()); c.canonical = frontier_.front();
             c.min_x = c.max_x = static_cast<std::uint16_t>(c.canonical % bounds_.width);
             c.min_y = c.max_y = static_cast<std::uint16_t>(c.canonical / bounds_.width);
-            for (const auto at : frontier_) { count_in(c, at); labels_[at] = root; generations_[at] = generation_; }
+            for (const auto at : frontier_) {
+                queued_[at] = 0;
+                count_in(c, at); labels_[at] = root; generations_[at] = generation_;
+            }
             list(root, admission_epoch);
         };
         // Cells without a part, new or left over when a loose part lost one.
@@ -439,11 +463,11 @@ private:
             });
             if (cursor_ < frontier_.size()) break;
             walking_ = false; cursor_ = 0; visited_ += frontier_.size(); finalized_ += frontier_.size();
-            for (const auto at : frontier_) queued_[at] = 0;
             if (ground_ == kNone) { name_part(); continue; }
             auto& c = candidates_[ground_];
             for (auto it = frontier_.rbegin(); it != frontier_.rend(); ++it) {
                 const auto at = *it;
+                queued_[at] = 0;
                 extend_post(at);
                 count_in(c, at); labels_[at] = ground_; generations_[at] = c.generation;
             }
@@ -475,7 +499,10 @@ private:
                 const auto at = lowest_[row_];
                 if (at == kNone) { through = true; break; }
                 lowest_[row_] = queue_[at];
-                if (on_edge(at) || row_ >= foot_[at % width]) { edge = true; break; }
+                const auto x = at % width;
+                const auto& d = deck_[row_];
+                if (on_edge(at) || row_ >= foot_[x] ||
+                    (x >= d.left && x < d.right && row_ >= foot_[d.post])) { edge = true; break; }
                 visit_neighbours(at, [&](std::uint32_t next) {
                     if (queued_[next] == kReaches) edge = true;
                     else if (!queued_[next] && grounded(next)) put(next);
@@ -493,7 +520,6 @@ private:
                 continue;
             }
             for (const auto at : frontier_) {
-                queued_[at] = 0;
                 if (auto& from = candidates_[labels_[at]]; from.cells > 1) --from.cells; else invalidate_label(at);
             }
             name_part();
@@ -576,6 +602,7 @@ private:
     std::vector<Candidate> candidates_;
     std::vector<std::uint8_t> laid_;
     std::vector<std::uint32_t> lowest_, cut_, grown_, reached_, foot_;
+    std::vector<Deck> deck_;
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, seed_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};

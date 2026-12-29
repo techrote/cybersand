@@ -34,6 +34,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <mutex>
 #include <stdexcept>
@@ -2323,6 +2324,72 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
             return true;
     }
     return false;
+}
+
+bool World::write_shard_debit(std::int64_t x, std::int64_t y,
+                              std::span<detail::PrecisionStorage> destination) {
+    // The generic writer also handles pressure, inertial state, settled
+    // discovery and in-tick producers. Preserve its full path in those modes.
+    while (!destination.empty()) {
+        auto at = address(x, y);
+        auto* chunk = find_chunk(at.chunk);
+        if (!chunk || tick_in_progress_ || pressure_ || settled_discovery_ || chunk->pressure || chunk->inertial) {
+            for (std::size_t i = 0; i < destination.size(); ++i) {
+                const auto here = x + static_cast<std::int64_t>(i);
+                destination[i].set_finish(stored_finish(here, y));
+                if (!write_cell(here, y, Material::Empty, 0, 0, nullptr, false)) return false;
+            }
+            return true;
+        }
+        const auto count = std::min(destination.size(),
+            static_cast<std::size_t>(config_.chunk_size - at.local_x));
+        // reset_wave_cell also clears the face to the left. For all later
+        // cells of this run that face was cleared by the preceding write.
+        // Each chunk boundary must still wake the external left neighbour.
+        if (chunk->wave) reset_wave_cell(x, y);
+        std::int32_t marked_tile = -1;
+        for (std::size_t i = 0; i < count; ++i, ++at.index, ++at.local_x) {
+            auto& cell = chunk->cells[at.index];
+            const auto before = cell.material_value();
+            if (before == Material::Empty || before == Material::Water || before == Material::Acid) return false;
+            if (chunk->granular_arrivals) (*chunk->granular_arrivals)[at.index] = 0;
+            if (i && chunk->wave) chunk->wave->reset(at.index);
+            record_quantity_transition(before, cell.state_a_value(), 0, Material::Empty, 0, 0, nullptr, {});
+            const auto finish = cell.finish_value();
+            destination[i].set_finish(finish);
+            cell = Chunk::Cell::for_material(Material::Empty);
+            cell.set_epoch(update_epoch_);
+            if (finish) {
+                finish_revision_.bump();
+                std::atomic_ref<std::uint8_t>(chunk->finish_changed).store(1, std::memory_order_relaxed);
+            }
+            --chunk->non_empty_cell_count;
+            chunk->changed_this_tick = true;
+            // Retain every address's mutation witness, including ABA changes.
+            mark_cell_dirty(*chunk, at.local_x, at.local_y);
+            const auto here = x + static_cast<std::int64_t>(i);
+            const auto local = at.local_x % config_.activity_block_size;
+            // Inside a block the only possible neighbours are vertical.
+            // The first write in this block already woke them. Its ends
+            // still require the adjacent blocks and their diagonal corners.
+            if (i == 0 || local == 0 || local + 1 == config_.activity_block_size ||
+                at.local_x + 1 == config_.chunk_size) wake_cell_neighborhood(here, y);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+            else invalidate_botanical_noops(here, y, here, y);
+#endif
+            if (MaterialRules::is_hard_surface(before)) {
+                const auto tile = at.local_x / kHardSurfaceTileSize;
+                if (tile != marked_tile) {
+                    mark_hard_surface_dirty(at);
+                    marked_tile = tile;
+                }
+                ++hard_surface_revision_;
+            }
+        }
+        destination = destination.subspan(count);
+        if (!destination.empty()) x += static_cast<std::int64_t>(count);
+    }
+    return true;
 }
 
 bool World::write_cell(std::int64_t x, std::int64_t y, Material material,

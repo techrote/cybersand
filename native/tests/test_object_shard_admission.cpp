@@ -582,6 +582,50 @@ void an_oversize_part_comes_apart_at_its_thinnest() {
     for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
 }
 
+// Six rooms share one horizontal deck. Each suspended machine depends
+// on its own strut. Remove one strut, then the seven floor supports.
+void several_rooms_release_only_their_unsupported_cells() {
+    constexpr unsigned W=640,H=224;
+    ComponentDiscovery survey({0,0,W,H},{16,65536,131072,512},true);
+    std::vector<Material> image(W*H,Material::Empty);
+    const auto paint=[&](unsigned x,unsigned y,unsigned w,unsigned h,Material m) {
+        for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) {
+            const auto at=j*W+i;
+            image[at]=m;
+            const bool solid=m!=Material::Empty;
+            survey.structure_changed(at,solid);
+            if (!(solid ? survey.graft(at,[&](auto n){return image[n]!=Material::Empty;}) : survey.peel(at)))
+                survey.change(at,solid);
+        }
+    };
+    const auto settle=[&] {
+        const auto before=survey.visited_cells();
+        while (!survey.complete()) (void)survey.advance(37,0,[&](auto at){return image[at];});
+        return survey.visited_cells()-before;
+    };
+    paint(32,48,580,4,Material::SteelPlate);
+    for (unsigned i=0;i<=6;++i) paint(32+96*i,52,4,H-52,Material::Concrete);
+    for (unsigned i=0;i<6;++i) {
+        paint(80+96*i,52,4,12,Material::Concrete);
+        paint(72+96*i,64,20,4,Material::SteelPlate);
+    }
+    (void)settle();
+    paint(80,52,4,1,Material::Empty);
+    const auto local=settle();
+    CHECK(local<=130); // Walk the broken machine, stop on the still-supported deck.
+    const auto& first=survey.candidate(survey.part_of(64*W+72));
+    CHECK(first.reason==AdmissionReason::Ready && first.cells==124);
+    for (unsigned i=1;i<6;++i)
+        CHECK(survey.candidate(survey.part_of(64*W+72+96*i)).reason==AdmissionReason::UnknownBoundary);
+    for (unsigned i=0;i<=6;++i) paint(32+96*i,80,4,1,Material::Empty);
+    const auto failure=settle();
+    const auto& span=survey.candidate(survey.part_of(48*W+32));
+    CHECK(span.reason==AdmissionReason::Ready && span.cells==580*4+7*4*28+5*128);
+    CHECK(survey.part_of(48*W+32)==survey.part_of(64*W+72+96*5));
+    std::printf("Six rooms: breach %llu visits, span %llu visits\n",
+        static_cast<unsigned long long>(local),static_cast<unsigned long long>(failure));
+}
+
 // A deck crosses six chunk boundaries. Taking its far foot proves the value
 // of the other post; taking that post later invalidates the proof immediately.
 void standing_posts_do_not_hide_a_cut() {
@@ -610,7 +654,7 @@ void standing_posts_do_not_hide_a_cut() {
     (void)settle();
     paint(48,64,4,1,Material::Empty);
     const auto visited = settle();
-    CHECK(visited < 1300); // Walk the deck, without descending two 700-cell posts.
+    CHECK(visited < 100); // Stop where the low stub meets the deck and its live post.
     CHECK(survey.candidate(survey.part_of(48*W+48)).reason == AdmissionReason::UnknownBoundary);
     paint(444,64,4,1,Material::Empty);
     (void)settle();
@@ -618,6 +662,25 @@ void standing_posts_do_not_hide_a_cut() {
     CHECK(loose.reason == AdmissionReason::Ready && loose.cells == 400*4+2*4*12);
     CHECK(survey.part_of(48*W+48) == survey.part_of(48*W+447));
     std::printf("Supported deck walk: %llu visits\n",static_cast<unsigned long long>(visited));
+
+    // Restore a post and cut the deck itself. Move that gap over a chunk
+    // boundary in a single mutation batch. The live post only certifies
+    // cells on its own side of the *current* gap.
+    paint(444,64,4,1,Material::Concrete);
+    (void)settle();
+    CHECK(survey.candidate(survey.part_of(48*W+48)).reason==AdmissionReason::UnknownBoundary);
+    paint(255,48,1,4,Material::Empty);
+    (void)settle();
+    for (unsigned gap:{255U,256U}) {
+        if (gap==256U) {
+            paint(255,48,1,4,Material::SteelPlate);
+            paint(256,48,1,4,Material::Empty);
+            (void)settle();
+        }
+        const auto& free=survey.candidate(survey.part_of(48*W+48));
+        CHECK(free.reason==AdmissionReason::Ready && free.cells==(gap-48)*4+4*12);
+        CHECK(survey.candidate(survey.part_of(48*W+gap+1)).reason==AdmissionReason::UnknownBoundary);
+    }
 }
 
 // A full-width run in tile 64, beside two partial boundaries. Another
@@ -682,8 +745,55 @@ void terrain_claim_and_row_order() {
     CHECK(c.snapshot(false).terrain_chunks[64].identity.digest==digest);
 }
 
+// A perforated slab crosses chunk and wake-block edges. Serial and pooled
+// preparation must agree down to the surface cells and the live World debit.
+void large_release_is_one_exact_carrier() {
+    std::uint64_t payload{},shape{};
+    for (const auto workers:{1U,3U}) {
+        WorldConfig wc;wc.worker_threads=workers;
+        World world(wc);
+        world.reserve_region({-32,-32,288,224});
+        world.reserve_temperature_region({-32,-32,288,224});
+        world.set_simulation_region(RectI64{0,0,224,160});
+        world.configure_transient_obstacles({0,0,224,160},true);
+        (void)world.tick();
+        auto settings=config();settings.world_bounds={0,0,224,160};
+        settings.limits={3,32768,32768,512};
+        Coordinator c(world,settings);
+        const auto filled=[](int x,int y) {
+            return x>=11 && x<207 && y>=19 && y<131 && !(x>=61 && x<132 && y>=34 && y<83);
+        };
+        rectangle(c,11,19,196,15);
+        rectangle(c,11,34,50,49);
+        rectangle(c,132,34,75,49);
+        rectangle(c,11,83,196,48);
+        const auto revision=world.hard_surface_revision();
+        const auto ready=await_preparation(c);
+        CHECK(ready.outcome==Outcome::Accepted);
+        if (ready.outcome!=Outcome::Accepted) return;
+        const auto* slab=c.registry().find(ready.shard);
+        const auto& geometry=slab->geometry();
+        CHECK(geometry.islands==1 && !geometry.split_pending);
+        constexpr auto count=196*112-71*49;
+        CHECK(geometry.mass.mass==count);
+        if (workers==1) {payload=slab->payload_digest();shape=geometry.shape_digest;}
+        CHECK(payload==slab->payload_digest() && shape==geometry.shape_digest);
+        CHECK(activate(c,ready.shard));
+        CHECK(world.hard_surface_revision()==revision+count);
+        for (int y=18;y<=131;++y) for (int x=10;x<=207;++x) {
+            const auto local=(y-18)*198+x-10;
+            CHECK(c.inspect_world(x,y).material==Material::Empty);
+            CHECK(slab->structural(local)==filled(x,y));
+            CHECK(slab->surface(local)==(filled(x,y) &&
+                !(filled(x-1,y) && filled(x+1,y) && filled(x,y-1) && filled(x,y+1))));
+        }
+    }
+}
+
 int main() {
+    large_release_is_one_exact_carrier();
     terrain_claim_and_row_order();
+    several_rooms_release_only_their_unsupported_cells();
     standing_posts_do_not_hide_a_cut();
     an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();

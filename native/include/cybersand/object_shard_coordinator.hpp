@@ -1274,7 +1274,7 @@ private:
     };
     std::vector<std::uint8_t> relief_step_;   // 0 unseen, else 1 + direction walked, 5 for a source
     std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
-    std::vector<std::uint32_t> relief_seen_,relief_level_,relief_later_,relief_exits_;
+    std::vector<std::uint32_t> relief_seen_,relief_level_,relief_exits_;
     std::vector<ReliefSource> relief_sources_,grain_sources_;
     // Cells of grain a trapped group may search, for each cell it has to place and 34
     // more: enough to cross a small room, too little to walk a heap for a pebble.
@@ -1300,6 +1300,7 @@ private:
     [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
     Outcome shed_island(Handle handle);
     Outcome shed_component(std::uint32_t root);
+    auto material_reader() const;
     std::uint32_t relief_group(std::uint32_t source) noexcept;
     Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach=0);
     void clear_relief() noexcept;

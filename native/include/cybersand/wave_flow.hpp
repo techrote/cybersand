@@ -276,6 +276,13 @@ struct WaveFlowDiagnostics {
     std::uint64_t launch_deferrals = 0;  // nominated faces beyond the per-tick budget or the per-strip list
     std::uint64_t launch_nanoseconds = 0;
     std::uint64_t launch_capacity_skips = 0; // ticks with no free parcel slot; exposed faces spilled through the grid
+    // Opt-in diagnostic sums. The slowest job in each barrier contributes
+    // to *_max, all participating jobs to *_sum. These overlap pass time.
+    std::uint64_t column_job_max_ns = 0, column_job_sum_ns = 0;
+    std::uint64_t flux_job_max_ns = 0, flux_job_sum_ns = 0;
+    std::uint64_t apply_job_max_ns = 0, apply_job_sum_ns = 0;
+    std::uint64_t wake_rest_ns = 0; // within prepare, through rest selection
+    std::uint64_t columns_reused = 0; // wet vertical stacks reused per round
 };
 
 }  // namespace cybersand
