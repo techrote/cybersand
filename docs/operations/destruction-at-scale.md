@@ -25,9 +25,9 @@ The 28 December 2026 Windows x64 comparison uses the [#1082 merge](https://githu
 
 ## What failed across the deck?
 
-The [fixture](../../godot/tests/test_workbench_destruction_bays.gd) places a 596 Ã— 8 deck over three posts, with Water and two mounted lamps. The cut takes x 80â€“95 and y 196â€“205 at completed turn 61. At the first overload the old rule could break a beam and the pier carrying its load together. The next answer then saw a genuinely unsupported east side. Neither an already detached sleeper nor acid was needed to start the chain. The new [strength rule](breakable-worlds.md#how-is-it-decided-what-gives) lets a stronger section shed the failing span's load first.
+The [fixture](../../godot/tests/test_workbench_destruction_bays.gd) places a 596 × 8 deck over three posts, with Water and two mounted lamps. The cut takes x 80–95 and y 196–205 at completed turn 61. At the first overload the old rule could break a beam and the pier carrying its load together. The next answer then saw a genuinely unsupported east side. Neither an already detached sleeper nor acid was needed to start the chain. The new [strength rule](breakable-worlds.md#how-is-it-decided-what-gives) lets a stronger section shed the failing span's load first.
 
-| 1600 Ã— 900 Balanced, through 90 turns after cut | Merge | Candidate |
+| 1600 × 900 Balanced, through 90 turns after cut | Merge | Candidate |
 | --- | ---: | ---: |
 | Discovery cell visits / invalidations | 14,242 / 9,121 | 8,057 / 6,987 |
 | Peak eligible / pending at completed turns | 21 / 73 | 0 / 0 |
@@ -50,12 +50,12 @@ A separate admission experiment on intermediate DLL `bc31a3a63efeee8f7ef20b6ac27
 
 ## Which seconds were slow?
 
-Main used a TITAN RTX, driver 32.0.15.8180, Vulkan Forward+, Balanced, Wave Flow, seed 1082, six worker capacity and normal presentation at 1920 Ã— 1080. Setup has a 150 s guard and the run a 360 s guard. The [capture script](../../tools/destruction/capture.gd) uses the original two 16,270 and 16,946 cell fills. The whole map exceeds the existing lighting limit. The live view at 2600,445 covers 1460 Ã— 882 cells. It includes the eastern dome and its lower floors. Last City uses 128 slots. Theatre uses 48 and its own joint model. **DevRig GTX 1650 SUPER results are pending.** The [earlier measurements](materials-reactions-light.md#last-city-5-acid-cascade) used different builds and falls.
+Main used a TITAN RTX, driver 32.0.15.8180, Vulkan Forward+, Balanced, Wave Flow, seed 1082, six worker capacity and normal presentation at 1920 × 1080. Setup has a 150 s guard and the run a 360 s guard. The [capture script](../../tools/destruction/capture.gd) uses the original two 16,270 and 16,946 cell fills. The whole map exceeds the existing lighting limit. The live view at 2600,445 covers 1460 × 882 cells. It includes the eastern dome and its lower floors. Last City uses 128 slots. Theatre uses 48 and its own joint model. **DevRig GTX 1650 SUPER results are pending.** The [earlier measurements](materials-reactions-light.md#last-city-5-acid-cascade) used different builds and falls.
 
 The same start can produce different wreckage after a fracture. Frame intervals are measured at draw completion. The slowest 30 gives the first turn and mean milliseconds per turn over the following 30. Worst second uses each full one-second span rounded up to a completed turn. The controls use the first completed turn through the named endpoint. No picture readback or detailed ledger runs inside those measurements.
 
 The first four cases end at turn 620. Dry runs through 360 after removing
-2,838 cells across x 3150â€“3659, y 970â€“979. Shutter runs to 160. Twist and
+2,838 cells across x 3150–3659, y 970–979. Shutter runs to 160. Twist and
 Extreme run to 480 at fall 0. Commands are in the [operator notes](../../tools/destruction/README.md).
 
 | Case | ms/turn | Frame p95 / p99 (ms) | Worst second (turns/s) | Slowest 30 (start, ms/turn) | Bodies at end |
@@ -113,7 +113,7 @@ give a sense of the variation on this machine.
 | Extreme merge | 16.7 | 20.0 / 24.0 | 57.7 | 280, 17.9 |
 | Extreme candidate | 17.2 | 22.0 / 25.0 | 49.1 | 413, 21.7 |
 
-On 28â€“29 December the following separate probes used the same camera, worker
+On 28–29 December the following separate probes used the same camera, worker
 settings and inputs as the series. The render comparison froze the code for
 physics at ec6249f879 and used either its renderer or the seven changed
 render scripts and shaders from the merge. The recorded loose counts, moving
@@ -163,7 +163,7 @@ The first recorded difference in Extreme is one loose cell at 216. The
 west stands and the tie between the two base floors take strikes at 239
 and 242. Both base floors release at 242 with no wait. Theatre estimates
 impacts from speed changes and overlapping bounds. The exact contact
-that first changed the fall is unknown. At 433â€“463 the new fall carried
+that first changed the fall is unknown. At 433–463 the new fall carried
 about 2,485 more cells and 2.4 more bodies on average. On the instrumented
 run commit time grew from 2.35 to 3.27 ms and the solver from 1.04 to 1.32.
 Applying tiled uploads down to 524,288 cells saved bytes but left the
