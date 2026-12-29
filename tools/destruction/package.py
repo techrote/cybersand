@@ -103,7 +103,10 @@ def main():
                            cwd=scratch, stdout=f, timeout=60, check=True)
 
     def launch(title, params):
+        # A .cmd started from pwsh can pass PowerShell 7's Utility module
+        # to Windows PowerShell 5.1. Let the child find its own Get-FileHash.
         cmd = ('@echo off\nsetlocal DisableDelayedExpansion\n'
+               'set "PSModulePath="\n'
                'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0evaluator.ps1" ' + params +
                '\nif errorlevel 1 (pause & exit /b 1)\n')
         (out / (title + ".cmd")).write_bytes(cmd.replace("\n", "\r\n").encode("ascii"))

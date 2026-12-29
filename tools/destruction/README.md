@@ -1,5 +1,7 @@
 # Busy Worlds · Windows Vulkan
 
+The command files let Windows PowerShell resolve its own built-in modules, including `Get-FileHash`, even when launched from PowerShell 7. This applies only inside the launcher. The identity checks run before opening the project.
+
 Extract the complete folder on a local drive. The engine, Windows GEN helper and four projects travel together. The launchers check their runtime hashes against binding.json. No Python or Godot installation is needed to run them. Run one launcher at a time so they have the GPU to themselves. Profiles and captures are written beside the launchers. This is a development evaluator. Save experiments as new starts.
 
 **Before** is PR #1083 at `2e2cc89f35371a486583f8d1937e369a65b2b763`. The difference from measured Pass II (`d27811353e`) is confined to two tests and documentation. **After** is the current candidate. **Busy vs candidate** and **Busy reverse** substitute the earlier draft at `98c070a980d5950445de7af10e5ea04156b5b797` for Before (`-AgainstBusy`). For the original #1082 merge use `-Side Original`. See `binding.json` for exact commits and SHA-256 digests. Both runs the first two in order. **Reverse order** repeats with After first.
