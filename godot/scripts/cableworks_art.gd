@@ -145,9 +145,11 @@ func _plate(canvas,pose: Transform2D,scale: float,vertices: Array,color: Color) 
 	canvas.draw_polyline(path,DARK,clampf(scale*0.47,1.3,3.0),true)
 
 func _shell(canvas,pose: Transform2D,line: Dictionary,scale: float) -> void:
-	var s := maxf(1.35,scale)
 	var t := Transform2D(pose.get_rotation(),canvas._point(pose.origin))
 	var heavy: bool = line.profile == "cw_winchbug"
+	# At overview zoom, keep the pilot larger than a hook marker without
+	# shifting the mount, shoes or line away from their physical poses.
+	var s := maxf(1.9 if heavy else 2.25,scale)
 	match line.profile:
 		"cw_winchbug","cw_hauler":
 			var half := 5.0 if heavy else 3.0
@@ -158,16 +160,17 @@ func _shell(canvas,pose: Transform2D,line: Dictionary,scale: float) -> void:
 			var wheel := Vector2.from_angle(t.get_rotation()-float(line.get("payout",0.0))*0.44)
 			canvas.draw_circle(hub,r,DARK)
 			canvas.draw_circle(hub,r*0.68,Color("576578"))
-			canvas.draw_line(hub-wheel*r*0.62,hub+wheel*r*0.62,PALE,maxf(1.2,s*0.55),true)
+			canvas.draw_line(hub-wheel*r*0.62,hub+wheel*r*0.62,PALE,maxf(1.8,s*0.55),true)
 			if heavy:
 				var paint := PALE if line.get("gear",1.0)>1.0 else DARK
 				for side: float in [-1.0,1.0]:
 					canvas.draw_line(t*(Vector2(3.75*side,-1.4)*s),t*(Vector2(3.75*side,1.25)*s),paint,maxf(1.2,s*0.74),true)
 		"cw_sidejet":
+			var wing := COOL.lerp(PALE,clampf(2.3-scale,0.0,0.55))
 			_plate(canvas,t,s,[Vector2(-2,-2.6),Vector2(2,-2.6),Vector2(2.7,2),Vector2(-2.7,2)],Color("365d9e"))
 			for side: float in [-1.0,1.0]:
 				_plate(canvas,t,s,[Vector2(1.5*side,-1.0),Vector2(4.25*side,-2.1),Vector2(4.25*side,1.8),
-					Vector2(1.5*side,1.2)],COOL)
+					Vector2(1.5*side,1.2)],wing)
 			canvas.draw_circle(t.origin,s*0.74,PALE)
 		_:
 			_plate(canvas,t,s,[Vector2(-2.9,-1.7),Vector2(-1.1,-3.2),Vector2(2.7,-1.7),Vector2(2.5,1.2),
@@ -204,11 +207,12 @@ func _tripod(canvas,pose: Transform2D,state: Dictionary,scale: float) -> void:
 	if state.thrust > 0.0 and not direction.is_zero_approx():
 		_plume(canvas,t.origin,-direction.normalized(),s,CORAL if state.phase=="twist" else COOL)
 	if canvas.painted:
-		_plate(canvas,t,s,[Vector2(-5,0),Vector2(-3,-4),Vector2(3,-4),Vector2(5,0),Vector2(3,4),Vector2(-3,4)],PALE)
-		_plate(canvas,t,s,[Vector2(-3.7,-0.3),Vector2(-2.3,-2.65),Vector2(2.3,-2.65),Vector2(3.7,-0.3),
+		var hull := maxf(1.9,scale)
+		_plate(canvas,t,hull,[Vector2(-5,0),Vector2(-3,-4),Vector2(3,-4),Vector2(5,0),Vector2(3,4),Vector2(-3,4)],PALE)
+		_plate(canvas,t,hull,[Vector2(-3.7,-0.3),Vector2(-2.3,-2.65),Vector2(2.3,-2.65),Vector2(3.7,-0.3),
 			Vector2(1.95,2.45),Vector2(-1.95,2.45)],Color("293657"))
-		canvas.draw_line(t*(Vector2(-1.5,-0.8)*s),t*(Vector2(2,-0.8)*s),CORAL if state.phase in ["twist","scrabble"] else COOL,s*1.14,true)
-		canvas.draw_circle(t*(Vector2(0.0,1.2)*s),maxf(1.0,s*0.7),HOT if state.phase=="coil" else PALE)
+		canvas.draw_line(t*(Vector2(-1.5,-0.8)*hull),t*(Vector2(2,-0.8)*hull),CORAL if state.phase in ["twist","scrabble"] else COOL,hull*1.14,true)
+		canvas.draw_circle(t*(Vector2(0.0,1.2)*hull),maxf(1.0,hull*0.7),HOT if state.phase=="coil" else PALE)
 	var toes: PackedVector2Array = state.get("toes",PackedVector2Array())
 	for i in toes.size():
 		var foot := 2+i*2
