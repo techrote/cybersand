@@ -2,7 +2,7 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
-[Cableworks](docs/operations/cableworks.md) adds five Workbench rides, three editable salvage districts and a continuous Expedition. Open Maps or build the Windows Vulkan evaluator.
+[Cableworks](docs/operations/cableworks.md) offers five Workbench rides, live A/B handling, moving salvage and three editable districts joined by Expedition. Open Maps or build the Windows Vulkan evaluator.
 
 [Destruction at Scale II](docs/operations/destruction-at-scale.md) covers lit acidfall, the Extreme tower and the Shelter XL spill. The Windows evaluator compares the two PR builds and keeps the original #1082 merge available.
 

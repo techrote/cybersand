@@ -14,8 +14,9 @@ related-documents: [physical-free-flight.md, actor-usables.md, actor-rigs.md, th
 
 The [Cableworks Workbench extension](../operations/cableworks.md)
 derives five optional models through the composition catalogue. It retains
-the physical session and rig owner. Its bounded rope path and Trihex grip
-apply only to those models. The following set counts describe the original
+the physical session and rig owner. Bank swaps change the next admitted
+settings. Support-relative braking, reduction under load, contact-driven
+Trihex grip and the bounded rope path are local to these models. The following set counts describe the original
 catalogue at their recorded checkpoints.
 
 ## Which actors are physical?

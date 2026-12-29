@@ -25,7 +25,7 @@
         "operations/cableworks.md"
       ],
       "facts": [
-        "Choose T then M with Seed Pod in Breakable. A Brace requires 24 by 3 clear cells.",
+        "Use T or the direct picker and fire with M. O cycles five brace footprints. A clear fixed face is required. WASD steers the drone and M finishes its bore.",
         "Open Tune and inspect Impacts or copy the table."
       ],
       "sources": [
@@ -61,6 +61,53 @@
       "sources": [
         "../godot/scripts/cableworks_trihex.gd",
         "../godot/tests/test_cableworks_tripod_play.gd"
+      ]
+    },
+    {
+      "id": "CW-005",
+      "query": "How can I compare Free and Physical handling while swinging and save a named preset with optional pilot keys?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Y swaps banks live and the ± strip panel can undo live edits. Full Tune releases controls.",
+        "Load keys opts into the saved shared layout, latch and quick slots."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_live.gd",
+        "../godot/scripts/cableworks_presets.gd",
+        "../godot/tests/test_cableworks_lab.gd"
+      ]
+    },
+    {
+      "id": "CW-006",
+      "query": "Why can a braced Winchbug lift the drawbench casting when the light Hauler slips, and what does Low mean?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Hold S on a deck and reel with X. Downward load on a separate moving hook trades speed for force.",
+        "The brake reacts against the real deck and moving shards keep their ordinary lifetime."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/tests/test_cableworks_shunt.gd"
+      ]
+    },
+    {
+      "id": "CW-007",
+      "query": "How does catch assist work when a fast fall takes Pure Rope past 96 cells, and can I disable it?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Free reaches 112 cells, Physical 96. Both default to exact aim.",
+        "Assist samples nearby clear rays after a miss and shows the candidate in violet. Zero disables it."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_settings.gd",
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/tests/test_cableworks_free_rope.gd"
       ]
     }
   ]
