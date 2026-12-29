@@ -105,11 +105,11 @@ func tiles_are_the_picture() -> void:
 		"empty publication repairs the recycled slot")
 	check(compact.publish(plant,damage) and int(compact.last_update.submitted_bytes)==0,
 		"redundant edit transmits nothing")
-	plant.fill(Color8(45,77,0,255))
+	plant.fill(Color8(45,77,0,71))
 	check(compact.publish(plant,PackedInt32Array([0,0,1024,704,0,4096])) and seen.call(compact.current)==plant.get_data() \
 		and seen.call(compact.previous)==stable,"dense fallback preserves both pictures")
 	var dense := plant.get_data()
-	plant.set_pixel(8,0,Color8(20,66,1,255))
+	plant.set_pixel(8,0,Color8(20,66,1,17))
 	check(compact.publish(plant,PackedInt32Array([8,0,1,1,0,4])) and seen.call(compact.current)==plant.get_data() \
 		and seen.call(compact.previous)==dense,"a tiny repair after a full update retains every missed row")
 

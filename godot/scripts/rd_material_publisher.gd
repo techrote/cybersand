@@ -320,7 +320,7 @@ func _place(data: PackedByteArray, amount: int, picture: RID, copies: PackedInt3
 	var list := device.compute_list_begin()
 	device.compute_list_bind_compute_pipeline(list,_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
-	var push := PackedInt32Array([ACROSS,TILE,int(_format == Image.FORMAT_RGBA8),int(current == previous)]).to_byte_array()
+	var push := PackedInt32Array([ACROSS,TILE,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining)]).to_byte_array()
 	device.compute_list_set_push_constant(list,push,push.size())
 	device.compute_list_dispatch(list,TILE/8,TILE/8,copies.size()/2)
 	device.compute_list_end()

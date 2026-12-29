@@ -9480,10 +9480,11 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 	# Unconfigured launches historically default to full for the R8/RG8
 	# vapour proof. RGBA8 cannot use that proof. Keep explicit controls,
 	# diagnostics and every supported certificate on their existing route.
-	var automatic_spans := compact_spans and _material_publication_default and not _workbench_submission_requested \
-		and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
-	if (automatic_spans or _material_publication_mode != "full") and OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" \
-			and (current.get_width()*current.get_height() >= 1048576 or compact_spans) \
+	var large := current.get_width()*current.get_height() >= 1048576
+	var automatic := _material_publication_default and OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS") != "3"
+	var automatic_spans := compact_spans and automatic and not _workbench_submission_requested
+	var selected := _material_publication_mode != "full" or (automatic and large) or automatic_spans
+	if selected and (large or compact_spans) and OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" \
 			and not _exact_material_upload.enabled and not _palette_domain_owner_supported() and not _emission_certificate_owner_supported() \
 			and (automatic_spans or not _vapour_certificate_owner_supported()) and RdMaterialPublisher.supported():
 		_material_rd_publisher = RdMaterialPublisher.create_pair(current,previous)
@@ -9492,7 +9493,7 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 			previous_texture = _material_rd_publisher.previous
 			_material_blit_publisher = null
 			_material_publication_last = {"mode":_material_rd_publisher.backend(),"initialization":true,
-				"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
+				"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*4}
 			return
 	var publisher: MaterialPublisher
 	if _material_publication_mode != "full":
@@ -9599,7 +9600,8 @@ func material_publication_status() -> Dictionary:
 	result["requested_mode"] = "auto" if _material_publication_default and _material_rd_publisher != null else _material_publication_mode
 	result["backend"] = _material_rd_publisher.backend() if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
 	result["full_image_slots_requested"] = OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS")
-	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if _material_blit_publisher != null else 2)
+	var incremental := _material_blit_publisher != null or _material_rd_publisher != null
+	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if incremental else 2)
 	result["fallback_reason"] = _material_publication_fallback
 	result["policy"] = ""
 	result["driver"] = RenderingServer.get_current_rendering_driver_name()
@@ -9613,13 +9615,15 @@ func material_publication_status() -> Dictionary:
 	result["emission_proof_requested"] = _emission_proof_requested
 	result["emission_proof_supported"] = _emission_certificate_owner_supported()
 	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8" if render_channels == 2 else "RGBA8"
-	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
+	result["gpu_storage_format"] = "RGBA8_LINEAR" if incremental else result.logical_source_format
 	if not result.get("initialization", false):
 		result["image_patch_usec"] = _material_image_patch_usec
 		result["content_cache_usec"] = _presentation_upload_cache_usec
 	result["timing_scope"] = "elapsed wall calls including possible waits/descheduling; not GPU completion"
 	result["timing_aliases"] = "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice"
 	result["byte_scope"] = "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth"
+	if _material_rd_publisher != null:
+		result["timing_aliases"] = "tile_assembly includes span packing or tile fallback. backend_submit includes buffer updates and dispatch submission"
 	if _material_blit_publisher != null:
 		result["tile_side"] = _material_blit_publisher.tile_side
 		result["tile_count"] = _material_blit_publisher.columns * _material_blit_publisher.rows
