@@ -121,7 +121,12 @@ static func read(id: String) -> Dictionary:
 		var yard = preload("res://scripts/cableworks_yard.gd")
 		var kit := Cableworks.new(yard.EXTENT)
 		yard.build(kit)
-		return kit.start(id, "Cableworks", yard.SPAWN, "swinger")
+		var row := kit.start(id, "Cableworks", yard.SPAWN, "cw_pure")
+		row.rides = []
+		for key: String in ActorCatalog.Cableworks.NAMES:
+			if key != row.actors[0].model: row.rides.append([key,ActorCatalog.Cableworks.NOTES[key]])
+		row.rides.append(["swinger","Stock Swinger · Space casts, Shift or C releases."])
+		return row
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
 	if row is Dictionary and row.get("format") == "cybersand-exemplar-map-variant": return _variant(row)
 	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
@@ -211,7 +216,13 @@ static func asked(tree: SceneTree) -> String:
 
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty():
-		return _install(wb,id,"","",id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
+		var ride := ""
+		if id == "cableworks":
+			for arg in OS.get_cmdline_user_args():
+				if not arg.begins_with("--ride="): continue
+				var model := arg.trim_prefix("--ride=")
+				if model in ActorCatalog.Cableworks.NAMES or model == "swinger": ride = model
+		return _install(wb,id,"",ride,id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
 		return wb.refuse("Pause and finish edits before opening a map.")
 	var layers: Node = wb.ensure_strata()
@@ -246,7 +257,7 @@ static func open(wb: Control, id: String) -> bool:
 		for model: String in models: ride.add_item(str(ActorCatalog.definition(model).get("name",model)))
 		var notes := {}
 		for option: Array in row.get("rides",[]): notes[str(option[0])] = str(option[1])
-		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+ActorCatalog.Physical.controls_text(StringName(models[i]))
+		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+(str(ActorCatalog.definition(models[i]).controls) if models[i] in ActorCatalog.Cableworks.NAMES else ActorCatalog.Physical.controls_text(StringName(models[i])))
 		ride.item_selected.connect(explain)
 		explain.call(0)
 		var line := HBoxContainer.new()

@@ -374,6 +374,11 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		var expected_physical: Dictionary = preload("res://scripts/physical_usable_equipment.gd").definition(
 			Catalog.entry(StringName(str(definition.get("id", "")))),
 			preload("res://scripts/physical_usable_loadouts.gd").entry(StringName(str(definition.get("id", "")))))
+		var model := str(definition.get("id",""))
+		var cable_catalog = preload("res://scripts/cableworks_catalog.gd")
+		if model in cable_catalog.NAMES:
+			expected_physical = preload("res://scripts/physical_usable_equipment.gd").definition(
+				cable_catalog.definition(model, Catalog), preload("res://scripts/physical_usable_loadouts.gd").entry(&"swinger"))
 		if expected_physical.is_empty() or definition != expected_physical: return ERR_INVALID_DATA
 		# 4LY's controller is qualified against its exact mass/inertia plant.
 		if definition.has("flight_profile") and (float(review_options.get("mass_multiplier", 1.0)) != 1.0 \
