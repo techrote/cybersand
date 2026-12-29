@@ -18,6 +18,7 @@ var planted := 0
 func exercise() -> void:
 	if not check(rig.rig_id == &"cw_sidejet", "Sidejet launch"): return
 	settings = Handling.preset("cw_sidejet",bank)
+	bench.cableworks.tuning.cw_sidejet = settings
 	controller.turn_finished.connect(redirect)
 	if host.paused: bench.toggle_pause()
 	await until(func() -> bool: return turn >= 145 or planted >= 8 or not controller.active(),"redirect",45000)

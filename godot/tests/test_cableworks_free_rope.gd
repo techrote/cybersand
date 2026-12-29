@@ -19,6 +19,7 @@ var release_turn := 0
 func exercise() -> void:
 	if not check(rig.rig_id == &"cw_pure", "Pure Rope start"): return
 	settings = Handling.preset("cw_pure", "Physical" if physical else "Free")
+	if physical: bench.cableworks.swap_banks()
 	controller.turn_finished.connect(late_catch)
 	if host.paused: bench.toggle_pause()
 	await until(func() -> bool: return turn >= 194 or not controller.active(), "late catch",45000)

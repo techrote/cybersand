@@ -75,3 +75,4 @@ func pivot() -> void:
 	# diagonal line to the right brings it under load during the twist.
 	host.command.aim = view.centre.direction_to(Vector2(181,158))
 	host.command.cw_tuning = {"burn":0.071 if metered == 0.0 else 0.14, "seek":0.18, "twist":1.3}
+	bench.cableworks.tuning.cw_trihex = host.command.cw_tuning
