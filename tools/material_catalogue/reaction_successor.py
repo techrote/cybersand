@@ -21,7 +21,7 @@ MISSION = "REACTION-STOCK-28"
 PREDECESSOR = "8287268b6e340929f6e9ea5436d61ca5c0335ec4"
 RECORD = "docs/audits/2026-12-28-reaction-source-transition.md"
 SOURCE_COMMIT = "1b86e63cb6f4fe1278e17d024ed3e7fa47301675"
-# Same 329-slot catalogue through both World source transitions. Each
+# Same 329-slot catalogue through the World source transitions. Each
 # checkpoint is required, with the working tree pinned to the final set.
 DESTRUCTION_MISSION = "DESTRUCTION-AT-SCALE-29"
 DESTRUCTION_PREDECESSOR = "90865a18453dbf673bcbad8b73d8614c198dbb8f"
@@ -44,6 +44,14 @@ BUSY_CHANGED = {
         "99fadfc95a0d2204ddcaf0f83897da4d0187d631b68cea827c51b501ac3b1141",
     "native/src/world_wave.inc":
         "7d8747d829003fb79aa40944a4c71c280ec7811109408045422107985214e371",
+}
+ACTIVE_WATER_MISSION = "ACTIVE-WATER-31"
+ACTIVE_WATER_PREDECESSOR = "98c070a980d5950445de7af10e5ea04156b5b797"
+ACTIVE_WATER_COMMIT = "0385934c3c984ee6dd81476985c96ac4a74ce219"
+ACTIVE_WATER_RECORD = "docs/audits/2026-12-29-active-water-source-transition.md"
+ACTIVE_WATER_CHANGED = {
+    "native/src/world_wave.inc":
+        "91b1129038b96806c28b8a7c9483ebf4fc4974e304b33b271ea38cf64506cf3d",
 }
 RETAINED = 318
 ALLOCATED = 329
@@ -210,6 +218,14 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     require(set(BUSY_CHANGED) == set(DESTRUCTION_CHANGED) | {"native/src/world_wave.inc"}
             and BUSY_CHANGED.keys() <= names, "busy worlds requires the World header, source and Wave implementation")
     busy_record = [BUSY_MISSION, DESTRUCTION_COMMIT, BUSY_PREDECESSOR, BUSY_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT))
+            and guard._is_ancestor(repository, BUSY_COMMIT, ACTIVE_WATER_PREDECESSOR)
+            and guard._is_ancestor(repository, ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT)
+            and guard._is_ancestor(repository, ACTIVE_WATER_COMMIT, head), "active water source outside retained ancestry")
+    require(set(ACTIVE_WATER_CHANGED) == {"native/src/world_wave.inc"}
+            and ACTIVE_WATER_CHANGED.keys() <= names, "active water may change only the Wave implementation")
+    water_record = [ACTIVE_WATER_MISSION, BUSY_COMMIT, ACTIVE_WATER_PREDECESSOR, ACTIVE_WATER_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -231,14 +247,23 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             busy_record.extend((name, expected, current))
         require(guard.sha(guard._retained_file(repository, BUSY_COMMIT, name)) == current,
                 "busy worlds source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, ACTIVE_WATER_PREDECESSOR, name)) == current,
+                "active water predecessor mismatch: " + name)
+        accepted = ACTIVE_WATER_CHANGED.get(name, current)
+        if name in ACTIVE_WATER_CHANGED:
+            require(accepted != current, "active water source unchanged: " + name)
+            water_record.extend((name, current, accepted))
+        require(guard.sha(guard._retained_file(repository, ACTIVE_WATER_COMMIT, name)) == accepted,
+                "active water source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == current, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == accepted, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
     guard._successor_record(repository, DESTRUCTION_RECORD, destruction_record)
     guard._successor_record(repository, BUSY_RECORD, busy_record)
+    guard._successor_record(repository, ACTIVE_WATER_RECORD, water_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -248,6 +273,10 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "active_water_transition": {"mission": ACTIVE_WATER_MISSION, "record": ACTIVE_WATER_RECORD,
+                                        "predecessor_commit": ACTIVE_WATER_PREDECESSOR,
+                                        "source_commit": ACTIVE_WATER_COMMIT,
+                                        "changed_inputs": sorted(ACTIVE_WATER_CHANGED)},
             "busy_worlds_transition": {"mission": BUSY_MISSION, "record": BUSY_RECORD,
                                        "predecessor_commit": BUSY_PREDECESSOR, "source_commit": BUSY_COMMIT,
                                        "changed_inputs": sorted(BUSY_CHANGED)},
