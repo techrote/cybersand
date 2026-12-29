@@ -65,9 +65,12 @@ history or the single wearing Strata surface, including two-byte planes.
 The other World history remembers missed tiles for its next turn.
 On the Busy Worlds branch, compatible Vulkan images can instead receive
 32-byte or 128-byte spans. Each history accounts for the writes it missed.
-Small Worlds compare the resolved image with the actual target’s retained
-bytes. Larger images pack longer spans inside the touched union without
-another retained CPU image. A zero count means no changes. Refused or
+Below 1,048,576 pixels, ordinary Workbench play keeps direct CPU patching
+and the existing upload path. The evaluator's optional `-CompactSpans`
+compares the resolved image with the actual target’s retained bytes.
+On compatible larger images the sparse path packs longer spans inside
+the touched union without another retained CPU image. See the
+[Extreme frame comparison](destruction-at-scale.md) for the decision. A zero count means no changes. Refused or
 oversized packets use the existing tiled transfer. RGBA8 keeps Empty
 alpha even on the dense fallback. The authoritative, resolved patch order
 is unchanged. Unsupported sizes, formats and packet limits fall back to

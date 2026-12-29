@@ -44,6 +44,13 @@
       "canonical": ["operations/destruction-at-scale.md"],
       "facts": ["Water accounting includes airborne spray.", "Changed events exclude both samples from the comparative CSV files."],
       "sources": ["../tools/destruction/capture.gd", "../tools/destruction/evaluator.ps1", "../godot/tests/test_workbench_destruction_bays.gd"]
+    },
+    {
+      "id": "DS-007",
+      "query": "How does Wave Flow carry pressure under active Flood spillway columns without skipping a moving hull or cutting off lateral flow?",
+      "canonical": ["architecture/wave-flow-v1.md", "operations/wave-flow-evaluation.md", "operations/destruction-at-scale.md"],
+      "facts": ["The upper active rows plus one remain in the ordinary solve.", "Water accounting includes airborne spray."],
+      "sources": ["../native/src/world_wave.inc", "../native/tests/test_wave_flow.cpp", "../tools/destruction/capture.gd"]
     }
   ]
 }

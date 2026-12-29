@@ -31,7 +31,7 @@ surface bits and payload digest work joins before ownership changes.
 Only the validated row-major member list drives contiguous World debits.
 The original state, terrain and activation receipts still gate the live
 body. The [source attestation](../audits/2026-12-29-busy-worlds-source-transition.md)
-pins the debit and Wave implementation.
+pins the debit and earlier Wave implementation. The [next transition](../audits/2026-12-29-active-water-source-transition.md) covers active depth handling.
 
 During displacement planning, a local chunk cache expires before any
 write. The first clear seed is retained while the search continues for
@@ -85,6 +85,13 @@ pocket still refuses; the native test that expected it still does.
 | Shed | A part of at most `set_shed_limit` cells comes off | It never becomes a piece: it turns to rubble where it is |
 | Speck | Crumbs hang on nothing | Every `set_speck_pace` ticks they shatter |
 | Crumble | 64 cells or fewer, moving or not | Each cell becomes a grain: masonry to Stone, steel to Rust, glass to Cullet, timber to Ash |
+
+For lay and crumble the desktop owner asks native for the current
+immutable carriers. Each target still names a structural cell at a
+specific incarnation, owner generation, pose and pair of geometry and
+physics revisions. Native checks the request immediately before applying
+it. A stale public frame cannot authorize an edit. M5 still uses its
+fenced readback.
 
 Returning, laying and crumbling are the same acknowledged transaction: the body is frozen, the World
 is written, the terrain is read back, and only then is the body slot released.

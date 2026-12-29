@@ -15,9 +15,93 @@ related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-
 Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
 **Before** is [Pass II](https://github.com/techrote/cybersand/commit/d27811353e2aeb5f4c91e14baecaa2c5e9ce5152).
 **After** is Busy Worlds. The [operator guide](../../tools/destruction/README.md)
-specifies all six starts. Keep pictures and detailed timing separate.
+specifies all seven starts. Keep pictures and detailed timing separate.
 A mismatched census, release list, authored event, floor timing or wet
 control excludes both samples from the comparative CSV files.
+Use **Busy vs candidate.cmd** or **Busy reverse.cmd** to substitute
+the initial draft as the reference. **Flood.cmd** compares the more
+intense spillway with Pass II. Extraction does not require a checkout.
+The archive retains the [original #1082 merge](https://github.com/techrote/cybersand/commit/b3878c35aadee8d4ba930aa3a68d120dda80390b).
+
+### What caused the bad frames?
+
+All numbers below come from matched falls. The initial draft used Windows
+native SHA-256 `274f0610e1e7f2416f634467606d383928cefa6afefe2e3a3c646b8c3e15a4e5`.
+The archive selection [b5f3d23c25](https://github.com/techrote/cybersand/commit/b5f3d23c25d2a7e8eaaecabeda6519cb5433b2d7)
+and [published runtime](https://github.com/techrote/cybersand/commit/98c070a980d5950445de7af10e5ea04156b5b797)
+retain the [native producer](https://github.com/techrote/cybersand/commit/57a8a3d1faedc2bb21e5bebb767df8099227f50d)
+and [original guard](../audits/2026-12-29-busy-worlds-source-transition.md).
+
+- With [cdca4ed434](https://github.com/techrote/cybersand/commit/cdca4ed434e9497a48de57ce9f9069cc820a4149)
+  the Shelter roof frame fell from 66.8 to 56.8 ms and from 72.3 to 55.2.
+  Extreme p99 rose from 22.4 to 26.1 and 22.9 to 26.7. The separate
+  detailed pass cut World staging from 1,037 to 70 MiB but reversed the
+  p95 result. Submitted bytes measure the payload, not physical bus traffic.
+- Normal isolation added the new native DLL, detached packets and compact
+  spans in steps, then reversed the order. End-to-end p99 rose from 26.48
+  to 29.62 and 27.99 to 28.36 ms. Native and packet changes alone had mixed
+  effects. On turn 322 the 34.17 ms gap included 14.82 before completion
+  and 19.35 to first draw. Holding the native and packet work fixed,
+  restoring full uploads on compact views took p99 from 25.06 to 23.51 and
+  27.90 to 23.58. Larger World views retain exact sparse transfer.
+- With [83c46b9be6](https://github.com/techrote/cybersand/commit/83c46b9be61e0474af90fa8e1e7e03c3873b8146)
+  against Pass II, normal Main p99 was 24.3 → 22.7 and 23.8 → 22.2 ms.
+  Worst-second completed turns/s improved 54.3 → 56.8 and 56.1 → 58.6.
+  No change to lighting, camera, worker count or fracture decisions.
+
+A separate diagnostic overlay keyed the same turn 322 to 36.04 ms
+with compact spans. Worker wake took 0.017 ms and the owner joined for
+0.033. Collection through finish took 6.85 including the join. Theatre
+and notification took 9.76 including 8.64 for the edit. The next
+preparation took 10.57 including 5.76 for native commit. The worker's
+8.16 ms tick overlapped drawing. Measured GPU upload and scatter took
+0.033 and 0.006 ms within a marked 5.24 ms GPU interval. The 30.83 ms
+between marked intervals can include presentation or unmarked work.
+The corresponding full-upload gap was 33.51 ms. This does not establish
+a queue serialization problem. We left staging rotation out.
+
+Lay and crumble now request the current immutable carrier fields and
+use a packed structural lookup. Native still verifies the entire target.
+Across 34 affected turns the isolated diagnostic cost of the read and
+lookup fell from 38.33 to 1.96 ms in total. Only four of these turns
+fell in 284–363. None was 313, 322 or 332. Reusing a post-edit census
+saved about 2 ms across all 480 turns and was dropped.
+
+### What did the collision and water probes rule out?
+
+In late acidfall on the published draft, 1,899 tile requests included 415
+deferrals, 1,484 rebuilds and 1,447 installations. Every installation
+changed geometry. All 42,214 surviving rectangles retained their original
+solver shape RID. Of 46,271 old rectangles, 4,057 left and 2,937 arrived.
+A separate trace put scan and build at 0.053 and 0.045 ms per turn,
+owner placement at 0.276 and immediate readback at 0.261. Scheduled checks
+took 0.896. The 0.762 ms worker join and 0.509 ready idle measure different
+waits. Neither isolates a solver mutex. We kept live checks intact.
+
+Flood mirrors the breach into the same downstream pool at greater depth.
+Both 5,184-cell slabs fall on turn one. The 1536 × 768 camera and probes
+cover the left half. Crest, downstream pool, slab and gate samples change
+at turns 44, 74, 81 and 91. Final grid water 354,711,891 plus 272,589
+airborne units in 3,379 parcels accounts for all 354,984,480. No venting.
+Both sides have the same state hash `2c16398cfb7cbe42`.
+
+Against 83c46b9be6, the sole [active column change](https://github.com/techrote/cybersand/commit/0385934c3c984ee6dd81476985c96ac4a74ce219)
+(local Windows `b2607f6b544e319f4c766c62d4cfe631795cfcc1e136018762f860f714745ae7`)
+improved draws/s 49.4 → 58.4 and 49.8 → 57.7. Completed turns/s rose
+49.3 → 57.2 and 48.7 → 56.0. P99 fell 34.4 → 28.3 and 37.7 → 29.0.
+First-draw age rose 14.6 → 17.5 and 17.0 → 17.5 ms p95. From the
+*previous* completion to this draw, p95 fell 43.0 → 38.7 and 46.0 → 41.9.
+This includes the next turn. The peak material lag stayed at one turn.
+
+On turns 41–100 the separate trace put columns at 13.61 → 6.92 ms.
+Over 101–180 they took 9.57 → 6.17, while flux went 2.21 → 2.47,
+apply 1.01 → 1.22 and Head Flow 1.35 → 1.58. Occupancy cost 3.19 → 3.15.
+On average 1.30 million of 1.90 million visited rows used direct deep
+head propagation, with 16,514 boundary faces, 24,594 units of boundary
+transfer and 1,142 body pressure contributions per turn. Exposure,
+spray, hull columns and all lateral transfers still run. Grouping the
+residual faces and skipping zero-transfer rows failed to improve both
+orders and remains outside the candidate.
 
 ## Destruction at Scale II · retained comparison
 
