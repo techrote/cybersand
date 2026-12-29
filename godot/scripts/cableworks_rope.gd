@@ -41,6 +41,10 @@ var _pivots := PackedVector2Array() # From player to hook.
 var _inward := PackedVector2Array()
 var _length := 0.0
 var _next := Vector2.INF
+# Retain the actual cast sample. The rig can move between acquisition
+# and presentation, particularly on a fast downward pass.
+var _sight_from := Vector2.INF
+var _clear_end := Vector2.INF
 var _pull := Vector2.ZERO
 var _reaction := Vector2.ZERO
 
@@ -64,6 +68,8 @@ func cancel() -> void:
 	_event = ""
 	_event_time = 0.0
 	_next = Vector2.INF
+	_sight_from = Vector2.INF
+	_clear_end = Vector2.INF
 	_next_assisted = false
 	_cast_buffer = 0.0
 	_braced = false
@@ -108,13 +114,17 @@ func _sight(rig, direction: Vector2, reserve_rays: int = 0) -> Dictionary:
 	var reach: Vector2 = direction.normalized() * float(tune.reach)
 	_next = Vector2.INF
 	_next_assisted = false
+	_sight_from = Vector2.INF
+	_clear_end = Vector2.INF
 	var remaining: int = rig.MAX_RAYS - rig._ray_count
 	if remaining <= reserve_rays: return {}
+	_sight_from = start
 	var hit: Dictionary = rig._ray(start, start + reach)
 	if not hit.is_empty():
 		if not rig._holds(hit): return {}
 		_next = hit.position
 		return hit
+	_clear_end = start + reach
 	if tune.assist <= 0.0: return {}
 	for fraction: float in FAN:
 		if rig.MAX_RAYS - rig._ray_count < reserve_rays + 2: break
@@ -125,6 +135,7 @@ func _sight(rig, direction: Vector2, reserve_rays: int = 0) -> Dictionary:
 				hit = probe
 		if not hit.is_empty():
 			_next = hit.position
+			_clear_end = Vector2.INF
 			_next_assisted = true
 			break
 	return hit
@@ -463,6 +474,9 @@ func observation(rig) -> Dictionary:
 		points.append(rig.anchor)
 		for i in range(1, points.size()): span += points[i-1].distance_to(points[i])
 	return {"next":_next, "profile": profile, "slot": slot, "points": points, "pivots": _pivots.duplicate(),
+		"clear_end":_clear_end, "sampled":_sight_from.is_finite(),
+		"catch_distance":_sight_from.distance_to(_next) if _next.is_finite() else 0.0,
+		"latched":rig.rope_attached and not rig._action.get("primary",false),
 		"reach":tune.reach, "payout":rig.rope_length, "slack":maxf(0.0,rig.rope_length - span),
 		"lead":tune.lead, "assist":tune.assist, "next_assisted":_next_assisted, "assisted":_assisted,
 		"buffered":_cast_buffer, "braced":_braced, "slip":_slip, "grip":_grip,

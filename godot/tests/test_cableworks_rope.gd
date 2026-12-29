@@ -114,9 +114,11 @@ func reach_and_assist() -> void:
 	var edge := Vector2(-32,-58)
 	var raw := command({"aim":edge})
 	check(not raw.cable.next.is_finite() and not raw.cable.next_assisted,"no automatic aim correction")
+	check(raw.cable.clear_end.is_equal_approx(START+edge.normalized()*112),"empty sight stops at Free range")
 	var packet := {"aim":edge,"cw_tuning":{"assist":6.0}}
 	var preview := command(packet)
 	check(preview.cable.next_assisted and preview.cable.next.x > 120.0,"visible assisted target")
+	check(not preview.cable.clear_end.is_finite() and is_equal_approx(preview.cable.catch_distance,START.distance_to(preview.cable.next)),"assisted preview replaces range cap with a real distance")
 	packet.primary = true
 	var saved := command(packet)
 	check(saved.cable.assisted and saved.rope_attached and saved.anchor == preview.cable.next,"preview and acquisition agree")
@@ -124,6 +126,7 @@ func reach_and_assist() -> void:
 	command({})
 	var fresh := command({"primary":true,"aim":Vector2.UP,"cw_tuning":{"assist":6.0,"buffer":0.0}})
 	check(not fresh.cable.assisted and fresh.anchor == Vector2(150,158),"direct hit wins and zero buffer still casts")
+	check(fresh.cable.sampled and fresh.cable.catch_distance == 58 and not fresh.cable.latched, "measured direct hold")
 	command({"cw_tuning":{"rehook":0.05}})
 	var queued := command({"primary":true,"aim":Vector2.UP,"cw_tuning":{"buffer":0.09}})
 	check(queued.cable.buffered > 0.0 and not queued.rope_attached,"queue during cooldown")

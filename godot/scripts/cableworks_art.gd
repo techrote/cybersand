@@ -63,6 +63,8 @@ func _line(canvas,root: Vector2,line: Dictionary,scale: float,radius: float) -> 
 		if line.moving:
 			_ring(canvas,at,radius*1.11,ink)
 		if line.get("assisted",false): canvas.draw_circle(at,r*0.56,ASSIST)
+	if line.get("clear_end",Vector2.INF).is_finite() and points.is_empty():
+		_reach(canvas,root,canvas._point(line.clear_end),radius)
 	if line.next.is_finite():
 		var target: Vector2 = canvas._point(line.next)
 		var hint := ASSIST if line.get("next_assisted",false) else PALE
@@ -84,6 +86,23 @@ func _line(canvas,root: Vector2,line: Dictionary,scale: float,radius: float) -> 
 				if root.distance_squared_to(candidate)<root.distance_squared_to(end): end = candidate
 			_plate(canvas,Transform2D(along.angle(),end),minf(radius,8.0),
 				[Vector2(0.7,0),Vector2(-0.6,0.65),Vector2(-0.6,-0.65)],hint)
+
+# A short crossbar ends an empty sight line. Don't paint a full circle
+# over the level or imply a possible catch through an intervening body.
+func _reach(canvas,root: Vector2,tip: Vector2,r: float) -> void:
+	if not Rect2(Vector2.ZERO,canvas.size).has_point(root): return
+	var axis := root.direction_to(tip)
+	var normal := axis.orthogonal()
+	var length := root.distance_to(tip)
+	if length < 4*r: return
+	for i in [0.25,0.5,0.75]:
+		var p := root.lerp(tip,i)
+		if p.distance_to(root) < 3*r: continue
+		canvas.draw_line(p-axis*2.0,p+axis*2.0,Color(DARK,0.7),3.0,true)
+		canvas.draw_line(p-axis*2.0,p+axis*2.0,Color(PALE,0.8),1.3,true)
+	var bar := normal*clampf(r*0.82,5.0,10.0)
+	canvas.draw_line(tip-bar,tip+bar,DARK,4.0,true)
+	canvas.draw_line(tip-bar,tip+bar,CORAL,2.0,true)
 
 func _ring(canvas,point: Vector2,r: float,c: Color,a: float=0.0,b: float=TAU) -> void:
 	canvas.draw_arc(point,r,a,b,24,DARK,3.4,true)
