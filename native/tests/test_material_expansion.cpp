@@ -286,7 +286,23 @@ void stock_in_rubble() {
 void acid_and_rest() {
     auto w = world(); fill(w, 10, 30, 30, 10, Material::GlazedLining); fill(w, 14, 26, 20, 10, Material::Acid); run(w, 600); CHECK(count(w, Material::GlazedLining) == 300 - 20 * 6);
     // idle cells sleep: a wall of every fixed addition does no work and changes nothing
-    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 328; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
+    auto i = world();
+    int x = 2;
+    for (std::uint16_t id = 198; id <= 328; ++id) {
+        const auto m = static_cast<Material>(id);
+        if (material_definition(m).state != MaterialState::Solid || m == Material::ShutterCell ||
+            m == Material::ShutterSlat || m == Material::SwollenClay) continue;
+        const auto col = x % 60, row = 4 + x / 60 * 4;
+        if (m == Material::LavaCrust) {
+            // Fresh crust is hot and can drop if unsupported. This test
+            // measures an idle wall, so start with a supported cold sample.
+            CHECK(i.set_cell_state(col, row, m, 0, 0));
+            i.set(col, row + 1, Material::Wall);
+        } else {
+            i.set(col, row, m);
+        }
+        x += 3;
+    }
     run(i, 64); const auto stats = i.tick(); CHECK(stats.active_blocks_after == 0 && stats.moved_cells == 0);
 }
 }  // namespace
