@@ -64,7 +64,7 @@ exercise the shared entry point.
 ## Which changes require fresh strain input?
 
 The mutation journal flags a block on material change, including merged
-worker writes. Thermal and timer changes alone cannot change that input.
+worker writes. The bulk Wave merge flags its changed rectangle on material transitions. Thermal and timer changes alone cannot change that input.
 The terrain row comparison still catches topology changes. For moving
 occupancy, `World::masked_blocks` counts the actual covered cells in each
 8 × 8 block. The coordinator compares the union of the previous and next
@@ -77,6 +77,17 @@ The ledger's `strain_block_visits` counts block reads and
 `strain_graph_builds` counts connectivity rebuilds. Neither measures a
 fracture. The topology and strength passes can still reach an entire real
 span. Editing root membership can explicitly reseed the census on Apply.
+
+The 29 December 2026 WSL2 run used GCC 13.3.0 with `-O2` at
+`37ea90698e` plus the Water regression committed in `0b3362868b`.
+From the repository root use `make -j2 BUILD_DIR=/tmp/osh-native-tests
+/tmp/osh-native-tests/test_object_shard_admission
+/tmp/osh-native-tests/test_object_shard_coordinator`. The admission test passed
+209,005 checks in its 120-second budget. Replacing just
+`world_wave.inc` with the prior version failed the load refresh and
+block read assertions. The coordinator passed 638,176 checks within
+360 seconds. The standalone C++20 `test_object_shard_strain.cpp`
+build with `-Inative/include` passed 232 checks within 60 seconds.
 
 ## When can I stop a support walk or reuse a release witness?
 

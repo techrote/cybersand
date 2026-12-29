@@ -189,6 +189,15 @@ floor and produced subsequent overloads. The gantry released its load and
 its own 1,470-cell body. The receipt SHA-256 was
 `ffd027bbb56bf6bd46ef7b53fc3b3547fde432ce4fc75220379f2f7a1e014a85`.
 
+The same Windows setup and DLL at `549520c444` passed 235 checks,
+including picking the airborne body, locating its authored source at
+(104, 120) and undoing that edit. The updated receipt SHA-256 was
+`befc8d88826b21ac358972e4b755f7ee22725857096ae3cbcdbf4fc57a45e317`.
+The separate Vulkan run at 1280 x 720 passed all 40 checks with
+`--script res://tests/test_workbench_structures_lab.gd --quit-after 2400`.
+Tide Mill on the earlier `a50b26affe` development build passed 15 checks
+using `res://tests/test_workbench_worlds.gd -- --world=tidemill`.
+
 Run the command below to capture the weak drop with Vulkan. Repeat with
 `--proof=drop` and a separate output folder for the catch. For the headless
 checks, replace `--rendering-driver vulkan` with `--headless` and omit
