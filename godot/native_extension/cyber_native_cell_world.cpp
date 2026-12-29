@@ -1479,8 +1479,9 @@ Array CyberNativeCellWorld::body_configuration(const RID& body, Object* node) {
     result.push_back(shapes); result.push_back(places); result.push_back(slots);
     return result;
 }
-// Every piece with its cells, frozen and shared between equal reads: for the one
-// reader that draws them each turn. It carries no ledger or metrics.
+// Frozen cell data shared between equal reads by the owner. Drawing and
+// lay/crumble targeting both need current carriers without the full ledger.
+// Native checks edit witnesses again before mutation.
 Dictionary CyberNativeCellWorld::object_shard_presentation_snapshot() {
     if (!shard_owner()) return {};
     if (object_shard_m5_ && object_shard_m5_->pending()) return shard_lab_->snapshot(false, true);
