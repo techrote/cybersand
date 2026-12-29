@@ -14,10 +14,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 The [combined district](../operations/living-machine.md) adds one editable
 4864 × 1408 Observer start above the #1085 and #1087 maps. Windows Vulkan
-witnesses include both water routes, the west wash, the independent crop
-press and the steam-operated cullet return. The press is finite. There is
+witnesses include both water routes, the wet kelp beds, the crop press,
+its coral receiver and the cast rack feeding the roof still. The press is finite. There is
 no claim of a perpetual harvest or an actor route. This uses the existing
-native materials and Breakable seams without the separate #1088 work.
+native materials and Breakable seams. The separate #1088 and #1089
+branches have independent registry changes. This district preloads the
+five Workbench bookmarks and retains the three editable wall planes.
 
 ## Busy Worlds · Windows candidate
 

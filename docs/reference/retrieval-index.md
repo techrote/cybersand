@@ -987,7 +987,9 @@ production-default promotion.
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
 | How do I fire or interrupt Salt Choir's Living Machine? | [Hopper and bypass](../operations/living-machine.md#how-do-i-start-the-machine) |
-| Where are the K2 valve, crop press and coral in the Living Machine? | [Small switches](../operations/living-machine.md#where-are-the-living-beds-and-the-small-switches) |
+| How do I jump between the Living Machine inspection cameras? | [Alt+1 through Alt+5](../operations/living-machine.md#where-are-the-inspection-views) |
+| How do I switch the Living Machine K2 valve between the assay and lime press? | [Switchyard controls](../operations/living-machine.md#how-do-i-switch-between-the-assay-and-the-lime-press) |
+| Where are the crop press and coral in the Living Machine? | [Living production](../operations/living-machine.md#where-are-the-living-beds-and-the-small-switches) |
 | How do I start the Matterworks machine? | [Start it](../operations/matterworks.md#how-do-i-start-it) |
 | How do I send the Matterworks water to the sump instead? | [The other outcome](../operations/matterworks.md#how-do-i-choose-the-other-outcome) |
 | How do I open or edit the Salt Choir districts? | [Open and edit](../operations/salt-choir.md#how-do-i-open-and-edit-one) |

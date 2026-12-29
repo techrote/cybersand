@@ -15,17 +15,17 @@ import package as ship_package
 
 SHOTS = {
     '01 Hull': 'views/wide views/headworks views/concourse views/greenhouse views/machine',
-    '02 Starter': 'start/opening start/contact panorama/closed start/wash start/flume start/pour',
-    '03 Return': 'panorama/loaded start/result panorama/empty start/mould start/kelp',
-    '04 Cut': 'panorama/bypass cut/drain cut/sump',
-    '05 Gallery': 'panorama/gallery west/dropped panorama/clean west/acid west/ash',
-    '06 Etch': 'panorama/etch west/assay',
-    '07 Terraces': 'grow/terraces grow/cascade grow/pond',
-    '08 Press': 'start/press0 start/press1 start/press2 grow/press',
-    '09 Switch': 'views/loom k2/dry k2/right sever/left',
-    '10 Well': 'east/before east/beam',
-    '11 Recovery': 'east/intake east/melt east/flood east/steam east/basket',
-    '12 Still': 'east/still east/smoke east/quenched',
+    '02 Starter': 'panorama/loaded return/contact panorama/closed return/wash return/pour',
+    '03 Diversion': 'panorama/bypass divert/cold divert/hold',
+    '04 Nursery': 'return/tip0 return/tip1 return/bud return/grown',
+    '05 Press': 'return/press0 return/press1 return/press2',
+    '06 Valve': 'pilot/ready pilot/plug pilot/routed sever/left',
+    '07 Assay': 'pilot/sealed pilot/primed pilot/oil pilot/spent',
+    '08 Well': 'reveal/before reveal/beam',
+    '09 Recovery': 'return/cold return/thaw return/feed return/bell return/return return/salt',
+    '10 Counter': 'return/bank0 return/bank1',
+    '11 Sockets': 'sockets/cast0 sockets/cast1 sockets/cast2 sockets/plume sockets/condensed',
+    '12 Inspection': 'navigate/view1 navigate/view2 navigate/view3 navigate/view4 navigate/view5',
     '13 Reopened': 'edit/patch',
 }
 
@@ -63,6 +63,7 @@ def main():
     ship_package.GUIDE = 'docs/operations/living-machine.md'
     ship_package.EXTRA = (
         'tools/living_machine', 'tools/matterworks', 'tools/reaction_atlas/grid_mech.py',
+        'native/src/world_living_kernels.inc', 'native/include/cybersand/material_mechanical_compat.hpp',
         'docs/operations/salt-choir.md', 'docs/operations/matterworks.md',
         'docs/operations/materials-reactions-light.md', 'docs/operations/reaction-atlas.md',
         'docs/operations/reaction-quality.md', 'tools/reaction_atlas/quality/LEDGER.md',

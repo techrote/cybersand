@@ -2,7 +2,54 @@
 
 Read the [operating guide](../../docs/operations/living-machine.md) for where to intervene and [sources](sources.md) for the donor inventory and its limits. Counts here measure material cells in particular windows. They are observations of these runs, not yield promises, conserved volumes or frame timings.
 
-## Identity and custody
+## Completion pass
+
+The new work extends `284fc715edd8592f0263a89b8e2ad5fbbdad459e`. The donor ancestry, runtime, operating system and renderer below still apply. At selection #1085 and #1087 were drafts. The candidate is based on #1087, over #1085 and main. On the completion pass the other open drafts [Structures](https://github.com/techrote/cybersand/pull/1088) at `5bba55f88e33acd01b8ec64a2c40610b03a96214` and [Cableworks](https://github.com/techrote/cybersand/pull/1089) at `2c76ea0d194bd753671c4976b86fe4f442eb3671` also touch map registration and documentation. When reconciling them, retain each map entry and demolition choice, the Structures validation and the separate document routes. Neither branch is a dependency here.
+
+### Current map and Vulkan observations
+
+Map checkpoint `2623f901e412295e13c0bd460c95d610be746c2e` follows `9f9c68f93f8cb89d3db0de2a9952355f1983630d` and `71a1f6f4da2a1280435e13a583f010bc358038e5`. The last revision changed 310 Play cells in the pilot at x 1127–1169, y 65–96, plus a local light strip on the trim plane. The starter, casting path, living beds, roof and eastern return retained their geometry. The Windows runtime hashes in the original identity section still apply. The final launcher uses the same 1600 × 900 lit opening.
+
+| Authored file or plane | SHA-256 |
+| --- | --- |
+| livingmachine.json | `0980fdfe5c0808057a3c8b36aa8dd5108d3acec61c2212d7fdfd66cf06ca2d2b` |
+| livingmachine.play | `10d53a2fc5560c138b91c7d7de2883e12735521a0a5716cc2b60f18b5881c2d5` |
+| Expanded ID16 and finish bytes | `c4d99292e049b2675620cc2227dddc2f97ecd9689d5690d01bd632fd86e7599f` |
+
+The map uses 149 Play IDs including empty. 334,053 cells use IDs above 255 and 1,454,022 carry a finish. The [takes](takes.json) are external test inputs. All work below ran in the ordinary Vulkan Workbench in private profiles with default worker selection. The bookmark check reported Wave Flow with two substeps and spill enabled. Counts describe the sampling windows in [check.py](check.py). A physical unit can leave the counting window, so these counts do not measure conserved volume.
+
+| Installation and run | Observation |
+| --- | --- |
+| Hopper, `return` on 71a1f6f4da | The west wash cleared all 1,017 sludge. The basin had 3,495 Swollen Clay, the bypass sump stayed empty and the hearth spent its charge. At turn 8,740 the mould had 3,301 Lava, 203 Lava Crust and 222 tripped cells. The lime return held 9,658 Water. |
+| Cut, `divert` on 71a1f6f4da | At 3,300 turns there were 25,564 Water in the sump. The west wash cleared. All 3,300 Thermite Brick and 1,312 hearth sodium stayed loaded. Zero melt, trip, return or fresh nursery water. All 68 glass cells remained on the eastern racks. |
+| Cultivation, same pair | At turn 730 the pan had 91 Waste, 56 Feed and 184 Branchite, with 41 Lumen Coral in its receiver. By 3,720 the counts were 100, 57, 209 and 79. The fresh bed went from three to 122 kelp with 3,036 Water. At the end it held 3,026 Water. In the cut run the fresh bed stayed at three, while the brine bed reached 124 in both. Both presses ran. These are independent finite crops. |
+| Keel signal and recovery, same pair | The mould called the lower glassworks. Thirteen hot overflow cells tripped. One pilot grain reached the upper counter, 67 Cullet reached the basket and the finishing bed received 1,348 Brine with 67 Cobblestone and eight Verdigris Copper. The cut arm produced none. |
+| Switchyard, `fork` and `pilot` on 2623f901e4 | The separate toe waited for an accepted radius-six blast. The short run showed four Scar Tissue before water reached the right catch. In the long run the spill was opened first. At 1,670 turns, Water left/right was 0/221 and the primer held 1,216 Brine. At 6,470 it was empty, 78 Tar Block had formed and 463 Soda Ash were in the tray. Acid there fell from 1,364 to 183. All 2,466 lining cells stayed in the vessel window. The assay glass also fell from 266 to 56 and its acid from 1,207 to 31. No acid was outside these two windows at the last sample. This does not establish a chemical breach of intact glass. |
+| Bypass, `sever` on 2623f901e4 | Breakable off, two-cell edit then Spark. No scar, 662 Water left, zero right, 52 set lime cells and the full primer. The matched native crop at 1,200 ticks yielded idle 0/0, intact 0/240 and cut 668/0. |
+| Roof sockets, retained `sockets` capture | Earlier local Play SHA-256 `e7bcda9b06c094dc9befe1138dd27f402a1c7e37e9b3558fe34c72aa3296d8b8`. With Breakable off the first cut gave zero water beyond the sealed sockets and zero discharge. After the second cut, 1,250 Water reached the receiver and the hood had 68 Coal and 230 Smoke, with 2,961 Water in the discharge. This independent roof sequence predates the lower overflow change. |
+| Inspection and editing on 2623f901e4 | `navigate` recalled all five views, replaced slot one, blasted the hopper and restored the shoe and original first frame through Again. `edit` saved the 24-cell brick patch, reopened it in a second process and saved another copy with identical baseline and scene digests `84f730a73fa3c661 6ee8ef6d87db2905`. All strokes, finish bytes, wall rectangles, lights and the keep-wall region matched. The `reveal` pair shows the separate beam after the shutter cut. |
+
+**Capture scope.** The action frames in Views 02–05 and 09–10 reuse the integrated starter and diversion observations above. Paused framing comparisons in those groups use the revised map. The original K2 cap in that run fell prematurely, so those runs cannot qualify the switchyard. A trial tying its cap across the load-bearing walls tipped the shop when cut. The new toe hangs from a short post. Reed seals both flanks. Use the separate Views 06–07 for the repaired pilot and two-cell cut. Group 11 retains the roof capture. Other views show the revised map. Exact material inputs and resets are in the [guide](../../docs/operations/living-machine.md). No actor routes, controller events or perpetual yield are implied.
+
+### What changed in the nursery?
+
+At the earlier checkpoint the header opened, yet water covered the three growth sites. The [living rule](../../native/src/world_living_kernels.inc) needs Water, Brine or Tide Kelp next to a tip and a vacant bud site. No soil pulse can clear a flooded bud. Heat, acid, sludge and inhibitors are also inappropriate. A one-column trial grew in the headless World but lost diagonal sprouts as ash with Breakable. The new six starts sit on sheltered toes. A corner admits liquid contact below each stem and a two-cell guide keeps new growth supported. With a pulse on the nursery lead alone the fresh and saline crops reached 122 and 124 in isolated Breakable. The two reservoirs have different geometry and release times. The unwatered fresh control stays at three. No growth was painted into the guides.
+
+### Native comparisons on the revised installations
+
+All counts are cells in the windows defined by the recipes. The excerpt below uses the same Windows DLL as the full shots. Local material comparisons use Wave Flow and omit structural simulation.
+
+* **Press** at tick 1,000. Open pan Waste, Feed and Branchite reached 304, 11 and 213. The tip grew from 28 at tick 150 to 63. Cutting the return preserved all three pan counts and held the tip at 28. A capped inlet and omitted vine each gave 0, 0 and 0. Without snails the counts were 312, 0 and 0. Without seed they were 215, 104 and 0 and the coral reached 61. At tick 1,500 the capped case produced 49 Branchite. The short control avoids counting expired grazers as a separate crop. At the same late observation the fresh bed held 3,073 Water and 122 kelp, and the brine bed 1,619 Brine and 124 kelp. The wet stairs delivered 1,120 Water and 20 Dock Moss to the case with zero water in its dry half.
+* **Recovery** at tick 5,000. Both primer runs made 78 Tar Block. The intact line delivered 673 Soda Ash and left 716 Acid in the sump. Cutting the oil return left zero delivered ash and 1,343 Acid. Opening the glass etch seal instead left the service brine intact. At tick 600 the rusted and plain steel membranes had fallen from 232 and 156 to 136 and 43. This independent input also released ash. All 2,466 Glazed Lining cells remained.
+* **Roof**. Twenty glass plugs held against water with backing removed. Opening six delivered 1,064 Water by tick 1,250. The open hood saw 122 Smoke at tick 2,000. At 3,200 exposed and shielded oil counted 55 and 765, with 68 Coal and 2,968 Water below the condenser. Sealing the flue still burned oil but gave zero hood smoke, coal and discharge. Upper crop SHA-256 `9890d4e0348a9ede10cd5ea7bda740fde4d10604d14e53932f037810ed45d06a`.
+* **Lower glassworks**. The keel pulse set 23 lime cells by tick 900. At 1,850 there were 1,749 Water in the furnace window, 86 Fire and 1,273 Steam. At tick 3,400 there was one pilot, no stock on the rack, 67 Cullet in the basket and 1,049 Brine, 9 Verdigris Copper and 74 Cobblestone in the polishing bed. The manual toe gave 67 and 1,215 Brine. Blocking the pilot stalled the single grain at 4733,1153. Removing the bell left it unspent. Both retained all 67 bank cells and produced zero basket or polishing products. Lower crop SHA-256 `09bce9f40968c36ff15e803f66c6b4bf7609f2976229b4a32505067edf80ae83`.
+* **Integrated failure during development**. Lava could bury the low floats below a tilted crust while meltwater pooled above them. The upper float and Sentry Plate on the trough wall let either water or a hot overflow call for the deluge. A tripped plate establishes hot contact. Counts alone cannot establish which of several contacts first fired the header.
+
+### Wall packing and editing
+
+The unpacked stamps for this drawing numbered 29,689 / 29,654 / 29,625. [Packing](plates.py) extends same-paint strips across cells due to be painted later on that same plane. It checks both the 16,777,216-write ceiling and exact ID and finish equality after rebuilding each raster. The three lists now hold 25,534 / 24,514 / 20,430 rectangles, leaving 7,234 / 8,254 / 12,338 slots against 32,768 each. The two attached planes and distant wall retain their separate depths. No bitmap substitution or changed render budget. The five optional camera frames are offered to the existing bookmark slots after installation. The current World owns overrides. An accepted Again restores the original suggestions without persisting user history.
+
+## Original checkpoint identity and custody
 
 - At selection, main was `99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b`. The candidate includes the unchanged [Salt Choir V2](https://github.com/techrote/cybersand/pull/1085) head `e7d0f7483109972b6b015bc02d25f242542cb02a` and [Domino Run](https://github.com/techrote/cybersand/pull/1087) head `7bff61577fb721e42de37493eea3258c1455ef1e` in order. The matched concept and Vulkan views informed the lens, terraces, glasshouse and dark well. The live donor planes and recipes determined the apertures and material contacts. [Structures Lab](https://github.com/techrote/cybersand/pull/1088) was separate and unmerged. No hardpoints, engine changes or pre-spawned bodies were added.
 - The private Dot pack SHA-256 was `00841bcd0107cc4f88ca71464191f3eaf2da513e61f400eac6b0922b4ee15505`. All 97 manifest entries matched. Direct Play expanded to `88b5f7e562644f121b002b3735317a34458f0ab709457071eb8e45d4ba1b3840`. Hourly was `061708c1c278eeb19df7b5b019367bc469364da7`. Direct used sampled controller edits. Those edits are **scripted prototype** evidence only. Neither archive nor controller is distributed. [ACAC 2](https://github.com/techrote/ACAC/pull/2) was inspected at `4a49bbd07a804e89b5a0b2e8e6e093e59d61a4c0`.
@@ -10,7 +57,7 @@ Read the [operating guide](../../docs/operations/living-machine.md) for where to
 - Windows Godot 4.7 stable official 5b4e0cb0f SHA-256 `b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8`. CyberSand DLL `2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447`. Rapier2D v0.35.2 DLL `8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`. Vulkan 1.4.312 Forward+, NVIDIA TITAN RTX, blit publication. No Web or other platform run.
 - SHA-256 of the expanded Play plane is `7a822e0c8aac99e6d79c8619e6512b6b5baae309121358a2c3d1755517bac552`, compressed `6075979f29fff23db9569eb2f77f191bf52256798c8c4dc6c6d800a2c581a602`, JSON `c83664aae242d703f2a3fb12ead94a504dedd6256ae7ed5ea2048b361a421a80` with LF. Catalogue 0–328, invalid 10. Play uses 147 IDs including empty, 332,802 cells above ID 255 and 1,426,606 with nonzero finish. Sentry Plate 327 becomes 328 at runtime.
 
-## Integrated workbench observations
+## Original Workbench observations through 284fc715ed
 
 The [takes](takes.json) describe external camera positions and user interventions. No runtime job, timer, sampled patch, remote edit, hidden stage trigger or actor route is embedded in the map. Each run starts over. Breakable was on except for the K2 material edits and the save. The [reader](check.py) uses the full 16-bit publication. The cameras paused at stage boundaries. Counts below use the listed windows in that reader. Workbench kept its normal worker settings, which the capture tool does not log.
 
@@ -25,7 +72,7 @@ The [takes](takes.json) describe external camera positions and user intervention
 | **Manual opening → native**, instrument tower | The shutter dropped and the beam reached the prototype. The lower line finished with 23 Concrete, zero of 1,304 sodium and all 67 Drop Glass recovered as Cullet. Roof oil fell from 1,683 to 1,014, with 64 Coal and 2,698 Water in the discharge. The final UI string said “Nothing standing there to cut” after the accepted blasts. The blast records, cells and paired views establish what moved. |
 | **Editable**, two processes | Pasted 6 × 4 Red Brick at 1228,717, saved MachinePatch, loaded in a second process and saved MachineCopy. Both retained all 20,545,536 original Play bytes, the separate stroke, all back rectangles, keep-wall area and all 12 lights. The reopened live region contained 24 Red Brick. The harness reported baseline/document digests `7ace769bdefa641d c513ad3e6f031f00`. The first test incorrectly expected 24 differences in the stored baseline. The standard format stores the edits separately. |
 
-## Native controls and limits
+## Original native controls and limits
 
 - **Acid and wet treatments**. At 800 ticks the 144-cell gates retained Copper 7, Steel Plate 16, Rusted Steel 7 and Metal 0. Plain Wall, Chemical Glass, Glazed Lining and Enamel Steel each retained 144, with zero acid underneath. This disagrees with the older Chemical Glass breach. Finish alone offers no guarantee. With freshwater the wash cleared by 480, salt first left 97 at 480 then zero by 560. Broken lead retained 1,017 at 2,300. Brine arrived (972) and left 405 sludge. Fresh catch 3,708 Water, seal 177. Assay 6 patina and 78 tar.
 - **Valve**. The 512-square crop at 1,200 ticks gave idle 0/0, armed 0/316 and cut 734/0 in the two catches. Four scar cells at 60 only when armed.
@@ -46,10 +93,10 @@ python tools/living_machine/containment.py
 python tools/living_machine/research.py
 python tools/living_machine/gardens.py
 python tools/living_machine/gardens.py --roots
-foreach ($job in 'start','cut','east','west','grow','edit','views','panorama','k2','sever') {
+foreach ($job in 'return','divert','pilot','sever','sockets','reveal','navigate','edit','views','panorama') {
     python tools/living_machine/check.py "C:/checks/$job" $job
 }
 python tools/living_machine/package.py C:/export C:/Godot47 --shots C:/checks --zip
 ```
 
-Only `district.py` writes the exemplar. It places four local coordinate systems at x = 0, 1024, 2752 and 4096 on a shared deck at y = 300. The right-hand shaft receives a signal at y = 1150, the west wash at 1010. The checker compares the regenerated arrays, apertures and leads. Rear rectangles total 29,601 / 29,456 / 29,625 against 32,768 per layer. No engine limits were changed. The full overview in Views assembles eight adjacent lit cameras. Seams can show local light and parallax differences. The other captures are individual camera frames.
+Only `district.py` writes the exemplar. It places four local coordinate systems at x = 0, 1024, 2752 and 4096 on a shared deck at y = 300. The right-hand shaft receives a signal at y = 1150, the west wash at 1010, and the primer at 850. The keel lead at y = 1391 feeds the glassworks. The checker compares the regenerated arrays, apertures and leads. The original 284fc715ed rear planes had 29,601 / 29,456 / 29,625 rectangles. No engine limits were changed. The full overview in Views assembles eight adjacent lit cameras. Seams can show local light and parallax differences. The other captures are individual camera frames.
