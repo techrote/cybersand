@@ -37,6 +37,8 @@ const MAX_BUTTON_EDGES: int = 24
 const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const Boats = preload("res://scripts/pixelboat_profile.gd")
+const CableTools = preload("res://scripts/cableworks_tools.gd")
+const CableSettings = preload("res://scripts/cableworks_settings.gd")
 const BoatInput = preload("res://scripts/pixelboats_input.gd")
 const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
 const ACTION_KEYS: Array[String] = ["pixelflyers", "boat", "tracks", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
@@ -1312,7 +1314,7 @@ static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 		and float(value) == floorf(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
-static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictionary:
+static func normalized_action(value: Variant, boat_axes: bool = false, cable_model: String = "") -> Dictionary:
 	if not value is Dictionary or value.is_empty():
 		return {}
 	var result: Dictionary = {"move": Vector2.ZERO, "aim": Vector2.ZERO, "effort": 0.7,
@@ -1322,9 +1324,28 @@ static func normalized_action(value: Variant, boat_axes: bool = false) -> Dictio
 		if not key is String and not key is StringName:
 			return {}
 		var name: String = str(key)
-		if name not in ACTION_KEYS:
-			return {}
 		var item: Variant = value[key]
+		if name not in ACTION_KEYS:
+			# Keep the wire contract closed for every stock actor.
+			if cable_model not in CableSettings.IDS: return {}
+			match name:
+				"cw_slot":
+					if not _integer(item,0,3) or (item != 0 and cable_model not in CableSettings.QUICK): return {}
+					result[name] = int(item)
+				"cw_jet":
+					if not _integer(item,-1,1): return {}
+					result[name] = int(item)
+				"cw_latch":
+					if not item is bool: return {}
+					result[name] = item
+				"cw_tool":
+					if not _integer(item,0,CableTools.TOOLS.size()-1): return {}
+					result[name] = int(item)
+				"cw_tuning":
+					if not CableSettings.valid(item): return {}
+					result[name] = item.duplicate()
+				_: return {}
+			continue
 		if name == "tracks":
 			if not preload("res://scripts/pixeltanks/workbench_tracked_input.gd").valid(item): return {}
 			result[name] = item.duplicate(true)
@@ -1412,7 +1433,7 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		return _reject("observation_not_issued", actor_id)
 	var flight: bool = is_flight_actor(actor_id)
 	var boat_axes: bool = StringName(str(_definitions[actor_id].model)) in Boats.IDS
-	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes)
+	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes,str(_definitions[actor_id].model))
 	if action.is_empty():
 		return _reject("action", actor_id)
 	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
@@ -1454,6 +1475,14 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		_accepted_buttons[actor_id]["boat_" + button] = bool(action.get("boat",{}).get(button,false))
 	_sequences[actor_id] = int(command.sequence)
 	_deadlines[actor_id] = observed + int(command.lease_ticks)
+	# A regular keyboard sample can follow a quick tap before the next
+	# physics turn. Coalesce each pulse once, retaining the last selection.
+	var pending: Dictionary = _commands[actor_id]
+	if pending.get("cw_slot",0) != 0 and action.get("cw_slot",0) == 0:
+		action.cw_slot = pending.cw_slot
+		action.cw_tuning = pending.get("cw_tuning",{})
+	if pending.get("cw_jet",0) != 0 and action.get("cw_jet",0) == 0:
+		action.cw_jet = pending.cw_jet
 	_commands[actor_id] = action
 	if flight:
 		_flight_commands[actor_id] = {"requested_action": command.action.duplicate(true),
@@ -1483,9 +1512,12 @@ func workbench_input_view(actor_id: int, issue: bool = false) -> Dictionary:
 	var rig: Node = _rigs[actor_id]
 	if issue and not _suspended and str(rig.fault).is_empty() and bool(_workbench_configuration(actor_id).enabled):
 		_issued[actor_id][tick % (MAX_LEASE+1)] = tick
-	return {"run_id":run_id,"actor_id":actor_id,"epoch":epoch,"tick":tick,
+	var view := {"run_id":run_id,"actor_id":actor_id,"epoch":epoch,"tick":tick,
 		"observation_id":_observation_id(actor_id,tick),"model":str(_definitions[actor_id].model),
 		"aim":rig._observation.get("aim",Vector2.RIGHT),"equipment":_equipment[actor_id].observation()}
+	if view.model in CableSettings.IDS:
+		view["cable"] = rig._observation.get("cable",{}).duplicate(true)
+	return view
 
 
 func submit_local(actor_id: int, action: Dictionary, producer: StringName, lease: int = 6) -> bool:
@@ -1645,6 +1677,10 @@ func advance(delta: float) -> void:
 				cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
 				_fallback_reasons[index] = "fault" if not str(_rigs[index].fault).is_empty() else "expired"
 		var command: Dictionary = _commands[index].duplicate(true)
+		# One-shot pulses never repeat for the remaining lease. Cancel,
+		# takeover and expiry already discard the command as a whole.
+		if command.has("cw_slot"): _commands[index].cw_slot = 0
+		if command.has("cw_jet"): _commands[index].cw_jet = 0
 		if not command.is_empty() and not is_flight_actor(index):
 			# Preserve a quick press and release across physical samples. Each
 			# button changes at most once per tick; cancellation never drains it.

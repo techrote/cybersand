@@ -7731,6 +7731,7 @@ func cancel_playable_course_input() -> void:
 	if shared_workbench != null:
 		_actor_input_rearm = true
 		shared_workbench.cancel_stroke()
+		if is_instance_valid(shared_workbench.cableworks): shared_workbench.cableworks.cancel()
 		if physical_actor_session != null and shared_workbench.pilot_slot >= 0:
 			physical_actor_session.cancel_input(shared_workbench.pilot_slot,_physical_epoch,&"human")
 		simulation_worker.cancel_workbench_emission()
@@ -8280,6 +8281,8 @@ func _publish_workbench_keyboard() -> void:
 	var is_boat: bool = model in PixelboatsProfile.IDS
 	var movement_reader := Callable()
 	if workbench_toggle_hold: movement_reader = _workbench_key
+	var cable: Control = shared_workbench.cableworks if observed.has("cable") else null
+	if cable != null: movement_reader = cable.held
 	var action := CyberPlayerPlaygroundInput.sample(true,true,movement_reader)
 	if is_boat: action = PixelboatsInput.sample(action,movement_reader)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
@@ -8297,6 +8300,11 @@ func _publish_workbench_keyboard() -> void:
 	action.aim = aim
 	if not is_boat: action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
 	var tool := _workbench_key(KEY_M)
+	if cable != null:
+		action.reel = float(cable.held(KEY_X))-float(cable.held(KEY_Z))
+		tool = cable.held(KEY_M)
+		ports.q = cable.held(KEY_Q)
+		ports.e = cable.held(KEY_E)
 	var alternate := _workbench_key(KEY_ALT)
 	var drop := _workbench_key(KEY_N)
 	var attach := _workbench_key(KEY_U)
@@ -8315,11 +8323,13 @@ func _publish_workbench_keyboard() -> void:
 		action.tracks = preload("res://scripts/pixeltanks/workbench_tracked_input.gd").sample(_workbench_key)
 		if _actor_input_rearm and not action.tracks.is_empty(): return
 	if _actor_input_rearm:
+		if cable != null and cable.awaiting_release(action): return
 		if preload("res://scripts/pixelflyers/input.gd").active() or PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
 			"aim":aim,"power":1.0,"trigger":tool,"alternate":alternate,"drop":drop,"attach":attach}
+	if cable != null: cable.extend_action(action,ports,observed)
 	var accepted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
 	if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(accepted)
 
