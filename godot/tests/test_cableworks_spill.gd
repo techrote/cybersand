@@ -7,7 +7,10 @@ const HEADER := Rect2i(16,195,100,71)
 const QUAY := Rect2i(128,245,68,45)
 const SILL := Rect2i(90,266,16,8)
 const LAUNCH := 23
+const FINAL_TURN := 225
 var initial_header := 0
+var final_header := -1
+var final_plug := PackedInt32Array()
 var wet_peak := 0
 var bore := 0
 var climbing := false
@@ -47,22 +50,28 @@ func exercise() -> void:
 	check(bench.cableworks.tool == 3,"Tunnel Drone selected")
 	controller.turn_finished.connect(steer)
 	if host.paused: bench.toggle_pause()
-	await until(func() -> bool: return turn >= 225 or not controller.active(),"breach the pier",70000)
+	await until(func() -> bool: return turn >= FINAL_TURN or not controller.active(),"breach the pier",70000)
 	controller.turn_finished.disconnect(steer)
 	if not check(controller.active() and controller.fault.is_empty(),"live owner "+controller.fault): return
-	var drained := initial_header-wet(HEADER)
-	print("SPILL result ",turn," cuts ",cargo.history," stock ",cargo.stock," bore ",bore," pilot drift ",pilot_drift," header loss ",drained," quay peak ",wet_peak," climbing ",climbing)
+	if not check(final_header > 0 and final_plug.size() == SILL.get_area(),"complete spill readback"): return
+	var drained := initial_header-final_header
+	print("SPILL result ",FINAL_TURN," cuts ",cargo.history," stock ",cargo.stock," bore ",bore," pilot drift ",pilot_drift," header loss ",drained," quay peak ",wet_peak," climbing ",climbing," pending at frame ",controller.material.pending())
 	check(dual and pilot_drift < 4,"pilot stayed on the line while steering left")
 	check(bore > 0 and not cargo.drone and cargo.stock[3] == 2,"one manual drone and return")
 	check(cargo.history.size() == 4 and cargo.history.all(func(hit): return hit.ok and hit.count > 0) \
 		and cargo.history[0].radius == 4 and cargo.history[-1].radius == 10 \
 		and cargo.history[0].at.x-cargo.history[-1].at.x >= 10,"three notches let the pilot bore through the pier")
-	check(original.has(119) and plug() == original,"sluice sill left intact")
+	check(original.has(119) and final_plug == original,"sluice sill left intact")
 	check(drained > 300 and wet_peak > 75,"Water crosses the newly opened side wall")
 	check(climbing,"pilot took up the line above the spill")
 
 func steer() -> void:
 	turn += 1
+	# The next physics tick can lend the World back to the worker before
+	# process_frame resumes exercise(). Read both witnesses on this turn.
+	if turn == FINAL_TURN and controller.material._boundary():
+		final_header = wet(HEADER)
+		final_plug = plug()
 	host._actor_input_rearm = false
 	var move := Vector2.ZERO
 	var fire := turn == LAUNCH
