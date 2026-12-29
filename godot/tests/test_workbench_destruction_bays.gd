@@ -65,9 +65,16 @@ func exercise() -> bool:
 		ui._set_view(Vector2.ZERO,SIZE)
 		for i: int in 25: await process_frame
 		check(host.material_relief.visible and host.material_relief._placed_lights().size()==2,"both lamps in the lit view")
+	# The controller can collect another turn before process_frame. Stop at
+	# the same completed turn on both worker-backed and synchronous builds.
+	var stop_at_cut := func() -> void:
+		if ctl.completed_intervals == 61: host.paused = true
+	ctl.turn_finished.connect(stop_at_cut)
 	if host.paused: ui.toggle_pause()
-	await spend(60)
-	ctl.settle_for_pause()
+	if not await until(func() -> bool: return ctl.completed_intervals >= 61 or not ctl.active(),"reach the cut"): return false
+	ctl.turn_finished.disconnect(stop_at_cut)
+	if not check(ctl.settle_for_pause() and ctl.completed_intervals == 61,"exact intervention"): return false
+	if host.paused: ui.toggle_pause()
 	check(ctl.gave == 0 and loose() == 0,"standing before cut")
 	var cuts: Array[Vector2i] = []
 	for post: Rect2i in POSTS:
@@ -112,6 +119,7 @@ func exercise() -> bool:
 			while ctl.active() and ctl.completed_intervals < start+age: await process_frame
 			await save_bay()
 	else: await spend(90)
+	if not host.paused: ui.toggle_pause()
 	ctl.settle_for_pause()
 	ctl.turn_finished.disconnect(observe)
 	var after: Dictionary = world.object_shard_snapshot(false,true)

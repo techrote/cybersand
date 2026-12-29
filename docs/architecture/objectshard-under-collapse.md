@@ -152,8 +152,12 @@ These are opt-in, because they do change a result or a contract:
 - `object_shard_set_burst(heat)`: [fuel bursts](../operations/breakable-worlds.md#do-gas-and-powder-explode).
 - `intake` in the collapse settings: cells of bounding box and pieces taken in a turn. One
   large slab a turn, or two small ones: a slab's birth redraws the ground it leaves.
-- `survey` (`object_shard_set_survey_share`): the search from a cut looks at no more than so
-  many cells a turn and goes on in the next. A large part comes loose a few turns after its cut,
+- `survey` (`object_shard_set_survey_share`): the search meters mutations and neighbour
+  expansions and can continue in the next turn. A direct match at the edge or
+  a proven post ends that walk before expanding neighbours. Such lookups,
+  skipping invalid seeds and retiring a completed frontier can still cost
+  work proportional to the cut or frontier. The share does not cap every
+  visit or guarantee a wall-clock deadline. A large part comes loose a few turns after its cut,
   not in one long frame. What it finds is what the whole search finds. On the turn thread it
   waits for the World's worker, which does its share, and gets the next slab ready, after the tick.
 - `ground_rounds`: every ground collider that changed is read back from the solver at once, as
@@ -198,7 +202,11 @@ These are opt-in, because they do change a result or a contract:
   lost all of it, the same picture was drawn again, and the pilot's hands were read half as often.
 
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
-  out of the ground wait for it too. A survey for loose parts waits half a pace.
+  out of the ground wait for it too. A survey of still-standing
+  terrain after ordinary corrosion can group losses across up to three
+  intervening turns at pace eight. An explicit cut requests survey at once.
+  The separate connectivity check on an already loose piece does not wait
+  for that terrain survey.
 - Several small parts that turn to rubble in a row share one read of the pieces, and all that
   are loose at that moment go in one pass. A broken pane leaves hundreds.
 - **One World update a turn** (Structures panel, on). The solver still takes its

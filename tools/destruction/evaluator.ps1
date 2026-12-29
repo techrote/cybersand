@@ -42,13 +42,14 @@ foreach ($name in $cases) {
         $env:TMP = $env:TEMP
         if ($Play) {
             if ($Side -eq "Both" -or $name -notin "acid","shutter","theatre","extreme") { throw "Choose one side and a playable map" }
+            # The desktop launcher recognizes a map shortcut only as its first argument.
             $launch = switch ($name) {
-                "acid" { "--breakable","--map=acidfall" }
-                "shutter" { "--breakable","--map=shutter" }
-                "theatre" { "--collapse-theatre","--theatre-show=west","--theatre-tier=show" }
-                "extreme" { "--collapse-theatre","--theatre-show=west","--theatre-tier=extreme" }
+                "acid" { "--map=acidfall","--breakable" }
+                "shutter" { "--map=shutter","--breakable" }
+                "theatre" { "--workbench","--collapse-theatre","--theatre-water=wave","--theatre-show=west","--theatre-tier=show" }
+                "extreme" { "--workbench","--collapse-theatre","--theatre-water=wave","--theatre-show=west","--theatre-tier=extreme" }
             }
-            & "$engine.exe" --path $project @video --log-file "$profile\play.log" -- @game @launch
+            & "$engine.exe" --path $project @video --log-file "$profile\play.log" -- @launch @game
             return
         }
         $env:CASCADE_OUT = (New-Item -ItemType Directory -Force "$base\$edition").FullName
@@ -85,7 +86,14 @@ foreach ($name in $cases) {
             if ($starts.ContainsKey($name) -and $starts[$name] -ne $key) { throw "Incompatible starts for $name" }
             $starts[$name] = $key
             if (!$Pictures -and !$row.summary.frames) { throw "Missing timing window in $json" }
-        } elseif ($row.native -ne $record.native) { throw "Unexpected bay fixture runtime. See $json" }
+        } else {
+            if ($row.native -ne $record.native -or $row.driver -ne "vulkan" -or !$row.lit -or $row.start -ne 61) {
+                throw "Unexpected bay fixture runtime or intervention. See $json"
+            }
+            $key = @($row.camera,$row.view,$row.quality,$row.start,$row.span) -join "|"
+            if ($starts.ContainsKey($name) -and $starts[$name] -ne $key) { throw "Incompatible starts for $name" }
+            $starts[$name] = $key
+        }
         if ($row.summary) {
             if ($name -ne "wide" -and (!$row.lit -or !$row.final_lit)) { throw "Lighting absent. See $log" }
             $row.summary | Select-Object @{n="build";e={$edition}},@{n="scene";e={$name}},* |

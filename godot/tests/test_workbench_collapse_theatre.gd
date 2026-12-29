@@ -84,6 +84,9 @@ func exercise() -> bool:
 		if not check(show_.start("west","show",true) if go == 0 else show_.restart(true),"start the first failure / "+str(ui.message)): return false
 		host = null
 		if not await opened(old): return false
+		# The owner can have another interval in flight when the wait
+		# resumes. Never read cell or candidate ledgers while it owns them.
+		if not check(ctl.settle_for_pause(),"settle before initial count"): return false
 		var before: Dictionary = solids()
 		# Several turns may share a frame, so the picture is taken at the turn itself, not when the wait notices it.
 		var at_turn: Array = []
@@ -91,6 +94,7 @@ func exercise() -> bool:
 		if not await turns(330): return false
 		runs.append(at_turn)
 		if go == 1: break
+		if not check(ctl.settle_for_pause(),"settle before checking release"): return false
 		var native: Dictionary = ctl.material._world.object_shard_snapshot(false,true)
 		check(show_.model.held() < 12 and show_.peak.loose >= 12,"it comes down: %d standing, %d loose at once" % [show_.model.held(),show_.peak.loose])
 		check(show_.events.any(func(e: Dictionary) -> bool: return e.kind == "crushed"),"floors are crushed under what lies on them")

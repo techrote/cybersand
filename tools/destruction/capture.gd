@@ -18,6 +18,8 @@ var relief: Control
 var turns := []
 var frames := []
 var ledger := []
+var native_samples := []
+var render_samples := []
 var start := 0
 var last_serial := -1
 var upload := 0
@@ -105,7 +107,11 @@ func on_turn() -> void:
 		if absf(b.vx)+absf(b.vy)+absf(b.angular_velocity) > 0.01: moving += 1
 	peak = maxi(count,peak)
 	turns.append([n,Time.get_ticks_usec()-start,count,moving,cells,largest,ctl.gave,wb.theatre.model.held() if is_show else -1])
-	if profile: ledger.append([n,ctl.material._owner.segment_cost_status(true)])
+	if profile:
+		ledger.append([n,ctl.material._owner.segment_cost_status(true)])
+		var first := 500 if kind in ["acid","wide","dense","water"] else 1
+		if n == first or n == END[kind]:
+			native_samples.append([n,ctl.material._world.object_shard_metrics()])
 
 func on_picture() -> void:
 	if not relief.visible and kind != "wide": missed_light = true
@@ -117,6 +123,9 @@ func on_picture() -> void:
 	if is_instance_valid(wb.strata) and is_instance_valid(wb.strata.presenter):
 		for surface: Variant in wb.strata.presenter._surfaces.values():
 			rear += surface.uploaded_bytes
+	if profile:
+		render_samples.append([ctl.completed_intervals,serial,relief.pass_ms if relief.visible else -1.0,
+			host._material_publication_last.get("backend_submit_usec",-1)])
 	fixture_frames = relief.frames-initial_lighting
 	frames.append([ctl.completed_intervals,Time.get_ticks_usec()-start,upload,layer.uploads,relief.frames,
 		relief.shadow_total if "shadow_total" in relief else lamp_rows*fixture_frames,layer.upload_bytes if "upload_bytes" in layer else -1,
@@ -178,12 +187,22 @@ func run() -> void:
 	await RenderingServer.frame_post_draw
 	RenderingServer.frame_post_draw.disconnect(on_picture)
 	ctl.turn_finished.disconnect(on_turn)
-	ctl.settle_for_pause()
+	# Block new physics callbacks while quit is queued. Finish an already
+	# admitted turn before the tree starts retiring the solver nodes.
+	if not host.paused and not wb.toggle_pause():
+		quit(9)
+		return
+	if not ctl.settle_for_pause():
+		quit(9)
+		return
 	if not photos:
 		data.summary = summarize()
 		print("RESULT ",JSON.stringify(data.summary))
 	data.merge({"turns":turns,"frames":frames,"ledger":ledger,"peak":peak,"final_view":str(host.current_view_size),
 		"final_camera":str(host.camera_origin),"final_lit":relief.visible,"error":relief.error})
+	if profile:
+		data.native_samples = native_samples
+		data.render_samples = render_samples
 	if is_show:
 		data.broken = wb.theatre.model.broken
 		data.events = wb.theatre.events
