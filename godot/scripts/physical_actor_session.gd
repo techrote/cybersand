@@ -1351,7 +1351,7 @@ static func normalized_action(value: Variant, boat_axes: bool = false, cable_mod
 				"cw_jet":
 					if not _integer(item,-1,1): return {}
 					result[name] = int(item)
-				"cw_latch":
+				"cw_latch","cw_guide":
 					if not item is bool: return {}
 					result[name] = item
 				"cw_brace":

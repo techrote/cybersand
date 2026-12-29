@@ -15,6 +15,7 @@ var tuning := {}
 var alternate := {}
 var bank_b := false
 var brace := 0
+var guide_on := true
 var _bank: Button
 var _shape: Button
 var _latch: Button
@@ -111,6 +112,15 @@ func _build() -> void:
 	for index in Tools.TOOLS.size():
 		var choice: Button = wb._button(options,Tools.TOOLS[index],_choose_tool.bind(index))
 		choice.focus_mode = FOCUS_NONE
+	var guide := CheckButton.new()
+	guide.text = "Aim guide"
+	guide.focus_mode = FOCUS_NONE
+	guide.tooltip_text = "Estimated arcs include your velocity and the first bank. Brace placement is checked again on use."
+	guide.button_pressed = guide_on
+	guide.toggled.connect(func(enabled: bool) -> void:
+		guide_on = enabled
+		_picker.hide())
+	options.add_child(guide)
 	_tools.gui_input.connect(func(event: InputEvent) -> void:
 		if _tools.disabled or not event is InputEventMouseButton: return
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
@@ -246,6 +256,7 @@ func extend_action(action: Dictionary, ports: Dictionary, view: Dictionary) -> v
 	action.cw_latch = latch
 	action.cw_tuning = tuning.get(profile,{})
 	action.cw_tool = tool
+	action.cw_guide = guide_on
 	if tool == Tools.BEAM: action.cw_brace = brace
 
 func refresh() -> void:
@@ -272,7 +283,7 @@ func refresh() -> void:
 	_tools.disabled = not equipped or view.equipment.get("drone",false)
 	if _tools.disabled: _picker.hide()
 	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
-	_tools.tooltip_text = "Right-click to choose. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
+	_tools.tooltip_text = "Right-click for tools and aim guide. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
 	_shape.visible = equipped and tool == Tools.BEAM
 	if _shape.visible: _shape.text = "%s [%s]" % [Tools.BRACES[brace],legend(KEY_O)]
 	_reserve.text = "Jet %.1f / %.0f" % [line.get("reserve",0),line.get("capacity",0)] if i < 3 else ""

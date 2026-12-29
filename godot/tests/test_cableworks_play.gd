@@ -44,8 +44,24 @@ func run() -> void:
 	host._actor_input_rearm = false # The scripted driver owns the keyboard sampler.
 	check(bench.pilot_id() == 1 and controller.material._owner._space == PhysicsServer2D.body_get_space(rig.bodies()[0].get_rid()), "pilot and pieces share a space")
 	print("CABLEWORKS open ",rig.rig_id, " ",rig.centre()," ",host.current_view_size)
+	var film := OS.get_cmdline_user_args().has("--film-free") and not OS.get_environment("CYBERSAND_CUMULATIVE_CAPTURE").is_empty()
+	if film: RenderingServer.frame_post_draw.connect(_record_free_frame)
 	await exercise()
+	if film: RenderingServer.frame_post_draw.disconnect(_record_free_frame)
 	finish()
+
+# Optional unretimed render frames for inspecting a short encounter. Draws
+# and material turns have independent clocks. Recording adds readback cost.
+var _free_frames := 0
+func _record_free_frame() -> void:
+	if turn < 1 or _free_frames >= 360: return
+	_free_frames += 1
+	var dir := OS.get_environment("CYBERSAND_CUMULATIVE_CAPTURE")
+	var path := dir.path_join("free-%04d.png" % _free_frames)
+	var result := root.get_texture().get_image().save_png(path)
+	if result != OK:
+		_free_frames = 360
+		check(false,"Save play frames")
 
 func exercise() -> void:
 	controller.turn_finished.connect(play)

@@ -30,6 +30,8 @@ def build(out, engine):
         "03 The Hanging City": "--map=hanging-city",
         "04 Expedition": "--map=expedition",
         "Signal box": "--map=hanging-city --signal-box",
+        "05 Winchbug shunt": "--map=cableworks --ride=cw_winchbug --shunt",
+        "06 Hauler shunt": "--map=cableworks --ride=cw_hauler --shunt",
         "Winchbug": "--map=cableworks --ride=cw_winchbug",
         "Trihex": "--map=cableworks --ride=cw_trihex",
         "Trihex throat": "--map=cableworks --ride=cw_trihex --throat",

@@ -25,6 +25,7 @@ func draw(canvas,part: Dictionary) -> void:
 	var tripod: Dictionary = part.cue.get("tripod",{})
 	var kit: Dictionary = part.cue.get("salvage",{})
 	var visible := Rect2(Vector2.ZERO,canvas.size).grow(12.0*scale).has_point(root)
+	_guide(canvas,kit.get("preview",{}),scale)
 	_line(canvas,root,line,scale,radius)
 	_event(canvas,line,radius)
 	_payload(canvas,kit,scale)
@@ -230,6 +231,25 @@ func _feedback(canvas,id: int,previous: Dictionary,line: Dictionary,tripod: Dict
 		elif ticks>int(previous.get("ticks",0)) and flash.get("ok",false):
 			_sound(canvas,"impact")
 	_last[id] = {"serial":line.serial,"phase":phase,"claw":claw,"ticks":ticks,"low":low}
+
+func _guide(canvas,preview: Dictionary,scale: float) -> void:
+	if preview.is_empty(): return
+	if preview.has("rects"):
+		var tint := COOL if preview.reason.is_empty() else CORAL
+		for rect: Rect2i in preview.rects:
+			var footprint := Rect2(canvas._point(Vector2(rect.position)),Vector2(rect.size)*scale)
+			canvas.draw_rect(footprint,Color(tint,0.19))
+			canvas.draw_rect(footprint,DARK,false,3.0)
+			canvas.draw_rect(footprint,tint,false,1.3)
+	else:
+		var colour := Color(Tools.INK[preview.kind],0.76)
+		for path: PackedVector2Array in preview.paths:
+			for i in range(1,path.size()):
+				var point: Vector2 = canvas._point(path[i])
+				canvas.draw_circle(point,2.0,DARK)
+				canvas.draw_circle(point,1.2,colour)
+			if path.size() < 12: _ring(canvas,canvas._point(path[-1]),maxf(3.0,1.2*scale),colour)
+
 
 func _sound(canvas,kind: String) -> void:
 	var now := Time.get_ticks_msec()
