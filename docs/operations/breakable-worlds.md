@@ -133,10 +133,21 @@ editable start directly. Use the same steps in an existing Workbench.
 2. Press **Again**, pause and open **Lab → Tune**. Select `catch`.
    Change only **Impact onset** from 260 to 55 cells/s. Apply and
    **Save start** under a fresh Workbench name. **Load start** reopens
-   it. Enable Breakable if needed and repeat the cuts. The receiving
-   floor now gives way. **Again** repeats the saved construction.
+   it. Enable Breakable if needed and repeat the cuts. The deck punches
+   through the floor and falls into the lower gallery. **Again** restores
+   the saved construction.
 
-On 29 December 2026 the Windows development build from `2ddd3e54c3`
+Inspect `cartridge` to see the seam. The central 192 cells have zero load
+transfer to the 24-cell seat at each end. No visible gap is needed. Two
+silver 4 × 4 patches of timber, `rivet-136` and `rivet-232`, are **Fixed
+to hull**. They hold this span until the strike removes their cells.
+The wider `catch` region sets impact onset and bending across all three
+sections. The green bonds in bay 02 remain independently supported.
+
+### What changed between trials?
+
+On 29 December 2026 the first trial used a continuous timber receiver.
+The Windows development build from `2ddd3e54c3`
 with local Lab, native and Glasshouse changes ran Godot 4.7 stable,
 Vulkan Forward+ on a TITAN RTX at 1600 × 900, workers Auto, lighting on.
 The first layered Save was refused while Structures owned the World.
@@ -145,9 +156,22 @@ passed through the ordinary Workbench. DLL SHA-256 was
 `9e84b108d12e9576a8938f890bc317b97a8ec7e7561e54f576fc098676701306`.
 Release took one turn in both cases. The receiver retained 1,920 of
 1,920 cells at 260 and 1,080 at 55 after reopen and again after reset.
-These counts cover this drop only. Reproduce the captured views with
-the command below, then repeat with `--proof=drop` and a separate output
-folder. The script allows 90 seconds for each map opening.
+The deck bridged the broken middle, which made the two outcomes hard to
+distinguish.
+
+The new riveted span ran on the same date in the Windows headless player
+(Godot 4.7 stable, workers Auto, `0aff1ed5c3` with local map and test changes,
+DLL SHA-256 `ee0d36d26c825ba20d298516413f05d999d5ab072655312a5bc5355332b62ae6`).
+The 2,560-cell deck released on the first turn in both trials. At 260 the
+receiver kept all 1,920 cells and the deck stopped at y = 231. At 55 only
+the two seats remained (384 cells). The deck had passed y = 285 after
+reopen and again after reset. Both runs reached 178.68 cells/s in the
+published body samples.
+
+Run the command below to capture the weak drop with Vulkan. Repeat with
+`--proof=drop` and a separate output folder for the catch. For the headless
+checks, replace `--rendering-driver vulkan` with `--headless` and omit
+`--capture`. Each map opening has a 90-second timeout.
 
 ```text
 godot --path godot --resolution 1600x900 --rendering-driver vulkan --script res://tests/test_workbench_glasshouse.gd -- --map=glasshouse --desk --pilot-by-instance --lighting --picture=balanced --proof=weak --capture=ABSOLUTE_OUTPUT_FOLDER

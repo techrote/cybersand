@@ -9,12 +9,14 @@ source commits and runtime SHA-256 values are in binding.json.
   column. The striped bulkhead is solid Play. Choose Click cuts to cut the
   column for a clear sightline. Again restores the start.
 * In the upper left bay, cut the middle of one gold tie. Let the other take
-  the load. Cut the second and watch the steel deck hit the timber receiver.
-  Again resets even the live cuts.
-* Pause, choose Lab, pick the catch region and open Tune. Change Impact onset
-  from 260 to 55 cells/s. Keep the bending setting. Apply stages the new
-  start for this session. Save start for reopening with Desk. Repeat the same
-  two cuts. Try live keeps a temporary experiment out of the saved start.
+  the load. Cut the second and watch the timber floor catch the steel deck.
+  **Again** resets the cuts.
+* Pause, choose **Lab → Tune** and select `catch` in the list. Change only
+  **Impact onset** from 260 to 55 cells/s. Choose **Apply**, then **Save
+  start** under a fresh name. Reopen with **Load start** and repeat the two
+  cuts. The strike removes the two silver hull rivets and the whole deck
+  drops into the lower gallery. **Again** restores this saved construction.
+  Use **Try live** for an experiment that stays out of the saved start.
 * In Author, paint Fixed to hull on solid Play and place a join from that
   fixed cell to another real Play cell. Paint a region with zero Load transfer
   to separate its perimeter. Pick a joint to edit it. Overlap adds no joint.
@@ -23,6 +25,11 @@ source commits and runtime SHA-256 values are in binding.json.
   The brass sign drops without supporting a deck. The left blue carrier in
   bay 02 releases its load as it falls away visually. The right gantry also
   enters Play. Cut the piece or select it in Lab and choose Release.
+
+The first trial broke the middle of a continuous beam, but the deck bridged
+the ends. Inspect `cartridge` in this build to see how the new floor works.
+The middle 192 cells have zero load transfer across the two ends. The hull
+rivets carry that span until they break. Both 24-cell seats stay in place.
 
 ## Focused evaluation
 

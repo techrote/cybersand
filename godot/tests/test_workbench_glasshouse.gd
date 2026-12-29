@@ -27,6 +27,8 @@ func check(ok: bool, label: String) -> bool:
 
 
 func run() -> void:
+	# Provide enough pixels for individual picks through the headless camera.
+	if DisplayServer.get_name()=="headless": root.size = Vector2i(1600,900)
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--proof="): mode = arg.trim_prefix("--proof=")
 		if arg.begins_with("--capture="): folder = arg.trim_prefix("--capture=")
@@ -213,6 +215,8 @@ func _drop(weak: bool, suffix := "") -> bool:
 	await _photo(prefix+"-start")
 	if not check(loose()==0 and _bond("west").active and _bond("east").active,"both ties carry the intact deck"): return false
 	var floor_before := _timber(64,304)
+	check(floor_before==1920 and ctl.structures.inspect(Vector2i(136,252)).get("fixed",false)
+		and ctl.structures.inspect(Vector2i(232,252)).get("fixed",false),"continuous receiver and two hull rivets")
 	_pressed(Vector2i(128,86))
 	if not await _play(36): return false
 	await _photo(prefix+"-one")
@@ -228,7 +232,11 @@ func _drop(weak: bool, suffix := "") -> bool:
 	if weak and suffix.is_empty(): await _inspect("inspect-impact","regions","catch")
 	var remaining := _timber(64,304)
 	var impact := events.any(func(row: Dictionary) -> bool: return row.kind=="impact")
-	var result := {"name":prefix,"peak_vy":_peak,"release_after":_first,"timber_before":floor_before,"timber_after":remaining,"impact":impact}
+	var slab_y := -1.0
+	for body: Dictionary in ctl.material._frame.shards:
+		if body.get("has_body",false) and body.structural==2560: slab_y = body.position_y
+	var result := {"name":prefix,"peak_vy":_peak,"release_after":_first,"timber_before":floor_before,
+		"timber_after":remaining,"impact":impact,"slab_y":slab_y}
 	print("DROP ",JSON.stringify(result))
 	evidence.append(result)
 	check(_descended and _peak>100 and _first==1,"real fall onto the receiving floor, release on the first turn")
@@ -237,7 +245,11 @@ func _drop(weak: bool, suffix := "") -> bool:
 		if _matched.impact: check(_matched.timber_after==remaining,"same damage after restore")
 	check(_play_cell(464,121)>0 and _play_cell(616,121)>0 and _bond("sling").active and _bond("crane").active,"neighbour still independently supported")
 	_matched = result
-	return check((impact and remaining<floor_before) if weak else (not impact and remaining==floor_before),"floor response / "+prefix)
+	if weak:
+		# Check the whole 160 × 16 deck clears the receiver.
+		return check(impact and slab_y>256 and remaining==384 and _timber(88,280)==0,
+			"slab passed through the floor and left both 24-cell seats / "+prefix)
+	return check(not impact and remaining==floor_before and absf(slab_y-231)<1.0,"floor caught the deck")
 
 
 func _hold(code: Key) -> bool:

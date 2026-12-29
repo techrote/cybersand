@@ -1,8 +1,8 @@
 """Glasshouse • two independent hoists. Regenerate the editable Workbench start."""
 import json
 from kit import (Map, Path, write, ID, ibeam, lampstrip, lattice, conduit, valve, bolt,
-                 SOOT, PALE, DEEP, MATTE, SCORED, EDGE, AM, CY, HAZ, KILN, PANE,
-                 MOSS, GRATE, TAR, BONE, LG, LA, LED, GLAZE)
+                 SOOT, DEEP, MATTE, SCORED, EDGE, AM, CY, HAZ, KILN, PANE,
+                 MOSS, GRATE, TAR, SILVER, LG, LED)
 
 
 def make():
@@ -64,8 +64,8 @@ def make():
     d.line([(402, 343), (425, 343), (417, 335)], CY, 3)
     d.line([(425, 343), (417, 351)], CY, 3)
     d.text(628, 342, "LOCK", AM, 2)
-    # Two beams have no lateral or downward contact. Hardpoints belong
-    # only to the ceiling. The live gold/green links are drawn by the owner.
+    # The hanging decks have no lateral or downward contact. Their ties
+    # go to the ceiling. The live gold/green links are drawn by the owner.
     p.rect(0, 0, 768, 48, MATTE)
     ibeam(p, 0, 32, 768, 16, EDGE, SCORED)
     for q in [128, 240, 464, 616]:
@@ -78,12 +78,19 @@ def make():
             bolt(p, q, 131)
     for q, mark in [(128, "1"), (240, "2")]:
         d.text(q+10, 78, mark, AM, 2)
-    # Receiving beams rest between short, independent hardpoints. The
-    # gallery directly below remains traversable all the way to the wall.
+    # The left receiver has a replaceable middle span bolted to the hull.
+    # Keep the same timber stock across both seams and the silver markings.
+    # The amber tabs are behind Play. Only the marked Play cells are fixed.
     for q in (48, 304, 392, 720):
         p.rect(q, 240, 16, 24, EDGE).rect(q+2, 242, 12, 3, HAZ)
     p.rect(64, 248, 240, 8, TAR)
     p.rect(408, 248, 312, 8, TAR)
+    rivets = (136, 232)
+    for x in rivets:
+        p.rect(x-2, 250, 4, 4, SILVER)
+        d.rect(x-5, 244, 10, 16, MATTE).rect(x-3, 245, 6, 2, AM)
+    for x in (88, 280):
+        d.rect(x-1, 246, 2, 12, AM)
     for q in range(70, 708, 16):
         if 300 <= q <= 410: continue
         d.rect(q, 258, 8, 2, AM)
@@ -106,7 +113,9 @@ def make():
     doc = dict(version=1, defaults={}, materials=[],
                regions=[region("crown", [0, 32, 768, 24]),
                         region("slab", [104, 120, 160, 16], False, strength=10.),
+                        region("cartridge", [88, 248, 192, 8], False, transfer=0.),
                         region("catch", [64, 248, 240, 8], False, bending=.025, impact_threshold=260.),
+                        *[region(f"rivet-{x}", [x-2, 250, 4, 4]) for x in rivets],
                         region("receiver", [408, 248, 312, 8], False, impact_threshold=55., strength=.45),
                         *[region(f"socket-{x}", [x, 240, 16, 24], bending=.025) for x in (48, 304, 392, 720)]],
                joins=[tie("west", 128), tie("east", 240), tie("sling", 464), tie("crane", 616)],
