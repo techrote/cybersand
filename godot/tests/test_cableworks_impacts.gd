@@ -11,6 +11,7 @@ var frames := 0
 var elapsed: Array[int] = []
 var old_time := 0
 var dest := ""
+var pilot_generation := 0
 
 func _initialize() -> void:
 	ProjectSettings.set_setting("cybersand/native_worker_threads",6 if "--six" in OS.get_cmdline_user_args() else 1)
@@ -27,6 +28,7 @@ func exercise() -> void:
 		bench.cableworks.tool = 5
 		bench._select_camera_mode(0)
 	if mode == "city": bench._set_view(Vector2(207,465),Vector2i(320,208))
+	pilot_generation = session._generations[0]
 	controller.turn_finished.connect(pilot)
 	if host.paused: bench.toggle_pause()
 	var end := 147 if mode == "tools" else 115
@@ -61,6 +63,9 @@ func photo() -> void:
 
 func pilot() -> void:
 	turn += 1
+	if session._generations[0] != pilot_generation:
+		pilot_generation = session._generations[0]
+		print("CW_LEASE ",turn," generation ",pilot_generation," focused ",host._actor_window_has_focus()," kit ",cargo.message)
 	if old_time > 0: elapsed.append(Time.get_ticks_msec()-old_time)
 	old_time = Time.get_ticks_msec()
 	peaks = maxi(peaks,controller.material.presentation_bodies().size())
