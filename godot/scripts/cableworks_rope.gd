@@ -7,6 +7,10 @@ const MAX_BENDS := 3
 const CLEARANCE := 0.20
 const HIT_EPSILON := 0.36
 const JET_LOCK := 0.12
+# One centre ray then two matched pairs. Always prefer a direct hit to
+# an assisted one. Never lock through an intervening collider.
+const FAN := [0.5, 1.0]
+const UNWRAP_MARGIN := 0.7
 
 var profile: String
 var slot: int
@@ -16,6 +20,16 @@ var capacity: float
 var _jet_wait := 0.0
 var _jet := 0
 var _cast_buffer := 0.0
+var _buffer_aim := Vector2.ZERO
+var _assisted := false
+var _next_assisted := false
+var _spool := 0.0
+var _clear_for := Vector2.ZERO
+var _braced := false
+var _slip := 0.0
+var _grip := 0.0
+var _gear := 1.0
+var _load := 0.0
 var _event := ""
 var _event_time := 0.0
 var _event_point := Vector2.ZERO
@@ -50,7 +64,11 @@ func cancel() -> void:
 	_event = ""
 	_event_time = 0.0
 	_next = Vector2.INF
+	_next_assisted = false
 	_cast_buffer = 0.0
+	_braced = false
+	_slip = 0.0
+	_grip = 0.0
 	_jet = 0
 
 
@@ -61,6 +79,11 @@ func detach(rig, deliberate: bool) -> void:
 		rig.cooldown = tune.rehook
 	_pivots.clear()
 	_inward.clear()
+	_clear_for = Vector2.ZERO
+	_assisted = false
+	_spool = 0.0
+	_gear = 1.0
+	_load = 0.0
 	_taut = false
 	_limited = false
 	_length = 0.0
@@ -76,20 +99,52 @@ func _break(rig, point: Vector2) -> void:
 	rig.release_rope(false)
 
 
+# Return the nearest angular sample with a clear line of sight. In the
+# absence of a direct hit, compare both sides before choosing a shorter
+# catch. The acquisition ray is also the preview. A preview never spends
+# a ray needed to keep a hook alive.
+func _sight(rig, direction: Vector2, reserve_rays: int = 0) -> Dictionary:
+	var start: Vector2 = rig.centre()
+	var reach: Vector2 = direction.normalized() * float(tune.reach)
+	_next = Vector2.INF
+	_next_assisted = false
+	var remaining: int = rig.MAX_RAYS - rig._ray_count
+	if remaining <= reserve_rays: return {}
+	var hit: Dictionary = rig._ray(start, start + reach)
+	if not hit.is_empty():
+		if not rig._holds(hit): return {}
+		_next = hit.position
+		return hit
+	if tune.assist <= 0.0: return {}
+	for fraction: float in FAN:
+		if rig.MAX_RAYS - rig._ray_count < reserve_rays + 2: break
+		for side: float in [-1.0, 1.0]:
+			var angle := deg_to_rad(float(tune.assist)) * side * fraction
+			var probe: Dictionary = rig._ray(start, start + reach.rotated(angle))
+			if rig._holds(probe) and (hit.is_empty() or start.distance_squared_to(probe.position) < start.distance_squared_to(hit.position)):
+				hit = probe
+		if not hit.is_empty():
+			_next = hit.position
+			_next_assisted = true
+			break
+	return hit
+
+
 func cast(rig, direction: Vector2) -> bool:
 	var start: Vector2 = rig.centre()
-	var end: Vector2 = start + direction.normalized() * rig.MAX_ROPE_LENGTH
-	var hit: Dictionary = rig._ray(start, end)
-	if hit.is_empty() or not rig._holds(hit):
+	var hit := _sight(rig, direction, _route_budget() if rig.rope_attached else 1)
+	if hit.is_empty():
 		rig.cooldown = tune.cast
-		_signal_event("miss", hit.get("position", end))
+		_signal_event("miss", start + direction.normalized() * float(tune.reach))
 		return false
 	if rig.rope_attached:
 		rig.release_rope(false)
 	rig._hold_to(hit)
+	_assisted = _next_assisted
+	_spool = tune.reach
 	_moving = rig._anchor_body != null
 	_length = start.distance_to(rig.anchor)
-	rig.rope_length = clampf(_length, rig.MIN_ROPE_LENGTH, rig.MAX_ROPE_LENGTH)
+	rig.rope_length = clampf(_length, rig.MIN_ROPE_LENGTH, _spool)
 	rig.rope_attached = true
 	rig.tension = 0.0
 	rig.cooldown = 0.0
@@ -119,17 +174,20 @@ func advance(rig, action: Dictionary, dt: float, pressed: Vector3i, released: bo
 		if not swapped and _jet_wait == 0.0:
 			reserve = minf(capacity, reserve + float(tune.recharge) * dt)
 	var release := pressed.y != 0 or pressed.z != 0 or (released and not bool(action.get("cw_latch", false)))
+	var spent_cast := false
 	if release:
 		_cast_buffer = 0.0
 		rig.release_rope(true)
 	elif pressed.x != 0 and not swapped:
 		# A fresh press in the last few ticks of a cooldown is accepted once.
 		# Held input never retries a miss and a release cancels this intention.
-		_cast_buffer = 0.085
-	if _cast_buffer > 0.0:
-		if rig.cooldown <= 0.0 and not swapped:
+		_cast_buffer = tune.buffer
+		_buffer_aim = rig._aim
+	if not release and not swapped and (pressed.x != 0 or _cast_buffer > 0.0):
+		if rig.cooldown <= 0.0:
 			_cast_buffer = 0.0
-			cast(rig, rig._aim)
+			spent_cast = true
+			cast(rig, _buffer_aim)
 		else:
 			_cast_buffer = maxf(0.0, _cast_buffer - dt)
 	if not swapped and profile == "cw_sidejet":
@@ -143,20 +201,38 @@ func advance(rig, action: Dictionary, dt: float, pressed: Vector3i, released: bo
 				_signal_event("jet", rig.centre())
 			else:
 				_signal_event("empty", rig.centre())
-	if profile in ["cw_hauler", "cw_winchbug"] and not rig._support.is_empty() \
-			and Vector2(action.get("move", Vector2.ZERO)).y > 0.5:
-		var tangent := Vector2(rig._support.normal).orthogonal()
-		var slip: float = tangent.dot(rig._velocities[0])
-		var decel := 850.0 if profile == "cw_winchbug" else 420.0
-		var brake: Vector2 = -tangent * clampf(slip, -decel * dt, decel * dt) * rig._total_mass
-		rig._apply_rig_impulse(brake)
-		rig._react_support(-brake)
-	if rig.rope_attached and _route(rig):
+	_slip = 0.0
+	_grip = 0.0
+	_braced = profile in ["cw_hauler", "cw_winchbug"] and not rig._support.is_empty() \
+			and Vector2(action.get("move", Vector2.ZERO)).y > 0.5
+	if rig.rope_attached and _route(rig,dt):
 		_pull_line(rig, action, dt)
-	_next = Vector2.INF
-	if rig._ray_count < rig.MAX_RAYS:
-		var hit: Dictionary = rig._ray(rig.centre(), rig.centre() + rig._aim * rig.MAX_ROPE_LENGTH)
-		if rig._holds(hit): _next = hit.position
+	if _braced:
+		_brake(rig,dt)
+	if not spent_cast:
+		_sight(rig, _buffer_aim if _cast_buffer > 0.0 else rig._aim)
+
+
+func _brake(rig, dt: float) -> void:
+	var tangent := Vector2(rig._support.normal).orthogonal()
+	var relative: Vector2 = rig._velocities[0]
+	var rid: RID = rig._support.rid
+	# Deck velocity includes the rotation of a salvaged platform. Apply the
+	# opposing impulse back to the deck. Never pin the hull to world space.
+	if rid.is_valid() and PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_RIGID:
+		var state := PhysicsServer2D.body_get_direct_state(rid)
+		if state != null:
+			relative -= state.get_velocity_at_local_position(Vector2(rig._support.position) - state.transform.origin)
+	_slip = tangent.dot(relative)
+	# Anticipate the horizontal component of the just-issued line impulse.
+	# Sustaining a load competes with arresting slip for one brake budget.
+	var target: float = _slip + tangent.dot(_pull) * float(tune.traction) / rig._total_mass
+	var limit: float = minf(float(tune.brake) * dt * _gear, rig.MAX_IMPULSE_PER_MASS)
+	var change := clampf(target, -limit, limit)
+	_grip = absf(change) / limit
+	var brake: Vector2 = -tangent * change * rig._total_mass
+	rig._apply_rig_impulse(brake)
+	rig._react_support(-brake)
 
 
 func _refresh_anchor(rig) -> bool:
@@ -205,11 +281,44 @@ func _bend(rig, hit: Dictionary, a: Vector2, b: Vector2, index: int) -> bool:
 		return false
 	_pivots.insert(index, pin)
 	_inward.insert(index, inward)
+	_clear_for = Vector2.ZERO
 	_signal_event("wrap", pin)
 	return true
 
 
-func _route(rig) -> bool:
+func _route_budget() -> int:
+	# Every extant corner needs a support ray and an incoming segment.
+	# A direct line with no bends only needs its final segment checked.
+	return 1 if _pivots.is_empty() else 2 * _pivots.size() + 2
+
+
+func _unwrap(rig, start: Vector2, dt: float, rear: bool) -> bool:
+	# A swinging load can straighten the far end while the near lip is
+	# still occluded. Protect support and final-segment queries first.
+	var count := _pivots.size()
+	if rig.MAX_RAYS - rig._ray_count <= count + 1: return false
+	var from: Vector2 = _pivots[-2] if rear else start
+	var to: Vector2 = rig.anchor if rear or count == 1 else _pivots[1]
+	var side := 1 if rear else 0
+	var index := count - 1 if rear else 0
+	var clear: Dictionary = rig._ray(from, to.move_toward(from, 0.05))
+	if not clear.is_empty():
+		_clear_for[side] = 0.0
+		return false
+	_clear_for[side] += dt
+	# Only debounce a grazing tangent. Let a committed reversal strip the
+	# pin immediately instead of accelerating towards an old corner.
+	var closest := Geometry2D.get_closest_point_to_segment(_pivots[index], from, to)
+	if _clear_for[side] < tune.unwrap and _pivots[index].distance_to(closest) <= UNWRAP_MARGIN:
+		return false
+	_signal_event("unwrap", _pivots[index])
+	_pivots.remove_at(index)
+	_inward.remove_at(index)
+	_clear_for = Vector2.ZERO
+	return true
+
+
+func _route(rig, dt: float) -> bool:
 	if not _refresh_anchor(rig):
 		_break(rig, rig.anchor)
 		return false
@@ -221,13 +330,8 @@ func _route(rig) -> bool:
 		if contact.is_empty() or not rig._static_hit(contact):
 			_break(rig, _pivots[i])
 			return false
-	if not _pivots.is_empty():
-		var skip: Vector2 = _pivots[1] if _pivots.size() > 1 else rig.anchor
-		var clear: Dictionary = rig._ray(start, skip.move_toward(start, 0.05))
-		if clear.is_empty():
-			_signal_event("unwrap", _pivots[0])
-			_pivots.remove_at(0)
-			_inward.remove_at(0)
+	if not _pivots.is_empty() and not _unwrap(rig,start,dt,false):
+		if _moving and _pivots.size() > 1: _unwrap(rig,start,dt,true)
 	var a := start
 	var index := 0
 	_length = 0.0
@@ -236,6 +340,9 @@ func _route(rig) -> bool:
 	while index <= _pivots.size():
 		var last := index == _pivots.size()
 		var b: Vector2 = rig.anchor if last else _pivots[index]
+		if rig._ray_count >= rig.MAX_RAYS:
+			_break(rig,b)
+			return false
 		var end := b + a.direction_to(b) * 0.75 if last else b
 		var hit: Dictionary = rig._ray(a, end)
 		if last and (hit.is_empty() or Vector2(hit.position).distance_to(b) <= HIT_EPSILON):
@@ -250,16 +357,30 @@ func _route(rig) -> bool:
 		_length += a.distance_to(b)
 		a = b
 		index += 1
-	if _length > rig.MAX_ROPE_LENGTH * 1.55:
+	if _length > _spool * 1.55:
 		_break(rig, rig.anchor)
 		return false
 	return true
 
 
 func _pull_line(rig, action: Dictionary, dt: float) -> void:
+	var first: Vector2 = rig.centre().direction_to(_pivots[0] if not _pivots.is_empty() else rig.anchor)
+	var normal := Vector2(rig._support.normal).normalized() if _braced else Vector2.ZERO
+	var lift := first.dot(normal)
+	_gear = 1.0
+	_load = 0.0
+	# S selects low gear when the line bears down on the shoes. No purchase
+	# in open air, on the hook itself, or while pulling the winch upward.
+	if _braced and profile == "cw_winchbug" and _moving and lift < 0.0 \
+			and rig.anchor.y > rig.centre().y and rig._support.rid != rig._anchor_body.get_rid():
+		_gear += 2.7 * float(tune.traction)
 	var reel := clampf(float(action.get("reel", 0.0)), -1.0, 1.0)
-	var requested: float = rig.rope_length - reel * float(tune.reel) * dt
-	rig.rope_length = clampf(requested, rig.MIN_ROPE_LENGTH, rig.MAX_ROPE_LENGTH)
+	var requested: float = rig.rope_length - reel * float(tune.reel) * dt / _gear
+	# A shorter range selected in flight limits future payout only. Do not
+	# truncate a taut rope, or mistake that change for a broken anchor.
+	var maximum := maxf(rig.rope_length, tune.reach)
+	rig.rope_length = clampf(requested, rig.MIN_ROPE_LENGTH, maximum)
+	_spool = maxf(_spool, rig.rope_length)
 	if not _limited and requested != rig.rope_length:
 		_signal_event("limit", rig.anchor)
 	_limited = requested != rig.rope_length
@@ -268,7 +389,6 @@ func _pull_line(rig, action: Dictionary, dt: float) -> void:
 	if stretch <= 0.01:
 		_taut = false
 		return
-	var first: Vector2 = rig.centre().direction_to(_pivots[0] if not _pivots.is_empty() else rig.anchor)
 	var last: Vector2 = _pivots[-1].direction_to(rig.anchor) if not _pivots.is_empty() else first
 	# The rate of separation projects onto different tangents at the ends of
 	# a wrapped line. Mechanical advantage is limited by the effective mass
@@ -286,17 +406,31 @@ func _pull_line(rig, action: Dictionary, dt: float) -> void:
 		inverse_mass += 1.0 / body.mass
 		if body.inertia > 0.0:
 			inverse_mass += pow(offset.cross(last), 2) / body.inertia
-	var max_accel := 1120.0 if profile in ["cw_hauler", "cw_winchbug"] else 860.0
-	var correction := maxf(0.0, stretch * 13.0 + rate) * minf(1.0, 28.0 * dt)
-	var impulse := minf(correction / inverse_mass, max_accel * dt * rig._total_mass)
+	var correction := maxf(0.0, stretch * float(tune.stiffness) + rate * float(tune.damping))
+	correction *= minf(1.0, float(tune.response) * dt)
+	var cap: float = float(tune.winch) * _gear
+	if _braced and lift > 0.0:
+		# Ease off before the upward component unweights both shoes. This
+		# governs the line force, never adds a downforce to pin the pilot.
+		cap = lerpf(cap, minf(cap, 0.78 * rig._gravity / lift), tune.traction)
+	var limit: float = minf(cap * dt, rig.MAX_IMPULSE_PER_MASS) * rig._total_mass
+	var impulse := minf(correction / inverse_mass, limit)
+	_load = impulse / limit
 	rig.tension = impulse / (rig._total_mass * dt)
 	_pull = first * impulse
 	rig._apply_rig_impulse(_pull)
+	if _gear > 1.0:
+		# Send compressive load into the actual support. The deck can
+		# move under the winch and receives the opposite normal impulse.
+		var shoes := normal * (-lift * impulse * float(tune.traction))
+		rig._apply_rig_impulse(shoes)
+		rig._react_support(-shoes)
 	if _moving:
 		_reaction = -last * impulse
 		rig._pull_on_anchor(_reaction)
 	if impulse > 0.0 and not _taut:
-		_signal_event("taut", rig.anchor)
+		if _event_time < 0.24 or _event == "cast":
+			_signal_event("taut", rig.anchor)
 		_taut = true
 	if rig._support.is_empty():
 		var tangent := first.orthogonal()
@@ -322,6 +456,10 @@ func observation(rig) -> Dictionary:
 		points.append(rig.anchor)
 		for i in range(1, points.size()): span += points[i-1].distance_to(points[i])
 	return {"next":_next, "profile": profile, "slot": slot, "points": points, "pivots": _pivots.duplicate(),
+		"reach":tune.reach, "payout":rig.rope_length, "slack":maxf(0.0,rig.rope_length - span),
+		"lead":tune.lead, "assist":tune.assist, "next_assisted":_next_assisted, "assisted":_assisted,
+		"buffered":_cast_buffer, "braced":_braced, "slip":_slip, "grip":_grip,
+		"load":_load, "gear":_gear,
 		"length": span, "force_length": _length, "tension": rig.tension, "event": _event, "serial": _serial,
 		"event_time": _event_time, "event_point": _event_point, "reserve": reserve,
 		"capacity": capacity, "jet": _jet, "local": rig._anchor_local, "moving": _moving,
