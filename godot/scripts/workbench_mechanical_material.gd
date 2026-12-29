@@ -414,10 +414,7 @@ func _shard(id: int) -> Dictionary:
 
 
 func _first_structural_cell(shard: Dictionary) -> int:
-	for cell: int in range(shard.get("roles",PackedByteArray()).size()):
-		if int(shard.roles[cell]) == 1:
-			return cell
-	return -1
+	return shard.roles.find(1) if shard.has("roles") else -1
 
 
 func inspect(cell: Vector2i) -> Dictionary:
