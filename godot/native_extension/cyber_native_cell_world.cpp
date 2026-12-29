@@ -1042,6 +1042,14 @@ Dictionary CyberNativeCellWorld::object_shard_metrics() const {
         out["wave_apply_job_sum_ns"] = static_cast<std::int64_t>(wave.apply_job_sum_ns);
         out["wave_wake_rest_ns"] = static_cast<std::int64_t>(wave.wake_rest_ns);
         out["wave_columns_reused"] = static_cast<std::int64_t>(wave.columns_reused);
+        out["wave_column_rows"] = static_cast<std::int64_t>(wave.column_rows);
+        out["wave_deep_rows"] = static_cast<std::int64_t>(wave.deep_rows);
+        out["wave_deep_columns"] = static_cast<std::int64_t>(wave.deep_columns);
+        out["wave_internal_faces"] = static_cast<std::int64_t>(wave.internal_faces);
+        out["wave_boundary_faces"] = static_cast<std::int64_t>(wave.boundary_faces);
+        out["wave_boundary_transfers"] = static_cast<std::int64_t>(wave.boundary_transfers);
+        out["wave_body_columns"] = static_cast<std::int64_t>(wave.body_columns);
+        out["wave_body_presses"] = static_cast<std::int64_t>(wave.body_presses);
         out["wave_prepare_ns"] = static_cast<std::int64_t>(wave.prepare_nanoseconds);
         out["wave_column_ns"] = static_cast<std::int64_t>(wave.column_nanoseconds);
         out["wave_flux_ns"] = static_cast<std::int64_t>(wave.flux_nanoseconds);
