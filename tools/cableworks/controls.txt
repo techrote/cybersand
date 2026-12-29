@@ -7,7 +7,7 @@ Wait for Breakable · live. P plays or pauses. Aim at a surface with the mouse.
 The white ring marks a target within 96 cells. Hold Space to throw, release to
 let go. Latch keeps the line until Shift or C. X hauls in, Z pays out.
 An amber line is under load. A red cross means a miss or broken hold.
-A/D walk. Use the camera selector for follow, or pan and zoom in Free camera.
+A/D walk. Starts follow your pilot. Pan and zoom in Free camera.
 Again restores the authored start, including tools and hangers. Save start
 keeps the editable layers and cast. It does not record the evolved run.
 
@@ -15,8 +15,8 @@ keeps the editable layers and cast. It does not record the evolved run.
 2  Sidejet         Q or E taps spend one shared burst, left or right.
 3  Hotkey Hauler   Shorten the line faster. S brakes on a deck.
 Change between these on the same line. Click the profile to disable hotkeys.
-Tune adjusts each profile and the session key bindings. Try Punchy and the
-stronger Sidejet preset with the same launch. Reserves do not reset on swap.
+Tune adjusts each profile and the session key bindings. Try Punch 32 and
+Overdrive 75 on Sidejet with the same launch. Reserves do not reset on swap.
 Winchbug has a wider weighted chassis and stronger ground braking.
 Trihex uses W to coil and leap, S to grip nearby with one foot, then W with
 A/D to twist loose. Two feet need purchase for a committed leap.
@@ -29,6 +29,11 @@ fans out for several narrow hits. Steer Tunnel Drone with WASD, then press
 M again to break into a pocket and return. Brace Beam grows 24 cells out of
 a fixed face, three wide. Leave it clear of your body. Sunfall breaks a
 single large patch once per start. Amber collars carry the rust-red loads.
+
+Expedition joins all three maps. The western hoist and eastern tram crossing
+can fall. You can revisit them in the same live world. Lighting uses four
+fixtures per district in this larger start. Signal box opens near a city load.
+Trihex throat opens under the service lip instead of on the main deck.
 
 Open Maps to choose another starting ride. Pause and use the normal Workbench
 authoring controls to change materials, actors and layers. Choose Test copy

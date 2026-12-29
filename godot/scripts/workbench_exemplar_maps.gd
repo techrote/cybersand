@@ -14,17 +14,19 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const Cableworks = preload("res://scripts/cableworks_map.gd")
 const DISTRICTS := {
+	"expedition":[preload("res://scripts/cableworks_expedition.gd"),"Cableworks · Expedition"],
 	"cableworks":[preload("res://scripts/cableworks_yard.gd"),"Cableworks"],
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["cableworks","flooded-foundry","hanging-city","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
 	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
+	["expedition","Cableworks · Expedition","All three districts in one world. Break the tram crossing, head back to the works and revisit the wreckage."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],

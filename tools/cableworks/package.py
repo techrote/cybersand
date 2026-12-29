@@ -28,6 +28,7 @@ def build(out, engine):
         "01 Cableworks": "--map=cableworks",
         "02 Flooded Foundry": "--map=flooded-foundry",
         "03 The Hanging City": "--map=hanging-city",
+        "04 Expedition": "--map=expedition",
         "Signal box": "--map=hanging-city --signal-box",
         "Winchbug": "--map=cableworks --ride=cw_winchbug",
         "Trihex": "--map=cableworks --ride=cw_trihex",
