@@ -679,3 +679,42 @@ SHA-256 is `6a08bfb4a74e524c519fb81b793d292c3b4aba9698f46d14d93a9ab78b7bdfa3`.
 Later evidence, evaluator and test changes are outside the application
 measurements. The portable package records its exact project revisions and
 hashes in binding.json.
+
+## Pass II regression checks · 29 December 2026
+
+[Run 52427128997](https://github.com/techrote/cybersand/actions/runs/52427128997)
+at [d27811353e](https://github.com/techrote/cybersand/commit/d27811353e2aeb5f4c91e14baecaa2c5e9ce5152)
+reported two separate failed assertions on four shards. Windows 19 and
+Linux 11 exercised a refused fresh promotion. Windows 9 and Linux 5
+compared paused policy reads. Running each alone reproduced both failures
+on Windows and Ubuntu 24.04 under WSL.
+
+In these fixtures each observation takes two coordinator snapshots, one
+for inventory and another for materials. Each snapshot checks the current
+moving claims once per distinct 64 × 64 terrain tile. Two tiles were
+occupied at the refused discovery and one at the initial paused read.
+The changes below were identical in the session and lifetime metrics
+within each reproduction. All times are deltas in nanoseconds.
+
+| Reproduction | Tiles checked | Claim | Scan | Terrain | Snapshot |
+| --- | --- | --- | --- | --- | --- |
+| Windows, refused at tick 7 | 219 → 223 | 1,900 | 11,000 | 12,900 | 19,500 |
+| Linux, refused at tick 7 | 219 → 223 | 2,110 | 9,080 | 11,190 | 18,270 |
+| Windows, paused at tick 2 | 80 → 82 | 1,100 | 6,300 | 7,400 | 13,800 |
+| Linux, paused at tick 2 | 80 → 82 | 1,300 | 4,530 | 5,830 | 13,210 |
+
+Every other field matched. The shared [comparison](../../godot/tests/test_object_shard_m5_destruction_tools.gd)
+checks exact tile counts from motion positions, equal monotone counter
+deltas across both scopes and that claim plus scan equals the terrain
+interval within snapshot time. An injected rebuild and an extra visit
+must both fail. The raw observations remain complete. No runtime change.
+
+Run Godot 4.7 stable `5b4e0cb0f` with
+`--headless --path godot --script res://tests/test_object_shard_m5_destruction_tools.gd`
+and repeat for [representation policy](../../godot/tests/test_object_shard_m5_representation_policy.gd)
+with an isolated profile and a 120 s limit per test. With just these two
+fixtures updated, 194 and 218 checks passed on each platform. Native
+SHA-256 was `53ee04592f692f77a9585cf5e5e679c113c4f4706798158788455d83c29b27ea`
+on Windows and `4df5de24449a43c781e5a3ae1c297c6700212b95a2ef84da9ba2386fdc6575da`
+on Linux. The historical M5 reducers retain their earlier 256-material
+and occupancy-ID assumptions. These Godot results do not requalify them.
