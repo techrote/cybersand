@@ -1996,13 +1996,16 @@ func _terrain_read_back() -> bool:
 	var reading := Time.get_ticks_usec()
 	if _reads_shapes == 1:
 		var total: int = _terrain_bodies.size()
-		if terrain_rounds > 1 and not _m5_enabled:
-			# Whatever changed was read back where it was placed. The rest takes turns.
-			var share: int = ceili(float(total)/terrain_rounds)
-			if _terrain_round*share >= total: _terrain_round = 0
-			var from: int = _terrain_round*share
+		if terrain_rounds > 1 and total > 0 and not _m5_enabled:
+			# Edits were verified immediately in the install. Keep exactly the
+			# same sweep length for standing shapes, but sample every layer on
+			# each pass so dense lower streets don't all fall on one turn.
+			var share := ceili(float(total)/terrain_rounds)
+			var rounds := ceili(float(total)/share)
+			if _terrain_round >= rounds: _terrain_round = 0
+			var from := _terrain_round
 			_terrain_round += 1
-			if _native_world.bodies_shapes_mismatch(_terrain_bodies.slice(from,from+share),_terrain_covers.slice(from,from+share)) >= 0: return false
+			if _native_world.bodies_shapes_mismatch(_terrain_bodies.slice(from,total,rounds),_terrain_covers.slice(from,total,rounds)) >= 0: return false
 		elif _native_world.bodies_shapes_mismatch(_terrain_bodies,_terrain_covers) >= 0: return false
 	else: for index: int in _terrain_bodies.size(): if not _material_shapes_match(_terrain_bodies[index],_terrain_covers[index]): return false
 	_cost("terrain_read_usec",Time.get_ticks_usec()-reading)

@@ -47,6 +47,7 @@
 #include <vector>
 
 namespace cybersand {
+namespace detail { struct PrecisionStorage; }
 
 class RenderSnapshotExchange;
 class PreparedWorldBuilder;
@@ -926,6 +927,14 @@ private:
     friend class PreparedWorldBuilder;
     friend class RenderSnapshotExchange;
     friend class object_shard::Coordinator;
+    // Borrowed only by the owner during a read-only displacement plan. Never
+    // retained across a World write, exposed to a worker, or published.
+    struct MaterialBlock {
+        const detail::PrecisionStorage* cells{};
+        std::int64_t x{}, y{};
+        std::uint32_t side{};
+    };
+    [[nodiscard]] MaterialBlock stored_block(std::int64_t x, std::int64_t y) const noexcept;
     // Owner-only work ledger. Cell-level old/new comparisons run only in diagnostic captures.
     bool trace_shard_wakes_{};
     std::uint64_t wake_cover_{}, wake_overlap_{}, wake_unchanged_{}, wake_sweep_{}, wake_contact_{};

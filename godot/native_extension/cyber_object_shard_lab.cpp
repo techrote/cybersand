@@ -253,6 +253,9 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(wake_sweep); COPY_METRIC(wake_contact); COPY_METRIC(mask_blocks_read); COPY_METRIC(mask_blocks_skipped);
     COPY_METRIC(terrain_scan_ns); COPY_METRIC(terrain_build_ns); COPY_METRIC(terrain_claim_ns);
     COPY_METRIC(terrain_rebuilt); COPY_METRIC(terrain_tiles_checked); COPY_METRIC(terrain_deferred);
+    COPY_METRIC(raster_patch_words); COPY_METRIC(raster_patch_passes); COPY_METRIC(raster_paint_cells);
+    COPY_METRIC(capture_prepare_ns); COPY_METRIC(capture_seed_ns); COPY_METRIC(capture_geometry_ns);
+    COPY_METRIC(capture_validate_ns); COPY_METRIC(capture_debit_ns);
     COPY_METRIC(frontier_finalized); COPY_METRIC(frontier_work);
     COPY_METRIC(snapshot_ns); COPY_METRIC(maximum_pause_ns); COPY_METRIC(maximum_geometry_age);
     COPY_METRIC(maximum_geometry_wait_ns);

@@ -138,7 +138,16 @@ void discovery_budget_is_resumable() {
     std::printf("400-cell component with 32-work budget: %s (%s)\n", outcome_name(prepared.outcome), prepared.detail);
     CHECK(prepared.outcome == Outcome::Accepted);
     if (prepared.outcome == Outcome::Accepted) {
-        CHECK(coordinator.registry().find(prepared.shard)->counts().structural == 400);
+        const auto* shard = coordinator.registry().find(prepared.shard);
+        CHECK(shard->counts().structural == 400);
+        // The first observer of the batched seed must already see its exact
+        // surface, including the empty carrier ring around the 20 by 20 slab.
+        for (std::size_t i = 0; i < shard->area(); ++i) {
+            const auto x = i % shard->bounds().width, y = i / shard->bounds().width;
+            const bool surface = x >= 1 && x <= 20 && y >= 1 && y <= 20 &&
+                (x == 1 || x == 20 || y == 1 || y == 20);
+            CHECK(shard->surface(i) == surface);
+        }
         CHECK(activate(coordinator, prepared.shard));
     }
 }

@@ -2127,6 +2127,13 @@ World::GranularContactAdmission World::granular_contact_admission_at(
     return result;
 }
 
+World::MaterialBlock World::stored_block(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    return {chunk ? chunk->cells.data() : nullptr, x - target.local_x, y - target.local_y,
+            static_cast<std::uint32_t>(config_.chunk_size)};
+}
+
 Material World::stored_material(std::int64_t x, std::int64_t y) const noexcept {
     return material_at(x, y);
 }

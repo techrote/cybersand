@@ -1019,7 +1019,19 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 // The session's counters by themselves; a snapshot copies every piece to say the same.
 Dictionary CyberNativeCellWorld::object_shard_metrics() const {
     if (!shard_owner()) return {};
-    return shard_lab_->metrics();
+    auto out = shard_lab_->metrics();
+    // Cumulative World counters at the same owned boundary as displacement.
+    // These phases are already inside World::tick().
+    if (world_ && world_->wave_flow_enabled()) {
+        const auto wave = world_->wave_flow_diagnostics();
+        out["wave_prepare_ns"] = static_cast<std::int64_t>(wave.prepare_nanoseconds);
+        out["wave_column_ns"] = static_cast<std::int64_t>(wave.column_nanoseconds);
+        out["wave_flux_ns"] = static_cast<std::int64_t>(wave.flux_nanoseconds);
+        out["wave_apply_ns"] = static_cast<std::int64_t>(wave.apply_nanoseconds);
+        out["wave_merge_ns"] = static_cast<std::int64_t>(wave.merge_nanoseconds);
+        out["wave_launch_ns"] = static_cast<std::int64_t>(wave.launch_nanoseconds);
+    }
+    return out;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {

@@ -212,6 +212,11 @@ Outcome Shard::validate_cell_write(std::size_t index, Payload value, Role role_v
 
 Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         std::uint64_t tick, bool replace_identity) noexcept {
+    return write_cell(index, value, role_value, tick, replace_identity, true);
+}
+
+Outcome Shard::write_cell(std::size_t index, Payload value, Role role_value,
+        std::uint64_t tick, bool replace_identity, bool refresh_neighbors) noexcept {
     const auto admitted = validate_cell_write(index, value, role_value, tick, replace_identity);
     if (admitted != Outcome::Accepted) return admitted;
     const auto before = payload(index);
@@ -247,7 +252,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
     if (topology_changed) {
         ++topology_revision_;
         if (known_islands_!=1 || old_role!=Role::Structural || !connected_around(index)) known_islands_=0;
-        refresh_neighbor_surfaces(index);
+        if (refresh_neighbors) refresh_neighbor_surfaces(index);
     }
     if (geometry_changed) {
         if (!geometry_dirty_) geometry_dirty_tick_ = tick;

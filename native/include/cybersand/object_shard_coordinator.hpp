@@ -462,10 +462,14 @@ struct Metrics {
     std::uint64_t terrain_scan_ns{},terrain_build_ns{},terrain_claim_ns{};
     std::uint64_t terrain_rebuilt{},terrain_tiles_checked{},terrain_deferred{};
     std::uint64_t frontier_finalized{},frontier_work{};
+    // Prepare (including seed and geometry) is nested in discovery. Validate
+    // and debit follow the physical reservation on the owning thread.
+    std::uint64_t capture_prepare_ns{},capture_seed_ns{},capture_geometry_ns{},capture_validate_ns{},capture_debit_ns{};
     std::uint64_t raster_generate_ns{},raster_replay_ns{},material_scan_ns{},destination_ns{},compose_ns{};
     std::uint64_t swift_ns{},head_flow_ns{},growth_ns{};
     std::uint64_t wake_cover{},wake_overlap{},wake_unchanged{},wake_sweep{},wake_contact{};
     std::uint64_t mask_blocks_read{},mask_blocks_skipped{};
+    std::uint64_t raster_patch_words{},raster_patch_passes{},raster_paint_cells{};
     std::uint64_t maximum_pause_ns{}, maximum_geometry_age{}, maximum_geometry_wait_ns{},maximum_product_age{};
     std::size_t coordinator_bytes{}, world_bytes{}, live_bytes{}, retained_bytes{}, peak_bytes{};
 };
@@ -1217,7 +1221,8 @@ private:
     bool painted_{};
     std::vector<std::uint8_t> still_; // By body slot: covers what it covered when last accepted.
     std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
-    std::vector<std::uint32_t> raster_jobs_;
+    std::vector<std::uint32_t> raster_jobs_,damaged_slots_;
+    std::vector<std::uint8_t> damaged_words_;
     std::uint64_t raster_serial_{};
     // Which rasterisation of each body slot the live composition holds (zero:
     // none). With the World revision and composition receipt it proves a plan
@@ -1241,6 +1246,8 @@ private:
     [[nodiscard]] const BodyFacts& facts(const Shard& shard,std::size_t slot);
     void flush_staged_immutable();
     void draw_rasters();
+    [[nodiscard]] bool begin_mask_patch();
+    void clear_damaged_words();
     [[nodiscard]] static bool raster_current(const BodyRaster& raster,const Shard& shard,const BodyView& b) noexcept;
     [[nodiscard]] Outcome raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster);
     [[nodiscard]] bool accepted_plan_current() const noexcept;

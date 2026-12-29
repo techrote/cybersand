@@ -606,6 +606,43 @@ void disjoint_shapes_can_share_a_raster_cell() {
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 2);
 }
 
+// Two disjoint pieces share a carrier at the edge of a 64-bit mask word.
+// Moving the earlier owner away must expose the other, with unrelated words
+// untouched. Returning must restore the original owner in slot order.
+void sparse_mask_keeps_overlapping_owners() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    World owner(wc);
+    const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+    (void)owner.tick();
+    Coordinator c(owner,small_config());
+    for (int x:{62,64,96}) {
+        const int side=x==96 ? 4 : 1;
+        for (int y=30;y<30+side;++y) for (int i=x;i<x+side;++i)
+            CHECK(c.edit(i,y,{Material::SteelPlate}).outcome==Outcome::Accepted);
+        const auto prepared=discover(c);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted || !activate(c,prepared.shard)) return;
+    }
+    const auto a=owner.transient_obstacle_at(62,30),b=owner.transient_obstacle_at(64,30);
+    const auto remote=owner.transient_obstacle_at(96,30);
+    CHECK(a && b && a<b && remote>b);
+    const auto initial=c.metrics().raster_patch_passes;
+    bool first=true;
+    for (const auto dx:{.25,-.25,.25}) {
+        auto poses=next_poses(c);
+        CHECK(poses.size()==3);
+        if (poses.size()!=3) return;
+        poses[0].x+=dx;
+        if (first) {poses[1].x-=.25;first=false;}
+        CHECK(c.accept_motion(poses).outcome==Outcome::Accepted);
+        CHECK(owner.transient_obstacle_at(63,30)==(dx>0. ? a : b));
+        CHECK(owner.transient_obstacle_at(64,30)==b && owner.transient_obstacle_at(96,30)==remote);
+    }
+    CHECK(c.metrics().raster_patch_passes>=initial+3U);
+    check_population_balance(c);
+}
+
 void one_mutation_discovers_every_disconnected_component() {
     Coordinator coordinator(small_config());
     for (const auto point : std::array<std::array<int, 2>, 4>{{{30, 30}, {29, 30}, {31, 30}, {30, 29}}})
@@ -5717,6 +5754,7 @@ int main() {
     capacities_epoch_wrap_and_three_owners();
     pose_refusal_keeps_pose_and_mask_coherent();
     disjoint_shapes_can_share_a_raster_cell();
+    sparse_mask_keeps_overlapping_owners();
     one_mutation_discovers_every_disconnected_component();
     burning_world_capture_continues_while_sleeping_and_moving();
     blocked_product_lifetime_and_draining_inventory();

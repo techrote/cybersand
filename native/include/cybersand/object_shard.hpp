@@ -266,6 +266,10 @@ private:
     Outcome build_shape_cover(GeometryScratch& scratch, std::size_t erased_cell,
         std::span<const std::uint8_t> excluded = {}, std::size_t bridge = 0) const noexcept;
     void clear_inventory() noexcept;
+    // Only a freshly prepared, still private shard may batch its surface
+    // updates. The coordinator finishes every seeded cell before geometry.
+    [[nodiscard]] Outcome write_cell(std::size_t index, Payload value, Role role,
+        std::uint64_t tick, bool replace_identity, bool refresh_neighbors) noexcept;
     void refresh_surface(std::size_t index) noexcept;
     void refresh_neighbor_surfaces(std::size_t index) noexcept;
     std::uint32_t count_islands(GeometryScratch& scratch) noexcept;
