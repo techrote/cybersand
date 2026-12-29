@@ -96,6 +96,54 @@ moved on turn 5. In the six-bay district the first fracture released
 was lost. These are the established interventions at turn 61, with the
 ordinary lighting and no authored seams required.
 
+### Did DevRig run faster?
+
+On 29 December the same two builds ran on Windows x64, GTX 1650 SUPER,
+Vulkan 1.4.351 Forward+, 1920 × 1061, balanced lighting and six workers
+on Auto. The normal run used Before then After. Trace used the opposite
+order with the ledger enabled. Each cell reports Before → After.
+
+| DevRig, merged → candidate | Frame p95 / p99 ms | Worst second turns/s @ turn | Slowest 30 mean ms/turn @ turn |
+| --- | --- | --- | --- |
+| Shelter XL | 65.14 / 79.76 → 66.93 / 75.79 | 12.81 @ 92 → 12.40 @ 213 | 73.86 @ 212 → 75.18 @ 212 |
+| Extreme | 36.56 / 44.34 → 36.71 / 43.28 | 31.35 @ 303 → 31.94 @ 318 | 32.01 @ 309 → 31.63 @ 320 |
+| Shelter XL, reverse trace | 68.44 / 79.57 → 66.67 / 85.01 | 12.20 @ 215 → 12.51 @ 184 | 76.09 @ 202 → 74.14 @ 203 |
+| Extreme, reverse trace | 34.54 / 40.84 → 36.24 / 44.51 | 33.29 @ 320 → 31.87 @ 309 | 30.39 @ 320 → 31.38 @ 309 |
+
+Both orders matched on every census, release, floor turn and simulation
+event. At each sample the two builds agreed on discovery visits, wake
+reasons, terrain and batch rebuilds, fragments and raster replays. Totals
+match the table above. The candidate recorded 454,308 strength reads and
+41 graph builds in Shelter. The cost of the 61 releases still includes
+moving up to 54 bodies. From turn 1, relocation took 2,473 → 2,387 ms,
+Wave columns 2,960 → 3,013 ms and discovery 152 → 188 ms. Extreme
+relocation took 1,011 → 1,030 ms. These cumulative scopes overlap.
+Lower ordinary p99 on both maps reversed in the traces. This evidence
+supports a reduction in repeated reads with no clear frame-rate win.
+
+The returned Runs ZIP has SHA-256
+`bf759c2de849e64f60d11d9e98d95949395bf8cc092e72b5bcf1ffd220f54f59`.
+Its original receipt has only 63 digits for the source archive.
+Hashing both copies of the evaluator ZIP gave the full A/B digest above.
+All four binding files agreed with the package.
+
+### Which binaries ran the proof?
+
+The [native producer](https://github.com/techrote/cybersand/actions/runs/52611888763)
+at 37ea90698e produced the measured Windows DLL byte for byte. The two
+[application jobs](https://github.com/techrote/cybersand/actions/runs/52613826502)
+passed on `107250d91a316a91f58befd5278361e47c5a4704`. The [publication](https://github.com/techrote/cybersand/commit/652578d116fd2fb41b4632a277edbd6470e751e4)
+uses verified application archives 18184883963 (Windows) and 18183219701
+(Linux). Linux native SHA-256 is
+`386ad6d391a3af13c737fff847e40e68c5fd406a6bc1697fbc0a8b865b1d85fd`.
+The separate Windows retained-Water job on that dispatch failed after
+the Workbench opened. Its initial submerged Barrel readiness check
+expired before the two draw probes. The log does not isolate which
+part of readiness was missing. The original checks and limits remain.
+The Godot regression launcher now supplies Glasshouse's map and pilot
+options for its full headless interaction test. The visual proof still
+uses Windows Vulkan.
+
 ## Busy Worlds · How do I compare the builds?
 
 Use **Measure both.cmd** and **Reverse order.cmd** on a local extraction.
