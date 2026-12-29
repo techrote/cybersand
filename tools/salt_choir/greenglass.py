@@ -5,7 +5,7 @@ raked tank bays to the east with the exhaust trunk folded round them.
 Bay A and Bay B right of the viewport are a pair with an expansion joint between them from their roofs to the ground (x 1399 to 1401).
 Nothing on Play crosses it. The rail, the pipes and the cover strip that do are dressing."""
 from ship import *
-from lights import light, LIT
+from lights import light, LIT, save
 from loads import settle
 W, H, GROUND = 2048, 1024, 1000
 
@@ -230,10 +230,10 @@ def draw():
     m.about = 'Blast the orange hanger in the left bay at 1318,357 with radius 8: its gallery and lamp fall, the bay beside it stays lit.'
     m.lighting = LIT | dict(ambient=.40)
     hull(m); structure(m); west(m); centre_west(m); centre(m); bays(m); east(m); undercroft(m); settle(m)
-    m.lights = [light('spot', 1318, 410, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay A work lamp', mounted=True), light('spot', 1488, 394, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay B work lamp', mounted=True),
+    m.lights = [light('spot', 1318, 407, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay A work lamp', mounted=True), light('spot', 1488, 391, 90, spread=140, reach=130, strength=2.6, colour='f2f6ff', name='Bay B work lamp', mounted=True),
                 light('projector', 1041, 338, 90, spread=110, reach=250, strength=1.0, soft=.4, colour='c8ff3a', pattern='caustic', scale=1.6, drift=.2, name='Viewport process light'),
                 light('spot', 1078, 558, 134, spread=100, reach=230, strength=3.4, soft=.2, colour='fff0d0', name='Vessel inspection lamp', mounted=True), light('spot', 912, 652, -28, spread=80, reach=170, strength=1.8, soft=.3, colour='ffc46a', name='Vessel floor flood')]
     return m
 
 
-if __name__ == '__main__': print(write(draw(), REPO/'godot/data/exemplar_maps'))
+if __name__ == '__main__': print(save(draw()))

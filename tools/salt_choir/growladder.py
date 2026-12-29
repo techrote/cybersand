@@ -5,7 +5,7 @@ The wet ladder is real. A header tank stands plugged at (262,276) above four tra
 the plug and the head runs tray by tray over each right-hand lip into the pond, which has room for all of it. The riser beside the
 trays is how the crew would send it back up."""
 from flora import *
-from lights import light, LIT
+from lights import light, LIT, save
 from loads import settle
 W, H, GROUND = 2048, 1024, 1006
 OLD, SEEP, IRON = 'steel-plate@steel-splice', 'reinforced-concrete@concrete-seep', 'painted-steel@paint-oxide'
@@ -137,7 +137,7 @@ def well(m):
     # light well
     b.rect(912, 204, 186, 436, OLD); [b.rect(912, y, 186, 3, INK) for y in range(260, 640, 62)]; [b.rect(x, 210, 20, 46, WARM).rect(x+9, 210, 2, 46, SCORED).rect(x, 232, 20, 2, SCORED) for x in (930, 960, 1040, 1070)]
     limb(p, [(1004, 648), (1018, 560), (986, 470), (1004, 392), (996, 336)], 34, 20); [limb(p, [(1004+s*6, 600), (1004+s*q*.5, 626), (1004+s*q, 648)], 13, 4) for s, q in ((-1, 84), (1, 78), (-1, 52), (1, 46), (1, 22))]; [limb(d, [(1010+s*8, 470+k), (1004+s*24, 540+k), (1004+s*w, 646)], 5, 2) for s, k, w in ((-1, 0, 70), (1, 10, 62), (1, -30, 34), (-1, 30, 30))]
-    fronds(d, 996, 334, 118, 6, n=11, droop=.62, leaf=.19); fronds(b, 998, 340, 92, 7, n=7, a0=.3, a1=2.8, droop=.5, tones=('glazed-lining', 'tide-kelp', 'quench-tile', 'branchite')); bush(b, 908, 646, 84, 58, 34, LUSH, 'fan-coral'); bush(b, 1030, 646, 72, 66, 35, WET); spikes(b, 1076, 646, 24, 3, ('ember-bloom', 'fan-coral', 'quick-match')); drape(d, 1060, 1104, 199, 36, 110); drape(d, 906, 934, 199, 37, 130, LUSH); tubelight(d, 960, 657, 40, AMBER)
+    fronds(d, 996, 334, 118, 6, n=11, droop=.62, leaf=.19); fronds(b, 998, 340, 92, 7, n=7, a0=.3, a1=2.8, droop=.5, tones=('glazed-lining', 'tide-kelp', 'quench-tile', 'branchite')); bush(b, 908, 646, 84, 58, 34, LUSH, 'fan-coral'); bush(b, 1030, 646, 72, 66, 35, WET); spikes(b, 1076, 646, 24, 3, ('ember-bloom', 'fan-coral', 'quick-match')); drape(d, 1060, 1104, 199, 36, 110); drape(d, 906, 934, 199, 37, 130, LUSH); drape(d, 934, 1062, 199, 38, 26, LUSH); tubelight(d, 960, 657, 40, AMBER)
     return m
 
 
@@ -242,14 +242,14 @@ def draw():
     m.lighting = LIT | dict(ambient=.56, foliage=1., haze=.25)
     hull(m); structure(m); orchard(m); west(m); wet_ladder(m); well(m); orchids(m); dry_wing(m); dryhouse(m); hollows(m)
     settle(m)
-    m.lights = [light('projector', 1004, 204, 92, spread=46, reach=440, strength=3.2, soft=.3, falloff=.3, colour='ffe2a6', pattern='bars', scale=1.6, name='Light well'),
+    m.lights = [light('strip', 1004, 203, 90, spread=70, reach=470, length=150, strength=2.2, soft=.35, falloff=.3, colour='ffe2a6', name='Light well'),
                 light('spot', 1306, 312, 90, spread=150, reach=160, strength=1.5, soft=.5, colour='ffe9c4', name='Orchid house'),
                 light('spot', 1352, 456, 108, spread=38, reach=300, strength=1.7, soft=.35, falloff=.5, colour='b9cdf2', name='Torn roof'),
                 light('projector', 700, 552, 270, spread=150, reach=150, strength=1.0, soft=.5, colour='7fd8d0', pattern='caustic', scale=1.4, drift=.3, name='Pond light'),
                 light('spot', 1196, 898, 270, spread=150, reach=140, strength=2.0, soft=.6, colour='ff7a3c', name='Horn fungus glow'),
                 light('spot', 1690, 26, 100, spread=80, reach=200, strength=1.2, soft=.4, colour='efe2ff', name='Wisteria lamp'),
-                light('spot', 364, 222, 76, spread=110, reach=380, strength=2.4, soft=.4, colour='fff2d2', name='Wet ladder lamp', mounted=True)]
+                light('spot', 364, 219, 76, spread=110, reach=380, strength=2.4, soft=.4, colour='fff2d2', name='Wet ladder lamp', mounted=True)]
     return m
 
 
-if __name__ == '__main__': print(write(draw(), REPO/'godot/data/exemplar_maps'))
+if __name__ == '__main__': print(save(draw()))

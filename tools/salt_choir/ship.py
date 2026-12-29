@@ -180,7 +180,12 @@ PLATES = (RIVET, 'fire-door@door-armour', 'industrial-brick@brick-grime', 'cladd
 def works(m, x, y, w, h, wall=None, tubes=None, tint=AMBER, step=40):
     """a dark service room: riveted plate, conduit, one or two warm lamps"""
     b, d = m.B, m.D; panels(b, x, y, w, h, wall or PLATES[(x//7+y//11) % len(PLATES)], INK, step); b.rect(x, y, w, 5, INK).rect(x, y+h-4, w, 4, INK)
-    for i, t in enumerate((4, 3, 5)): tube(b, [(x, y+11+i*7), (x+w, y+11+i*7)], t, (DARK, COPPER, STEEL)[i], collar=38+9*i)
+    k = (x//13+y//17+w//29) % 5          # what runs along the ceiling is not the same twice in a row
+    if k == 0: [tube(b, [(x, y+11+i*7), (x+w, y+11+i*7)], t, (DARK, COPPER, STEEL)[i], collar=38+9*i) for i, t in enumerate((4, 3, 5))]
+    elif k == 1: b.rect(x, y+8, w, 15, 'steel-pipe@duct-bone').rect(x, y+8, w, 2, LIP).rect(x, y+22, w, 1, INK); [b.rect(i, y+7, 3, 17, SCORED) for i in range(x+18, x+w-4, 46)]; [b.rect(i, y+13, 16, 6, INK).rect(i, y+14, 16, 1, SCORED).rect(i, y+17, 16, 1, SCORED) for i in range(x+30, x+w-20, 92)]
+    elif k == 2: b.rect(x, y+9, w, 3, SCORED).rect(x, y+9, w, 1, LIP); [b.rect(x, y+13+2*i, w, 1, c) for i, c in enumerate(('cable-core', 'bronze', OXIDE, 'lead-sheet'))]; [b.rect(i, y+8, 2, 15, SCORED) for i in range(x+12, x+w-2, 34)]
+    elif k == 3: tube(b, [(x, y+15), (x+w, y+15)], 13, VESSEL, collar=64); tube(b, [(x, y+26), (x+w, y+26)], 3, COPPER, collar=50)
+    else: [b.rect(i, y+5, 5, h-9, SCORED).rect(i, y+5, 1, h-9, LIP) for i in range(x+20, x+w-8, 58)]; b.rect(x, y+12, w, 5, SCORED).rect(x, y+12, w, 1, LIP)
     for i in (tubes if tubes is not None else range(x+22, x+w-20, 74)): tubelight(d, i, y+1, 20, tint)
     return m
 def cell(m, x, y, w, h, tubes=None, wall=CHAMBER):
