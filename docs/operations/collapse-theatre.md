@@ -10,6 +10,11 @@ related-documents: [demolition-shift.md, ../architecture/objectshard-under-colla
 
 # Collapse Theatre
 
+Extreme reuses the live piece count and occupied rectangle area observed
+before the turn's edit. The joint reader visits the same sixteenth of the
+joint list in the same order. See [the two Extreme windows](destruction-at-scale.md)
+for the distinction between the early crushes and the later pile.
+
 A 14-storey tower of real material comes down while its acid, water, oil and lava
 keep running. You watch; nobody plays. It is an ordinary editable Structures
 World the whole time: pause it and paint, cut or inspect as usual.

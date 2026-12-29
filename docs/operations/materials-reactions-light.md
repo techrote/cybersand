@@ -54,7 +54,13 @@ The piece layer contributes both old and new silhouette bounds at the drawn
 pose, even outside the camera. A second invalidation covers the viewport
 becoming readable one frame later. A still silhouette stays on the card.
 Each aligned 8 × 8 group finds nearby light sources once, keeping the original
-order. The Vulkan publisher sends packed tile batches to the current World
+order. The gas pass also stores piece, air, foreground and haze flags in
+unused bits 22–25 of the foreground surface key. The surface comparison
+masks them out. A barrier precedes lighting. Each group checks a 5 × 5
+neighbourhood of groups for the wall and haze kernels. A partial group
+or a sample outside the working window keeps the original lookup. Glass
+still uses its material traits. These skips leave the directional shadow
+rays and soft-light samples unchanged. The Vulkan publisher sends packed tile batches to the current World
 history or the single wearing Strata surface, including two-byte planes.
 The other World history remembers missed tiles for its next turn.
 See [Tower XL and Last City measurements](destruction-at-scale.md).

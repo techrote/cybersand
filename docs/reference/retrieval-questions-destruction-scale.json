@@ -21,8 +21,22 @@
       "id": "DS-003",
       "query": "How do I repeat a lit Last City acidfall comparison on DevRig and separate it from the whole map fallback?",
       "canonical": ["operations/destruction-at-scale.md"],
-      "facts": ["Measure both.cmd records each case.", "The lit eastern dome uses 1460 by 882 cells. The whole map exceeds the lighting limit."],
+      "facts": ["Measure both.cmd records the four main cases. Use -Case all for the extended controls.", "The lit eastern dome uses 1460 by 882 cells. The whole map exceeds the lighting limit."],
       "sources": ["../tools/destruction/capture.gd"]
+    },
+    {
+      "id": "DS-004",
+      "query": "Why must an unchanged ObjectShard mask still check live acid and overlapping ownership when a slab moves?",
+      "canonical": ["architecture/objectshard-under-collapse.md", "operations/destruction-at-scale.md"],
+      "facts": ["Old and new runs dirty words that replay in slot order.", "Acid at a stopped slab must stay discoverable."],
+      "sources": ["../native/src/object_shard_coordinator.cpp", "../native/src/world.cpp"]
+    },
+    {
+      "id": "DS-005",
+      "query": "Which Extreme floors have to fall and how can the evaluator distinguish fresh draws from repeated frames?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["L0 and R0 release on turn 242.", "Overlay publication and World texture serial are separate observations."],
+      "sources": ["../tools/destruction/capture.gd", "../godot/scripts/workbench_collapse_theatre.gd"]
     }
   ]
 }

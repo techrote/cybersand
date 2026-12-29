@@ -78,9 +78,14 @@ runs like a powder; built Stone keeps standing.
 The rooted survey remembers one proven continuous run from the bottom edge
 per column. Removing a cell truncates that proof before discovery. Missing
 proofs fall back to the existing frontier, including cross-chunk walks.
-General strength keeps routes while the existing structural block signatures
-match. Loose loading and impacts still flow through them each answer. A changed
-structural block still causes a full graph rebuild. Adjacent sections sharing
+General strength rereads changed 8 × 8 blocks. It keeps routes when their
+part counts, labelled faces and per-part strengths match. Interior cuts can
+therefore change weight without rebuilding routes. Every answer still applies
+the new weight, moving loads and blows. A changed port or strength rebuilds
+the graph. During that rebuild the owner records two bytes per block for
+horizontal and vertical contacts in section order. This lets the strength
+worker measure uninterrupted contact depth without revisiting both blocks.
+A block spanning chunks reads each stored cell at its own address. Adjacent sections sharing
 a load path compete at yield, as described in [Breakable worlds](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
 The [scale evaluator](../operations/destruction-at-scale.md) separates solver work
 from lost cells, body creation and motion.
@@ -103,15 +108,29 @@ code before it.
 - Occupancy is composed once a segment, at the new poses, instead of twice.
 - What the per-segment passes ask of a piece's material (fuel, open pockets,
   outline) is worked out once per material revision.
-- Unchanged pieces share one frozen row between snapshots; unchanged terrain
-  tiles are neither rebuilt nor re-verified. Every terrain collider is still read
-  back from the solver once before each step.
+- Unchanged pieces share one frozen row between snapshots. Each changed
+  terrain shape gets immediate solver readback. In Collapse, standing shapes
+  are read in strided slices across a sweep of up to 16 rounds. A dense
+  floor no longer puts every expensive read in one slice. The owner patches
+  the live list only when the slot membership and order permit it. Ordinary
+  single-round verification and M5 retain their full checks.
 - Losing a surface cell of a part tied to the canvas edge no longer walks the
   whole part, if what surrounds the cell still touches itself around it.
 
 On a World of millions of cells the cost has to follow what changed, not the size:
 
-- Terrain tiles are read again only where a hard cell came or went.
+- A bit per 64 × 64 tile records hard edits. Rebuild consumes the union
+  of those words, deferred bites and the tiles with former or current
+  protected claims. Each live relocatable claim needs a matching payload
+  and mutation witness even at an unchanged address. The coordinator
+  bounds the overlay by the existing claim capacity. Partial edge tiles
+  clip to the attachment and the standalone lab retains the full scan.
+  Only matching runs in the preceding row extend a rectangle. The order
+  of new rectangles and the identity of unchanged covers are preserved.
+- A large capture seeds its private inventory before refreshing the contour.
+  It keeps the pending cell evidence through validation and debits the World
+  only after the existing checks succeed. Frontier finalisation is measured
+  separately from budgeted visits.
 - Wave Flow leaves alone what holds no Water and has none beside it. A dry chunk stirs
   its neighbours' Water only when it changed within two cells of them.
 - Heavy liquids keep last tick's runs of every chunk that sleeps.
@@ -119,7 +138,22 @@ On a World of millions of cells the cost has to follow what changed, not the siz
 - A piece is painted into the grid as runs of cells. Listing them, looking at what they cover
   and composing the mask is cut into bands of rows for the World's idle workers. The result
   is the same for any number of workers.
-- Pieces that all lie where they lay are not painted again, and wake nothing around them.
+- A pose or geometry change can invalidate ownership anywhere two masks
+  overlap. With valid prior runs and at most a third of the old mask affected,
+  the coordinator clears 64-cell words under old and new runs and replays
+  intersecting runs in slot order. The scratch costs one byte per word and a
+  slot list. Missing prior runs or wider movement use the full path. A failed
+  partial paint cannot serve a retry.
+- Even an unchanged pose samples live material. For a deep displacement
+  search the owner caches 16 bounded chunk addresses only until preflight
+  ends. The destination, wall-side, reservation and probe order stay intact.
+  Composition limits each activity row to its marked span, including spill
+  marks merged after worker completion. Acid, lava and fire can still keep
+  a block active beside a stopped piece. With partial activity blocks the
+  single-worker path uses ordinary cell composition instead of the band pass.
+- Head Flow uses the previous row of liquid runs to bypass submerged
+  candidates in the same traversal. A changed pool still levels on the same
+  tick. There is no persistent dry certificate for a resting body.
 - A piece remembers when its next cell is due. Until then its chemistry is not looked at.
 - Growth is looked for only in chunks where something that grows was ever written.
 - The strength answer's later parts are worked out by one helper thread beside the next turns

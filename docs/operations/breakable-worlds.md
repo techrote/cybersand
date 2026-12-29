@@ -153,7 +153,10 @@ a section releases at a peak along the path carrying that load. A lower peak
 beside it must still be overloaded after the break to fail. Separate arms can
 give together. Removing the actual last support still releases a connected
 span, even across several rooms. There is no distance limit or authored seam.
-See [the two-bay comparison](destruction-at-scale.md#what-failed-across-the-deck).
+An interior hole changes the block's weight immediately. If the connected
+parts still meet each face in the same places at the same strength, the
+solver can use the old routes to carry that new weight. A changed joint
+still forces fresh routing. See [the two-bay comparison](destruction-at-scale.md#what-failed-across-the-deck).
 
 A loose part too large for one piece (512 by 512 cells) comes apart along the rows or
 columns that cross the least of it, near even divisions.

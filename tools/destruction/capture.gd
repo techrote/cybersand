@@ -32,6 +32,7 @@ var missed_light := false
 var ready_limit := 0
 var stages := []
 var releases := []
+var shots := []
 var known := {}
 
 func _initialize() -> void:
@@ -158,9 +159,13 @@ func on_picture() -> void:
 		host.latest_snapshot.world_revision,host.latest_snapshot.simulation_world_revision,
 		host.latest_snapshot.render_snapshot_serial])
 
-func snap() -> void:
-	await RenderingServer.frame_post_draw
-	var f := "%s/%s-%04d.png" % [out,kind,ctl.completed_intervals]
+	# A worker may finish while awaiting another process_frame. Capture the
+	# pose already handed to the drawing layer, never the next completion.
+	if photos and not shots.is_empty() and layer._publication == int(shots.front()):
+		save_picture(shots.pop_front())
+
+func save_picture(turn: int) -> void:
+	var f := "%s/%s-%04d.png" % [out,kind,turn]
 	if root.get_texture().get_image().save_png(f) != OK: quit(3)
 
 func run() -> void:
@@ -180,7 +185,9 @@ func run() -> void:
 	if not data.wave or data.driver != "vulkan" or (not data.lit and kind != "wide"):
 		quit(4)
 		return
-	if photos: await snap()
+	if photos:
+		await RenderingServer.frame_post_draw
+		save_picture(0)
 	initial_lighting = relief.frames
 	for count: int in CyberLightFixtures.share(relief._placed_lights()): lamp_rows += count
 	ctl.turn_finished.connect(on_turn)
@@ -201,18 +208,15 @@ func run() -> void:
 			return
 	if is_show: wb.theatre.play()
 	else: wb.toggle_pause()
-	var shots := [1,5,30,90,145] if kind == "shutter" else ([60,160,260,330] if is_show or kind == "dry" else [360,500,555,615])
+	shots = [1,5,30,90,145] if kind == "shutter" else ([60,160,260,330] if is_show or kind == "dry" else [360,500,555,615])
 	if kind == "shelter": shots = [82,88,91,98,130,230]
-	if kind == "extreme": shots = [210,232,242,270,427,463]
+	if kind == "extreme": shots = [210,232,241,242,248,270,427,463]
 	while ctl.completed_intervals < int(END[kind]):
 		await process_frame
 		if not ctl.active() or not ctl.fault.is_empty() or Time.get_ticks_usec()-start > 360000000:
 			print("HOLD ",ctl.completed_intervals," ",ctl.fault)
 			quit(7)
 			return
-		if photos and shots.size() and ctl.completed_intervals >= int(shots[0]):
-			await snap()
-			shots.pop_front()
 	await RenderingServer.frame_post_draw
 	RenderingServer.frame_post_draw.disconnect(on_picture)
 	ctl.turn_finished.disconnect(on_turn)
@@ -223,6 +227,10 @@ func run() -> void:
 		return
 	if not ctl.settle_for_pause():
 		quit(9)
+		return
+	if photos and not shots.is_empty():
+		print("Missing drawn publications ",shots)
+		quit(10)
 		return
 	if not photos:
 		data.summary = summarize()

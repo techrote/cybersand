@@ -10,7 +10,7 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
-On the post-#1082 branch start with [Destruction at Scale](destruction-at-scale.md) for the Windows evaluator and evidence.
+For PR #1083 start with [Destruction at Scale II](destruction-at-scale.md). The second Windows evaluator uses 90865a1845 as Before and retains the #1082 merge as Original.
 
 On the 27 December draft start with the [Material District guide](material-district.md).
 It distinguishes the packaged Windows runtime from the retained binaries and

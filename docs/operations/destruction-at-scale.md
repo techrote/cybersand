@@ -12,7 +12,20 @@ related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-
 
 ## How do I compare the builds?
 
-Extract the Windows folder and run **Measure both.cmd**. It uses the same engine for each case, keeps separate profiles and writes per-frame and per-turn records to Runs. **Photograph both.cmd** takes PNGs in separate processes. The numbered pairs open the live Workbench. **Compare bays.cmd** reproduces the failure below. The [operator notes](../../tools/destruction/README.md) give case selection, quality, data fields and the source packaging command. No saved start needs a new tag or seam.
+The second pass compares **Before** at [90865a1845](https://github.com/techrote/cybersand/commit/90865a18453dbf673bcbad8b73d8614c198dbb8f) against **After**. Use **Original** for the #1082 merge. The [native checkpoint](https://github.com/techrote/cybersand/commit/a387404f1ee8736d33fbf5d28a88a7dd10a29f2a) includes the second pass's live code and shaders. The local Windows DLL has SHA-256 `53ee04592f692f77a9585cf5e5e679c113c4f4706798158788455d83c29b27ea`. The engine and Rapier pins in the first comparison are unchanged.
+
+Run `Measure both.cmd` for the four main cases or `Reverse order.cmd` to run After first. Use `Trace both.cmd` separately to record worker, native, solver and GPU timings. See the [operator notes](../../tools/destruction/README.md) for the address, radius and camera of each intervention. Overlay publication and World texture serial are separate observations. The first draw using a published pair of poses can interpolate between them. A repeated draw may still move the slab. The trace ends at Godot's post-draw callback. It cannot measure monitor scanout.
+
+### What changed in this pass?
+
+* The [coordinator and World](../architecture/objectshard-under-collapse.md) preserve owner order in a partially repainted mask, scan current material under stationary poses and reuse chunk addresses during displacement. The old mask does not certify a dry World. Swift, Head Flow and growth have separate counters inside the World tick.
+* Terrain updates consume the dirty, deferred and protected tile sets. The live solver checks changed shapes immediately. Reusing a terrain entry requires the same solver slot. A large release seeds its private inventory once and refreshes the contour at the end. The tests cover a partial edge, a claim that loses its witness and the first pressure on a hollowed block.
+* In [Extreme](collapse-theatre.md) the comparison requires **L0 and R0 to release together on turn 242**. The early window ends on 241. The late pile has its own window at 413–463. A faster fall with either floor still held would fail the comparison.
+* [Lighting](materials-reactions-light.md) classifies light paths and skips empty neighbourhoods in the existing passes. The shutter, moving silhouette and quality checks include smoke beyond the computed window. No preset changes are required.
+
+## First comparison against the #1082 merge
+
+In the original two-build evaluator, extract the Windows folder and run **Measure both.cmd**. It uses the same engine for each case, keeps separate profiles and writes per-frame and per-turn records to Runs. **Photograph both.cmd** takes PNGs in separate processes. The numbered pairs open the live Workbench. **Compare bays.cmd** reproduces the failure below. The [operator notes](../../tools/destruction/README.md) give case selection, quality, data fields and the source packaging command. No saved start needs a new tag or seam.
 
 The 28 December 2026 Windows x64 comparison uses the [#1082 merge](https://github.com/techrote/cybersand/commit/b3878c35aadee8d4ba930aa3a68d120dda80390b) and [candidate ec6249f879](https://github.com/techrote/cybersand/commit/ec6249f8794d89e5a4cbad83b15c1576a11e7bd1). The candidate's compiled inputs are from [61497fb833](https://github.com/techrote/cybersand/commit/61497fb83316137ffcccd4b8f725216a2004284c). The Windows DLL built locally under WSL with LLVM-MinGW 23.1.0 and godot-cpp 101ae38034 matches the [hosted producer](https://github.com/techrote/cybersand/actions/runs/52410013204) byte for byte.
 

@@ -12,10 +12,11 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Destruction at Scale · Windows candidate
 
-The [comparison guide](../operations/destruction-at-scale.md) starts at merged #1082.
-Breakable distinguishes competing failures on one load path from independent
-arms. Served bodies synchronize changed covers and the Vulkan renderer reuses
-individual ray rows. Real topology changes can still rebuild the strength graph.
+The [second comparison](../operations/destruction-at-scale.md) starts at
+90865a1845 and retains merged #1082. Breakable now patches shared mask words
+and terrain tiles, reuses unchanged strength routes and still rechecks active
+material under resting slabs. The Vulkan composition pass can skip empty haze
+neighbourhoods. Changes to structural connections can still rebuild the graph.
 DevRig qualification remains open. The following 28 December measurements
 and follow-ups describe the predecessor.
 
