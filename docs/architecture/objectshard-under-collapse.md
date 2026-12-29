@@ -234,7 +234,12 @@ These are opt-in, because they do change a result or a contract:
 - `counts: false` (`count_physics`): the event meters of the Physics panel stand still while a
   World comes down. A World that counts makes every visit; one that does not leaves out visits
   to cells that could do nothing (`World::at_rest`). Both are the same World, tick for tick.
-  Ordinary Worlds count, so nothing changes for them.
+  With a live event counter the World bypasses this shortcut. Uncharged BlastLaminate,
+  RetainedGlass, MeshConcrete, AblativeTile, CladdingPanel, LaggedPipe and
+  JacketCable can now use the existing quiet-neighbour test within the
+  same 24-slot limit. Every visit rechecks charge and eight neighbours. The full
+  kernel handles a possible thermal or pair reaction, a nearby body, an
+  edge or a missing table. See the [proof and exceptions](../audits/2026-12-29-cold-surfaces-source-transition.md).
 
 - `object_shard_set_geometry_pace(ticks)` permits a bounded lag in the solver's
   outline and mass for a connected piece with at least 64 cells. The loss

@@ -17,6 +17,7 @@ at d27811353e. The Windows evaluator retains that reference, the first
 draft, the #1082 merge and the current candidate. Main and DevRig results
 are separate and identify which build ran. Compact views keep ordinary
 uploads. Active Wave Flow columns can carry head through a full lower run.
+The existing rest tables test cold fixed surfaces against live neighbours.
 There is no new solver, quality setting, material rule, body limit, save
 field or authored seam.
 
