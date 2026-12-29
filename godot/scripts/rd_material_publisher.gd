@@ -8,7 +8,7 @@ extends RefCounted
 ##
 ## Red and blue carry the low and high material bytes, green the state.
 ## Legacy RG8 (low byte and state) expands to the same RGBA8 device image.
-## Strata has one current plane and keeps all four bytes, including alpha.
+## Wide Worlds and single-plane Strata preserve all four bytes, including Empty's zero alpha.
 const TILE := 64
 const ACROSS := 16                 # Tiles in a row of the staging texture.
 const CAPACITIES: Array[int] = [1,4,8,16,64] # CPU scratch, allocated on demand.
@@ -17,7 +17,7 @@ layout(local_size_x = 8, local_size_y = 8) in;
 layout(set = 0, binding = 0, std430) readonly buffer Staging { uint cells[]; };
 layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
 layout(set = 0, binding = 2, std430) readonly buffer Addresses { ivec2 destination[]; };
-layout(push_constant, std430) uniform Run { int across; int tile; int wide; int keep_alpha; } run;
+layout(push_constant, std430) uniform Run { int across; int tile; int wide; int pad; } run;
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
 	int i = int(gl_GlobalInvocationID.z);
@@ -26,7 +26,6 @@ void main() {
 	uint word = cells[run.wide != 0 ? offset : (offset >> 1)];
 	vec4 cell = run.wide != 0 ? unpackUnorm4x8(word)
 		: vec4(unpackUnorm4x8(word >> (16 * (offset & 1))).rg, 0.0, 1.0);
-	if (run.keep_alpha == 0) cell.a = 1.0;
 	imageStore(picture, destination[i] + at, cell);
 }
 """
@@ -129,7 +128,7 @@ const SPANS := """#version 450
 layout(local_size_x = 64) in;
 layout(set = 0, binding = 0, std430) readonly buffer Staging { uint count; uint words[]; };
 layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
-layout(push_constant, std430) uniform Run { uint width; uint wide; uint keep_alpha; uint shift; } run;
+layout(push_constant, std430) uniform Run { uint width; uint wide; uint pad; uint shift; } run;
 void main() {
 	uint lane = gl_GlobalInvocationID.x;
 	uint i = lane >> run.shift;
@@ -142,7 +141,6 @@ void main() {
 	ivec2 at = ivec2(index % run.width, index / run.width);
 	vec4 cell = unpackUnorm4x8(word);
 	if (run.wide != 0u) {
-		if (run.keep_alpha == 0u) cell.a = 1.0;
 		imageStore(picture,at,cell);
 	} else {
 		imageStore(picture,at,vec4(cell.rg,0.0,1.0));
@@ -206,7 +204,7 @@ func _send_spans(target: Picture, packet: PackedByteArray, count: int, shift: in
 	var bindings: Array[RDUniform] = [pixels,plane]
 	var bound := UniformSetCacheRD.get_cache(_span_shader,0,bindings)
 	if not bound.is_valid(): return false
-	var push := PackedInt32Array([_size.x,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining),shift]).to_byte_array()
+	var push := PackedInt32Array([_size.x,int(_format == Image.FORMAT_RGBA8),0,shift]).to_byte_array()
 	var list := device.compute_list_begin()
 	device.compute_list_bind_compute_pipeline(list,_span_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
@@ -320,7 +318,7 @@ func _place(data: PackedByteArray, amount: int, picture: RID, copies: PackedInt3
 	var list := device.compute_list_begin()
 	device.compute_list_bind_compute_pipeline(list,_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
-	var push := PackedInt32Array([ACROSS,TILE,int(_format == Image.FORMAT_RGBA8),int(current == previous or _retaining)]).to_byte_array()
+	var push := PackedInt32Array([ACROSS,TILE,int(_format == Image.FORMAT_RGBA8),0]).to_byte_array()
 	device.compute_list_set_push_constant(list,push,push.size())
 	device.compute_list_dispatch(list,TILE/8,TILE/8,copies.size()/2)
 	device.compute_list_end()

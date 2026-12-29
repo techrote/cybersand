@@ -113,6 +113,21 @@ func tiles_are_the_picture() -> void:
 	check(compact.publish(plant,PackedInt32Array([8,0,1,1,0,4])) and seen.call(compact.current)==plant.get_data() \
 		and seen.call(compact.previous)==dense,"a tiny repair after a full update retains every missed row")
 
+	# A large World retains the missed rectangles without CPU byte histories.
+	# Erasing material restores transparent Empty in sparse and dense updates.
+	var large := Image.create_empty(1024,1024,false,Image.FORMAT_RGBA8)
+	large.fill(Color8(37,72,1,255))
+	var pair: RefCounted = Tiles.create_pair(large,large)
+	if not check(pair != null,"large World starts"): return
+	var full := large.get_data()
+	large.set_pixel(1023,1023,Color8(0,0,0,0))
+	check(pair.publish(large,PackedInt32Array([1023,1023,1,1,0,4])) and seen.call(pair.current)==large.get_data() \
+		and seen.call(pair.previous)==full,"sparse large World erasure preserves Empty alpha")
+	var sparse := large.get_data()
+	large.fill(Color8(0,0,0,0))
+	check(pair.publish(large,PackedInt32Array([0,0,1024,1024,0,4096])) and seen.call(pair.current)==large.get_data() \
+		and seen.call(pair.previous)==sparse,"dense large World erasure preserves Empty alpha")
+
 	# Source rows are padded except for the last one. The second rectangle
 	# overlaps the first, and wins. Neither source can change on success or
 	# on a refusal after a valid prefix.
