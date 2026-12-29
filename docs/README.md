@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[The Logic Foundry](research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
+
 [Helm and Toggle hold](architecture/workbench-interoperability.md#helm-and-toggle-hold)
 covers manual pilot controls and the optional local trace.
 [Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.

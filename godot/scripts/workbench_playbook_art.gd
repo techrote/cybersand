@@ -124,6 +124,35 @@ static func draw(canvas: Control, id: String) -> void:
 			_sun(canvas,48,44,12,BRONZE)
 			_sun(canvas,48,44,8,HULL)
 			_r(canvas,0,55,168,9,GULF)
+		"foundry":
+			# Eight bit slices, the addressable plus sign and the cullet hopper.
+			_r(canvas,0,0,168,64,HULL)
+			_r(canvas,4,6,160,51,INK)
+			_r(canvas,4,4,99,2,FOAM)
+			_r(canvas,110,4,54,2,CITRUS)
+			for i: int in 8:
+				var x := 8+i*7
+				_r(canvas,x,11,5,39,TIDE if i<4 else RUST)
+				_r(canvas,x+1,14,3,4,FOAM if i%3 else PEACH)
+				_r(canvas,x+2,22,1,14,GLASS)
+				_r(canvas,x+1,38,3,9,ICE if (171 & (1<<i))!=0 else INK)
+			for y: int in [24,30]:
+				_r(canvas,5,y,67,1,CITRUS if y==30 else FOAM)
+			_r(canvas,68,11,35,39,STEEL)
+			_r(canvas,70,13,31,35,INK)
+			for i: int in 5:
+				for j: int in 5:
+					_r(canvas,72+i*6,17+j*6,4,4,FOAM if i==2 or j==2 else HULL)
+			_r(canvas,103,30,31,2,CITRUS)
+			for i: int in 15:
+				_r(canvas,112+i,13+i,46-2*i,1,BRONZE)
+				_r(canvas,115+i,13+i,40-2*i,1,CITRUS if i<4 else PEACH)
+			_r(canvas,125,28,20,5,STEEL)
+			for i: int in 8:
+				_r(canvas,131+(i*7)%9,33+i*2,2,2,FOAM)
+			_r(canvas,112,49,46,5,STEEL)
+			_r(canvas,115,47,40,3,TIDE)
+			_r(canvas,121,46,28,2,FOAM)
 		"stockworks":
 			_sky(canvas,[INK,HULL,GULF,GLASS,FOAM,AZURE],id)
 			_r(canvas,0,55,168,9,HULL)

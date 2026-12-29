@@ -25,6 +25,7 @@ const MAPS := [
 	["bunker-xl","Last Shelter · XL","Three caverns. Blast the eastern header at 3285,1196 with radius 12 or sever the three ward straps on row 748."],
 	["tower-l","R&D Tower · L","Meridian laboratories. Blast the orange hanger at 508,281 with radius 6 or the three saddles at row 598 with radius 18."],
 	["tower-xl","R&D Tower · XL","Fab, optics and recovery towers. Blast the hanger at 1588,405 with radius 6 or the central saddles at row 606 with radius 18."],
+	["foundry","The Logic Foundry","Reactions · Brine-powered byte arithmetic and a two-line factory. P to run, Restore start to reload."],
 	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
 	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
@@ -151,7 +152,7 @@ static func with_ride(row: Dictionary, model: String) -> Dictionary:
 static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
-	setup.brush = 4
+	setup.brush = 2 if row.id == "foundry" else 4
 	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
 	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as

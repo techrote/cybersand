@@ -1,0 +1,132 @@
+extends SceneTree
+## Exercise the authored Play plane in a native World. No injected cell state.
+const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
+var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
+var errors := 0
+
+
+func require(ok: bool, why: String) -> void:
+	if not ok:
+		push_error(why)
+		errors += 1
+
+
+func level(x: int, y: int) -> int:
+	return world.inspect_pressure_cell(Vector2i(x,y)).state_a
+
+
+func word(x: int, y: int, threshold := 240) -> int:
+	var v := 0
+	for i in 8:
+		if level(x+136*i,y) >= threshold:
+			v |= 1<<i
+	return v
+
+
+func install(workers: int, dx: int, dy: int, deck_only := false) -> bool:
+	var row := Maps.read("foundry")
+	if row.has("error"):
+		push_error(row.error)
+		return false
+	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	if deck_only: size.y = 416
+	if not world.diagnostic_reset({"workers":workers,"extent":size,"wave_flow":true,"liquid_policy":bridge.default_liquid_policy()}):
+		push_error(world.get_last_tick_error())
+		return false
+	world.set_simulation_window_enabled(true)
+	world.set_simulation_window(Vector2i.ZERO,size,0,0)
+	var bytes: PackedByteArray = row.cells
+	for y in size.y-dy:
+		var x := 0
+		while x < size.x-dx:
+			var pos := 3*(y*size.x+x)
+			var value := bytes.decode_u16(pos) | (bytes[pos+2]<<16)
+			x += 1
+			if value == 0:
+				continue
+			var start := x-1
+			while x < size.x-dx:
+				pos += 3
+				if (bytes.decode_u16(pos) | (bytes[pos+2]<<16)) != value:
+					break
+				x += 1
+			if (value & 65535) in [228,229]:
+				for k in range(start,x): world.emit_disc(k+dx,y+dy,0,value)
+			elif not world.diagnostic_fill_rect(Vector2i(start+dx,y+dy),Vector2i(x-start,1),value):
+				push_error("Could not install %d at %d,%d"%[value,start,y])
+				return false
+	return true
+
+
+func advance(n: int) -> void:
+	for i in n:
+		if not world.simulation_tick():
+			require(false,world.get_last_tick_error())
+			return
+
+
+func set_inputs(a: int, b: int, mode: int) -> void:
+	for i in 8:
+		world.emit_disc(176+136*i,131,2,24 if (a>>i)&1 else 0)
+		world.emit_disc(214+136*i,131,2,24 if (b>>i)&1 else 0)
+	world.emit_disc(72,151,2,24 if mode&1 else 0)
+	world.emit_disc(116,167,2,24 if mode&2 else 0)
+
+
+func test_bus() -> void:
+	if not install(2,0,0,true):
+		require(false,"ALU install")
+		return
+	for row in [[0,0,0],[255,1,0],[93,78,0],[0,1,1],[200,57,1],[170,85,2],[7,93,3],[9,9,1],[93,78,0]]:
+		var a: int = row[0]
+		var b: int = row[1]
+		var mode: int = row[2]
+		set_inputs(a,b,mode)
+		advance(850)
+		var q := word(214,390)
+		var carry := level(1461,268)>=240
+		var expected: int = [a+b,a-b,a^b,255^(a^b)][mode]&255
+		var flag := (mode==0 and a+b>255) or (mode==1 and a>=b)
+		print(row, " => Q ",q," C ",carry," high ",word(211,355,48)," low ",word(254,330,48)," decoder ",level(1327-mode*16,183))
+		require(expected==q and flag==carry,"Wrong ALU for "+str(row))
+		require(word(211,355,48)==q and word(254,330,48)==255-q and word(270,357,48)==255,"Digit bleed or decay")
+		for i in 4:
+			require((level(1327-i*16,183)>=240)==(mode==i),"Decode %d"%i)
+
+
+func count_at(x: int,y: int,w: int,h: int,id: int) -> int:
+	return world.diagnostic_snapshot(Vector2i(x,y),Vector2i(w,h),false).counts[id]
+
+
+func test_plant(case: String) -> void:
+	if not install(1,0,0):
+		require(false,"Plant install")
+		return
+	if case=="idle": set_inputs(0,0,0)
+	if case=="low": set_inputs(2,1,0)
+	if case=="cut": world.emit_disc(405,414,0,0)
+	for t in range(100,2201,100):
+		advance(100)
+		print(case," ",t," Q ",word(214,390)," keys ",level(745,479),"/",level(759,479)," pins ",level(779,498),"/",level(779,698)," glass ",count_at(819,499,96,1,300)," bolts ",count_at(1075,619,98,1,253)," steam ",count_at(1302,676,159,116,22)," brine ",count_at(886,705,126,93,24)," banks ",level(262,536),"/",level(262,639))
+	var count := 0
+	for j in 4:
+		if level(684,776+j*15)>=240: count |= 1<<j
+	print("counter ",count," steam latch ",level(1467,675)," nozzle enable ",level(1499,675))
+	require(count==(0 if case=="idle" else 8),"Q0 auto count "+case)
+	var on := case=="live" or case=="low"
+	require((level(1467,675)>=240)==on and (level(1499,675)>=240)==(case=="live"),"Steam and Q7 "+case)
+	require(count_at(819,499,96,1,300)==(0 if on else 96),"glass "+case)
+	require(count_at(1075,619,98,1,253)==(0 if on else 98),"bolts "+case)
+	require((count_at(1302,676,159,116,22)>0)==on,"steam "+case)
+	require((count_at(886,705,126,93,24)>0)==(case!="idle"),"brine "+case)
+
+
+func _initialize() -> void:
+	var cases := OS.get_cmdline_user_args()
+	if cases.is_empty(): cases = PackedStringArray(["bus","live","idle","cut","low"])
+	for name in cases:
+		if name=="bus": test_bus()
+		else: test_plant(name)
+	print("Foundry errors ",errors)
+	quit(1 if errors else 0)
