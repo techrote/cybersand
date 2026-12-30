@@ -328,6 +328,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
     ClassDB::bind_method(D_METHOD("object_shard_edit_cell", "cell", "material", "state_a", "state_b", "temperature"), &CyberNativeCellWorld::object_shard_edit_cell);
+    ClassDB::bind_method(D_METHOD("object_shard_prepare_foreground", "origin", "extent", "material"), &CyberNativeCellWorld::object_shard_prepare_foreground);
     ClassDB::bind_method(D_METHOD("object_shard_inspect_cell", "cell"), &CyberNativeCellWorld::object_shard_inspect_cell);
     ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
     ClassDB::bind_method(D_METHOD("object_shard_cancel_precommit", "request"), &CyberNativeCellWorld::object_shard_cancel_precommit);
@@ -383,6 +384,10 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
     ClassDB::bind_method(D_METHOD("object_shard_drawing_stands", "on"), &CyberNativeCellWorld::object_shard_drawing_stands);
     ClassDB::bind_method(D_METHOD("object_shard_set_strength", "on"), &CyberNativeCellWorld::object_shard_set_strength);
+    ClassDB::bind_method(D_METHOD("object_shard_set_structure", "doc"), &CyberNativeCellWorld::object_shard_set_structure);
+    ClassDB::bind_method(D_METHOD("object_shard_cut_join", "id"), &CyberNativeCellWorld::object_shard_cut_join);
+    ClassDB::bind_method(D_METHOD("object_shard_impact", "x", "y", "speed", "mass"), &CyberNativeCellWorld::object_shard_impact);
+    ClassDB::bind_method(D_METHOD("object_shard_structure_at", "x", "y"), &CyberNativeCellWorld::object_shard_structure_at);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("cover_install", "body", "placed", "rectangles"), &CyberNativeCellWorld::cover_install);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("cover_drop", "body"), &CyberNativeCellWorld::cover_drop);
     ClassDB::bind_method(D_METHOD("object_shard_set_survey_share", "cells"), &CyberNativeCellWorld::object_shard_set_survey_share);
@@ -1030,6 +1035,11 @@ void CyberNativeCellWorld::set_wave_task_timings(bool enabled) {
 Dictionary CyberNativeCellWorld::object_shard_metrics() const {
     if (!shard_owner()) return {};
     auto out = shard_lab_->metrics();
+    if (!structures_in_flight_ && shard_lab_->coordinator_) {
+        const auto& field = shard_lab_->coordinator_->strain();
+        out["strain_block_visits"] = static_cast<std::int64_t>(field.block_visits());
+        out["strain_graph_builds"] = static_cast<std::int64_t>(field.graph_builds());
+    }
     // Cumulative World counters at the same owned boundary as displacement.
     // These phases are already inside World::tick().
     if (world_ && world_->wave_flow_enabled()) {
@@ -1595,6 +1605,16 @@ Dictionary CyberNativeCellWorld::object_shard_edit_cell(Vector2i cell,
 Dictionary CyberNativeCellWorld::object_shard_inspect_cell(Vector2i cell) const {
     return shard_owner() ? shard_lab_->inspect(cell) : Dictionary{};
 }
+Dictionary CyberNativeCellWorld::object_shard_prepare_foreground(Vector2i origin, Vector2i extent, std::int64_t material) {
+    if (mechanical_mutation_fenced() || !shard_owner() || !mechanical_.bound || !world_ || world_->has_failed())
+        return mechanical_result(false,"foreground_owner_fenced");
+    if (extent.x<1 || extent.y<1 || extent.x>8192 || extent.y>8192 ||
+        material<1 || material>=static_cast<std::int64_t>(cybersand::kMaterialDefinitions.size()))
+        return mechanical_result(false,"foreground_payload");
+    return shard_lab_->result(shard_lab_->coordinator_->prepare_foreground(
+        {origin.x,origin.y,static_cast<std::uint16_t>(extent.x),static_cast<std::uint16_t>(extent.y)},
+        static_cast<cybersand::Material>(material)));
+}
 Dictionary CyberNativeCellWorld::object_shard_prepare_next() {
     if (mechanical_mutation_fenced()) return mechanical_result(false, "native_interval_prepared");
     return shard_owner() ? shard_lab_->prepare_next() : Dictionary{};
@@ -1944,6 +1964,7 @@ bool CyberNativeCellWorld::object_shard_set_motion_share(int steps) {
     return !mechanical_mutation_fenced() && shard_owner() && steps>0 &&
         shard_lab_->coordinator_->set_motion_share(static_cast<std::uint32_t>(steps));
 }
+#include "object_shard_structure.inc"
 // General strength for the whole World. On takes the World as it stands for the drawing.
 bool CyberNativeCellWorld::object_shard_set_strength(bool on) {
     if (!shard_owner() || !shard_lab_->coordinator_) return false;
@@ -1998,6 +2019,7 @@ PackedInt32Array CyberNativeCellWorld::object_shard_fractures(int most) {
             out.push_back(static_cast<int>(f.x+(f.upright ? depth : k)));out.push_back(static_cast<int>(f.y+(f.upright ? k : depth)));
         }
     }
+    for (const auto& [x,y] : coordinator.impact_cells()) {out.push_back(static_cast<int>(x));out.push_back(static_cast<int>(y));}
     coordinator.strain_taken();
     for (const auto& [x,y]:coordinator.oversize_seams()) {out.push_back(static_cast<int>(x));out.push_back(static_cast<int>(y));}
     return out;

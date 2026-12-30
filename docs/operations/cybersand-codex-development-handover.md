@@ -4,11 +4,18 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-29
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+For [PR #1088](https://github.com/techrote/cybersand/pull/1088) use the
+[Glasshouse walkthrough](breakable-worlds.md#how-do-i-repeat-the-glasshouse-matched-drop).
+Base `99a6e61cbf` merges #1084 and contains #1083 at `d692d6805b`.
+Use `tools/destruction/package.py --structures` with a new directory and the
+official Windows 4.7 engine directory. Check the binding and
+[comparison scope](destruction-at-scale.md) before interpreting a run.
 
 For stacked PR #1084 start with [Busy Worlds](destruction-at-scale.md). Compare d27811353e with the candidate. Preserve the three calibrated [source transitions](../audits/2026-12-29-busy-worlds-source-transition.md) and the runtime selection ancestry.
 

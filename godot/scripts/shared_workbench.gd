@@ -195,6 +195,7 @@ var route: Control
 var demolition: Control
 var theatre: Control
 var breakable: Control
+var foreground: Control
 
 
 
@@ -636,6 +637,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	theatre.mount(self)
 	breakable = preload("res://scripts/workbench_breakable.gd").new()
 	breakable.mount(self)
+	foreground = preload("res://scripts/workbench_foreground.gd").new()
+	foreground.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -1991,6 +1994,8 @@ func installed(candidate: Dictionary) -> void:
 	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
 	applied.erase(PaintContext.KEY)
+	if is_instance_valid(foreground):
+		foreground.install(applied.get("structures",{}).get("foreground",[]),true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
 	# List presentation never owns input. An explicit request (including a
@@ -3326,6 +3331,9 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if host.has_method("workbench_mechanical_active") and is_instance_valid(host.workbench_mechanics):
+		var lab: Window = host.workbench_mechanics._panel
+		if is_instance_valid(lab) and lab.visible and lab.world_input(event): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if is_instance_valid(breakable) and breakable.world_input(event): return
 	if is_instance_valid(light_rig) and light_rig.world_input(event): return

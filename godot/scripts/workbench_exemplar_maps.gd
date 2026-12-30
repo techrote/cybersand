@@ -12,10 +12,11 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["glasshouse","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
+	["glasshouse","Glasshouse · Twin hoists","Open Lab to tune the catch floor. Cut the two amber ties above 01, or release the gantry above 02. A/D through the lower gallery."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
 	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
@@ -123,6 +124,10 @@ static func read(id: String) -> Dictionary:
 	# Map v1 stores ID8/finish8, v2 stores ID16/finish8. Check the declared
 	# envelope before decompression and verify the original plane identity.
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	if row.has("structures"):
+		var error := Setup.Structures.problem(row.structures,size,Setup._stamp_material)
+		if not error.is_empty(): return {"error":error}
+		Setup.Structures.canonical(row.structures)
 	var version := int(row.version)
 	var expected := size.x*size.y*(2 if version == 1 else 3)
 	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):
@@ -152,6 +157,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
 	setup.brush = 4
+	if row.has("structures"): setup.structures = row.structures.duplicate(true)
 	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
 	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as

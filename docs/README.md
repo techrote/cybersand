@@ -244,6 +244,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 
+[Glasshouse and the Structures & Mechanics Lab](operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) covers hardpoints, bonds, foreground release and the matched floor drop. See [native and presentation ownership](architecture/objectshard-under-collapse.md#who-owns-a-foreground-support) for the handoff.
+
 **Materials, reactions and light, 28 December 2026** · [Placed lights, backdrops, picture settings, reactions and measurements](operations/materials-reactions-light.md).
 
 **Material District, 27 December 2026** · [Vulkan evaluator, Kiln Annex, Stockworks, Tide Mill, Saltline, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).

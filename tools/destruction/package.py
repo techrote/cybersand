@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+STRUCTURES_BASE = "99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b"
 BASE = "2e2cc89f35371a486583f8d1937e369a65b2b763"
 BUSY = "98c070a980d5950445de7af10e5ea04156b5b797"
 ORIGINAL = "b3878c35aadee8d4ba930aa3a68d120dda80390b"
@@ -69,6 +70,8 @@ def main():
     parser.add_argument("engine", type=Path)
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--dll", type=Path, help="local candidate DLL from this revision")
+    parser.add_argument("--structures", action="store_true",
+                        help="Glasshouse plus a focused comparison against merged Busy Worlds")
     args = parser.parse_args()
     out = args.directory.resolve()
     out.mkdir(exist_ok=False)
@@ -83,13 +86,14 @@ def main():
     for dest, src in [("capture.gd", "tools/destruction/capture.gd"),
                       ("bays.gd", "godot/tests/test_workbench_destruction_bays.gd"),
                       ("evaluator.ps1", "tools/destruction/evaluator.ps1"),
-                      ("START HERE.md", "tools/destruction/README.md")]:
+                      ("START HERE.md", "tools/destruction/GLASSHOUSE.md" if args.structures else "tools/destruction/README.md")]:
         (out / dest).write_bytes(git("show", rev + ":" + src))
-    binding = dict(Original=game(out / "Original", ORIGINAL),
-                   Busy=game(out / "Busy", BUSY),
-                   Before=game(out / "Before", BASE), After=game(out / "After", rev, args.dll),
+    binding = dict(Before=game(out / "Before", STRUCTURES_BASE if args.structures else BASE),
+                   After=game(out / "After", rev, args.dll),
                    engine=PLAYER, console=CONSOLE, capture=sha(out / "capture.gd"), bays=sha(out / "bays.gd"))
-    if binding["After"]["native"] in {binding[name]["native"] for name in ("Original", "Before", "Busy")}:
+    if not args.structures:
+        binding.update(Original=game(out / "Original", ORIGINAL), Busy=game(out / "Busy", BUSY))
+    if binding["After"]["native"] in {binding[name]["native"] for name in ("Original", "Before", "Busy") if name in binding}:
         raise ValueError("Candidate native DLL required. Supply the source-matched build with --dll")
     (out / "binding.json").write_text(json.dumps(binding, indent=2), "utf8")
     # The engine carries its own third-party and component license texts.
@@ -110,6 +114,18 @@ def main():
                'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0evaluator.ps1" ' + params +
                '\nif errorlevel 1 (pause & exit /b 1)\n')
         (out / (title + ".cmd")).write_bytes(cmd.replace("\n", "\r\n").encode("ascii"))
+
+    if args.structures:
+        launch("1 Open Glasshouse", "-Side After -Case glasshouse")
+        launch("2 Open Workbench", "-Side After -Case workbench")
+        launch("3 Check long span", "-Side After -Case span")
+        launch("4 Check six bays", "-Side After -Case district")
+        launch("5 Watch cascade", "-Side After -Case extreme -Pictures")
+        for label, switch in (("Measure", ""), ("Trace", " -Reverse -Ledger")):
+            for case in ("shelter", "extreme"):
+                launch(label + " " + case, "-Side Both -Case " + case + switch)
+        print(json.dumps(binding, indent=2))
+        return
 
     for i, name in enumerate(("acid", "shutter", "theatre", "extreme", "shelter"), 1):
         for side in ("Before", "After"):

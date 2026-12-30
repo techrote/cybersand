@@ -3591,12 +3591,40 @@ void World::awake_blocks(const std::function<void(std::int64_t, std::int64_t)>& 
         for (std::int64_t y = 0; y < size; y += 8) for (std::int64_t x = 0; x < size; x += 8) each(at.x * size + x, at.y * size + y);
 }
 
-void World::masked_blocks(std::vector<std::uint32_t>& out) const {
+void World::masked_blocks(RectI64 region, std::vector<std::uint32_t>& out, std::span<std::uint8_t> counts) const {
     const auto& masks = *transient_obstacles_;
-    const auto width = static_cast<std::size_t>(masks.region.width);
+    const auto width = static_cast<std::uint32_t>(masks.region.width);
+    const auto columns = static_cast<std::uint32_t>((region.width+7)/8);
     out.clear();
-    // A run of eight cells always holds one whose column or row is a multiple of eight.
-    for (const auto at : masks.occupied_indices) if ((at % width & 7U) == 0U || (at / width & 7U) == 0U) out.push_back(static_cast<std::uint32_t>(at));
+    if (region.x!=masks.region.x || region.y!=masks.region.y || region.width!=masks.region.width ||
+        region.height!=masks.region.height) {
+        for (const auto at : masks.occupied_indices) {
+            const auto x=masks.region.x+static_cast<std::int64_t>(at%width)-region.x;
+            const auto y=masks.region.y+static_cast<std::int64_t>(at/width)-region.y;
+            if (x<0 || x>=region.width || y<0 || y>=region.height) continue;
+            const auto id=static_cast<std::uint32_t>((y/8)*columns+x/8);
+            if (counts[id]++==0) out.push_back(id);
+            if ((at%width&7U)==0U || (at/width&7U)==0U) counts[id]|=0x80U;
+        }
+        return;
+    }
+    // The only body term in strain_block is one per occupied cell. Group
+    // contiguous row runs and retain their exact count, including tiny pieces
+    // between grid lines. The two ordered domains may share a block.
+    // Preserve the original legacy wake witness (an occupied cell at a
+    // multiple of eight on either axis) separately from actual load.
+    std::uint32_t start=0, end=0, base=0, row_witness=0;
+    for (const auto index : masks.occupied_indices) {
+        const auto at=static_cast<std::uint32_t>(index);
+        if (at<start || at>=end) {
+            const auto row=at/width;
+            start=row*width; end=start+width; base=(row>>3U)*columns;
+            row_witness=(row&7U)==0U ? 0x80U : 0U;
+        }
+        const auto block=base+((at-start)>>3U);
+        if (counts[block]++==0) out.push_back(block);
+        counts[block]|=static_cast<std::uint8_t>(row_witness | (((at-start)&7U)==0U ? 0x80U : 0U));
+    }
 }
 
 std::int64_t World::next_in_row(std::int64_t x, std::int64_t last, std::int64_t y, Material material) const {
