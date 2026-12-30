@@ -80,7 +80,37 @@ void unchanged_routes_still_feel_the_load() {
     check(failed,"an overloaded portal still releases");
 }
 
+// Same short brace. Strength scales capacity, bending acts on leverage
+// only, and a zero-transfer seam disconnects even within one 8-cell block.
+void authored_brace() {
+    using namespace object_shard;
+    const auto stress=[](float strength,float bend,float transfer,bool horizontal) {
+        Sheet s(128,96);
+        s.rect(24,32,horizontal ? 24 : 8,horizontal ? 8 : 24,C);
+        StructuralPlan plan; plan.authored=true;
+        plan.defaults.bending=bend;
+        plan.defaults.strength=strength;
+        StructuralRule fixed; fixed.fixed=true;
+        plan.regions.push_back({{24,32,8,8},fixed});
+        StructuralRule side; side.transfer=transfer;
+        plan.regions.push_back({{35,32,13,8},side});
+        plan.compile({0,0,128,96},[&](auto x,auto y) {return s.cells[static_cast<std::size_t>(y*128 + x)];});
+        s.field.configure(0,0,128,96,&plan);
+        s.answer();
+        const auto result=horizontal ? s.field.route(44,32) : s.field.route(24,52);
+        check(result.complete==(transfer>0 || !horizontal),"seam connectivity reaches only its own support");
+        return result.limit_stress;
+    };
+    const auto normal=stress(1,1,1,true);
+    check(normal>0.F && stress(2,1,1,true)==normal/2.F,"twice the strength halves utilization");
+    check(stress(1,0.5F,1,true)<normal,"horizontal leverage changes bending stress");
+    check(stress(1,0.5F,1,false)==stress(1,1,1,false),"a vertical load has no bending term");
+    check(stress(1,1,0.5F,true)>normal,"a thinner connection has less reserve");
+    check(stress(1,1,0,true)==0.F,"a zero-transfer seam cannot carry load");
+}
+
 int main() {
+    authored_brace();
     shared_bays(false); shared_bays(true);
     unchanged_routes_still_feel_the_load();
     { Sheet s(512, 512); s.rect(0, 480, 512, 32, Material::GraniteBlock); s.rect(100, 200, 16, 280, C); s.rect(300, 200, 16, 280, C); s.rect(100, 184, 216, 16, C); s.start();

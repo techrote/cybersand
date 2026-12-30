@@ -2,9 +2,9 @@
 title: Breakable worlds
 status: Current
 document-kind: guide
-scope: The Breakable switch, support inspection, training maps, demolition worlds and detached surfaces in the Workbench
-canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
-last-reviewed: 2026-12-28
+scope: Breakable, the Structures and Mechanics Lab, foreground assemblies, Glasshouse, demolition worlds and detached surfaces in the Workbench
+canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts, structures-lab-authoring, glasshouse-matched-drop]
+last-reviewed: 2026-12-29
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -29,12 +29,183 @@ on between maps until it is switched off; switching off puts the map back as dra
 - Where Structures cannot take a World (a scene with a wave driver, for one), the switch goes
   back and says why, and the game goes on as it was.
 
-It runs on the Collapse Theatre's own settings (`COLLAPSE` in
-`workbench_mechanical_controller.gd`). There is one set, shared by both.
+Breakable and Collapse Theatre share the `COLLAPSE` settings in
+`workbench_mechanical_controller.gd`. Ordinary canvases use native support
+redistribution. The Theatre's Pancake module and joint model belongs to
+that set piece.
 
 Here everything hard can come loose. **Structures** without Breakable keeps to the older, shorter
 list (wood, brick, concrete, granite, steel, tiles, glass), and everything else holds like
 ground. Earlier maps and jobs hang their loads from such materials.
+
+## How do I build a suspended deck in the Structures & Mechanics Lab?
+
+Pause and open **Structures / Mechanics…** or **Lab** on the Breakable bar.
+Choose **Idle** to use normal canvas tools while the Lab stays open.
+
+1. Paint a steel rail above a deck on Play. Leave clearance underneath and
+   at both ends. In **Author → Fixed to hull**, drag over the rail. Marked
+   structural cells stay rooted while present. Neighbours can still detach.
+   Blast and corrosion use ordinary material rules. Losing an endpoint
+   retires its join even if material later fills the hole.
+2. Choose **Join** and drag from a fixed rail cell A to deck cell B. Repeat
+   at the other end. A side brace uses the same two endpoints. Ordinary
+   contact from below still supports a deck. These ties have a load limit
+   but no cable swing or separate tension law.
+3. **Pick** cycles through overlapping targets. The selector lists every
+   join and box. Use **Rename**, **Redraw**, **Duplicate** or **Remove**.
+   **Copy → Paste** places settings at a new origin. A copied foreground
+   panel gets fresh keys for its copied bonds. Play paint stays put.
+   Pink endpoints and warnings flag lost or mismatched connections.
+   Repair the material and redraw the join.
+4. **Inspect** reports available loads and the dominant support path in
+   8-cell blocks. **Why did this fall?** shows the last recorded support
+   loss, overload, direct impact or fallout event. It cannot reconstruct
+   every simultaneous break. Toggle **Play collision** for sampled fixed
+   terrain and loose bounds, **Connections** for ties and regions, and
+   **Occlusion** for authored front boxes.
+
+### Which settings win when I paint a seam?
+
+Drag **Author → Region** around a bay. In **Tune**, check only the fields
+to override. Each value comes from the explicit join or foreground body,
+then the last covering region that sets it, then **Rule for picked material**,
+**Map defaults** and the engine. Inspect shows its source. A checked ×1
+resets a multiplier. Every region also sets its own Fixed switch.
+
+**Strength** raises capacity. Higher **Bending** makes leverage matter more.
+**Load transfer** ranges from 0 to 1. A reduced value weakens a connection.
+Zero on a region isolates its perimeter without carving a gap. An explicit
+join can still bridge the seam. **Impact onset** measures speed lost in a
+turn in cells/s. **Impact transfer** controls the share passed to the floor.
+Three probes under the moving body approximate a strike. Explicit impact
+tuning enables local punching failure when the blow exceeds capacity.
+**Mass**, **Inertia** and centre offsets apply on body creation using the
+first structural cell in row order. Pause and pick a moving slab in Inspect.
+**Tune body source** stages a one-cell override at the original capture
+location or selects its foreground panel. Check the local centre, mass and
+inertia on the live body. Apply and restore before testing the next release.
+The shortcut is unavailable for split children and unverified geometry.
+A region stays in the start even if its material changes. Motor torque stays
+in actor settings.
+
+**Undo** and **Redo** stage Lab edits. **Apply** updates the start and
+active mechanics while paused. **Try live** changes only this experiment.
+Use **Revert → Apply** to restore authored values. **Save start** keeps
+applied construction, including the original layers. Live cuts, poses and
+**Advanced** scheduling stay out of the file. Starts without the optional
+`structures` field retain ordinary Breakable behaviour. See
+`workbench_structures_document.gd::effective` and
+`workbench_structures_lab.gd::apply_draft` under `godot/scripts/`.
+
+## How do I attach a foreground panel and release it into Play?
+
+Drag **Author → Foreground**, then choose **Front material**. A panel
+adds no intact Play collision. Use **Link / unlink** to assign a real
+join to the panel. Overlap alone carries nothing. Independently check
+**Release a physical body** for solid material, up to 4,096 cells with
+one cell of clearance from the canvas edges. Apply, then choose the
+panel in **Inspect → Release** or cut its last bond.
+
+| Glasshouse target | Carries Play load | Fallout |
+| --- | --- | --- |
+| `shutter` | No | Visual only |
+| `sign` | No | Physical |
+| `suspender` | Through `sling` | Visual only |
+| `gantry` | Through `crane` | Physical |
+
+Release retires the bonds first. Physical material waits for a clear
+footprint and body capacity before entering Play. Check the panel state
+for a refusal or wait. Cosmetic sheets and rear scenery cannot strike a
+floor. See `workbench_foreground.gd::_try_entry`.
+
+In the lower gallery hold **D** to walk behind `door`. Vulkan outlines
+the covered pilot through clear Play cells. **Fade near occluded pilot**
+is a local view option. The striped east bulkhead blocks the pilot.
+Cutting the column opens a sightline. Opening a Play wall requires
+removing the actual wall material.
+
+## How do I repeat the Glasshouse matched drop?
+
+In the [portable Windows evaluator](../../tools/destruction/GLASSHOUSE.md),
+extract the full folder and run **1 Open Glasshouse.cmd**. This opens the
+editable start directly. Use the same steps in an existing Workbench.
+
+1. Open **Maps → Glasshouse · Twin hoists** with Breakable. Let both
+   hoists settle. Close the Lab and use **Click cuts** on the amber
+   ties in bay 01. Cut `west` at (128,86), wait half a second, then cut
+   `east` at (240,86). The second tie carries the deck until cut. Bay 02
+   stays supported. The timber floor catches the slab.
+2. Press **Again**, pause and open **Lab → Tune**. Select `catch`.
+   Change only **Impact onset** from 260 to 55 cells/s. Apply and
+   **Save start** under a fresh Workbench name. **Load start** reopens
+   it. Enable Breakable if needed and repeat the cuts. The deck punches
+   through the floor and falls into the lower gallery. **Again** restores
+   the saved construction.
+
+Inspect `cartridge` to see the seam. The central 192 cells have zero load
+transfer to the 24-cell seat at each end. No visible gap is needed. Two
+silver 4 × 4 patches of timber, `rivet-136` and `rivet-232`, are **Fixed
+to hull**. They hold this span until the strike removes their cells.
+The wider `catch` region sets impact onset and bending across all three
+sections. The green bonds in bay 02 remain independently supported.
+
+### What changed between trials?
+
+On 29 December 2026 the first trial used a continuous timber receiver.
+The Windows development build from `2ddd3e54c3`
+with local Lab, native and Glasshouse changes ran Godot 4.7 stable,
+Vulkan Forward+ on a TITAN RTX at 1600 × 900, workers Auto, lighting on.
+The first layered Save was refused while Structures owned the World.
+After allowing the existing authored planes to be copied, Save and Load
+passed through the ordinary Workbench. DLL SHA-256 was
+`9e84b108d12e9576a8938f890bc317b97a8ec7e7561e54f576fc098676701306`.
+Release took one turn in both cases. The receiver retained 1,920 of
+1,920 cells at 260 and 1,080 at 55 after reopen and again after reset.
+The deck bridged the broken middle, which made the two outcomes hard to
+distinguish.
+
+The new riveted span ran on the same date in the Windows headless player
+(Godot 4.7 stable, workers Auto, `0aff1ed5c3` with local map and test changes,
+DLL SHA-256 `ee0d36d26c825ba20d298516413f05d999d5ab072655312a5bc5355332b62ae6`).
+The 2,560-cell deck released on the first turn in both trials. At 260 the
+receiver kept all 1,920 cells and the deck stopped at y = 231. At 55 only
+the two seats remained (384 cells). The deck had passed y = 285 after
+reopen and again after reset. Both runs reached 178.68 cells/s in the
+published body samples.
+
+The integrated Vulkan run on 29 December 2026 at `37ea90698e` used
+Windows Godot 4.7 stable, Forward+, balanced lighting, Auto workers and
+a TITAN RTX at 1600 × 900. All 232 checks passed with `--proof=all`
+and DLL SHA-256
+`9cfa34e56bdf7006bccf84d5ab30b9df758dbbe0dcf398bd32af243f3835b099`.
+The surviving tie carried 8,405.02 concrete-cell equivalents. The slab
+released one turn after the last cut. It stopped at y = 231 or passed
+y = 290 according to onset, including after reopening and resetting.
+The physical door waited behind the occupied footprint until the pilot
+cleared it. The brass shutter trial compared the same geometry and material
+with and without collision. Only the physical shutter lost speed at the
+floor and produced subsequent overloads. The gantry released its load and
+its own 1,470-cell body. The receipt SHA-256 was
+`ffd027bbb56bf6bd46ef7b53fc3b3547fde432ce4fc75220379f2f7a1e014a85`.
+
+The same Windows setup and DLL at `549520c444` passed 235 checks,
+including picking the airborne body, locating its authored source at
+(104, 120) and undoing that edit. The updated receipt SHA-256 was
+`befc8d88826b21ac358972e4b755f7ee22725857096ae3cbcdbf4fc57a45e317`.
+The separate Vulkan run at 1280 x 720 passed all 40 checks with
+`--script res://tests/test_workbench_structures_lab.gd --quit-after 2400`.
+Tide Mill on the earlier `a50b26affe` development build passed 15 checks
+using `res://tests/test_workbench_worlds.gd -- --world=tidemill`.
+
+Run the command below to capture the weak drop with Vulkan. Repeat with
+`--proof=drop` and a separate output folder for the catch. For the headless
+checks, replace `--rendering-driver vulkan` with `--headless` and omit
+`--capture`. Each map opening has a 90-second timeout.
+
+```text
+godot --path godot --resolution 1600x900 --rendering-driver vulkan --script res://tests/test_workbench_glasshouse.gd -- --map=glasshouse --desk --pilot-by-instance --lighting --picture=balanced --proof=weak --capture=ABSOLUTE_OUTPUT_FOLDER
+```
 
 ## How do I read Supports?
 
@@ -65,6 +236,7 @@ lander through them; the runner and the gyrocube are under Ride when a map is op
 
 | World | Size | What is in it |
 | --- | --- | --- |
+| Glasshouse · Twin hoists | 768 × 512 | Two suspended bays, a traversable foreground doorway and a [matched floor drop](#how-do-i-repeat-the-glasshouse-matched-drop) |
 | The Shattered Greenhouse | 2048 × 1536 | Growing racks to climb, a full header tank on a brick pier, a nave already down, cellars under the floor |
 | The Chemical Works | 2048 × 1536 | Gas and oil spheres, three columns through a steel tower, reactors, a laboratory block, drains |
 | The Freight Terminal | 3072 × 1024 | A loaded ship, a quay crane, a yard, silos, a rope of ore buckets, a shed, a rail tunnel |
@@ -152,7 +324,8 @@ Several contacts can exceed their strength under the same load. At one answer,
 a section releases at a peak along the path carrying that load. A lower peak
 beside it must still be overloaded after the break to fail. Separate arms can
 give together. Removing the actual last support still releases a connected
-span, even across several rooms. There is no distance limit or authored seam.
+span, even across several rooms. No distance limit applies. Authors can
+isolate a bay with a [zero-transfer region](#which-settings-win-when-i-paint-a-seam).
 An interior hole changes the block's weight immediately. If the connected
 parts still meet each face in the same places at the same strength, the
 solver can use the old routes to carry that new weight. A changed joint
@@ -601,6 +774,11 @@ opened from the menu has it, the Hydrofarm runs at 51% (was 33%), 43% in its wor
 
 ## Which tests hold this?
 
+- `godot/tests/test_workbench_structures_lab.gd` exercises staged edits, copy
+  and paste, overrides, trial and authored saves, and reopening.
+- `godot/tests/test_workbench_glasshouse.gd` covers the two hoists, matched
+  receiver, gallery and foreground combinations. Rebuild the editable
+  start with `python tools/worlds/glasshouse.py`.
 - `godot/tests/test_workbench_breakable_switch.gd`: the switch in every gap of the handover, many
   times in a row, on a scene that cannot; blasts on the wreck; *Again* and another map with layers.
 - `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down

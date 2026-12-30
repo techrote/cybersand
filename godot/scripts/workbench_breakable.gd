@@ -183,6 +183,7 @@ func world_input(event: InputEvent) -> bool:
 	if event.pressed:
 		var cell: Vector2i = wb.host.world_cell_from_pointer_position(event.position,true)
 		if cell.x >= 0:
+			if ctl().structures.cut_at(cell,radius if tool == 0 else 2): return true
 			if tool == 0: blast(cell)
 			else: ctl().cut(cell)
 	return true
@@ -256,6 +257,12 @@ func _build() -> void:
 	repeat.focus_mode = Control.FOCUS_NONE
 	repeat.pressed.connect(again)
 	row.add_child(repeat)
+	var lab := Button.new()
+	lab.text = "Lab"
+	lab.tooltip_text = "Structures & Mechanics · Inspect, author and tune"
+	lab.focus_mode = Control.FOCUS_NONE
+	lab.pressed.connect(ctl().open_panel)
+	row.add_child(lab)
 	var walls := CheckBox.new()
 	walls.text = "Back walls"
 	walls.button_pressed = back_walls

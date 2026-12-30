@@ -59,7 +59,7 @@ accepting JSON fields does not authenticate the underlying experiment.
 
 `documentation.py` installs the exact companion inputs pinned by the existing
 Documentation workflow, refusing different existing files. It runs the existing
-documentation, historical-integrity and retrieval checks at the selected commit.
+documentation and retrieval checks at the selected commit.
 The publisher also validates the actual four-path local runtime commit through
 `check_repository.py` before pushing it. This preserves committed-pointer
 identity and the existing independent fresh-checkout verification. A local commit

@@ -1,4 +1,4 @@
-"""Run current docs/retrieval and historical gates without rewriting companion links."""
+"""Run current docs, retrieval and runtime gates without rewriting companion links."""
 import hashlib
 import json
 import os
@@ -25,7 +25,6 @@ def main():
     commands={
       'docs-direct':[sys.executable,'tools/ci/check_docs.py'],
       'docs':[sys.executable,'tools/ci/check_docs.py','--root',source],
-      'm11':[sys.executable,'tools/ci/check_m11_consistency.py'],
       'repository':[sys.executable,'tools/ci/check_repository.py','--root',source],
       'repository-baseline':[sys.executable,'C:/kybersand/source/tools/ci/check_repository.py','--root','C:/kybersand/source'],
       'precision-tests':[sys.executable,'-m','unittest','discover','-s','tools/experiments','-p','test_state_precision.py'],

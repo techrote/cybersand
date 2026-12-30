@@ -138,6 +138,7 @@ contact::Pose contact_pose(const PoseSample& p) noexcept {return {p.x,p.y,p.rota
 struct Coordinator::Pending {
     struct Captured { std::int64_t x{}, y{}; std::uint32_t local{}; Payload payload{}; std::uint64_t witness{}; bool lost{}; };
     bool present{};
+    bool foreground{};
     bool reabsorption{}, world_committed{}, reabsorption_mask_removed{};
     Handle shard{};
     Handle source_parent{};
@@ -602,6 +603,7 @@ Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payl
     }
     world_->set_temperature(x,y,value.temperature);
     if (before!=value.material) {
+        check_joins();
         // Authored replacement is a new inventory identity. Same-Fire state
         // edits retain the existing opportunity; erase/recreate does not.
         fire_opportunities_[static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
@@ -1207,6 +1209,45 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
         const auto local=static_cast<std::uint32_t>((y-bounds.y)*bounds.width+x-bounds.x);
         pending_->cells.push_back({x,y,local,p,world_->object_shard_mutations_->witness(x,y)});
     }
+    return prepare_capture(bounds,root,original,false);
+}
+
+Result Coordinator::prepare_foreground(Bounds footprint, Material material) {
+    if (!attached_ || !world_ || owner_tick_admitted_ || world_->is_tick_in_progress() ||
+        !world_->completed_tick_index() || microfragment_active()) return finish({Outcome::Fenced});
+    if (quarantined_ || world_->has_failed() || world_->object_shard_mutations_->exhausted())
+        return finish({Outcome::Quarantined});
+    if (paused()) return finish({Outcome::Busy});
+    if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return finish({Outcome::GenerationExhausted});
+    if (!footprint.width || !footprint.height || footprint.area()>16384 ||
+        !material_mechanical::structural_supported(material)) return finish({Outcome::Unsupported});
+    const auto b=config_.world_bounds;
+    if (!resident(footprint.x,footprint.y) || footprint.x<=b.x || footprint.y<=b.y ||
+        footprint.x+footprint.width>=b.x+b.width || footprint.y+footprint.height>=b.y+b.height)
+        return finish({Outcome::NotResident});
+    // Retain the same one-cell product lattice as a Play member. Only the
+    // authored interior has material or collision and must be completely clear.
+    const Bounds bounds{footprint.x-1,footprint.y-1,static_cast<std::uint16_t>(footprint.width+2),
+        static_cast<std::uint16_t>(footprint.height+2)};
+    if (bounds.area()>config_.limits.max_area ||
+        std::none_of(bodies_.begin(),bodies_.end(),[](const BodyView& slot){return !slot.shard.id;}))
+        return finish({Outcome::Capacity});
+    if (pending_conflict(bounds)) return finish({Outcome::PendingEvent});
+    pending_->cells.clear();
+    for (auto y=footprint.y;y<footprint.y+footprint.height;++y) {
+        for (auto x=footprint.x;x<footprint.x+footprint.width;++x) {
+            if (world_->stored_material(x,y)!=Material::Empty || protected_world_edit(x,y) || immutable_occupied(x,y))
+                return finish({Outcome::DestinationUnavailable});
+            const auto local=static_cast<std::uint32_t>((y-bounds.y)*bounds.width+x-bounds.x);
+            pending_->cells.push_back({x,y,local,{material},world_witness(x,y)});
+        }
+    }
+    const auto outcome=prepare_capture(bounds,ComponentDiscovery::kNone,false,true);
+    if (outcome!=Outcome::Accepted) return finish({outcome});
+    return finish({outcome,pending_->shard,pending_->transaction,Phase::Prepared,"foreground awaiting body reservation"});
+}
+
+Outcome Coordinator::prepare_capture(Bounds bounds,std::uint32_t root,bool original,bool foreground) {
     Handle handle;
     const auto seeding=now_ns();
     const auto tick=world_->completed_tick_index();
@@ -1247,12 +1288,22 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
         prepare(&work,1);
     }
     const auto ready=work.ready;
+    if (ready==Outcome::Accepted && !structure_.empty() && !pending_->cells.empty()) {
+        // Canonical row-major material cell, never the empty padding or the
+        // reusable solver handle. A foreground box can override the region.
+        const auto& first=pending_->cells.front();
+        const auto rule=foreground ? structure_.foreground(first.x,first.y,first.payload.material)
+                                   : structure_.body(first.x,first.y,first.payload.material);
+        shard->tuning_={rule.mass,rule.com_x,rule.com_y,rule.inertia};
+        shard->tuning_.apply(shard->geometry_.mass);
+    }
     if (ready != Outcome::Accepted) {
         (void)registry_.cancel_precommit(handle);
-        if (ready == Outcome::Capacity) discovery_->refuse(root,AdmissionReason::ShapeLimit);
+        if (ready == Outcome::Capacity && !foreground) discovery_->refuse(root,AdmissionReason::ShapeLimit);
         return ready;
     }
     pending_->present = true; pending_->reabsorption=false;pending_->world_committed=false;
+    pending_->foreground=foreground;
     pending_->shard = handle; pending_->source_parent={};
     pending_->transaction = next_transaction_++;
     pending_->payload_digest = shard->payload_digest(); pending_->captured_tick = tick;
@@ -2311,6 +2362,7 @@ bool Coordinator::survey_waits() const noexcept {
 }
 
 std::uint32_t Coordinator::survey_step(std::uint32_t budget) {
+    check_joins();
     if (discovery_->complete() || !survey_now_) survey_tick_=last_owner_tick_;
     ++admission_calls_;
     std::uint32_t work=0;std::int64_t x{},y{};
@@ -2493,9 +2545,13 @@ bool Coordinator::validate_prepared() const noexcept {
             parent->payload_digest()==pending_->parent_payload_digest;
     }
     if (!shard || pending_conflict(shard->bounds())) return false;
-    for (const auto& c : pending_->cells)
-        if (inspect_world(c.x,c.y)!=c.payload || capture_blocked(c.x,c.y) ||
-            world_->object_shard_mutations_->witness(c.x,c.y)!=c.witness) return false;
+    for (const auto& c : pending_->cells) {
+        if (world_->object_shard_mutations_->witness(c.x,c.y)!=c.witness) return false;
+        if (pending_->foreground) {
+            if (world_->stored_material(c.x,c.y)!=Material::Empty || protected_world_edit(c.x,c.y) ||
+                immutable_occupied(c.x,c.y)) return false;
+        } else if (inspect_world(c.x,c.y)!=c.payload || capture_blocked(c.x,c.y)) return false;
+    }
     return true;
 }
 // The caller has just validated what is prepared, under the same exclusive ownership.
@@ -2537,6 +2593,14 @@ Outcome Coordinator::commit_prepared() {
     // No callbacks or physics step can observe the bounded exclusive commit.
     const auto debiting=now_ns();
     if (registry_.commit(pending_->shard)!=Outcome::Accepted) return Outcome::Stale;
+    if (pending_->foreground) {
+        // External authored inventory enters once, after the normal reservation.
+        // No World material existed to debit or terrain collider to rebuild.
+        for (const auto& c:pending_->cells)
+            ++accounting_.authored_created[static_cast<std::uint16_t>(c.payload.material)];
+        ++metrics_.promotions;
+        return Outcome::Accepted;
+    }
     try {
         // members() is row-major and the carrier has an empty padding
         // ring. Consecutive local indices are exactly one contiguous run.
@@ -6864,12 +6928,162 @@ Result Coordinator::begin_owner_world_tick() {
     return finish({});
 }
 
+bool Coordinator::set_structure(StructuralPlan plan) {
+    if (!attached_ || !world_ || paused() || quarantined_ || world_->has_failed() ||
+        owner_tick_admitted_ || world_->is_tick_in_progress() || plan.joins.size() > StructuralPlan::kMaxJoins ||
+        plan.regions.size() > StructuralPlan::kMaxRegions) return false;
+    const auto b = config_.world_bounds;
+    for (const auto& r : plan.regions) if (!r.box.width || !r.box.height ||
+        !resident(r.box.x,r.box.y) || !resident(r.box.x+r.box.width-1,r.box.y+r.box.height-1)) return false;
+    beside_.wait();
+    check_joins();
+    auto retired = retired_joins_;
+    for (const auto& old : structure_.joins) {
+        const auto retained = std::find_if(plan.joins.begin(),plan.joins.end(),[&](const auto& j) {
+            return old.id == j.id && old.ma == j.ma && old.mb == j.mb && old.ax == j.ax &&
+                old.ay == j.ay && old.bx == j.bx && old.by == j.by;
+        });
+        if ((old.retired || retained == plan.joins.end()) &&
+            std::find(retired.begin(),retired.end(),old.id) == retired.end()) retired.push_back(old.id);
+    }
+    // Bound the tombstones to one attachment. Resetting a start is an
+    // intentional reconstruction and creates a new coordinator.
+    if (retired.size() > 4096U) return false;
+    for (auto& j : plan.joins)
+        j.retired = std::find(retired.begin(),retired.end(),j.id) != retired.end();
+    plan.compile(b,[this](auto x,auto y) {return world_->stored_material(x,y);});
+    std::vector<std::uint32_t> endpoints;
+    endpoints.reserve(plan.joins.size()*2U);
+    for (const auto& j : plan.joins) if (!j.missing && !j.retired) {
+        endpoints.push_back(plan.index(j.ax,j.ay)); endpoints.push_back(plan.index(j.bx,j.by));
+    }
+    world_->object_shard_mutations_->watch_endpoints(std::move(endpoints));
+    // Initial attachment already seeded the journal. Editing only body,
+    // transfer or yield settings never needs a new connectivity census.
+    const bool reseed = admission_calls_ && (plan.marks != structure_.marks || plan.joins.size() != structure_.joins.size());
+    if (reseed && !structure_.marks.empty() && !plan.marks.empty()) {
+        for (std::uint32_t at=0; at<plan.marks.size(); ++at)
+            if (structure_.marks[at]!=plan.marks[at]) discovery_->disturb(at);
+    }
+    structure_ = std::move(plan); retired_joins_ = std::move(retired);
+    last_event_ = {}; impact_cells_.clear(); impact_cells_.reserve(kMaximumEditCells);
+    discovery_->configure_structure(structure_.empty() ? nullptr : &structure_,reseed);
+    // Only Apply can change arbitrary boundaries. Reseed existing solids
+    // once here. Runtime cuts use the mutation journal and local walks.
+    if (reseed) {
+        for (auto y=b.y; y<b.y+b.height; ++y) for (auto x=b.x; x<b.x+b.width; ++x)
+            if (discovery_->coheres(world_->stored_material(x,y))) world_->object_shard_mutations_->requeue(x,y);
+        admission_ = {}; admission_resource_valid_ = false; survey_now_ = true;
+    }
+    if (strength_) set_strength(true);
+    return true;
+}
+
+bool Coordinator::rooted(std::int64_t x,std::int64_t y) const noexcept {
+    if (!resident(x,y)) return false;
+    const auto b = config_.world_bounds;
+    const auto part = discovery_->part_of(static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x));
+    return part != ComponentDiscovery::kNone && discovery_->candidate(part).reason == AdmissionReason::UnknownBoundary;
+}
+
+void Coordinator::retire_join(std::size_t index,StructuralCause cause) {
+    auto& j = structure_.joins[index];
+    j.retired = true;
+    if (!j.active) return;
+    j.active = false;
+    last_event_ = {cause,j.bx,j.by,last_owner_tick_,index,0.F,j.load};
+    j.load = 0.F;
+    if (!j.values.fixed && !structure_.tied(j.bx,j.by)) {
+        const auto at = structure_.index(j.bx,j.by);
+        structure_.marks[at] &= StructuralPlan::kIsland;
+        discovery_->withdraw_root(at);
+        survey_now_ = true;
+    }
+    if (strength_) strain_.reroute();
+}
+
+void Coordinator::check_joins() {
+    if (structure_.joins.empty() || !world_->object_shard_mutations_->endpoint_loss()) return;
+    beside_.wait();
+    auto& watch = *world_->object_shard_mutations_;
+    for (std::size_t i=0; i<structure_.joins.size(); ++i) {
+        auto& j = structure_.joins[i];
+        if (!j.retired && (watch.endpoint_lost(structure_.index(j.ax,j.ay)) || watch.endpoint_lost(structure_.index(j.bx,j.by)))) {
+            j.missing = true;
+            retire_join(i,StructuralCause::Support);
+        }
+    }
+    watch.consumed_loss();
+}
+
+bool Coordinator::cut_join(const std::string& id) {
+    if (!attached_ || paused() || owner_tick_admitted_ || quarantined_ || world_->has_failed() || world_->is_tick_in_progress()) return false;
+    beside_.wait();
+    check_joins();
+    for (std::size_t i=0; i<structure_.joins.size(); ++i) if (structure_.joins[i].id == id && structure_.joins[i].active) {
+        retire_join(i,StructuralCause::Support);
+        return true;
+    }
+    return false;
+}
+
+void Coordinator::publish_loads() {
+    if (structure_.empty()) return;
+    for (const auto& t : strain_.tie_loads()) {
+        auto& j = structure_.joins[t.join];
+        if (!j.active) continue;
+        j.load = t.load; j.limit = t.limit; j.stress = t.stress;
+        if (t.stress > 1.F) retire_join(t.join,StructuralCause::Overload);
+    }
+    if (!strain_.fractures().empty()) {
+        const auto& f = strain_.fractures().front();
+        last_event_ = {StructuralCause::Overload,f.x,f.y,last_owner_tick_};
+    }
+}
+
+bool Coordinator::impact(std::int64_t x,std::int64_t y,double speed,double mass) {
+    if (!strength_ || structure_.empty() || paused() || owner_tick_admitted_ || quarantined_ ||
+        world_->has_failed() || world_->is_tick_in_progress() || !std::isfinite(speed) || !std::isfinite(mass) ||
+        speed <= 0 || speed > 1.e6 || mass <= 0 || mass > 1.e9 || !resident(x,y)) return false;
+    // The Workbench supplies one third of the stopped mass at each of
+    // three probes below the padded carrier. Resolve the upper surface.
+    auto top = y - 4;
+    while (top <= y && (!resident(x,top) || !discovery_->coheres(world_->stored_material(x,top)))) ++top;
+    if (top > y) return false;
+    const auto m = world_->stored_material(x,top);
+    const auto values = structure_.resolve(x,top,m);
+    if (speed < values.impact_threshold || values.impact_transfer <= 0.F) return false;
+    const auto force = static_cast<float>(mass * speed * 0.077 * values.impact_transfer);
+    strain_strike(x,top,force);
+    if (!values.impact_authored || force <= strain_strength(m) * values.strength * 8.F ||
+        impact_cells_.size() + 64U > kMaximumEditCells) return true;
+    // Local punching failure is independent of static redistribution.
+    // Stop at a gap or another material. The ordinary sever transaction
+    // still validates and accounts for every target before removal.
+    const auto before = impact_cells_.size();
+    for (auto col=x-4; col<x+4; ++col) for (auto row=top; row<top+8; ++row) {
+        if (!resident(col,row) || world_->stored_material(col,row) != m) break;
+        const auto v = structure_.resolve(col,row,m);
+        if (!v.impact_authored || speed < v.impact_threshold ||
+            mass * speed * 0.077 * v.impact_transfer <= strain_strength(m)*v.strength*8.F) break;
+        impact_cells_.emplace_back(col,row);
+    }
+    if (impact_cells_.size() != before)
+        last_event_ = {StructuralCause::Impact,x,top,last_owner_tick_,SIZE_MAX,static_cast<float>(speed),force};
+    return true;
+}
+
 void Coordinator::set_strength(bool on) {
     beside_.wait();
     strength_=on && attached_;
+    if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->watch_loads(strength_);
     if (!strength_) {strain_=StrainField{};strain_rows_.clear();strain_bodies_.clear();return;}
     const auto b=config_.world_bounds;
-    strain_.configure(b.x,b.y,b.width,b.height);strain_.settle(kStrainSettles);
+    strain_.configure(b.x,b.y,b.width,b.height,structure_.empty() ? nullptr : &structure_);strain_.settle(kStrainSettles);
+    const auto blocks=static_cast<std::size_t>((b.width+7)/8)*static_cast<std::size_t>((b.height+7)/8);
+    strain_bodies_.clear(); next_bodies_.clear();
+    strain_bodies_.reserve(blocks); next_bodies_.reserve(blocks);
+    strain_counts_.assign(blocks,0); next_counts_.assign(blocks,0);
     strain_rows_.assign(static_cast<std::size_t>((b.width+63)/64)*static_cast<std::size_t>((b.height+63)/64),{});
     answer_strain();
 }
@@ -6895,11 +7109,12 @@ std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::oversize_seams() 
 // What changed since the last answer: structure, by comparing rows of hard cells; loose
 // matter, wherever a chunk is awake; and pieces, where they lie now and where they lay.
 void Coordinator::answer_strain() {
+    check_joins();
     // The rest of an answer under way is worked out beside the next turns, a part each, and
     // published on the turn it always was, however fast the helper is.
     if (strain_.busy()) {
         beside_.wait();
-        if (strain_.judged()) strain_.publish(); else beside_.start([this] {strain_.work();});
+        if (strain_.judged()) {strain_.publish();publish_loads();} else beside_.start([this] {strain_.work();});
         return;
     }
     if (strain_.answers()!=0 && world_->completed_tick_index()%kStrainEvery!=0) return;
@@ -6907,20 +7122,43 @@ void Coordinator::answer_strain() {
     for (std::size_t tile=0;tile<strain_rows_.size();++tile) {
         const auto tx=b.x+static_cast<std::int64_t>(tile%columns)*64,ty=b.y+static_cast<std::int64_t>(tile/columns)*64;
         const auto& rows=tile_rows_[tile]; // Kept by the terrain, which has just looked.
-        if (rows!=strain_rows_[tile]) for (std::size_t y=0;y<64;++y)
+        if (rows==strain_rows_[tile]) continue;
+        for (std::size_t y=0;y<64;++y)
             for (auto changed=rows[y]^strain_rows_[tile][y];changed!=0;) {
                 const auto byte=std::countr_zero(changed)/8;strain_.touch(tx+byte*8,ty+static_cast<std::int64_t>(y));changed&=~(std::uint64_t{0xff}<<(byte*8));
             }
         strain_rows_[tile]=rows;
     }
-    world_->awake_blocks([&](std::int64_t x,std::int64_t y) {strain_.touch(x,y);});
-    const auto place=[&](std::uint32_t at) {strain_.touch(b.x+static_cast<std::int64_t>(at%b.width),b.y+static_cast<std::int64_t>(at/b.width));};
-    for (const auto at:strain_bodies_) place(at);
-    world_->masked_blocks(strain_bodies_);
-    for (const auto at:strain_bodies_) place(at);
-    if (strain_.answers()!=0 && !strain_.waiting()) return;
+    // Keep the existing solve cadence, including leverage, settling and
+    // residual blows. Skip a block read only when BOTH inputs are unchanged.
+    auto& journal=*world_->object_shard_mutations_;
+    bool awake=false;
+    const auto wide=static_cast<std::uint32_t>((b.width+7)/8);
+    world_->masked_blocks({b.x,b.y,b.width,b.height},next_bodies_,next_counts_);
+    const auto check=[&](std::uint32_t at) {
+        const auto x=b.x+(at%wide)*8, y=b.y+(at/wide)*8;
+        const auto before=strain_counts_[at], after=next_counts_[at];
+        if ((before&0x7fU)!=(after&0x7fU)) journal.moved_load(at);
+        // A corner of a body by itself never woke sleeping legacy terrain.
+        // Retain its new weight for the next actual read, even after it leaves.
+        if (structure_.empty() && ((before|after)&0x80U)==0U) return;
+        awake=true;
+        if (journal.take_load(x,y)) strain_.touch(x,y);
+    };
+    for (const auto at:next_bodies_) if (!strain_counts_[at]) check(at);
+    for (const auto at:strain_bodies_) {
+        check(at);
+        strain_counts_[at]=0;
+    }
+    strain_bodies_.swap(next_bodies_); strain_counts_.swap(next_counts_);
+    world_->awake_blocks([&](std::int64_t x,std::int64_t y) {
+        if (x<b.x || y<b.y || x>=b.x+b.width || y>=b.y+b.height) return;
+        awake=true;
+        if (journal.take_load(x,y)) strain_.touch(x,y);
+    });
+    if (strain_.answers()!=0 && !awake && !strain_.waiting()) return;
     const auto read=[&](std::int64_t x,std::int64_t y,std::array<Material,64>& cells) {return world_->strain_block(x,y,cells);};
-    if (strain_.answers()==0) {strain_.answer(read);return;}
+    if (strain_.answers()==0) {strain_.answer(read);publish_loads();return;}
     strain_.begin(read,[this](std::size_t jobs,const std::function<void(std::size_t)>& some) {
         auto work=[&](std::size_t job) noexcept {some(job);};
         share(jobs,work);

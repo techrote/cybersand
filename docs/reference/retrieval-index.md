@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-29
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
@@ -983,6 +983,10 @@ production-default promotion.
 | Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
 | How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
+| How do I paint Fixed to hull, copy a join and inspect which hanger carries a deck? | [Structures & Mechanics Lab](../operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) |
+| Which region settings win and how do I isolate a bay? | [Seams and overrides](../operations/breakable-worlds.md#which-settings-win-when-i-paint-a-seam) |
+| How can a foreground gantry carry a load, release a physical body and leave Play clear? | [Foreground bonds and release](../operations/breakable-worlds.md#how-do-i-attach-a-foreground-panel-and-release-it-into-play) |
+| How do I reproduce the two Glasshouse receiver settings after Save and Load? | [Glasshouse matched drop](../operations/breakable-worlds.md#how-do-i-repeat-the-glasshouse-matched-drop) |
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
@@ -995,4 +999,5 @@ production-default promotion.
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.
+[Structures Lab questions](retrieval-questions-structures.json) cover authoring, attachment and the matched drop.
 [GEN Places questions](retrieval-questions-gen-places.json) are additive.

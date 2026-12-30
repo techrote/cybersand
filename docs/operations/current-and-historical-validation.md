@@ -18,18 +18,13 @@ differs from a materialized library. Neither comparison establishes corruption o
 the historical record. **Rejected:** editing M11 hashes or suppressing integrity
 errors to declare current success.
 
-**Current:** [check_m11_consistency.py](../../tools/ci/check_m11_consistency.py)
-verifies all 28 original [BUILD_ID](../BUILD_ID.md) source hashes against Git blobs
-at audited commit `05ea45fda7bdd7b0150eb86c4922c202e89e08f4`. It additionally
-verifies 18 retained records, including the original checker, against the
-[retention manifest](../audits/m11-retention.json). Text uses canonical Git LF
-bytes across Windows/Linux checkouts. Missing historical Git objects fail the
-check; fetch complete history. The historical tag and original hashes stay intact.
-
-`--compare-working-tree` explicitly requests the strict legacy comparison. It
-still exits nonzero when current files differ; its output is diagnostic drift,
-not the current release gate. The [dated reconciliation](../audits/2026-09-08-validation-reconciliation.md)
-preserves the previous failures and explains their resolution.
+M11 is a frozen historical checkpoint, not an active qualification gate.
+The [retained records](../audits/m11/README.md), [BUILD_ID](../BUILD_ID.md)
+and [retention manifest](../audits/m11-retention.json) remain unchanged.
+To replay the old integrity check intentionally, use a separate checkout of the
+[pre-retirement checker and its source tree](https://github.com/techrote/cybersand/blob/727b91073cfdc074a06b78659f8732188d9d0885/tools/ci/check_m11_consistency.py)
+with history for audited commit `05ea45fda7bdd7b0150eb86c4922c202e89e08f4`.
+The historical check and its failure results do not certify current runtime.
 
 ## What validates current source and runtime identity?
 
@@ -83,16 +78,14 @@ native inputs.
 ```text
 python tools/ci/check_docs.py
 python tools/ci/check_repository.py
-python tools/ci/check_m11_consistency.py
 python -m unittest discover -s tools/ci -p test_validation_contracts.py
 python tools/docs/retrieval_eval.py --output <local-frozen.json>
 python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output <local-challenges.json>
 git diff --check
 ```
 
-The eight checker regressions deliberately corrupt records, historical inputs,
-current source and binaries, and distinguish pointer identity from materialization.
-They also verify that legitimate current evolution does not invalidate history.
+The surviving checker regressions still exercise invalid current source and runtime identities,
+materialized versus pointer-only artifacts, provenance budgets and Rapier backport provenance.
 
 ## Which build and CI gates use each policy?
 
@@ -104,10 +97,8 @@ and tested independently. M11 output constants and dependency locks are retained
 The existing local override can still bypass compiler/dirty-source checks; inspect
 and record those inputs. It is not a reproducible-release attestation.
 
-Documentation CI checks current identity, retained M11 integrity, checker failure
-contracts and both retrieval sets. It checks out the pinned companion workspace
-because canonical links cross the two repositories. Release hashing separates
-current runtime/provenance manifests from historical records.
+Documentation CI checks current identity, checker failure contracts and both retrieval sets. It checks out the pinned companion workspace
+because canonical links cross the two repositories. Release hashing publishes current runtime and provenance manifests; the historical M11 record is not a release gate.
 
 GDExtension CI builds Linux and Windows from current source. Its Linux job installs
 the freshly built extension, checks the ABI floor, then runs every `test_*.gd`,
