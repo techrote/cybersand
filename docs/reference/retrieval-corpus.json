@@ -349,6 +349,10 @@
   ],
   "excluded": [
     {
+      "path": "operations/cableworks-npc-wip.md",
+      "reason": "Opt-in Cableworks NPC prototype WIP and source-bound native progress witnesses on the stacked draft; retrieve explicitly through that work, not as canonical current player or NPC behavior."
+    },
+    {
       "path": "operations/wave-hybrid-anti-spike-trial.md",
       "reason": "Opt-in Workbench trial with exploratory flooded-canvas evidence; use the Wave Flow and DISCHARGE-005 guides for canonical behavior."
     },
