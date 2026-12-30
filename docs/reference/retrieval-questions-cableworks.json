@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "frozen_date": "2026-12-29",
+  "frozen_date": "2026-12-30",
   "purpose": "Additional desktop Workbench questions for the Cableworks draft.",
   "questions": [
     {
@@ -108,6 +108,37 @@
         "../godot/scripts/cableworks_settings.gd",
         "../godot/scripts/cableworks_rope.gd",
         "../godot/tests/test_cableworks_free_rope.gd"
+      ]
+    },
+    {
+      "id": "CW-008",
+      "query": "In Cableworks what do Catch 60/112, No hit, the coral bar and Latched mean, and how do I let go?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "The first number is distance to a real hit. The second is reach. A clear miss places the coral bar at full reach.",
+        "Release Space for a momentary hold. With Latch on, tap Space and use C or Shift to release."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_controls.gd",
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/scripts/cableworks_art.gd"
+      ]
+    },
+    {
+      "id": "CW-009",
+      "query": "Which handling presets suit short Pure Rope transfers, positioning a load, or rotating Trihex around one claw?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Choose Tight turns, Steady lift or Roll respectively.",
+        "Choosing previews the effect. Load applies to the indicated bank."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_tuning.gd",
+        "../godot/scripts/cableworks_settings.gd"
       ]
     }
   ]

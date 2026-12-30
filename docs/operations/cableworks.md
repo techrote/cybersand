@@ -2,9 +2,9 @@
 title: Cableworks · rope, physical salvage and district starts
 document-kind: guide
 status: Current
-scope: Desktop Workbench candidate for issue 1086, Windows Vulkan play and authoring, 29 December 2026
+scope: Desktop Workbench candidate for issue 1086, Windows Vulkan play and authoring, 30 December 2026
 canonical-for: [cableworks-salvage, cableworks-districts, cableworks-controls]
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [breakable-worlds.md, ../systems/physical-actor-rigs.md, ../architecture/objectshard-under-collapse.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md]
 ---
 
@@ -19,18 +19,27 @@ final route design.
 ## How do I swing and recover?
 
 Wait for **Breakable · live** and press **P** to play. Aim with the mouse.
-The white ring marks a surface in reach. A chevron puts an offscreen
+Look for a white ring and a **Catch** reading. **Catch 60/112** means
+the sampled point is 60 cells from the pilot and reach is 112. With a
+clear miss, three short dashes lead toward a coral end bar and the strip
+says **No hit**. A blocked shot stops at the obstacle. A chevron puts an offscreen
 candidate on the edge of the view. With **Catch assist**, a segmented
 violet ring marks a nearby alternative when the direct shot is clear
 but misses. Hold **Space** to cast and let go
-to release. **Latch** makes Space a tap and **Shift** or **C** lets go.
+to release. Click **Latch off** to switch to **Latch on**, then tap Space.
+**Latched** confirms that the rope stayed attached after key-up.
+**C** or **Shift** lets go. The pilot strip follows your current bindings.
 Hold **X** to reel in or **Z** to pay out. Aim near the end of a rail to
 turn a corner. A blue line is slack, an amber line is loaded, a second
 ring marks a live hook and a red cross marks a failed action. The pilot
 strip distinguishes a miss, break, empty reserve, limit and release.
 Short synthesized clicks accompany these events. A dashed blue line
 has spare payout. Diamonds mark corners. **Follow** looks ahead on a
-fall, toward a load or partway to a drone. Set **Camera lead** to zero
+fall, toward a load or partway to a drone. At speed it settles sooner
+and gives the next catch room against the direction of travel.
+District zoom keeps the pilot shell larger than the hook marker. The
+physical mount, feet and contacts retain their actual positions.
+Set **Camera lead** to zero
 to centre the pilot. **Free** leaves framing to the player.
 
 | Pick | Control and tradeoff |
@@ -53,7 +62,9 @@ to centre the pilot. **Free** leaves framing to the player.
 * **Tune** opens the full [locomotion lab](../../godot/scripts/cableworks_tuning.gd).
   Full dialogs, focus loss and pause release held controls, rope and grip.
   Pause before inspecting an attempt to freeze the world. Select a ride to
-  edit its values without assigning a new pilot. Choose a preset and **Load**.
+  edit its values without assigning a new pilot. Choosing a preset
+  previews its purpose. **Load → A** or **Load → B** applies it to the
+  indicated bank. Teal field labels mark differences between the banks.
   **Copy** sends this ride to the other bank. **Revert** restores its values
   at opening, last load or last save. Hover a value for limits and units.
 * Name the setup and **Save**. Rename or delete from the same list.
@@ -73,6 +84,15 @@ to centre the pilot. **Free** leaves framing to the player.
   including the turn, cell, radius or stamp width, cell count and acceptance.
   **Copy table** exports TSV.
 
+Three additional choices leave the default handling unchanged. A bullet
+distinguishes a built-in when a saved preset already uses that name.
+
+| Preset | Handling tradeoff |
+| --- | --- |
+| Tight turns · Pure Rope | 76-cell reach, 87 cells/s take-up, moderate pump, no rehook delay and immediate unwind. Short transfers suit low ceilings. |
+| Steady lift · both haulers | 32 cells/s on Hotkey Hauler or 26 on Winchbug before gearing. More damping and braking help when positioning a load. |
+| Roll · Trihex | Lower 64 cells/s kick, shorter 75 ms burn, 0.35× gyro, stronger twists and a 320 ms claw search. Rotation carries farther. |
+
 For the same Sidejet release, try **Jet only** at 32 cells/s and **Overdrive**
 at 75. **Blended** combines 165 cells/s² of A/D pump with 41 cells/s bursts.
 Free Sidejet uses the same 41 with zero pump. The strength shortcuts change
@@ -83,8 +103,9 @@ require direct aim. It never fires by itself.
 ## What can I change with the tools?
 
 Keep the **Seed Pod** loadout on a Cableworks pilot in Breakable.
-**T** or the tool button cycles. Right-click it for direct selection and
-the **Aim guide** toggle. **M** operates independently of the line.
+**T** or the tool button cycles. **▾** or right-click opens the
+focusless picker. It highlights the selection and shows remaining stock
+for limited tools. Hover for a tip or switch off **Aim guide**. **M** operates independently of the line.
 Arc estimates include pilot velocity, discrete gravity, the fan and the
 first bounce. Each path uses up to eleven six-turn chords. Moving bodies
 and the exact bank can change an outcome. The actual payload sweeps
@@ -221,8 +242,12 @@ reel speed for up to 3.7× force (1 + 2.7 × traction). Shoe impulses load
 the actual support. An upward pull eases off as the shoes unload. The
 S brake responds to relative slip at the point of contact, including
 translation and spin of a moving deck. The [camera](../../godot/scripts/cableworks_camera.gd)
-uses the published pilot cue, velocity and line, with up to a quarter
-viewport of lead per axis. It does not change zoom or physics.
+uses the published pilot cue, velocity and line. With normal lead,
+the desired offset reserves an 11% inset around the next point on
+each axis, falling back to the active hook. Smoothing, the quarter-view
+offset limit, world bounds and zoom can still put the point offscreen.
+The distance and clear endpoint come from the existing sight query,
+with no additional raycasts. It does not change zoom or physics.
 
 [Physical usable equipment](../../godot/scripts/physical_usable_equipment.gd)
 reserves the usual request. The [kit](../../godot/scripts/cableworks_tools.gd)
@@ -250,7 +275,7 @@ These are ordinary layered starts. Choose a different name to preserve a
 copy. Built-in starts remain available through Maps.
 
 ```powershell
-python tools/cableworks/package.py C:\Cableworks-Free C:\
+python tools/cableworks/package.py C:\Cableworks-Polish C:\
 ```
 
 Run **01 Cableworks.cmd**, **02 Flooded Foundry.cmd**, **03 The Hanging
@@ -296,6 +321,36 @@ session, bypassing the human keyboard sampler. Its rearm label may still
 say **Release keys**. Only the input test exercises the keyboard path.
 These are scripted checks in real engine builds. Human feel, manual route
 coverage, replay equivalence, Web and other GPUs remain unqualified.
+
+## First swings and camera polish · 29–30 December 2026
+
+[Freeform at 3c650ba9ea](https://github.com/techrote/cybersand/tree/3c650ba9eafb4b33210aed366d63210c5518dc5b)
+remains an ancestor. Changes through `a635bd11aad15efe14da1bf58558320dce38ef2f`
+use the Windows checkout, engine and DLL identities below. The default
+motors, bindings, district geometry and route choices are unchanged.
+
+* The headless rope fixture passed 53 checks including clear range,
+  direct distance and assisted sight. A wide Vulkan view at 860 cells
+  across in the artwork helper for 934b5443f6 showed the enlarged
+  pilot shell against the wall and the three toe markers on Trihex.
+* The 1280 × 800 Vulkan pilot check with the a635bd11aa controls in
+  development passed 59 checks. Adding a capture initially caught the
+  loaded line in a slack turn. The check now samples peak force during
+  those eight turns and also verifies the actual beam. The 1280 × 720
+  Tune check passed 57 checks, including a saved preset named Tight turns
+  alongside the new built-in. Synthetic input and widget signals used the
+  normal Workbench launch above, one worker and 120 s setup deadline.
+* The existing 1440 × 900 Free fall recording at a635bd11aa passed 12
+  checks. The first catch and the new point both fit above the pilot on
+  screen, together with the landing. The earlier Freeform recording had
+  shown an edge arrow on the first catch. The revised run released on
+  turn 133 and held the new point on 135. These captures describe the
+  camera at the tested zoom, without a guarantee at other window sizes.
+* The earlier tool trace shows a drone launch and no recorded closing
+  impact. An empty-mount refusal on the subsequent command is consistent
+  with a fresh launch attempt. The failed trace did not log the preceding
+  lease transition, so the loss remains unexplained. Drone behavior is
+  unchanged.
 
 ## What changed in the Free handling pass on 29 December 2026?
 

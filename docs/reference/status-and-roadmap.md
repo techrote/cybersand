@@ -13,8 +13,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 ## Cableworks · Windows candidate
 
 [Issue 1086](../operations/cableworks.md) extends the admitted #1084 Workbench
-with five opt-in rides, live handling banks, a preset library and six pilot
-tools. Editable districts include a low-gear shunt in the yard. Expedition
+with five opt-in rides, a measured catch preview, live handling banks,
+a preset library and six pilot tools. Editable districts include a low-gear shunt in the yard. Expedition
 joins all three. Evidence covers scripted Windows play, moving loads and
 intact starts. Manual feel and final routes remain with the owner. This draft makes
 no changes to the separate ObjectShard Structures or Living Machine work.

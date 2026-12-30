@@ -10,7 +10,7 @@ related-documents: [../operations/configuration-and-capacity-budgets.md, ../syst
 
 # Configuration reference
 
-[Cableworks profile limits](../operations/cableworks.md#what-changes-at-a-profile-switch) cover the two live banks, response, reach, assist, contact, jets, braking and tripod control. The [locomotion lab](../operations/cableworks.md#how-do-i-compare-free-and-physical-or-save-a-handling-preset) keeps named presets and optional pilot key snapshots outside the map.
+[Cableworks profile limits](../operations/cableworks.md#what-changes-at-a-profile-switch) cover Free, Physical, Tight turns, Steady lift and Roll, the two live banks, response, reach, assist, contact, jets, braking and tripod control. The [locomotion lab](../operations/cableworks.md#how-do-i-compare-free-and-physical-or-save-a-handling-preset) keeps named presets and optional pilot key snapshots outside the map.
 
 ## Workbench material deadline experiment
 

@@ -1,12 +1,15 @@
-CABLEWORKS   /   Freeform handling   /   Windows x64 · Godot 4.7 Vulkan
+CABLEWORKS   /   Freeform · first swings   /   Windows x64 · Godot 4.7 Vulkan
 Extract to a writable folder. Open 01 Cableworks.cmd. Wait for Breakable · live.
 P starts or pauses. Saves live in Profile. Read Guide.md for limits and evidence.
 
 Swing
-  Aim with the mouse. The ring marks a possible catch. Hold Space to cast,
-  let go to release. X reels in, Z pays out. Latch makes Space a tap. Use
-  Shift or C to let go. Blue slack, amber load, dots at bends, red for a miss
-  or break. A lost hook needs a fresh cast. A/D walks on a deck.
+  Point above you. A white ring and Catch 60/112 mean the surface is 60
+  cells away within a 112-cell cast. No hit and a coral bar mark empty
+  reach. Move the aim until a ring appears. A/D walks on a deck.
+  Hold Space to catch. X reels in, Z pays out. Let go of Space to release.
+  Prefer tapping? Click Latch on the strip. Tap Space and look for Latched.
+  C or Shift lets go. A lost hook needs a fresh cast. Blue means unloaded,
+  amber means pulling. Diamonds mark bends. A red cross signals a miss or break.
 
   1  Pure Rope       Pump A/D in the air. Release while crossing the low point.
   2  Sidejet         Tap Q or E mid-flight, even after release. One shared tank.
@@ -17,12 +20,16 @@ Tune
   Y swaps A and B without dropping the line. A starts Free with 112 cells
   of reach. B starts Physical with 96 and a softer response. Tap ± beside
   Tune for live changes and Undo. Full Tune and pause release held controls.
-  In Tune, pick a ride to edit, choose a preset and press Load. Copy sends
-  that ride to the other bank. Revert restores opening, loaded or saved values.
+  Pick a ride and preview a preset. Load → A or B applies it to that bank.
+  Copy sends that ride to the other bank. Revert restores the last load,
+  save or opening values. Teal labels mark differences between banks.
   Save a name to keep it across launches. Check Load keys to restore its
   shared bindings, quick slots and latch too. Pilot keys swap on conflict.
   Try Catch assist for a visible 6° second chance. Zero gives exact aim.
   Sidejet Blended adds A/D pump. Compare Jet only (32) and Overdrive (75).
+  Tight turns shortens Pure Rope to 76 cells with fast take-up and rehook.
+  Steady lift slows either hauler for fine positioning and stronger braking.
+  Roll gives Trihex lower kicks, less gyro assistance and a longer claw search.
   Stock Swinger.cmd opens the original rig. Space casts, Shift or C releases.
 
 Salvage
@@ -35,8 +42,9 @@ Salvage
   under a lip. The long rope works at the same time.
 
 Tools
-  Fit Seed Pod and keep Breakable live. T cycles, M fires. Right-click the
-  tool for a direct pick and Aim guide. Arcs estimate the path and first bank.
+  Keep Seed Pod fitted and Breakable live. T cycles, M uses the selected tool.
+  Click ▾ or right-click the tool to see stock and pick directly. Hover for
+  a tip. Aim guide shows an estimated path and first bank.
   Seed Pod drops with your motion. Bounce banks once. Split fans three cuts.
   Steer Tunnel Drone with WASD. Push into a face for up to three notches.
   M finishes the cut. Sunfall breaks one large patch per start.
