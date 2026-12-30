@@ -9,9 +9,9 @@ from foundry3_cpu import receive, rom, start, foldback, branch, PROGRAM
 
 
 def build(program=PROGRAM):
-    m=Map('foundry3','The Logic Foundry III',1856,1856,version=2)
-    m.view=[0,100,1480,1030]
-    m.about='P runs the CPU. Set switches with Oil 16, radius 2. Clear AUTO to stop on the next return.'
+    m=Map('foundry3','The Logic Foundry V2.56',1856,1856,version=2)
+    m.view=[0,0,1856,1856]
+    m.about='V2.56   /   P runs the CPU. Set switches with Oil 16, radius 2. Clear AUTO to stop on the next return.'
     skin(m)
     ram(m,624,352)
     alu(m,768,800)

@@ -86,6 +86,7 @@ func exercise() -> bool:
 	check(native_tick()==0 and ui.applied.actors.is_empty(),"Unpiloted paused canvas")
 	await capture("00-workbench")
 	if not await edit_and_save(): return false
+	if "--presentation" in OS.get_cmdline_user_args(): return await presentation()
 	var before := await sample(TRAYS)
 	if before.is_empty(): return false
 	check(before.count(16)==0 and before.count(24)==0 and before.count(316)>0,"Dry trays and intact corrosion bed")
@@ -148,3 +149,49 @@ func exercise() -> bool:
 	if not check(ui.restore_start(),"Restore start"): return false
 	if not await until(func()->bool: return still() and old!=host.last_uploaded_world_generation,"Restored"): return false
 	return check(native_tick()==0 and await sample(TRAYS)==before,"Restore unspent trays")
+
+
+func presentation() -> bool:
+	var panel: Control=ui._foundry_meters
+	if not check(is_instance_valid(panel),"Foundry instrument panel admitted"): return false
+	for i in 10: await process_frame
+	check(host.current_view_size==Vector2i(1856,1856) and Vector2i(host.camera_origin)==Vector2i.ZERO,
+			"Freshly reopened overview")
+	check(ui.paint_editor.material_id==16 and ui.paint_editor.radius()==2 and
+			ui.paint_editor.paint_mode_active(),"Reopened with Oil radius 2")
+	check(panel.mouse_filter==Control.MOUSE_FILTER_IGNORE and panel.wide,"Gutters leave Play interactive")
+	root.size=Vector2i(1280,720)
+	for i in 12: await process_frame
+	check(panel.wide and panel.bar.get_global_rect().end.x<=1280,"Compact 720p fit")
+	await capture("01-reopened-720p")
+	root.size=Vector2i(1600,900)
+	for i in 12: await process_frame
+	var first := await checkpoint("Live ALU",1980)
+	if first.is_empty(): return false
+	for i in 8: await process_frame
+	check(panel.pc==first.pc and panel.words==first.ram and panel.output==first.q and not panel.cold,
+			"Meters reflect the published ALU and Seals")
+	await capture("02-live")
+	var n := 3
+	for title: String in ["Controls","Program","ALU","Presses","Return","RAM","Overview"]:
+		var button: Button=panel.bar.get_child(panel.VIEWS.keys().find(title))
+		button.pressed.emit()
+		for i in 8: await process_frame
+		var box: Rect2i=panel.VIEWS[title]
+		check(host.current_view_size==box.size and Vector2i(host.camera_origin)==box.position,"Framed "+title)
+		await capture("%02d-%s"%[n,title.to_lower()])
+		n+=1
+	panel.meters.button_pressed=false
+	for i in 8: await process_frame
+	check(not panel.wide,"Bare canvas on request")
+	await capture("10-unassisted")
+	panel.meters.button_pressed=true
+	var written := await checkpoint("Stored result",4340)
+	if written.is_empty(): return false
+	for i in 8: await process_frame
+	check(panel.wide and panel.words==written.ram and panel.output==written.q and written.ram[0]==1,
+			"Stored result is separate from live output")
+	await capture("11-stored")
+	if not check(Maps._install(ui,"foundry2",""),"Switch away from Foundry edition"): return false
+	if not await until(func()->bool: return still() and ui._name.text=="foundry2","Other map ready"): return false
+	return check(not is_instance_valid(ui._foundry_meters),"No meters on other maps")

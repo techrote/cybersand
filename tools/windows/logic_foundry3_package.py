@@ -8,9 +8,10 @@ from logic_foundry2_package import Edition, Preset, V2, build as build_edition, 
 V3 = Edition(
     key="foundry3",
     numeral="III",
-    maps={"foundry3": "The Logic Foundry III", **V2.maps},
+    maps={"foundry3": "The Logic Foundry V2.56", **V2.maps},
     helpers=("tools/windows/logic_foundry3_package.py", *V2.helpers),
     timeout=2400,
+    capture_args=("--presentation",),
     presets=(
         Preset("Alternate", ((266,425,0), (266,465,1), (266,1081,0)),
                "Add 2, send Oil to the press and branch to instruction 2."),

@@ -1,5 +1,5 @@
 ---
-title: The Logic Foundry III
+title: The Logic Foundry V2.56
 status: Current
 document-kind: guide
 scope: Operating the programmable mill, writing an instruction and following the return to memory
@@ -8,11 +8,44 @@ last-reviewed: 2026-12-30
 related-documents: [foundry3-control.md, foundry3-journal.md, foundry2.md, README.md]
 ---
 
-# The Logic Foundry III
+# The Logic Foundry V2.56
 
 ## LF3-G01 · First run
 
-Open **Maps → The Logic Foundry III** or **Open The Logic Foundry III.cmd**.
+Open **Maps → The Logic Foundry V2.56** or **Open The Logic Foundry V2.56.cmd**.
+The original **The Logic Foundry** and **The Logic Foundry II** launchers
+open the two earlier designs. V2.56 polishes the [V2.5 machine](foundry3-journal.md)
+on the same Play plane. Its internal map key is still `foundry3`. The III
+suffix on the saves keeps existing personal copies usable.
+
+### What to watch
+
+1. **Overview** shows the whole machine. The left instruments show PC and
+   all four RAM words. The small amber bar marks the decoded column. A cyan
+   stripe identifies the selected RAM row. Each lit bit contributes its
+   printed weight. The rightmost number is the total.
+2. **Controls** zooms to HOME, AUTO and STEP. **Program** frames all four
+   instruction columns. Choose **Show tools** to see the brush or work
+   with a named start. **Canvas** returns to the instruments.
+3. **RAM** and **ALU** separate the stored word from the live result.
+   Watch the green Q lights, then follow the gold pulses up the right trunk.
+   WR can be very brief. Use pause and the period key for close inspection.
+4. **Presses** shows the Oil and Brine headers. Stock is the outlet probe.
+   Order is the pending Seal. ACK is the physical arrival lamp. In Dispatch,
+   TEST shows which condition routes to Brine. The two PC numbers are the
+   current destination wires. They can change during a fetch.
+5. **Return** frames the PC badge and receipt gates. Follow the cyan pulses
+   up the left trunk to the next PC. Click **Overview** to see both routes.
+   The Meters switch hides the readouts and magnified lamp highlights.
+
+The instruments read the published material image. They can show a partial
+transition, miss a short pulse or show a fading lamp. A missing probe shows
+a dash or question mark. A narrow margin leaves the map clear and drops the
+side panels. Zoom in or enlarge the window to read the wiring. The top
+**Stop** button cancels a tool. Erase **AUTO** to stop automatic dispatch.
+
+### Start the default order
+
 Press **P** once. Give the machine time. The first result takes about
 1,600 native ticks and the halt address takes about 17,000. At 60 ticks
 per second those are roughly 27 seconds and 4 minutes 43 seconds. The
@@ -40,11 +73,12 @@ address. Read the settled PC and RAM to see what actually happened.
 
 ## Two more programs
 
-The portable evaluator includes **My starts → Alternate-III** and
+The portable evaluator includes **My starts → Foundry-III-copy** (Default),
+**Alternate-III** and
 **Countdown-III**. Each is a normal editable Workbench save. To make them
-yourself, start with a fresh paused V3. Use **Play**, **Oil 16**, **radius 2**.
+yourself, start with a fresh paused V2.56. Use **Play**, **Oil 16**, **radius 2**.
 Zoom in until the little crosses are easy to hit. Left-click the centre to
-set a bit. Right-click to clear. Recheck the tool after loading a save.
+set a bit. Right-click to clear. The bundled starts reopen in Overview with Oil at radius 2.
 Start with **P** after patching.
 
 * **Alternate** changes three switches. Erase (266,425), fill (266,465)
@@ -78,6 +112,10 @@ The inputs select a four-bit word A and a literal B. ADD and SUB wrap
 modulo 16. LDB writes B regardless of A. Point both destinations to the
 same slot to take an unconditional jump **after delivery**. To edit the
 badge as well, see the [contact diagram](foundry3-control.md#lf3-c04--badge-contacts).
+
+For a verified **2 × 3** wiring exercise see the
+[experiment table](foundry3-journal.md) and [exact switch edits](../../../godot/tests/test_foundry3_product.gd).
+It reuses the same machine. The three bundled programs remain unchanged.
 
 ## Hold, step and clear
 

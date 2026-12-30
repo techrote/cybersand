@@ -43,6 +43,7 @@ class Edition:
     helpers: tuple[str, ...]
     timeout: int = 1200
     presets: tuple[Preset, ...] = ()
+    capture_args: tuple[str, ...] = ()
 
     @property
     def trace(self):
@@ -206,7 +207,7 @@ def capture_presets(console, project, out, binding, edition, env):
             profile = dict(env, APPDATA=temp, LOCALAPPDATA=temp, CYBERSAND_PIXELBOATS_OUTPUT=str(capture))
             subprocess.run([console, "--headless", "--path", project,
                             "-s", f"res://tests/test_{edition.key}_controls.gd",
-                            "--", "--lighting", "--panorama", "--independent-simulation", *preset.args],
+                            "--", "--lighting", "--panorama", "--independent-simulation", *edition.capture_args, *preset.args],
                            check=True, timeout=edition.timeout, env=profile)
             report = json.loads((capture / "lifetime.json").read_text("utf8"))
             if (report["failures"] or not report["checks"] or report["native"] != binding["native"]
@@ -278,7 +279,7 @@ def build(out, editor_dir, edition=V2):
         subprocess.run([console, "--path", project, "--windowed",
                         "--resolution", "1600x900", "--rendering-driver", "vulkan",
                         "--rendering-method", "forward_plus", "-s", "res://" + edition.trace,
-                        "--", "--lighting", "--panorama", "--independent-simulation"],
+                        "--", "--lighting", "--panorama", "--independent-simulation", *edition.capture_args],
                        check=True, timeout=edition.timeout, env=env)
         collect_run(capture, out, binding, edition)
     (out / "receipt.json").write_text(json.dumps(binding, indent=2) + "\n", encoding="utf8")

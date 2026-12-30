@@ -10,10 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
-[The Logic Foundry III](../research/canvas-computing/foundry3.md) covers editing the four instructions and running the mill.
+[The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) covers editing the four instructions and running the mill.
 Use the [CPU and badge guide](../research/canvas-computing/foundry3-control.md) for branch wiring and pixel contacts.
 Trace a write through the [four-bit ALU](../research/canvas-computing/alu3-journal.md) and [shared-address RAM](../research/canvas-computing/ram3-journal.md), or diagnose a [pending press order](../research/canvas-computing/plant3-journal.md).
-See the [V3 source index](../research/canvas-computing/foundry3-index.json) and [experiment journal](../research/canvas-computing/foundry3-journal.md) for evidence.
+See the [V2.56 source index](../research/canvas-computing/foundry3-index.json) and [experiment journal](../research/canvas-computing/foundry3-journal.md) for evidence.
 
 [The Logic Foundry II](../research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.
 

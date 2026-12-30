@@ -68,6 +68,9 @@ func exercise() -> bool:
 	if not check(ui.load_setup(),"Reopen "+program+" / "+str(ui.message)): return false
 	if not await until(func()->bool: return still() and old!=host.last_uploaded_world_generation,"Reopened"): return false
 	if not check(native_tick()==0,"At authored start"): return false
+	if not check(host.current_view_size==Vector2i(1856,1856) and Vector2i(host.camera_origin)==Vector2i.ZERO
+			and ui.paint_editor.material_id==16 and ui.paint_editor.radius()==2
+			and ui.paint_editor.paint_mode_active(),"Reopened at overview with Oil radius 2"): return false
 	for at: Vector2i in expected:
 		var region := Rect2i(at-Vector2i(4,4),Vector2i(9,9))
 		if not check(await sample(region)==expected[at],"Reopened switch "+str(at)): return false
@@ -77,6 +80,10 @@ func exercise() -> bool:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	if not check((await sample(OIL_TRAY)).count(16)==0 and (await sample(BRINE_TRAY)).count(24)==0,
 			"Empty trays at startup"): return false
+	if "--presentation" in OS.get_cmdline_user_args():
+		receipts.append({"program":program,"tick":native_tick(),"inputs":inputs,
+			"view":str(host.current_view_size),"material":ui.paint_editor.material_id,"radius":ui.paint_editor.radius()})
+		return true
 	ui.set_camera(2)
 	if not check(ui.toggle_pause(),"Run "+program): return false
 	if not await until(func()->bool: return native_tick()>=3700,"First delivery"): return false
