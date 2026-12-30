@@ -855,6 +855,7 @@ func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
 	var control := _workbench_configuration(slot)
 	if not control.enabled or control.source != "policy" or control.policy != "external": return false
 	_cable_npc_goals[slot] = {"goal":goal, "epoch":epoch,"instance":instance_id}
+	_cable_npc_debug.erase(slot)
 	_workbench_decision_ticks[slot] = -1
 	return true
 
@@ -1719,9 +1720,13 @@ func advance(delta: float) -> void:
 		var action: Dictionary
 		if not cable_goal.is_empty():
 			view["primary_held"] = bool(_accepted_buttons[index].get("primary",false))
+			view["previous_move"] = _commands[index].get("move",Vector2.ZERO)
+			var prior: Dictionary = _cable_npc_debug.get(index,{})
+			view["previous_reason"] = prior.get("reason", "")
+			view["reason_age"] = tick - int(prior.get("since",tick))
 			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
-			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
+			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
 			action = result.action
 		else:
 			action = _scripts[index].next_action(view, delta * period)

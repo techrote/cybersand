@@ -1,6 +1,6 @@
 extends RefCounted
 ## Goal-directed Cableworks policy. Only submits normal pilot input.
-const MODELS := ["cw_pure", "cw_sidejet", "cw_hauler", "cw_winchbug"]
+const MODELS := ["cw_pure", "cw_sidejet", "cw_hauler", "cw_winchbug", "cw_trihex"]
 const PROBE_X := [0.0, 0.24, -0.24, 0.46, -0.46, 0.68, -0.68, 0.86, -0.86]
 const GOAL_RADIUS := 9.0
 
@@ -15,6 +15,8 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	var delta := target - position
 	var side := signf(delta.x)
 	var profile: String = cable.get("profile", view.get("model",""))
+	if profile == "cw_trihex":
+		return decide_trihex(view,goal,target,anchors)
 	var sidejet := profile == "cw_sidejet"
 	var hauler := profile == "cw_hauler"
 	var winchbug := profile == "cw_winchbug"
@@ -84,3 +86,68 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		action.primary = true
 		action.reel = 0.45 if winchbug else 0.70
 	return {"action":action,"reason":"cast at live support" if best.is_finite() else "approach / recover", "anchor":best}
+
+
+# Trihex uses the actual tripod controller: W is an edge-triggered coil or
+# finite burst; S is a short foot catch, not Hauler's brake. No direct wrench.
+static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anchors: PackedVector2Array) -> Dictionary:
+	var position: Vector2 = view.position
+	var velocity: Vector2 = view.velocity
+	var state: Dictionary = view.get("player_movement",{})
+	var landing: Dictionary = view.get("landing",{})
+	var delta := target - position
+	var drive := clampf((delta.x - 0.32 * velocity.x) / 17.0,-1.0,1.0)
+	var action := {"move":Vector2(drive,0), "primary":false}
+	var phase: String = state.get("phase","reach")
+	var feet: int = state.get("feet",0)
+	var claw: int = state.get("claw",-1)
+	var old_y: float = Vector2(view.get("previous_move",Vector2.ZERO)).y
+	var reserve: float = state.get("reserve",0.0)
+	var busy := phase in ["coil","kick","burst","twist","tuck"]
+	var settled := feet >= 2 and delta.length() < GOAL_RADIUS and velocity.length() < 5.0 and not landing.is_empty()
+	if settled:
+		action.move = Vector2.ZERO
+		return {"action":action,"reason":"trihex settled on planted feet","target":target}
+	if feet >= 2 and bool(landing.get("walkable",false)):
+		return {"action":action,"reason":"trihex strides on observed deck","target":target}
+	# A real loaded stance is an opportunity to leap toward an elevated
+	# request or cross a gap. Never interpret unsupported feet as traction.
+	if not busy and old_y >= -0.3 and feet >= 2 and (delta.y < -12.0 or (absf(delta.x)>22.0 and not bool(landing.get("walkable",false)))):
+		action.move = Vector2(drive,-0.8)
+		return {"action":action,"reason":"trihex coils from contacting feet","target":target}
+	# Short grip after actual lip collision is separate from the long line.
+	# On an already held claw, move toward the goal only while it remains
+	# above or nearby; release when falling toward the destination.
+	if claw >= 0 and delta.y < 8.0 and not busy:
+		if view.get("previous_reason", "") == "trihex pivots on live claw" and int(view.get("reason_age",0)) >= 36:
+			return {"action":action,"reason":"trihex releases stale claw to replan","target":target}
+		action.move = Vector2(drive,1.0)
+		action.aim = position.direction_to(state.hold)
+		action.trim = drive * 0.45
+		return {"action":action,"reason":"trihex pivots on live claw","target":target}
+	if (bool(state.get("struck",false)) or phase == "scrabble") and (int(state.get("lip",-1)) >= 0 or int(state.get("snag",-1)) >= 0) and not busy and old_y < 0.3:
+		action.move = Vector2(drive,1.0)
+		action.aim = Vector2(drive*0.6,-1).normalized()
+		return {"action":action,"reason":"trihex seeks physical lip","target":target}
+	# Air correction is a metered native rocket, reserved for ascent when
+	# falling away from a higher target. The motor owns the cooldown/dose.
+	if feet == 0 and delta.y < -16.0 and velocity.y > 10.0 and reserve >= 1.0 and old_y >= -0.3 and not busy and bool(state.get("struck",false)):
+		action.move = Vector2(drive,-0.8)
+		return {"action":action,"reason":"trihex twists toward higher goal","target":target}
+	# Ordinary long rope remains the recovery affordance once the burst
+	# reserve is exhausted, and is independent of the short claw.
+	if not busy and feet == 0 and reserve < 1.0 and delta.y < -8.0:
+		var anchor: Vector2 = view.get("anchor",Vector2.INF) if view.get("rope_attached",false) else Vector2.INF
+		if not anchor.is_finite():
+			var score := -INF
+			for candidate: Vector2 in anchors:
+				var offset := candidate-position
+				if offset.y >= -4.0: continue
+				var value := offset.x * signf(delta.x) - offset.length()*0.35
+				if value > score: score=value; anchor=candidate
+		if anchor.is_finite() and (not view.get("primary_held",false) or view.get("rope_attached",false)):
+			action.primary = true
+			action.aim = position.direction_to(anchor)
+			action.reel = 0.35
+			return {"action":action,"reason":"trihex rope recovery","target":target,"anchor":anchor}
+	return {"action":action,"reason":"trihex committed movement" if busy else "trihex observes / strides","target":target}

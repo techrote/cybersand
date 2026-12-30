@@ -302,6 +302,8 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_lab": ("--map=cableworks", "--lighting", "--pilot-by-instance", "--desk", "--cable-desk"),
     "test_cableworks_npc": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
     "test_cableworks_npc_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low"),
+    "test_cableworks_npc_trihex": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex"),
+    "test_cableworks_npc_trihex_throat": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--throat"),
     "test_cableworks_npc_winchbug": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-left", "--winchbug", "--ride=cw_winchbug"),
     "test_cableworks_npc_hauler": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-right", "--hauler", "--ride=cw_hauler"),
     "test_cableworks_npc_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--cable-npc-mirror"),

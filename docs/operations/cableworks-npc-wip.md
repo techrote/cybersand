@@ -181,3 +181,59 @@ Final exact local Winchbug fixture: 11 checks, zero failures; actor begins
 (122.0,199.6651), settled about (137.8076,222.9172), 276 consecutive
 supported, slow, unhooked samples through t360. The nine-cell target
 radius is intentionally unchanged. Not a general navigation/haul proof.
+
+## Follow-up: Trihex distinct locomotion and retarget recovery
+
+Main Windows, Godot 4.7 / native `4986bf6b`. The fifth roster entry now
+admits the same explicit External Policy goal lease. It is not another
+Swinger policy: if the observed landing has a traversable floor, it strides
+and settles on two or more actually contacting feet; for higher destinations
+or gaps it uses a fresh W edge after observing planted stance. S is treated
+as a claw seek/pivot, never a Hauler brake. The controller observes real
+collision/scrabble state and uses the separate short grip, plus the native
+long rope if reserve is depleted. A continuous claw-pivot reason expires
+after 36 turns, allowing release/reassessment; retarget clears stale reason
+age, and the last accepted movement axis prevents repeated W/S edges. This
+is a bounded fallback, not proof of arbitrary ascent. Ordinary native motor
+commands, physics, reserve and the input arbitration are unchanged.
+
+The first experimental policy spent a rocket charge during the initial
+unsupported drop before its feet landed; it subsequently sank to the
+lower floor (best distance 32.8 from 33.6 cells, no ascent). Rejected. The
+current policy waits for actual foot purchase, and considers an airborne
+correction only against an observed collision. Native tests used actual
+editable Cableworks starts, a common relative elevated target (-20,-27),
+and later retargeted a real local deck via the same policy lease:
+
+* Open start (150,211.215), target (130,184.215), best distance 14.957
+  cells, rise 12.044 above the initial midair hull, minimum reserve 0.283;
+  no short grip. Did not arrive at elevated target. Retarget (130,219):
+  settled near (126.016,222.291) for 84 consecutive turns through t360
+  with >=2 feet, no claw or rope and speed below 5 cells/s. 11 checks.
+* Authored throat start (98.002,216.026), target (78.002,189.026), best
+  distance 24.076, rise 4.957, minimum reserve 0.227. Actual obstructed
+  links cause scrabble, then a physical claw and nonzero impulse. Higher
+  destination remains unreached. Retarget (105,219): short grip releases,
+  chassis walks to (100.087,220.401), 103 consecutive stable native turns
+  through t360. 12 checks. Neither test prescribes timed motor commands;
+  each changes only the requested objective and verifies physical state.
+* Both prove manual retake clearing the policy receipt. They demonstrate
+  different responses to real terrain and safe local recovery, not global
+  navigation or the ability to reach any elevated pocket.
+
+Actual Main CUA, predecessor build in an owned isolated Vulkan window:
+opened authored throat, started Play, observed three loaded feet (brace),
+tried W and W+D taps, paused and closed. Held keys unavailable through the
+Windows CUA API; snapshots did not witness a successful manual leap, so
+manual burst/grip evidence is not claimed. Native policy checks above are
+scripted qualification, not a human playthrough.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_trihex.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_trihex
+godot --headless --path godot -s res://tests/test_cableworks_npc_trihex_throat.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_trihex --throat
+```
+
+Next: correct Hauler's actual orange hanger stall and add a more credible
+higher-goal affordance rather than repeated boost exhaustion. The present
+controller is still greedy and local; authored multi-agent goals and moving
+load/salvage decision-making remain unqualified.
