@@ -4,11 +4,22 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
 # Retrieval question index
+
+[The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) covers editing the four instructions and running the mill.
+Use the [CPU and badge guide](../research/canvas-computing/foundry3-control.md) for branch wiring and pixel contacts.
+Trace a write through the [four-bit ALU](../research/canvas-computing/alu3-journal.md) and [shared-address RAM](../research/canvas-computing/ram3-journal.md), or diagnose a [pending press order](../research/canvas-computing/plant3-journal.md).
+See the [V2.56 source index](../research/canvas-computing/foundry3-index.json) and [experiment journal](../research/canvas-computing/foundry3-journal.md) for evidence.
+
+[The Logic Foundry II](../research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.
+
+[The Logic Foundry](../research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
+For receipt wiring and experiment status see the [V2 source index](../research/canvas-computing/foundry2-index.json) and [shift journal](../research/canvas-computing/foundry2-journal.md).
+The [supplemental Foundry questions](retrieval-questions-logic-foundry.json) cover operation, circuit edits and troubleshooting.
 
 ## Can PixelBoats, PixelTanks, PixelFlyers and ObjectShard share one editable World?
 

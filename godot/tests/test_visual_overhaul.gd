@@ -89,7 +89,7 @@ func art() -> void:
 # The construction studies start in Observer. Keep the roster requirement
 # for every other map, even if a broken export drops all of its actors.
 const OBSERVER_STARTS := ["caldera","bunker","tower","caldera-l","caldera-xl",
-	"bunker-l","bunker-xl","tower-l","tower-xl","stockworks","kiln","quenchbay","shutter","shelterlit",
+	"bunker-l","bunker-xl","tower-l","tower-xl","foundry3","foundry2","foundry","stockworks","kiln","quenchbay","shutter","shelterlit",
 	"greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 
 func maps() -> void:

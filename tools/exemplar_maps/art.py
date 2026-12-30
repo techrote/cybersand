@@ -370,6 +370,7 @@ def write(m, folder):
     planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
     for k, r in planes.items(): assert len(r) <= 32768, (m.key, k, len(r))
     d = dict(format='cybersand-exemplar-map', version=m.version, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=m.version, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, **({'equipment': m.equipment} if getattr(m, 'equipment', None) else {}), parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
+    if getattr(m, 'lights', None): d['lights'] = m.lights
     if getattr(m, 'keep_walls', None): d['keep_walls'] = m.keep_walls
     (folder/f'{m.key}.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n'); (folder/f'{m.key}.play').write_bytes(zlib.compress(raw, 9))
     return {k: len(v) for k, v in planes.items()}, (folder/f'{m.key}.json').stat().st_size, (folder/f'{m.key}.play').stat().st_size
