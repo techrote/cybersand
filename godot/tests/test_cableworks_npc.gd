@@ -11,7 +11,10 @@ var alternate := false
 var sidejet := "--sidejet" in OS.get_cmdline_user_args()
 var spent_jet := false
 var hauler := "--hauler" in OS.get_cmdline_user_args()
+var winchbug := "--winchbug" in OS.get_cmdline_user_args()
 var used_brake := false
+var winchbug_drive := false
+var airborne_brace := false
 var landing_case := "--landing-left" in OS.get_cmdline_user_args() or "--landing-right" in OS.get_cmdline_user_args() or "--landing-low" in OS.get_cmdline_user_args()
 var missing_case := "--missing-landing" in OS.get_cmdline_user_args()
 var mirror_case := "--cable-npc-mirror" in OS.get_cmdline_user_args()
@@ -63,6 +66,9 @@ func exercise() -> void:
 	if not landing_case or mirror_case or missing_case: check(attached, "ordinary rig actually hooked")
 	if sidejet: check(spent_jet,"Sidejet spent its ordinary tank")
 	if hauler: check(used_brake and rig.observation().cable.profile == "cw_hauler", "Hauler uses ordinary grounded brake")
+	if winchbug:
+		check(used_brake and rig.observation().cable.profile == "cw_winchbug", "Winchbug uses ordinary grounded brake")
+		check(winchbug_drive and not airborne_brace, "Winchbug drives on a real deck and never brakes unsupported")
 	if landing_case:
 		check(longest_stable >= 24 and stable_ticks >= 24,"goal or alternate supported and slow for 24 successive turns through endpoint")
 		if missing_case: check(alternate_target.is_finite() and alternate_target.distance_to(goal) >= 13.0, "missing deck recovered on distinct nearby support")
@@ -88,7 +94,10 @@ func sample() -> void:
 			stable_ticks += 1
 			longest_stable = maxi(longest_stable,stable_ticks)
 		else: stable_ticks = 0
-	if hauler and bool(view.cable.braced): used_brake = true
+	if (hauler or winchbug) and bool(view.cable.braced): used_brake = true
+	if winchbug:
+		if bool(view.cable.braced) and not bool(view.grounded): airborne_brace = true
+		if str(session.get_cable_npc_decision(1).get("reason","")) == "winchbug drives on supported deck": winchbug_drive = true
 	if sidejet and float(view.cable.reserve) < float(view.cable.capacity) - 0.5: spent_jet = true
 	if bool(view.rope_attached):
 		attached = true

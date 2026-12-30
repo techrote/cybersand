@@ -1,6 +1,6 @@
 extends RefCounted
 ## Goal-directed Cableworks policy. Only submits normal pilot input.
-const MODELS := ["cw_pure", "cw_sidejet", "cw_hauler"]
+const MODELS := ["cw_pure", "cw_sidejet", "cw_hauler", "cw_winchbug"]
 const PROBE_X := [0.0, 0.24, -0.24, 0.46, -0.46, 0.68, -0.68, 0.86, -0.86]
 const GOAL_RADIUS := 9.0
 
@@ -17,15 +17,22 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	var profile: String = cable.get("profile", view.get("model",""))
 	var sidejet := profile == "cw_sidejet"
 	var hauler := profile == "cw_hauler"
+	var winchbug := profile == "cw_winchbug"
 	var movement := clampf((delta.x - 0.20 * velocity.x) / 18.0, -1.0, 1.0)
 	var action := {"move":Vector2(movement,0.0), "primary":false}
 	if not landing.is_empty():
 		# On a real local deck, walking is safer than immediately throwing
 		# another hook. Countersteer through the ordinary contact motor.
 		if grounded and delta.length() <= GOAL_RADIUS and velocity.length() <= 4.0:
-			action.move = Vector2(0,1) if hauler else Vector2.ZERO
+			action.move = Vector2(0,1) if hauler or winchbug else Vector2.ZERO
 			return {"action":action,"reason":"settled on alternate support" if target != goal else "settled on goal support","target":target}
 		if grounded and (bool(landing.walkable) or delta.length() <= GOAL_RADIUS):
+			if winchbug:
+				# The wide heavy shoes are more effective than the air pump. Drive
+				# toward the support slowly; stop driving while braking momentum.
+				var brake := absf(delta.x) < 7.0 or velocity.x * side > 16.0
+				action.move = Vector2(0.0 if brake else clampf((delta.x - 0.45 * velocity.x) / 15.0,-0.85,0.85),1.0 if brake else 0.0)
+				return {"action":action,"reason":"winchbug braces on approach" if brake else "winchbug drives on supported deck","target":target}
 			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<6.0 or velocity.x*side>24.0) else 0.0)
 			return {"action":action,"reason":"walk / brake on alternate deck" if target != goal else "walk / brake on goal deck","target":target}
 		# Descend into the observed pocket instead of immediately recasting.
@@ -62,7 +69,12 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		action.primary = true
 		action.aim = position.direction_to(hook)
 		action.reel = 0.85 if delta.y < -6.0 or velocity.y > 24.0 else 0.18
-		return {"action":action,"reason":"pump and reel" ,"anchor":hook}
+		if winchbug:
+			# Let gravity draw the heavy chassis down instead of winching
+			# into the first obstruction. Keep ascent conservative.
+			action.reel = -0.32 if delta.y > 16.0 and velocity.y < 12.0 else (0.55 if delta.y < -6.0 else 0.08)
+			return {"action":action,"reason":"winchbug meters line","anchor":hook,"target":target}
+		return {"action":action,"reason":"pump and reel" ,"anchor":hook,"target":target}
 	# A new press must follow any rejected/broken hold. The normal motor
 	# owns the actual catch, cooldown, force, and release.
 	if str(cable.get("event","")) in ["miss","broken"] and view.get("primary_held", false):
@@ -70,5 +82,5 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	if best.is_finite():
 		action.aim = position.direction_to(best)
 		action.primary = true
-		action.reel = 0.70
+		action.reel = 0.45 if winchbug else 0.70
 	return {"action":action,"reason":"cast at live support" if best.is_finite() else "approach / recover", "anchor":best}

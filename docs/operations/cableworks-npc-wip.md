@@ -139,3 +139,45 @@ godot --headless --path godot -s res://tests/test_cableworks_npc_mirror.gd -- --
 godot --headless --path godot -s res://tests/test_cableworks_npc_missing.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-low --missing-landing
 godot --headless --path godot -s res://tests/test_cableworks_npc_hauler.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-right --hauler --ride=cw_hauler
 ```
+
+## Follow-up: live Main Hauler and Winchbug local controller
+
+At the exact predecessor `f66d707f`, actual Main Windows Vulkan / TITAN RTX,
+Godot 4.7 Workbench CUA: opened Scene / Edit actor / Controllers, changed
+Hotkey Hauler from Human to External Policy with the real dropdown, entered
+(160,219) using spin buttons and clicked Send Cable NPC, then Play. At t16 the
+rope was visibly attached; t186 the hull was settled on the deck at
+(157.6,222.8), 0.0 cells/s. The live controller receipt was `settled on goal
+support`, target (160,219), no anchor, accepted 68/refused 0. Retargeting
+within the same actual running fixture to (228,270), with the authored deck
+pocket removed via `--missing-landing`, exposed a limitation: the Hauler
+caught the orange hanger, stopped around (209.4,208.3), and still reported
+`pump and reel` after t1000, not settled or alternate landing. Clicking
+Pilot inspected returned immediately to Human / Pilot, cleared the receipt
+and released the hook. This is not a successful long-gap Hauler recovery;
+prior native Pure Rope alternate evidence remains separate. No other apps
+or owner saves touched; the disposable evaluator was closed normally.
+
+This increment admits Winchbug's distinct slow supported locomotion. It
+uses the existing walking/rope controls, brakes instead of simultaneously
+driving when near the goal or approaching too quickly, and meters its reel
+more conservatively than the lighter riders, paying out during a slow
+descent. Native motors retain all forces, support, brake and gearing.
+A trial of transferring an already attached moving shunt load to the policy
+did not retain the physical grab (zero observed low-gear turns); the
+experimental load-specific adapter was removed. No low-gear salvage claim.
+Winchbug native Windows left-deck test checks ordinary supported drive and
+brake, absence of unsupported brake, settling, and manual retake. Native
+DLL unchanged. The remaining fifth ride is Trihex: implement its actual
+contact-dependent foot/grip/burst controls rather than treating it like
+another swinging chassis; revisit the Hauler hanger stall independently.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_winchbug.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-left --winchbug --ride=cw_winchbug
+```
+
+Final exact local Winchbug fixture: 11 checks, zero failures; actor begins
+(150.0,215.9472), target (130.0,218.9472), first live hook
+(122.0,199.6651), settled about (137.8076,222.9172), 276 consecutive
+supported, slow, unhooked samples through t360. The nine-cell target
+radius is intentionally unchanged. Not a general navigation/haul proof.
