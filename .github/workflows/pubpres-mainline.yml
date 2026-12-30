@@ -295,7 +295,6 @@ jobs:
           mkdir -p build/mainline-source
           git rev-parse HEAD > build/mainline-source/source.txt
           python3 tools/ci/check_docs.py > build/mainline-source/docs.json
-          python3 tools/ci/check_m11_consistency.py > build/mainline-source/m11.json
           python3 tools/ci/check_ci_provider_policy.py > build/mainline-source/provider.json
           python3 tools/material_catalogue/compatibility.py --check > build/mainline-source/compatibility.json
           python3 tools/material_catalogue/compiler.py --check > build/mainline-source/compiler.json

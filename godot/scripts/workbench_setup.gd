@@ -1,6 +1,7 @@
 extends RefCounted
 
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+const Structures = preload("res://scripts/workbench_structures_document.gd")
 
 # A starting construction recipe. Native runtime state and command leases are never serialized.
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
@@ -888,6 +889,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
 			+ ([GEN_PLACES] if value.has(GEN_PLACES) else []) \
 			+ (["paint_context"] if value.has("paint_context") else []) \
+			+ (["structures"] if value.has("structures") else []) \
 			+ (["art_receipts"] if value.has("art_receipts") else []) \
 			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
@@ -905,6 +907,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("structures"):
+		var structural_error := Structures.problem(value.structures,size,_stamp_material)
+		if not structural_error.is_empty(): return structural_error
 	if value.has("paint_context") and not preload("res://scripts/workbench_paint_context.gd").valid(value.paint_context,size):
 		return "Invalid PAINT choices, selection or camera."
 	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
@@ -1345,6 +1350,7 @@ static func read_path(path: String) -> Dictionary:
 # All save envelopes carry Setup-v2. Restore authored integer identities
 # in place only after strict validation of the decoded JSON.
 static func canonical_start(setup_data: Dictionary) -> Dictionary:
+	if setup_data.has("structures"): Structures.canonical(setup_data.structures)
 	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:

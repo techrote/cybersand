@@ -294,6 +294,8 @@ WORKBENCH_LAUNCH = {
     "test_workbench_display_control": ("--pilot-by-instance", "--independent-simulation"),
     "test_workbench_expedition_studio": ("--pilot-by-instance", "--panorama", "--desk"),
     "test_workbench_fieldwork": ("--pilot-by-instance", "--panorama", "--desk"),
+    "test_workbench_glasshouse": ("--map=glasshouse", "--desk", "--pilot-by-instance",
+                                  "--lighting", "--picture=balanced", "--proof=all"),
     "test_workbench_harbour_pace": ("--pilot-by-instance", "--arm=plain"),
     "test_workbench_kettle": ("--pilot-by-instance", "--panorama"),
     "test_workbench_kettle_author": ("--pilot-by-instance", "--panorama"),

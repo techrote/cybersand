@@ -126,6 +126,7 @@ public:
     [[nodiscard]] Dictionary object_shard_edit_cell(Vector2i cell, std::int64_t material,
         std::int64_t state_a, std::int64_t state_b, std::int64_t temperature);
     [[nodiscard]] Dictionary object_shard_inspect_cell(Vector2i cell) const;
+    [[nodiscard]] Dictionary object_shard_prepare_foreground(Vector2i origin, Vector2i extent, std::int64_t material);
     [[nodiscard]] Dictionary object_shard_prepare_next();
     [[nodiscard]] Dictionary object_shard_cancel_precommit(const Dictionary& request);
     [[nodiscard]] Dictionary object_shard_acknowledge(const Dictionary& receipt);
@@ -158,6 +159,10 @@ public:
     [[nodiscard]] bool object_shard_set_motion_share(int steps);
     [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
     bool object_shard_set_strength(bool on);
+    bool object_shard_set_structure(const Dictionary& doc);
+    bool object_shard_cut_join(const String& id);
+    bool object_shard_impact(int x,int y,double speed,double mass);
+    [[nodiscard]] Dictionary object_shard_structure_at(int x,int y) const;
     // For the next attachment: whatever is drawn stands until it is touched.
     void object_shard_drawing_stands(bool on) {drawing_stands_=on;}
     bool drawing_stands_=false;
