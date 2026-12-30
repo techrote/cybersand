@@ -16,6 +16,15 @@ func _initialize() -> void:
 	var anchors:=PackedVector2Array()
 	var decision:=Policy.decide(view,goal,anchors)
 	check(decision.reason=="trihex staged vertical lift" and decision.action.move.y<0 and decision.target==goal,"supported destination stays distinct from lift waypoint")
+	check(is_equal_approx(decision.action.move.x,0.30),"open forward shoulder retains prior lift drive")
+	stage.lift_drive=0.12
+	decision=Policy.decide(view,goal,anchors)
+	check(is_equal_approx(decision.action.move.x,0.12),"tight forward shoulder chooses more vertical lift")
+	stage.waypoint=Vector2(56,198)
+	decision=Policy.decide(view,goal,anchors)
+	check(is_equal_approx(decision.action.move.x,-0.12),"signed narrow lift mirrors")
+	stage.waypoint=Vector2(72,198)
+	stage.erase("lift_drive")
 	view.player_movement.reserve=1.0
 	decision=Policy.decide(view,goal,anchors)
 	check(not decision.has("air_stage"),"no staged launch without two available finite doses")

@@ -157,7 +157,7 @@ static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anch
 	if stage.is_empty() and not busy and feet>=2 and reserve>=2.0 and old_y>=-0.3:
 		stage=view.get("stage_opportunity",{}).duplicate()
 		if not stage.is_empty():
-			return {"action":{"move":Vector2(signf(Vector2(stage.waypoint).x-position.x)*0.30,-0.8),"primary":false},"reason":"trihex staged vertical lift","target":target,"air_stage":stage}
+			return {"action":{"move":Vector2(signf(Vector2(stage.waypoint).x-position.x)*clampf(float(stage.get("lift_drive",0.30)),0.12,0.30),-0.8),"primary":false},"reason":"trihex staged vertical lift","target":target,"air_stage":stage}
 	elif stage.get("phase","") in ["lift","transfer"]:
 		stage=stage.duplicate()
 		if landing.is_empty() or landing.has("alternate") or not bool(landing.get("stage_static",false)) or absf(float(landing.floor_y)-float(stage.floor_y))>1.0:

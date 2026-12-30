@@ -402,3 +402,60 @@ This is native scripted qualification of the ordinary controller and physics,
 not Main desktop computer-use proof. Main user foreground was uncertain so
 no physical UI input was taken during this wake. No changes to shipped
 map starts or player controls; no generalized high-shelf climbing claim.
+
+## 14:42 UTC - original higher maintenance shelf, adaptive lift clearance
+
+On the exact c18ba2a baseline, the authored Cableworks comparison shelf
+is x72..122, top y197, compared with the earlier shortened x88..108 shelf
+at y202. This wake's qualification flag moves the initial Trihex placement
+only (x56,y216): the original Play cells, static pier and lights remain
+unchanged. The native policy goal is (94,187), west of the solid pier; it
+must traverse the shelf's actual edge, not an authored ramp. This is a
+local ascent from the open side, not an ascent from the normal x150 start
+or from underneath the entire maintenance throat.
+
+Stock 0.30 forward lift struck the near lip and reached only y195.39; it
+spent the opportunity and later caught the underside, ending at (98.37,
+213.15) with zero supported high arrivals through t600. A narrower .12
+first-lift probe attained y186.41 and supported arrival. Instead of
+replacing the previous drive for every shelf, the candidate keeps the
+existing direct obstruction and five open column rays, and adds exactly
+one directional shoulder ray 18 cells forward. If the genuine shoulder
+is blocked, it selects .12 instead of .30 for the first ordinary W edge;
+no additional impulse, altered motor, clearance relaxation or repeated
+staging after a miss. Both policies use the same subsequent lateral dose,
+public supported goal and ordinary native contacts. The shoulder sample
+is still a bounded ray heuristic, not swept-volume proof.
+
+Matched native fixtures reuse the same test script and initialized
+Workbench/Rapier bridge, Godot 4.7, unchanged DLL 4986bf6b:
+
+- Original shelf three-tick decisions: 64 consecutive supported high
+  samples before supported retarget (90,187), 373 stable through t600;
+  highest y186.41, final (87.72,189.11), reserve minimum1.0; 14/14.
+- Original shelf default six-tick: 64 then346 stable, highest y186.55,
+  final (87.51,189.19), reserve minimum1.0; 14/14.
+- Fully mirrored authored world/actor/lights: goal (930,187), 64 then387
+  stable after retarget (934,187), highest y185.78, final (936.61,188.97),
+  reserve minimum1.0; 14/14.
+- Actual radius10 Breakable blast at (94,199) during first flight t26,
+  position (58.18,215.19), velocity (8.18,-60.24), removed184 cells.
+  The requested static support invalidated before the second burst; one
+  dose spent, normal lower target (56,219) recovered with414 stable
+  samples, ending (58.07,222.92); 14/14.
+- Previous wider/lower shelf default interval still selects .30; retains
+  64 then446 stable samples exactly as prior witness, highest y189.71;
+  14/14. Pure stage policy verifies signed narrower/wider choices as well
+  as prior motion and invalidation semantics: 11/11. CI sharding/job-plan
+  Python suite:147 tests, one skip, zero failures.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_trihex_original_stage.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_trihex --trihex-original-stage
+# Original default, mirror and damage CI wrappers add --six-ticks, --cable-npc-mirror or --stage-damage respectively.
+```
+
+No desktop computer-use claim; foreground availability was uncertain,
+so the wake ran only isolated native scripted qualification. No cross-map
+navigation or original right-side start-to-shelf route claim. Next genuine
+step: acquire a launch approach from another side or qualify interaction
+between independently controlled rigs without changing their player motor.

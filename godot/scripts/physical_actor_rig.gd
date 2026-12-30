@@ -1838,7 +1838,14 @@ func cable_npc_trihex_stage(goal: Vector2, landing: Dictionary) -> Dictionary:
 		var query := PhysicsRayQueryParameters2D.create(origin,Vector2(origin.x,clearance_y),TERRAIN_MASK,_exclusions)
 		query.hit_from_inside=true
 		if not state.intersect_ray(query).is_empty():return {}
-	return {"kind":"airborne_waypoint","phase":"lift","side":side,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
+	# One further forward shoulder sample distinguishes a tight lip from the
+	# normal open lift. Bias the first burst vertically rather than touching
+	# the lip before the second dose without loosening the clear-column test.
+	var shoulder := from+Vector2(18.0*side,0)
+	var shoulder_query := PhysicsRayQueryParameters2D.create(shoulder,Vector2(shoulder.x,clearance_y),TERRAIN_MASK,_exclusions)
+	shoulder_query.hit_from_inside=true
+	var lift_drive := 0.30 if state.intersect_ray(shoulder_query).is_empty() else 0.12
+	return {"kind":"airborne_waypoint","phase":"lift","side":side,"lift_drive":lift_drive,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
 
 func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true) -> Dictionary:
 	# A ray beginning inside rock can miss it. Reject occupied head/torso

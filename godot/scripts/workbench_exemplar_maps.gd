@@ -334,6 +334,9 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 		row.actors[0].y = 436
 		row.view[0] = 306
 		row.view[1] = 347
+	if id == "cableworks" and model == "cw_trihex" and "--trihex-original-stage" in OS.get_cmdline_user_args():
+		row.actors[0].x = 56
+		row.actors[0].y = 216
 	if id == "cableworks" and model == "cw_trihex" and "--trihex-stage-step" in OS.get_cmdline_user_args():
 		row.actors[0].x = 64
 		row.actors[0].y = 216
