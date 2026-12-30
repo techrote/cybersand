@@ -10,6 +10,7 @@ ENGINE = {'Godot_v4.7-stable_win64.exe': 'b2ca888d5115a6cedee564764a2ee494a625f2
 LIBS = ('godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll', 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll', 'godot/tools/gentek_reciprocal.exe')
 STARTS = {'greenglass': 'Greenglass-Annex', 'growladder': 'Grow-Ladder', 'instrumentwells': 'Instrument-Wells'}
 TITLES = {'1 Greenglass Annex': 'greenglass', '2 Grow Ladder': 'growladder', '3 Instrument Wells': 'instrumentwells', '4 Workbench': None}
+GUIDE, NAME, EXTRA = 'docs/operations/salt-choir.md', 'SaltChoir', ()
 CMD = r"""@echo off
 setlocal DisableDelayedExpansion
 for /f "tokens=1 delims==" %%E in ('set CYBERSAND_ 2^>nul') do set "%%E="
@@ -28,7 +29,7 @@ def git(*a, **k): return subprocess.check_output(['git', *a], cwd=ROOT, **k)
 def main():
     dest, engine = Path(sys.argv[1]).resolve(), Path(sys.argv[2]); base = dest/'Evaluator'; player = base/'player'; player.mkdir(parents=True); rev = git('rev-parse', 'HEAD').decode().strip()
     with tempfile.TemporaryFile() as tar:
-        subprocess.run(['git', 'archive', rev, 'godot', 'THIRD_PARTY_NOTICES.md', 'LICENSE_STATUS.md', 'docs/operations/salt-choir.md', 'tools/salt_choir', 'tools/exemplar_maps', 'tools/reaction_atlas/lab_core.py', 'tools/material_finish/finishes.py', 'native/include/cybersand/material.hpp'], cwd=ROOT, env=dict(os.environ, GIT_LFS_SKIP_SMUDGE='1'), stdout=tar, check=True); tar.seek(0)
+        subprocess.run(['git', 'archive', rev, 'godot', 'THIRD_PARTY_NOTICES.md', 'LICENSE_STATUS.md', GUIDE, *EXTRA, 'tools/salt_choir', 'tools/exemplar_maps', 'tools/reaction_atlas/lab_core.py', 'tools/material_finish/finishes.py', 'native/include/cybersand/material.hpp'], cwd=ROOT, env=dict(os.environ, GIT_LFS_SKIP_SMUDGE='1'), stdout=tar, check=True); tar.seek(0)
         subprocess.run(['tar', '-xf', '-'], cwd=player, stdin=tar, check=True)
     for addon in ('cybersand_native', 'godot-rapier2d'):
         for p in (player/'godot/addons'/addon/'bin').rglob('*'):
@@ -43,7 +44,7 @@ def main():
         code = Path(t)/'n.gd'; code.write_text('extends SceneTree\nfunc _initialize():\n\tvar f := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)\n\tf.store_line(Engine.get_license_text())\n\tf.store_line(JSON.stringify(Engine.get_copyright_info(),"  "))\n\tf.store_line(JSON.stringify(Engine.get_license_info(),"  "))\n\tquit()\n', 'utf8')
         subprocess.run([str(exe), '--headless', '--script', str(code), '--', str(base/'Godot notices.txt')], cwd=t, env=env, check=True, timeout=60)
     for title, world in TITLES.items(): (base/f'{title}.cmd').write_bytes(CMD.replace('@REV@', rev).replace('@OPTIONS@', f' --map={world} --desk --lighting' if world else ' --desk --lighting').replace('\n', '\r\n').encode('ascii'))
-    guide = (player/'docs/operations/salt-choir.md').read_text('utf8').split('---', 2)[-1]; (base/'START HERE.md').write_text(guide.lstrip()+f"\nThe three districts are also under **Maps → My starts** as {', '.join(STARTS.values())}: ordinary saves, made and reopened by this build.\nEverything you save goes to `Profile`. Source revision `{rev}`.\n", 'utf8', newline='\n')
+    guide = (player/GUIDE).read_text('utf8').split('---', 2)[-1]; (base/'START HERE.md').write_text(guide.lstrip()+f"\nAlso under **Maps → My starts** as {', '.join(STARTS.values())}: ordinary saves, made and reopened by this build.\nEverything you save goes to `Profile`. Source revision `{rev}`.\n", 'utf8', newline='\n')
     os.environ['SALT_PLAYER'] = str(player); import photo; data = base/'Profile/Data'; data.mkdir(parents=True); said = {}
     for world, name in STARTS.items():
         a = photo.session(dest/f'check-{world}-save', dict(map=world, acts=[dict(live=True), dict(save=name)]), profile=data); b = photo.session(dest/f'check-{world}-reopen', dict(map=world, start=name, acts=[dict(live=True), dict(digest=name), dict(shot='reopened', view=[0, 0, 2048, 1024])]), profile=data); print(a); print(b)
@@ -53,10 +54,10 @@ def main():
     for p in sorted(data.rglob('*'), reverse=True):          # ship the three saves and nothing else a run left behind
         if p.is_file() and not (p.parent == keep and p.name in {f'setup-{n}.json' for n in STARTS.values()}): p.unlink()
         elif p.is_dir() and not any(p.iterdir()): p.rmdir()
-    assert len(list(keep.iterdir())) == 3
+    assert len(list(keep.iterdir())) == len(STARTS)
     files = {p.relative_to(base).as_posix(): sha(p) for p in sorted(base.rglob('*')) if p.is_file()}; (base/'binding.json').write_text(json.dumps(dict(source=rev, renderer='Vulkan Forward+', starts=said, files=files), indent=1)+'\n', 'utf8')
     if '--zip' in sys.argv:
-        path = dest/f'SaltChoir-{rev[:10]}.zip'
-        with zipfile.ZipFile(path, 'x', zipfile.ZIP_DEFLATED, compresslevel=5) as z: [z.write(base/n, 'SaltChoir/'+n) for n in [*files, 'binding.json']]
+        path = dest/f'{NAME}-{rev[:10]}.zip'
+        with zipfile.ZipFile(path, 'x', zipfile.ZIP_DEFLATED, compresslevel=5) as z: [z.write(base/n, NAME+'/'+n) for n in [*files, 'binding.json']]
         (dest/(path.name+'.sha256')).write_text(sha(path)+'  '+path.name+'\n', 'ascii'); print(path, path.stat().st_size)
 if __name__ == '__main__': main()

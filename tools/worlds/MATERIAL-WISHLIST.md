@@ -85,6 +85,8 @@ Last gone through on 26 December 2026. L22, L23, B16, A12 and A13 were added on 
 | A13 | A strip light close to a wall shows the three points it is drawn from as three peaks | Grow Ladder light well | Foliage hung in front of it | A strip that starts as a line. Example: 150 cells of strip against a plain wall |
 | A14 | The Workbench does not show what carries what. A brace or a bed across a gap can quietly hold up half a map | All three Salt Choir districts, second pass | `strain.py` runs the engine's load field offline | An overlay of the load field while painting, with the hardest worked joints marked. Example: the header tank before and after its braces were loosened |
 | A15 | A ladder can only be painted, and a hatch is always a hole | Every hatch in the Salt Choir | Ledges beside the ladder, at most 40 rows apart | A ladder that can be climbed and a trapdoor that can be stood on. Example: one shaft with each |
+| A16 | Breakable holds the whole simulation when too much turns to rubble in one step (`material_interval_readback`), and only Again gets it going | Matterworks, two larger powder pockets | Smaller pockets, spread out | The excess carried over to the next step. Example: one loaded mezzanine brought down by a burst |
+| A17 | A blasted steel plate leaves crumbs that do not conduct, which can plug a grain contact | Matterworks trigger | Contact set to one side of the fall | A note beside Conductive Granules. Example: one gap under a blasted plate |
 
 ## Looked at and struck out
 

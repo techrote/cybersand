@@ -14,8 +14,9 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const DEMOLITION := ["glasshouse","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
-	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells"]
+	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks"]
 const MAPS := [
+	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
 	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange sluice at 266,274 with radius 8. The header runs down four planted trays, the pond rises, and the dark case under it wakes."],
 	["instrumentwells","R&D Department · Instrument Wells","Salt Choir. Blast the orange rod at 1066,440 with radius 5. The shutter drops into its tray and a hard beam crosses the hung prototype."],
