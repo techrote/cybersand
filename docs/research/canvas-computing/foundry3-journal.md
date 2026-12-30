@@ -71,3 +71,32 @@ the edited discs, then runs the default program in Vulkan. The package
 records the revision, map hashes, receipts, screenshot paths and save
 identities. Each UI subprocess has a 2,400 second deadline. No engine,
 GDExtension, actor controller, scheduler or save format changes.
+
+## LF3-J03 · V2.5 checkpoint and interrupted runs · 30 December 2026 UTC
+
+**V2.5** is [1e06f1cb4f](https://github.com/techrote/cybersand/commit/1e06f1cb4f9da06264cadcd831a579d4ec832517).
+The internal key and older title are foundry3 and The Logic Foundry III.
+The V2.5 evaluator ZIP SHA-256 was
+`4de210e6a3d9292951e6056bf2b90b2da46f1d1ad6ed1dff18e0ae357e5e2902`.
+It passed 123 default Vulkan checks on TITAN RTX, plus 53 Alternate and 163
+Countdown headless Workbench checks. The default ended at slot 3 with
+[2,6,0,0]. The alternate native run ended with [2,0,3,0] and the
+countdown with [0,0,0,0]. Each completed through actual press receipts.
+
+The following three scripts were local test additions on that same Play
+plane and runtime. Use the headless command above with each script and
+no trailing user arguments. The script loop bounds are the tick budgets.
+Results are from the retained Windows output, not estimates from the program.
+
+| Script under godot/tests | Observed outcome |
+|---|---|
+| [test_foundry3_refill.gd](../../../godot/tests/test_foundry3_refill.gd) · three workers | At 6500 both trays were empty. The pending Brine stroke held PC0 and RAM [1,0,0,0]. Replacing only the four missing liquid rectangles gave ACK 6626, completion 7930, LOAD at 11942, Oil ACK 12720 and [1,6,0,0] at 13520 with 74 Brine and 53 Oil cells in the trays. |
+| [test_foundry3_step.gd](../../../godot/tests/test_foundry3_step.gd) · two workers | Dry AUTO, two separate STEP edges with 240 dry ticks before the second. WR 3808 and 11608. PC 0 → 1 → 0, RAM [1,6,0,0] at 17800. A single diode at (242,1214) changed the first PC0 row from 228 to 229, left PC1 at 80 and showed 229 again on return. |
+| [test_foundry3_product.gd](../../../godot/tests/test_foundry3_product.gd) · two workers | Seventeen socket edits. LOAD 2 into R2, ADD 3 to R3, SUB 1 from R2 and repeat at slot 1 until zero. WR 1608, 7350, 13130, 18870, 24610. Five returns from Oil, Brine, Oil, Oil, Brine. PC3 and [0,0,0,6] at 31000. The 2 × 3 result comes from two additions using the existing four slots. |
+
+Cutting the Brine ACK at (1720,1384) held PC0 at tick 8000. Clearing
+AUTO at 2700 instead left PC1, with the same R0 value of 1. HOME then
+cleared PC alone and CLR cleared RAM. With STEP initially dry no WR
+occurred through 4000. Opening SET0 at (1000,257) changed the third stroke
+to Brine, leaving PC1 and [0,6,0,0] at 18600. All three added tests and
+both grouped native test runs ended with zero errors.
