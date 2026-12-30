@@ -1,5 +1,9 @@
 # CyberSand repository guide for coding agents
 
+## Contributor setup
+
+For a source checkout, follow [local build and validation](docs/operations/local-build-and-validation.md) and [repository workflow](docs/operations/github-development-and-release.md). The Windows source entry point is `launch-desktop.cmd`; use matching Godot, native and Rapier inputs, not Git LFS pointers. Linux and Web have separate setup and qualification boundaries. See the [documentation index](docs/README.md) and [architecture overview](docs/architecture/overview.md) for current engineering references. The landing-page note concerns the historical August migration and is not an active build or validation contract.
+
 ## Permanent product contract — one editable pixel world
 
 PixelBoats, PixelTanks, PixelFlyers and ObjectShard are **feature categories
