@@ -1,0 +1,1586 @@
+{
+  "version": 1,
+  "as_of": "2026-12-29",
+  "base": "99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b",
+  "map_and_fixtures": "ed480b1d4111401b095c4b7251473d90d11eaa6f",
+  "runtime": {
+    "platform": "Windows x64",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "native_sha256": "2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447",
+    "liquids": "Wave Flow, bridge default policy"
+  },
+  "resolution": "Source and fixture paths are relative to the repository root. Native paths use base. Generator paths use map_and_fixtures. Guide and journal names are relative to this index. Locate the LF section identifier or the exact ID table row. A witness covers the recorded use only. Review the source for other branches of the rule.",
+  "records": [
+    {
+      "id": "LF-S00",
+      "keywords": [
+        "live",
+        "state_a",
+        "state_b",
+        "Moore",
+        "refractory",
+        "ticks"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material_expansion.hpp#L14",
+        "native/src/world_rule_prelude.inc#L26"
+      ],
+      "guide": "materials.md LF-S00",
+      "text": "Check the receiving family and its update lane before wiring a bright source.",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-294",
+      "keywords": [
+        "294",
+        "DiodePlate",
+        "Diode Plate",
+        "east wire"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L316",
+        "native/src/world_compound_kernels.inc#L128",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 294",
+      "text": "Copies W. Ignores N and east An empty cell in a chain stops it. Use this for horizontal isolation",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-ID-295",
+      "keywords": [
+        "295",
+        "ForkRelay",
+        "Fork Relay",
+        "AND NOT",
+        "invert"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L317",
+        "native/src/world_compound_kernels.inc#L129",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 295",
+      "text": "W AND NOT N W must be powered to invert N. Low W always wins",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-ID-296",
+      "keywords": [
+        "296",
+        "CoincidenceGate",
+        "Coincidence Gate",
+        "AND",
+        "simultaneous",
+        "not Pair"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L318",
+        "native/src/world_compound_kernels.inc#L130",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 296",
+      "text": "W AND N Both must be live together. Separated arrivals cannot be accumulated",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-ID-297",
+      "keywords": [
+        "297",
+        "OddGate",
+        "Odd Gate",
+        "XOR",
+        "vertical wire"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L319",
+        "native/src/world_compound_kernels.inc#L131",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 297",
+      "text": "W XOR N Two highs cancel. Use with W blank for a down wire. An incidental west branch changes its meaning",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-ID-298",
+      "keywords": [
+        "298",
+        "SealRelay",
+        "Seal Relay",
+        "SR latch",
+        "reset priority"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L320",
+        "native/src/world_compound_kernels.inc#L132",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 298",
+      "text": "(W OR prior high) AND NOT N W can disappear. N clears even against W. Drop W before releasing N to stay clear. Witnessed retained for 360 ticks in the pocket",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-299",
+      "keywords": [
+        "299",
+        "TickRelay",
+        "Tick Relay",
+        "clock",
+        "enable"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L321",
+        "native/src/world_compound_kernels.inc#L133",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S01 299",
+      "text": "Low W clears. Held W starts at 255, ticks through 254,253,252, then 24 down to 0 Only the four high states drive a neighbour. In the test, edges 2,60,118,176,234, width 8 ticks, same cadence on re-enable. The main counter uses slower 222",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-286",
+      "keywords": [
+        "286",
+        "OilFloat",
+        "Oil Float"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L308",
+        "native/src/world_compound_kernels.inc#L118",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 286",
+      "text": "Adjacent Oil 16. Water does not qualify. See the program assay at (852,811)",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-ID-287",
+      "keywords": [
+        "287",
+        "BrineProbe",
+        "Brine Probe"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L309",
+        "native/src/world_compound_kernels.inc#L119",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 287",
+      "text": "Adjacent Brine 24. Fresh Water is the Stockworks control",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-288",
+      "keywords": [
+        "288",
+        "FrostStat",
+        "Frost Stat"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L310",
+        "native/src/world_compound_kernels.inc#L120",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 288",
+      "text": "Ice or Packed Snow. A cold cell of another material alone cannot trigger it",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-289",
+      "keywords": [
+        "289",
+        "SteamBell",
+        "Steam Bell"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L311",
+        "native/src/world_compound_kernels.inc#L121",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 289",
+      "text": "Steam immediately S. Leave a bare pocket below the bell before any fins",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-290",
+      "keywords": [
+        "290",
+        "GlassCounter",
+        "Glass Counter",
+        "presence",
+        "not accumulator"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L312",
+        "native/src/world_compound_kernels.inc#L122",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 290",
+      "text": "Cullet 213 immediately N. Side contact or a glass wall gives no count",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-291",
+      "keywords": [
+        "291",
+        "OrePickup",
+        "Ore Pickup",
+        "filings"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L313",
+        "native/src/world_compound_kernels.inc#L123",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 291",
+      "text": "Alloy Filings 235 immediately N. Sand on the same pan does not qualify",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-292",
+      "keywords": [
+        "292",
+        "RootTap",
+        "Root Tap"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L314",
+        "native/src/world_compound_kernels.inc#L124",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 292",
+      "text": "Dock Moss 246 W with b ≥ 128. Water beside the probe alone fails",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-293",
+      "keywords": [
+        "293",
+        "FlueStat",
+        "Flue Stat"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L315",
+        "native/src/world_compound_kernels.inc#L125",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S02 293",
+      "text": "Nearby Smoke and workshop heat. Smoke alone fails. Heat includes hot stock, Hearthstone with a ≥ 60, or a burning combustible",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-146",
+      "keywords": [
+        "146",
+        "Synaptech",
+        "Synaptech"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L164",
+        "native/src/material_renaissance_exotic.inc#L308",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 146",
+      "text": "Positive a. Starts at 4, then b=12 recovery. Can excite diagonally and circulate. Inhibition suppresses the active cell. Keep isolated from parallel paths",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-147",
+      "keywords": [
+        "147",
+        "PulseCell",
+        "Pulse Cell"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L165",
+        "native/src/material_renaissance_exotic.inc#L328",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 147",
+      "text": "b ≥ 23. Begins each event at b=24, decrements cooldown, uses one of 24 charges even with no receiver. At zero, consumes Nano Feed into Nano Waste to recharge",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-148",
+      "keywords": [
+        "148",
+        "InhibitorCell",
+        "Inhibitor Cell"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L166",
+        "native/src/world_compound_kernels.inc#L30",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 148",
+      "text": "Passive neighbour with no positive output. Each family decides what to suppress or erase. It cannot be a drop-in NOT gate",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-165",
+      "keywords": [
+        "165",
+        "MemoryMesh",
+        "Memory Mesh",
+        "event history",
+        "sticky"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L184",
+        "native/src/material_renaissance002_living.inc#L26",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 165",
+      "text": "a=4..1 drives a pulse. Sticky b bit 128 prevents replay and keeps adjacent lamps lit. Inhibitor erases locally. Useful for event history, unsuitable for repeated data storage",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-222",
+      "keywords": [
+        "222",
+        "DelayCell",
+        "Delay Cell"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L244",
+        "native/src/world_expansion_kernels.inc#L1083",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 222",
+      "text": "Signal starts at a=18. Only 4..1 is live. Then b=40 recovery. Held input repeats. Witnessed first edge 31, interval 118 and width 8 ticks",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-223",
+      "keywords": [
+        "223",
+        "PairCell",
+        "Pair Cell",
+        "separated arrivals",
+        "coincidence window"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L245",
+        "native/src/world_expansion_kernels.inc#L1096",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 223",
+      "text": "Reads west and east triplets, remembers sides in two b nibbles, can share arrival history with peers. Fires 4..1 then counts 60 down through 5. Accepted a 30-tick gap and rejected 170 in the pocket",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-224",
+      "keywords": [
+        "224",
+        "MoistCell",
+        "Moist Cell",
+        "arrival",
+        "one shot"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L246",
+        "native/src/world_expansion_kernels.inc#L1133",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 224",
+      "text": "Any adjacent liquid, including Oil. One 4-step event per armed contact. Needs absence for 24 slow updates",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-225",
+      "keywords": [
+        "225",
+        "ThermoCell",
+        "Thermo Cell"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L247",
+        "native/src/world_expansion_kernels.inc#L1134",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 225",
+      "text": "Same rearm for heat, burning stock or a charged Hearthstone",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-226",
+      "keywords": [
+        "226",
+        "LoadCell",
+        "Load Cell"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L248",
+        "native/src/world_expansion_kernels.inc#L1135",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 226",
+      "text": "Powder in the upper triplet or a body mask vertically within 24 cells. Glass directly below extends downward body sensing to 160. Same rearm",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-237",
+      "keywords": [
+        "237",
+        "LatchRelay",
+        "Latch Relay",
+        "wet trip",
+        "not Seal"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L259",
+        "native/src/world_expansion_kernels.inc#L1067",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 237",
+      "text": "Dry pulse in left triplet arms b=1. Later Water or Brine gives one pulse and leaves b=2. Dry it and rearm. This is a wet trip, distinct from Seal",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-249",
+      "keywords": [
+        "249",
+        "LanternCap",
+        "Lantern Cap"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L271",
+        "native/src/world_expansion_kernels.inc#L1027",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 249",
+      "text": "Pulse for active Dock Moss or Trellis Bud immediately below. Lose contact to rearm",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-250",
+      "keywords": [
+        "250",
+        "SparkFuse",
+        "Spark Fuse"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L272",
+        "native/src/world_expansion_kernels.inc#L1029",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 250",
+      "text": "Left triplet signal gives one pulse. Spent b persists. Removing the input alone cannot rearm",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-251",
+      "keywords": [
+        "251",
+        "FloatSwitch",
+        "Float Switch"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L273",
+        "native/src/world_expansion_kernels.inc#L1053",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 251",
+      "text": "Adjacent Water or Brine keeps a=4 and b=255 until contact ends. It uses a pulse-range code as a maintained level",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-252",
+      "keywords": [
+        "252",
+        "SmokeEye",
+        "Smoke Eye"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L274",
+        "native/src/world_expansion_kernels.inc#L1028",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03 252",
+      "text": "Smoke in the upper triplet gives one pulse. Lose it to clear the spent mark",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-227",
+      "keywords": [
+        "227",
+        "GlowPlug",
+        "Glow Plug"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L249",
+        "native/src/world_expansion_kernels.inc#L1171",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 227",
+      "text": "Live neighbour uses one of 12 ignitions, cooldown b=30. At zero accepts unlit Oil or Coal. Keep away from unintended fuel",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-228",
+      "keywords": [
+        "228",
+        "ShutterCell",
+        "Shutter Cell and Slat",
+        "retrigger"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L250",
+        "native/src/world_expansion_kernels.inc#L1197",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 228–229",
+      "text": "Closed head begins b=1. Signal or a newly toggled neighbouring head of opposite state toggles it and loads a=30. A held level can cycle. A bare head regrows up to 48 slats through empty cells below. Each prepainted slat starts b=48, allowing longer initial stacks. Unsupported slats retract. Blocked cells can prevent closure",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-229",
+      "keywords": [
+        "229",
+        "ShutterSlat",
+        "Shutter Cell and Slat"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L251",
+        "native/src/world_expansion_kernels.inc#L1214",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 228–229",
+      "text": "Closed head begins b=1. Signal or a newly toggled neighbouring head of opposite state toggles it and loads a=30. A held level can cycle. A bare head regrows up to 48 slats through empty cells below. Each prepainted slat starts b=48, allowing longer initial stacks. Unsupported slats retract. Blocked cells can prevent closure",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-230",
+      "keywords": [
+        "230",
+        "AugerHead",
+        "Auger Head"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L252",
+        "native/src/world_expansion_kernels.inc#L1226",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 230",
+      "text": "Signal or active neighbouring head starts finite descent. 24 dig charges, Nano Waste on cuts 1, 5, 9, 13, 17 and 21 from full charge. Impassable stock or expenditure leaves Metal",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-231",
+      "keywords": [
+        "231",
+        "SignalLamp",
+        "Signal Lamp",
+        "bleed",
+        "afterglow"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L253",
+        "native/src/world_expansion_kernels.inc#L1242",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 231",
+      "text": "Signal or recorded Mesh drives toward 100. Moore neighbours can propagate light with one-unit loss. Unsupported brightness decays one per lifecycle step, with holds near brighter peers. A diode cannot read the lamp. Liquid links can sample a ≥ 48",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-232",
+      "keywords": [
+        "232",
+        "ChargeBank",
+        "Charge Bank"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L254",
+        "native/src/world_expansion_kernels.inc#L1266",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 232",
+      "text": "Starts 192. Non-Spark, non-Metal commands or fresh neighbouring discharge can charge adjacent uncharged Metal. Sending costs 48, cooldown 60. Recharge consumes Spark or sufficiently charged Metal at a loss",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-253",
+      "keywords": [
+        "253",
+        "TripBolt",
+        "Trip Bolt"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L275",
+        "native/src/world_expansion_kernels.inc#L1058",
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S04 253",
+      "text": "Signal arms a 12-step release. Inhibitor can cancel before conversion. Produces one tagged filing, replacement required",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-300",
+      "keywords": [
+        "300",
+        "DropGlass",
+        "Drop Glass"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L322",
+        "native/src/world_compound_kernels.inc#L126"
+      ],
+      "guide": "materials.md LF-S04 300",
+      "text": "One signal converts this cell into one Cullet grain. Restore stock before replay",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-301",
+      "keywords": [
+        "301",
+        "FloodPatch",
+        "Flood Patch"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L323",
+        "native/src/world_compound_kernels.inc#L127"
+      ],
+      "guide": "materials.md LF-S04 301",
+      "text": "Water contact plus a signal hardens permanently to Glazed Lining. Brine alone is insufficient",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-317",
+      "keywords": [
+        "317",
+        "CableCore",
+        "Cable Core"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L339",
+        "native/src/world_expansion_kernels.inc#L214"
+      ],
+      "guide": "materials.md LF-S04 317",
+      "text": "Spark or charged Metal charges it. Other cores propagate with loss 8. A gate alone cannot power it. Wet energized cores become filings",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-323",
+      "keywords": [
+        "323",
+        "CondenserFin",
+        "Condenser Fin"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L346",
+        "native/src/world_expansion_kernels.inc#L109"
+      ],
+      "guide": "materials.md LF-S04 323",
+      "text": "Nearby Steam without workshop heat returns its carried Water, or Empty with no carried water. Thermal response is not a logic output",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-325",
+      "keywords": [
+        "325",
+        "PoweredLouvre",
+        "Powered Louvre"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L348",
+        "native/src/world_expansion_kernels.inc#L123"
+      ],
+      "guide": "materials.md LF-S04 325",
+      "text": "Signal drives opening toward 255 in increments up to 24. Adjacent louvres pass drive at loss 2. Closes by up to 8 per service step. Changes light occlusion, not matter passage",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-327",
+      "keywords": [
+        "327",
+        "SentryPlate",
+        "Sentry Plate / tripped"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L350",
+        "native/src/world_expansion_kernels.inc#L149"
+      ],
+      "guide": "materials.md LF-S04 327–328",
+      "text": "Hot material, Acid or a nearby tripped plate can convert it permanently. The tripped state drives while a is nonzero",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-328",
+      "keywords": [
+        "328",
+        "SentryTripped",
+        "Sentry Plate / tripped"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L351",
+        "native/src/world_expansion_kernels.inc#L149"
+      ],
+      "guide": "materials.md LF-S04 327–328",
+      "text": "Hot material, Acid or a nearby tripped plate can convert it permanently. The tripped state drives while a is nonzero",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-270",
+      "keywords": [
+        "270",
+        "SmokeBaffle",
+        "Smoke Baffle"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L292",
+        "native/src/world_compound_kernels.inc#L65"
+      ],
+      "guide": "materials.md LF-S05 270",
+      "text": "Smoke below to Smoke above. Side contact is insufficient",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-271",
+      "keywords": [
+        "271",
+        "SteamTrap",
+        "Steam Trap"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L293",
+        "native/src/world_compound_kernels.inc#L66"
+      ],
+      "guide": "materials.md LF-S05 271",
+      "text": "Converts Steam below in place to its carried Water, or Empty at zero. No free north port required",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-272",
+      "keywords": [
+        "272",
+        "SaltScreen",
+        "Salt Screen"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L294",
+        "native/src/world_compound_kernels.inc#L71"
+      ],
+      "guide": "materials.md LF-S05 272",
+      "text": "Salt above to Salt below. Holds Sand",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-273",
+      "keywords": [
+        "273",
+        "CulletChute",
+        "Cullet Chute"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L295",
+        "native/src/world_compound_kernels.inc#L72"
+      ],
+      "guide": "materials.md LF-S05 273",
+      "text": "Cullet above to Cullet below. Holds intact Glass",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-274",
+      "keywords": [
+        "274",
+        "FilingsGrate",
+        "Filings Grate"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L296",
+        "native/src/world_compound_kernels.inc#L73"
+      ],
+      "guide": "materials.md LF-S05 274",
+      "text": "Alloy Filings above to Alloy Filings below. Holds Sand",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-ID-275",
+      "keywords": [
+        "275",
+        "OilWick",
+        "Oil Wick"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L297",
+        "native/src/world_compound_kernels.inc#L74"
+      ],
+      "guide": "materials.md LF-S05 275",
+      "text": "Oil below to Oil above. Requires a free cell above",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-276",
+      "keywords": [
+        "276",
+        "EmberScreen",
+        "Ember Screen"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L298",
+        "native/src/world_compound_kernels.inc#L75"
+      ],
+      "guide": "materials.md LF-S05 276",
+      "text": "Fire below to fresh Smoke above. A blocked north port stops it",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-ID-277",
+      "keywords": [
+        "277",
+        "SootBed",
+        "Soot Bed"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "native/include/cybersand/material.hpp#L299",
+        "native/src/world_compound_kernels.inc#L76"
+      ],
+      "guide": "materials.md LF-S05 277",
+      "text": "Consumes Smoke below. Increments a by 64 on each of the first three, converts to Coal on the fourth from a fresh bed",
+      "evidence": [
+        "materials.md"
+      ]
+    },
+    {
+      "id": "LF-C01",
+      "keywords": [
+        "switch",
+        "B0",
+        "brush",
+        "Undo"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L40"
+      ],
+      "guide": "circuits.md LF-C01",
+      "text": "Wet a sealed radius-two disc while paused. Tap the middle of its probe row.",
+      "evidence": [
+        "godot/tests/test_foundry_controls.gd",
+        "art-journal.md"
+      ]
+    },
+    {
+      "id": "LF-C02",
+      "keywords": [
+        "crossing",
+        "isolation",
+        "fan out",
+        "parity"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L25"
+      ],
+      "guide": "circuits.md LF-C02",
+      "text": "Three XORs preserve the settled pair of inputs. They can flash while settling.",
+      "evidence": [
+        "godot/tests/foundry_display.gd",
+        "art-journal.md"
+      ]
+    },
+    {
+      "id": "LF-C03",
+      "keywords": [
+        "half adder",
+        "full adder",
+        "SUB",
+        "ripple",
+        "unsigned comparison"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L59"
+      ],
+      "guide": "circuits.md LF-C03",
+      "text": "Eight stages propagate carry unless BIT inhibits it. Carry out in SUB means no borrow.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-C04",
+      "keywords": [
+        "binary indicators",
+        "seven segment"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L59"
+      ],
+      "guide": "circuits.md LF-C04",
+      "text": "Drive the outside zero segments with the complement of Q. Isolate the two right bars.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-C05",
+      "keywords": [
+        "commissioning",
+        "dispatch",
+        "oil",
+        "dose",
+        "cut"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/logic_foundry.py#L14",
+        "tools/worlds/logic_foundry.py#L67"
+      ],
+      "guide": "circuits.md LF-C05",
+      "text": "Delayed permissions protect initial releases. Q0 and Q1 still require live keys.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-C06",
+      "keywords": [
+        "fault isolation",
+        "missing diode",
+        "repair"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/logic_foundry.py#L14"
+      ],
+      "guide": "circuits.md LF-C06",
+      "text": "Open (405,414) to deny glass without disabling the salt line or arithmetic.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-M01",
+      "keywords": [
+        "Moist",
+        "STEP",
+        "dry rearm"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L57"
+      ],
+      "guide": "memory.md LF-M01",
+      "text": "Use a new liquid contact after a dry recovery interval.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-M02",
+      "keywords": [
+        "register",
+        "two banks",
+        "address",
+        "WR",
+        "CLR"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L25"
+      ],
+      "guide": "memory.md LF-M02",
+      "text": "Clear then set each row. A second write alone accumulates set bits.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md",
+        "godot/tests/test_foundry_banks.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-M03",
+      "keywords": [
+        "qualification",
+        "glitch",
+        "pulse shaping"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L15"
+      ],
+      "guide": "memory.md LF-M03",
+      "text": "Coincide the delayed tap with the live command.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-M04",
+      "keywords": [
+        "AUTO",
+        "clock",
+        "ZERO",
+        "count"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L64"
+      ],
+      "guide": "memory.md LF-M04",
+      "text": "A short STEP and long ZERO share the counter wire. AUTO with Q0 high starts the Delay clock. The gate at (225,705) checks permission again at pulse delivery.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md",
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-M05",
+      "keywords": [
+        "thermometer",
+        "saturating",
+        "binary",
+        "parity"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L64"
+      ],
+      "guide": "memory.md LF-M05",
+      "text": "Clock eight one-way Seal stages and encode their parity on four rails.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-M06",
+      "keywords": [
+        "serial",
+        "shift register",
+        "command tape"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L131"
+      ],
+      "guide": "memory.md LF-M06",
+      "text": "Four groups of eight delays move two distinct hand commands through a pulse tape.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-M07",
+      "keywords": [
+        "PGM",
+        "toggle",
+        "sequencer",
+        "oil"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L199",
+        "tools/worlds/logic_foundry.py#L67"
+      ],
+      "guide": "memory.md LF-M07",
+      "text": "Patches at two and five open the Oil window for counts two through four.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md",
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-D01",
+      "keywords": [
+        "one hot",
+        "decoder",
+        "C8",
+        "borrow"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_display.py#L21",
+        "tools/worlds/foundry_display.py#L55"
+      ],
+      "guide": "display.md LF-D01",
+      "text": "Four mode lines select one glyph. Mask carry in both bitwise modes.",
+      "evidence": [
+        "godot/tests/foundry_display.gd",
+        "art-journal.md"
+      ]
+    },
+    {
+      "id": "LF-D02",
+      "keywords": [
+        "ROM",
+        "matrix",
+        "pixel",
+        "patch"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_display.py#L75"
+      ],
+      "guide": "display.md LF-D02",
+      "text": "One hundred single-cell links select the 25 pixels separately for four operations.",
+      "evidence": [
+        "godot/tests/foundry_display.gd",
+        "art-journal.md"
+      ]
+    },
+    {
+      "id": "LF-D03",
+      "keywords": [
+        "lamp",
+        "brightness",
+        "48",
+        "bleed"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "native/src/world_expansion_kernels.inc#L1242"
+      ],
+      "guide": "display.md LF-D03",
+      "text": "Read the driver independently of its display. Separate diagonals.",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-D04",
+      "keywords": [
+        "Vulkan",
+        "lighting",
+        "strata",
+        "parallax"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_art.py#L199"
+      ],
+      "guide": "display.md LF-D04",
+      "text": "The rear planes carry aligned legends and scenery. Nine placed lights illuminate the facility.",
+      "evidence": [
+        "godot/tests/test_workbench_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-P01",
+      "keywords": [
+        "dispatch",
+        "glass",
+        "salt",
+        "steam",
+        "Q7"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/logic_foundry.py#L14",
+        "tools/worlds/logic_foundry.py#L44"
+      ],
+      "guide": "plant.md LF-P01",
+      "text": "Q0 and Q1 release stock. Q7 qualifies the stored steam command.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-P02",
+      "keywords": [
+        "sort",
+        "glass",
+        "bolts",
+        "metal",
+        "filings"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_plant.py#L22"
+      ],
+      "guide": "plant.md LF-P02",
+      "text": "Both sensor faces must see stock for the bolt rail.",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-P03",
+      "keywords": [
+        "boiler",
+        "reflux",
+        "dew",
+        "slats"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_plant.py#L66"
+      ],
+      "guide": "plant.md LF-P03",
+      "text": "Filings admit coolant. Steam works the second shutter and the cool fins recover carried Water.",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-P04",
+      "keywords": [
+        "leach",
+        "wet joint",
+        "glaze"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_plant.py#L90"
+      ],
+      "guide": "plant.md LF-P04",
+      "text": "Brine sets the bus. The Flood Patches also require fresh Water.",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md"
+      ]
+    },
+    {
+      "id": "LF-P05",
+      "keywords": [
+        "moss",
+        "recirculation",
+        "one-shot",
+        "valve",
+        "pump",
+        "nozzle"
+      ],
+      "status": "witnessed",
+      "sources": [
+        "tools/worlds/foundry_plant.py#L113",
+        "godot/scripts/workbench_liquid_equipment.gd#L405"
+      ],
+      "guide": "plant.md LF-P05",
+      "text": "Brine, wet roots and qualified vapour earn three independent links. Supply starts at zero.",
+      "evidence": [
+        "godot/tests/foundry_plant.gd",
+        "plant-journal.md",
+        "godot/tests/test_workbench_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-P06",
+      "keywords": [
+        "finite",
+        "U23",
+        "processor",
+        "deployable",
+        "torque",
+        "motor"
+      ],
+      "status": "source-confirmed",
+      "sources": [
+        "godot/scripts/usable_catalog.gd#L36",
+        "godot/scripts/mechanical_finite_actuator.gd#L135"
+      ],
+      "guide": "plant.md LF-P06",
+      "text": "Actor equipment and mechanical drive commands have separate owners. Neither is a persistent paint socket.",
+      "evidence": [
+        "plant.md"
+      ]
+    },
+    {
+      "id": "LF-X01",
+      "keywords": [
+        "lamp",
+        "drive diode",
+        "history"
+      ],
+      "status": "disproven",
+      "sources": [
+        "native/include/cybersand/material_expansion.hpp#L14"
+      ],
+      "guide": "materials.md LF-S03",
+      "text": "A lit historical lamp supplies a sustained gate input. The Mesh diode went dark despite the lit lens.",
+      "evidence": [
+        "godot/tests/test_foundry_cells.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-X02",
+      "keywords": [
+        "live brush",
+        "Brine",
+        "play"
+      ],
+      "status": "disproven",
+      "sources": [
+        "godot/tests/test_foundry_controls.gd#L63"
+      ],
+      "guide": "circuits.md LF-C01",
+      "text": "A running Brine brush fills the socket. It was refused. Pause first.",
+      "evidence": [
+        "godot/tests/test_foundry_controls.gd",
+        "art-journal.md"
+      ]
+    },
+    {
+      "id": "LF-X03",
+      "keywords": [
+        "corner pickup",
+        "dead clock"
+      ],
+      "status": "disproven",
+      "sources": [
+        "tools/worlds/foundry_logic.py#L40"
+      ],
+      "guide": "memory.md LF-M01",
+      "text": "The outer probe reads the disc. Its nearest Brine is too far away. Pick up in the middle.",
+      "evidence": [
+        "godot/tests/foundry_memory.gd",
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-X04",
+      "keywords": [
+        "parallel patch",
+        "blank program",
+        "oil"
+      ],
+      "status": "disproven",
+      "sources": [
+        "tools/worlds/logic_foundry.py#L67"
+      ],
+      "guide": "memory.md LF-M07",
+      "text": "The count alone opens the Oil shutter. With both diodes replaced by XOR the count reached eight and the tray stayed dry.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    },
+    {
+      "id": "LF-X05",
+      "keywords": [
+        "feedback",
+        "general CPU",
+        "write-back"
+      ],
+      "status": "proposed",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L25",
+        "tools/worlds/foundry_logic.py#L59"
+      ],
+      "guide": "memory.md LF-M02",
+      "text": "A return path to a west input would need separate directional and timing evidence. There is no such write-back in this start.",
+      "evidence": [
+        "memory-journal.md"
+      ]
+    },
+    {
+      "id": "LF-X06",
+      "keywords": [
+        "cold start",
+        "B0",
+        "phantom count",
+        "settling",
+        "AUTO"
+      ],
+      "status": "disproven",
+      "sources": [
+        "tools/worlds/foundry_memory.py#L86",
+        "godot/tests/test_foundry.gd#L120"
+      ],
+      "guide": "memory.md LF-M04",
+      "text": "A settled even result guarantees no earlier clock event. At 53f3f55aca, 93 + 79 read 172 but counted once. The second permission test in ed480b1d41 rejects that false start.",
+      "evidence": [
+        "godot/tests/test_foundry.gd",
+        "WIP-JOURNAL.md"
+      ]
+    }
+  ]
+}

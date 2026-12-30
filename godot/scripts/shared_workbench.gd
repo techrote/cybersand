@@ -58,6 +58,8 @@ var _pending_retain_generated := false
 var _pending_water_comparison := ""
 var _pending_material_demo := ""
 var _pending_staged_liquid_selection: Dictionary = {}
+const FoundryMeters = preload("res://scripts/workbench_foundry_meters.gd")
+var _foundry_meters: Control
 var _material_baseline: Dictionary = {}
 var _pending_material_baseline: Dictionary = {}
 var _flatten_request: Dictionary = {}
@@ -2058,12 +2060,16 @@ func installed(candidate: Dictionary) -> void:
 		water_spray._update_wave_controls()
 		water_spray._sync_studio_solver()
 	_liquids._refresh_choices()
+	var foundry: bool = _material_baseline.get("sha256","")==FoundryMeters.BASELINE
+	if foundry and authored_load and not retained_cells:
+		# The V2.5 copies stored Sand, even though the map opened with Oil.
+		if selected_material==2 and int(candidate.brush)==2: selected_material=16
 	var had_view := not _saved_view.is_empty()
 	if had_view:
 		host.camera_origin = _saved_view.origin
 		host.current_view_size = _saved_view.size
 		_saved_view.clear()
-	elif generator_install=="architecture":
+	elif generator_install=="architecture" or (foundry and not retained_cells):
 		_select_camera_mode(2)
 		_set_view(Vector2.ZERO,Setup.extent_of(applied))
 	else:
@@ -2191,6 +2197,15 @@ func installed(candidate: Dictionary) -> void:
 	_start_in_patterns = false
 
 	route.installed()
+	if not foundry and is_instance_valid(_foundry_meters):
+		_foundry_meters.detach()
+		_foundry_meters=null
+	if foundry and not retained_cells and not had_view:
+		if not is_instance_valid(_foundry_meters):
+			_foundry_meters=FoundryMeters.new()
+			_foundry_meters.attach(self)
+		elif authored_load and not workspace_layout.canvas_only:
+			workspace_layout.toggle_canvas()
 	if candidate.has(PaintContext.KEY) and not retained_cells:
 		PaintContext.restore(self,candidate[PaintContext.KEY])
 	# Queue after the initial workspace choice. Later map loads stay in play.

@@ -10,6 +10,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+[The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) is a separate Windows Workbench candidate with four editable instructions, four four-bit RAM words and two regulated presses. The [native trial](../research/canvas-computing/foundry3-journal.md) follows the default program through addresses 0 → 1 → 0 → 3 and records final words 2, 6, 0, 0.
+
+[The Logic Foundry II](../research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.
+
+[The Logic Foundry](../research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
+
 ## Cableworks · Windows candidate
 
 [Issue 1086](../operations/cableworks.md) extends the admitted #1084 Workbench
