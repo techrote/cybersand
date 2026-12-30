@@ -1738,6 +1738,25 @@ func advance(delta: float) -> void:
 				var movement: Dictionary = view.get("player_movement",{})
 				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:
 					view["stage_opportunity"] = _rigs[index].cable_npc_trihex_stage(cable_goal.goal,view.landing)
+			if str(_definitions[index].model) == "cw_hauler":
+				var stage: Dictionary=view.air_stage
+				if stage.get("kind","")=="hauler_side_drop" and stage.get("phase","") in ["drop","approach"]:
+					var landing: Dictionary=view.landing
+					var support_valid: bool=not landing.is_empty() and not landing.has("alternate") and absf(float(landing.floor_y)-float(stage.floor_y))<=1.0
+					if support_valid and stage.phase=="drop" and Vector2(view.position).y>=Vector2(stage.waypoint).y:
+						stage=stage.duplicate()
+						stage.phase="approach"
+						view.air_stage=stage
+					if support_valid and stage.phase=="approach" and Vector2(view.position).y>=Vector2(cable_goal.goal).y-4.0:
+						stage=stage.duplicate()
+						stage.phase="spent"
+						stage.outcome="cleared"
+						view.air_stage=stage
+					elif stage.phase=="drop": view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_drop_clear(stage)
+					else: view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_approach_clear(cable_goal.goal)
+				elif stage.is_empty() and CableNpc.hauler_side_drop_needed(view,cable_goal.goal):
+					view["stage_opportunity"]=_rigs[index].cable_npc_hauler_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
+					if view.stage_opportunity.is_empty(): view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column"}
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
 			var air_stage: Dictionary = result.get("air_stage",view.air_stage)

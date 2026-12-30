@@ -1847,6 +1847,67 @@ func cable_npc_trihex_stage(goal: Vector2, landing: Dictionary) -> Dictionary:
 	var lift_drive := 0.30 if state.intersect_ray(shoulder_query).is_empty() else 0.12
 	return {"kind":"airborne_waypoint","phase":"lift","side":side,"lift_drive":lift_drive,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
 
+# A short outward descent bypasses a hanger whose direct lower-goal ray
+# remains blocked. These are copied local terrain observations, not a route
+# or an extra motor. Only the policy may select and hold the temporary lane.
+func cable_npc_hauler_drop(goal: Vector2, landing: Dictionary, anchor: Vector2) -> Dictionary:
+	if rig_id != &"cw_hauler" or landing.is_empty() or landing.has("alternate"): return {}
+	var from := centre()
+	var floor_y := float(landing.get("floor_y",INF))
+	if floor_y-from.y <= 82.0 or floor_y-from.y > 120.0 or goal.y-from.y <= 20.0 or absf(goal.x-from.x)>24.0: return {}
+	var side := signf(from.x-anchor.x) if anchor.is_finite() else signf(from.x-goal.x)
+	if side == 0.0: side=1.0
+	# Four nearby columns on each side; each tests the actual vertical
+	# center and shoulders and the horizontal entrance. At most 32 rays,
+	# only on a stalled short catch, not a per-frame ray budget increase.
+	for direction: float in [side,-side]:
+		for offset: float in [8.0,12.0,16.0,20.0]:
+			var waypoint := Vector2(from.x+direction*offset,from.y+40.0)
+			if _cable_npc_drop_column_clear(waypoint):
+				return {"kind":"hauler_side_drop","phase":"drop","waypoint":waypoint,"floor_y":floor_y}
+	return {}
+
+
+func cable_npc_hauler_drop_clear(stage: Dictionary) -> bool:
+	if rig_id != &"cw_hauler" or stage.get("kind","") != "hauler_side_drop": return false
+	var waypoint: Vector2=stage.get("waypoint",Vector2.INF)
+	return _cable_npc_drop_column_clear(waypoint)
+
+
+func cable_npc_hauler_approach_clear(goal: Vector2) -> bool:
+	if rig_id != &"cw_hauler" or not goal.is_finite(): return false
+	var from:=centre()
+	var delta:=goal-from
+	if delta.y<0.0 or delta.y>100.0 or absf(delta.x)>36.0: return false
+	var state:=get_world_2d().direct_space_state
+	var clear:=0
+	var centre_clear:=false
+	for dx:float in [0.0,-5.0,5.0]:
+		var offset:=Vector2(dx,0)
+		var query:=PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if state.intersect_ray(query).is_empty():
+			clear+=1
+			if dx==0.0: centre_clear=true
+	return centre_clear and clear>=2
+
+func _cable_npc_drop_column_clear(waypoint: Vector2) -> bool:
+	if not waypoint.is_finite(): return false
+	var from := centre()
+	if absf(from.x-waypoint.x)>36.0 or waypoint.y<from.y or waypoint.y-from.y>56.0: return false
+	var state := get_world_2d().direct_space_state
+	if absf(from.x-waypoint.x)>0.1:
+		var entry:=PhysicsRayQueryParameters2D.create(from,Vector2(waypoint.x,from.y),TERRAIN_MASK,_exclusions)
+		entry.hit_from_inside=true
+		if not state.intersect_ray(entry).is_empty(): return false
+	# The eight-cell hull needs one spare cell on each shoulder; a bare
+	# center-plus-four lane allowed physical foot contact to wedge it.
+	for dx: float in [-5.0,0.0,5.0]:
+		var q:=PhysicsRayQueryParameters2D.create(Vector2(waypoint.x+dx,from.y),waypoint+Vector2(dx,0),TERRAIN_MASK,_exclusions)
+		q.hit_from_inside=true
+		if not state.intersect_ray(q).is_empty(): return false
+	return true
+
 func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true) -> Dictionary:
 	# A ray beginning inside rock can miss it. Reject occupied head/torso
 	# sample points first, before accepting a floor beneath that pocket.

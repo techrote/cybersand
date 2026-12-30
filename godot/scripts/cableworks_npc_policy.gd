@@ -4,6 +4,41 @@ const MODELS := ["cw_pure", "cw_sidejet", "cw_hauler", "cw_winchbug", "cw_trihex
 const PROBE_X := [0.0, 0.24, -0.24, 0.46, -0.46, 0.68, -0.68, 0.86, -0.86]
 const GOAL_RADIUS := 9.0
 
+# The existing high catch fallback already covers goal-marker gaps >82.
+# This narrowly handles the missed physical-floor band: the marker can
+# be <82 above a far lower measured deck. One separate air lane per goal.
+static func hauler_side_drop_needed(view: Dictionary,goal: Vector2) -> bool:
+	var landing: Dictionary=view.get("landing",{})
+	if landing.is_empty() or landing.has("alternate") or bool(landing.get("walkable",false)) or bool(landing.get("drop_clear",false)): return false
+	var p: Vector2=view.position
+	var delta:=goal-p
+	return bool(view.get("grounded",false)) and bool(view.get("rope_attached",false)) and float(view.get("cable",{}).get("payout",INF))<=12.0 and Vector2(view.velocity).length()<8.0 and int(view.get("reason_age",0))>=36 and delta.y>20.0 and delta.y<=82.0 and absf(delta.x)<=24.0 and float(landing.get("floor_y",0.0))-p.y>82.0
+
+
+static func _hauler_side_drop(view: Dictionary,goal: Vector2) -> Dictionary:
+	var stage: Dictionary=view.get("air_stage",{})
+	var active: bool = stage.get("kind","")=="hauler_side_drop" and stage.get("phase","") in ["drop","approach"]
+	if not active:
+		if not stage.is_empty() or not hauler_side_drop_needed(view,goal): return {}
+		stage=view.get("stage_opportunity",{}).duplicate()
+		if stage.is_empty(): return {}
+	else:
+		stage=stage.duplicate()
+		var landing: Dictionary=view.get("landing",{})
+		# Live support and every remaining column must still be valid. Give
+		# contact-dependent slow motion room, but never hold the lane forever.
+		if landing.is_empty() or landing.has("alternate") or absf(float(landing.floor_y)-float(stage.floor_y))>1.0 or not bool(view.get("drop_stage_clear",false)) or (stage.phase=="drop" and int(view.get("reason_age",0))>=240) or (stage.phase=="approach" and view.get("previous_reason","")=="hauler approaches lower goal after side drop" and int(view.get("reason_age",0))>=120):
+			stage.phase="spent"
+			stage.outcome="invalidated"
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"hauler side drop invalidated","target":goal,"air_stage":stage}
+	var position: Vector2=view.position
+	var velocity: Vector2=view.velocity
+	if stage.phase=="approach":
+		var approach:=clampf((goal.x-position.x-0.40*velocity.x)/14.0,-0.8,0.8)
+		return {"action":{"move":Vector2(approach,0),"primary":false},"reason":"hauler approaches lower goal after side drop","target":goal,"air_stage":stage}
+	var drive:=clampf((Vector2(stage.waypoint).x-position.x-0.25*velocity.x)/10.0,-1.0,1.0)
+	return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"hauler stages observed side drop","target":goal,"air_stage":stage}
+
 static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array) -> Dictionary:
 	var position: Vector2 = view.position
 	var velocity: Vector2 = view.velocity
@@ -19,6 +54,9 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		return decide_trihex(view,goal,target,anchors)
 	var sidejet := profile == "cw_sidejet"
 	var hauler := profile == "cw_hauler"
+	if hauler:
+		var staged:=_hauler_side_drop(view,goal)
+		if not staged.is_empty(): return staged
 	var winchbug := profile == "cw_winchbug"
 	var movement := clampf((delta.x - 0.20 * velocity.x) / 18.0, -1.0, 1.0)
 	var action := {"move":Vector2(movement,0.0), "primary":false}

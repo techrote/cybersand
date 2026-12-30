@@ -520,3 +520,87 @@ Future work: observed lateral clearance and intermediate catch selection,
 then truly intersecting or dynamically competing actors. No actual
 desktop computer-use claim: owner foreground availability was uncertain,
 so qualification used only the isolated headless native Workbench.
+
+## 16:42 UTC - observed side lane for the nominal lower-deck snag
+
+Source reconciled onto admitted main at exact 7c2898f7af0c3732e871bb53d332b6dae9a6dd81.
+The retained native DLL 4986bf6b and actual Godot4.7/Rapier Workbench are
+unchanged. No player motor, production map, or ordinary route changed.
+
+The prior two-rig lower-deck counterexample is reproduced as a focused
+single Hauler native fixture on the original comparison bay: retarget
+from (160,219) to (228,270) after 64 consecutive settled samples (t111).
+Unmodified stock has zero stable lower arrivals through t970 and ends
+(237.30,191.14). At t560 position (236.77,190.63), speed5.67, short aged
+hook, real contact reported grounded; actual destination floor y284 but
+the marker gap is only ~79.4, below the existing >82 high-catch threshold.
+The direct lower shaft is blocked. Real terrain rays clarify why simple
+release/return steering failed. At x244.77 the left shoulder detects the
+hanger; x248.77 and x252.77 have three open 4-cell shoulder/center vertical
+rays over another40 cells and clear horizontal entrances. x256.77 detects
+the right shelf; comparable left-ward entrances are blocked. The ordinary
+manual-control probe used no rope, steered toward the observed x248.77
+and physically descended to (249.63,230.91) at t719. Normal policy then
+reacquired the original goal and settled146 samples. This is native
+scripted player input evidence, not desktop computer use.
+
+Candidate: a distinct typed `hauler_side_drop` temporary air lane is
+eligible only for a nominal static supported destination, blocked direct
+lowering, aged slow short hooked contact and the missed floor-clearance
+band (measured floor >82 but marker ≤82). Existing higher-catch and
+alternate recovery policies retain their prior scope. Rank four nearby
+columns on each side by distance, beginning on the observed outward side;
+require the horizontal entrance and all three vertical center/shoulder
+rays. One bounded selection (at most32 rays) per live goal; no clear
+column records a spent attempt. During the drop, revalidate the remaining
+column (at most4 rays), support identity/height and bounded progress.
+One extra cell of shoulder clearance beyond the eight-cell hull is
+necessary: the first 4-cell probe selected x247.85 and wedged. With
+5-cell shoulders the chosen x251.85 cleared, but immediate recasting at
+that height swung the Hauler back onto the hanger. A second phase uses
+the real current center/shoulder direct lower approach (at most3 rays),
+with ordinary released air steer. Retire on observed lower altitude;
+normal policy then takes over and settles on actual support. Both phases
+are individually bounded (240 and120 ticks); invalid physical support or
+newly obstructed approach aborts immediately and the old lane is not
+replayed. The public supported destination is never replaced with the
+air waypoint. Retarget/manual takeback retains existing goal retirement.
+The rays remain local clearance heuristics, not a general swept-volume
+or route guarantee.
+
+- Final three-tick native positive: t460 (235.85,189.31), selected
+  (251.85,229.33), t598 physical approach (253.65,233.99), t619 lower
+  altitude (259.28,269.77). Normal policy still briefly recasts and
+  swings below the hanger afterward; it eventually settles at
+  (233.73,276.87), 188 consecutive samples through t970, 11/11.
+- Real damage arm: radius10 at (228,289) t466 during side drop removes
+  190 actual cells. t469 old lane invalidates before any approach,
+  alternate (242,270) is subsequently observed, no old-lane replay;
+  11/11 cancellation control. Final pose remains high and moving, no
+  physical settlement claim after this new damage timing.
+- Existing intact lower-goal control from the earlier t120 retarget
+  retains exactly336 stable samples,11/11; no new stage triggered.
+  Existing pure Hauler plus new transition/invalidity/expiry checks28/28.
+  Representative maximum recorded whole NPC decision cost in the positive
+  was249 us while staged vs279 us outside; not an isolated profiler or
+  hardware benchmark. No renderer/native motor edit or additional
+  per-frame sensor while idle.
+- Deliberate separate diagnostic limits: the mirrored three-tick route
+  takes a different history and ends at the underside (795.72,216.16),
+  no stage and zero stable lower arrivals. This is outside the high-side
+  band, not proof of a reflected side-lane failure. Default six-tick
+  route takes until t644 to settle its initial destination, then reaches
+  (227.28,274.70) by t970 with only one settled sample, no side lane.
+  Neither diagnostic is a passing CI qualification or a general mirrored
+  / default-cadence arrival claim; don't change the marker bands merely
+  to force these different approaches through the same prototype.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler_side_drop.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_hauler
+# The damage CI wrapper adds --side-drop-damage; mirror/six are diagnostic options only.
+```
+
+Main foreground was reserved by the owner; no desktop input takeover.
+Next useful question: a truly observed underside-release/alternate-catch
+policy for the different mirrored route, not further repetition of the
+now-proven original-side lane.

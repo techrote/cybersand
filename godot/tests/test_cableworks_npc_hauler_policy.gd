@@ -118,5 +118,50 @@ func _initialize() -> void:
 	view.position = Vector2(186,260)
 	decision = Policy.decide(view,goal,anchors)
 	check(decision.reason != "settled on alternate support","side contact far above floor does not settle")
+	# The physical floor, not the marker's arbitrary vertical offset, reveals
+	# this observed failure: center y191, nominal y270, actual floor y284.
+	view.position=Vector2(237,191)
+	view.velocity=Vector2(0,1)
+	view.grounded=true
+	view.rope_attached=true
+	view.anchor=Vector2(232,188)
+	view.cable.payout=6.0
+	view.landing={"floor_y":284.0,"walkable":false,"drop_clear":false}
+	view.previous_reason="pump and reel"
+	view.reason_age=40
+	goal=Vector2(228,270)
+	check(Policy.hauler_side_drop_needed(view,goal),"actual large floor clearance permits a side-lane observation")
+	decision=Policy.decide(view,goal,anchors)
+	check(not decision.has("air_stage"),"no invented side lane when native terrain finds none")
+	view.stage_opportunity={"kind":"hauler_side_drop","phase":"drop","waypoint":Vector2(251,231),"floor_y":284.0}
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.reason=="hauler stages observed side drop" and decision.target==goal and decision.action.move.x>0 and not decision.action.primary,"verified lane releases outward, keeps requested destination")
+	view.air_stage=decision.air_stage
+	view.erase("stage_opportunity")
+	view.drop_stage_clear=true
+	view.rope_attached=false
+	view.position=Vector2(251,230)
+	view.air_stage.phase="approach"
+	view.previous_reason="hauler stages observed side drop"
+	view.reason_age=140
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.reason=="hauler approaches lower goal after side drop" and decision.action.move.x<0 and not decision.action.primary,"observed lower approach stays untethered; prior phase age cannot expire it")
+	view.previous_reason=decision.reason
+	view.reason_age=120
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.air_stage.phase=="spent" and decision.air_stage.outcome=="invalidated","lower approach has its own finite attempt bound")
+	view.reason_age=6
+	view.drop_stage_clear=false
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.air_stage.outcome=="invalidated" and not decision.action.primary,"actual newly blocked corridor cancels lane")
+	view.drop_stage_clear=true
+	view.landing={}
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.air_stage.outcome=="invalidated","lost requested support cancels lane")
+	view.air_stage=decision.air_stage
+	view.landing={"floor_y":284.0,"walkable":false,"drop_clear":false}
+	view.stage_opportunity={"kind":"hauler_side_drop","phase":"drop","waypoint":Vector2(251,231),"floor_y":284.0}
+	decision=Policy.decide(view,goal,anchors)
+	check(decision.reason!="hauler stages observed side drop","retired lane is never silently repeated")
 	print("HAULER POLICY checks=",checks," failed=",failed)
 	quit(0 if failed == 0 else 1)
