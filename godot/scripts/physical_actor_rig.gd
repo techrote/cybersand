@@ -1799,6 +1799,30 @@ func cable_npc_landing(goal: Vector2) -> Dictionary:
 	if not configured or not fault.is_empty() or _parts.is_empty() or not goal.is_finite(): return {}
 	var state := get_world_2d().direct_space_state
 	var from := centre()
+	var landing := _cable_npc_landing_at(goal,state,from)
+	if not landing.is_empty(): return landing
+	# Only probe nearby alternatives after a real missing/occupied landing,
+	# and only when close enough to observe the immediate destination.
+	if absf(goal.x-from.x) > 48.0 or absf(goal.y-from.y) > 82.0: return {}
+	var side := -1.0 if from.x < goal.x else 1.0
+	for offset: float in [14.0*side,-14.0*side,28.0*side,-28.0*side]:
+		var alternative := goal + Vector2(offset,0)
+		landing = _cable_npc_landing_at(alternative,state,from)
+		if not landing.is_empty():
+			landing["alternate"] = alternative
+			return landing
+	return {}
+
+
+func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2) -> Dictionary:
+	# A ray beginning inside rock can miss it. Reject occupied head/torso
+	# sample points first, before accepting a floor beneath that pocket.
+	for offset: Vector2 in [Vector2(-4,-5),Vector2(0,-5),Vector2(4,-5),Vector2.ZERO]:
+		var point := PhysicsPointQueryParameters2D.new()
+		point.position = goal + offset
+		point.collision_mask = TERRAIN_MASK
+		point.exclude = _exclusions
+		if not state.intersect_point(point,1).is_empty(): return {}
 	var supports := []
 	for x: float in [-4.0, 0.0, 4.0]:
 		var origin := goal + Vector2(x, 0)

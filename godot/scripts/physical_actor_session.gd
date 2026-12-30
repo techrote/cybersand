@@ -1721,7 +1721,7 @@ func advance(delta: float) -> void:
 			view["primary_held"] = bool(_accepted_buttons[index].get("primary",false))
 			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
-			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"anchor":result.get("anchor",Vector2.INF)}
+			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
 			action = result.action
 		else:
 			action = _scripts[index].next_action(view, delta * period)

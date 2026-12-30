@@ -96,3 +96,46 @@ godot --headless --path godot -s res://tests/test_cableworks_npc_landing.gd -- -
 
 Use the original script with --landing-left or --landing-right for the
 opposite-direction local landing cases.
+## Follow-up: mirrored support, missing deck and Hotkey Hauler
+
+Reconciled parent Cableworks at `1213669bfd233f2b0082346d812a21f948540281`.
+The opt-in policy admits Hotkey Hauler (cw_hauler) in addition to Pure Rope
+and Sidejet. When close to a supported destination, Hauler uses its existing
+ordinary downward/brake control and no extra force. Landings in terrain
+are now rejected by four local occupied-point probes before inspecting
+three downward support rays. If the requested pocket is invalid and the
+rig is within 48 cells horizontally and 82 vertically, try nearby alternate
+pockets in order at offsets +/-14 and +/-28, favoring the approach side.
+Only real level floor support is accepted. The decision receipt now exposes
+both requested/alternate target and reason. Search is bounded (at most five
+candidate pockets, each four point checks and three floor rays, plus four
+corridor rays for a successful sample), independent of the nine anchor
+rays and motor budgets. It remains a greedy local controller, not a planner.
+
+Native Windows on Main, Godot 4.7 / retained DLL `4986bf6b`:
+
+* Mirrored actual authored Play/STRATA cells, actor and lights with the
+  test-only `--cable-npc-mirror` fixture. Pure Rope starts x874, targets
+  (796,270), catches live support, releases and remains slow, grounded and
+  unhooked for 183 successive turns through t360 (13 checks).
+* The `--missing-landing` test-only fixture removes an actual 18x10 lower
+  deck pocket at the requested (228,270). The rig finds alternate support
+  at (214,270), releases and remains settled for 137 turns through t360
+  (14 checks). The assertion requires the alternate to differ by at least
+  13 cells, not merely passing near the blocked goal.
+* Hotkey Hauler starts (150,216), targets (160,219), uses its ordinary brake
+  and stays grounded/slow/unhooked for 313 consecutive turns (10 checks).
+  This is local arrival evidence, not proof of complex shift switching or
+  Hauler navigation over a long gap. Both launch-plan platforms registered.
+* The previous worker's disposable Main Vulkan window initialized on TITAN
+  RTX and closed, but its direct input outcome was not retained in the
+  recovered receipt. The recovery launch did not produce a surviving app
+  window; no new manual play claim. Earlier successful handoff still
+  qualifies the previous Pure Rope controller UI only. Next: actual GUI
+  validation of alternate target/Hauler, then Winchbug/Trihex motor work.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_mirror.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-low --cable-npc-mirror
+godot --headless --path godot -s res://tests/test_cableworks_npc_missing.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-low --missing-landing
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-right --hauler --ride=cw_hauler
+```

@@ -116,7 +116,7 @@ static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
 	if model == BARREL or model == PixelFlyers.FRAGMENT: return source == "passive"
 	if model in Cableworks.NAMES:
-		return source in ["human","passive"] or (source == "policy" and model in ["cw_pure","cw_sidejet"])
+		return source in ["human","passive"] or (source == "policy" and model in preload("res://scripts/cableworks_npc_policy.gd").MODELS)
 	if Tracked.has_model(model): return source in ["human","passive"]
 	if PixelFlyers.has_model(model): return source in ["human","passive","policy"]
 	return not definition(model).is_empty()

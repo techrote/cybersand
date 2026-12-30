@@ -10,7 +10,12 @@ var initial_anchor := Vector2.INF
 var alternate := false
 var sidejet := "--sidejet" in OS.get_cmdline_user_args()
 var spent_jet := false
+var hauler := "--hauler" in OS.get_cmdline_user_args()
+var used_brake := false
 var landing_case := "--landing-left" in OS.get_cmdline_user_args() or "--landing-right" in OS.get_cmdline_user_args() or "--landing-low" in OS.get_cmdline_user_args()
+var missing_case := "--missing-landing" in OS.get_cmdline_user_args()
+var mirror_case := "--cable-npc-mirror" in OS.get_cmdline_user_args()
+var alternate_target := Vector2.INF
 var stable_ticks := 0
 var longest_stable := 0
 
@@ -24,7 +29,7 @@ func exercise() -> void:
 	goal = start + Vector2(78,-24)
 	if "--landing-left" in OS.get_cmdline_user_args(): goal = start + Vector2(-20,3)
 	if "--landing-right" in OS.get_cmdline_user_args(): goal = start + Vector2(10,3)
-	if "--landing-low" in OS.get_cmdline_user_args(): goal = Vector2(228,270)
+	if "--landing-low" in OS.get_cmdline_user_args(): goal = Vector2(796 if mirror_case else 228,270)
 	var config: Dictionary = session.workbench_configuration(1)
 	config.source = "policy"
 	config.policy = "external"
@@ -55,10 +60,12 @@ func exercise() -> void:
 	await until(func() -> bool: return turn >= (360 if landing_case else 155) or not controller.active(), "NPC drive", 60000)
 	controller.turn_finished.disconnect(sample)
 	check(controller.active(), controller.fault)
-	if not landing_case: check(attached, "ordinary rig actually hooked")
+	if not landing_case or mirror_case or missing_case: check(attached, "ordinary rig actually hooked")
 	if sidejet: check(spent_jet,"Sidejet spent its ordinary tank")
+	if hauler: check(used_brake and rig.observation().cable.profile == "cw_hauler", "Hauler uses ordinary grounded brake")
 	if landing_case:
-		check(longest_stable >= 24 and stable_ticks >= 24,"goal supported and slow for 24 successive turns through endpoint")
+		check(longest_stable >= 24 and stable_ticks >= 24,"goal or alternate supported and slow for 24 successive turns through endpoint")
+		if missing_case: check(alternate_target.is_finite() and alternate_target.distance_to(goal) >= 13.0, "missing deck recovered on distinct nearby support")
 	elif block_case:
 		check(invalidated and alternate, "broken anchor replaced through a different local catch")
 	else:
@@ -74,10 +81,14 @@ func sample() -> void:
 	var view: Dictionary = rig.observation()
 	minimum = minf(minimum,rig.centre().distance_to(goal))
 	if landing_case:
-		if bool(view.grounded) and not view.rope_attached and rig.centre().distance_to(goal)<9.0 and Vector2(view.velocity).length() <= 8.0:
+		var receipt: Dictionary = session.get_cable_npc_decision(1)
+		var target: Vector2 = receipt.get("target",goal)
+		if missing_case and target != goal and str(receipt.get("reason","")).contains("alternate"): alternate_target = target
+		if bool(view.grounded) and not view.rope_attached and rig.centre().distance_to(target)<9.0 and Vector2(view.velocity).length() <= 8.0 and (not missing_case or target != goal):
 			stable_ticks += 1
 			longest_stable = maxi(longest_stable,stable_ticks)
 		else: stable_ticks = 0
+	if hauler and bool(view.cable.braced): used_brake = true
 	if sidejet and float(view.cable.reserve) < float(view.cable.capacity) - 0.5: spent_jet = true
 	if bool(view.rope_attached):
 		attached = true
