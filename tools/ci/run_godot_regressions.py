@@ -315,6 +315,8 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_trihex_original_damage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--stage-damage"),
     "test_cableworks_npc_winchbug": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-left", "--winchbug", "--ride=cw_winchbug"),
     "test_cableworks_npc_winchbug_lower": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--winchbug", "--ride=cw_winchbug"),
+    "test_cableworks_npc_winchbug_missing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--missing-landing", "--winchbug", "--ride=cw_winchbug"),
+    "test_cableworks_npc_winchbug_dynamic": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug"),
     "test_cableworks_npc_hauler": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-right", "--hauler", "--ride=cw_hauler"),
     "test_cableworks_npc_hauler_recovery": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--missing-landing"),
     "test_cableworks_npc_dynamic_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),

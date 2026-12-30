@@ -708,3 +708,38 @@ Final registered lower fixture duplicated the 256 stable / 14 of 14 result.
 Existing left-deck regression unchanged: first hook (122,199.6651),
 final (137.8076,222.9172),276 stable through t360,11 of 11. CI launch
 registered on both platforms; Python launch file syntax passed.
+
+## Follow-up: Winchbug actual alternate deck after live damage (19:42)
+
+Exact `65c9a29c` Windows native `4986bf6b`; no production changes needed.
+The previously proven intact lower approach was deliberately NOT replayed.
+A pre-removed target floor (existing `--missing-landing` fixture, 18x10
+cells) changed the actual target first to (214,270) during descent and
+then (242,270) as the actor moved around the opening. Final hull
+(247.65,276.92), 174 continuous supported, unhooked, slow samples through
+t650,16/16. This qualifies a distinct missing-floor arm, not a global route.
+
+A second, independent fixture began on the real intact original map.
+Using actual live actor state and physical ray-observed nominal floor y284,
+while airborne/downward and with ordinary rope use, t154 hull
+(188.26,263.17) triggered an ordinary Breakable blast radius10 at floor
+(228,289). 190 cells removed; alternate first observed t157 (3 turns).
+The receipt temporarily returned to nominal during the transition at t180;
+not a claim of continuous alternate lock. Actual floor re-acquisition
+selected (242,270), ultimately grounded unhooked with verified current
+alternate floor and unchanged goal radius. t511 receipt settled on alternate
+support; 292 consecutive stable samples through t800, final
+(247.70,276.92), 11/11. No unsupported brake; manual retake retires goal.
+
+Matched counterexample: only temporarily restored the exact preceding
+x-only brake expression in the isolated checkout; identical blast t154,
+190 cells, replan t157. Actual approach braces t487 and remains physically
+outside radius at (248.94,276.91) at t800, zero stable, 10/11 with only
+alternate-deck settlement failing. Restored exact `65c9a29c` production
+source; no further motor, terrain-query, policy, native DLL or map changes.
+The latest one-line true-radius fix therefore also matters for damaged
+landings, not just the intact deck.
+
+Both distinct test launch plans registered for CI. These are real native
+scripted play receipts, not GUI hands-on or general crowd, salvage, or
+mirrored dynamic route qualification. Owner foreground untouched.
