@@ -12,10 +12,21 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["glasshouse","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const Cableworks = preload("res://scripts/cableworks_map.gd")
+const DISTRICTS := {
+	"expedition":[preload("res://scripts/cableworks_expedition.gd"),"Cableworks · Expedition"],
+	"cableworks":[preload("res://scripts/cableworks_yard.gd"),"Cableworks"],
+	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
+	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
+}
+const DEMOLITION := ["glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
+	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
+	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
+	["expedition","Cableworks · Expedition","All three districts in one world. Break the tram crossing, head back to the works and revisit the wreckage."],
 	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. Alt+1–5 inspect switchyard, assay, pour, nursery and recovery. Cut the cyan link at 1440,858 first for the sump."],
 	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
@@ -121,6 +132,16 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
+	if id in DISTRICTS:
+		var yard: Script = DISTRICTS[id][0]
+		var kit := Cableworks.new(yard.EXTENT)
+		yard.build(kit)
+		var row := kit.start(id, DISTRICTS[id][1], yard.SPAWN, "cw_pure")
+		row.rides = []
+		for key: String in ActorCatalog.Cableworks.NAMES:
+			if key != row.actors[0].model: row.rides.append([key,ActorCatalog.Cableworks.NOTES[key]])
+		row.rides.append(["swinger","Stock Swinger · Space casts, Shift or C releases."])
+		return row
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
 	if row is Dictionary and row.get("format") == "cybersand-exemplar-map-variant": return _variant(row)
 	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
@@ -215,7 +236,13 @@ static func asked(tree: SceneTree) -> String:
 
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty():
-		return _install(wb,id,"","",id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
+		var ride := ""
+		if id in DISTRICTS:
+			for arg in OS.get_cmdline_user_args():
+				if not arg.begins_with("--ride="): continue
+				var model := arg.trim_prefix("--ride=")
+				if model in ActorCatalog.Cableworks.NAMES or model == "swinger": ride = model
+		return _install(wb,id,"",ride,id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
 		return wb.refuse("Pause and finish edits before opening a map.")
 	var layers: Node = wb.ensure_strata()
@@ -250,7 +277,7 @@ static func open(wb: Control, id: String) -> bool:
 		for model: String in models: ride.add_item(str(ActorCatalog.definition(model).get("name",model)))
 		var notes := {}
 		for option: Array in row.get("rides",[]): notes[str(option[0])] = str(option[1])
-		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+ActorCatalog.Physical.controls_text(StringName(models[i]))
+		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+(str(ActorCatalog.definition(models[i]).controls) if models[i] in ActorCatalog.Cableworks.NAMES else ActorCatalog.Physical.controls_text(StringName(models[i])))
 		ride.item_selected.connect(explain)
 		explain.call(0)
 		var line := HBoxContainer.new()
@@ -281,6 +308,17 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if row.has("error"): return wb.refuse(row.error)
 	row["start_breakable"] = id in DEMOLITION if start_breakable == null else bool(start_breakable)
 	with_ride(row,model)
+	if id == "cableworks" and model == "cw_trihex" and "--throat" in OS.get_cmdline_user_args():
+		row.actors[0].x = 98
+		row.actors[0].y = 216
+	if id == "cableworks" and "--shunt" in OS.get_cmdline_user_args() and model in ["cw_winchbug","cw_hauler"]:
+		row.actors[0].x = 465
+		row.actors[0].y = 436
+		row.view[0] = 306
+		row.view[1] = 347
+	if id == "hanging-city" and "--signal-box" in OS.get_cmdline_user_args():
+		row.actors[0].x = 322
+		row.view[0] = 201
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
@@ -308,4 +346,9 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.get("inspection_views") is Array: wb.camera_navigation.offer_views(row.inspection_views)
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
+	if row.id in DISTRICTS and str(row.actors[0].model) in ActorCatalog.Cableworks.NAMES:
+		wb._select_camera_mode(1)
+	if row.id in DISTRICTS and "--cable-desk" in OS.get_cmdline_user_args():
+		wb.workspace_layout.set_collapsed(true)
+		if wb.workspace_layout.group_visible("performance"): wb.workspace_layout.toggle_group("performance")
 	wb.message = str(row.title)+" · "+str(row.about)

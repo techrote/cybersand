@@ -981,6 +981,7 @@ production-default promotion.
 | How do I preview Satin sheet and review a pump repair? | [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art) |
 | How do I protect a doorway and revise Saltline with GEN brush? | [Local masks and locks](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline) |
 | Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
+| How do I read Cableworks catch range, latch a line, tune profiles or author a district? | [Cableworks](../operations/cableworks.md) |
 | How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
 | How do I paint Fixed to hull, copy a join and inspect which hanger carries a deck? | [Structures & Mechanics Lab](../operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) |

@@ -49,6 +49,17 @@ static func ready_art() -> bool:
 	_sheet = ImageTexture.create_from_image(Image.create_from_data(int(index.size[0]),int(index.size[1]),false,Image.FORMAT_RGBA8,raw.slice(0,half)))
 	_detail = ImageTexture.create_from_image(Image.create_from_data(int(index.size[0]),int(index.size[1]),false,Image.FORMAT_RGBA8,raw.slice(half)))
 	_shading = ImageTexture.create_from_image(CyberMaterialShading.create_image())
+	# Dress the existing link IDs. Trihex has its own polygonal shell and
+	# an integral shin tool, so only the six leg sprites belong to the sheet.
+	for model in ["cw_pure","cw_sidejet","cw_hauler"]:
+		index.models[model] = index.models.swinger
+	index.models.cw_winchbug = index.models.winchbug.duplicate(true)
+	for item: Array in index.models.cw_winchbug.skin:
+		if item[0] == "chassis": item[3]["wide"] = 10.0/6.0
+		if item[0].begins_with("shoe_"): item[3]["wide"] = 8.0/6.0
+	index.models.cw_trihex = index.models.scrabbler.duplicate(true)
+	index.models.cw_trihex.skin = index.models.cw_trihex.skin.filter(func(item: Array) -> bool:
+		return item[0] not in ["chassis","equipment"])
 	_data = index
 	return true
 
@@ -209,7 +220,7 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 				if item[0] == "*craft" and not bool(parts[0].get("whole",true)):
 					_broken(parts,region,pose["*craft"],_pack(float(lights.get(how.get("g",""),1.0))))
 					continue
-				_sprite(region,(pose[item[0]] as Transform2D).translated_local(at),Vector2(region[2]*flip,region[3])/texels,
+				_sprite(region,(pose[item[0]] as Transform2D).translated_local(at),Vector2(region[2]*flip*float(how.get("wide",1.0)),region[3])/texels,
 					_pack(float(lights.get(how.get("g",""),1.0)),smoothstep(7.0,26.0,absf(spin[item[0]])) if how.has("s") else 0.0))
 			1:
 				var link: Array = row[2]

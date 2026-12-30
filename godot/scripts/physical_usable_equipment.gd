@@ -48,6 +48,7 @@ var _deploy_power: float = 1.0
 var _last_readback_tick: int = -1
 var _cell_patch: Dictionary = {}
 var _projectiles: Array = []
+var salvage: RefCounted
 var _absent: bool = false
 
 
@@ -222,6 +223,7 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 				usable_index = requested
 				equipment_epoch += 1
 				_retire_pending()
+				if salvage != null: salvage.cancel()
 				_rearm = bool(action.trigger) or bool(action.alternate)
 				_buttons = {"trigger": bool(action.trigger), "alternate": bool(action.alternate), "drop": false, "attach": false}
 				state = "held" if usable_index >= 0 else "none"
@@ -245,6 +247,9 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 		if _rearm:
 			if not bool(action.trigger) and not bool(action.alternate):
 				_rearm = false
+			return
+		if salvage != null and salvage.drone and pressed.trigger:
+			salvage.bore()
 			return
 		if usable_index >= 0:
 			var category: StringName = Catalog.category_for(usable_index)
@@ -282,6 +287,7 @@ func _drop(deploy: bool) -> void:
 		_refuse("release_requires_owned_grip")
 		return
 	_retire_pending()
+	if salvage != null: salvage.cancel()
 	equipment_epoch += 1
 	state = "released"
 	_deploy_intent = deploy
@@ -359,12 +365,16 @@ func _request(operation: String, power: float) -> void:
 		"usable_index": usable_index, "body_id": body_id, "sequence": _request_sequence,
 		"request_id": "%s:%d:%d" % [instance_id, equipment_epoch, _request_sequence],
 		"operation": operation, "power": power}
-	_requests.append(_pending.duplicate(true))
+	if salvage != null and operation == "use" and usable_index == Catalog.index_for(&"seed_pod"):
+		salvage.consume(self,_pending)
+	else:
+		_requests.append(_pending.duplicate(true))
 	last_result = "awaiting_cellular_admission"
 
 
 func _refuse(reason: String) -> void:
 	last_result = reason
+	if salvage != null: salvage.message = reason.replace("_"," ")
 	refused_uses += 1
 
 
@@ -374,6 +384,7 @@ func _retire_pending() -> void:
 
 
 func cancel(generation: int) -> void:
+	if salvage != null: salvage.cancel()
 	_generation = generation
 	_deadline = -1
 	_retire_pending()
@@ -436,7 +447,9 @@ func accept_receipt(receipt: Dictionary, generation: int, current_tick: int, dea
 		# token before touching Rapier. No forged receipt supplies an impulse.
 		var category: StringName = Catalog.category_for(usable_index)
 		var magnitude: float = (8.0 if category == Catalog.CATEGORY_PROJECTILE else 1.1) * power
-		if operation == "alternate" and category == Catalog.CATEGORY_PROJECTILE:
+		if salvage != null and receipt.has("kind"):
+			magnitude = 0.0 if receipt.kind in [0,3,4] else 3.0
+		elif operation == "alternate" and category == Catalog.CATEGORY_PROJECTILE:
 			magnitude = 0.0
 		elif operation == "alternate":
 			magnitude *= 0.35
@@ -482,6 +495,11 @@ func observation() -> Dictionary:
 		return {"preparation": "none", "state": "none", "usable_index": -1,
 			"body_id": 0, "available": false, "ready": false, "cell_patch": {}}
 	var result: Dictionary = _rig.equipment_mount_state().duplicate(true)
+	if salvage != null:
+		result["salvage"] = salvage.status()
+		result["cw_tool"] = salvage.selected
+		result["cw_stock"] = salvage.stock.duplicate()
+		result["drone"] = salvage.drone
 	var definition_value: Dictionary = Catalog.entry(usable_index)
 	result.merge({"instance_id": instance_id, "equipment_epoch": equipment_epoch, "body_id": body_id,
 		"usable_index": usable_index, "usable_id": str(definition_value.get("id", "")),

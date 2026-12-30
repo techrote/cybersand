@@ -607,6 +607,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if not structures.doc.is_empty(): structures.completed()
 	if trace_turns: turn_trace.strata = Time.get_ticks_usec()
 	if _walls != null: _walls.turn(completed_intervals)
+	if _actors != null: _actors.complete_salvage(self)
 	if trace_turns: turn_trace.finished = Time.get_ticks_usec()
 	turn_finished.emit()
 
@@ -937,7 +938,7 @@ func _live_edit(edit: Callable, label: String) -> Dictionary:
 			var why := str(last_action.get("message",""))
 			bench.refuse(why if not why.is_empty() else str(last_action.get("reason","Cut refused")))
 		return last_action.duplicate(true)
-	bench.message = "%s · %d cells" % [label,int(last_action.get("removed_cells",0))]
+	bench.message = "%s · %d cells" % [label,int(last_action.get("placed",last_action.get("removed_cells",0)))]
 	return _publish_action()
 
 

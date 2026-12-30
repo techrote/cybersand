@@ -443,6 +443,29 @@ func inspect(cell: Vector2i) -> Dictionary:
 		"native":_world.object_shard_inspect_cell(cell)}
 
 
+# One bounded stamp between accepted turns. Validate every destination before
+# the first write. A native failure mid-stamp must hold the lease.
+func place_salvage(cells: Array[Vector2i], material: int) -> Dictionary:
+	if not _boundary() or cells.is_empty() or cells.size() > 72 or material not in [19,62]:
+		return _refuse("salvage_boundary")
+	var seen := {}
+	for cell in cells:
+		var target := inspect(cell)
+		if target.get("domain") != "native" or target.material != 0 or seen.has(cell):
+			return _refuse("occupied")
+		seen[cell] = true
+	var count := 0
+	for cell in cells:
+		var receipt: Dictionary = _world.object_shard_edit_cell(cell,material,0,0,200)
+		if not receipt.get("ok",false):
+			if count == 0: return _refuse(str(receipt.get("outcome","owner_refused")))
+			return _hold("partial_salvage_stamp",{"placed":count,"receipt":receipt})
+		count += 1
+	var result := _edited("salvage",{"ok":true},0,0)
+	result["placed"] = count
+	return result
+
+
 func edit_cell(cell: Vector2i, material: int, state_a: int = 0,
 		state_b: int = 0, temperature: int = 200) -> Dictionary:
 	if not _boundary() or not _bounds.has_point(cell):

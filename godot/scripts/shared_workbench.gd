@@ -191,6 +191,7 @@ const GenPlaces = preload("res://scripts/gen_places.gd")
 var yard: Node
 var playbook: Window
 var helm: Control
+var cableworks: Control
 var route: Control
 var demolition: Control
 var theatre: Control
@@ -641,6 +642,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	foreground.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
+	cableworks = preload("res://scripts/cableworks_controls.gd").new()
+	cableworks.mount(self)
 	register_actor_interpolation()
 
 
@@ -3236,6 +3239,9 @@ func _input(event: InputEvent) -> void:
 	if host != null and not applied.is_empty() and pixelflyers_key(event):
 		get_viewport().set_input_as_handled()
 		return
+	if is_instance_valid(cableworks) and cableworks.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if actions != null and actions.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3394,6 +3400,8 @@ func _world_input(event: InputEvent) -> void:
 func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
 	if not applied.is_empty() and display != null: display.settle(Setup.extent_of(applied))
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
+	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and is_instance_valid(cableworks) \
+			and cableworks._model() in cableworks.Settings.IDS and cableworks.camera.follow(self,presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
 func _refresh_material_options() -> void:
@@ -3467,6 +3475,7 @@ func _process(_delta: float) -> void:
 
 	pixel_flight.poll()
 	holds.poll()
+	cableworks.refresh()
 	# Restoring the ordinary shelf also restores canvas editing.
 	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:
 		_set_activity_view(ActivityView.EDIT)
