@@ -19,6 +19,7 @@ const MATERIAL_MAPS := {
 	"caldera":["Painting · Machinery","bunker","Zoom in under the valve wheel. Paint a Spark above the brass switch at 1028, 698 and press P. Restore start closes the shutter."],
 	"bunker":["Structures · Painting","tower","Click blasts, radius 7. Sever the hangers on row 620 at x 1938, 2019 and 2101. Press P and watch the camp above the lake. Again resets the shell."],
 	"tower":["Structures · Machinery","caldera","Click blasts, radius 20. Hit the brace and four uprights on row 522 at x 751, 820, 948, 1076 and 1148. Press P to run or Again to reset."],
+	"foundry3":["Painting · Machinery","foundry2","P starts the CPU. Left-click Oil at radius 2 to set a program bit, right-click to clear. Even results route Oil, odd route Brine. Clear AUTO to stop after return."],
 	"foundry2":["Painting · Machinery","foundry","P runs the order. Left-click Oil at radius 2 to set, right-click to clear. LIMIT stops after a count. MIX chooses the next fluid. Follow the returning pulses."],
 	"foundry":["Painting · Machinery","stockworks","P runs the mill. Low bit on the left. Pause to paint or erase Brine at radius 2. Q0 and Q1 select the recovery lines."],
 	"stockworks":["Painting · Machinery","assay","Watch the three recovery screens. Use Pick in Paint to copy a grate with its finish. Try fresh water on the salt sensor."],
