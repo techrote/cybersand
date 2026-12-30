@@ -44,5 +44,40 @@ func _initialize() -> void:
 	view.cable.payout = 24.0
 	decision = Policy.decide(view,goal,anchors)
 	check(decision.reason != "hauler releases stale short catch" and decision.action.primary,"healthy line remains owned")
+	# A grounded contact on the hanger differs from a supported landing.
+	view.position = Vector2(246,205)
+	view.velocity = Vector2(0,1)
+	view.anchor = Vector2(230,189)
+	view.grounded = true
+	view.cable.payout = 6.0
+	view.reason_age = 40
+	view.landing = {"walkable":false,"floor_y":284.0,"alternate":Vector2(242,270)}
+	goal = Vector2(228,270)
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler clears obstructed alternate" and decision.action.move.x > 0 and not decision.action.primary,"braced short hook releases away from obstruction")
+	view.rope_attached = false
+	view.previous_reason = decision.reason
+	view.reason_age = 6
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler clears obstructed alternate" and decision.action.move.x > 0,"continues initial outward movement after release")
+	view.reason_age = 15
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler clears obstructed alternate" and decision.action.move.x < 0,"returns to ordinary approach in bounded clear phase")
+	view.reason_age = 24
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears obstructed alternate","clear phase expires")
+	view.rope_attached = true
+	view.previous_reason = "pump and reel"
+	view.reason_age = 40
+	view.cable.payout = 24.0
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears obstructed alternate","long healthy line stays owned")
+	view.cable.payout = 6.0
+	view.landing.erase("alternate")
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears obstructed alternate","intact requested landing does not trigger alternate recovery")
+	view.landing = {}
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears obstructed alternate","no observed support prevents alternate recovery")
 	print("HAULER POLICY checks=",checks," failed=",failed)
 	quit(0 if failed == 0 else 1)

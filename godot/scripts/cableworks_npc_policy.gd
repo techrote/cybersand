@@ -37,6 +37,19 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 				return {"action":action,"reason":"winchbug braces on approach" if brake else "winchbug drives on supported deck","target":target}
 			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<(3.0 if target != goal else 6.0) or velocity.x*side>24.0) else 0.0)
 			return {"action":action,"reason":"walk / brake on alternate deck" if target != goal else "walk / brake on goal deck","target":target}
+		# A destroyed landing can leave a hooked Hauler braced on the
+		# side of a hanger. Its contacts count as grounded even though
+		# the actual destination is far below. Release the short line
+		# and move briefly away from the obstruction before descending.
+		if hauler and target != goal and not bool(landing.walkable) and delta.y > 30.0 and absf(delta.x) <= 24.0:
+			var clearing: bool = view.get("previous_reason","") == "hauler clears obstructed alternate" and int(view.get("reason_age",0)) < 24
+			var braced: bool = grounded and attached and float(cable.get("payout",INF)) <= 12.0 and velocity.length() < 8.0 and int(view.get("reason_age",0)) >= 36
+			if braced or clearing:
+				var away := signf(position.x-target.x)
+				if attached: away = signf(position.x-Vector2(view.get("anchor",target)).x)
+				var clearing_move := away*0.8 if not clearing or int(view.get("reason_age",0)) < 12 else clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8)
+				action.move = Vector2(clearing_move,0)
+				return {"action":action,"reason":"hauler clears obstructed alternate","target":target}
 		# Stop pumping against an observed short catch when the requested
 		# support is safely below. Keep the release long enough for the body
 		# to move away before considering another hook. This is deliberately
