@@ -459,3 +459,64 @@ so the wake ran only isolated native scripted qualification. No cross-map
 navigation or original right-side start-to-shelf route claim. Next genuine
 step: acquire a launch approach from another side or qualify interaction
 between independently controlled rigs without changing their player motor.
+
+## 15:42 UTC - independent physical NPCs and group authority handoff
+
+Same native DLL 4986bf6b and Godot4.7 Workbench on Main. The qualification
+flag places Trihex (56,216) and Hauler (150,216) on unmodified Cableworks
+Play. Both actual bodies and retained material pieces share the same
+Rapier space. No geometry or production spawn changed. They receive
+separate external policy grants and supported goals (94,187) and
+(160,219). This proves concurrent local ownership, not crowd avoidance or
+shared-anchor reservation across intersecting routes.
+
+Actual native fixture: at t26 Trihex was in the genuine staged first
+burst at (58.18,215.19); Hauler was (156.42,210.19), sequence8. The normal
+Workbench `pilot_instance` (Pilot inspected) action takes back Trihex,
+rejects its already-issued stale policy command and accepts an ordinary
+human move command. No body replacement, teleport, or Hauler generation
+or receipt change occurred. Ordinary hand-back t42 restores Trihex's
+external producer but does not restore the retired goal; explicit new
+local target (48,219) settles 64 successive supported samples.
+
+A separate bug appeared in the atomic group ownership API: unlike the
+single-actor takeover, a committed producer change never erased that
+selected actor's Cable goal or debug receipt. The final identical fixture
+on stock at t238 switched the selected Trihex from external to human and
+back. Its old target (48,219) reappeared immediately, resumed policy at
+t239 and continued through t600; 23/24 checks. Hauler was unaffected. The
+fix factors the existing single-source retirement into one helper and
+calls it inside the already-prepared group transaction only when the
+producer changes. Rejected transactions and valid same-source edits
+retain the existing goal. No new public controls or motion changes.
+
+Candidate passed all24/24. At the same t238 the deliberately refused
+stale-config group retained the goal; changing only decision cadence also
+retained it. The approved human->external group roundtrip leaves no
+receipt or live policy lease through t600. Hauler retains the exact
+untouched generation and its independently running controller: 192
+**distinct** decision ticks after Trihex takeback, 191 settled first-goal
+samples, then a separate target (140,219) after the group transaction.
+It travelled16.20 cells and settled290 consecutive samples through t600
+at (145.635,222.8721). Stock Hauler metrics and final pose matched exactly.
+Existing actual Rapier ambient group suite still passes47/47.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_pair.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_trihex --cable-npc-pair
+```
+
+Separate unsuccessful exploratory arm retained in the journal, not
+admitted policy: sending Hauler to (228,270) immediately after its first
+64 settled samples (about t114, rather than the earlier fixture's t120)
+leads to a new hanger snag. At t600 it was (237.30,191.14), speed ~1.06,
+side contact grounded, payout6, actual floor y284 with blocked drop ray;
+zero stable lower arrivals through t700. Trying measured floor distance
+instead of goal-marker distance triggered clearing but re-snags persisted
+through t970. Keeping outward steer while still braced also failed through
+t970; both experimental edits were reverted. The published pair witness
+uses a new reachable same-deck destination after the group transaction,
+not a claim that the independent lower-deck counterexample was solved.
+Future work: observed lateral clearance and intermediate catch selection,
+then truly intersecting or dynamically competing actors. No actual
+desktop computer-use claim: owner foreground availability was uncertain,
+so qualification used only the isolated headless native Workbench.

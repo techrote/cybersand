@@ -308,6 +308,7 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_trihex_staged_default": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-stage-step", "--six-ticks"),
     "test_cableworks_npc_trihex_staged_damage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-stage-step", "--stage-damage"),
     "test_cableworks_npc_trihex_staged_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-stage-step", "--cable-npc-mirror"),
+    "test_cableworks_npc_pair": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--cable-npc-pair"),
     "test_cableworks_npc_trihex_original_stage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage"),
     "test_cableworks_npc_trihex_original_default": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--six-ticks"),
     "test_cableworks_npc_trihex_original_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--cable-npc-mirror"),

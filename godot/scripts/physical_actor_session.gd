@@ -551,8 +551,7 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 	if not cancel_input(actor_id, expected_epoch, StringName(str(_definitions[actor_id].producer))):
 		return false
 	if _definitions[actor_id].producer != producer:
-		_cable_npc_goals.erase(actor_id)
-		_cable_npc_debug.erase(actor_id)
+		_retire_cable_npc_goal(actor_id)
 	_definitions[actor_id].producer = producer
 	if bridge is WorkbenchBridge:
 		var control: Dictionary = _workbench_configuration(actor_id)
@@ -560,6 +559,11 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 		_definitions[actor_id]["workbench_control"] = control
 	_fallback_reasons[actor_id] = "takeover"
 	return true
+
+
+func _retire_cable_npc_goal(slot: int) -> void:
+	_cable_npc_goals.erase(slot)
+	_cable_npc_debug.erase(slot)
 
 
 func slot_for_instance(instance_id: int) -> int:
@@ -716,6 +720,10 @@ func set_workbench_controls(configurations: Array, expected_run: String, expecte
 	for item: Dictionary in prepared:
 		var slot: int = item.slot
 		cancel_input(slot, epoch, item.previous_producer, false, false)
+		# Match single-actor takeover: only a changed producer retires its
+		# live Cable goal. Failed preparation and same-source edits keep it.
+		if item.previous_producer != item.producer:
+			_retire_cable_npc_goal(slot)
 		_definitions[slot].producer = item.producer
 		if item.replacement != null: _scripts[slot] = item.replacement
 		_definitions[slot]["workbench_control"] = item.control
