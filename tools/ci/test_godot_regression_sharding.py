@@ -1538,6 +1538,7 @@ class CableworksLaunchTests(unittest.TestCase):
             "input": ("--map=cableworks",),
             "lab": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
             "npc": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
+            "npc_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low"),
             "pivot": ("--map=cableworks", "--ride=cw_trihex"),
             "play": ("--map=cableworks",),
             "redirect": ("--map=cableworks", "--ride=cw_sidejet"),

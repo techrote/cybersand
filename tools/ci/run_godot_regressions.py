@@ -301,6 +301,7 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_input": ("--map=cableworks", "--lighting"),
     "test_cableworks_lab": ("--map=cableworks", "--lighting", "--pilot-by-instance", "--desk", "--cable-desk"),
     "test_cableworks_npc": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
+    "test_cableworks_npc_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low"),
     "test_cableworks_pivot": ("--map=cableworks", "--ride=cw_trihex", "--desk", "--lighting"),
     "test_cableworks_play": ("--map=cableworks",),
     "test_cableworks_redirect": ("--map=cableworks", "--ride=cw_sidejet"),

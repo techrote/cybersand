@@ -160,7 +160,7 @@ func _release_inspector_field(include_capacity: bool) -> void:
 	var focus := gui_get_focus_owner()
 	if focus is LineEdit and focus.get_parent() is SpinBox:
 		var field := focus.get_parent() as SpinBox
-		if field in [cadence,placement_x,placement_y,placement_angle,support_friction] \
+		if field in [cadence,placement_x,placement_y,placement_angle,support_friction,_cable_goal_x,_cable_goal_y] \
 				or field in tuning.values() or (include_capacity and field in [logical_limit,body_limit,proxy_limit]):
 			focus.text = str(field.value)
 			focus.release_focus()
@@ -352,6 +352,11 @@ func _build_controllers(column: Control) -> void:
 	_note(column,"Live source changes preserve bodies and equipment. A grabbed actor temporarily stops its drive; release resumes its compatible source. External Policy is an adapter, not a running model or network service.")
 	wb._button(row, "Behaviour profile…", func() -> void:
 		if _inspection_current(): wb.open_ambient_profile(wb.selected_id()))
+	_cable_goal_controls = wb._row(column)
+	wb._spin(_cable_goal_controls,"Goal X",_cable_goal_x,0,65535,1,150)
+	wb._spin(_cable_goal_controls,"Goal Y",_cable_goal_y,0,65535,1,216)
+	wb._button(_cable_goal_controls,"Send Cable NPC",_send_cable_goal)
+	_cable_goal_note = _note(column,"Active run only. Pilot inspected takes over.")
 	row = wb._row(column)
 	wb._button(row,"Advanced observations and policy…",func() -> void: details.visible = not details.visible)
 	column.add_child(details)
@@ -976,6 +981,9 @@ func refresh(force: bool = false) -> void:
 	_cable_goal_controls.visible = cable_capable
 	_cable_goal_note.visible = cable_capable
 	if cable_capable:
+		if changed:
+			_cable_goal_x.set_value_no_signal(float(a.spawn[0]))
+			_cable_goal_y.set_value_no_signal(float(a.spawn[1]))
 		var cable_session: Variant = wb.host.physical_actor_session
 		var decision: Dictionary = cable_session.get_cable_npc_decision(inspected) if cable_session != null else {}
 		_cable_goal_note.text = "Active run only. Pilot inspected takes over." if decision.is_empty() else "%s | anchor: %s" % [decision.reason, str(decision.anchor) if decision.anchor.is_finite() else "none"]

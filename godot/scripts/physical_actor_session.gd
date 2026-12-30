@@ -1719,6 +1719,7 @@ func advance(delta: float) -> void:
 		var action: Dictionary
 		if not cable_goal.is_empty():
 			view["primary_held"] = bool(_accepted_buttons[index].get("primary",false))
+			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"anchor":result.get("anchor",Vector2.INF)}
 			action = result.action

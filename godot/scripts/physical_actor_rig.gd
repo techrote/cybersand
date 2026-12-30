@@ -1793,6 +1793,32 @@ func cable_npc_anchors() -> PackedVector2Array:
 	return points
 
 
+# Only copied live terrain facts, not a route. Sample the requested landing
+# pocket and a short adjacent floor corridor. Never spend motor cast rays.
+func cable_npc_landing(goal: Vector2) -> Dictionary:
+	if not configured or not fault.is_empty() or _parts.is_empty() or not goal.is_finite(): return {}
+	var state := get_world_2d().direct_space_state
+	var from := centre()
+	var supports := []
+	for x: float in [-4.0, 0.0, 4.0]:
+		var origin := goal + Vector2(x, 0)
+		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions))
+		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
+		supports.append(float(hit.position.y))
+	if absf(supports[0]-supports[2]) > 4.0: return {}
+	var walkable := absf(goal.y-from.y) <= 10.0 and absf(goal.x-from.x) <= 32.0
+	if walkable:
+		var obstruction := state.intersect_ray(PhysicsRayQueryParameters2D.create(from, goal, TERRAIN_MASK, _exclusions))
+		walkable = obstruction.is_empty()
+		for fraction: float in [0.25,0.5,0.75]:
+			var sample := from.lerp(goal,fraction)
+			var floor_hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(sample,sample+Vector2(0,23),TERRAIN_MASK,_exclusions))
+			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-supports[1]) > 5.0:
+				walkable = false
+				break
+	return {"floor_y":supports[1],"walkable":walkable}
+
+
 # Ambient ledge probes have a separate fixed budget and return only copied values.
 func ambient_ledge_observation(lookahead_cells: float, max_drop_cells: float,
 		canvas_extent: Vector2i = Vector2i.ZERO) -> Dictionary:

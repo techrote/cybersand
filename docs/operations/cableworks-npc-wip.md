@@ -45,3 +45,54 @@ decision. No background inference or network access is involved.
 # Repeat with no extra option, --block-catch, or --sidejet:
 godot --headless --path godot -s res://tests/test_cableworks_npc.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance
 ```
+
+## Follow-up: physically settled goals and visible controls
+
+Main-PC Vulkan computer-use caught a real construction bug: the Controllers
+tab did not display Goal X/Y because the previous draft had declared the
+widgets without mounting them; refresh wrote visibility onto null. The controls
+are now created before refresh, reset to the inspected actor's authored spawn
+on inspection change, and retire an in-progress field edit when switching actors.
+In the actual corrected window, entering (130,219), clicking Send Cable NPC
+and Play moved the Pure Rope from (150,216) to (135.0,222.9), then the visible
+receipt said “settled on goal support” at 0.0 cells/s with 36 accepted and zero
+refused decisions. Clicking Pilot inspected immediately restored Human/Pilot,
+cleared the goal receipt and showed lease 0. This is actual mouse/keyboard UI,
+not a programmatic signal witness. The disposable window was closed normally.
+
+The active policy now probes three downward rays around the goal, up to 22
+cells. It requires upward-facing support and a level landing sample; a nearby
+walkable corridor uses at most four additional rays. These copied facts add
+at most seven rays per policy decision, separate from the existing nine anchor
+rays and all motor ray budgets. A supported nearby actor walks/countersteers
+with normal movement controls instead of constantly recasting. A slow horizontal
+descent into the sampled pocket releases the rope; outside this envelope the
+ordinary anchor planner resumes. The policy only calls a supported, slow,
+nearby observation settled, not merely passing the target. It still cannot
+guarantee arbitrary leaps, crowded routes, or narrow platform clearance.
+
+Native Windows headless, Godot 4.7 + retained DLL 4986bf6b:
+* Left target (130,219): 322 consecutive slow grounded turns through t360.
+* Right target (160,219): 313 consecutive turns. These are opposite directions
+  in the same bay, not a physically mirrored map.
+* Lower deck target (228,270), across the gap: actually cast (226,171),
+  transferred to another catch, released after dropping toward the observed
+  landing and remained grounded, unhooked, within 9 cells, <=8 cells/s for
+  224 consecutive turns through t360. This is now its own CI fixture. It
+  opens the real configuration panel and emits the actual Send button signal
+  on the same controller, which would catch the prior missing-widget fault.
+* Earlier upper-goal progress, genuine anchor blasting/recovery (best 4.65
+  cells), Sidejet tank spending and manual retake still pass. No native DLL
+  change, actor physics change or player-control change. This is a local
+  stable-landing policy, not general path planning. Next: mirror actual
+  geometry in a new authored fixture, then deliberate occupied or missing
+  landing/recovery and distinct Hauler/Winchbug/Trihex motor adapters.
+
+Run the lower deck fixture with:
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_landing.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --landing-low
+```
+
+Use the original script with --landing-left or --landing-right for the
+opposite-direction local landing cases.

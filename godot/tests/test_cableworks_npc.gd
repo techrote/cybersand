@@ -10,6 +10,9 @@ var initial_anchor := Vector2.INF
 var alternate := false
 var sidejet := "--sidejet" in OS.get_cmdline_user_args()
 var spent_jet := false
+var landing_case := "--landing-left" in OS.get_cmdline_user_args() or "--landing-right" in OS.get_cmdline_user_args() or "--landing-low" in OS.get_cmdline_user_args()
+var stable_ticks := 0
+var longest_stable := 0
 
 func exercise() -> void:
 	if sidejet:
@@ -19,21 +22,44 @@ func exercise() -> void:
 		host.command = {}
 	start = rig.centre()
 	goal = start + Vector2(78,-24)
+	if "--landing-left" in OS.get_cmdline_user_args(): goal = start + Vector2(-20,3)
+	if "--landing-right" in OS.get_cmdline_user_args(): goal = start + Vector2(10,3)
+	if "--landing-low" in OS.get_cmdline_user_args(): goal = Vector2(228,270)
 	var config: Dictionary = session.workbench_configuration(1)
 	config.source = "policy"
 	config.policy = "external"
 	config.decision_ticks = 3
 	check(session.set_workbench_control(1,config), "grant existing external policy lease")
-	check(session.set_cable_npc_goal(1,goal), "set finite goal")
+	if "--landing-low" in OS.get_cmdline_user_args():
+		# Exercise the actual mounted Configuration controls; the prior draft
+		# declared these but never created them, causing a visible UI fault.
+		check(bench.set_actor_control(1,config), "configure live policy via Workbench")
+		bench.open_actor_composition()
+		var panel: Window = bench._actor_panel
+		panel.tabs.current_tab = 1
+		check(is_instance_valid(panel._cable_goal_controls) and panel._cable_goal_controls.visible, "goal controls mounted")
+		check(is_instance_valid(panel._cable_goal_note), "goal receipt mounted")
+		var send: Button
+		for button: Node in panel.find_children("*","Button",true,false):
+			if button.text == "Send Cable NPC": send = button
+		if not check(is_instance_valid(send), "real Send Cable NPC button"): return
+		panel._cable_goal_x.value = goal.x
+		panel._cable_goal_y.value = goal.y
+		send.pressed.emit()
+		panel.hide()
+	else:
+		check(session.set_cable_npc_goal(1,goal), "set finite goal")
 	check(not session.set_cable_npc_goal(1,Vector2.INF), "reject non-finite goal")
 	controller.turn_finished.connect(sample)
 	if host.paused: bench.toggle_pause()
-	await until(func() -> bool: return turn >= 155 or not controller.active(), "NPC drive", 60000)
+	await until(func() -> bool: return turn >= (360 if landing_case else 155) or not controller.active(), "NPC drive", 60000)
 	controller.turn_finished.disconnect(sample)
 	check(controller.active(), controller.fault)
-	check(attached, "ordinary rig actually hooked")
+	if not landing_case: check(attached, "ordinary rig actually hooked")
 	if sidejet: check(spent_jet,"Sidejet spent its ordinary tank")
-	if block_case:
+	if landing_case:
+		check(longest_stable >= 24 and stable_ticks >= 24,"goal supported and slow for 24 successive turns through endpoint")
+	elif block_case:
 		check(invalidated and alternate, "broken anchor replaced through a different local catch")
 	else:
 		check(minimum < start.distance_to(goal) - 20.0, "progress from real physics")
@@ -41,12 +67,17 @@ func exercise() -> void:
 	check(session.set_workbench_control(1,config), "manual reacquires control")
 	check(not session.set_cable_npc_goal(1,goal), "manual owner excludes NPC")
 	check(session.get_cable_npc_decision(1).is_empty(), "no active policy receipt under manual")
-	print("NPC start=",start," goal=",goal," best=",minimum," first=",initial_anchor," damaged=",invalidated," alternate=",alternate)
+	print("NPC start=",start," goal=",goal," best=",minimum," first=",initial_anchor," damaged=",invalidated," alternate=",alternate," longest_stable=",longest_stable)
 
 func sample() -> void:
 	turn += 1
 	var view: Dictionary = rig.observation()
 	minimum = minf(minimum,rig.centre().distance_to(goal))
+	if landing_case:
+		if bool(view.grounded) and not view.rope_attached and rig.centre().distance_to(goal)<9.0 and Vector2(view.velocity).length() <= 8.0:
+			stable_ticks += 1
+			longest_stable = maxi(longest_stable,stable_ticks)
+		else: stable_ticks = 0
 	if sidejet and float(view.cable.reserve) < float(view.cable.capacity) - 0.5: spent_jet = true
 	if bool(view.rope_attached):
 		attached = true
@@ -57,5 +88,5 @@ func sample() -> void:
 	if block_case and initial_anchor.is_finite() and not invalidated:
 		bench.breakable.radius = 11
 		invalidated = bench.breakable.blast(Vector2i(initial_anchor.round()))
-	if turn in [1,12,36,72,120,155]:
-		print("NPC turn=",turn," p=",rig.centre()," rope=",view.rope_attached," decision=",session.get_cable_npc_decision(1))
+	if turn in [1,12,36,72,120,155,220,300,360]:
+		print("NPC turn=",turn," p=",rig.centre()," vel=",view.velocity," grounded=",view.grounded," rope=",view.rope_attached," decision=",session.get_cable_npc_decision(1))

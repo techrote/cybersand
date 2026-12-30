@@ -15,6 +15,21 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	var sidejet: bool = cable.get("profile", view.get("model", "")) == "cw_sidejet"
 	var movement := clampf((delta.x - 0.20 * velocity.x) / 18.0, -1.0, 1.0)
 	var action := {"move":Vector2(movement,0.0), "primary":false}
+	var landing: Dictionary = view.get("landing",{})
+	if not landing.is_empty():
+		# On a real local deck, walking is safer than immediately throwing
+		# another hook. Countersteer through the ordinary contact motor.
+		if grounded and delta.length() <= GOAL_RADIUS and velocity.length() <= 4.0:
+			action.move = Vector2.ZERO
+			return {"action":action,"reason":"settled on goal support"}
+		if grounded and (bool(landing.walkable) or delta.length() <= GOAL_RADIUS):
+			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0),0)
+			return {"action":action,"reason":"walk / brake on goal deck"}
+		# Descend into the observed pocket instead of immediately recasting.
+		# Require slow lateral motion; if the estimate misses, the normal
+		# live-support recovery resumes outside this small capture envelope.
+		if not grounded and delta.y >= -4.0 and absf(delta.x - 0.18 * velocity.x) < 7.0 and absf(velocity.x) < 24.0:
+			return {"action":action,"reason":"release into observed landing"}
 	if sidejet and (attached or not grounded) and absf(delta.x) > 20.0 and velocity.x * side < 18.0 and float(cable.get("reserve",0.0)) >= 1.0 and int(cable.get("jet",0)) == 0:
 		action.cw_jet = int(side)
 	if delta.length_squared() < GOAL_RADIUS * GOAL_RADIUS:
