@@ -5,7 +5,7 @@ Theatre and Put the Kettle On were made. For the next material epic. An idea sta
 
 Every entry was met in a lit Vulkan sample or a running world, and names it. Each ends with the
 example that would prove it fixed. Pictures and their canvases are in [samples](samples/).
-Last gone through on 26 December 2026.
+Last gone through on 26 December 2026. L22, L23, B16, A12 and A13 were added on 29 December from the Salt Choir districts.
 
 ## Where I would start
 
@@ -40,6 +40,8 @@ Last gone through on 26 December 2026.
 | L19 | Every pale or brown rock but chalk and clay shows masonry joints, so sandstone and limestone cliffs read as built walls | GEN Places geology | Clay, hearthstone, chalk and the two granite looks | Natural sandstone and limestone faces: bedding, no joints. Example: a 200-cell cliff of each |
 | L20 | Tree crowns are discs of moss wall, and a dry crown is a flat yellow disc | GEN Places woodland | Two overlapping moss tones; no dry trees | Leaf mass with a broken edge in summer, autumn and bare. Example: the same oak three times |
 | L21 | Falling water behind Play is a flat strip of the Water picture | GEN Places dam spillways | Water with two bright lines | A falling-water look that streaks downwards. Example: one spillway bay, 20 by 130 cells |
+| L22 | No run of one steel from dark to light. Shading a tank or a pipe by swapping stocks shows a change of grain at every step | Salt Choir, every vessel and main | Five different metals and a concrete, chosen for quiet grain | One brushed steel in six tones with the same grain. Example: a dome 100 cells wide, shaded round |
+| L23 | The only yellow-green glow is live Acid, or Uranium Glass, which is a purer green | Greenglass Annex tanks | Acid painted on the dressing layer, where nothing is alive | A lit chartreuse process glass that is safe on Play. Example: a column that can be broken and spills something harmless |
 
 ## Behaviour
 
@@ -60,6 +62,9 @@ Last gone through on 26 December 2026.
 | B13 | Rubble that lands on a moving piece rides along as powder and weighs nothing on it | Collapse Theatre | None | Debris that loads what it lies on. Example: a floor that gives under what fell on it |
 | B14 | Bloomboings help flowers on sand but not on a hard floor, and grey goo dies in a thick door | Reaction pockets R33C and R41D | None | Left open by the reaction pass. Example: the same two pockets, passing |
 | B15 | Gypsum turns to paste and rammed earth washes out wherever still water touches them, so a natural lake bed dissolves | GEN Places, first lakes and caves | Marble dripstone; a stone lining under all open water | Bed and bank materials that hold still water and give only to a current. Example: one lake on five beds, untouched for 5 minutes |
+| B16 | Megaflora looks like timber and bears nothing, so a trunk striped with it falls in slices the moment Breakable starts | Grow Ladder, first trees | Oak and pitch pine only | The picker saying so, or bark finishes on oak in more tones. Example: one trunk in each |
+| B17 | A blast turns Enamel Steel into plain plate, so an acid vessel loses its resistance exactly where it is breached | Greenglass acid cell | Glazed Lining inside, Chemical Glass at the outlet | Enamel that chips to a weaker enamel. Example: one vessel breached and left with acid in it for 5 minutes |
+| B18 | Reed Knot grows only into air beside water, so a bed that floods never sprouts | Grow Ladder case, first version | Dock Moss on a dry shelf with its root in the wet wall | A water plant that grows up through standing water to its surface. Example: one bed flooded to four depths |
 
 ## Drawing and authoring
 
@@ -76,6 +81,10 @@ Last gone through on 26 December 2026.
 | A9 | The night light suits one end of a map and not the other. The Kettle runs from night to dawn under one setting | Dawn Quay | None | Light that changes across a map, set by area. Example: the Kettle, night on the left, morning on the right |
 | A10 | Thin wires vanish in Overview, because one cell of a group is shown | Ropeway, crane falls | None | A softer Overview. Example: the ropeway at the smallest size |
 | A11 | Back walls that fall are only a picture: they do not pile up or carry | Every breakable world | Said so in the guide | Optional debris in front of a fallen back wall. Example: one torn wall with a heap at its foot |
+| A12 | A lamp set to go out with its mount opens dark, without a word, when its mount is more than three cells away | Salt Choir, all bolted lamps at first | Measured by hand | The Lights dock marking an unmounted lamp. Example: one lamp at two, four and six cells |
+| A13 | A strip light close to a wall shows the three points it is drawn from as three peaks | Grow Ladder light well | Foliage hung in front of it | A strip that starts as a line. Example: 150 cells of strip against a plain wall |
+| A14 | The Workbench does not show what carries what. A brace or a bed across a gap can quietly hold up half a map | All three Salt Choir districts, second pass | `strain.py` runs the engine's load field offline | An overlay of the load field while painting, with the hardest worked joints marked. Example: the header tank before and after its braces were loosened |
+| A15 | A ladder can only be painted, and a hatch is always a hole | Every hatch in the Salt Choir | Ledges beside the ladder, at most 40 rows apart | A ladder that can be climbed and a trapdoor that can be stood on. Example: one shaft with each |
 
 ## Looked at and struck out
 
