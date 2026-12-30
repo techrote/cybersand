@@ -321,6 +321,8 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_hauler_recovery_intact": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
     "test_cableworks_npc_hauler_side_drop": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
     "test_cableworks_npc_hauler_side_drop_damage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--side-drop-damage"),
+    "test_cableworks_npc_hauler_underside": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--cable-npc-mirror"),
+    "test_cableworks_npc_hauler_underside_damage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--cable-npc-mirror", "--underside-floor-loss"),
     "test_cableworks_npc_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--cable-npc-mirror"),
     "test_cableworks_npc_missing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--missing-landing"),
     "test_cableworks_pivot": ("--map=cableworks", "--ride=cw_trihex", "--desk", "--lighting"),

@@ -604,3 +604,72 @@ Main foreground was reserved by the owner; no desktop input takeover.
 Next useful question: a truly observed underside-release/alternate-catch
 policy for the different mirrored route, not further repetition of the
 now-proven original-side lane.
+
+## 17:42 UTC - mirrored above-hull contact through an open lower shaft
+
+Exact predecessor 483222aa525276ee1c9ed84a8accbb05dcc7d2b0; unchanged
+Godot4.7 and native DLL 4986bf6b. This is the separate mirrored underside
+history found during the previous side-stage work, not a mirrored
+high-side lane. Mirror the existing authored Play/STRATA, actor and lights
+as before; initial (864,219), retarget to (796,270) after64 supported
+samples at t111. Stock never lands and ends (795.72,216.16) at t970.
+
+Real native manual-reference probe at t400 reproduced a grounded-looking
+short catch: position (795.54,216.16), velocity (1.04,2.05), payout6,
+anchor (796.23,210.0), actual contacted terrain point (793.70,210.0) above
+the hull center, support normal (0.53,-0.85). The nominal static floor
+is y284; center/shoulder direct shaft was genuinely clear. Ordinary
+manual authority, released input and horizontal correction allowed
+unhooked gravity: at t428 (796.81,232.85) normal external policy took back
+the explicitly reassigned goal; eventually (798.01,276.76),516 settled
+samples through t970. No direct body mutation or hidden force. Native
+scripted inputs, not desktop computer use.
+
+The actual issue is semantic: the ordinary rig quite legitimately calls
+that rotated foot contact `grounded`, but ordinary Hauler lowering used
+`not grounded`, so the stale rope was pumped again despite an open
+lower shaft. Preserve motor meanings. Copy contact_y from the already
+observed support into local Hauler landing facts (zero new terrain
+queries). Only the nominal lower destination with genuinely clear direct
+shaft, grounded contact >2 above hull, measured floor >20 below, aged
+short slow tether qualifies for the bounded release. The continuation
+holds ordinary primary=false while that actual contact clears (maximum
+24 ticks); missing/alternate floor, occlusion, ordinary below-hull
+support or expired bound returns to existing logic. Normal ungrounded
+lowering owns the subsequent fall. No new air-stage waypoint, player
+motor edits, global route machinery or special impulse.
+
+- Strict autonomous mirrored positive: actual initial contact evidence
+  t346 at (801.37,215.54), contact y210, floor y284, payout6.56. At t385
+  (795.76,216.21) the nine-sample ordinary release starts; t393 actual
+  airborne descent (795.38,217.69), t438 ground contact y284 at
+  (792.64,275.55). Final (792.29,276.72),520 consecutive settled samples
+  through t970,13/13. Same body RID and ongoing policy generation from
+  first post-Play native turn; normal Play-resume fences paused authority
+  and is intentionally not compared against the paused generation.
+  The checked copied contact exactly matched actual support and the
+  public target stayed unchanged. No owner intervention.
+- Actual nominal-floor loss control: t370 radius10 blast at (796,289)
+  while the stale-contact approach is still underway removes190 cells.
+  t373 alternate (810,270) observed; no special underside release before
+  t490 (120 post-blast samples). Existing alternate recovery remains
+  active, final moving (829.25,255.60); no alternate-arrival claim.
+  Same body and producer,11/11 targeted cancellation control.
+- One existing original high-side-stage regression still t460/598/619
+  and ends exactly (233.73,276.87),188 stable,11/11. Pure Hauler decisions
+ 39/39 including actual-height positive, contact below/absent, fresh or
+  long line, blocked or missing/alternate shaft, bounded continuation
+  and expiry. Representative maximum release decision 180 us in the
+  positive; not isolated profiling or hardware benchmarking.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler_underside.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_hauler --cable-npc-mirror
+# Damage wrapper adds --underside-floor-loss.
+```
+
+The owner's foreground was reserved; no desktop computer-use claim.
+The prior default-six distinct route timing, destructive alternate
+arrival and general crowd/route intelligence are still unqualified by
+these narrowly successful local witnesses. Future work can move to a
+new rig or a substantive different observed approach, rather than
+replaying these now-proven two original/mirrored cases.

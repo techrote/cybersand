@@ -163,5 +163,46 @@ func _initialize() -> void:
 	view.stage_opportunity={"kind":"hauler_side_drop","phase":"drop","waypoint":Vector2(251,231),"floor_y":284.0}
 	decision=Policy.decide(view,goal,anchors)
 	check(decision.reason!="hauler stages observed side drop","retired lane is never silently repeated")
+	# The rotated underside foot reports grounded with a real contact above
+	# the hull. Only a short stale nominal catch and observed open shaft
+	# warrant the additional grounded-release action.
+	goal=Vector2(796,270)
+	var underside: Dictionary={"position":Vector2(795.5,216.2),"velocity":Vector2(1,2),"grounded":true,"rope_attached":true,"anchor":Vector2(796.23,210),"cable":{"profile":"cw_hauler","payout":6.0},"landing":{"floor_y":284.0,"walkable":false,"drop_clear":true,"contact_y":210.0},"previous_reason":"pump and reel","reason_age":40}
+	anchors=PackedVector2Array([Vector2(796.23,210)])
+	decision=Policy.decide(underside,goal,anchors)
+	check(decision.reason=="hauler releases grounded shaft catch" and not decision.action.primary and decision.target==goal,"aged above-hull catch releases through nominal clear shaft")
+	var bad: Dictionary=underside.duplicate(true)
+	bad.landing.contact_y=222.0
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","ordinary below-hull support does not trigger underside release")
+	bad=underside.duplicate(true)
+	bad.landing.erase("contact_y")
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","no copied contact evidence means no underside release")
+	bad=underside.duplicate(true)
+	bad.reason_age=3
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","fresh catch remains controlled")
+	bad=underside.duplicate(true)
+	bad.cable.payout=18.0
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","ordinary longer line remains controlled")
+	bad=underside.duplicate(true)
+	bad.landing.drop_clear=false
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","blocked lower ray rejects direct underside release")
+	bad=underside.duplicate(true)
+	bad.landing={}
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","missing requested floor rejects direct underside release")
+	bad=underside.duplicate(true)
+	bad.landing.alternate=Vector2(810,270)
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","alternate retains existing separate recovery scope")
+	bad=underside.duplicate(true)
+	bad.rope_attached=false
+	bad.previous_reason=decision.reason
+	bad.reason_age=6
+	decision=Policy.decide(bad,goal,anchors)
+	check(decision.reason=="hauler releases grounded shaft catch" and not decision.action.primary,"bounded release keeps the short hook open while above-hull contact clears")
+	bad.reason_age=24
+	check(Policy.decide(bad,goal,anchors).reason!="hauler releases grounded shaft catch","release expires rather than looping")
+	bad=underside.duplicate(true)
+	bad.grounded=false
+	bad.rope_attached=false
+	check(Policy.decide(bad,goal,anchors).reason=="hauler lowers through observed shaft","existing airborne lowering resumes when true contact clears")
 	print("HAULER POLICY checks=",checks," failed=",failed)
 	quit(0 if failed == 0 else 1)

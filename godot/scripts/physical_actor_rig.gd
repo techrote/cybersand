@@ -1943,6 +1943,10 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 				walkable = false
 				break
 	var result := {"floor_y":floor_y,"walkable":walkable}
+	# The ordinary motor can call a rotated foot's contact grounded even
+	# when the contact is above the hull. Keep the true copied height for
+	# this policy's lower-shaft decision; no new body query or motor edit.
+	if rig_id == &"cw_hauler" and not _support.is_empty(): result["contact_y"] = float(Vector2(_support.position).y)
 	if rig_id == &"cw_trihex": result["stage_static"] = stage_static
 	# Hauler can lower through a short, locally observed open shaft instead
 	# of repeatedly casting back to the hanger. One shoulder may brush a lip;

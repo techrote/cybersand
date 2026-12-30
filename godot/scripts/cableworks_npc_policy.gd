@@ -104,6 +104,17 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 				var clearing_move := away*0.8 if not clearing or int(view.get("reason_age",0)) < 12 else clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8)
 				action.move = Vector2(clearing_move,0)
 				return {"action":action,"reason":"hauler clears obstructed alternate","target":target}
+		# An underside-held foot can report grounded while its physical contact
+		# lies above the hull. Do not keep pumping the short rope when the
+		# nominal lower shaft is actually open and floor far below. Permit
+		# a bounded released edge until normal ungrounded lowering owns it.
+		if hauler and target==goal and grounded and landing_height>20.0 and delta.y>10.0 and bool(landing.get("drop_clear",false)) and float(landing.get("contact_y",INF))<position.y-2.0:
+			var age: int=view.get("reason_age",0)
+			var stale_contact: bool=attached and float(cable.get("payout",INF))<=12.0 and velocity.length()<8.0 and age>=36
+			var releasing: bool=view.get("previous_reason","")=="hauler releases grounded shaft catch" and age<24
+			if stale_contact or releasing:
+				action.move=Vector2(clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8),0)
+				return {"action":action,"reason":"hauler releases grounded shaft catch","target":target}
 		# Stop pumping against an observed short catch when the requested
 		# support is safely below. Keep the release long enough for the body
 		# to move away before considering another hook. This is deliberately
