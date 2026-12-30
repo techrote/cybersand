@@ -60,7 +60,8 @@ func exercise() -> void:
 	check(not session.set_cable_npc_goal(1,Vector2.INF), "reject non-finite goal")
 	controller.turn_finished.connect(sample)
 	if host.paused: bench.toggle_pause()
-	await until(func() -> bool: return turn >= (360 if landing_case else 155) or not controller.active(), "NPC drive", 60000)
+	var limit := 650 if winchbug and "--landing-low" in OS.get_cmdline_user_args() else (360 if landing_case else 155)
+	await until(func() -> bool: return turn >= limit or not controller.active(), "NPC drive", 90000 if limit==650 else 60000)
 	controller.turn_finished.disconnect(sample)
 	check(controller.active(), controller.fault)
 	if not landing_case or mirror_case or missing_case: check(attached, "ordinary rig actually hooked")
@@ -108,5 +109,5 @@ func sample() -> void:
 	if block_case and initial_anchor.is_finite() and not invalidated:
 		bench.breakable.radius = 11
 		invalidated = bench.breakable.blast(Vector2i(initial_anchor.round()))
-	if turn in [1,12,36,72,120,155,220,300,360]:
+	if turn in [1,12,36,72,120,155,220,300,360,400,450,500,600,650]:
 		print("NPC turn=",turn," p=",rig.centre()," vel=",view.velocity," grounded=",view.grounded," rope=",view.rope_attached," decision=",session.get_cable_npc_decision(1))

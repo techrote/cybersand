@@ -673,3 +673,38 @@ arrival and general crowd/route intelligence are still unqualified by
 these narrowly successful local witnesses. Future work can move to a
 new rig or a substantive different observed approach, rather than
 replaying these now-proven two original/mirrored cases.
+
+## Follow-up: Winchbug true-radius deck braking (18:42)
+
+Windows Godot 4.7 / native `4986bf6b`, exact predecessor `344e4dcb`.
+The original heavy shoes supported-drive proof was only a local left
+relocation. This time the actual default Winchbug (150,215.95) was sent
+through the mounted Workbench controller to the existing lower deck
+(228,270). Native rope catch (226,171.18), supported driven walk, payout
+and ordinary release occur unmodified. At t199 the rig begins the lower
+supported approach. In stock, brakes engage t373 and hold the chassis
+at (234.85,276.92) to t650, without ever achieving even one stable
+sample. More time does not help: the 7-cell x-only brake threshold has
+settled outside the existing circular 9-cell goal radius owing to the
+6.92-cell vertical difference between goal marker and actual hull.
+
+One policy-only change: when the x proximity threshold would request
+braking, additionally require full distance within the same existing
+arrival radius. Preserve the independent early momentum brake and
+ordinary motor/gearing/forces. No new probes or native DLL changes,
+no new authored geometry, no relaxation of the arrival threshold.
+Same actual three-tick path now converges to (233.62,276.92), nearest
+point unchanged, 256 consecutive stable samples through t650,14/14.
+The receipt switches to settled on goal support at t397. Both tests
+exercise manual reassignment as before. This is a lower-deck local
+arrival, not a general routing/loaded-cargo qualification. No foreground
+computer use: the owner's desktop was reserved. Native test launch:
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_winchbug_lower.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_winchbug --winchbug --landing-low
+```
+
+Final registered lower fixture duplicated the 256 stable / 14 of 14 result.
+Existing left-deck regression unchanged: first hook (122,199.6651),
+final (137.8076,222.9172),276 stable through t360,11 of 11. CI launch
+registered on both platforms; Python launch file syntax passed.

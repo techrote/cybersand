@@ -72,7 +72,9 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 			if winchbug:
 				# The wide heavy shoes are more effective than the air pump. Drive
 				# toward the support slowly; stop driving while braking momentum.
-				var brake := absf(delta.x) < 7.0 or velocity.x * side > 16.0
+				# A floor can sit below its goal marker: horizontal proximity alone
+				# cannot authorize a permanent brace outside the arrival radius.
+				var brake := (absf(delta.x) < 7.0 and delta.length() <= GOAL_RADIUS) or velocity.x * side > 16.0
 				action.move = Vector2(0.0 if brake else clampf((delta.x - 0.45 * velocity.x) / 15.0,-0.85,0.85),1.0 if brake else 0.0)
 				return {"action":action,"reason":"winchbug braces on approach" if brake else "winchbug drives on supported deck","target":target}
 			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<(3.0 if target != goal else 6.0) or velocity.x*side>24.0) else 0.0)
