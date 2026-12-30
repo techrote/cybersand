@@ -1,0 +1,59 @@
+"""Stage a private Windows evaluator from committed files and pinned LFS objects."""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
+from package import CONSOLE, ENGINE, PLAYER, game, git, sha
+
+
+def stage(out, engine):
+    revision = git("rev-parse", "HEAD").decode().strip()
+    out.mkdir(parents=True, exist_ok=False)
+    info = game(out / "Play", revision)
+    binaries = out / "Engine"
+    binaries.mkdir()
+    for suffix, digest in [(".exe", PLAYER), ("_console.exe", CONSOLE)]:
+        path = binaries / (ENGINE + suffix)
+        shutil.copyfile(engine / path.name, path)
+        if sha(path) != digest:
+            raise ValueError("Use pinned Godot 4.7 Windows x64")
+        info[path.name] = digest
+    script = binaries / "notices.gd"
+    script.write_text('extends SceneTree\nfunc _initialize():\n\tprint(Engine.get_license_text())\n'
+                      '\tprint(JSON.stringify(Engine.get_copyright_info(),"  "))\n'
+                      '\tprint(JSON.stringify(Engine.get_license_info(),"  "))\n\tquit()\n', "utf8")
+    with (binaries / "NOTICES.txt").open("wb") as notices:
+        subprocess.run([str(path), "--headless", "--script", str(script)],
+                       cwd=binaries, stdout=notices, timeout=60, check=True)
+    script.unlink()
+    for name, target in [("01 Deckwalker", "--map=deckwalker"), ("02 Workbench", "--workbench")]:
+        launcher = (
+            '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
+            'set "APPDATA=%CD%\\Profile\\Data"\nset "LOCALAPPDATA=%CD%\\Profile\\Local"\n'
+            'if not exist "%APPDATA%" mkdir "%APPDATA%"\n'
+            'if not exist "%LOCALAPPDATA%" mkdir "%LOCALAPPDATA%"\n'
+            f'"Engine\\{ENGINE}.exe" --path Play\\godot --rendering-method forward_plus '
+            '--rendering-driver vulkan --windowed --resolution 1440x900 '
+            f'--log-file "%CD%\\Profile\\play.log" -- {target} --desk --pilot-by-instance --lighting\n'
+            'if errorlevel 1 pause\n'
+        )
+        (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
+    guide = git("show", revision + ":docs/operations/deckwalker.md").decode("utf8")
+    (out / "START HERE.md").write_text(guide.replace("](../../godot/", "](Play/godot/"), "utf8")
+    info["files"] = {p.relative_to(out).as_posix(): sha(p) for p in sorted(out.rglob("*")) if p.is_file()}
+    (out / "binding.json").write_text(json.dumps(info, indent=2) + "\n", "utf8")
+    archive = Path(shutil.make_archive(str(out), "zip", out.parent, out.name))
+    archive.with_suffix(".sha256").write_text(f"{sha(archive)}  {archive.name}\n", "ascii")
+    print(revision, archive, sha(archive))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("destination", type=Path)
+    parser.add_argument("engine", type=Path)
+    options = parser.parse_args()
+    stage(options.destination.resolve(), options.engine.resolve())
