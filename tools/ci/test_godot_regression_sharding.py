@@ -1542,6 +1542,7 @@ class CableworksLaunchTests(unittest.TestCase):
             "npc_hauler": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-right", "--hauler", "--ride=cw_hauler"),
             "npc_hauler_recovery": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--missing-landing"),
             "npc_dynamic_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
+            "npc_hanger_recovery": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
             "npc_hauler_recovery_intact": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
             "npc_hauler_policy": (),
             "npc_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--cable-npc-mirror"),

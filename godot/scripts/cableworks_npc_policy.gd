@@ -25,7 +25,9 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	if not landing.is_empty():
 		# On a real local deck, walking is safer than immediately throwing
 		# another hook. Countersteer through the ordinary contact motor.
-		if grounded and delta.length() <= GOAL_RADIUS and velocity.length() <= 4.0 and (not hauler or target == goal or absf(delta.x) <= 3.0):
+		var landing_height := float(landing.get("floor_y",INF))-position.y
+		var settled_alternate := hauler and target != goal and bool(landing.walkable) and absf(delta.x) <= 3.0 and absf(delta.y) <= 16.0 and landing_height >= 3.0 and landing_height <= 12.0
+		if grounded and velocity.length() <= 4.0 and (settled_alternate or (delta.length() <= GOAL_RADIUS and (not hauler or target == goal or absf(delta.x) <= 3.0))):
 			action.move = Vector2(0,1) if hauler or winchbug else Vector2.ZERO
 			return {"action":action,"reason":"settled on alternate support" if target != goal else "settled on goal support","target":target}
 		if grounded and (bool(landing.walkable) or delta.length() <= GOAL_RADIUS):
@@ -37,6 +39,20 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 				return {"action":action,"reason":"winchbug braces on approach" if brake else "winchbug drives on supported deck","target":target}
 			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<(3.0 if target != goal else 6.0) or velocity.x*side>24.0) else 0.0)
 			return {"action":action,"reason":"walk / brake on alternate deck" if target != goal else "walk / brake on goal deck","target":target}
+		# A high hanger can register side contact as grounded. Treat this
+		# as a stale short catch only with a genuinely observed lower deck.
+		# Use ordinary movement, release and gravity; no special force.
+		if hauler and not bool(landing.walkable) and delta.y > 20.0 and absf(delta.x) <= 36.0:
+			var high_age: int = view.get("reason_age",0)
+			var high_clearing: bool = view.get("previous_reason","") == "hauler clears high catch" and high_age < 54
+			var high_stall: bool = delta.y > 82.0 and attached and float(cable.get("payout",INF)) <= 12.0 and velocity.length() < 8.0 and high_age >= 36
+			if high_stall or high_clearing:
+				var outward := signf(position.x-target.x)
+				if attached: outward = signf(position.x-Vector2(view.get("anchor",target)).x)
+				if outward == 0.0: outward = -side
+				var drive := outward*0.85 if not high_clearing or high_age < 15 else clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8)
+				action.move = Vector2(drive,0)
+				return {"action":action,"reason":"hauler clears high catch","target":target}
 		# A destroyed landing can leave a hooked Hauler braced on the
 		# side of a hanger. Its contacts count as grounded even though
 		# the actual destination is far below. Release the short line

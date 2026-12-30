@@ -1799,22 +1799,26 @@ func cable_npc_landing(goal: Vector2) -> Dictionary:
 	if not configured or not fault.is_empty() or _parts.is_empty() or not goal.is_finite(): return {}
 	var state := get_world_2d().direct_space_state
 	var from := centre()
-	var landing := _cable_npc_landing_at(goal,state,from)
+	# Keep established close-deck contact tolerances; a distant Hauler
+	# needs a broader footing before committing to a descent.
+	var landing := _cable_npc_landing_at(goal,state,from,absf(goal.x-from.x)>12.0 or absf(goal.y-from.y)>10.0)
 	if not landing.is_empty(): return landing
 	# Only probe nearby alternatives after a real missing/occupied landing,
 	# and only when close enough to observe the immediate destination.
-	if absf(goal.x-from.x) > 48.0 or absf(goal.y-from.y) > 82.0: return {}
+	if absf(goal.x-from.x) > 48.0 or absf(goal.y-from.y) > (120.0 if rig_id == &"cw_hauler" else 82.0): return {}
 	var side := -1.0 if from.x < goal.x else 1.0
-	for offset: float in [14.0*side,-14.0*side,28.0*side,-28.0*side]:
+	var pockets := [14.0*side,-14.0*side,28.0*side,-28.0*side]
+	if rig_id == &"cw_hauler": pockets.append_array([42.0*side,-42.0*side])
+	for offset: float in pockets:
 		var alternative := goal + Vector2(offset,0)
-		landing = _cable_npc_landing_at(alternative,state,from)
+		landing = _cable_npc_landing_at(alternative,state,from,false)
 		if not landing.is_empty():
 			landing["alternate"] = alternative
 			return landing
 	return {}
 
 
-func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2) -> Dictionary:
+func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true) -> Dictionary:
 	# A ray beginning inside rock can miss it. Reject occupied head/torso
 	# sample points first, before accepting a floor beneath that pocket.
 	for offset: Vector2 in [Vector2(-4,-5),Vector2(0,-5),Vector2(4,-5),Vector2.ZERO]:
@@ -1824,12 +1828,18 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		point.exclude = _exclusions
 		if not state.intersect_point(point,1).is_empty(): return {}
 	var supports := []
-	for x: float in [-4.0, 0.0, 4.0]:
+	var wide_hauler := rig_id == &"cw_hauler" and wide
+	var footprint := [-7.0,-4.0,0.0,4.0,7.0] if wide_hauler else [-4.0,0.0,4.0]
+	for x: float in footprint:
 		var origin := goal + Vector2(x, 0)
 		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions))
 		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
+		if rig_id == &"cw_hauler" and not _static_hit(hit): return {}
 		supports.append(float(hit.position.y))
-	if absf(supports[0]-supports[2]) > 4.0: return {}
+	if wide_hauler:
+		if float(supports.max())-float(supports.min()) > 4.0: return {}
+	elif absf(supports[0]-supports[2]) > 4.0: return {}
+	var floor_y: float = supports[2] if wide_hauler else supports[1]
 	var walkable := absf(goal.y-from.y) <= 10.0 and absf(goal.x-from.x) <= 32.0
 	if walkable:
 		var obstruction := state.intersect_ray(PhysicsRayQueryParameters2D.create(from, goal, TERRAIN_MASK, _exclusions))
@@ -1837,10 +1847,10 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		for fraction: float in [0.25,0.5,0.75]:
 			var sample := from.lerp(goal,fraction)
 			var floor_hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(sample,sample+Vector2(0,23),TERRAIN_MASK,_exclusions))
-			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-supports[1]) > 5.0:
+			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-floor_y) > 5.0:
 				walkable = false
 				break
-	var result := {"floor_y":supports[1],"walkable":walkable}
+	var result := {"floor_y":floor_y,"walkable":walkable}
 	# Hauler can lower through a short, locally observed open shaft instead
 	# of repeatedly casting back to the hanger. One shoulder may brush a lip;
 	# the centre and at least one shoulder must have a clear approach.

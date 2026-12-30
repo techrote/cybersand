@@ -79,5 +79,44 @@ func _initialize() -> void:
 	view.landing = {}
 	decision = Policy.decide(view,goal,anchors)
 	check(decision.reason != "hauler clears obstructed alternate","no observed support prevents alternate recovery")
+	goal = Vector2(228,270)
+	view.position = Vector2(235,174)
+	view.anchor = Vector2(230,171)
+	view.grounded = true
+	view.landing = {"walkable":false,"floor_y":284.0}
+	view.rope_attached = true
+	view.reason_age = 40
+	view.previous_reason = "pump and reel"
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler clears high catch" and decision.action.move.x > 0 and not decision.action.primary,"high side contact releases nominal valid lower support")
+	view.rope_attached = false
+	view.grounded = false
+	view.previous_reason = decision.reason
+	view.reason_age = 18
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler clears high catch" and decision.action.move.x < 0,"high clear returns toward observed deck with ordinary steering")
+	view.reason_age = 54
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears high catch","high clearing expires")
+	view.landing = {}
+	view.reason_age = 18
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears high catch","lost support stops high clearing")
+	view.landing = {"walkable":false,"floor_y":284.0}
+	view.rope_attached = true
+	view.previous_reason = "pump and reel"
+	view.reason_age = 2
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler clears high catch" and decision.action.primary,"fresh high catch remains owned")
+	view.position = Vector2(186.25,279.87)
+	view.velocity = Vector2.ZERO
+	view.grounded = true
+	view.rope_attached = false
+	view.landing = {"walkable":true,"floor_y":287.0,"alternate":Vector2(186,270)}
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "settled on alternate support" and not decision.action.primary,"low alternate uses measured floor clearance instead of nominal goal radius")
+	view.position = Vector2(186,260)
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "settled on alternate support","side contact far above floor does not settle")
 	print("HAULER POLICY checks=",checks," failed=",failed)
 	quit(0 if failed == 0 else 1)

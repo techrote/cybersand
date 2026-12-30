@@ -308,6 +308,7 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_hauler": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-right", "--hauler", "--ride=cw_hauler"),
     "test_cableworks_npc_hauler_recovery": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler", "--missing-landing"),
     "test_cableworks_npc_dynamic_landing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
+    "test_cableworks_npc_hanger_recovery": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
     "test_cableworks_npc_hauler_recovery_intact": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_hauler"),
     "test_cableworks_npc_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--cable-npc-mirror"),
     "test_cableworks_npc_missing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--missing-landing"),
