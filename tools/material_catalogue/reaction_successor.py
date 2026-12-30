@@ -61,6 +61,18 @@ SURFACE_CHANGED = {
     "native/src/world.cpp":
         "d1d319a52c951b4708d58dc0d9c850f094826b864d046e298db48bbc759146de",
 }
+STRUCTURES_MISSION = "STRUCTURES-33"
+STRUCTURES_PREDECESSOR = "99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b"
+STRUCTURES_COMMIT = "73a0aa23717697b9c990a59bb28c3f759c475632"
+STRUCTURES_RECORD = "docs/audits/2026-12-29-structures-source-transition.md"
+STRUCTURES_CHANGED = {
+    "native/include/cybersand/world.hpp":
+        "7eb4842a8c4f332d33a2f6ce3537a8aedbfac3f549eb1b74ee11ebabbb1eefa9",
+    "native/src/world.cpp":
+        "27978d9342f693b5350ac5890f47856605dbd046093d6d73c2048adc0db2ac1d",
+    "native/src/world_wave.inc":
+        "17b83a0db3c0633f78d72a17689e7db7477b29dc37f0d230676da10e002cd999",
+}
 RETAINED = 318
 ALLOCATED = 329
 NAMES = (
@@ -242,6 +254,14 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     require(set(SURFACE_CHANGED) == {"native/src/world.cpp"}
             and SURFACE_CHANGED.keys() <= names, "cold surfaces may change only the World implementation")
     surface_record = [SURFACE_MISSION, ACTIVE_WATER_COMMIT, SURFACE_PREDECESSOR, SURFACE_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT))
+            and guard._is_ancestor(repository, SURFACE_COMMIT, STRUCTURES_PREDECESSOR)
+            and guard._is_ancestor(repository, STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT)
+            and guard._is_ancestor(repository, STRUCTURES_COMMIT, head), "structures source outside retained ancestry")
+    require(set(STRUCTURES_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp", "native/src/world_wave.inc"}
+            and STRUCTURES_CHANGED.keys() <= names, "structures requires the World header, source and Wave implementation")
+    structures_record = [STRUCTURES_MISSION, SURFACE_COMMIT, STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -279,9 +299,17 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             surface_record.extend((name, accepted, final))
         require(guard.sha(guard._retained_file(repository, SURFACE_COMMIT, name)) == final,
                 "cold surfaces source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, STRUCTURES_PREDECESSOR, name)) == final,
+                "structures predecessor mismatch: " + name)
+        reviewed = STRUCTURES_CHANGED.get(name, final)
+        if name in STRUCTURES_CHANGED:
+            require(reviewed != final, "structures source unchanged: " + name)
+            structures_record.extend((name, final, reviewed))
+        require(guard.sha(guard._retained_file(repository, STRUCTURES_COMMIT, name)) == reviewed,
+                "structures source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == final, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == reviewed, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
@@ -289,6 +317,7 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     guard._successor_record(repository, BUSY_RECORD, busy_record)
     guard._successor_record(repository, ACTIVE_WATER_RECORD, water_record)
     guard._successor_record(repository, SURFACE_RECORD, surface_record)
+    guard._successor_record(repository, STRUCTURES_RECORD, structures_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -298,6 +327,10 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "structures_transition": {"mission": STRUCTURES_MISSION, "record": STRUCTURES_RECORD,
+                                      "predecessor_commit": STRUCTURES_PREDECESSOR,
+                                      "source_commit": STRUCTURES_COMMIT,
+                                      "changed_inputs": sorted(STRUCTURES_CHANGED)},
             "cold_surfaces_transition": {"mission": SURFACE_MISSION, "record": SURFACE_RECORD,
                                          "predecessor_commit": SURFACE_PREDECESSOR,
                                          "source_commit": SURFACE_COMMIT,

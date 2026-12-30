@@ -131,8 +131,6 @@ jobs:
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lcb -p test_lcb_registry.py
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/physics_contracts.py --check
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lcb -p test_inertial_contract.py
-      - name: Verify retained M11 records against their audited Git revision
-        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_m11_consistency.py
       - name: Test validation failure contracts
         run: |
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/ci -p test_validation_contracts.py

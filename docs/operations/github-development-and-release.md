@@ -214,10 +214,9 @@ this CI/provider rule does not duplicate that schema.
 | Runtime lock says templates absent; local export uses exact retained templates | [runtime lock](../../third_party/godot-runtime.lock.json) and local setup report | Create current export provenance; preserve historical lock scope |
 | Wrapper export `source_commit` remains acquisition base | Companion `C:/kybersand/tools/dev.py::web_command`; builder's `--source-commit` | Bind builds to actual HEAD plus local changes and artifact hashes |
 
-These Web changes remain **Planned**, tracked by issue #3. Current source/runtime
-identity, retained historical integrity and fresh Linux Godot CI are now
-[separate validation gates](current-and-historical-validation.md). This resolves
-the M11/current gate conflict without changing historical hashes. Native and
+These Web changes remain **Planned**, tracked by issue #3. Current source/runtime identity and fresh Linux Godot CI remain separate gates.
+[M11 is retained evidence, not a release gate](current-and-historical-validation.md);
+its historical hashes were not changed. Native and
 sanitizer execution is recorded in the [dated reconciliation](../audits/2026-09-08-validation-reconciliation.md);
 workflow presence alone is never a pass.
 

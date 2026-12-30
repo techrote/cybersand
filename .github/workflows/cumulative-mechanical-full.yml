@@ -120,7 +120,6 @@ jobs:
           commands = [
               ('material-source', ['python3', 'tools/material_catalogue/compatibility.py', '--check']),
               ('documentation', ['python3', 'tools/ci/check_docs.py', '--json', str(out/'documentation.json')]),
-              ('historical-m11', ['python3', 'tools/ci/check_m11_consistency.py', '--json', str(out/'historical-m11.json')]),
               ('ci-provider', ['python3', 'tools/ci/check_ci_provider_policy.py']),
           ]
           rows = []

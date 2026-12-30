@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
-        "run_id": 52443948541,
-        "artifact_id": 18112364359,
-        "zip_sha256": "170b6066206d0c57548563a8fdad41978033b02918680b8160451323619ef37e",
-        "artifact_name": "cumulative-runtime-native-linux-52443948541-1",
+        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
+        "run_id": 52628175238,
+        "artifact_id": 18189124601,
+        "zip_sha256": "0a545ccbb42a0d0bd130c359c1d781fe086ce3a393e6740adae89c048e6e04aa",
+        "artifact_name": "cumulative-runtime-native-linux-52628175238-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
-        "run_id": 52443948541,
-        "artifact_id": 18112846634,
-        "zip_sha256": "8703d2b149c6a3a385745786dc36a088c9b1ac3f558e729650b735418b7241b1",
-        "artifact_name": "cumulative-runtime-native-windows-52443948541-1",
+        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
+        "run_id": 52628175238,
+        "artifact_id": 18190496484,
+        "zip_sha256": "bddead969400767aa88dee3860a78c0a5b79b2199525ed3729c9dbe9266fd542",
+        "artifact_name": "cumulative-runtime-native-windows-52628175238-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Busy Worlds selects Windows and Linux archives from run 52443948541 at a43bcb1d2786d37a89ea2bacbf6859a4439660e1. The Rapier selection is unchanged. Application qualification is recorded separately.",
+  "scope": "Structures & Mechanics Lab selects Windows and Linux archives from run 52628175238 at 4a45d2381a54532edbcf67304cd76afaf795ad81. The Rapier selection is unchanged. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -594,5 +594,53 @@
       }
     },
     "scope": "Busy Worlds selects Windows and Linux archives from run 52433988169 at 57a8a3d1faedc2bb21e5bebb767df8099227f50d. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_busy_worlds_52443948541": {
+    "native_source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
+    "native_run_id": 52443948541,
+    "selection_sha256": "d276c9316e4e8775fc36ef3f5dd596633023f8cfd3e716e80926eecc21a0f4bf",
+    "platforms": {
+      "linux": {
+        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
+        "run_id": 52443948541,
+        "artifact_id": 18112364359,
+        "zip_sha256": "170b6066206d0c57548563a8fdad41978033b02918680b8160451323619ef37e",
+        "artifact_name": "cumulative-runtime-native-linux-52443948541-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "a43bcb1d2786d37a89ea2bacbf6859a4439660e1",
+        "run_id": 52443948541,
+        "artifact_id": 18112846634,
+        "zip_sha256": "8703d2b149c6a3a385745786dc36a088c9b1ac3f558e729650b735418b7241b1",
+        "artifact_name": "cumulative-runtime-native-windows-52443948541-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Busy Worlds selects Windows and Linux archives from run 52443948541 at a43bcb1d2786d37a89ea2bacbf6859a4439660e1. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_structures_52611888763": {
+    "native_source": "37ea90698e8b8d67f5fb750535c45a82f35f99e2",
+    "native_run_id": 52611888763,
+    "selection_sha256": "41c2830b6bf96de8f11524a55fa874281ab85e9177d105fd062c5b7ad072bba2",
+    "platforms": {
+      "linux": {
+        "source": "37ea90698e8b8d67f5fb750535c45a82f35f99e2",
+        "run_id": 52611888763,
+        "artifact_id": 18184625914,
+        "zip_sha256": "1f7f952456d96a1219921c79faed8f128c1307ecd74d0b652c51f75ee7bba6f6",
+        "artifact_name": "cumulative-runtime-native-linux-52611888763-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "37ea90698e8b8d67f5fb750535c45a82f35f99e2",
+        "run_id": 52611888763,
+        "artifact_id": 18183351638,
+        "zip_sha256": "efef8c0acd6d09da6cd4339ebd547df2f47e02c5005c0e647fe20b5c8033dfbf",
+        "artifact_name": "cumulative-runtime-native-windows-52611888763-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Structures & Mechanics Lab selects Windows and Linux archives from run 52611888763 at 37ea90698e8b8d67f5fb750535c45a82f35f99e2. The Rapier selection is unchanged. Application qualification is recorded separately."
   }
 }

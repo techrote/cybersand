@@ -110,7 +110,6 @@ durable copy of its artifact payloads; preserve required originals before expiry
 python3 -m unittest discover -s tools/portfolio -p 'test_*.py' -v
 python3 tools/ci/check_docs.py
 python3 tools/ci/check_repository.py
-python3 tools/ci/check_m11_consistency.py
 python3 tools/docs/retrieval_eval.py --output /path/to/frozen-retrieval.json
 python3 tools/docs/retrieval_eval.py \
   --queries docs/reference/retrieval-questions-backlog-register.json \

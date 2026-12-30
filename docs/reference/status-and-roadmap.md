@@ -10,6 +10,19 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Structural authoring and local collapse · review candidate
+
+The [Structures & Mechanics Lab](../operations/breakable-worlds.md) adds optional
+start data on top of merged #1083 and #1084. The Glasshouse canvas pairs
+two suspended bays with a walkable gallery. Play remains authoritative.
+Fixed regions, seam boundaries and ties participate in ordinary discovery.
+Authored impact floors use a speed-loss estimate. Foreground release into
+Play is independent of carrying load. See the
+[handoff and limitations](../architecture/objectshard-under-collapse.md#who-owns-a-foreground-support)
+and [Windows comparisons](../operations/destruction-at-scale.md).
+Cable elasticity, separate axial and shear laws and simulation replay remain
+outside this implementation.
+
 ## Salt Choir · The Living Machine · Windows candidate
 
 The [combined district](../operations/living-machine.md) adds one editable
@@ -17,8 +30,7 @@ The [combined district](../operations/living-machine.md) adds one editable
 witnesses include both water routes, the wet kelp beds, the crop press,
 its coral receiver and the cast rack feeding the roof still. The press is finite. There is
 no claim of a perpetual harvest or an actor route. This uses the existing
-native materials and Breakable seams. The separate #1088 and #1089
-branches have independent registry changes. Five Workbench bookmarks frame
+native materials and Breakable seams. The #1088 structural authoring changes are now admitted; #1089 has independent registry changes. Five Workbench bookmarks frame
 the main processes. Split brass fittings mark manual releases on the trim
 plane. The [visual pass](../../tools/living_machine/evidence.md) preserves
 the Play bytes and all three editable wall planes.

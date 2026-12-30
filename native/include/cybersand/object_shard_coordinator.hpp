@@ -760,13 +760,20 @@ public:
     static constexpr std::uint32_t kStrainEvery = 4;
     static constexpr std::uint32_t kStrainSettles = 8; // Answers a new World has to come to rest in.
     void set_strength(bool on);
+    [[nodiscard]] bool set_structure(StructuralPlan plan);
+    [[nodiscard]] bool cut_join(const std::string& id);
+    [[nodiscard]] bool impact(std::int64_t x,std::int64_t y,double speed,double mass);
+    [[nodiscard]] const StructuralPlan& structure() const noexcept { return structure_; }
+    [[nodiscard]] const StructuralEvent& last_event() const noexcept { return last_event_; }
+    [[nodiscard]] bool rooted(std::int64_t x,std::int64_t y) const noexcept;
+    [[nodiscard]] std::span<const std::pair<std::int64_t,std::int64_t>> impact_cells() const noexcept { return impact_cells_; }
     void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
     // What is published: safe to read while the next answer is being worked out.
     [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
     [[nodiscard]] float strain_at(std::int64_t x,std::int64_t y) const {beside_.wait();return strain_.at(x,y);}
     void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_stands();if (strength_) strain_.strike(x,y,weight);}
     void strain_stands() {beside_.wait();strain_.settled();} // An edit or a blow ends the settling.
-    void strain_taken() noexcept {strain_.taken();}
+    void strain_taken() noexcept {strain_.taken();impact_cells_.clear();}
     // What stands on the canvas right now, one bit a cell, 64 by 64 a tile. Loose pieces are not in it.
     [[nodiscard]] std::span<const std::array<std::uint64_t,64>> standing_rows() const noexcept {return tile_rows_;}
     void set_burst(float at) {if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->set_burst(at);}
@@ -971,6 +978,9 @@ public:
     [[nodiscard]] Outcome acknowledge_fragment_placement(const FragmentPlacementReservation& reservation,
         std::span<const TerrainReceipt> installed);
     [[nodiscard]] Result prepare_next();
+    // Admit an authored front-plane rectangle directly into an empty Play footprint.
+    // Precommit can be cancelled. The usual three receipts own activation.
+    [[nodiscard]] Result prepare_foreground(Bounds footprint, Material material);
     [[nodiscard]] Result acknowledge(const Acknowledgement& receipt);
     [[nodiscard]] Result cancel(std::uint64_t transaction);
     [[nodiscard]] Result ingest(const TransferRequest& request);
@@ -1133,6 +1143,13 @@ private:
     [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     void answer_strain();
+    void publish_loads();
+    void check_joins();
+    void retire_join(std::size_t index,StructuralCause cause);
+    StructuralPlan structure_;
+    StructuralEvent last_event_;
+    std::vector<std::pair<std::int64_t,std::int64_t>> impact_cells_;
+    std::vector<std::string> retired_joins_;
     StrainField strain_;
     std::vector<MutationJournal::Burst> bursts_;
     // One helper for work that reads and writes only its own values, done beside the owner's
@@ -1140,7 +1157,8 @@ private:
     // it works on, so it is joined first.
     mutable Beside beside_;
     std::vector<std::array<std::uint64_t,64>> strain_rows_;
-    std::vector<std::uint32_t> strain_bodies_;
+    std::vector<std::uint32_t> strain_bodies_, next_bodies_;
+    std::vector<std::uint8_t> strain_counts_, next_counts_;
     bool strength_{};
     [[nodiscard]] Result write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value);
     struct DiagnosticObstructionInjection {
@@ -1379,6 +1397,7 @@ private:
     [[nodiscard]] const BodyView* body(Handle handle) const noexcept;
     void preserve_material_point_velocity(Handle handle, MassProperties previous) noexcept;
     [[nodiscard]] Outcome capture_component(std::uint32_t root);
+    [[nodiscard]] Outcome prepare_capture(Bounds bounds, std::uint32_t root, bool original, bool foreground);
     [[nodiscard]] Outcome capture_fragment(Handle parent);
     Outcome prepare_reabsorption(const ShardEditRequest& request,bool lay=false,bool crumble=false);
     [[nodiscard]] bool validate_reabsorption() const noexcept;
