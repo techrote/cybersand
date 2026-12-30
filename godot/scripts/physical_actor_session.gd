@@ -1791,7 +1791,14 @@ func advance(delta: float) -> void:
 				elif stage.is_empty() and CableNpc.hauler_side_drop_needed(view,cable_goal.goal):
 					view["stage_opportunity"]=_rigs[index].cable_npc_hauler_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
 					if view.stage_opportunity.is_empty(): view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column"}
-			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
+			var peer_bodies: Array[RID] = []
+			for peer: int in range(_rigs.size()):
+				if peer == index: continue
+				for body: RigidBody2D in _rigs[peer].bodies():
+					if is_instance_valid(body): peer_bodies.append(body.get_rid())
+			var held: RigidBody2D = _rigs[index].held_body()
+			view["peer_hook"] = bool(view.get("rope_attached",false)) and is_instance_valid(held) and held.get_rid() in peer_bodies
+			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors(peer_bodies))
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
 			if wait.has("peer_wait_instance"):_cable_npc_debug[index]["peer_wait_instance"]=wait.peer_wait_instance
 			var air_stage: Dictionary = result.get("air_stage",view.air_stage)

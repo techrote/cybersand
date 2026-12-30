@@ -1778,7 +1778,7 @@ func _ray(from: Vector2, to: Vector2) -> Dictionary:
 
 
 # Read-only, complete before command processing; separate from motor budget.
-func cable_npc_anchors() -> PackedVector2Array:
+func cable_npc_anchors(peer_bodies: Array[RID] = []) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	if not configured or not fault.is_empty() or _parts.is_empty(): return points
 	var origin := centre()
@@ -1789,7 +1789,8 @@ func cable_npc_anchors() -> PackedVector2Array:
 		var direction := Vector2(x, -sqrt(1.0 - x*x))
 		var query := PhysicsRayQueryParameters2D.create(origin, origin + direction * (reach - 1.0), TERRAIN_MASK, _exclusions)
 		var hit := state.intersect_ray(query)
-		if _holds(hit): points.append(hit.position)
+		# A peer remains a real occluder; never raycast through it to a remote catch.
+		if _holds(hit) and not hit.rid in peer_bodies: points.append(hit.position)
 	return points
 
 

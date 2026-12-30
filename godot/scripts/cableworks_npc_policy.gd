@@ -50,6 +50,10 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	var delta := target - position
 	var side := signf(delta.x)
 	var profile: String = cable.get("profile", view.get("model",""))
+	# A cast may meet a moving peer between the observation and motor step.
+	# Release through the normal primary edge; don't tow another actor.
+	if bool(view.get("peer_hook",false)):
+		return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"release peer long rope","target":target}
 	if profile == "cw_trihex":
 		return decide_trihex(view,goal,target,anchors)
 	var sidejet := profile == "cw_sidejet"

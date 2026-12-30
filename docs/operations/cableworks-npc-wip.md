@@ -857,3 +857,60 @@ checked. Next meaningful dependency: mixed *moving* policies need a
 live body-aware anchor choice/avoidance (distinguish a peer from
 usable support rather than extending the parked rule), or a distinct
 rig/physical traversal challenge; don't claim generalized crowd AI.
+
+### 2026-12-30 23:42 — independent moving-peer long-rope avoidance
+
+The previous mixed parked-peer rule was deliberately scoped to an idle
+Hauler. It did not prevent an actively moving peer from becoming an
+ordinary physical anchor. Both mixed rigs use the same collision layer
+as terrain. A scan that simply accepted `_holds(hit)` could choose the
+other rig's body and exert a reaction on it. This is a policy issue,
+not a reason to remove ordinary player-to-body interactions.
+
+The policy readback now passes current peer body RIDs to the existing
+nine-ray scan; a first hit on any peer remains an occluder, never a ray
+tunnel to an anchor behind it. Static and detached material anchors
+remain eligible under the same `_holds` law, and the physical motor and
+human input stay unchanged. If a peer moves into a cast after the scan,
+a copied observation of the currently held peer RID requests an ordinary
+primary-release edge at the next policy decision. No applied force,
+rerouting of the physics motor, direct movement or global path script.
+The fallback release guard itself was not exercised in the matched
+candidate because no peer was latched. Short Trihex claws and broad
+moving-rubble navigation remain distinct future work.
+
+Matched actual native two-rig active experiment: Winchbug x130 and
+Hauler x150, y216; both granted the same (150,219) at launch, decision
+period three; at turn 300 the Hauler receives its independent (228,270)
+goal. The stock controller/session were restored for the negative arm;
+the optional peer-filter scan was available only to the test observer.
+Stock native 310 scan samples contained at least one genuinely eligible
+peer hit; 48 actual completed rope-hold turns referenced the other rig's
+native body RID, longest run 39, minimum centre gap 9.677. It still
+settled both (636/690 stable samples), but failed the new peer-hold gate.
+Candidate 334 such observation samples excluded; zero actual peer hold
+turns, ordinary nonpeer hook seen, minimum gap 12.221, both independent
+real endpoints 659/801 stable samples by t1100. Candidate 15/15 native
+checks, stock 14/15 expected negative. The active assertion deliberately
+requires departure target retention and both physical endpoints, not
+that the peer occupies a particular pocket exactly at reassignment;
+the distinct parked test still requires strict observed vacate/resume.
+Parked preserved 14/14, wait 240, minimum gap 19.882, displacement
+0.025805, t333/t334 vacated/resumed, stable endpoints 87/638, matching
+previous qualification. Native DLL 4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496,
+Rapier2D 0.35.2, Windows Godot 4.7 official, headless. Both normal
+human retakes retire their policy receipts. This is bounded physical
+peer avoidance, not guaranteed collision-free crowd navigation.
+
+Separate actual normal Vulkan Forward+ GTX1650 SUPER hands-on on the
+same candidate: entered both goals via Workbench Configuration /
+Controllers, default six ticks; resumed via P. At t73 Hauler visibly
+hung from a static overhead deck, Winchbug on the upper deck. At t312
+Hauler reported pump/reel, alternate target (122,219), static shelf
+anchor (122,199.6341), 52 accepted / 0 refused. Paused, sent new goal
+(228,270) via UI, and resumed; at t411 visible traversing, t611 on lower
+deck while Winchbug stayed above, t819 Hauler receipt "settled on goal
+support", anchor none, 137 accepted / 0 refused. This is actual UI
+play, not the native 3-tick metrics or exhaustive proof of every rope
+attachment. Closed the isolated game normally, exit 0. No material
+or engine binary changes, no player authority change.

@@ -19,6 +19,11 @@ var resumed:=-1
 var same_rids:=true
 var first_rid:RID
 var second_rid:RID
+var peer_candidate_samples:=0
+var peer_hold_samples:=0
+var peer_hold_max:=0
+var peer_hold_run:=0
+var genuine_nonpeer_hook:=false
 
 func exercise()->void:
 	if not check(session._rigs.size()==2,"two peers in same scene"):return
@@ -44,13 +49,22 @@ func exercise()->void:
 		check(longest_wait>=120 and min_gap>14.0,"occupied goal waits physically on local support without repeated peer impacts")
 		check(parked_shift<0.5 and parked_receipt_clean,"parked peer remains undisturbed and uncommanded before its own grant")
 		check(not session.get_cable_npc_decision(1).has("peer_wait_instance"),"mixed wait receipt retires when physical occupancy clears")
-	check(retarget and vacated>300 and resumed>=vacated and resumed<=vacated+9,"normal reassignment frees original goal and waiter resumes promptly")
+	if simultaneous:
+		# The active Hauler need not occupy the nominal shared goal at the
+		# reassignment turn. Require its independent new destination instead.
+		check(retarget and session.get_cable_npc_decision(2).get("target",Vector2.INF)==departure,"active Hauler receives and retains independent departure")
+	else:
+		check(retarget and vacated>300 and resumed>=vacated and resumed<=vacated+9,"normal reassignment frees original goal and waiter resumes promptly")
 	check(first_stable>=24 and second_stable>=24,"both physically settled on separate original and departure goals")
+	if simultaneous:
+		check(peer_candidate_samples>0,"actual moving peer obscures a previously eligible cast ray")
+		check(peer_hold_max<=6 and genuine_nonpeer_hook,"ordinary support still used and peer long rope cannot persist")
 	check(same_rids and controller.active() and rig.fault.is_empty() and other.fault.is_empty(),"same native bodies remain finite")
 	for id in [1,2]:
 		var cfg:Dictionary=session.workbench_configuration(id)
 		cfg.source="human"
 		check(session.set_workbench_control(id,cfg) and session.get_cable_npc_decision(id).is_empty(),"manual retake retires each goal")
+	print("PEER ANCHORS blocked_samples=",peer_candidate_samples," peer_hold_samples=",peer_hold_samples," max=",peer_hold_max," nonpeer_hook=",genuine_nonpeer_hook)
 	print("PEER END min_gap=",min_gap," wait=",longest_wait," parked_shift=",parked_shift," vacated=",vacated," resumed=",resumed," first_stable=",first_stable," second_stable=",second_stable," body1=",rig.centre()," body2=",other.centre())
 
 func settled(v:Dictionary,destination:Vector2)->bool:
@@ -63,6 +77,23 @@ func sample()->void:
 	var ra:Dictionary=session.get_cable_npc_decision(1)
 	var rb:Dictionary=session.get_cable_npc_decision(2)
 	var gap:=Vector2(a.position).distance_to(b.position)
+	if simultaneous:
+		var held_peer:=false
+		for pair: Array in [[rig,other],[other,rig]]:
+			var actor:Node=pair[0]
+			var peer:Node=pair[1]
+			var peer_rids:Array[RID]=[]
+			for body:RigidBody2D in peer.bodies(): peer_rids.append(body.get_rid())
+			if actor.cable_npc_anchors().size()>actor.cable_npc_anchors(peer_rids).size(): peer_candidate_samples+=1
+			var held:RigidBody2D=actor.held_body()
+			if actor.observation().rope_attached:
+				if is_instance_valid(held) and held.get_rid() in peer_rids: held_peer=true
+				else: genuine_nonpeer_hook=true
+		if held_peer:
+			peer_hold_samples+=1
+			peer_hold_run+=1
+			peer_hold_max=maxi(peer_hold_max,peer_hold_run)
+		else:peer_hold_run=0
 	min_gap=minf(min_gap,gap)
 	same_rids=same_rids and rig.bodies()[0].get_rid()==first_rid and other.bodies()[0].get_rid()==second_rid
 	if simultaneous and ra.has("peer_wait_instance"):unexpected_mixed_wait=true
