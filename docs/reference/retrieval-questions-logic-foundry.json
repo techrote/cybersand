@@ -252,6 +252,26 @@
         "Brine converts Copper Laminate 267 to Verdigris Copper 54 and corrodes the two Bare Mesh 316 strips. Rust 29 falls through the openings. The Oil bed converts Oilcloth 264 to Tar Block 95."
       ],
       "sources": ["../tools/worlds/foundry3_plant.py::assay", "../native/src/world_compound_kernels.inc", "../native/src/world_expansion_kernels.inc", "../godot/tests/foundry3_plant.gd::trial"]
+    },
+    {
+      "id": "LF3-VIEW-001",
+      "query": "How can I see the full V2.56 mill again after looking at the presses, and where do those side meters get the RAM values?",
+      "canonical": ["research/canvas-computing/foundry3.md","research/canvas-computing/foundry3-journal.md"],
+      "facts": [
+        "Use Overview or Home. Meters fit in the side margins and can be hidden.",
+        "The left panel reads the sixteen Seal values in the published Play image. It cannot write RAM."
+      ],
+      "sources": ["../godot/scripts/workbench_foundry_meters.gd::frame","../godot/scripts/workbench_foundry_meters.gd::_word"]
+    },
+    {
+      "id": "LF3-PRODUCT-001",
+      "query": "How did the 2 × 3 experiment store six in R3 with five press returns?",
+      "canonical": ["research/canvas-computing/foundry3-journal.md"],
+      "facts": [
+        "Slot 0 loads 2 into R2. Slot 1 adds 3 to R3. Slot 2 decrements R2 and repeats until zero.",
+        "Oil, Brine, Oil, Oil and Brine led to slot 3 with RAM [0,0,0,6]."
+      ],
+      "sources": ["../godot/tests/test_foundry3_product.gd::_initialize"]
     }
   ]
 }

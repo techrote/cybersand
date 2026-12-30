@@ -100,3 +100,61 @@ cleared PC alone and CLR cleared RAM. With STEP initially dry no WR
 occurred through 4000. Opening SET0 at (1000,257) changed the third stroke
 to Brine, leaving PC1 and [0,6,0,0] at 18600. All three added tests and
 both grouped native test runs ended with zero errors.
+
+## LF3-J04 · V2.56 presentation · 30 December 2026 UTC
+
+Candidate [55c95121e1](https://github.com/techrote/cybersand/commit/55c95121e10edcc6172433bc5203c21402988be6)
+retains the V2.5 Play file byte for byte. The packed SHA-256 is
+`ab33d03ab045bda0be01cee51def4180b3f7ffd08bf56362cd304969bd3bf54e`.
+The material baseline SHA-256 is
+`4cfcd16f55a5144696a6704fbdc807e2c7b49f5ed17a0265c746d6a271c6ef25`.
+All three Play files match 1e06f1cb4f. V2.56 changes only the latest
+canvas's title, opening view, descriptive text, non-Play planes and lights.
+
+The map picker used to choose Oil after installation, while all three
+V2.5 saves contained material 2 and brush 2. Reopening bypassed that picker.
+[Map setup](../../../godot/scripts/workbench_exemplar_maps.gd) now supplies
+material 16. The [Workbench](../../../godot/scripts/shared_workbench.gd)
+recognises the exact baseline on admission, including saves with a new name
+or additional paint rectangles. An older Sand/radius-two load on that
+baseline gets Oil. A flattened or rebuilt baseline with another hash will
+not activate this presentation. The normal save schema is unchanged.
+
+The [meters](../../../godot/scripts/workbench_foundry_meters.gd) use the
+published image. Red and blue identify the material and green carries
+state A. Only real lamps above the display threshold get extra highlights
+in Overview. The side panels ignore mouse input. The camera buttons use
+the existing Workbench views. Reducing available space suppresses the
+side readouts so the gauges never cover the circuit.
+
+The focused package command above uses `--presentation` on the two
+[control cases](../../../godot/tests/test_foundry3_controls.gd) and the
+[Vulkan comparison](../../../godot/tests/test_workbench_foundry3.gd).
+It checks the edited sockets, reopened brush and framing, then samples
+the default machine during the first issue and after R0 changes. Earlier
+end-to-end execution evidence belongs to V2.5.
+
+### Evaluator results
+
+Windows x64, Godot 4.7 stable 5b4e0cb0f, Vulkan 1.4.312 Forward+ on
+NVIDIA TITAN RTX, same native DLL as LF3-J01. The package built from
+55c95121e1 recorded **69 checks, zero failures**, 12 screenshots and
+two readbacks. At tick 1982 the panel displayed Q = 1 with clear RAM.
+At tick 4342 it displayed Q = 2 with R0 = 1. The tray sample contained
+2,331 Brine cells and 283 Verdigris Copper. The two headless Workbench
+cases passed 43 and 143 checks, including the 39 and 169 edited cells.
+The builder checked the file envelopes, edits and unchanged Play payload.
+At 1280 × 720 and 1600 × 900 the instrument panels fit in the gutters.
+Switching away removed the Foundry presentation.
+
+The 132,875,043 byte V2.56 ZIP has SHA-256
+`135743b2665cd55fed00eca1f06e644abe175fbe17acb029aceb3b809f71684a`.
+A separate extraction into a path with spaces passed all 5,327 file
+hashes. The launch check used a temporary observer script in a copy of the
+launcher, a 225 second timeout and the packaged engine, flags and local
+profile. After direct entry it moved the camera to Controls before loading
+each named start. Foundry-III-copy, Alternate-III, Countdown-III and a
+copied V2.5 Alternate save all reopened at 1856 × 1856 with Oil 16,
+radius 2 and visible meters. The extra legacy save was confined to the
+test extraction. The focused index returned a canonical page in the top
+five for 27 of 27 questions. No Linux or Web trial was performed.
