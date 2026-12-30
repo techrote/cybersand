@@ -193,6 +193,7 @@ const GenPlaces = preload("res://scripts/gen_places.gd")
 var yard: Node
 var playbook: Window
 var helm: Control
+var deckwalker: Control
 var cableworks: Control
 var route: Control
 var demolition: Control
@@ -646,6 +647,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	helm.mount(self)
 	cableworks = preload("res://scripts/cableworks_controls.gd").new()
 	cableworks.mount(self)
+	deckwalker = preload("res://scripts/deckwalker.gd").new()
+	deckwalker.mount(self)
 	register_actor_interpolation()
 
 
@@ -1643,7 +1646,9 @@ func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void
 	pixelboats.laboratory.record_completed_step(snapshot)
 	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
-	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+	if applied.has("deckwalker"): deckwalker.completed_step()
+	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS) and deckwalker.failed.is_empty(): route.completed_step()
+	if applied.has("deckwalker"): deckwalker.publish()
 	if is_instance_valid(demolition) and demolition.running(): demolition.completed_step()
 	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
 
@@ -2197,6 +2202,7 @@ func installed(candidate: Dictionary) -> void:
 	_start_in_patterns = false
 
 	route.installed()
+	deckwalker.installed()
 	if not foundry and is_instance_valid(_foundry_meters):
 		_foundry_meters.detach()
 		_foundry_meters=null
@@ -2880,6 +2886,8 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if host.paused and is_instance_valid(deckwalker) and not deckwalker.failed.is_empty():
+		return refuse(deckwalker.failed+" · Again to rebuild the authored start.")
 	if is_instance_valid(patterns) and patterns.opened: patterns.close()
 
 	if not adoption_hold.is_empty(): return refuse(adoption_hold)
@@ -3248,6 +3256,9 @@ func _input(event: InputEvent) -> void:
 	if scene_composer != null and scene_composer.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if is_instance_valid(deckwalker) and not applied.is_empty() and deckwalker.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if host != null and not applied.is_empty() and host.workbench_toggle_hold_event(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3414,6 +3425,7 @@ func _world_input(event: InputEvent) -> void:
 
 func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
 	if not applied.is_empty() and display != null: display.settle(Setup.extent_of(applied))
+	if applied.has("deckwalker") and _camera.selected == 1 and not _focus_pending and deckwalker.camera.follow(self,presentation,delta): return
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and is_instance_valid(cableworks) \
 			and cableworks._model() in cableworks.Settings.IDS and cableworks.camera.follow(self,presentation,delta): return
@@ -3491,6 +3503,7 @@ func _process(_delta: float) -> void:
 	pixel_flight.poll()
 	holds.poll()
 	cableworks.refresh()
+	deckwalker.refresh()
 	# Restoring the ordinary shelf also restores canvas editing.
 	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:
 		_set_activity_view(ActivityView.EDIT)

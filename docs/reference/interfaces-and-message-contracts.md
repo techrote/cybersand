@@ -6,7 +6,7 @@ status: Current
 scope: Current C ABI, procedural-generation C++/Godot surfaces and private packed layouts; proposed gameplay/reconfiguration contracts remain distinct
 keywords: [C API v2, material_info_v3, material_info_v4, body packet, INPUT_STRIDE, RG8, gameplay command]
 related-documents: [../architecture/data-ownership-and-lifetimes.md, ../architecture/simulation-tick-and-threading.md, ../architecture/rendering-and-gameplay-bridges.md, level-saves-and-replay.md, ../architecture/pressure-optimization.md]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-30
 ---
 
 # Interfaces and message contracts
@@ -1381,7 +1381,7 @@ be applied to its replacement.
 
 `SimulationWorker.set_rigid_body_states(states, body_epoch, effects)` publishes
 body states independently of effect admission and returns a copied batch outcome.
-A nonempty batch is admitted wholly or refused: at most eight requests can be
+A nonempty batch is admitted wholly or refused. At most 4096 requests can be
 pending, and a newer batch never displaces older requests to make room. Outcome
 fields are `epoch`, `status`, `reason`, `requested`, `queued` and `refused`.
 `status` is `queued`, `refused` or `no_effects`; capacity refusals distinguish
@@ -1477,6 +1477,7 @@ version-2 envelope, actor producer and issued-observation lease. The normalized
 | `aim` | Optional finite Vector2/two-number array, length-limited to one; zero falls back to the enclosing locomotion aim |
 | `power` | Optional finite number, clamped to 0–1; defaults to 1 |
 | `trigger`, `alternate`, `drop`, `attach` | Optional Booleans, default false; transitions share bounded physical button-edge admission |
+| `cycle`, `interact` | Optional Booleans, default false. An installed [Deckwalker rack](../systems/actor-usables.md#deckwalker-loadout-in-shared-workbench) enables these edges for human and policy producers. |
 
 Unknown fields and wrong types are refused. `make_command` can fill the three
 identity fields from its copied observation and maps local `tool`,
@@ -1512,8 +1513,17 @@ Each request has `version`, `run_id`, `epoch`, `actor_id`, `generation`,
 `equipment_epoch`, `instance_id`, `usable_index`, `body_id`, `sequence`,
 `request_id`, `operation` and `power`. Instance/request IDs are Strings. A
 request references the owner-supplied frame; it cannot supply an arbitrary
-position, material or footprint. Operations are `use`, `alternate` and `deploy`.
-An entire incoming batch is admitted or refused, within eight requests and one
+position, material or footprint. Operations are `use`, `alternate`, `deploy`
+and, for an actor row marked `rack`, `interact`. Only interaction may use a
+bare mount. The issued observation includes the head list, applied power
+limit and current `interaction` target. On consumption the exclusive owner
+resolves the local target again. The receipt records the actual
+`target.kind`, `target.cell` and `target.index` when available. An
+accepted valve command records the operation independently of later
+gate-cell displacement. The physical processor's `cycles` count advances
+only on successful output. Structures collects the final equipment frame
+after the shared Rapier step and consumes it once on a successful turn.
+An entire incoming batch is admitted or refused, within the physical actor capacity and one
 in-flight request per actor. Refusal leaves other pending requests intact.
 Copied admission fields include status (`no_requests`, `queued`, `refused`),
 reason, requested/queued/refused counts, capacity and pending count.
@@ -1530,7 +1540,7 @@ Refused use cannot apply recoil or silently change item ownership.
 `CyberPhysicalUsableRuntime.advance()` performs the same physical engine
 operation as `step()` without constructing a discarded return snapshot.
 The existing public `step()` continues returning its detached snapshot.
-Only the worker's two ignored-return calls use `advance()`; the completed
+Both ordinary worker and joined Structures turns use `advance()`. The completed
 publication boundary still obtains `physical_snapshot()`. Its actor rows and
 all other published owner collections remain detached. See
 [physical usable runtime](../../godot/scripts/physical_usable_runtime.gd),

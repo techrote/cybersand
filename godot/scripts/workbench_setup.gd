@@ -1,6 +1,7 @@
 extends RefCounted
 
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+const Deckwalker = preload("res://scripts/deckwalker_start.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 
 # A starting construction recipe. Native runtime state and command leases are never serialized.
@@ -36,7 +37,7 @@ const FINISH_REGION := "finish_region"
 # actions are always local to a live play session.
 const ROUTE_EVENTS := "route_events"
 const MAX_ROUTE_EVENTS := 16
-const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey"]
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey","checkpoint","operate","process"]
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
@@ -706,6 +707,9 @@ static func route_uses_target(action: String) -> bool:
 
 static func route_action_label(action: String) -> String:
 	match action:
+		"checkpoint": return "Checkpoint · recover"
+		"operate": return "Operate device"
+		"process": return "Process material"
 		"mark": return "Mark progress"
 		"pause": return "Pause"
 		"pilot": return "Pilot another"
@@ -721,6 +725,9 @@ static func route_action_label(action: String) -> String:
 
 static func route_action_hint(action: String) -> String:
 	match action:
+		"checkpoint": return "Enter to record the split and restore health. Retry still rebuilds the start."
+		"operate": return "Use a local control in this area. A new accepted interaction is required."
+		"process": return "Complete a new recipe with a deployed processor inside this area."
 		"mark": return "Enter from outside to mark the checkpoint."
 		"pause": return "Enter from outside to pause."
 		"pilot": return "Enter from outside to switch control to the target."
@@ -889,6 +896,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
 			+ ([GEN_PLACES] if value.has(GEN_PLACES) else []) \
 			+ (["paint_context"] if value.has("paint_context") else []) \
+			+ (["deckwalker"] if value.has("deckwalker") else []) \
 			+ (["structures"] if value.has("structures") else []) \
 			+ (["art_receipts"] if value.has("art_receipts") else []) \
 			+ (["gen_regions"] if value.has("gen_regions") else []) \
@@ -966,6 +974,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			if int(a.id) != int(value.start_pilot): continue
 			var control := ActorCatalog.control_for(a)
 			if not control.enabled or control.source != "human": return "Starting pilot must have human control."
+	if value.has("deckwalker"):
+		var why := Deckwalker.problem(value.deckwalker,value.actors)
+		if not why.is_empty(): return why
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."
@@ -1350,6 +1361,7 @@ static func read_path(path: String) -> Dictionary:
 # All save envelopes carry Setup-v2. Restore authored integer identities
 # in place only after strict validation of the decoded JSON.
 static func canonical_start(setup_data: Dictionary) -> Dictionary:
+	if setup_data.has("deckwalker"): Deckwalker.canonical(setup_data.deckwalker)
 	if setup_data.has("structures"): Structures.canonical(setup_data.structures)
 	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
 		setup_data[key] = int(setup_data[key])

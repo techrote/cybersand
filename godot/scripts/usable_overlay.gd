@@ -27,6 +27,24 @@ func world_to_overlay(point: Vector2) -> Vector2:
 func _draw() -> void:
 	if _context.is_empty():
 		return
+	# Only an opted-in rack adds cues. Show the actual physical muzzle axis
+	# and a recovery ring where the chassis fell, independent of pointer aim.
+	for actor: Dictionary in _context.get("actors", []):
+		if not actor.get("rack", false): continue
+		var head := preload("res://scripts/usable_catalog.gd").entry(actor.usable_index)
+		var tint: Color = head.get("color", Color(0.6, 0.9, 0.95))
+		var at := world_to_overlay(actor.position)
+		if actor.state in ["none", "held"]:
+			var muzzle := world_to_overlay(actor.muzzle)
+			var axis: Vector2 = actor.direction
+			draw_line(muzzle + axis * 2.0, muzzle + axis * 9.0, tint, 1.7)
+			draw_circle(muzzle + axis * 13.0, 1.3, tint)
+		elif actor.state != "deployed":
+			draw_arc(at, 7.0, 0, TAU, 16, tint, 1.4)
+		var target: Dictionary = actor.get("interaction", {})
+		if not target.is_empty():
+			var cell := world_to_overlay(Vector2(target.cell) + Vector2(0.5, 0.5))
+			draw_rect(Rect2(cell - Vector2(4,4), Vector2(8,8)), Color(0.4,1,0.86), false, 1.4)
 	for p in _context.get("projectiles", []):
 		if not p is Dictionary:
 			continue

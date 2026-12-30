@@ -464,7 +464,11 @@ static func _map_of(setup: Dictionary) -> Dictionary:
 		var kept := row.duplicate(true)
 		kept.erase("control")
 		return kept)
-	return {"extent":Setup.extent_of(setup),"actors":machines,"jobs":setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true),"surveys":setup.get(Setup.SURVEYS,[]).duplicate(true)}
+	var start: Dictionary = setup.get("deckwalker",{}).duplicate(true)
+	# Live tuning is a pilot control. Retain the actor, loadout and failure
+	# policy in the identity while allowing a handling comparison.
+	start.erase("handling")
+	return {"extent":Setup.extent_of(setup),"deckwalker":start,"actors":machines,"jobs":setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true),"surveys":setup.get(Setup.SURVEYS,[]).duplicate(true)}
 
 
 func _dress() -> void:
@@ -642,6 +646,9 @@ func _update_guest() -> void:
 				if wb.applied.has("start_pilot"):
 					if not wb.districts.frame_driver(): wb.focus_selected()
 				else: wb.route.radio.focus_job()
+			elif wb.applied.has("deckwalker"):
+				wb._set_view(Vector2.ZERO,Vector2i(320,180).min(Setup.extent_of(wb.applied)))
+				wb.set_camera(1)
 			else:
 				wb.set_camera(2)
 			DisplayServer.window_set_title("CyberSand · Disposable Test · Return discards changes")

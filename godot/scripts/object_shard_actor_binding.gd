@@ -109,7 +109,7 @@ func sample(owner: RefCounted) -> Dictionary:
 		return {}
 	# Intermediate segments update immutable occupancy, never drain an
 	# equipment request, command or emitter from the current 60 Hz turn.
-	var packet: Dictionary = session.pack_workbench_sample() if final else _bridge.pack_sample(_idle)
+	var packet: Dictionary = session.pack_workbench_sample(session.deckwalker) if final else _bridge.pack_sample(_idle)
 	if not current(owner) or packet.get("session") != _session_id or packet.get("epoch") != _epoch \
 			or _bridge._serial != _next_serial or packet.states.size() != _proxy_count * 17 \
 			or packet.geometry.size() != _proxy_count * 4 or packet.bodies.size() != _actor_rids.size():
@@ -118,7 +118,15 @@ func sample(owner: RefCounted) -> Dictionary:
 	if final:
 		# Native workbench_body_result() integrates hydromechanical impulses
 		# once at the semantic boundary. Keep this 1/60 duration intact.
-		_reject_unhandled(owner, packet)
+		# Preserve the final actor sample for the exclusive consumer. No
+		# material request crosses into the asynchronous segment solver.
+		if session.deckwalker:
+			var uses: Array = packet.equipment_requests
+			packet.equipment_requests = []
+			_reject_unhandled(owner, packet)
+			packet.equipment_requests = uses
+		else:
+			_reject_unhandled(owner, packet)
 		_pending = packet
 	else:
 		var states: PackedFloat64Array = packet.states
@@ -164,6 +172,10 @@ func complete(owner: RefCounted) -> Dictionary:
 		trace.append_array(_segment_contacts)
 		_segment_contacts.clear()
 	var result: Dictionary = _pending
+	# Only complete_step refreshes every rig's mount after the last segment.
+	# Copy it now so the muzzle and mask describe that same accepted pose.
+	if session.deckwalker:
+		result["equipment_frame"] = session.equipment_frame()
 	_pending = {}
 	return result
 

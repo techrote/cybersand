@@ -4,11 +4,89 @@ status: Current
 document-kind: contract
 scope: WB-ACTOR-COMPOSE-002R continuous-play manipulation, configurable physical capacity, independent producers and authored composition
 canonical-for: [workbench-actor-composition, workbench-actor-control]
-last-reviewed: 2026-11-22
+last-reviewed: 2026-12-30
 related-documents: [physical-actor-rigs.md, actor-rigs.md, physical-free-flight.md, ../architecture/shared-workbench-authoring-data.md, ../architecture/data-ownership-and-lifetimes.md, ../operations/workbench-actor-composition.md]
 ---
 
 # Shared Workbench actor composition
+
+## Deckwalker handling in Shared Workbench
+
+The optional [Deckwalker start](../operations/deckwalker.md) selects **one**
+Afterimage instance by persistent actor ID. Other Acrobats and old documents
+keep their original motor. No inventory is required for running, jumping,
+rolling, gliding or climbing. Vehicle and Cableworks rigs keep their own
+mechanics when piloted.
+
+Open **Deckwalker** with **Ctrl+Shift+D**. The Handling column shows the
+chosen bank, key assignments and an ideal, before-drag estimate. **Run**
+controls speed, acceleration, reversal, coasting and steering. **Jump & view**
+controls launch, release cut, descent, edge grace, buffering and Follow lead.
+The [bank schema](../../godot/scripts/deckwalker_handling.gd) owns the
+displayed ranges and steps. **Stock** resets only the current bank.
+**Original** selects the retained controller tuning. **Backslash** switches
+Arcade and Physical during play. Both banks and the selected profile travel
+in the authored start. Changes to the current runner's tuning apply immediately,
+while spawn, kit and health require **Apply + restart**. Save the start to keep
+the changes across launches.
+
+The [Acrobat controller](../../godot/scripts/player_acrobat_controller.gd)
+works in support-relative velocities and applies a bounded change of speed
+through the whole assembly's mass. Existing motor and contact limits remain
+in force. Launch speed scales with the square root of gravity, subject to the
+impulse cap. The held jump gives the full arc. Early release shortens the
+rise. Near the floor, a falling actor can buffer a jump until confirmed
+support instead of spending a double jump. A deliberate drop cancels edge
+grace. Hard landings bend the actual hips and ankles. The tuned gyro raises
+stiffness and damping together so the actor can stand up under a mounted tool.
+Changing banks preserves physical momentum, button history and spent moves.
+Follow uses a smoothed lead capped at 19% of the view per axis. Free camera,
+manual focus and Overview keep their existing owners.
+
+**Keys** exchanges bindings if the chosen key is already used. Arrows remain
+movement aliases. The first standard pad uses the left stick for movement,
+A/B/X for jump, slide and brake, the right stick for equipment aim, and
+the triggers for primary and alternate use. D-pad left cycles heads, right
+interacts, down drops and up recovers. Mouse buttons stay with Workbench.
+Slash defaults to alternate use. A standalone Alt tap fires on release,
+so losing focus while Alt is held can cancel it. The ordinary owner queues
+short action edges and clears leases on focus, pause and pilot changes.
+A held action must be released before rearming.
+
+### Windows checks on 30 December 2026
+
+These development measurements used the local Deckwalker delta over
+`0b342617ca71eee854cc71a6dcbde1565f27f0a5`, Godot 4.7 stable `5b4e0cb0f`,
+Rapier 0.35.2 and Windows x64. The tested Acrobat controller SHA-256 was
+`513245655de5d99ed364f979a3a939f90c301db252b0476627af2e7c9193fe6e`.
+The [headless handling check](../../godot/tests/test_deckwalker_handling.gd)
+passed 54 assertions using real assembly contacts and 60 Hz steps. The
+three-tick tap and held launch started from rest on the same level floor.
+
+| Bank | Speed at 100 ms (cells/s) | Reversal (ticks) | Coast (cells) | Tap / held rise (cells) |
+| --- | ---: | ---: | ---: | ---: |
+| Arcade | 104.87 | 4 | 5.55 | 9.55 / 28.45 |
+| Physical | 48.81 | 6 | 8.59 | 10.54 / 20.64 |
+| Original | 47.31 | 11 | 15.11 | 9.66 / 19.11 |
+
+The [input](../../godot/tests/test_deckwalker_input.gd) and
+[authoring](../../godot/tests/test_deckwalker_authoring.gd) tests used an
+isolated profile on a TITAN RTX with Vulkan 1.4.312 and native library SHA-256
+`4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`.
+Run each with Godot's `--path godot --rendering-method forward_plus --rendering-driver vulkan --windowed --resolution 1280x720 --quit-after 3600 --script res://tests/test_deckwalker_input.gd -- --pilot-by-instance --desk --lighting --independent-simulation --yard-workers=6`,
+substituting the second script for authoring. Set `CYBERSAND_PIXELBOATS_OUTPUT`
+to a separate evidence directory per run to include capture assertions.
+
+The two-Acrobat input test passed 61 checks, including a sub-step jump tap,
+rebound use, returning from text focus, handoff, a held trigger across pause,
+the Alt release guard, recovery of the same item and a live bank swap.
+An earlier pointer angle yielded a body-occluded refusal. Aiming into open
+air produced an accepted Water Lance receipt with 52 cells changed and
+99.3 charge. The receipt records the cost even after passive recharge.
+The authoring test passed 21 checks including a narrow 660-pixel window,
+applied speed and staged spawn edits. These are short in-process controls.
+Pad events used synthetic input on a spare device index. Physical gamepad
+coverage and subjective owner preference remain open.
 
 ## Implementation and scope
 

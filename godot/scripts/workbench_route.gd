@@ -27,6 +27,7 @@ var radio: HBoxContainer
 var _stamped := 0
 var _origin := -1
 var _progress_visible := false
+const DEVICE := ["operate","process"]
 const WORK := ["board","carry","tow","lift"]
 
 
@@ -177,7 +178,7 @@ func status() -> String:
 	if progress == _rows.size(): return "Course complete · %d/%d" % [progress,_rows.size()]
 	var row: Dictionary = _rows[progress]
 	var state := "Enter" if _armed else "Start outside"
-	if row.action in WORK: state = _work_hint if not _work_hint.is_empty() else Setup.route_action_label(row.action)
+	if row.action in WORK or row.action in DEVICE: state = _work_hint if not _work_hint.is_empty() else Setup.route_action_label(row.action)
 
 	if row.action=="survey": state = "Fieldwork"
 	elif row.get("powered",false):
@@ -269,6 +270,11 @@ func completed_step() -> void:
 
 	var entered: bool = inside and _armed and _pilot == id and session.tick == _last+1
 	var evidence := {}
+	if row.action in DEVICE:
+		if _pilot != id: _orders.reset()
+		evidence = _orders.device(row.action,session._equipment[wb.pilot_slot].observation(),session.tick,_region())
+		_work_hint = evidence.hint
+		entered = evidence.accepted
 	if row.action in WORK:
 		if _pilot != id: _orders.reset()
 		evidence = _orders.sample(wb,row,id,session.tick,pos,peer,_region())
@@ -303,7 +309,8 @@ func completed_step() -> void:
 
 
 	# Never change input or pause inside the mechanics publication callback.
-	if row.action == "mark": _finish(true,"")
+	if row.action == "checkpoint": wb.deckwalker.recover(row.label)
+	if row.action in ["mark","checkpoint"] or row.action in DEVICE: _finish(true,"")
 	else: _deliver.call_deferred(_sequence)
 
 
@@ -379,8 +386,10 @@ func _draw() -> void:
 			draw_rect(Rect2(start_at,Vector2(length,29)),Color(Color("091824"),0.94*fade))
 			draw_rect(Rect2(start_at,Vector2(4,29)),Color(Color("ffc760"),fade))
 			draw_string(font,start_at+Vector2(13,19),"✓  "+reply,HORIZONTAL_ALIGNMENT_LEFT,length-20,14,Color(Color("ffdfa0"),fade))
-	var label := status()
 	var expanded := _progress_visible
+	if wb.applied.has("deckwalker") and not expanded and wb.navigator.compact and wb.navigator.context and not wb.workspace_layout.canvas_only:
+		return # The Desk status row already carries the Course result.
+	var label := status()
 	var width := minf(area.size.x-12,maxf(360 if expanded else 168,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+22))
 	if width<20: return
 	var origin := Vector2(area.position.x+6,area.end.y-32)

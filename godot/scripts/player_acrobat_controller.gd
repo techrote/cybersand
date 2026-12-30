@@ -41,10 +41,37 @@ var _mode: String = "idle"
 var _stance: String = "standing"
 var _grounded: bool = false
 var _last_delta_velocity := Vector2.ZERO
+var profile := "original"
+var _bank := {}
+var _landing := 0.0
+var _fall_speed := 0.0
+var _support_velocity := Vector2.ZERO
+var _drop_held := false
+
+
+# Only the authored owner can replace a bank. Never reset inventory, gates
+# or button history when comparing tunings on a running actor.
+func configure(name: String, values: Dictionary) -> void:
+	profile = name
+	_bank = values.duplicate()
+	if _bank.is_empty(): _landing = 0.0
+
+
+func depart_support() -> void:
+	_grounded = false
+	_coyote_left = 0.0
+	_support_time = 0.0
+	_jump_buffer_left = 0.0
+	_buffer_bullet = false
+	_drop_held = true
+	_ground_jump_available = false
+	_support_lock = LAUNCH_LOCK_SECONDS
 
 
 func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
-	var view: Dictionary = {"velocity": rig._velocities[0],
+	_support_velocity = rig._support.get("velocity",Vector2.ZERO)
+	var view: Dictionary = {"velocity": rig._velocities[0] - _support_velocity,
+		"clearance": rig._sensors.get("ground_distance",INF),
 		"rotation": rig._transforms[0].get_rotation(), "gravity": rig._gravity,
 		"grounded": not rig._support.is_empty(),
 		"contact_normal": rig._support.get("normal", Vector2.ZERO)}
@@ -56,7 +83,10 @@ func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
 	if bool(plan.spin):
 		rig._angular_target(float(plan.angular_speed), minf(dt, DT_LIMIT), 85.0)
 	else:
-		rig._gyro(float(plan.target_angle), minf(dt, DT_LIMIT), float(plan.gyro_gain))
+		if _bank.is_empty():
+			rig._gyro(float(plan.target_angle), minf(dt, DT_LIMIT), float(plan.gyro_gain))
+		else:
+			rig._gyro(float(plan.target_angle), minf(dt, DT_LIMIT), 1.65, 2.5 if profile == "arcade" else 2.0)
 	rig._player_joint_targets = plan.joint_targets.duplicate()
 	rig.gait_phase = fmod(rig.gait_phase + minf(dt, DT_LIMIT) * 10.0
 		* maxf(absf(Vector2(action.get("move", Vector2.ZERO)).x), 0.08), TAU)
@@ -83,6 +113,9 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		return _neutral_plan()
 	var buttons := Vector3i(int(bool(action.get("primary", false))),
 		int(bool(action.get("secondary", false))), int(bool(action.get("auxiliary", false))))
+	if _drop_held:
+		_drop_held = buttons.x != 0
+		buttons.x = 0
 	var pressed := Vector3i(int(buttons.x > _previous_buttons.x),
 		int(buttons.y > _previous_buttons.y), int(buttons.z > _previous_buttons.z))
 	var released := Vector3i(int(buttons.x < _previous_buttons.x),
@@ -97,11 +130,18 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 	var physical_support: bool = bool(view.get("grounded", false)) and Vector2(normal).y < -0.35
 	# The shared sensor includes a small foot-clearance tolerance. An upward
 	# launch must leave that tolerance without repeatedly receiving a new jump.
+	var tuned := not _bank.is_empty()
+	var was_grounded := _grounded
 	_grounded = physical_support and _support_lock <= 0.0 and speed.y >= -8.0
+	if tuned:
+		_landing = maxf(0.0,_landing - dt*5.5)
+		if _grounded and not was_grounded and _fall_speed > 30.0:
+			_landing = clampf((_fall_speed - 30.0)/70.0,0.0,1.0)
+		_fall_speed = 0.0 if _grounded else maxf(0.0,speed.y)
 	if _grounded:
 		_support_time += dt
-		_coyote_left = COYOTE_SECONDS
-		if _support_time + 0.000001 >= SUPPORT_CONFIRM_SECONDS:
+		_coyote_left = float(_bank.coyote)*0.001 if tuned else COYOTE_SECONDS
+		if _support_time + 0.000001 >= (0.033 if tuned else SUPPORT_CONFIRM_SECONDS):
 			_ground_jump_available = true
 			_air_jump_available = true
 			_bullet_available = true
@@ -126,8 +166,14 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 	var dv := Vector2.ZERO
 	var launched: bool = false
 	if pressed.x != 0:
-		_jump_buffer_left = BUFFER_SECONDS
+		_jump_buffer_left = float(_bank.buffer)*0.001 if tuned else BUFFER_SECONDS
 		_buffer_bullet = buttons.y != 0 or move.y > 0.4
+	# Near a landing, queue the ground jump instead of wasting the last
+	# aerial cancel on a one-tick gap. The feet still have to find support.
+	var wait_for_floor := tuned and speed.y > 25.0 and float(view.get("clearance",INF)) <= speed.y*dt + 1.1
+	var jump_speed := 78.0
+	if tuned:
+		jump_speed = clampf(float(_bank.jump)*sqrt(maxf(gravity,32.0)/156.0),32.0,MAX_DELTA_SPEED)
 	if _jump_buffer_left > 0.0:
 		if _buffer_bullet and _bullet_available:
 			var direction: Vector2 = _bullet_direction(Vector2(aim), move, can_ground_jump)
@@ -143,11 +189,12 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 			_begin_launch("bullet-jump")
 			launched = true
 		elif can_ground_jump:
-			dv.y = clampf(-78.0 * power - speed.y, -MAX_DELTA_SPEED, 0.0)
+			dv.y = clampf(-jump_speed * power - speed.y, -MAX_DELTA_SPEED, 0.0)
 			_begin_launch("jump")
 			launched = true
-		elif _air_jump_available and not _grounded:
-			dv.y = clampf(-69.0 * power - speed.y, -MAX_DELTA_SPEED, 0.0)
+		elif _air_jump_available and not _grounded and not wait_for_floor:
+			var boost := jump_speed * 0.86 if tuned else 69.0
+			dv.y = clampf(-boost * power - speed.y, -MAX_DELTA_SPEED, 0.0)
 			_air_jump_available = false
 			_begin_launch("double-jump")
 			launched = true
@@ -173,15 +220,21 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		# Faster falls receive extra bounded drag, never a position correction.
 		var lift: float = gravity * 0.82 + maxf(0.0, speed.y - 20.0) * 5.0
 		dv.y -= minf(310.0, lift) * dt
+	elif tuned and not _grounded and not launched and speed.y > 0.0:
+		dv.y += gravity * (float(_bank.fall)*0.01 - 1.0) * dt
 	var braking: bool = _grounded and buttons.z != 0
-	var max_speed: float = 108.0 * power
+	var max_speed: float = (float(_bank.speed) if tuned else 108.0) * power
 	var acceleration: float = (520.0 if _grounded else 215.0) * power
+	if tuned:
+		var reversing := move.x * speed.x < 0.0
+		acceleration = float(_bank.reverse if reversing else _bank.accel) * power if _grounded else float(_bank.air) * power
 	if _sliding:
-		acceleration = 140.0 * power
+		acceleration = (float(_bank.slide) if tuned else 140.0) * power
 	elif _roll_left > 0.0:
-		acceleration = 95.0 * power
+		acceleration = (float(_bank.slide) * 0.72 if tuned else 95.0) * power
 	if braking:
-		dv.x += clampf(-speed.x, -760.0 * dt, 760.0 * dt)
+		var brake := maxf(760.0,float(_bank.brake)*1.45) if tuned else 760.0
+		dv.x += clampf(-speed.x, -brake * dt, brake * dt)
 	elif absf(move.x) > 0.06:
 		var target_speed: float = move.x * max_speed
 		# Holding forward keeps externally gained speed. Reversing still applies
@@ -189,12 +242,12 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		if speed.x * target_speed <= 0.0 or absf(speed.x) < absf(target_speed):
 			dv.x += clampf(target_speed - speed.x, -acceleration * dt, acceleration * dt)
 	elif _grounded and _roll_left <= 0.0:
-		var drag: float = 19.0 if _sliding else 210.0
+		var drag: float = 19.0 if _sliding else (float(_bank.brake) if tuned else 210.0)
 		dv.x += clampf(-speed.x, -drag * dt, drag * dt)
-	if released.x != 0 and _jump_cut_armed:
+	if (released.x != 0 or (tuned and launched and buttons.x == 0)) and _jump_cut_armed:
 		_jump_cut_active = true
 	if _jump_cut_active and not launched and speed.y < -26.0:
-		dv.y += minf(-26.0 - speed.y, 420.0 * dt)
+		dv.y += minf(-26.0 - speed.y, (float(_bank.cut) if tuned else 420.0) * dt)
 	elif not launched and speed.y >= -26.0:
 		_jump_cut_active = false
 		_jump_cut_armed = false
@@ -221,7 +274,16 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		targets = {"hip_-1": 1.25, "hip_1": -1.25, "ankle_-1": -1.10, "ankle_1": 1.10}
 	elif gliding:
 		targets = {"hip_-1": 0.65, "hip_1": -0.65, "ankle_-1": -0.55, "ankle_1": 0.55}
+	elif tuned and _grounded and not launched:
+		# Absorb harder landings by bending the real hips and ankles;
+		# this changes the contact silhouette, never the actor transform.
+		var bend := _landing * 0.78
+		if bend > 0.0:
+			targets = {"hip_-1":bend, "hip_1":-bend, "ankle_-1":-bend, "ankle_1":bend}
+			if _mode == "idle": _mode = "land"
 	var target_angle: float = move.x * 0.10
+	if tuned:
+		target_angle += clampf(dv.x*0.008,-0.12,0.12)
 	if _grounded:
 		target_angle += clampf(Vector2(normal).angle() + PI * 0.5, -0.65, 0.65)
 	var trim: float = clampf(float(action.get("trim", 0.0)), -1.0, 1.0)
@@ -281,6 +343,9 @@ func _neutral_plan() -> Dictionary:
 func cancel() -> void:
 	# Authority changes do not reload jumps, rolls, bullet jumps or glide time.
 	_previous_buttons = Vector3i.ZERO
+	_landing = 0.0
+	_fall_speed = 0.0
+	_drop_held = false
 	_coyote_left = 0.0
 	_jump_buffer_left = 0.0
 	_buffer_bullet = false
@@ -298,6 +363,7 @@ func cancel() -> void:
 
 func observation() -> Dictionary:
 	return {"controller": "player-acrobat/v1", "mode": _mode, "stance": _stance,
+		"profile":profile, "landing_compression":_landing, "support_velocity":_support_velocity,
 		"grounded": _grounded, "coyote_remaining": _coyote_left,
 		"jump_buffer_remaining": _jump_buffer_left, "ground_jump_available": _ground_jump_available,
 		"air_jump_available": _air_jump_available, "bullet_jump_available": _bullet_available,

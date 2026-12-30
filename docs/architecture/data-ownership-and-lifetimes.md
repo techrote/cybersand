@@ -237,7 +237,7 @@ but must not touch live scene-tree or Rapier objects.
 | Player material field commands and centre | Dedicated main-thread `CyberPlayerPlaygroundRuntime`; native World alone relocates selected Sand/Water cells | One current command, at most six ticks from its issued observation; reset/cancel retires authority, while native material remains ordinary World state |
 | Physical usable effect requests | Copied by the physical owner; exclusively validated/consumed by the native-world owner | Epoch/sequence/source-bound, bounded per actor and batch; consumed refusals cannot replay after an obstacle disappears |
 | Physical equipment chassis and mount | Main-thread `CyberPhysicalUsableEquipment` through its actor rig; the same part/body ID is held, released, fixed, deployed and picked up | At most one equipment part per actor within the eight-part limit; equipment epochs invalidate superseded use and deployment authority without deleting velocity |
-| Physical usable frame, request and receipt mailbox | Main thread supplies copied physical poses/identity; the serialized cellular owner admits and applies usable work, then publishes copied results | Eight pending requests globally, one per actor including extracted work; run/actor/generation/equipment/body/request identity fences cancellation and recoil |
+| Physical usable frame, request and receipt mailbox | Main thread supplies copied physical poses and identity. The serialized cellular owner admits and applies usable work, then publishes copied results | One pending request per actor including extracted work, up to 4096 globally. Run/actor/generation/equipment/body/request identity fences cancellation and recoil |
 | Physical projectile and processor state | `CyberPhysicalUsableRuntime` on the exclusive native-world owner; no live body or scene object crosses the boundary | 64 projectiles, 16 active objects globally and four per actor; bounded per-actor/per-processor history retains stock, age, cycles and cooldown across physical pickup/redeployment |
 | Body samples and observations | Adapter owns copied samples and native transient occupancy; results are copied into publication | Mask rebuilt at coupling preparation; sample IDs identify result application |
 | Godot CPU image and textures | Main thread validates patches and updates resources | Application lifetime; upload never borrows mutable World bytes |
@@ -366,7 +366,9 @@ GameplayBridge queues.
 Native rectangle parsing considers at most 64 complete input records, accepts
 exact IDs 1–64 from finite valid records, and preserves the first valid duplicate.
 The ACT-004 physical effect queue and ACT-005 physical usable queue each admit a
-whole incoming batch within eight pending requests or publish an explicit refusal.
+whole incoming batch within the [physical actor ceiling](../../godot/scripts/workbench_sandbox_capacity.gd)
+of 4096 pending requests or publish an explicit refusal. The default authored
+capacity remains eight actors.
 ACT-005 also counts extracted in-flight requests against its one-per-actor and
 global capacity until consumption or retirement; its copied physical frame and
 body sample are latched at the same mutex boundary. These queues do not bound the

@@ -1,0 +1,51 @@
+name: Deckwalker Windows Workbench
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/deckwalker]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deckwalker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workbench:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Materialize Windows libraries from this checkout
+        shell: pwsh
+        run: |
+          $files = @(
+            'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll',
+            'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll',
+            'godot/tools/gentek_reciprocal.exe'
+          )
+          git lfs pull --include="$($files -join ',')" --exclude=''
+          if ($LASTEXITCODE) { throw 'LFS checkout failed' }
+          foreach ($path in $files) {
+            $hash = (Get-FileHash $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ("oid sha256:$hash" -notin (git show "HEAD:$path")) { throw "Wrong library $path" }
+            Write-Output "$hash  $path"
+          }
+      - name: Authenticate official Godot 4.7
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned Godot archive mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Run focused Windows controls on the real World and Rapier
+        shell: pwsh
+        run: ./tools/deckwalker/test.ps1 -Engine $env:GODOT_EXE

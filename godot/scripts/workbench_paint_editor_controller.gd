@@ -384,6 +384,7 @@ func select_material(id: int) -> void:
 	if host != null and id not in host.simulation_worker.paint_materials():
 		_say("That material is unavailable in the loaded native runtime.")
 		return
+	if bench != null and is_instance_valid(bench.get("breakable")): bench.breakable.editor_selected()
 	if material_id != id: finish_id = 0
 	material_id = id
 	_refresh_finishes()
@@ -422,6 +423,7 @@ func _refresh_finishes() -> void:
 func select_tool(tool: String) -> void:
 	var index := TOOLS.find(tool)
 	if index < 0: return
+	if bench != null and is_instance_valid(bench.get("breakable")): bench.breakable.editor_selected()
 	if bench != null and bench.get("actor_interaction") != null: bench.actor_interaction.cancel("paint_tool_selected")
 	cancel_preview()
 	if is_instance_valid(gen_brush): gen_brush.cancel()

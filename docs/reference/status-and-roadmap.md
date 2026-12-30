@@ -10,6 +10,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+[Deckwalker](../operations/deckwalker.md) is a Windows evaluation of opt-in protogame starts in Shared Workbench. Authored restart, movement, physical tools and Course receipts share the existing owners. Checkpoints refill health and record progress. Full simulation rewind remains deferred.
+
 [The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) is a separate Windows Workbench candidate with four editable instructions, four four-bit RAM words and two regulated presses. The [native trial](../research/canvas-computing/foundry3-journal.md) follows the default program through addresses 0 → 1 → 0 → 3 and records final words 2, 6, 0, 0.
 
 [The Logic Foundry II](../research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.

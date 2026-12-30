@@ -657,6 +657,42 @@ func _place_full(world: Object, cell: Vector2i, column: bool) -> bool:
 	return true
 
 
+# The local pilot uses the same serial and controls as the Water panel.
+# Resolve from a copied rig origin on the exclusive World owner. No pointer
+# coordinate or device index from a producer is trusted.
+func nearby_device(origin: Vector2) -> Dictionary:
+	if not configured: return {}
+	var nearest := {}
+	var limit := 14.0 * 14.0
+	for index: int in range(_valves.size() + 2):
+		var area: Rect2i
+		var kind: String
+		var active: bool
+		if index < _valves.size():
+			area = _valves[index].rect
+			kind = "valve"
+			active = _valves[index].open
+		elif index == _valves.size():
+			if not _drain.has_area(): continue
+			area = _drain
+			kind = "drain"
+			active = _drain_open
+		else:
+			if _nozzle.x < 0: continue
+			area = Rect2i(_nozzle, Vector2i.ONE)
+			kind = "nozzle"
+			active = _nozzle_on
+		var cell := Vector2i(origin.floor()).clamp(area.position, area.end - Vector2i.ONE)
+		var distance := origin.distance_squared_to(Vector2(cell) + Vector2(0.5,0.5))
+		if distance > limit: continue
+		limit = distance
+		var label := ("valve %d" % (index + 1)) if kind == "valve" else kind
+		if kind == "nozzle" and _pump: label = "pump outlet"
+		nearest = {"kind":kind, "index":index if kind == "valve" else 0, "cell":cell,
+			"serial":serial, "active":active, "label":("Stop " if active else "Start ") + label}
+	return nearest
+
+
 func receipt() -> Dictionary:
 	var counts := {}
 	for material: int in _drained_cells: counts[str(material)] = _drained_cells[material]
