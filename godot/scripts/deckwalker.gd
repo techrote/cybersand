@@ -19,7 +19,7 @@ var _session := 0
 var _epoch := -1
 var _step := -1
 var _origin := -1
-var _velocity := 0.0
+var _descent := PackedFloat32Array([0,0,0,0])
 var _hurt := -1
 var _damage_tick := -1
 var _last_id := 0
@@ -146,9 +146,19 @@ func completed_step() -> void:
 	_step = now
 	_last_id = id
 	_peer = _near(id,pos)
-	var velocity: Vector2 = session._rigs[wb.pilot_slot]._velocities[0] if id == _config.actor else Vector2.ZERO
 	if _config.health > 0 and id == _config.actor:
-		if consecutive and _velocity > _config.impact and velocity.y < 25.0 and now >= _hurt:
+		# An articulated landing can take several solver intervals. Require
+		# actual bearing and compare descent relative to this contact point.
+		var rig: Node = session._rigs[wb.pilot_slot]
+		var velocity: float = rig._velocities[0].y
+		if not consecutive: _descent.fill(velocity)
+		var support: Dictionary = rig._support
+		var floor_speed: float = support.get("velocity",Vector2.ZERO).y
+		var impact: float = maxf(maxf(_descent[0],_descent[1]),maxf(_descent[2],_descent[3])) - floor_speed
+		var landed: bool = support.get("normal",Vector2.ZERO).y < -0.35 and velocity - floor_speed < 25.0
+		if landed: _descent.fill(velocity)
+		else: _descent[now%4] = velocity
+		if consecutive and landed and impact > _config.impact and now >= _hurt:
 			health = maxi(0,health - 1)
 			_hurt = now+42
 			_damage_tick = now
@@ -158,7 +168,6 @@ func completed_step() -> void:
 			health += 1
 			_damage_tick = now
 			_tell("Recovered +1")
-	_velocity = velocity.y
 	if _config.seconds > 0 and now-_origin >= _config.seconds*60 and \
 			(wb.route._rows.is_empty() or wb.route.progress < wb.route._rows.size()):
 		failed = "Time up"

@@ -82,6 +82,7 @@ func _set_value(value: float, field: String) -> void:
 
 
 func _rebind(index: int) -> void:
+	if index < 0 or index >= _codes.item_count: return
 	var action: String = Handling.KEYS.keys()[_actions.selected]
 	_value = Handling.rebind(_value,action,_codes.get_item_id(index))
 	_submit()

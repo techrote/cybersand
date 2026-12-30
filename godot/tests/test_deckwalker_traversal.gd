@@ -2,6 +2,7 @@ extends "res://tests/test_player_acrobat_physics.gd"
 
 # Pinned Rapier and the same chassis, controller, gravity and geometry as
 # Workbench. No scripted poses, synthetic sensor hits or extra simulation.
+const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
 const Cast = preload("res://scripts/workbench_actor_catalog.gd")
 const Field = preload("res://scripts/deckwalker_traversal_field.gd")
 const Handling = preload("res://scripts/deckwalker_handling.gd")
@@ -138,6 +139,57 @@ func test_mantle() -> void:
 	await cleanup()
 
 
+func test_rotation_refresh() -> void:
+	var pose := Transform2D(0.6, Vector2(120,208))
+	var radial := Transform2D(pose.x*1.00002,pose.y*1.00002,pose.origin)
+	expect(WorkbenchBridge.needs_rotation_refresh(radial),"proper radial drift eligible before refusal")
+	for bad: Transform2D in [pose,Transform2D(radial.x,pose.y,pose.origin),
+			Transform2D(radial.x,radial.y+radial.x*0.00001,pose.origin),
+			Transform2D(radial.x,-radial.y,pose.origin),
+			Transform2D(radial.x,radial.y,Vector2(INF,0)),
+			Transform2D(pose.x*1.00006,pose.y*1.00006,pose.origin)]:
+		expect(not WorkbenchBridge.needs_rotation_refresh(bad),"never repair a scaled, skewed, refused or unchanged pose")
+
+	# A small angular velocity held over many turns isolates the roundoff
+	# seen on the loaded hook arm after handing off in the Annex.
+	var arm := RigidBody2D.new()
+	arm.gravity_scale = 0.0
+	arm.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	arm.angular_damp = 0.0
+	arm.transform = pose
+	arm.angular_velocity = 0.0005
+	arm.can_sleep = false
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	shape.shape.size = Vector2(6,4)
+	arm.add_child(shape)
+	owner.add_child(arm)
+	var parts: Array[RigidBody2D] = [arm]
+	var workbench := WorkbenchBridge.new()
+	expect(workbench.initialize(owner.get_world_2d().space,parts,PackedVector2Array([shape.shape.size])) == OK,"long-running arm uses Workbench owner")
+	var peak := 0.0
+	var refreshed := 0
+	for tick: int in 6500:
+		workbench.step()
+		if (tick+1)%32 != 0: continue
+		var state := PhysicsServer2D.body_get_direct_state(arm.get_rid())
+		var before := state.transform
+		var speed := state.angular_velocity
+		var velocity := state.linear_velocity
+		peak = maxf(peak,absf(before.x.length_squared()-1.0))
+		workbench.refresh_rotations_before_step()
+		if not WorkbenchBridge.needs_rotation_refresh(before): continue
+		refreshed += 1
+		var after := PhysicsServer2D.body_get_direct_state(arm.get_rid())
+		expect(absf(after.transform.x.length_squared()-1.0) < 0.000001 and after.transform.origin == before.origin
+			and is_equal_approx(after.transform.get_rotation(),before.get_rotation()),"reprojection preserves origin and angle")
+		expect(after.angular_velocity == speed and after.linear_velocity == velocity,"reprojection preserves momentum")
+	expect(peak < WorkbenchBridge.RIGID_BASIS_TOLERANCE,"long-running arm remains strictly admissible")
+	metrics.rotation = {"peak":peak,"refreshed":refreshed}
+	workbench.shutdown()
+	arm.free()
+
+
 func run() -> void:
 	owner = Node2D.new()
 	root.add_child(owner)
@@ -146,6 +198,7 @@ func run() -> void:
 	await test_moving()
 	await test_mantle()
 	await test_cables()
+	test_rotation_refresh()
 	owner.free()
 	await process_frame
 	print("DECKWALKER_TRAVERSAL ",metrics)
