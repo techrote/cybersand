@@ -346,6 +346,8 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if id == "cableworks" and model == "cw_trihex" and "--trihex-original-stage" in OS.get_cmdline_user_args():
 		row.actors[0].x = 56
 		row.actors[0].y = 216
+	if id == "cableworks" and model == "cw_winchbug" and "--cable-npc-peer" in OS.get_cmdline_user_args():
+		row.actors.append({"model":"cw_winchbug","x":130,"y":216})
 	if id == "cableworks" and model == "cw_trihex" and "--cable-npc-pair" in OS.get_cmdline_user_args():
 		row.actors[0].x = 56
 		row.actors[0].y = 216

@@ -743,3 +743,47 @@ landings, not just the intact deck.
 Both distinct test launch plans registered for CI. These are real native
 scripted play receipts, not GUI hands-on or general crowd, salvage, or
 mirrored dynamic route qualification. Owner foreground untouched.
+
+## Follow-up: occupied shared goal and Winchbug local wait (21:42)
+
+DevRig exact reconciled source `68c39e52`, committed native DLL `4986bf6b`
+and Rapier `8643a317`; real shared actor/terrain scene. No desktop input
+or GPU claim: other scheduled work occupied the GPU lease. A test-only
+second Winchbug starts on the same real upper deck x130, original x150.
+The two goals deliberately request the same (150,219). Stock repeatedly
+casts/braces against the parked peer, contact/anchor churn over t30–300;
+minimum hull-center gap11.31 cells. Ordinary retarget at t300 to valid
+lower deck (228,270): original actor still moving at t900 (197.96,272.03),
+second finally settled at (142.57,222.71),162 consecutive samples. Earlier
+control retarget to x164 was geometrically invalid and not used for
+comparison: it selected alternate x150 and both remained entangled.
+
+Scoped Winchbug-only policy: look for actual distinct grounded Winchbug
+near the requested goal, only from grounded local approach <=32 cells.
+Check a single 20-cell pocket on approach side against actual static
+floor and existing walkability; refuse pocket if too close to peer. The
+public goal remains unchanged; only a copied temporary landing fact
+changes, refreshed at ordinary decision cadence. The actual peer is never
+moved, reserved, or given authority; no player motor/native DLL changes.
+When no eligible peer/pocket exists, retain prior ordinary decision.
+The receipt explicitly says waiting for occupied goal when braced on
+verified alternate support, not reached original goal. Scope is one
+local same-model meeting, not crowd navigation or generalized pathfinding.
+
+Strict native arm repeated actual trajectory: minimum gap15.15,261
+consecutive supported/slow/unhooked wait samples with parked peer settled;
+peer vacates at t516, waiter reacquires original target t517. Both same
+physical RIDs remain active. First settles on lower departure goal with
+116 stable samples (220.11,273.76); second on original goal 324 stable
+(142.08,222.92),12/12 checks through t900. Both normal human retakes
+retire their independent goal receipts. Two separately run stock controls
+and candidate probe provide actual comparative evidence. No global
+claim, no mirrored/three-way/unsupported wait or human-peer proof.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_peer.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_winchbug --cable-npc-peer
+```
+
+Existing real Winchbug dynamic collapse regression preserved exactly: blast154,
+replan157, 190 removed, alternate (242,270), 292 stable through t800,11/11.
+CI launch registered, Python syntax passed.

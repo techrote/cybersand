@@ -868,6 +868,29 @@ func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
 	return true
 
 
+# Winchbugs meeting on one local deck should not repeatedly cast onto a
+# parked peer. Observe actual occupancy, never reserve or move the peer.
+# One bounded alternate static pocket on the approach side, revalidated at
+# decision cadence; once occupancy clears the original objective resumes.
+func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictionary:
+	if str(_definitions[index].model)!="cw_winchbug" or not bool(view.get("grounded",false)): return {}
+	var p:Vector2=view.position
+	if p.distance_to(goal)>32.0:return {}
+	for peer:int in range(_rigs.size()):
+		if peer==index or str(_definitions[peer].model)!="cw_winchbug" or not str(_rigs[peer].fault).is_empty():continue
+		var other:Dictionary=_rigs[peer].observation()
+		if not bool(other.get("grounded",false)) or Vector2(other.position).distance_to(goal)>13.0:continue
+		var side:=signf(p.x-goal.x)
+		if side==0:side=-1.0 if index>peer else 1.0
+		var waiting:=goal+Vector2(side*20.0,0)
+		if Vector2(other.position).distance_to(waiting)<16.0:continue
+		var local:Dictionary=_rigs[index].cable_npc_wait_landing(waiting)
+		if local.is_empty() or not bool(local.walkable):continue
+		local["alternate"]=waiting
+		local["peer_wait"]=true
+		return local
+	return {}
+
 func get_cable_npc_decision(instance_id: int) -> Dictionary:
 	var slot := slot_for_instance(instance_id)
 	if slot < 0 or str(_definitions[slot].producer) != "policy": return {}
@@ -1733,6 +1756,8 @@ func advance(delta: float) -> void:
 			view["previous_reason"] = prior.get("reason", "")
 			view["reason_age"] = tick - int(prior.get("since",tick))
 			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
+			var wait:Dictionary=_cable_npc_peer_wait(index,view,cable_goal.goal)
+			if not wait.is_empty():view["landing"]=wait
 			view["air_stage"] = prior.get("air_stage",{})
 			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
 				var movement: Dictionary = view.get("player_movement",{})

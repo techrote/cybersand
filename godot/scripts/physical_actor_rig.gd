@@ -1908,7 +1908,12 @@ func _cable_npc_drop_column_clear(waypoint: Vector2) -> bool:
 		if not state.intersect_ray(q).is_empty(): return false
 	return true
 
-func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true) -> Dictionary:
+# Local waiting place only: an actual flat static deck, not another body.
+func cable_npc_wait_landing(goal: Vector2) -> Dictionary:
+	return _cable_npc_landing_at(goal,get_world_2d().direct_space_state,centre(),false,true)
+
+
+func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true, static_only: bool = false) -> Dictionary:
 	# A ray beginning inside rock can miss it. Reject occupied head/torso
 	# sample points first, before accepting a floor beneath that pocket.
 	for offset: Vector2 in [Vector2(-4,-5),Vector2(0,-5),Vector2(4,-5),Vector2.ZERO]:
@@ -1925,7 +1930,7 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		var origin := goal + Vector2(x, 0)
 		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions))
 		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
-		if rig_id == &"cw_hauler" and not _static_hit(hit): return {}
+		if (rig_id == &"cw_hauler" or static_only) and not _static_hit(hit): return {}
 		if rig_id == &"cw_trihex" and not _static_hit(hit): stage_static=false
 		supports.append(float(hit.position.y))
 	if wide_hauler:

@@ -67,7 +67,7 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		var settled_alternate := hauler and target != goal and bool(landing.walkable) and absf(delta.x) <= 3.0 and absf(delta.y) <= 16.0 and landing_height >= 3.0 and landing_height <= 12.0
 		if grounded and velocity.length() <= 4.0 and (settled_alternate or (delta.length() <= GOAL_RADIUS and (not hauler or target == goal or absf(delta.x) <= 3.0))):
 			action.move = Vector2(0,1) if hauler or winchbug else Vector2.ZERO
-			return {"action":action,"reason":"settled on alternate support" if target != goal else "settled on goal support","target":target}
+			return {"action":action,"reason":"winchbug waits for occupied goal" if bool(landing.get("peer_wait",false)) else ("settled on alternate support" if target != goal else "settled on goal support"),"target":target}
 		if grounded and (bool(landing.walkable) or delta.length() <= GOAL_RADIUS):
 			if winchbug:
 				# The wide heavy shoes are more effective than the air pump. Drive
