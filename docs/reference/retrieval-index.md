@@ -991,6 +991,16 @@ production-default promotion.
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
+| How do I fire or interrupt Salt Choir's Living Machine? | [Hopper and bypass](../operations/living-machine.md#how-do-i-start-the-machine) |
+| How do I jump between the Living Machine inspection cameras? | [Alt+1 through Alt+5](../operations/living-machine.md#where-are-the-inspection-views) |
+| How do I switch the Living Machine K2 valve between the assay and lime press? | [Switchyard controls](../operations/living-machine.md#how-do-i-switch-between-the-assay-and-the-lime-press) |
+| Where are the crop press and coral in the Living Machine? | [Living production](../operations/living-machine.md#where-are-the-living-beds-and-the-small-switches) |
+| How do I start the Matterworks machine? | [Start it](../operations/matterworks.md#how-do-i-start-it) |
+| How do I send the Matterworks water to the sump instead? | [The other outcome](../operations/matterworks.md#how-do-i-choose-the-other-outcome) |
+| How do I open or edit the Salt Choir districts? | [Open and edit](../operations/salt-choir.md#how-do-i-open-and-edit-one) |
+| Which parts of Greenglass, Grow Ladder and Instrument Wells break? | [Real or paint](../operations/salt-choir.md#what-is-real-and-what-is-paint) |
+| How are the Salt Choir floors joined, and what do the lintels, braces and hatches mean? | [Getting about](../operations/salt-choir.md#how-does-one-get-about) |
+| Where is the live acid in Greenglass and what stops it? | [Prepared cuts](../operations/salt-choir.md#what-does-each-prepared-cut-do) |
 | Which file do I edit for a map, and which are generated? | [Sources and generated files](../operations/handoff-2026-12-26.md#which-files-do-i-edit-and-which-are-generated) |
 | Where does the broader Workbench pass start? | [Starting points](../operations/handoff-2026-12-26.md#where-does-the-broader-workbench-pass-start) |
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
