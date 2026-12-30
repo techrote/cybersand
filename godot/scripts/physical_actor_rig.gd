@@ -1777,10 +1777,23 @@ func _ray(from: Vector2, to: Vector2) -> Dictionary:
 	return get_world_2d().direct_space_state.intersect_ray(query)
 
 
-# AMBIENT-001: two optional owner-mediated terrain probes. They have a separate
-# fixed budget and do not consume or retune the motor's existing ray allowance.
-# Only copied values leave this rig; RIDs, bodies and the direct-space state do
-# not cross into a procedural behaviour. UI inspection never calls this method.
+# Read-only, complete before command processing; separate from motor budget.
+func cable_npc_anchors() -> PackedVector2Array:
+	var points := PackedVector2Array()
+	if not configured or not fault.is_empty() or _parts.is_empty(): return points
+	var origin := centre()
+	var reach := float(_observation.get("cable", {}).get("reach", 0.0))
+	if reach <= 4.0: return points
+	var state := get_world_2d().direct_space_state
+	for x: float in preload("res://scripts/cableworks_npc_policy.gd").PROBE_X:
+		var direction := Vector2(x, -sqrt(1.0 - x*x))
+		var query := PhysicsRayQueryParameters2D.create(origin, origin + direction * (reach - 1.0), TERRAIN_MASK, _exclusions)
+		var hit := state.intersect_ray(query)
+		if _holds(hit): points.append(hit.position)
+	return points
+
+
+# Ambient ledge probes have a separate fixed budget and return only copied values.
 func ambient_ledge_observation(lookahead_cells: float, max_drop_cells: float,
 		canvas_extent: Vector2i = Vector2i.ZERO) -> Dictionary:
 	var unavailable := {"available":false, "reason":"physical terrain probe unavailable"}

@@ -1,0 +1,61 @@
+extends "res://tests/test_cableworks_play.gd"
+
+var start := Vector2.ZERO
+var goal := Vector2.ZERO
+var minimum := INF
+var attached := false
+var invalidated := false
+var block_case := "--block-catch" in OS.get_cmdline_user_args()
+var initial_anchor := Vector2.INF
+var alternate := false
+var sidejet := "--sidejet" in OS.get_cmdline_user_args()
+var spent_jet := false
+
+func exercise() -> void:
+	if sidejet:
+		host.command = {"cw_slot":2}
+		if host.paused: bench.toggle_pause()
+		if not await until(func() -> bool: return rig.observation().cable.get("profile","") == "cw_sidejet", "real hotkey action switched rider", 10000): return
+		host.command = {}
+	start = rig.centre()
+	goal = start + Vector2(78,-24)
+	var config: Dictionary = session.workbench_configuration(1)
+	config.source = "policy"
+	config.policy = "external"
+	config.decision_ticks = 3
+	check(session.set_workbench_control(1,config), "grant existing external policy lease")
+	check(session.set_cable_npc_goal(1,goal), "set finite goal")
+	check(not session.set_cable_npc_goal(1,Vector2.INF), "reject non-finite goal")
+	controller.turn_finished.connect(sample)
+	if host.paused: bench.toggle_pause()
+	await until(func() -> bool: return turn >= 155 or not controller.active(), "NPC drive", 60000)
+	controller.turn_finished.disconnect(sample)
+	check(controller.active(), controller.fault)
+	check(attached, "ordinary rig actually hooked")
+	if sidejet: check(spent_jet,"Sidejet spent its ordinary tank")
+	if block_case:
+		check(invalidated and alternate, "broken anchor replaced through a different local catch")
+	else:
+		check(minimum < start.distance_to(goal) - 20.0, "progress from real physics")
+	config.source = "human"
+	check(session.set_workbench_control(1,config), "manual reacquires control")
+	check(not session.set_cable_npc_goal(1,goal), "manual owner excludes NPC")
+	check(session.get_cable_npc_decision(1).is_empty(), "no active policy receipt under manual")
+	print("NPC start=",start," goal=",goal," best=",minimum," first=",initial_anchor," damaged=",invalidated," alternate=",alternate)
+
+func sample() -> void:
+	turn += 1
+	var view: Dictionary = rig.observation()
+	minimum = minf(minimum,rig.centre().distance_to(goal))
+	if sidejet and float(view.cable.reserve) < float(view.cable.capacity) - 0.5: spent_jet = true
+	if bool(view.rope_attached):
+		attached = true
+		if not initial_anchor.is_finite():
+			initial_anchor = view.anchor
+		elif invalidated and initial_anchor.distance_to(view.anchor) > 7.0:
+			alternate = true
+	if block_case and initial_anchor.is_finite() and not invalidated:
+		bench.breakable.radius = 11
+		invalidated = bench.breakable.blast(Vector2i(initial_anchor.round()))
+	if turn in [1,12,36,72,120,155]:
+		print("NPC turn=",turn," p=",rig.centre()," rope=",view.rope_attached," decision=",session.get_cable_npc_decision(1))

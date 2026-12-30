@@ -9,6 +9,7 @@ signal tuning_requested(instance_id: int, options: Dictionary)
 
 # A lazy inspector over the ordinary Workbench's existing actor/session owner.
 # Visibility has no effect on controller scheduling or physics lifetime.
+const CableNpc = preload("res://scripts/cableworks_npc_policy.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Usables = preload("res://scripts/usable_catalog.gd")
@@ -90,6 +91,10 @@ var _apply_requests: Dictionary = {}
 var _edit_versions := {"settings":0,"capacity":0,"tuning":0,"placement":0}
 var _last_apply_kind := ""
 var _ambient_examples := OptionButton.new()
+var _cable_goal_x := SpinBox.new()
+var _cable_goal_y := SpinBox.new()
+var _cable_goal_controls: Control
+var _cable_goal_note: Label
 
 
 func mount(workbench: Control) -> void:
@@ -841,6 +846,22 @@ func _show_inspection(actor: Dictionary) -> void:
 		_equipment_note.text = "M / Alt to use, N to drop, U to attach. A released body still occupies its allocated slot."
 
 
+func _send_cable_goal() -> void:
+	if not _inspection_current() or wb.host.physical_actor_session == null: return
+	var id: int = wb.selected_id()
+	var actor: Dictionary = wb.actor(wb.applied,id)
+	if str(actor.get("model","")) not in CableNpc.MODELS: return
+	var config := Catalog.control_for(actor)
+	config.source = "policy"
+	config.policy = "external"
+	config.enabled = true
+	if not wb.set_actor_control(id,config): return
+	var goal := Vector2(_cable_goal_x.value,_cable_goal_y.value)
+	if not wb.host.physical_actor_session.set_cable_npc_goal(id,goal):
+		wb.refuse("Cable NPC goal was refused.")
+	refresh(true)
+
+
 func _apply_control() -> void:
 	if not _inspection_current(): return
 	var a: Dictionary = wb.actor(wb.applied,wb.selected_id())
@@ -851,6 +872,7 @@ func _apply_control() -> void:
 	config.enabled = enabled.button_pressed
 	config.decision_ticks = int(cadence.value)
 	config.policy = "ambient" if choice == "ambient" else ("fixture" if policy.selected == 0 else "external")
+	if choice == "policy" and str(a.model) in CableNpc.MODELS: config.policy = "external"
 	if choice == "ambient" and not config.has("ambient"):
 		config["ambient"] = Catalog.AmbientProfile.preset("drifting_flyer" if bool(Catalog.AmbientActuator.capabilities(str(a.model)).vertical) else "oil_moth")
 	wb.set_actor_control(int(a.id),config)
@@ -944,12 +966,19 @@ func refresh(force: bool = false) -> void:
 				if config.source == "policy" and config.policy == "ambient": source.select(source.item_count - 1)
 			enabled.set_pressed_no_signal(config.enabled)
 			policy.select(0 if config.policy == "fixture" else 1)
-			policy.visible = config.source == "policy" and config.policy != "ambient"
+			policy.visible = config.source == "policy" and config.policy != "ambient" and str(a.model) not in CableNpc.MODELS
 			if not keep_drafts:
 				cadence.set_value_no_signal(config.decision_ticks)
 				usable.select(int(config.usable_index)+1)
 	pilot_info.text = "Pilot: %s · Inspecting: %s" % [wb.pilot_description(),"none" if a.is_empty() else "#%d %s" % [inspected,a.model]]
 	status.text = wb.message
+	var cable_capable := not a.is_empty() and str(a.get("model","")) in CableNpc.MODELS
+	_cable_goal_controls.visible = cable_capable
+	_cable_goal_note.visible = cable_capable
+	if cable_capable:
+		var cable_session: Variant = wb.host.physical_actor_session
+		var decision: Dictionary = cable_session.get_cable_npc_decision(inspected) if cable_session != null else {}
+		_cable_goal_note.text = "Active run only. Pilot inspected takes over." if decision.is_empty() else "%s | anchor: %s" % [decision.reason, str(decision.anchor) if decision.anchor.is_finite() else "none"]
 	if not a.is_empty() and wb.host.physical_actor_session != null:
 		var control: Dictionary = wb.host.physical_actor_session.workbench_control(inspected)
 		status.text = "#%d %s · %s · decisions %d ticks · lease %d ticks\nAccepted %d / refused %d · %s\n%s" % [inspected,a.model,

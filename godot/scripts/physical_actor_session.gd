@@ -38,6 +38,10 @@ const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool",
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const CableTools = preload("res://scripts/cableworks_tools.gd")
+const CableNpc = preload("res://scripts/cableworks_npc_policy.gd")
+# Runtime-only objectives. Epoch + slot identity prevent stale address reuse.
+var _cable_npc_goals := {}
+var _cable_npc_debug := {}
 const CableSettings = preload("res://scripts/cableworks_settings.gd")
 const BoatInput = preload("res://scripts/pixelboats_input.gd")
 const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
@@ -546,6 +550,9 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 		return false
 	if not cancel_input(actor_id, expected_epoch, StringName(str(_definitions[actor_id].producer))):
 		return false
+	if _definitions[actor_id].producer != producer:
+		_cable_npc_goals.erase(actor_id)
+		_cable_npc_debug.erase(actor_id)
 	_definitions[actor_id].producer = producer
 	if bridge is WorkbenchBridge:
 		var control: Dictionary = _workbench_configuration(actor_id)
@@ -840,6 +847,22 @@ func _ambient_environment(slot: int, view: Dictionary, profile: Dictionary) -> D
 		"simulation_time_seconds":_completed_time_seconds})
 	_ambient_sensor_cost_usec[slot] = Time.get_ticks_usec() - begun
 	return environment
+
+
+func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
+	var slot := slot_for_instance(instance_id)
+	if slot < 0 or not goal.is_finite() or str(_definitions[slot].model) not in CableNpc.MODELS: return false
+	var control := _workbench_configuration(slot)
+	if not control.enabled or control.source != "policy" or control.policy != "external": return false
+	_cable_npc_goals[slot] = {"goal":goal, "epoch":epoch,"instance":instance_id}
+	_workbench_decision_ticks[slot] = -1
+	return true
+
+
+func get_cable_npc_decision(instance_id: int) -> Dictionary:
+	var slot := slot_for_instance(instance_id)
+	if slot < 0 or str(_definitions[slot].producer) != "policy": return {}
+	return _cable_npc_debug.get(slot, {}).duplicate(true)
 
 
 func workbench_policy_observation(instance_id: int) -> Dictionary:
@@ -1676,10 +1699,15 @@ func advance(delta: float) -> void:
 		var producer: String = str(_definitions[index].producer)
 		var period: int = DECISION_TICKS
 		var ambient_profile: Dictionary = {}
+		var cable_goal: Dictionary = {}
 		if bridge is WorkbenchBridge:
 			var control: Dictionary = _workbench_configuration(index)
 			if not bool(control.enabled): continue
-			if producer != "demo" and not (producer == "policy" and control.policy in ["fixture", "ambient"]): continue
+			if producer == "policy" and control.policy == "external" and str(_definitions[index].model) in CableNpc.MODELS:
+				var entry: Dictionary = _cable_npc_goals.get(index,{})
+				if entry.get("epoch",-1) == epoch and entry.get("instance",-1) == _definitions[index].instance_id:
+					cable_goal = entry
+			if cable_goal.is_empty() and producer != "demo" and not (producer == "policy" and control.policy in ["fixture", "ambient"]): continue
 			if producer == "policy" and control.policy == "ambient": ambient_profile = control.ambient
 			period = int(control.decision_ticks)
 			if _workbench_decision_ticks[index] >= 0 and tick - _workbench_decision_ticks[index] < period: continue
@@ -1688,7 +1716,14 @@ func advance(delta: float) -> void:
 		var view: Dictionary = workbench_policy_observation(int(_definitions[index].instance_id)) if bridge is WorkbenchBridge and producer == "policy" else observation(index)
 		if not ambient_profile.is_empty(): view["ambient_environment"] = _ambient_environment(index, view, ambient_profile)
 		var begin_usec := Time.get_ticks_usec()
-		var action: Dictionary = _scripts[index].next_action(view, delta * period)
+		var action: Dictionary
+		if not cable_goal.is_empty():
+			view["primary_held"] = bool(_accepted_buttons[index].get("primary",false))
+			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
+			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"anchor":result.get("anchor",Vector2.INF)}
+			action = result.action
+		else:
+			action = _scripts[index].next_action(view, delta * period)
 		_decision_cost_usec[index] = Time.get_ticks_usec() - begin_usec
 		_decision_total_usec[index] += _decision_cost_usec[index]
 		_workbench_decision_ticks[index] = tick
