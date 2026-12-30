@@ -1,0 +1,48 @@
+extends SceneTree
+# Pure decision checks for the bounded stale-catch fallback; physical
+# descent and actual deck support are exercised by the Workbench fixture.
+const Policy = preload("res://scripts/cableworks_npc_policy.gd")
+
+var checks := 0
+var failed := 0
+
+func check(ok: bool, reason: String) -> void:
+	checks += 1
+	if not ok:
+		failed += 1
+		push_error(reason)
+
+func _initialize() -> void:
+	var goal := Vector2(230,270)
+	var view := {"position":Vector2(246,209),"velocity":Vector2(0,1),
+		"rope_attached":true,"grounded":false,"anchor":Vector2(243,204),
+		"cable":{"profile":"cw_hauler","payout":6.0},
+		"landing":{"walkable":false,"floor_y":284.0},
+		"previous_reason":"pump and reel","reason_age":30}
+	var anchors := PackedVector2Array([Vector2(243,204)])
+	var decision: Dictionary = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler releases stale short catch" and not decision.action.primary,"aged short catch releases with valid lower support")
+	view.rope_attached = false
+	view.previous_reason = decision.reason
+	view.reason_age = 24
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason == "hauler releases stale short catch" and not decision.action.primary,"release prevents immediate recast")
+	view.reason_age = 36
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler releases stale short catch" and decision.action.primary,"bounded fallback allows fresh catch")
+	view.reason_age = 24
+	view.landing = {}
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler releases stale short catch","missing observed support ends special lowering")
+	view.landing = {"walkable":false,"floor_y":284.0}
+	view.rope_attached = true
+	view.previous_reason = "pump and reel"
+	view.reason_age = 3
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler releases stale short catch" and decision.action.primary,"new catch remains owned")
+	view.reason_age = 30
+	view.cable.payout = 24.0
+	decision = Policy.decide(view,goal,anchors)
+	check(decision.reason != "hauler releases stale short catch" and decision.action.primary,"healthy line remains owned")
+	print("HAULER POLICY checks=",checks," failed=",failed)
+	quit(0 if failed == 0 else 1)

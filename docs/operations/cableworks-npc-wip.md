@@ -237,3 +237,64 @@ Next: correct Hauler's actual orange hanger stall and add a more credible
 higher-goal affordance rather than repeated boost exhaustion. The present
 controller is still greedy and local; authored multi-agent goals and moving
 load/salvage decision-making remain unqualified.
+
+## Follow-up: Hauler descends from hanger, missing deck recovery
+
+Main Windows Godot 4.7 / unchanged native DLL `4986bf6b`. The actual GUI
+previously stalled on the orange hanger after the (160,219) -> (228,270)
+retarget. A new live landing observation for Hauler uses up to three extra
+rays when the destination is locally below. The centre and at least one
+shoulder must have a clear descent toward the already verified support. The
+policy then releases and uses ordinary horizontal steering instead of
+repeatedly casting into the hanger. An aged, short, slow attached line also
+has a bounded 36-turn release window: only while requested landing is seen
+below and nearby, with no special force or brake in midair. When the support
+or envelope disappears, the normal planner resumes. On an alternate deck,
+Hauler centers horizontally before engaging the final brake. All motor and
+player input paths are unchanged.
+
+Native Workbench qualification on the actual comparison bay, three-tick
+decision cadence, goal retargeted only after the first deck settled:
+* Original policy on missing-deck early retarget eventually settled on
+  (214,270) through t640, 258 stable samples, rope event serial 34.
+  This is not an invariant stall. First clear-shaft candidate reduced
+  serial to 17 but occasionally rested on the edge of the nine-cell
+  envelope (only 21 final stable samples). Rejected as a final receipt.
+* Final policy, intact lower deck: reached goal (228,270), 336 successive
+  slow grounded/unhooked samples through t640, serial 26, 11 checks.
+* Final policy, same map with the 18x10 deck region actually removed:
+  settled at alternate (242,270), 197 successive samples through t640,
+  serial 25, 12 checks. The physical shaft branch occurred in both.
+* Final policy, retarget after a much longer dwell at t1800: alternate
+  (214,270), 300 consecutive stable samples through t2320, serial 16,
+  12 checks. All native arms assert ordinary manual retake. These actual
+  full-path runs do not witness the stale short-catch branch itself;
+  six separately tested pure policy conditions cover release duration,
+  expiry, missing support, newly attached and healthy long line.
+* Actual Main Vulkan CUA first revised attempt with clear-shaft and centering
+  but no bounded stale-release fallback: (160,219) settled; retargeting
+  missing (228,270) eventually stalled at (246.0,208.8), about 1 cell/s,
+  "pump and reel", physical hook to the opposite side of the hanger.
+  Pilot inspected cleared lease and released. Closed the isolated window.
+* Actual final revised Main Vulkan CUA, identical authored missing-deck
+  map and actual Controller controls: (160,219) settled at (161.7,222.7);
+  set (228,270) and pressed Send Cable NPC, saw the lower alternate
+  (242,270) selected, then "settled on alternate support", anchor none.
+  Paused t2488 with the visible hull on the right flank at (245.0,275.1),
+  829 accepted and zero refused decisions. Pilot inspected changed to
+  Human / Pilot and retired the receipt immediately. Closed the owned
+  instance without saving. Different dwell timings mean this is a real
+  successful repeat, not proof every initial pose succeeds; individual
+  bounded short-catch decisions were not captured in that live UI.
+
+The ordinary native motor enforces gravity and contacts in all cases. No
+global navigation or arbitrary gap guarantee. Next: profile budget and
+recovery when a previously sampled landing is actively destroyed during
+motion, then assess multiple NPCs and high-goal Trihex support.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler_recovery.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_hauler --missing-landing
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler_recovery_intact.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_hauler
+# Add --late-retarget to the first command for the long dwell variant.
+godot --headless --path godot -s res://tests/test_cableworks_npc_hauler_policy.gd
+```

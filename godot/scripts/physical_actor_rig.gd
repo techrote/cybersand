@@ -1840,7 +1840,22 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-supports[1]) > 5.0:
 				walkable = false
 				break
-	return {"floor_y":supports[1],"walkable":walkable}
+	var result := {"floor_y":supports[1],"walkable":walkable}
+	# Hauler can lower through a short, locally observed open shaft instead
+	# of repeatedly casting back to the hanger. One shoulder may brush a lip;
+	# the centre and at least one shoulder must have a clear approach.
+	if rig_id == &"cw_hauler" and goal.y-from.y >= 10.0 and goal.y-from.y <= 82.0 and absf(goal.x-from.x) <= 18.0:
+		var clear := 0
+		var centre_clear := false
+		for x: float in [0.0,-5.0,5.0]:
+			var offset := Vector2(x,0)
+			var query := PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+			query.hit_from_inside = true
+			if state.intersect_ray(query).is_empty():
+				clear += 1
+				if x == 0.0: centre_clear = true
+		result["drop_clear"] = centre_clear and clear >= 2
+	return result
 
 
 # Ambient ledge probes have a separate fixed budget and return only copied values.

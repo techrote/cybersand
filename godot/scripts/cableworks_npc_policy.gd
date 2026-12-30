@@ -25,7 +25,7 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	if not landing.is_empty():
 		# On a real local deck, walking is safer than immediately throwing
 		# another hook. Countersteer through the ordinary contact motor.
-		if grounded and delta.length() <= GOAL_RADIUS and velocity.length() <= 4.0:
+		if grounded and delta.length() <= GOAL_RADIUS and velocity.length() <= 4.0 and (not hauler or target == goal or absf(delta.x) <= 3.0):
 			action.move = Vector2(0,1) if hauler or winchbug else Vector2.ZERO
 			return {"action":action,"reason":"settled on alternate support" if target != goal else "settled on goal support","target":target}
 		if grounded and (bool(landing.walkable) or delta.length() <= GOAL_RADIUS):
@@ -35,8 +35,25 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 				var brake := absf(delta.x) < 7.0 or velocity.x * side > 16.0
 				action.move = Vector2(0.0 if brake else clampf((delta.x - 0.45 * velocity.x) / 15.0,-0.85,0.85),1.0 if brake else 0.0)
 				return {"action":action,"reason":"winchbug braces on approach" if brake else "winchbug drives on supported deck","target":target}
-			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<6.0 or velocity.x*side>24.0) else 0.0)
+			action.move = Vector2(clampf((delta.x - 0.30 * velocity.x) / 14.0,-1.0,1.0), 1.0 if hauler and (absf(delta.x)<(3.0 if target != goal else 6.0) or velocity.x*side>24.0) else 0.0)
 			return {"action":action,"reason":"walk / brake on alternate deck" if target != goal else "walk / brake on goal deck","target":target}
+		# Stop pumping against an observed short catch when the requested
+		# support is safely below. Keep the release long enough for the body
+		# to move away before considering another hook. This is deliberately
+		# bounded: a falling or changed target outside the local pocket
+		# immediately returns to the normal catch policy.
+		if hauler and not grounded and delta.y > 20.0 and absf(delta.x) <= 24.0:
+			var prior_release: bool = view.get("previous_reason","") == "hauler releases stale short catch" and int(view.get("reason_age",0)) < 36
+			var short_stall: bool = attached and float(cable.get("payout",INF)) <= 12.0 and velocity.length() < 12.0 and int(view.get("reason_age",0)) >= 24
+			if short_stall or prior_release:
+				action.move = Vector2(clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8),0)
+				return {"action":action,"reason":"hauler releases stale short catch","target":target}
+		# A Hauler with a short line under a hanger can let gravity do the
+		# work. Suppress the next catch while the live shaft remains open.
+		# Brake only with normal air steering, not a hidden vertical force.
+		if hauler and not grounded and bool(landing.get("drop_clear",false)) and delta.y > 10.0 and absf(velocity.x) < 45.0:
+			action.move = Vector2(clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8),0)
+			return {"action":action,"reason":"hauler lowers through observed shaft","target":target}
 		# Descend into the observed pocket instead of immediately recasting.
 		# Require slow lateral motion; if the estimate misses, the normal
 		# live-support recovery resumes outside this small capture envelope.
