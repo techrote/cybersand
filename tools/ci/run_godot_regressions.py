@@ -310,6 +310,8 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_trihex_staged_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-stage-step", "--cable-npc-mirror"),
     "test_cableworks_npc_pair": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--cable-npc-pair"),
     "test_cableworks_npc_peer": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-peer"),
+    "test_cableworks_npc_mixed_peer": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer"),
+    "test_cableworks_npc_mixed_peer_active": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer", "--mixed-active"),
     "test_cableworks_npc_trihex_original_stage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage"),
     "test_cableworks_npc_trihex_original_default": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--six-ticks"),
     "test_cableworks_npc_trihex_original_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--cable-npc-mirror"),

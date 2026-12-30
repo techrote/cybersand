@@ -787,3 +787,73 @@ godot --headless --path godot -s res://tests/test_cableworks_npc_peer.gd -- --ma
 Existing real Winchbug dynamic collapse regression preserved exactly: blast154,
 replan157, 190 removed, alternate (242,270), 292 stable through t800,11/11.
 CI launch registered, Python syntax passed.
+
+## Follow-up: parked mixed-rig peer and ordinary independent departure (22:42)
+
+Exact predecessor `f8b6a5f1`, Windows Godot 4.7, native DLL
+`4986bf6b`, Rapier `8643a317`. Distinct scenario, not a replay of the
+two-Winchbug arm: actual Winchbug at x130, actual Hauler x150, same
+original upper deck and native space. Let both rest physically to t60,
+then grant only the Winchbug policy destination (150,219). The Hauler
+remains an idle native body, with no goal or policy receipt. At t300
+give it an independent ordinary policy goal (228,270).
+
+Matched stock has no reasoned mixed wait (0 continuous wait samples,
+minimum hull-center gap 15.871). It casts/moves nearer the parked
+Hauler, and the uncommanded Hauler's sampled hull changes from
+(149.9608,222.8759) at t60 to (151.0299,222.8728) at t180. Both
+eventually settle after the departure grant; the specific mixed-wait
+check fails (11/12). This is a yielding/physical courtesy improvement,
+not a faster route claim.
+
+A broad first attempt accepted any nearby grounded Hauler, even one
+actively pursuing its own distinct policy goal. Two simultaneous
+goals snagged: the Hauler caught the waiting actor and did not leave
+by t1100 (9/12); rejected rather than hiding the counterexample.
+
+Final scoped behavior acquires mixed wait only for a resting,
+unhooked Hauler with no existing Cableworks goal. The exact observed
+instance is retained only while it continues to occupy the local
+goal and the real static pocket is walkable. Existing same-model
+wait behavior is unchanged; no peer reservation, hidden force,
+motor change, native binary or alteration of player authority.
+The actual destination remains recorded; once the observed Hauler
+gets its own departure goal, normal clearance releases the temporary
+wait, and the peer identity disappears from the receipt.
+
+Final matched parked arm: 240 consecutive supported slow unhooked
+wait samples; actual minimum hull-center gap 19.882, maximum parked
+Hauler displacement before its own grant only 0.02581 cells. Hauler
+vacates t333, Winchbug resumes t334. Both original RIDs, independent
+goal leases and finite bodies preserved. Hauler settles lower with
+87 stable samples by t1100 (233.7567,276.8724); Winchbug settles at its
+original goal with 638 stable samples (142.4156,222.9167). Both human
+retakes retire their goal receipts. 14/14 final native checks pass.
+
+Separate simultaneous-active mixed control: both have policy goals
+from launch, so no parked peer identity or wait is acquired (13/13,
+min gap 9.677, 0 wait; both physically settled by t1100, 636/690
+samples). Stock early motion and min gap match; later arrival timing
+varies. This does not solve collisions between actively competing
+different rigs. Existing two-Winchbug regression 12/12, 261 wait,
+15.152 min gap, t516/t517 clearance/resume, both settled by t900.
+
+Actual isolated DevRig Vulkan GUI used the broad experimental
+precursor and the native mixed start, not the final scripted result.
+Distinct rigs visible, P pause/resume, Y free/physical/free bank and
+reach 112/96/112 visibly switched. Ordinary tap Space did not show a
+sustained catch; menu clicks did not reliably open on this computer
+use connection. No claim of manual mixed-policy assignment, held
+locomotion or GUI validation of the final policy. Closed own window
+normally (exit 0), GTX 1650 SUPER, no foreground scripting substitute.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_mixed_peer.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_winchbug --cable-npc-mixed-peer
+godot --headless --path godot -s res://tests/test_cableworks_npc_mixed_peer_active.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_winchbug --cable-npc-mixed-peer --mixed-active
+```
+
+Both focused launch plans registered, Python launch-plan syntax
+checked. Next meaningful dependency: mixed *moving* policies need a
+live body-aware anchor choice/avoidance (distinguish a peer from
+usable support rather than extending the parked rule), or a distinct
+rig/physical traversal challenge; don't claim generalized crowd AI.

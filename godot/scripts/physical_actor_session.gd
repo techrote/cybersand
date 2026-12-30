@@ -868,7 +868,7 @@ func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
 	return true
 
 
-# Winchbugs meeting on one local deck should not repeatedly cast onto a
+# A Winchbug meeting another heavy Cableworks rig on a local deck should not cast onto a
 # parked peer. Observe actual occupancy, never reserve or move the peer.
 # One bounded alternate static pocket on the approach side, revalidated at
 # decision cadence; once occupancy clears the original objective resumes.
@@ -877,9 +877,17 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 	var p:Vector2=view.position
 	if p.distance_to(goal)>32.0:return {}
 	for peer:int in range(_rigs.size()):
-		if peer==index or str(_definitions[peer].model)!="cw_winchbug" or not str(_rigs[peer].fault).is_empty():continue
+		if peer==index or str(_definitions[peer].model) not in ["cw_winchbug","cw_hauler"] or not str(_rigs[peer].fault).is_empty():continue
 		var other:Dictionary=_rigs[peer].observation()
 		if not bool(other.get("grounded",false)) or Vector2(other.position).distance_to(goal)>13.0:continue
+		# Mixed wait is acquired only for an already resting Hauler without
+		# its own goal. Do not interrupt two actively competing policies.
+		# Once acquired, follow that exact peer while it leaves normally.
+		var mixed:bool=str(_definitions[peer].model)=="cw_hauler"
+		var peer_id:int=int(_definitions[peer].instance_id)
+		var retained:bool=int(_cable_npc_debug.get(index,{}).get("peer_wait_instance",-1))==peer_id
+		if mixed and not retained:
+			if _cable_npc_goals.has(peer) or bool(other.get("rope_attached",false)) or Vector2(other.velocity).length()>4.0:continue
 		var side:=signf(p.x-goal.x)
 		if side==0:side=-1.0 if index>peer else 1.0
 		var waiting:=goal+Vector2(side*20.0,0)
@@ -888,6 +896,7 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 		if local.is_empty() or not bool(local.walkable):continue
 		local["alternate"]=waiting
 		local["peer_wait"]=true
+		if mixed:local["peer_wait_instance"]=peer_id
 		return local
 	return {}
 
@@ -1784,6 +1793,7 @@ func advance(delta: float) -> void:
 					if view.stage_opportunity.is_empty(): view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column"}
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
+			if wait.has("peer_wait_instance"):_cable_npc_debug[index]["peer_wait_instance"]=wait.peer_wait_instance
 			var air_stage: Dictionary = result.get("air_stage",view.air_stage)
 			if not air_stage.is_empty(): _cable_npc_debug[index]["air_stage"] = air_stage
 			action = result.action
