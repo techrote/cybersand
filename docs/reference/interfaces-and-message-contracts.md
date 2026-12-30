@@ -11,6 +11,8 @@ last-reviewed: 2026-12-11
 
 # Interfaces and message contracts
 
+The [Cableworks action fields](../operations/cableworks.md#what-changes-at-a-profile-switch) are conditional on the five Workbench models. Stock actions reject these fields. A fresh cast keeps its aim across the input queue. Tool edges retain the payload and brace shape. The pilot strip reads the sight sample and a copy of the six tool counts. A guide request is presentation only. The equipment lease still owns the trigger.
+
 The opt-in [GEN-006 persistent-area interface](../systems/persistent-authored-areas.md) adds `capture_workbench_continuation`, private prepared continuation capture and bounded advance to `CyberDemoBridge`, plus `CyberPersistentAreaStorage` for locked immutable-file/manifest transactions. `simulation_worker.persistent_request/persistent_poll` admits one operation lease and copied result at a time. A nonzero-tick `workbench_continuation` receipt binds the source checkpoint, current full state, original construction definition and session/area/generation/operation identity. Ordinary `applied_run` and strict host evidence admission remain distinct. No C ABI, World capacity or native save-format version changes.
 
 The [AMBIENT-002 successor](../systems/ambient-living-inhabitants.md) adds strict

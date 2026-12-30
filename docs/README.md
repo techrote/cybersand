@@ -248,6 +248,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+[Cableworks](operations/cableworks.md) covers first swings, catch range, Tune presets, moving loads, pilot tools, district authoring and the portable Vulkan evaluator.
+
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 
 [Glasshouse and the Structures & Mechanics Lab](operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) covers hardpoints, bonds, foreground release and the matched floor drop. See [native and presentation ownership](architecture/objectshard-under-collapse.md#who-owns-a-foreground-support) for the handoff.
@@ -259,6 +261,12 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 **Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
 
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
+
+**Salt Choir · The Living Machine** — [Fire, divert, explore and edit the combined district](operations/living-machine.md).
+
+**Matterworks Domino Run — Current:** [start it, choose the other outcome, reset it, and what was measured](operations/matterworks.md).
+
+**Salt Choir districts — Current:** [Greenglass Annex, Grow Ladder and Instrument Wells: what is real, the prepared cuts, and how to edit them](operations/salt-choir.md).
 
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 

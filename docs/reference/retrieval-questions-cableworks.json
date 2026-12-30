@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-30",
+  "purpose": "Additional desktop Workbench questions for the Cableworks draft.",
+  "questions": [
+    {
+      "id": "CW-001",
+      "query": "How do I switch from Pure Rope to Sidejet or Hotkey Hauler without losing a taut line or recharging my tank?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Use 1/2/3 while piloting a light Cableworks model.",
+        "The same physical rig keeps the line and reserve. A fresh jet press is required."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_controls.gd",
+        "../godot/scripts/cableworks_rope.gd"
+      ]
+    },
+    {
+      "id": "CW-002",
+      "query": "How do I make a Brace Beam catch or steer the Tunnel Drone in Flooded Foundry and copy impact coordinates?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Use T or the direct picker and fire with M. O cycles five brace footprints. A clear fixed face is required. WASD steers the drone and M finishes its bore.",
+        "Open Tune and inspect Impacts or copy the table."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_tools.gd",
+        "../godot/scripts/cableworks_tuning.gd"
+      ]
+    },
+    {
+      "id": "CW-003",
+      "query": "Can I revisit a dropped tram crossing in the linked Expedition and save the changed Hanging City?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Expedition keeps all three sites in one running World.",
+        "Save start preserves the editable layers and cast. Again discards evolved wreckage."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_expedition.gd",
+        "../godot/tests/test_cableworks_starts.gd"
+      ]
+    },
+    {
+      "id": "CW-004",
+      "query": "Does the Trihex climbing tripod have a hex collider, and how do six leg links fit with equipment and its short grip?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Its hex shell covers a rectangular hull.",
+        "The middle shin carries the integral tool socket. S seeks one foot grip."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_trihex.gd",
+        "../godot/tests/test_cableworks_tripod_play.gd"
+      ]
+    },
+    {
+      "id": "CW-005",
+      "query": "How can I compare Free and Physical handling while swinging and save a named preset with optional pilot keys?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Y swaps banks live and the ± strip panel can undo live edits. Full Tune releases controls.",
+        "Load keys opts into the saved shared layout, latch and quick slots."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_live.gd",
+        "../godot/scripts/cableworks_presets.gd",
+        "../godot/tests/test_cableworks_lab.gd"
+      ]
+    },
+    {
+      "id": "CW-006",
+      "query": "Why can a braced Winchbug lift the drawbench casting when the light Hauler slips, and what does Low mean?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Hold S on a deck and reel with X. Downward load on a separate moving hook trades speed for force.",
+        "The brake reacts against the real deck and moving shards keep their ordinary lifetime."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/tests/test_cableworks_shunt.gd"
+      ]
+    },
+    {
+      "id": "CW-007",
+      "query": "How does catch assist work when a fast fall takes Pure Rope past 96 cells, and can I disable it?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Free reaches 112 cells, Physical 96. Both default to exact aim.",
+        "Assist samples nearby clear rays after a miss and shows the candidate in violet. Zero disables it."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_settings.gd",
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/tests/test_cableworks_free_rope.gd"
+      ]
+    },
+    {
+      "id": "CW-008",
+      "query": "In Cableworks what do Catch 60/112, No hit, the coral bar and Latched mean, and how do I let go?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "The first number is distance to a real hit. The second is reach. A clear miss places the coral bar at full reach.",
+        "Release Space for a momentary hold. With Latch on, tap Space and use C or Shift to release."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_controls.gd",
+        "../godot/scripts/cableworks_rope.gd",
+        "../godot/scripts/cableworks_art.gd"
+      ]
+    },
+    {
+      "id": "CW-009",
+      "query": "Which handling presets suit short Pure Rope transfers, positioning a load, or rotating Trihex around one claw?",
+      "canonical": [
+        "operations/cableworks.md"
+      ],
+      "facts": [
+        "Choose Tight turns, Steady lift or Roll respectively.",
+        "Choosing previews the effect. Load applies to the indicated bank."
+      ],
+      "sources": [
+        "../godot/scripts/cableworks_tuning.gd",
+        "../godot/scripts/cableworks_settings.gd"
+      ]
+    }
+  ]
+}

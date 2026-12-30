@@ -16,6 +16,15 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 [The Logic Foundry](../research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
 
+## Cableworks · Windows candidate
+
+[Issue 1086](../operations/cableworks.md) extends the admitted #1084 Workbench
+with five opt-in rides, a measured catch preview, live handling banks,
+a preset library and six pilot tools. Editable districts include a low-gear shunt in the yard. Expedition
+joins all three. Evidence covers scripted Windows play, moving loads and
+intact starts. Manual feel and final routes remain with the owner. This draft makes
+no changes to the separate ObjectShard Structures or Living Machine work.
+
 ## Structural authoring and local collapse · review candidate
 
 The [Structures & Mechanics Lab](../operations/breakable-worlds.md) adds optional
@@ -28,6 +37,18 @@ Play is independent of carrying load. See the
 and [Windows comparisons](../operations/destruction-at-scale.md).
 Cable elasticity, separate axial and shear laws and simulation replay remain
 outside this implementation.
+
+## Salt Choir · The Living Machine · Windows candidate
+
+The [combined district](../operations/living-machine.md) adds one editable
+4864 × 1408 Observer start above the #1085 and #1087 maps. Windows Vulkan
+witnesses include both water routes, the wet kelp beds, the crop press,
+its coral receiver and the cast rack feeding the roof still. The press is finite. There is
+no claim of a perpetual harvest or an actor route. This uses the existing
+native materials and Breakable seams. The #1088 structural authoring changes are now admitted; #1089 has independent registry changes. Five Workbench bookmarks frame
+the main processes. Split brass fittings mark manual releases on the trim
+plane. The [visual pass](../../tools/living_machine/evidence.md) preserves
+the Play bytes and all three editable wall planes.
 
 ## Busy Worlds · Windows candidate
 

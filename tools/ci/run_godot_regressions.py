@@ -289,6 +289,24 @@ PERSISTENT_PROFILE_CASES = frozenset({
 _PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--panorama")
 _MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama")
 WORKBENCH_LAUNCH = {
+    # Cableworks fixtures use the ordinary Main launch, not a substitute
+    # map loader. Select the documented district, ride and encounter so
+    # the Breakable owner and the intended rig are actually exercised.
+    "test_cableworks_braces": ("--map=cableworks", "--lighting", "--pilot-by-instance", "--desk", "--cable-desk"),
+    "test_cableworks_chase": ("--map=hanging-city", "--signal-box"),
+    "test_cableworks_foundry": ("--map=flooded-foundry", "--lighting"),
+    "test_cableworks_free_rope": ("--map=cableworks",),
+    "test_cableworks_haul": ("--map=cableworks", "--ride=cw_winchbug"),
+    "test_cableworks_impacts": ("--map=cableworks", "--lighting", "--six"),
+    "test_cableworks_input": ("--map=cableworks", "--lighting"),
+    "test_cableworks_lab": ("--map=cableworks", "--lighting", "--pilot-by-instance", "--desk", "--cable-desk"),
+    "test_cableworks_pivot": ("--map=cableworks", "--ride=cw_trihex", "--desk", "--lighting"),
+    "test_cableworks_play": ("--map=cableworks",),
+    "test_cableworks_redirect": ("--map=cableworks", "--ride=cw_sidejet"),
+    "test_cableworks_save": ("--map=cableworks", "--lighting"),
+    "test_cableworks_shunt": ("--map=cableworks", "--shunt", "--ride=cw_winchbug"),
+    "test_cableworks_spill": ("--map=flooded-foundry", "--lighting", "--desk", "--pilot-by-instance"),
+    "test_cableworks_tripod_play": ("--map=cableworks", "--ride=cw_trihex"),
     "test_workbench_author_pair": ("--pilot-by-instance",),
     "test_workbench_course_return": ("--pilot-by-instance",),
     "test_workbench_display_control": ("--pilot-by-instance", "--independent-simulation"),
@@ -315,7 +333,7 @@ WORKBENCH_LAUNCH = {
     "test_workbench_workspace_audit": ("--pilot-by-instance",),
 }
 # Measured or drawn output: the pace meter needs the blit publisher, the others real frames.
-WORKBENCH_DISPLAY = frozenset(("test_workbench_course_return", "test_workbench_display_control",
+WORKBENCH_DISPLAY = frozenset(("test_cableworks_input", "test_workbench_course_return", "test_workbench_display_control",
                                "test_workbench_paced_entry", "test_workbench_paced_kettle", "test_workbench_paced_lock",
                                "test_workbench_paced_meridian",
                                "test_workbench_paced_relay", "test_workbench_render_history"))

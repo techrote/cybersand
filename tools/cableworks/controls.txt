@@ -1,0 +1,64 @@
+CABLEWORKS   /   Freeform · first swings   /   Windows x64 · Godot 4.7 Vulkan
+Extract to a writable folder. Open 01 Cableworks.cmd. Wait for Breakable · live.
+P starts or pauses. Saves live in Profile. Read Guide.md for limits and evidence.
+
+Swing
+  Point above you. A white ring and Catch 60/112 mean the surface is 60
+  cells away within a 112-cell cast. No hit and a coral bar mark empty
+  reach. Move the aim until a ring appears. A/D walks on a deck.
+  Hold Space to catch. X reels in, Z pays out. Let go of Space to release.
+  Prefer tapping? Click Latch on the strip. Tap Space and look for Latched.
+  C or Shift lets go. A lost hook needs a fresh cast. Blue means unloaded,
+  amber means pulling. Diamonds mark bends. A red cross signals a miss or break.
+
+  1  Pure Rope       Pump A/D in the air. Release while crossing the low point.
+  2  Sidejet         Tap Q or E mid-flight, even after release. One shared tank.
+  3  Hotkey Hauler   Reel fast. S brakes on a deck. This chassis can still slip.
+  Swap while swinging. Click the profile name to return 1/2/3 to fleet selection.
+
+Tune
+  Y swaps A and B without dropping the line. A starts Free with 112 cells
+  of reach. B starts Physical with 96 and a softer response. Tap ± beside
+  Tune for live changes and Undo. Full Tune and pause release held controls.
+  Pick a ride and preview a preset. Load → A or B applies it to that bank.
+  Copy sends that ride to the other bank. Revert restores the last load,
+  save or opening values. Teal labels mark differences between banks.
+  Save a name to keep it across launches. Check Load keys to restore its
+  shared bindings, quick slots and latch too. Pilot keys swap on conflict.
+  Try Catch assist for a visible 6° second chance. Zero gives exact aim.
+  Sidejet Blended adds A/D pump. Compare Jet only (32) and Overdrive (75).
+  Tight turns shortens Pure Rope to 76 cells with fast take-up and rehook.
+  Steady lift slows either hauler for fine positioning and stronger braking.
+  Roll gives Trihex lower kicks, less gyro assistance and a longer claw search.
+  Stock Swinger.cmd opens the original rig. Space casts, Shift or C releases.
+
+Salvage
+  05 and 06 start at the same pit with Winchbug and light Hauler. Try a small
+  Click blast on the narrow foot of the casting to the right. Hook the freed
+  piece, then hold S on solid ground and tap X. Look for Low and watch slip.
+  Pay out or release to set it down. Gravity, swing and contact decide the rest.
+  Trihex springs from two loaded feet with W. Aim near a surface and hold S
+  for one short claw. Release S to let go. Q/E rotate. W with A/D can twist
+  under a lip. The long rope works at the same time.
+
+Tools
+  Keep Seed Pod fitted and Breakable live. T cycles, M uses the selected tool.
+  Click ▾ or right-click the tool to see stock and pick directly. Hover for
+  a tip. Aim guide shows an estimated path and first bank.
+  Seed Pod drops with your motion. Bounce banks once. Split fans three cuts.
+  Steer Tunnel Drone with WASD. Push into a face for up to three notches.
+  M finishes the cut. Sunfall breaks one large patch per start.
+  Brace Beam needs a clear fixed face within 96. O cycles a post, stub,
+  span and two elbows. Your own body can obstruct it. Catch the steel or
+  cut its support. Tune > Impacts records the last 12 edits and copies TSV.
+
+Author
+  The Workbench saves include CW-Yard, CW-Foundry, CW-City and CW-Expedition.
+  Use a new name for a personal copy. The built-in Maps entries stay intact.
+  Maps changes district or starting ride. Expedition joins all three.
+  Signal box and Trihex throat are alternate perches in the same worlds.
+  View > Free allows pan and zoom. Desk > Show full controls opens the editor.
+  Pause to work on materials, actors and layers. Test copy is disposable.
+  Again restores the authored start. Save start keeps editable layers and
+  cast. Wreckage, live holds and tool usage belong to the current run.
+  Engine and library hashes are in binding.json.
