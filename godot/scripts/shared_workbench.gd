@@ -752,6 +752,7 @@ func _carried(play_on: bool = false) -> Dictionary:
 	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
 	if breakable != null: kept["breakable"] = breakable.choices()
+	if camera_navigation != null: kept["map_views"] = camera_navigation.map_views()
 	return kept
 
 
@@ -773,6 +774,8 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
 	elif carried.has("size"):
 		_saved_view = {"origin":carried.origin,"size":carried.size}
+		if carried.has("map_views") and not carried.map_views.is_empty():
+			camera_navigation.offer_after_install.call_deferred(carried.map_views, _pending_request_serial)
 		_zoom = int(carried.zoom)
 		_select_camera_mode(int(carried.camera))
 		lighting.suggest(carried.look)
