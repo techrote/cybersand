@@ -150,6 +150,31 @@ static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anch
 	var old_y: float = Vector2(view.get("previous_move",Vector2.ZERO)).y
 	var reserve: float = state.get("reserve",0.0)
 	var busy := phase in ["coil","kick","burst","twist","tuck"]
+	# The staging record carries an airborne waypoint, never a substitute
+	# supported destination. A two-dose lift/transfer is attempted once,
+	# from real footholds and only toward an independently verified floor.
+	var stage:Dictionary = view.get("air_stage",{})
+	if stage.is_empty() and not busy and feet>=2 and reserve>=2.0 and old_y>=-0.3:
+		stage=view.get("stage_opportunity",{}).duplicate()
+		if not stage.is_empty():
+			return {"action":{"move":Vector2(signf(Vector2(stage.waypoint).x-position.x)*0.30,-0.8),"primary":false},"reason":"trihex staged vertical lift","target":target,"air_stage":stage}
+	elif stage.get("phase","") in ["lift","transfer"]:
+		stage=stage.duplicate()
+		if landing.is_empty() or landing.has("alternate") or not bool(landing.get("stage_static",false)) or absf(float(landing.floor_y)-float(stage.floor_y))>1.0:
+			stage.phase="spent"
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"trihex staged support changed","target":target,"air_stage":stage}
+		if stage.phase=="lift":
+			if not busy and feet==0 and position.y<=Vector2(stage.waypoint).y and reserve>=1.0 and old_y>=-0.3:
+				stage.phase="transfer"
+				return {"action":{"move":Vector2(float(stage.side),-0.8),"primary":false},"reason":"trihex staged lateral burst","target":target,"air_stage":stage}
+			if not busy and (feet>=2 or (velocity.y>0 and position.y>Vector2(stage.waypoint).y and old_y>=-0.3)):
+				stage.phase="spent"
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"trihex staging did not clear lip","target":target,"air_stage":stage}
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"trihex staged lift toward observed lip","target":target,"air_stage":stage}
+		if not busy and (feet>=2 or (velocity.y>0 and position.y>float(stage.floor_y)+8.0)):
+			stage.phase="spent"
+			return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"trihex staged transfer returns to footholds" if feet>=2 else "trihex staged transfer missed floor","target":target,"air_stage":stage}
+		return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"trihex staged flight transfer","target":target,"air_stage":stage}
 	var settled := feet >= 2 and delta.length() < GOAL_RADIUS and velocity.length() < 5.0 and not landing.is_empty()
 	if settled:
 		action.move = Vector2.ZERO

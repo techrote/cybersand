@@ -1818,6 +1818,28 @@ func cable_npc_landing(goal: Vector2) -> Dictionary:
 	return {}
 
 
+# Trihex's supported goal stays a landing. A separate bounded airborne
+# staging witness proves an open launch column and an obstructed direct
+# lower-hull approach. It never retargets the public goal to empty air.
+func cable_npc_trihex_stage(goal: Vector2, landing: Dictionary) -> Dictionary:
+	if rig_id != &"cw_trihex" or landing.is_empty() or landing.has("alternate") or not bool(landing.get("stage_static",false)): return {}
+	var from := centre()
+	var delta := goal-from
+	if absf(delta.x)<18.0 or absf(delta.x)>42.0 or delta.y > -14.0 or delta.y < -36.0: return {}
+	var floor_y := float(landing.floor_y)
+	var side := signf(delta.x)
+	var state := get_world_2d().direct_space_state
+	var lower_hull := Vector2(0,6)
+	var direct := state.intersect_ray(PhysicsRayQueryParameters2D.create(from+lower_hull,goal+lower_hull,TERRAIN_MASK,_exclusions))
+	if direct.is_empty(): return {}
+	var clearance_y := floor_y-4.0
+	for x:float in [-5.0,0.0,5.0,8.0*side,13.0*side]:
+		var origin := from+Vector2(x,0)
+		var query := PhysicsRayQueryParameters2D.create(origin,Vector2(origin.x,clearance_y),TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty():return {}
+	return {"kind":"airborne_waypoint","phase":"lift","side":side,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
+
 func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true) -> Dictionary:
 	# A ray beginning inside rock can miss it. Reject occupied head/torso
 	# sample points first, before accepting a floor beneath that pocket.
@@ -1828,6 +1850,7 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		point.exclude = _exclusions
 		if not state.intersect_point(point,1).is_empty(): return {}
 	var supports := []
+	var stage_static := true
 	var wide_hauler := rig_id == &"cw_hauler" and wide
 	var footprint := [-7.0,-4.0,0.0,4.0,7.0] if wide_hauler else [-4.0,0.0,4.0]
 	for x: float in footprint:
@@ -1835,6 +1858,7 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions))
 		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
 		if rig_id == &"cw_hauler" and not _static_hit(hit): return {}
+		if rig_id == &"cw_trihex" and not _static_hit(hit): stage_static=false
 		supports.append(float(hit.position.y))
 	if wide_hauler:
 		if float(supports.max())-float(supports.min()) > 4.0: return {}
@@ -1851,6 +1875,7 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 				walkable = false
 				break
 	var result := {"floor_y":floor_y,"walkable":walkable}
+	if rig_id == &"cw_trihex": result["stage_static"] = stage_static
 	# Hauler can lower through a short, locally observed open shaft instead
 	# of repeatedly casting back to the hanger. One shoulder may brush a lip;
 	# the centre and at least one shoulder must have a clear approach.

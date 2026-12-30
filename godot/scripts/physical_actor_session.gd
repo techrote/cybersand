@@ -1725,8 +1725,15 @@ func advance(delta: float) -> void:
 			view["previous_reason"] = prior.get("reason", "")
 			view["reason_age"] = tick - int(prior.get("since",tick))
 			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
+			view["air_stage"] = prior.get("air_stage",{})
+			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
+				var movement: Dictionary = view.get("player_movement",{})
+				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:
+					view["stage_opportunity"] = _rigs[index].cable_npc_trihex_stage(cable_goal.goal,view.landing)
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors())
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
+			var air_stage: Dictionary = result.get("air_stage",view.air_stage)
+			if not air_stage.is_empty(): _cable_npc_debug[index]["air_stage"] = air_stage
 			action = result.action
 		else:
 			action = _scripts[index].next_action(view, delta * period)

@@ -316,3 +316,89 @@ Main exact #1092 f19a97ce68556e2371fa1615bb49038d71806f09 on Godot 4.7, native D
 Candidate retains the three-ray nominal footing for a close local goal (within 12 cells horizontal and 10 vertical), while testing distant requested Hauler landings with five static rays over the wider footprint and height spread at most four. Alternates retain their existing three-ray geometry but now require static hits, so loose physical debris no longer qualifies as fixed flooring. Other profiles retain prior tests. Hauler additionally searches two bounded 42-cell pockets and can inspect a goal from up to120 cells above. A separate bounded release for aged slow short high catches uses normal steering, release and gravity; pure decision coverage, not a claim of manual proof. When an alternate is slightly lower than its nominal marker, settled status uses measured floor clearance and horizontal arrival instead of only the old radius. No native DLL or motor edits.
 
 An unconditional wider footprint initially passed the hard fixture but regressed the missing-deck case; rejected. A stricter sticky per-goal footprint/history and additional descent control recovered the new fixture with509 stable samples but regressed existing fixture motion; also rejected. The conditional local/remote candidate reproduced baseline blast t532 from (205.5089,231.9821), matching the same observed motion, radius10 removed190. It replanned t535; actual actor settled on (256,270) around (253.15,276.85), 286 consecutive grounded/unhooked samples through t1240, 13/13. Previous dynamic fixture stayed exact blast t264, replan268, then (242,270), 483 stable samples, 13/13; pre-removed landing recovered to original alternate (242,270) with197 stable samples, 12/12. Intact requested deck 11/11,336 stable. Pure policy20/20; Python sharding127, one skipped. The narrower local-support fallback is deliberately permissive close to a goal: a narrow surviving ledge may be reaccepted if close enough, so further live damage/repeated-loss validation is still useful. Actual interactive repeat was deferred, not claimed: the owner requested a separate Main evaluator review, so this wake used isolated headless fixtures only. Keep draft.
+
+## 11:42 UTC - two actual Main Vulkan Hauler recovery witnesses
+
+Exact bc71e79f7f, unchanged native DLL 4986bf6b; actual mouse controls
+and Play/Step on the ordinary isolated Main evaluator, default six-tick
+decisions. First arm reached the requested lower deck (228,270), then a
+radius-10 edge blast severed an occupied span at t1130. The span detached
+(one loose/two broken); after swinging at t1190 the Hauler settled at
+(271.9,276.9), zero speed t1360 through t1561, accepted261/refused0,
+alternate (270,270), anchor none. Second arm reset the start. Retargeted
+(228,270) at t1696, stepped to t1747, physically airborne at
+(189.4,233.7), 89.6 cells/s, tether visible. Radius-10 click near lower deck
+edge removed184 cells with no turn advance. Resumed; observed actual
+swing and detached falling span. The NPC settled on the opposite deck
+(188.8,277.2) from t2038 through t2455, 0.1–0.4 cells/s, accepted447/refused0,
+alternate (186,270), anchor none. Both manual retakes retired the policy
+receipt. These are real GUI witnesses, not the earlier headless tests;
+the second matches the earlier 184-cell airborne loss class, not identical
+initial pose/timing. No claim of universal routing or arbitrary recovery.
+
+## 12:42–13:42 UTC - separately staged Trihex ascent
+
+Unchanged physical motor and DLL. First native probes clarified a limitation:
+from the actual default maintenance throat (98,216), aiming for the shelf
+above (96,187) reached only y211 (best distance24.04 from29.1), repeatedly
+catching the underside; a lower retarget safely settled for171 turns.
+From the open runway, the ordinary vertical boost after two supported
+staging goals achieved y193.24 from y223.56, but lateral/foot clearance
+onto the original shelf was not proved. An empty-air goal was redirected by
+the supported-goal fallback to a shelf pocket, illustrating why it is not
+a suitable internal staging waypoint.
+
+New local policy admits one **airborne waypoint** per supported destination
+where the requested higher floor is static and the lower-hull direct ray
+is obstructed while the sampled launch column is open. The extra direct
+ray and five column rays are bounded and independent of the motor ray
+budget; the existing three floor rays now also expose whether the observed
+footprint is static to this special mode. This is an observation heuristic,
+not a swept-volume guarantee or general navigation. The native two-foot
+stance and two available boost doses select a shallow forward vertical
+launch. Only after actual altitude clearance, native phase completion and
+a fresh W edge does the separate lateral transfer request an ordinary
+second boost. A missed lip/landing, changed/moving/missing support or
+actual foothold ends the special phase; retarget or manual takeback clears
+its record. No direct impulse, motor change, new public goal API, fake
+landed state, scripted steering timer or automatic repeated staging attempts.
+
+The test-only `--trihex-stage-step` changes the actual comparison shelf
+from x72 onward to x88..108 at y202..206 (lower, shorter, connected to the
+retained pier), and starts at x64. Baseline NPC to supported (98,192) had
+zero stable elevated samples, best distance16.95 and highest y200.38.
+An ordinary native manual control reference with a small forward W and
+then directional upward burst actually arrived,393 stable samples, two
+charges; not GUI/hardware control evidence. The staged policy reached
+that same goal with real native motion, retaining the public goal in
+the receipt while the temporary waypoint stays separate. The original
+higher shelf and long-distance hanger ascents remain unqualified.
+
+Final native results on Main (Godot4.7, native4986bf6b):
+* 3-tick stage: 64 stable supported samples before retarget to (94,192),
+  then391 consecutive stable samples through t600; highest y188.79,
+  reserve minimum1.0. 13/13 assertions.
+* Default 6-tick stage: 64 before retarget,446 after through t600;
+  highest y189.71 and reserve minimum1.0. 13/13 assertions.
+* Actual mirrored authored cells/actor/lights: x926 elevated goal, x930
+  retarget,64 then434 stable samples, highest y188.20. 13/13.
+* Live support loss during first lift t26 at (66.69,215.70), velocity
+  (15.04,-58.35): ordinary radius10 blast removed97 cells. Special
+  opportunity invalidated before lateral burst, normal lower goal (64,219)
+  retarget settled at (69.96,222.38),402 consecutive samples. 13/13.
+* Pure stage decision edges 8/8 incl no repeated W edge, one-dose refusal,
+  moving/missing support, falling short or missing transfer; Hauler pure
+ 20/20. Existing open/throat Trihex fixtures retain their respective84/103
+  stable lower retarget samples. Python sharding/Windows regression/job
+  plan suite185 total, one skipped, zero failures.
+
+```powershell
+godot --headless --path godot -s res://tests/test_cableworks_npc_trihex_staged.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_trihex --trihex-stage-step
+# CI wrappers add either --six-ticks, --stage-damage or --cable-npc-mirror.
+godot --headless --path godot -s res://tests/test_cableworks_npc_trihex_stage_policy.gd
+```
+
+This is native scripted qualification of the ordinary controller and physics,
+not Main desktop computer-use proof. Main user foreground was uncertain so
+no physical UI input was taken during this wake. No changes to shipped
+map starts or player controls; no generalized high-shelf climbing claim.

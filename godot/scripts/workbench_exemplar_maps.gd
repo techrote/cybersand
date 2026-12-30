@@ -334,6 +334,18 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 		row.actors[0].y = 436
 		row.view[0] = 306
 		row.view[1] = 347
+	if id == "cableworks" and model == "cw_trihex" and "--trihex-stage-step" in OS.get_cmdline_user_args():
+		row.actors[0].x = 64
+		row.actors[0].y = 216
+		var cells: PackedByteArray = row.cells
+		for y in range(197,209):
+			for x in range(72,108):
+				var at: int = (y * int(row.extent[0])+x)*3
+				cells.encode_u16(at,62 if x>=88 and y>=202 and y<207 else 0)
+				cells[at+2] = 0
+		var baseline = preload("res://scripts/workbench_material_baseline.gd")
+		row.cells = cells
+		row.baseline = baseline.restore_plane(2,Vector2i(row.extent[0],row.extent[1]),cells,baseline.GeneratedMaps.digest(cells))
 	if id == "cableworks" and "--cable-npc-mirror" in OS.get_cmdline_user_args():
 		cable_npc_mirror(row)
 	if id == "cableworks" and "--missing-landing" in OS.get_cmdline_user_args():
