@@ -2,13 +2,167 @@
 title: Destruction at Scale
 document-kind: guide
 status: Current
-scope: Windows Vulkan comparisons for PRs 1083 and 1084, December 2026. TITAN RTX and GTX 1650 SUPER measurements, capture recipe and limits
+scope: Windows Vulkan comparisons for PRs 1083, 1084 and 1088, December 2026. TITAN RTX and GTX 1650 SUPER measurements, capture recipe and limits
 canonical-for: [destruction-scale-evaluator, adjacent-bay-evidence, acidfall-scale-comparison]
 last-reviewed: 2026-12-29
 related-documents: [breakable-worlds.md, materials-reactions-light.md, collapse-theatre.md, ../architecture/objectshard-under-collapse.md]
 ---
 
 # Destruction at Scale
+
+## Structures & Mechanics · Windows Vulkan on 29 December 2026
+
+[Glasshouse](breakable-worlds.md#how-do-i-repeat-the-glasshouse-matched-drop)
+uses a separate [two-build package](../../tools/destruction/GLASSHOUSE.md).
+Run `python tools/destruction/package.py OUT C:/Godot47 --structures`
+on the published checkout. For the local comparison, add
+`--revision 37ea90698e --dll PATH_TO_MATCHING_DLL`.
+Runs contain the source and runtime binding, raw turns, releases, events,
+summaries and comparison verdicts. The harness allows 360 seconds per
+timed scene. Photographs and the extra ledger are separate runs.
+
+The paired Main run used Godot 4.7 stable, Windows x64, TITAN RTX, Vulkan
+Forward+, 1920 × 1080, balanced, lighting on, workers Auto (6), the existing
+comparison transport and capture SHA-256
+`17c9ff66315a92906e732f15ed88746485b0434dd153277f20bf5454fa538282`.
+Before is merged #1084 at `99a6e61cbfdb48e1791b1c85b5880beddc2a4b4b`,
+native `2ec0125d1b861655e391c9e75f7edeebac981959dd9e56a5ebb9123f2e6d0447`.
+After is `37ea90698e8b8d67f5fb750535c45a82f35f99e2`, local LLVM-MinGW
+native `9cfa34e56bdf7006bccf84d5ab30b9df758dbbe0dcf398bd32af243f3835b099`.
+Both use Rapier
+`8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+The A/B ZIP SHA-256 is
+`70c4048630fb8b1e9e4decf2c9073e2ecb0eddd7a9035c5e805868d59f4c74bc`.
+Later Lab source selection and packaging edits are outside this measurement.
+
+| Main, ordinary measurement | Frame p95 / p99 ms | Worst second turns/s @ first turn | Slowest 30 mean ms/turn @ first turn | Completion to draw p95 ms |
+| --- | --- | --- | --- | --- |
+| Shelter XL | 42.81 / 57.04 → 40.74 / 54.08 | 21.15 @ 206 → 22.73 @ 201 | 46.13 @ 202 → 43.04 @ 202 | 32.36 → 30.64 |
+| Extreme | 19.22 / 22.03 → 19.27 / 22.56 | 57.01 @ 306 → 57.72 @ 308 | 18.00 @ 320 → 17.68 @ 339 | 14.22 → 14.24 |
+
+Run order was Before then After. The instrumented reverse order also
+matched destruction, but Shelter p95/p99 was 39.63/49.39 → 40.66/55.55 ms
+and its worst second was 21.82 → 20.58 turns/s. Extreme recorded
+18.87/21.44 → 19.50/21.62 ms and 58.44 → 58.70 turns/s. These single
+pairs show variability. They do not establish a repeatable frame-rate gain.
+
+### What did locality save?
+
+The initial baseline showed a lot of repeated occupancy work. An unchanged
+comparison has no new wake. Cover differences and sweep samples count
+reasons for work and may revisit a block. They cannot be added up to
+obtain unique awake cells. In both matched traces the following totals
+include the initial census and were identical across builds.
+
+| Scene | Cells visited in discovery | Unchanged mask comparisons | Cover / sweep / contact | Terrain / batch geometry rebuilds | Releases / peak bodies |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shelter | 4,586,890 | 71,806,049 | 2,296,882 / 145,464 / 0 | 2,408 / 0 | 61 / 61 |
+| Extreme | 254,549 | 12,516,604 | 1,305,544 / 40,719 / 3,166 | 3,406 / 42 | 62 / 47 |
+
+Subtracting the turn 1 samples leaves 1,663,677 discovery visits and
+594 terrain rebuilds in Shelter, 122,010 and 3,225 in Extreme. Peak
+moving bodies were 54 and 45 respectively. The renderer replayed 2,593
+and 2,242 rasters. These workloads matched in each pair.
+
+The [input filter](../architecture/objectshard-under-collapse.md#which-changes-require-fresh-strain-input)
+reduced actual Shelter strength block reads from 2,332,269 to 454,308
+(80.5%). The merged library lacks that counter. The reference here is a
+separate diagnostic replay of `05ad706070` with both `journal.take_load`
+guards on `strain_.touch` in `answer_strain` made unconditional. Its
+Windows DLL was `d62a315a7b5da3de57fddf0e4be8b97f832cb7be3507611f4c12dd4a4954362b`.
+Excluding initialisation, reads went from 2,216,493 to 338,532 over
+the 40 subsequent graph builds. Including initialisation, both performed
+41 graph builds, matched every census and release, and left
+313,969 loose cells including a 60,901-cell hero. The first ordinary
+fracture and release arrived on turn 10. The final Breakable count was
+455 in both. Before the bulk Water fix, `a50b26affe` and `05ad706070`
+diverged at turn 38 and ended with 63 bodies. Those timings are excluded.
+The Wave merge now marks the affected load rectangle after a transition.
+Water mass, transport and corrosion rules are unchanged.
+
+Shelter remained expensive. In the paired traces from turn 1, occupancy took
+1,674 → 1,656 ms including 1,312 → 1,294 ms of relocation. Wave columns
+took 1,737 → 1,737 ms. Discovery took 84 → 99 ms. Extreme used
+790 → 813 ms of occupancy including 561 → 578 ms of relocation.
+These are cumulative, overlapping scopes. Extreme runs the Theatre's
+intentional cascade and uses zero ordinary strain block reads. Both runs
+released L1 at 157, the bridge at 170, the crown and upper right at 187,
+R3 through R1 at 197 and both bottom floors at 242. Each comparison
+matched every event, release and census over 280 or 480 turns.
+
+The long-span control released all 10,976 cells on the first turn and
+moved on turn 5. In the six-bay district the first fracture released
+6,840 cells on turn 9 with motion on turn 14. No independent neighbour
+was lost. These are the established interventions at turn 61, with the
+ordinary lighting and no authored seams required.
+
+### Did DevRig run faster?
+
+On 29 December the same two builds ran on Windows x64, GTX 1650 SUPER,
+Vulkan 1.4.351 Forward+, 1920 × 1061, balanced lighting and six workers
+on Auto. The normal run used Before then After. Trace used the opposite
+order with the ledger enabled. Each cell reports Before → After.
+
+| DevRig, merged → candidate | Frame p95 / p99 ms | Worst second turns/s @ turn | Slowest 30 mean ms/turn @ turn |
+| --- | --- | --- | --- |
+| Shelter XL | 65.14 / 79.76 → 66.93 / 75.79 | 12.81 @ 92 → 12.40 @ 213 | 73.86 @ 212 → 75.18 @ 212 |
+| Extreme | 36.56 / 44.34 → 36.71 / 43.28 | 31.35 @ 303 → 31.94 @ 318 | 32.01 @ 309 → 31.63 @ 320 |
+| Shelter XL, reverse trace | 68.44 / 79.57 → 66.67 / 85.01 | 12.20 @ 215 → 12.51 @ 184 | 76.09 @ 202 → 74.14 @ 203 |
+| Extreme, reverse trace | 34.54 / 40.84 → 36.24 / 44.51 | 33.29 @ 320 → 31.87 @ 309 | 30.39 @ 320 → 31.38 @ 309 |
+
+Both orders matched on every census, release, floor turn and simulation
+event. At each sample the two builds agreed on discovery visits, wake
+reasons, terrain and batch rebuilds, fragments and raster replays. Totals
+match the table above. The candidate recorded 454,308 strength reads and
+41 graph builds in Shelter. The cost of the 61 releases still includes
+moving up to 54 bodies. From turn 1, relocation took 2,473 → 2,387 ms,
+Wave columns 2,960 → 3,013 ms and discovery 152 → 188 ms. Extreme
+relocation took 1,011 → 1,030 ms. These cumulative scopes overlap.
+Lower ordinary p99 on both maps reversed in the traces. This evidence
+supports a reduction in repeated reads with no clear frame-rate win.
+
+The returned Runs ZIP has SHA-256
+`bf759c2de849e64f60d11d9e98d95949395bf8cc092e72b5bcf1ffd220f54f59`.
+Its original receipt has only 63 digits for the source archive.
+Hashing both copies of the evaluator ZIP gave the full A/B digest above.
+All four binding files agreed with the package.
+
+### Which binaries ran the proof?
+
+The [native producer](https://github.com/techrote/cybersand/actions/runs/52611888763)
+at 37ea90698e produced the measured Windows DLL byte for byte. The two
+[application jobs](https://github.com/techrote/cybersand/actions/runs/52613826502)
+passed on `107250d91a316a91f58befd5278361e47c5a4704`. The [publication](https://github.com/techrote/cybersand/commit/652578d116fd2fb41b4632a277edbd6470e751e4)
+uses verified application archives 18184883963 (Windows) and 18183219701
+(Linux). Linux native SHA-256 is
+`386ad6d391a3af13c737fff847e40e68c5fd406a6bc1697fbc0a8b865b1d85fd`.
+The separate Windows retained-Water job on that dispatch failed after
+the Workbench opened. Its initial submerged Barrel readiness check
+expired before the two draw probes. The log does not isolate which
+part of readiness was missing. The original checks and limits remain.
+The Godot regression launcher now supplies Glasshouse's map and pilot
+options for its full headless interaction test. The visual proof still
+uses Windows Vulkan.
+
+### Why was the first Linux library replaced?
+
+The [first full Linux gate](https://github.com/techrote/cybersand/actions/runs/52618841077/job/162827841886)
+on `f64c14d255` rejected the initial library at the ABI check. The
+Windows shards passed. On Linux, `objdump -T` and `objdump -d` found
+one call to `_M_replace_cold` (GLIBCXX 3.4.31) in the new join parser.
+Constructing the owned ID string from the same UTF-8 bytes avoids the
+pointer assignment overload while retaining the 3.4.30 requirement.
+The earlier package and timing records above describe the measured
+build before this parser change. No solver or rendering inputs changed.
+
+The [replacement build](https://github.com/techrote/cybersand/actions/runs/52628175238)
+at `4a45d2381a54532edbcf67304cd76afaf795ad81` produced Windows
+`4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`
+and Linux
+`132a5d154c14fccf8d9a7a8dab6a7d6d2bb860680dfa7262e37aacc854de7201`.
+On 29 December, running `bash tools/check_linux_runtime_floor.sh` under
+WSL against that staged Linux library and the pinned Rapier library
+passed with GLIBC 2.34, GLIBCXX 3.4.30 and CXXABI 1.3.9.
 
 ## Busy Worlds · How do I compare the builds?
 

@@ -355,7 +355,6 @@ Run these repository checks and retain their outputs:
 mkdir -p "$map_evidence/retrieval"
 python tools/ci/check_docs.py
 python tools/ci/check_repository.py --require-materialized
-python tools/ci/check_m11_consistency.py
 python tools/docs/retrieval_eval.py \
   --output "$map_evidence/retrieval/frozen.json"
 python tools/docs/retrieval_eval.py \

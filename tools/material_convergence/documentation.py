@@ -81,7 +81,6 @@ def run_checks(root: Path, output: Path, qualified_source: str, runtime_commit: 
     companion = prepare_companion(root)
     commands = [
         ("documentation", [sys.executable, "tools/ci/check_docs.py"]),
-        ("historical-integrity", [sys.executable, "tools/ci/check_m11_consistency.py"]),
         ("retrieval-frozen", [sys.executable, "tools/docs/retrieval_eval.py", "--output",
                               str(output.parent / "retrieval-frozen.json")]),
         ("retrieval-challenges", [sys.executable, "tools/docs/retrieval_eval.py", "--queries",

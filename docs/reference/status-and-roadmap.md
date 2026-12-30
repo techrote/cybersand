@@ -16,6 +16,19 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 [The Logic Foundry](../research/canvas-computing/README.md) is an editable Windows Workbench candidate with an eight-bit material ALU, two four-bit stores, a glyph ROM and a physical recovery plant.
 
+## Structural authoring and local collapse · review candidate
+
+The [Structures & Mechanics Lab](../operations/breakable-worlds.md) adds optional
+start data on top of merged #1083 and #1084. The Glasshouse canvas pairs
+two suspended bays with a walkable gallery. Play remains authoritative.
+Fixed regions, seam boundaries and ties participate in ordinary discovery.
+Authored impact floors use a speed-loss estimate. Foreground release into
+Play is independent of carrying load. See the
+[handoff and limitations](../architecture/objectshard-under-collapse.md#who-owns-a-foreground-support)
+and [Windows comparisons](../operations/destruction-at-scale.md).
+Cable elasticity, separate axial and shear laws and simulation replay remain
+outside this implementation.
+
 ## Busy Worlds · Windows candidate
 
 [Busy Worlds](../operations/destruction-at-scale.md) is stacked on #1083

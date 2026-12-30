@@ -7,6 +7,7 @@ const PieceShader = preload("res://scripts/workbench_piece_shader.gd")
 const MAX_TRAVEL := 8.0          # cells a turn; the same limits as workbench_actor_interpolation.gd
 const MAX_TURN := PI*0.5
 var host: Control
+var front_plane := false # Shares arriving light. Only Play provides the moving shadow masks.
 var between_turns := true        # draw between two completed turns, one turn behind. Off draws the last completed pose
 var _shader: Shader
 var _start_cells: ImageTexture
@@ -205,7 +206,7 @@ func publish(rows: Array, turn: int) -> void:
 		p.rev = rev
 		var placed: bool = row.has("authored_origin") and _start_cells != null
 		p.mat.set_shader_parameter("piece_placed",placed)
-		p.mat.set_shader_parameter("piece_origin",row.authored_origin if placed else Vector2i.ZERO)
+		p.mat.set_shader_parameter("piece_origin",row.authored_origin if placed or front_plane else Vector2i.ZERO)
 		p.mat.set_shader_parameter("start_cells",_start_cells)
 		p.mat.set_shader_parameter("finish_texture",_start_looks); p.mat.set_shader_parameter("finish_enabled",placed and _start_looks != null)
 	for id: int in _pieces.keys():
@@ -242,7 +243,7 @@ func frame(mapping: Transform2D, running: bool) -> void:
 			u = 1.0 if _first_draw<0 else minf(1.0,(now-_first_draw)/_period_usec)
 	var relief: Variant = host.get("material_relief")
 	var shown: bool = is_instance_valid(relief) and relief.visible
-	if is_instance_valid(relief): relief.loose_pieces = self
+	if not front_plane and is_instance_valid(relief): relief.loose_pieces = self
 	var arriving: Dictionary = relief.arriving_light() if shown else {}
 	# Bind the shared light maps only when they change. Uploading pixels
 	# into the same texture doesn't require rebinding it on every shard.

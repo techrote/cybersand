@@ -2686,6 +2686,45 @@ void m4_native_hard_retirement_preserves_stationary_edit_custody() {
     check_population_balance(attached);
 }
 
+// A hanging sheet has no cells or collision in Play before physical release.
+// Admission cannot debit the empty World or ignore an actor inside its box.
+void foreground_release_uses_one_physical_reservation() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    const Bounds box{20,30,6,4};
+    CHECK(attached.prepare_foreground(box,Material::Water).outcome==Outcome::Unsupported);
+    CHECK(attached.prepare_foreground({0,20,4,4},Material::Wood).outcome==Outcome::NotResident);
+    CHECK(attached.edit(25,33,{Material::Wall}).outcome==Outcome::Accepted);
+    CHECK(attached.prepare_foreground(box,Material::Wood).outcome==Outcome::DestinationUnavailable);
+    CHECK(owner.stored_material(25,33)==Material::Wall);
+    CHECK(attached.edit(25,33,empty()).outcome==Outcome::Accepted);
+    const std::array<World::TransientCompositionCell,1> actor{{{21,32,1}}};
+    CHECK(attached.set_immutable_occupancy(actor).outcome==Outcome::Accepted);
+    CHECK(attached.prepare_foreground(box,Material::Wood).outcome==Outcome::DestinationUnavailable);
+    CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    const auto before=attached.world_material_revision();
+    const auto cancelled=attached.prepare_foreground(box,Material::Wood);
+    CHECK(cancelled.outcome==Outcome::Accepted);
+    CHECK(attached.prepare_foreground(box,Material::Wood).outcome==Outcome::Busy);
+    CHECK(attached.cancel(cancelled.transaction).outcome==Outcome::Cancelled);
+    CHECK(owned_population(attached,Material::Wood)==0);
+    const auto staged=attached.prepare_foreground(box,Material::Wood);
+    CHECK(staged.outcome==Outcome::Accepted);
+    if (staged.outcome!=Outcome::Accepted || !activate(attached,staged.shard)) return;
+    CHECK(attached.world_material_revision()==before);
+    CHECK(world_population(attached,Material::Wood)==0);
+    CHECK(owned_population(attached,Material::Wood)==24);
+    CHECK(attached.registry().find(staged.shard)->geometry().mass.mass==24);
+    CHECK(attached.m4_owner_readback().active_count==1);
+    CHECK(attached.prepare_foreground(box,Material::Wood).outcome==Outcome::DestinationUnavailable);
+    CHECK(owner.transient_obstacle_at(25,33)>=Coordinator::kFirstMutableBodyId);
+    CHECK(owner.transient_obstacle_at(26,33)==0);
+    check_population_balance(attached);
+}
+
 // An actor's conservative mask may cover the member it stands on. That contact
 // must not keep a cut member from coming loose, and the shared cell keeps one
 // owner on each side: the actor in the composed mask, the piece in inventory.
@@ -5781,6 +5820,7 @@ int main() {
     m4_attached_owner_one_world_native_material_and_mask();
     m4_composed_transient_collision_is_atomic();
     m4_same_world_promotion_and_exact_motion();
+    foreground_release_uses_one_physical_reservation();
     m4_cancel_does_not_consume_world_and_replacement_fences();
     m4_exclusive_mutable_capacity_refuses_fourth_real_owner();
     m4_partial_physics_commit_is_still_exclusive_material();
