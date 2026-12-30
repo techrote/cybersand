@@ -2,7 +2,7 @@ extends RefCounted
 
 ## Large authored maps, one for each way of moving. A map is an ordinary four-layer start: its Play
 ## cells, looks, actors and Course are all editable, and nothing here ticks, spawns or draws.
-## See tools/exemplar_maps, tools/worlds and tools/gen_places/flagships.py.
+## See tools/exemplar_maps, tools/worlds, tools/salt_choir and tools/gen_places/flagships.py.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -21,12 +21,17 @@ const DISTRICTS := {
 }
 const DEMOLITION := ["glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
-	"bunker-l","bunker-xl","tower-l","tower-xl"]
+	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
 	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
 	["expedition","Cableworks · Expedition","All three districts in one world. Break the tram crossing, head back to the works and revisit the wreckage."],
+	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. Alt+1–5 inspect switchyard, assay, pour, nursery and recovery. Cut the cyan link at 1440,858 first for the sump."],
+	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
+	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
+	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange sluice at 266,274 with radius 8. The header runs down four planted trays, the pond rises, and the dark case under it wakes."],
+	["instrumentwells","R&D Department · Instrument Wells","Salt Choir. Blast the orange rod at 1066,440 with radius 5. The shutter drops into its tray and a hard beam crosses the hung prototype."],
 	["glasshouse","Glasshouse · Twin hoists","Open Lab to tune the catch floor. Cut the two amber ties above 01, or release the gantry above 02. A/D through the lower gallery."],
 	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
 	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
@@ -339,6 +344,7 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if row.has("start_breakable"): wb.breakable.want(row.start_breakable)
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
+	if row.get("inspection_views") is Array: wb.camera_navigation.offer_views(row.inspection_views)
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
 	if row.id in DISTRICTS and str(row.actors[0].model) in ActorCatalog.Cableworks.NAMES:
 		wb._select_camera_mode(1)

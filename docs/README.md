@@ -256,6 +256,12 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
 
+**Salt Choir · The Living Machine** — [Fire, divert, explore and edit the combined district](operations/living-machine.md).
+
+**Matterworks Domino Run — Current:** [start it, choose the other outcome, reset it, and what was measured](operations/matterworks.md).
+
+**Salt Choir districts — Current:** [Greenglass Annex, Grow Ladder and Instrument Wells: what is real, the prepared cuts, and how to edit them](operations/salt-choir.md).
+
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
