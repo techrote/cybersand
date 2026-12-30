@@ -4,11 +4,13 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+[The Logic Foundry III](../research/canvas-computing/foundry3.md) is a separate Windows Workbench candidate with four editable instructions, four four-bit RAM words and two regulated presses. The [native trial](../research/canvas-computing/foundry3-journal.md) follows the default program through addresses 0 → 1 → 0 → 3 and records final words 2, 6, 0, 0.
 
 [The Logic Foundry II](../research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.
 

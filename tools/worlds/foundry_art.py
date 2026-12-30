@@ -141,7 +141,7 @@ def _gallery(m):
             b.rect(x + 23, y + 6, 23, 26, BLACK).rect(x + 25, y + 8, 19, 24, SCORED)
             b.rect(x + 34, y + 8, 1, 24, MATTE).rect(x + 27, y + 16, 15, 3, HAZ)
             b.rect(x + 25, y + 4, 19, 2, AM)
-            d.text(x + 54, y + 14, ('LIFT 07', 'ACCESS', 'SERVICE')[i // 3], EDGE, 1)
+            d.text(x + 54, y + 14, ('LIFT 07', 'ACCESS', 'SERVICE', 'LINE 03')[i // 3], EDGE, 1)
         else:
             b.rect(x + 39, y + 1, 32, 6, CORNER).rect(x + 41, y + 6, 28, 1, LED)
         rail(d, x + 113 if i % 3 == 0 else x + 18, y + 31,

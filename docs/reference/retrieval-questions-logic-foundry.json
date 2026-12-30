@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "frozen_date": "2026-12-29",
-  "purpose": "Check retrieval of operating instructions, native timing, editable circuits and physical automation for The Logic Foundry and The Logic Foundry II.",
+  "frozen_date": "2026-12-30",
+  "purpose": "Check retrieval of operating instructions, native timing, editable circuits and physical automation across the three independent Logic Foundry canvases.",
   "questions": [
     {
       "id": "LF-INPUT-001",
@@ -162,6 +162,96 @@
         "The long ZERO command at (80,732) restores frame zero and the first address."
       ],
       "sources": ["../tools/worlds/foundry2_control.py::reader", "../godot/tests/test_foundry2_eight.gd::verify"]
+    },
+    {
+      "id": "LF3-EXEC-001",
+      "query": "Why does the default Logic Foundry III program revisit PC 0 and then halt at PC 3? What should I see in RAM?",
+      "canonical": ["research/canvas-computing/foundry3.md", "research/canvas-computing/foundry3-journal.md", "research/canvas-computing/foundry3-control.md"],
+      "facts": [
+        "PC 0 adds 1 to word 0. The odd result 1 requests Brine and its receipt selects PC 1. Loading 6 into word 1 requests Oil and returns to PC 0.",
+        "Word 0 retained its earlier 1, so the second addition gives 2. The Oil receipt selects the inactive instruction at PC 3. The four stored words are 2, 6, 0, 0."
+      ],
+      "sources": ["../tools/worlds/foundry3_cpu.py::rom", "../tools/worlds/foundry3_cpu.py::start", "../tools/worlds/foundry3_cpu.py::branch", "../godot/tests/test_foundry3.gd::run_case"]
+    },
+    {
+      "id": "LF3-EDIT-001",
+      "query": "How do I edit the first Foundry III instruction to add 2 and branch to PC 2 on the first Oil receipt?",
+      "canonical": ["research/canvas-computing/foundry3.md", "research/canvas-computing/foundry3-control.md", "research/canvas-computing/foundry3-journal.md"],
+      "facts": [
+        "Start with the original canvas paused. Select Play, Oil 16 and radius 2. Erase (266,425) and fill (266,465) to replace the immediate 1 with 2.",
+        "Erase (266,1081) to clear the low Oil branch bit while leaving the high bit set. With empty RAM the first result is even, so the first stroke goes to the Oil press."
+      ],
+      "sources": ["../tools/worlds/foundry3_cpu.py::bits", "../tools/worlds/foundry3_cpu.py::rom", "../godot/tests/test_foundry3_controls.gd::exercise"]
+    },
+    {
+      "id": "LF3-BRANCH-001",
+      "query": "In Foundry III, does clearing AUTO cancel a press stroke that has already started or prevent its receipt from changing the program counter?",
+      "canonical": ["research/canvas-computing/foundry3-control.md", "research/canvas-computing/foundry3.md"],
+      "facts": [
+        "The returning Oil or Brine receipt selects that instruction's matching branch destination. The two program counter Seals receive separate set or clear pulses.",
+        "AUTO gates the completion pulse that starts the next instruction. Clearing it before the return lets the current stroke and address update finish without issuing another automatic start."
+      ],
+      "sources": ["../tools/worlds/foundry3_cpu.py::receive", "../tools/worlds/foundry3_cpu.py::branch", "../tools/worlds/foundry3_cpu.py::start"]
+    },
+    {
+      "id": "LF3-BADGE-001",
+      "query": "How do I patch the top-right pixel of the eight by five PC 1 instruction badge in Foundry III?",
+      "canonical": ["research/canvas-computing/foundry3-control.md"],
+      "facts": [
+        "For zero-based row and column, the badge contact is at x = 242 + 78 times PC and y = 1214 + 40 times row + 4 times (7 minus column). The upper wire controls the rightmost pixel.",
+        "For PC 1, row 0 and column 7, pause and use radius zero at (320,1214). Fit Diode Plate 294 to turn on the pixel and Odd Gate 297 to turn it off."
+      ],
+      "sources": ["../tools/worlds/foundry3_display.py::badge", "../tools/worlds/foundry2_display.py::_row", "../tools/worlds/foundry_logic.py::cross"]
+    },
+    {
+      "id": "LF3-RAM-001",
+      "query": "How can the Foundry III shared-address RAM replace just the low three bits of a word without a master clear?",
+      "canonical": ["research/canvas-computing/ram3-journal.md"],
+      "facts": [
+        "Keep A0 and A1 steady while writing. For each selected bit, send ONE to set or ZERO to reset. Leave both inputs idle for a bit that must retain its value.",
+        "The native bench wrote 5 with mask 7 over 10, preserving the high bit and reading back 13. All four rows share a read bus and only the selected row contributes after settling."
+      ],
+      "sources": ["../tools/worlds/foundry3_ram.py::decoder", "../tools/worlds/foundry3_ram.py::bit_cell", "../godot/tests/foundry3_ram.gd::command", "../godot/tests/foundry3_ram.gd::_initialize"]
+    },
+    {
+      "id": "LF3-RETURN-001",
+      "query": "Why does the cyan ONE lamp on the Foundry III RAM stay lit longer than the incoming Synaptech pulse?",
+      "canonical": ["research/canvas-computing/ram3-journal.md"],
+      "facts": [
+        "A Seal with a delayed reset stretches the pulse before qualification. At rack origin (624,352) the input was high for 8 ticks, the widened level for 88 and the lamp sample for 166.",
+        "Read the held Seal or the selected Q output after settling. The lamp has afterglow and the measured times exclude propagation along the full CPU return tracks."
+      ],
+      "sources": ["../tools/worlds/foundry3_ram.py::ram", "../tools/worlds/foundry2_accumulator.py::stretch", "../godot/tests/foundry3_ram.gd::watch"]
+    },
+    {
+      "id": "LF3-ALU-001",
+      "query": "How do the Foundry III four-bit ALU flags for carry, odd and zero behave in ADD, SUB, XOR and LOAD?",
+      "canonical": ["research/canvas-computing/alu3-journal.md", "research/canvas-computing/foundry3-control.md"],
+      "facts": [
+        "The mill returns the low four bits. ADD sets carry on a sum above 15. In SUB a high carry means no unsigned borrow. XOR and LOAD suppress carry, and LOAD passes the immediate operand.",
+        "The odd flag reads bit zero of the result. The zero flag lights when all four result bits are clear."
+      ],
+      "sources": ["../tools/worlds/foundry3_alu.py::_mode", "../tools/worlds/foundry3_alu.py::_slice", "../godot/tests/foundry3_alu.gd::result"]
+    },
+    {
+      "id": "LF3-DRY-001",
+      "query": "The Foundry III reserve is full but LOW and PENDING are lit. How can I free a plugged divider without issuing another order?",
+      "canonical": ["research/canvas-computing/plant3-journal.md"],
+      "facts": [
+        "The reserve and staging chamber have separate gauges. A pending Seal holds the request until the correct liquid reaches the delivery wall. A second request during the dry wait coalesces with the first.",
+        "On the plugged-divider bench, remove the 4 by 22 stopper at press-local (119,64). Filling the staging chamber can then release the held order. Inspect the tray and ACK before retrying."
+      ],
+      "sources": ["../tools/worlds/foundry3_plant.py::cistern", "../tools/worlds/foundry3_plant.py::regulator", "../godot/tests/foundry3_plant.gd::trial"]
+    },
+    {
+      "id": "LF3-ASSAY-001",
+      "query": "Do the regulated Foundry III presses measure the dose volume with ACK, and why does Rust fall below the Brine bed?",
+      "canonical": ["research/canvas-computing/plant3-journal.md"],
+      "facts": [
+        "An identity signal must coincide with a Moist Cell arrival to generate the receipt. The amount delivered can vary between strokes even when each yields one ACK.",
+        "Brine converts Copper Laminate 267 to Verdigris Copper 54 and corrodes the two Bare Mesh 316 strips. Rust 29 falls through the openings. The Oil bed converts Oilcloth 264 to Tar Block 95."
+      ],
+      "sources": ["../tools/worlds/foundry3_plant.py::assay", "../native/src/world_compound_kernels.inc", "../native/src/world_expansion_kernels.inc", "../godot/tests/foundry3_plant.gd::trial"]
     }
   ]
 }

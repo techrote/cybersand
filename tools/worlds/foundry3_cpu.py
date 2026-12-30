@@ -1,16 +1,16 @@
 """Physical microcode, two-bit PC, dual-rail return and branch selection."""
-from kit import Map, Path, LG, LA, CY, AM, EDGE, MATTE, SOOT
+from kit import LG, LA
 from foundry_logic import east, south, cross, AND, MASK, XOR, mark
 from foundry_memory import qualify, SEAL, DELAY
 from foundry2_control import ref, widen, plug
 
 SYN = 'synaptech'
 COL = [240,318,396,474]
-# address, immediate, function (0 ADD, 1 SUB, 2 XOR, 3 LOAD), active, Oil PC, Brine PC
-PROGRAM = [(0,1,0,1,3,1), (1,6,3,1,0,2), (2,3,2,1,0,3), (3,0,0,0,0,0)]
+# address, immediate, function (0 ADD, 1 SUB, 2 XOR, 3 LOAD), active, Oil PC, Brine PC, test zero
+PROGRAM = [(0,1,0,1,3,1,0), (1,6,3,1,0,2,0), (2,3,2,1,0,3,0), (3,0,0,0,0,0,0)]
 # First pass: R0 0+1, Bath => PC1. LOAD 6 to R1, Oil => PC0.
 # Second pass: R0 1+1, Oil => PC3 (halt).
-ROWS = [344,384,444,484,524,564,604,644,924,980,1020,1060,1100]
+ROWS = [344,384,444,484,524,564,604,644,924,980,1020,1060,1100,884]
 J_COL = [586,566,546,526]
 
 
@@ -47,9 +47,9 @@ def receive(m):
 
 
 def bits(row):
-    addr, value, op, run, oil, bath = row
+    addr, value, op, run, oil, bath, zero = row
     return [addr&1,addr>>1]+[(value>>i)&1 for i in range(4)]+[
-        op&1,op>>1,run,bath>>1,oil>>1,bath&1,oil&1]
+        op&1,op>>1,run,bath>>1,oil>>1,bath&1,oil&1,zero]
 
 
 def rom(m,program=PROGRAM):
@@ -113,23 +113,39 @@ def start(m):
     p.rect(626,942,1,18,DELAY)
     widen(p,626,1029)
     east(p,636,1036,767)
-    # Split the same stable write window to sample the result's low bit.
-    south(p,710,1036,1146)
-    east(p,710,1146,863)
-    south(p,848,1119,1161)
-    east(p,848,1125,864)
-    south(p,864,1125,1145)
-    cross(p,848,1146)
-    p.rect(864,1146,1,1,AND)
-    east(p,710,1162,847)
-    south(p,710,1146,1162)
-    p.rect(848,1162,1,1,MASK)
-    qualify(p,864,1146)
-    qualify(p,848,1162)
-    east(p,869,1156,1478)
-    east(p,853,1172,1094)
-    south(p,1478,1156,1215)
-    south(p,1094,1172,1215)
+    # Independently select the test for each instruction. A flag is
+    # meaningful only when the strobe catches up with these levels.
+    east(p,516,884,602)
+    south(p,602,884,1162)
+    cross(p,602,924)
+    south(p,710,1036,1188)
+    east(p,602,1162,1397)
+    cross(p,710,1162)
+    east(p,1375,992,1378)
+    east(p,1375,1006,1390)
+    south(p,1378,992,1156)
+    cross(p,1378,1006)
+    south(p,1390,1006,1161)
+    east(p,1378,1156,1398)
+    cross(p,1390,1156,mix=True)
+    south(p,1398,1156,1161)
+    # odd XOR (use_zero AND (zero XOR odd))
+    p.rect(1390,1162,1,1,AND).rect(1398,1162,1,1,XOR)
+    south(p,1398,1162,1187)
+    east(p,1398,1166,1414)
+    south(p,1414,1166,1171)
+    east(p,710,1172,1413)
+    cross(p,1398,1172)
+    east(p,710,1188,1397)
+    p.rect(1414,1172,1,1,AND).rect(1398,1188,1,1,MASK)
+    qualify(p,1414,1172)
+    qualify(p,1398,1188)
+    east(p,1419,1182,1478)
+    south(p,1478,1182,1215)
+    east(p,1403,1198,1408)
+    south(p,1408,1198,1202)
+    p.rect(1094,1203,315,1,SYN)
+    south(p,1094,1203,1215)
 
 
 def foldback(m):
@@ -141,8 +157,11 @@ def foldback(m):
         x=880+136*(i//2)+24*(i%2)
         dest=756+136*(i//2)+24*(i%2)
         top,bot,far=306-k*7,1123+4*k,1408+9*k
-        south(p,x,1119,bot-1)
-        p.rect(x,bot,far-x+1,1,SYN)
+        south(p,x,1119,bot)
+        east(p,x,bot,1400)
+        for gate in (1378,1390):
+            cross(p,gate,bot)
+        p.rect(1401,bot,far-1400,1,SYN)
         p.rect(far,top,1,bot-top+1,SYN)
         p.rect(dest,top,far-dest+1,1,SYN)
         south(p,dest,top,351)
@@ -205,4 +224,3 @@ def branch(m):
         p.rect(left,low,dest-left+1,1,SYN)
         p.rect(left,top,1,low-top+1,SYN)
         p.rect(left,top,x-left+1,1,SYN)
-

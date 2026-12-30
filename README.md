@@ -2,6 +2,8 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
+[The Logic Foundry III](docs/research/canvas-computing/foundry3.md) runs a four-instruction program on a new editable canvas. Change the Oil switches, watch a four-bit result return to RAM and follow the next instruction when a press delivers liquid.
+
 [The Logic Foundry II](docs/research/canvas-computing/foundry2.md) adds two metering presses, a programmable order, an 8 × 5 display and two delivery-driven byte registers on a separate editable canvas.
 
 [The Logic Foundry](docs/research/canvas-computing/README.md) runs an eight-bit computer and a recovery plant on one editable Workbench canvas. Change the Brine inputs, store a result or rewire the Oil program.

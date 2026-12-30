@@ -1,9 +1,15 @@
 {
   "version": 1,
-  "reviewed": "2026-12-15",
+  "reviewed": "2026-12-30",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "research/canvas-computing/README.md",
+    "research/canvas-computing/foundry3.md",
+    "research/canvas-computing/foundry3-control.md",
+    "research/canvas-computing/foundry3-journal.md",
+    "research/canvas-computing/alu3-journal.md",
+    "research/canvas-computing/ram3-journal.md",
+    "research/canvas-computing/plant3-journal.md",
     "research/canvas-computing/foundry2.md",
     "research/canvas-computing/foundry2-control.md",
     "research/canvas-computing/foundry2-journal.md",

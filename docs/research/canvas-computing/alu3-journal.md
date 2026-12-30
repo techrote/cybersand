@@ -98,13 +98,13 @@ leg starts its terminal Delay Cell. Sample that cell while state A is
 1…4. A larger value is still waiting.
 
 Connect each terminal to an isolated Synaptech 146 wire, either directly
-as in the fixture or through a southbound copy as in [Foundry
-III](../../../tools/worlds/foundry3_cpu.py#L135). [Synaptech
+as in the fixture or through a southbound copy and eastbound diode turns as in [Foundry
+III](../../../tools/worlds/foundry3_cpu.py#L151). [Synaptech
 excitation](../../../native/src/material_renaissance_exotic.inc#L308)
 is positive state A. Its [pickup](../../../native/src/material_renaissance_exotic.inc#L25)
 includes diagonals. Keep the eight wires separated, including around
 turns. In the assembled mill the [strobe](../../../tools/worlds/foundry3_cpu.py#L92)
-also gates a copy of Q0 ahead of the press lines. A later change in Q
+also gates the selected Q0 or zero flag ahead of the press lines. A later change in Q
 does not constitute another press request.
 
 **Timing rule for a new layout.** Let inputs settle, hold them through

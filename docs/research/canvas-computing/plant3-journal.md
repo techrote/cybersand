@@ -229,3 +229,37 @@ and the exported `Alternate III.cysstrat` was
 `efe07bd85d83dc0a3cf3f3342c23d67eb1932684b1752bf850b99b62b5b5ab88`.
 The test generates a unique temporary save name. Use the cell and
 input observations for comparison across reruns.
+
+## LF3-P05 · 2026-12-30 00:15 UTC, countdown program
+
+The JZ revision adds a branch based on a zero result.
+[The controls fixture](../../../godot/tests/test_foundry3_controls.gd)
+now samples both variants at or after tick 3700. Run the previous
+command without extra arguments for Alternate or append `-- loop` to
+export `Countdown III.cysstrat` instead. Start with the original
+Foundry III map. Pause on Play with Oil at radius two. For each
+column use the same x with each y listed below.
+
+| x | Right-click to clear | Left-click to fill |
+|---|---|---|
+| 266 | 425, 1001 | 465, 585, 625 |
+| 344 | 325, 465, 505, 625 | 425, 865, 1041, 1081 |
+
+The [instruction field order](../../../tools/worlds/foundry3_cpu.py#L49)
+makes PC0 load 2 into R0 and jump to PC1 on Oil. PC1 subtracts 1.
+With JZ set it requests Oil and returns to PC1 while nonzero, then
+requests a Brine bath and branches to PC3 on zero.
+
+On the local JZ map over `a0ec1752656c4f7f51a41cb2de0a4ed26ec3f378`,
+the Countdown headless Workbench trial passed 163 checks. All thirteen
+switches survived save and reopen. At tick 3701 the Oil tray held 95
+Oil cells and 71 Tar Blocks. The Brine tray was still empty of Brine
+and Verdigris. This is a first-delivery test. It does not certify the
+later branch sequence. The trial used the same Windows runtime as
+LF3-P04, an isolated profile and the following pre-distribution files.
+
+| Artifact | SHA-256 |
+|---|---|
+| Foundry III Play | `daea1255331f0d779991f409b770f94b2e20ca75ee8f7edf12f6530cc1dc5ae6` |
+| Foundry III JSON | `9a910d573d97e36bc02488014113ca878386e57e76f25bf9f4cf56155272c9f6` |
+| Countdown export | `03212a4db58a8ad780d80987f000e7f7188e5c517e2f9d5c968d77c8fe060ff7` |

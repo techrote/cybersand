@@ -1,7 +1,15 @@
 extends "res://tests/test_workbench_foundry.gd"
-## Edit PC zero through the paused Oil brush, reopen its authored start,
-## then observe which press actually received the first instruction.
-const SOCKETS := [Vector2i(266,425),Vector2i(266,465),Vector2i(266,1081)]
+## Rewire the program with the paused Oil brush, save and reopen it,
+## then observe the first delivery. Pass -- loop for the countdown.
+## Each vector is a socket centre x,y and its target Oil bit.
+const ALTERNATE := [Vector3i(266,425,0),Vector3i(266,465,1),Vector3i(266,1081,0)]
+const COUNTDOWN := [
+	# PC0 loads 2 into R0 and jumps to PC1 on Oil.
+	Vector3i(266,425,0),Vector3i(266,465,1),Vector3i(266,585,1),Vector3i(266,625,1),Vector3i(266,1001,0),
+	# PC1 subtracts 1 from R0. JZ branches to the Bath halt at PC3.
+	Vector3i(344,325,0),Vector3i(344,425,1),Vector3i(344,465,0),Vector3i(344,505,0),
+	Vector3i(344,625,0),Vector3i(344,865,1),Vector3i(344,1041,1),Vector3i(344,1081,1)
+]
 const OIL_TRAY := Rect2i(1089,1426,244,54)
 const BRINE_TRAY := Rect2i(1473,1426,244,54)
 
@@ -40,41 +48,47 @@ func exercise() -> bool:
 	if not check(ui.paint_editor.material_id==16 and ui.paint_editor.radius()==2 and
 			ui.paint_editor.paint_mode_active(),"Play Oil radius two"): return false
 	ui.set_camera(0)
-	var expected := []
-	for i in SOCKETS.size():
-		var pad := await edit_socket(SOCKETS[i],i==1)
+	var loop := "loop" in OS.get_cmdline_user_args()
+	var program := "Countdown" if loop else "Alternate"
+	var edits := COUNTDOWN if loop else ALTERNATE
+	var expected := {}
+	var inputs := []
+	for patch: Vector3i in edits:
+		var at := Vector2i(patch.x,patch.y)
+		var pad := await edit_socket(at,patch.z==1)
 		if pad.is_empty(): return false
-		expected.append(pad)
-	ui._name.text="Alternate-III-%d-%d"%[OS.get_process_id(),Time.get_ticks_usec()]
+		expected[at]=pad
+		inputs.append(patch.z)
+	ui._name.text="%s-III-%d-%d"%[program,OS.get_process_id(),Time.get_ticks_usec()]
 	var path := Setup._path(ui._name.text)
-	if not check(not FileAccess.file_exists(path) and ui.save_setup(),"Save alternate program / "+str(ui.message)): return false
+	if not check(not FileAccess.file_exists(path) and ui.save_setup(),"Save "+program+" / "+str(ui.message)): return false
 	if ui._status.has_meta("cybersand_export_path_actions"):
 		ui._status.get_meta("cybersand_export_path_actions").hide()
 	var old: int = host.last_uploaded_world_generation
-	if not check(ui.load_setup(),"Reopen alternate program / "+str(ui.message)): return false
+	if not check(ui.load_setup(),"Reopen "+program+" / "+str(ui.message)): return false
 	if not await until(func()->bool: return still() and old!=host.last_uploaded_world_generation,"Reopened"): return false
 	if not check(native_tick()==0,"At authored start"): return false
-	for i in SOCKETS.size():
-		var region := Rect2i(SOCKETS[i]-Vector2i(4,4),Vector2i(9,9))
-		if not check(await sample(region)==expected[i],"Reopened switch "+str(SOCKETS[i])): return false
+	for at: Vector2i in expected:
+		var region := Rect2i(at-Vector2i(4,4),Vector2i(9,9))
+		if not check(await sample(region)==expected[at],"Reopened switch "+str(at)): return false
 	if not output.is_empty():
-		var copied := DirAccess.copy_absolute(ProjectSettings.globalize_path(path),output.path_join("Alternate III.cysstrat"))
-		if not check(copied==OK,"Export Alternate III.cysstrat"): return false
+		var copied := DirAccess.copy_absolute(ProjectSettings.globalize_path(path),output.path_join(program+" III.cysstrat"))
+		if not check(copied==OK,"Export "+program+" III.cysstrat"): return false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	if not check((await sample(OIL_TRAY)).count(16)==0 and (await sample(BRINE_TRAY)).count(24)==0,
 			"Empty trays at startup"): return false
 	ui.set_camera(2)
-	if not check(ui.toggle_pause(),"Run alternate program"): return false
-	if not await until(func()->bool: return native_tick()>=2600,"First delivery"): return false
+	if not check(ui.toggle_pause(),"Run "+program): return false
+	if not await until(func()->bool: return native_tick()>=3700,"First delivery"): return false
 	if not check(ui.toggle_pause(),"Pause after first delivery") or not await until(still,"Tray inspection"): return false
 	var oil := await sample(OIL_TRAY)
 	var brine := await sample(BRINE_TRAY)
 	var levels := []
-	for at: Vector2i in SOCKETS:
+	for at: Vector2i in expected:
 		var probe: Color = host.image.get_pixel(at.x,at.y+3)
 		if not check((probe.r8 | (probe.b8<<8))==286,"Published Oil Float "+str(at)): return false
 		levels.append(int(probe.g8>=240))
-	receipts.append({"tick":native_tick(),"inputs":levels,"oil":oil.count(16),"tar":oil.count(95),
+	receipts.append({"program":program,"tick":native_tick(),"inputs":levels,"oil":oil.count(16),"tar":oil.count(95),
 			"brine":brine.count(24),"verdigris":brine.count(54)})
-	return check(levels==[0,1,0],"Immediate +2 and Oil branch 2") and check(oil.count(16)>0 and oil.count(95)>0 and
+	return check(levels==inputs,"All edited Oil Float outputs") and check(oil.count(16)>0 and oil.count(95)>0 and
 			brine.count(24)==0 and brine.count(54)==0,"First stroke used Oil only")

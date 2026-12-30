@@ -20,7 +20,7 @@ lamps along the bottom show only the selected word. The paired lights
 at the top show arriving commands, cyan for ONE and amber for ZERO.
 Bit weights run from one on the left to eight on the right.
 
-The [ship installation](../../../tools/worlds/logic_foundry3.py#L13)
+The [ship installation](../../../tools/worlds/logic_foundry3.py#L16)
 places the top left at (624,352). Coordinates below name actual circuit
 cells. For a different installation add the displacement of the rack.
 Bit i and row n both run from zero through three.

@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-30 UTC",
+  "revision": "a0ec1752656c4f7f51a41cb2de0a4ed26ec3f378 + TEST Z, control lamps and art. Source file identities use SHA-256 of LF content.",
+  "play": "4cfcd16f55a5144696a6704fbdc807e2c7b49f5ed17a0265c746d6a271c6ef25",
+  "runtime": "Windows x64 Godot 4.7 5b4e0cb0f. Native hash and run identities in foundry3-journal.md.",
+  "entries": [
+    {
+      "id": "LF3-C01",
+      "page": "foundry3-control.md",
+      "keywords": [
+        "program",
+        "pc",
+        "decode",
+        "oil-float",
+        "286",
+        "fork",
+        "295"
+      ],
+      "status": "verified",
+      "finding": "Two Seal bits select one of four 14-bit columns.",
+      "source": {
+        "path": "tools/worlds/foundry3_cpu.py",
+        "sha256": "df8e480d9a107b13da445d86d3b80111179802d1dbcc4c157c4ea8000a37fe13",
+        "locations": {
+          "receive": 17,
+          "bits": 49,
+          "rom": 55
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/test_foundry3_controls.gd",
+        "sha256": "cdc425e4f514795086bf445370bc6e06b2ddd752030890b5da0a91421b57c516",
+        "locations": {
+          "edit_socket": 17,
+          "exercise": 44
+        }
+      }
+    },
+    {
+      "id": "LF3-C02",
+      "page": "foundry3-control.md",
+      "keywords": [
+        "writeback",
+        "branch",
+        "accumulator",
+        "ALU",
+        "Q",
+        "odd",
+        "zero"
+      ],
+      "status": "verified",
+      "finding": "One WR window launches dual-rail writes. Hold the address through all arrivals.",
+      "source": {
+        "path": "tools/worlds/foundry3_cpu.py",
+        "sha256": "df8e480d9a107b13da445d86d3b80111179802d1dbcc4c157c4ea8000a37fe13",
+        "locations": {
+          "start": 92,
+          "foldback": 151
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/test_foundry3.gd",
+        "sha256": "0507becce6f0306b66296d9c043e1430ca50ef46b72b20d3c176dfdc3deed545",
+        "locations": {
+          "issue": 50,
+          "run_case": 55
+        }
+      }
+    },
+    {
+      "id": "LF3-C03",
+      "page": "foundry3-control.md",
+      "keywords": [
+        "assay",
+        "return",
+        "auto",
+        "jump",
+        "stop",
+        "receipt"
+      ],
+      "status": "verified",
+      "finding": "Press identity selects the next PC. Clear AUTO to suppress reissue.",
+      "source": {
+        "path": "tools/worlds/foundry3_cpu.py",
+        "sha256": "df8e480d9a107b13da445d86d3b80111179802d1dbcc4c157c4ea8000a37fe13",
+        "locations": {
+          "branch": 170,
+          "receive": 17
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/test_foundry3.gd",
+        "sha256": "0507becce6f0306b66296d9c043e1430ca50ef46b72b20d3c176dfdc3deed545",
+        "locations": {
+          "pc": 36,
+          "run_case": 55
+        }
+      }
+    },
+    {
+      "id": "LF3-C04",
+      "page": "foundry3-control.md",
+      "keywords": [
+        "badge",
+        "patch",
+        "294",
+        "297",
+        "matrix"
+      ],
+      "status": "verified",
+      "finding": "The PC selects a 40-bit icon. Editing an opcode leaves the contacts unchanged.",
+      "source": {
+        "path": "tools/worlds/foundry3_display.py",
+        "sha256": "79e027ce25fb12af33f77cd28e97f1bbecf43128c2c9c30dabcba48f4dcb0fd5",
+        "locations": {
+          "badge": 12
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/test_foundry3.gd",
+        "sha256": "0507becce6f0306b66296d9c043e1430ca50ef46b72b20d3c176dfdc3deed545",
+        "locations": {
+          "badge": 40
+        }
+      }
+    },
+    {
+      "id": "LF3-R01",
+      "page": "ram3-journal.md",
+      "keywords": [
+        "address",
+        "298",
+        "latch",
+        "multiplex",
+        "masked",
+        "clear"
+      ],
+      "status": "verified",
+      "finding": "Four independent four-bit words share one read and write address.",
+      "source": {
+        "path": "tools/worlds/foundry3_ram.py",
+        "sha256": "3be5aae89b959ac7b64bb7f61d31a18faa048b7a1e2a3dfb2269b360ac70b50e",
+        "locations": {
+          "decoder": 21,
+          "bit_cell": 37,
+          "ram": 115
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/foundry3_ram.gd",
+        "sha256": "229e1fc521917770c4b36cbcd131f4d0c1a3c8a7d9274864606c18516b005b8e",
+        "locations": {
+          "command": 75,
+          "_initialize": 99
+        }
+      }
+    },
+    {
+      "id": "LF-V3-A01",
+      "page": "alu3-journal.md",
+      "keywords": [
+        "ADD",
+        "SUB",
+        "XOR",
+        "LDB",
+        "Z",
+        "carry",
+        "ALU"
+      ],
+      "status": "verified",
+      "finding": "Arithmetic wraps modulo 16. Carry on subtraction indicates no borrow.",
+      "source": {
+        "path": "tools/worlds/foundry3_alu.py",
+        "sha256": "4f00ed6edca2988eecbb85521e99bcd965626fa9ddaf1f112b64a531ffa34abd",
+        "locations": {
+          "_slice": 48,
+          "_mode": 23,
+          "_window": 92,
+          "_write": 112,
+          "alu": 201
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/foundry3_alu.gd",
+        "sha256": "b60d493b24d34f6b8139de0799915ca90076cbed4ecef6c2e1c21073ab872fb6",
+        "locations": {
+          "result": 41,
+          "_initialize": 152
+        }
+      }
+    },
+    {
+      "id": "LF3-P01",
+      "page": "plant3-journal.md",
+      "keywords": [
+        "pending",
+        "blocked",
+        "oil",
+        "16",
+        "brine",
+        "24",
+        "shutter",
+        "228"
+      ],
+      "status": "verified",
+      "finding": "An unprimed stage can remember one request across a dry spell.",
+      "source": {
+        "path": "tools/worlds/foundry3_plant.py",
+        "sha256": "ef6999abd6a3513c8e347a2a7deae6f302200a9cfa0400b2aa95f4f9ef3c66fb",
+        "locations": {
+          "regulator": 13,
+          "cistern": 42,
+          "press": 139
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/foundry3_plant.gd",
+        "sha256": "4f41affbf5586fc4062d8d0d995308254c7385a9353c86f5f83401fa2cc20fd7",
+        "locations": {
+          "trial": 45
+        }
+      }
+    },
+    {
+      "id": "LF3-P03",
+      "page": "plant3-journal.md",
+      "keywords": [
+        "dose",
+        "mass",
+        "wet",
+        "assay"
+      ],
+      "status": "disproven",
+      "finding": "Each ACK certifies a fixed volume of usable product.",
+      "source": {
+        "path": "tools/worlds/foundry3_plant.py",
+        "sha256": "ef6999abd6a3513c8e347a2a7deae6f302200a9cfa0400b2aa95f4f9ef3c66fb",
+        "locations": {
+          "assay": 62
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/foundry3_plant.gd",
+        "sha256": "4f41affbf5586fc4062d8d0d995308254c7385a9353c86f5f83401fa2cc20fd7",
+        "locations": {
+          "trial": 45
+        }
+      }
+    },
+    {
+      "id": "LF3-J01",
+      "page": "foundry3-journal.md",
+      "keywords": [
+        "countdown",
+        "target",
+        "repeat",
+        "stock"
+      ],
+      "status": "proposed",
+      "finding": "Larger even initial values can be explored. Maximum sustainable orders are uncharacterized.",
+      "source": {
+        "path": "tools/worlds/foundry3_cpu.py",
+        "sha256": "df8e480d9a107b13da445d86d3b80111179802d1dbcc4c157c4ea8000a37fe13",
+        "locations": {
+          "bits": 49,
+          "start": 92
+        }
+      },
+      "evidence": {
+        "path": "godot/tests/test_foundry3.gd",
+        "sha256": "0507becce6f0306b66296d9c043e1430ca50ef46b72b20d3c176dfdc3deed545",
+        "locations": {
+          "run_case": 55
+        }
+      }
+    }
+  ]
+}
