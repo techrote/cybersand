@@ -27,6 +27,8 @@ SHOTS = {
     '11 Sockets': 'sockets/cast0 sockets/cast1 sockets/cast2 sockets/plume sockets/condensed',
     '12 Inspection': 'navigate/view1 navigate/view2 navigate/view3 navigate/view4 navigate/view5',
     '13 Reopened': 'edit/patch',
+    '14 Controls': 'controls/opening controls/shoe controls/fall controls/pilot controls/valve',
+    '15 Service': 'controls/seal controls/gate controls/glass',
 }
 
 
@@ -80,7 +82,10 @@ def main():
     text = guide.read_text('utf8').replace('](../../tools/', '](player/tools/')
     if args.shots:
         gallery(args.shots, base/'Views')
-        text += '\n**Views** holds the raw comparisons. The lit overview joins eight paused views. The single wide shot uses the normal whole-ship view.\n'
+        text += ('\n**Views** · Start with **14 Controls** for the hopper and pilot, **15 Service** for the cuts '
+                 'and **12 Inspection** for the five bookmarks. The overview joins eight lit, paused views. '
+                 'The single wide frame uses the normal whole-ship view. The longer reaction sequences '
+                 'in groups 02–11 retain earlier captures, so trim and lighting can differ.\n')
     guide.write_text(text, 'utf8', newline='\n')
     files = manifest['files']
     for p in [guide, *sorted((base/'Views').glob('*.png'))]:

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -18,8 +18,10 @@ witnesses include both water routes, the wet kelp beds, the crop press,
 its coral receiver and the cast rack feeding the roof still. The press is finite. There is
 no claim of a perpetual harvest or an actor route. This uses the existing
 native materials and Breakable seams. The separate #1088 and #1089
-branches have independent registry changes. This district preloads the
-five Workbench bookmarks and retains the three editable wall planes.
+branches have independent registry changes. Five Workbench bookmarks frame
+the main processes. Split brass fittings mark manual releases on the trim
+plane. The [visual pass](../../tools/living_machine/evidence.md) preserves
+the Play bytes and all three editable wall planes.
 
 ## Busy Worlds · Windows candidate
 

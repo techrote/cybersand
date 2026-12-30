@@ -5,60 +5,76 @@ document-kind: guide
 scope: Opening, firing, interrupting, exploring, resetting and editing the combined Salt Choir sleeper ship district on Windows Vulkan
 canonical-for: [living-machine, livingmachine-map, salt-choir-megadistrict]
 keywords: [Living Machine, Salt Choir, hopper shoe, K2, scar tissue, crop press, thermal return, etch, tide nursery, cullet, Workbench]
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [salt-choir.md, matterworks.md, reaction-atlas.md, breakable-worlds.md]
 ---
 
 # Salt Choir · The Living Machine
 
-Extract the entire Windows evaluator to a writable folder. Run **1 The Living Machine.cmd**. In the Workbench use **Maps → Salt Choir · The Living Machine** or launch with `--map=livingmachine --desk --lighting`. The single 4864 × 1408 canvas opens paused in Observer. There are no actors or preset routes.
+Extract the Windows evaluator to a writable folder and run **1 The Living Machine.cmd**. Already in Workbench? Choose **Maps → Salt Choir · The Living Machine**. The launch flags are `--map=livingmachine --desk --lighting`. The 4864 × 1408 district opens paused in Observer.
 
 ## How do I start the machine?
 
-1. Wait for **Breakable · live**. On the floating strip choose **Click blasts** and **14 cells**. Press **P** to run.
-2. Click the **orange shoe under the grey cone** at **1240,603**, left of the blue header. Let the falling granules close the contact at the bottom of the shaft.
-3. Follow the light west into the dirty beds, then east to the clay hopper. The clay gets a head start on the water. The rising basin spills over the sloping lip to the sodium hearth. Look above the ice for the glowing fins and the pour. The hot mould releases the return water onto lime and sends a signal across the shaft to the tide nursery. Fresh water rises around the dry cultivation tubes. Look for green strands climbing inside. The brine bed beside it starts independently. The same mould pulse travels along the keel to the east glassworks.
-4. Use **Alt+5**. The side of the hot pot opens. Meltwater in the trough or a hot spill against the middle trip calls for the second water charge. The water runs down the slope into the sodium. Watch the steam bell above the flame. One grain drops down the narrow shaft on the right before the red comb releases its glass. **Arrival at the bottom** releases the wash back toward the left, under the header, onto the copper and Sea Cement.
+1. Wait for **Breakable · live**. Select **Click blasts**, radius **14 cells**, and press **P** to run.
+2. Find the grey cone left of the blue tank. Click the **orange bar at 1240,603** just above the two brass clamps. Falling granules close the contact. The west beds wash and clay plugs the low drain. Water spills toward the hearth.
+3. Use **Alt+3** to watch the pour above the ice. The hot mould releases water onto lime and signals two other rooms.
+4. At **Alt+4**, the nursery's own header wets the cultivation tubes. Watch green strands climb. At **Alt+5**, meltwater or hot overflow opens the second water charge. Steam releases a single grain. Its arrival trips the glass bank. The falling glass starts a wash back to the copper and Sea Cement.
 
-**Try the other outcome.** Pause with **P**, use **Again**, then run. Blast the short **cyan link at 1440,858** with radius 14 *before* the orange shoe. Look two levels below the tank, just over the green equipment. The west bed still washes. The open drain fills the deep sump and the hearth stays cold.
-
-Use **wheel** over the detail to zoom, **middle drag** to pan, **P** to pause, **.** to step and **Home** to fit. Zoom back in for light and shadow. The whole ship exceeds the lit view budget. Coordinates are cells from the upper left. The large copper pipes behind the machinery are cladding. Watch exposed channels, material seams, floats and actual shutters to follow flow.
+**Divert the water.** Pause, choose **Again**, then run. Blast the wire **between the cyan ends at 1440,858** below the blue tank with radius **14** *before* firing the hopper. The west wash still runs, but water fills the deep sump. The hearth stays cold and the fresh nursery stays dry. The brine bed and crop press grow independently.
 
 ## Where are the inspection views?
 
-Use **Alt+1** for the switchyard, **Alt+2** for the assay and spill bed, **Alt+3** for the mould, **Alt+4** for the nursery and press, and **Alt+5** for the steam bell and recovery basket. **Alt+Left** goes back. Leave text fields first. **Ctrl+Alt+1** through **5** replace a slot for this World. The built-in start and **Again** supply the original frames. They are camera settings outside your saved material document.
+| Key | Look for |
+| --- | --- |
+| **Alt+1** | Green pilot tank at upper left, narrow drain between two catches |
+| **Alt+2** | Etch seal at upper left, acid vessel below, wash beds at right |
+| **Alt+3** | Hearth on the left, finned charge above the mould, ice on the right |
+| **Alt+4** | Blue freshwater header, smaller brine tank, crop press above the mushrooms |
+| **Alt+5** | Hot pot on the left, steam bell over the brick shaft, glass chute at far right |
+
+Leave text fields first. **Alt+Left** goes back. **Ctrl+Alt+1** through **5** replace a view for this World. **Again** restores the defaults. Bookmarks stay outside saved starts.
+
+**Wheel** zooms, **middle drag** pans, **P** pauses or runs, **.** steps and **Home** fits the ship. Zoom back in for lighting. Coordinates count cells from the upper left. Paired brass clamps frame the working seals. The clamps and large pipes behind the machinery are scenery.
 
 ## How do I switch between the assay and the lime press?
 
-**Right catch and ash return.** Start fresh in Breakable. Go to **Alt+2** and blast the outlet at **552,1321** with radius **5** to put the spill into the lined bed. Leave the ash hopper closed. Go to **Alt+1** and use radius **6** on the short orange toe at **1150,94**, directly below the little green reservoir on the left. The brine drops onto its probe. A water gate opens while the thin scar seals the low outlet. Watch water reach the right float. Return to **Alt+2**. The assay primer, oil gasket and ash discharge work in sequence. The upper etch seal can give way too. Try the glass cut on a fresh start if you want to start from that end.
+The switchyard runs independently of the main hopper. Start fresh for each branch.
 
-**Left catch and lime press.** Start fresh, pause and turn **Breakable** off. At **Alt+1** use **Paint** on **Play**. Zoom in and erase only **1198,141** and **1199,141** with Eraser radius 0. Keep the floor intact. Draw a **Spark** rectangle from **1186,137** through **1188,139** and run. The low drain stays open. Water entering the left cup trips the little lime press beneath the green reservoir. For a matched right-hand comparison leave the wire intact and apply the same Spark. A blast is too wide for this two-cell cut.
+**Right catch · ash return** — Run with Breakable on. At **Alt+2**, blast the outlet at **552,1321** with radius **5**. Leave the ash hopper shut. At **Alt+1**, blast the short orange toe at **1150,94** beneath the small green reservoir with radius **6**. Brine hits the probe, the water gate opens and Scar Tissue seals the low drain. The right float triggers the assay. Return to **Alt+2** to watch oil seal the gasket and ash fall into the spill.
+
+**Left catch · lime press** — Pause and turn **Breakable off**. At **Alt+1**, zoom in and use **Paint** on **Play**. Erase only **1198,141** and **1199,141** with Eraser radius **0**. A blast would damage the floor. Paint a **Spark** rectangle from **1186,137** through **1188,139** and run. The low drain stays open. Water in the left cup trips the lime press. To compare, repeat with the wire intact.
 
 ## What else can I release?
 
-These inputs can be used without the starter. Try a fresh start when changing branches. The baths and charges are finite.
+Use **Click blasts** with Breakable on. Charges are finite. Pause and use **Again** between experiments.
 
-| Place | Click blasts, centre and radius | What to watch |
+| Place | Centre · radius | Result |
 | --- | --- | --- |
-| West gallery | 839,353 · 8 | A hanger fails above its catch. The lift cars are scenery. |
-| Cracked vessel sump | 552,1321 · 5 then 628,1231 · 4 after the spill | Acid attacks the copper prop. The second cut is a manual ash override. Leave it shut for the switchyard experiment. Stay inside the lining for a contained spill. |
-| Etching shop | 508,914 · 6 | Open the glass seal by hand. The steel membranes thin and the brine contact releases oil onto the gasket. Oil reaching the far lip requests ash in the vessel below. |
-| Dirty beds | 800,1017 · 5 before the starter, or 970,1109 · 6 alone | Salt delays the wash. Brine reaches the little side bed but leaves sludge. Cutting the wire at 960,1010 isolates the wash. |
-| Wet stairs | 2890,368 · 8 | Open the copper gate beside the first planted tray. Follow the cascade into the pond and inspect the bright case below. One side stays dry. |
-| Instrument well | 4328,615 · 5 | Sever the shutter support. Look across the suspended prototype for the hard beam. |
-| East glassworks | 4273,1119 · 10 | This is the manual alternative to the mould signal. The thaw trough controls the sodium flume. Rising steam trips the bell and the glass drops into the recovery basket at the far right. |
-| Roof still | 4706,168 · 5 | Manual shortcut to the hood. Compare the exposed oil pocket with its protected neighbour. The roof charge is independent of the lower steam bell. |
+| West gallery | 839,353 · 8 | A hanger drops toward its catch. The lift cars are scenery. |
+| Cracked vessel | 552,1321 · 5 | Acid attacks the copper prop. Keep the blast inside the lining. For manual ash release, wait for the spill and cut 628,1231 · 4. |
+| Etching shop | 508,914 · 6 | Opening the glass seal thins the steel membranes. Brine releases oil, which trips the ash return at the far lip. |
+| Dirty beds | 800,1017 · 5 before the hopper, or 970,1109 · 6 alone | Salt delays the wash. Brine leaves sludge. Cut the wire at 960,1010 to isolate the wash. |
+| Wet stairs | 2890,368 · 8 | Open the orange sluice on the first tank’s right edge. Follow the cascade to the divided case below the pond. |
+| Instrument well | 4328,615 · 5 | The shutter drops and the beam lights the suspended prototype. |
+| East glassworks | 4273,1119 · 10 | Start the steam and glass recovery sequence without the mould signal. |
+| Roof still | 4706,168 · 5 | Start the hood independently. Compare the exposed and shielded oil pockets. |
 
 ## Where are the living beds and the small switches?
 
-- **Crop press**, around 3260,1110. Run from a fresh start and zoom in early. Nibblebytes eat the vine. Waste falls to Lanternsnails, Feed reaches Nano Seed and green Branchite forms in the pan. Two feed taps in the pan also deliver to the slim coral chamber left of the divider. For a comparison erase 3278–3280 at y 1174 before running with Breakable off. Above it the Living Lattice grows independently on earth. The hanging orchard mixes planted trellises with painted foliage. Fungus consumes wood in the lower rooms.
-- **Coral**, east of the press. Try one Nano Feed cell at 3622,1133 against the bronze inlet. For a repair experiment, cut the earth ridge at x 3798–3800, y 1152–1177, then compare filling the gap with Packed Earth or Plain Wall.
-- **Cast sockets**, above the well. Turn Breakable off on a fresh start and run until the glass beads set. Pause and erase a 14 × 3 rectangle at 4356,220 to load the gate. Run until water pools over the glass, pause and cut 12 × 3 at 4342,251 to drain it. Resume. The second cut removes plugs and their backing. Water below the rack trips the float. Follow the jar release into the hot shelf, then the smoke into the hood and the discharge from the condenser on its left.
+**Crop press · 3260,1110.** Watch early after unpausing. Nibblebytes eat the vine. Lanternsnails convert waste to Nano Feed, waking Nano Seed in the pan. Look for green Branchite and growth in the slim coral receiver. To interrupt the coral feed, paint Reinforced Concrete over x 3278–3280 at y 1174 with Breakable off before running. Living Lattice grows independently on earth above.
+
+**Coral · 3622,1133.** Try one Nano Feed cell against the bronze inlet. For a repair experiment cut the earth ridge at x 3798–3800, y 1152–1177. Compare Packed Earth and Plain Wall repairs.
+
+**Cast sockets above the well.** Start fresh with **Breakable off**. Use the eraser on Play. The upper pair of brass clamps sits below the copper strip. The lower pair sits above the first six plugs. Coordinates give the upper left of each cut.
+
+1. Run until the glass beads set. Pause and erase **14 × 3** at **4356,220**.
+2. Run until water pools over the glass. Pause and erase **12 × 3** at **4342,251** to remove the plugs and backing.
+3. Resume. Water trips the float beneath the rack. Watch the jar empty onto the hot shelf, smoke rise into the hood and water discharge from the condenser on its left.
 
 ## How do I edit and reset?
 
-Pause before **Again** to restore the authored start. Biology begins on unpause. Turning **Breakable** off also restores the start. Open **Layers** or **Paint** (under **Build** on narrow windows). Play bears loads, reacts and collides. The two nearer wall planes carry trim and machinery. Far holds distant ribs and scenery. Leave real gaps between bearing bays. The three rear planes now have room for over 7,000, 8,000 and 12,000 more rectangles respectively. Check a large stroke before building on it.
+Pause before editing. **Again** and turning **Breakable** off both restore the authored start. Open **Layers** or **Paint** (under **Build** on narrow windows). **Play** bears loads, collides and reacts. The nearer wall planes hold trim and machinery. **Far** holds distant scenery. Leave gaps between bearing bays.
 
-Use **Desk → Load or name a start**, **Authored start**, a new name and **Save start** (Ctrl+S). Reopen under **Maps → My starts** with Breakable off. Saves contain the baseline, your edits, layers and presentation. Running destruction and transient chemistry reset on load. Use the built-in map for a pristine copy.
+Choose **Desk → Load or name a start → Authored start**. Enter a new name and use **Save start** (**Ctrl+S**). Reopen under **Maps → My starts** with Breakable off. Saves preserve your edits, layers and lighting. Live destruction and chemistry reset on load. The built-in map stays available.
 
-The [reaction register](../../tools/living_machine/sources.md) distinguishes source experiments, service inputs and unverified stock. The [validation record](../../tools/living_machine/evidence.md) gives observed results, controls, failures and reproduction commands. Both are also under `player/tools/living_machine` in the evaluator.
+See the [reaction register](../../tools/living_machine/sources.md) for inputs and limits, the [validation record](../../tools/living_machine/evidence.md) for observations and the [authoring recipe](../../tools/living_machine/district.py) for the layout.

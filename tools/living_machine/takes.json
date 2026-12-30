@@ -109,6 +109,20 @@
     {"shot":"beam","view":[4140,322,654,686]},
     {"dump":"end"}
   ],
+  "controls": [
+    {"shot":"opening"},
+    {"shot":"shoe","view":[1095,465,452,446]},
+    {"shot":"pilot","view":[1092,0,377,281]},
+    {"shot":"gate","view":[2760,282,306,177]},
+    {"shot":"glass","view":[4286,176,171,138]},
+    {"shot":"seal","view":[477,1140,205,264]},
+    {"blast":[1240,603],"r":14},
+    {"turns":95},
+    {"shot":"fall","view":[1095,465,452,446]},
+    {"blast":[1150,94],"r":6},
+    {"turns":180},
+    {"shot":"valve","view":[1092,0,377,281]}
+  ],
   "panorama": [
     {"shot":"tile0","view":[0,0,1216,704]},
     {"shot":"tile1","view":[1216,0,1216,704]},

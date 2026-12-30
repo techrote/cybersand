@@ -72,12 +72,35 @@ def joins(m, seams):
     m.P.a[1384:][leads] = ID["memory-mesh"]
 
 
+def service_clamps(d):
+    """Split brass shoes beside manual releases, in world cells on attached trim.
+    Keep the throat dark between the two castings even when the seal is gone.
+    The small flush fittings at the roof rack delimit the two eraser widths.
+    """
+    def pair(x, y, opening, width=7):
+        for q, edge in ((x-width, x-2), (x+opening, x+opening)):
+            d.rect(q-1, y, width+2, 8, INK).rect(q, y, width, 6, BRASS[1])
+            d.rect(q, y, width, 1, SHEET).rect(edge, y+1, 2, 5, YEL)
+            d.rect(q+width//2-1, y+2, 2, 2, AMBER)
+
+    pair(1226, 608, 28, 10)    # granule hopper
+    pair(1145, 97, 11)         # independent brine pilot
+    pair(501, 918, 14)         # assay
+    pair(547, 1325, 11)        # lined sump
+    pair(624, 1234, 9, 5)      # separate ash service
+    pair(4261, 1124, 24)      # hot pot
+    pair(4356, 223, 14, 5)    # water over cast sockets
+    pair(4342, 243, 12, 5)    # above the backing, clear of the left pier
+    pair(795, 1020, 11, 5)    # salt dose
+    pair(964, 1112, 13, 5)    # brine comparison
+
+
 def draw(parts=BAYS):
     m = blank(sum(w for _, w in parts))
     deep(m)
     # Leave space for the Desk controls at one pixel per cell. A taller
     # request can force a half-scale whole-pixel view above the light budget.
-    m.view = [1000, 500, 1180, 480]
+    m.view = [894, 454, 1088, 480]
     m.about = ('One ship, two outcomes. Click blasts at 1240,603 radius 14. '
                'Cut the cyan link at 1440,858 first to divert the header to the sump.')
     m.lighting = LIT | dict(ambient=.48, haze=.19, shafts=1., foliage=1.)
@@ -91,6 +114,7 @@ def draw(parts=BAYS):
         seams.append(offset)
     joins(m, seams[:-1])
     if m.w == 4864:
+        service_clamps(m.D)
         # Keep the pulse inside load-bearing stock. A wire across a lift
         # or the wet stairs would also introduce an invisible floor.
         import spine
@@ -120,8 +144,8 @@ def save_district(m):
         doc['planes'][key] = pack(doc['planes'][key], plane.a)
     # Alt+1 through Alt+5. Explicitly scoped to this built-in start.
     doc['inspection_views'] = [
-        [1056, 20, 520, 274], [322, 836, 700, 548], [1900, 832, 1084, 568],
-        [2760, 848, 810, 556], [4104, 1008, 752, 384],
+        [1086, 18, 332, 244], [330, 838, 694, 552], [2008, 774, 756, 586],
+        [2752, 984, 646, 394], [4188, 1020, 650, 370],
     ]
     path.write_text(json.dumps(doc, separators=(',', ':'), ensure_ascii=False)+'\n', 'utf8', newline='\n')
     return before, {k: len(v) for k, v in doc['planes'].items()}, size

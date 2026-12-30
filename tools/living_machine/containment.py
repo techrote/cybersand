@@ -200,7 +200,11 @@ def assay(m):
     p.rect(453,1058,1,31,'copper-laminate').rect(568,1058,1,31,'sea-cement')
     p.rect(508,1086,1,1,'brine-probe')
     p.rect(448,1095,126,26,CAST).rect(448,1095,126,2,LIP)
-    d.rect(495,918,26,5,SIGNAL).rect(502,923,12,2,HAZ)
+    # Keep the discharge visible between the two service jaws. Recess the
+    # reflective wall behind each of the two steel membranes.
+    for y in (958, 1004):
+        b.rect(479,y-6,58,15,INK)
+    d.rect(542,918,18,4,WELD).rect(545,918,12,1,LIP)
     for x in (458,544):
         sourlight(d, x, 872, 20)
     # An oil gasket on the downslope. The shutter opens to the left and is
@@ -233,7 +237,7 @@ def assay(m):
     tubelight(d, 360, 856, 32)
     tubelight(d, 384, 880, 40, AMBER)
     tubelight(d, 582, 855, 26)
-    tubelight(d, 474, 1015, 37, AMBER)
+    tubelight(d, 462, 1015, 20, AMBER)
     tubelight(d, 372, 1004, 30, AMBER)
     for y in (922,1002,1080):
         still(b,584,y,22,57)
@@ -296,13 +300,16 @@ def launder(m):
     p.rect(949,1178,45,8,LINER).rect(949,1169,45,9,'toxic-sludge')
     p.rect(948,1116,1,50,'copper-laminate').rect(994,1120,1,46,'foam-concrete')
     p.rect(949,1186,57,8,CAST)
-    for x,y in ((957,1061),(957,1113),(792,1092)):
+    for x,y in ((957,1061),(792,1092)):
         tubelight(d,x,y,22,AMBER)
     d.rect(931,994,93,22,INK).rect(931,1000,92,13,SCORED)
     cables(b,[(938,990),(1024,990)],3)
     handwheel(d,960,1010,8)
     tubelight(d,858,982,43)
-    handwheel(d,880,969,8)
+    # The flush gate is on the left. No fake control over the solid lintel.
+    d.rect(833,1010,9,42,INK).rect(834,1011,2,40,SCORED)
+    for y in (1012,1046):
+        d.rect(833,y,9,3,SHEET)
     d.rect(815,1055,23,2,YEL).rect(815,1058,23,2,OXIDE)
     for y in (1018,1040):
         d.rect(845,y,16,2,SHEET)
@@ -313,7 +320,12 @@ def launder(m):
     tubelight(d,882,1083,24,AMBER)
     d.rect(892,1057,4,26,SCORED).rect(892,1057,1,26,SHEET)
     tubelight(d,954,1210,32,AMBER)
-    cylinder(d,959,1302,28,69,COPPER,12,bands=(.2,.8))
+    # Close the dead space above the pump with a strapped accumulator.
+    d.rect(952,1226,42,89,INK).rect(956,1229,34,82,WELD)
+    cylinder(d,959,1302,28,69,VESSEL,12,bands=(.2,.8))
+    for y in (1246,1288):
+        d.rect(953,y,40,4,BRASS[1]).rect(953,y,40,1,LIP)
+    tube(d,[(973,1302),(973,1321),(998,1321),(998,1353)],6,DARK)
     pump(d,946,1384,47)
     return m
 
@@ -377,6 +389,10 @@ def build(m):
     launder(m)
     # Lay the return through the launder's post after the post is in place.
     assay(m)
+    # Clear the painted collar below the seal. A ladder behind the ash
+    # discharge read as an access shaft inside a sealed catchment.
+    d.rect(542,1325,21,9,INK)
+    b.rect(609,1257,32,64,'industrial-brick@brick-glazed')
     return m
 
 

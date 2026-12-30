@@ -1,5 +1,5 @@
 """Focused regression checks. SALT_PLAYER contains Godot 4.7 beside godot/.
-check.py source | valve | OUT {return,divert,pilot,service,sever,sockets,navigate,edit,views,panorama,reveal}
+check.py source | valve | OUT {return,divert,pilot,service,sever,sockets,navigate,edit,views,panorama,controls,reveal}
 All interventions are test inputs into fresh maps. No test is loaded by the game.
 """
 import hashlib
@@ -137,7 +137,7 @@ def verify(out, name):
         b = np.fromfile(file, '<u2').reshape(a.shape)
         stats[file.stem] = measure(b)
     (out/'observed.json').write_text(json.dumps(stats, indent=2), 'utf8')
-    if name in ('views', 'panorama'):
+    if name in ('views', 'panorama', 'controls'):
         return
     s = stats['end']
     print(json.dumps(s))

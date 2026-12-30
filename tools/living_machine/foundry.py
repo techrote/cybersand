@@ -62,9 +62,13 @@ def switchyard(m):
     for x in (168, 244):
         p.rect(x, 166, 10, 61, SCORED).rect(x, 173, 4, 47, WELD)
     p.rect(164, 154, 29, 2, LIP).rect(204, 154, 55, 2, LIP)
-    # Narrow brass flutes enclose the descending water. Keep the wire visible.
-    tube(b, [(184, 66), (184, 88), (232, 88), (232, 112)], 12, COPPER, collar=22)
-    manifold(d, 251, 124, 62, 43)
+    # Recess the blind return into the upper casing, clear of the open
+    # watercourse. Inspection ribs replace three inoperable valve wheels.
+    tube(b, [(184, 66), (184, 88), (232, 88), (232, 106)], 12, DARK, collar=22)
+    bezel(b, 222, 101, 20, 14, 4, 3, VESSEL, INK)
+    bezel(b, 254, 82, 52, 36, 6, 4, DARK, INK)
+    for y in range(89, 113, 5):
+        b.rect(261, y, 38, 3, SEAM).rect(261, y, 38, 1, SCORED)
     d.rect(164, 141, 40, 1, YEL).rect(204, 141, 3, 1, SIGNAL)
     bezel(b, 146, 30, 237, 209, 18, 8, STEEL)
     return m
@@ -73,7 +77,7 @@ def switchyard(m):
 def pilot(m):
     """A brine ampoule opens the supply gate and arms the same wire
     as the manual Spark pad. Only the wet catch can send its output."""
-    p, d = m.P, m.D
+    p, d, b = m.P, m.D, m.B
     case = 'glazed-lining'
     mesh = 'memory-mesh'
     # Probe lives in a dry toe. The orange cap at (1150,94) is the only cut.
@@ -109,7 +113,12 @@ def pilot(m):
     p.rect(101, 92, 47, 5, 'reed-knot')
     p.rect(124, 65, 5, 27, 'wall').rect(125, 65, 3, 27, WELD)
     p.rect(121, 92, 11, 5, SIGNAL).rect(122, 93, 9, 2, HAZ)
-    d.rect(119, 100, 15, 2, AMBER)
+    # A dark well under the pilot keeps the open and closed states distinct.
+    d.rect(101, 97, 47, 49, INK)
+    for x in (104, 143):
+        d.rect(x, 102, 2, 40, SCORED)
+    for y in range(111, 142, 8):
+        d.rect(139, y, 4, 1, BRASS[2])
     p.rect(172, 185, 18, 45, 'wall')
     # Suspend the right tank cheek and the return gallery independently
     # of the disappearing slats. The head hangs from the crosshead.
@@ -130,7 +139,14 @@ def pilot(m):
     spine.cable(p, [(149, 139), (164, 139)])
     p.rect(149, 146, 10, 2, 'signal-lamp@lamp-amber')
     p.rect(152, 146, 6, 2, mesh).rect(149, 139, 1, 8, mesh)
-    d.rect(103, 97, 43, 2, BRASS[1])
+    # Seat the spark point in a flush terminal, not a second orange lever.
+    d.rect(161, 134, 10, 7, WELD).rect(162, 137, 3, 3, YEL)
+    d.rect(171, 138, 7, 2, INK).rect(174, 138, 2, 1, CYAN)
+    # Give the low drain and the two float gauges a clean visible floor.
+    for x, width in ((194, 40), (265, 51)):
+        b.rect(x, 214, width, 17, INK)
+        for y in (218, 224, 230):
+            d.rect(x+width-6, y, 5, 1, LIP)
     for x in (107, 143):
         p.rect(x, 150, 5, 85, WELD)
     # Left catch feeds a narrow lime press. The water sits over a dry
@@ -389,7 +405,7 @@ def build(m):
     trunk(b, [(970, 450), (970, 414), (1020, 364), (1152, 364), (1190, 402), (1190, 672)], 25, COPPER)
     for x, y, w in ((348, 362, 68), (780, 618, 40), (1024, 618, 42), (1238, 687, 44)):
         tubelight(d, x, y, w, AMBER)
-    m.lights.extend([light('spot', 216, 630, 270, spread=150, reach=74, strength=2.4,
+    m.lights.extend([light('spot', 216, 630, 270, spread=120, reach=74, strength=1.5,
                            colour='fff4e4', name='Hopper shoe'),
                      light('spot', 566, 502, 74, spread=58, reach=640, falloff=.35,
                            soft=.6, strength=1.9, colour='dfeef2', name='Fall'),
@@ -426,6 +442,7 @@ def exchange(m):
     for x in (661, 805, 980):
         pendant(d, x, 717, 34, WHITE if x == 661 else AMBER)
     tube(b, [(663, 340), (663, 406), (594, 475), (593, 590)], 13, COPPER, collar=47)
+    bezel(b, 581, 584, 24, 15, 4, 3, VESSEL, INK)
     panels(b, 752, 346, 296, 94, 'cladding-panel@cladding-slate', INK, 62)
     cylinder(b, 782, 439, 46, 71, BRASS, 8, bands=(.2, .75))
     pump(b, 845, 439, 68, 52)
@@ -453,7 +470,31 @@ def exchange(m):
         pendant(d, x, y, 18, AMBER)
     for x in (1355, 1565):
         tube(b, [(x, 887), (x, 1075), (x-16, 1091), (x-16, 1186)], 14, DARK, collar=61)
-    d.rect(191, 596, 50, 16, SIGNAL).rect(199, 609, 34, 3, AMBER)
+    # No orange backing in the discharge. Use fixed end caps on the old
+    # valve wheels so the working shoe is the only handle here.
+    d.rect(196, 598, 40, 28, INK)
+    for x, centre in ((170, 158), (248, 275)):
+        bezel(d, centre-11, 585, 23, 23, 6, 4, VESSEL, INK)
+        ball(d, centre, 596, 6, 6, DARK)
+        d.rect(x, 598, 14, 11, WELD).rect(x, 599, 14, 2, LIP)
+    # A glowing centre used to suggest an intact link even if the middle
+    # was erased. Keep the cool ceramic ends around the actual conductor.
+    for y in (854, 860):
+        d.rect(396, y, 41, 3, INK)
+        for x in (396, 428):
+            d.rect(x, y, 9, 2, CYAN)
+    # Recess the spill trip and the cold return. Their live material faces
+    # and the mouth of the mould are left clear.
+    for x in (1332, 1446):
+        d.rect(x, 1261, 6, 23, INK)
+        for y in (1264, 1272, 1280):
+            d.rect(x, y, 6, 1, LIP)
+    # Hang a cool work light from the same back rail as the warm one.
+    # No horizontal join across the gate on Play.
+    b.rect(1121, 1242, 89, 6, WELD).rect(1121, 1242, 89, 1, LIP)
+    for x in (1124, 1139):
+        d.rect(x, 1247, 2, 12, SCORED)
+    tubelight(d, 1124, 1258, 16, WHITE)
     # Cover the movement joint, but keep the steel out of Play.
     tube(d, [(65, 906), (113, 906)], 6, COPPER)
     tube(d, [(1650, 1146), (1728, 1146)], 5, BRASS)

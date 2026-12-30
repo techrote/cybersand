@@ -1,12 +1,30 @@
-# The Living Machine | 29 December 2026, Windows x64
+# The Living Machine | 29–30 December 2026, Windows x64
 
 Read the [operating guide](../../docs/operations/living-machine.md) for where to intervene and [sources](sources.md) for the donor inventory and its limits. Counts here measure material cells in particular windows. They are observations of these runs, not yield promises, conserved volumes or frame timings.
 
-## Completion pass
+## Visual pass · 30 December
+
+The map is a presentation edit over `09a7a9cb445ec381457d7bf955c52bfdf033380a`. Its new `livingmachine.json` SHA-256 is `c8592d83c77a3ff3651352bd46bf14e0c4e4270786feb528e4c179d2c6398381`. The Play file and its expanded bytes match the completion table below exactly. The only changed JSON fields are `view`, `inspection_views`, `lights` and `planes`. Of the twelve lights only the hopper spotlight changed, from strength 2.4 and spread 150° to 1.5 and 120°. The opening now covers 1088 × 480 cells from 894,454.
+
+[service_clamps](district.py) draws split fittings on attached trim. The working gap is always on Play. A dark recess replaces the continuous orange backing under the hopper. Short cyan ends flank the conductor. The switchyard has a recessed probe chamber and unobstructed float gauges. The nursery header catches a grazing light. Seated exhaust fittings, dimmer back plates and the removal of a ladder inside the sealed sump keep the real openings distinct. The optical well and far plane are unchanged.
+
+| Plane | Changed cells | Stamps before packing | Editable rectangles | Slots free |
+| --- | ---: | ---: | ---: | ---: |
+| Scripted | 18,070 | 30,000 | 25,884 | 6,884 |
+| Effects | 12,230 | 29,617 | 24,531 | 8,237 |
+| Background | 0 | 29,625 | 20,430 | 12,338 |
+
+The source check reproduced every plane and finish with zero loose components. Targeted Windows Vulkan captures used the same Godot 4.7, native library and default worker settings as below. The new `controls` take shows the granules falling 95 turns after the shoe opened and the pilot chamber filling 180 turns after the separate toe opened. Both blasts were accepted. This short visual comparison stops there. The independent operating controls and downstream comparisons remain the earlier runs.
+
+`navigate` recalled all five bookmarks, replaced the first, released the hopper and restored its material and original camera through Again. In `edit` the second Workbench process reopened the 24-cell brick edit. MachinePatch and MachineCopy both gave `84f730a73fa3c661 56fc0306434af4e5`, with zero differing Play baseline bytes, all 12 lights and all rear rectangles preserved.
+
+**Evaluator views.** Groups 00–01, 12–15 and the paused loaded, closed and bypass views come from the visual pass. Action sequences in 02–11 retain the dated evidence below, including the independent well reveal. Their trim and lighting can differ. To rebuild this gallery from the completion captures, retain the return, divert, pilot, sever, reveal and sockets folders. Run only controls, navigate, edit, panorama and views in new folders before packaging.
+
+## Completion pass · 29 December
 
 The new work extends `284fc715edd8592f0263a89b8e2ad5fbbdad459e`. The donor ancestry, runtime, operating system and renderer below still apply. At selection #1085 and #1087 were drafts. The candidate is based on #1087, over #1085 and main. On the completion pass the other open drafts [Structures](https://github.com/techrote/cybersand/pull/1088) at `5bba55f88e33acd01b8ec64a2c40610b03a96214` and [Cableworks](https://github.com/techrote/cybersand/pull/1089) at `2c76ea0d194bd753671c4976b86fe4f442eb3671` also touch map registration and documentation. When reconciling them, retain each map entry and demolition choice, the Structures validation and the separate document routes. Neither branch is a dependency here.
 
-### Current map and Vulkan observations
+### Completion map and Vulkan observations
 
 Map checkpoint `2623f901e412295e13c0bd460c95d610be746c2e` follows `9f9c68f93f8cb89d3db0de2a9952355f1983630d` and `71a1f6f4da2a1280435e13a583f010bc358038e5`. The last revision changed 310 Play cells in the pilot at x 1127–1169, y 65–96, plus a local light strip on the trim plane. The starter, casting path, living beds, roof and eastern return retained their geometry. The Windows runtime hashes in the original identity section still apply. The final launcher uses the same 1600 × 900 lit opening.
 
@@ -93,7 +111,7 @@ python tools/living_machine/containment.py
 python tools/living_machine/research.py
 python tools/living_machine/gardens.py
 python tools/living_machine/gardens.py --roots
-foreach ($job in 'return','divert','pilot','sever','sockets','reveal','navigate','edit','views','panorama') {
+foreach ($job in 'return','divert','pilot','sever','sockets','reveal','controls','navigate','edit','views','panorama') {
     python tools/living_machine/check.py "C:/checks/$job" $job
 }
 python tools/living_machine/package.py C:/export C:/Godot47 --shots C:/checks --zip

@@ -347,6 +347,12 @@ def nursery(m):
     p.rect(0, 1150, 154, 1, 'memory-mesh').rect(153, 1151, 1, 25, 'memory-mesh')
     for x in (34, 88, 126):
         p.rect(x, 1151, 14, 3, 'signal-lamp@lamp-green')
+    # Rake the blue waterline up to the actual right-hand shutter. Leave
+    # the vertical gap unpainted where a released slat used to be.
+    d.rect(119, 1172, 31, 2, SCORED).rect(122, 1174, 25, 2, WHITE)
+    d.rect(159, 1172, 4, 30, WELD).rect(159, 1172, 1, 30, LIP)
+    for y in (1177, 1187, 1197):
+        d.rect(163, y, 5, 1, SHEET)
     for x, y, h in [(60, 1337, 51), (99, 1335, 64), (144, 1339, 43)]:
         tide_bell(p, x, y, 1350, h)
     p.rect(36, 1350, 140, 3, TILE).rect(31, 1316, 1, 28, LIP)
@@ -356,6 +362,8 @@ def nursery(m):
     # putting any solid or painted foliage in the growth volume.
     for x, y, w, tone in [(53, 1274, 17, WHITE), (86, 1259, 26, AMBER),
                           (133, 1284, 21, WHITE), (265, 1270, 24, WHITE)]:
+        start = 1254 if x > 200 else 1210
+        d.rect(x+w//2, start, 2, y-5-start, SCORED)
         d.rect(x-2, y-5, w+4, 5, SCORED)
         tubelight(d, x, y, w, tone)
     tubelight(d, 62, 1210, 52)
@@ -367,7 +375,8 @@ def nursery(m):
     for x in (227, 251, 275):
         p.rect(x - 2, 1250, 5, 4, 0 if x == 251 else 'copper')
     tubelight(d, 223, 1256, 40, AMBER)
-    tube(d, [(214, 1186), (235, 1186), (235, 1222)], 9, COPPER, collar=26)
+    bezel(d, 206, 1176, 17, 20, 4, 3, VESSEL, INK)
+    tube(d, [(214, 1186), (235, 1186), (235, 1222)], 9, VESSEL, collar=26)
 
 
 def crop_press(p, x, y):
@@ -402,9 +411,15 @@ def glassworks(m):
     for q in (430, 507, 567):
         d.rect(q, 1058, 2, 44, INK).rect(q, 1120, 2, 52, INK)
     tubelight(d, 451, 1056, 30, AMBER)
-    tubelight(d, 534, 1118, 49)
-    tube(d, [(420, 1006), (461, 1006), (461, 1049)], 18, COPPER, collar=28)
-    handwheel(d, 461, 1025, 8, OXIDE)
+    tubelight(d, 550, 1118, 21)
+    # Dead exhaust and rack bolted to the wall. Keep the feed gap
+    # and the coral taps clear of bright trim in the lower pan.
+    bezel(d, 408, 991, 24, 30, 5, 4, VESSEL, INK)
+    tube(d, [(420, 1006), (461, 1006), (461, 1049)], 16, DARK, collar=28)
+    for q in (485, 600):
+        d.rect(q, 995, 7, 32, WELD).rect(q, 996, 2, 30, LIP)
+        for t in (997, 1023):
+            d.rect(q+3, t, 2, 2, SHEET)
     for t in (1003, 1010, 1017):
         d.rect(488, t, 116, 3, SCORED)
     cylinder(d, 641, 1178, 58, 151, BRASS, 22, bands=(0.2, 0.55, 0.83))
@@ -471,8 +486,6 @@ def service_detail(m):
     # Seams behind the dark return basin and a contact inspection strip.
     for x in (46, 84, 122, 160):
         b.rect(x, 1211, 2, 136, INK)
-        for y in (1218, 1307):
-            b.rect(x - 2, y, 6, 18, SCORED).rect(x - 1, y + 2, 3, 14, OLD)
     for y in range(1240, 1340, 8):
         b.rect(161, y, 9 if y % 3 else 5, 1, LIP)
     for x in (219, 274):
@@ -518,6 +531,11 @@ def build(m):
     for x, y, w, h in [(1196, 682, 12, 79), (1034, 838, 14, 101), (1094, 838, 14, 101), (462, 797, 20, 166)]:
         m.P.rect(x + 3, y, w - 6, h, CAST)
     service_detail(m)
+    # The copied stair gate had a second orange panel behind its plug.
+    # Use a split jamb so the working cut remains readable after a blast.
+    m.D.rect(134, 356, 12, 26, INK)
+    for y in (356, 378):
+        m.D.rect(140, y, 6, 4, HAZ).rect(140, y, 6, 1, YEL)
     return m
 
 

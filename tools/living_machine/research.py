@@ -289,8 +289,8 @@ def clean_deck(m):
     lab(m, 0, 224, 201, 76, tubes=(12, 75, 145))
     fill(m, 78, 300, ('spin', 32), ('bench', 42), ('scopes', 38))
     works(m, 201, 190, 135, 110, wall=INK, tubes=(211, 292))
-    for x in (238, 294):
-        d.rect(x, 242, 2, 17, 'brass-panel').rect(x-3, 245, 8, 2, YEL)
+    # No second copper line behind the real copper when the tank drains.
+    b.rect(229, 199, 74, 24, INK)
     panels(b, 359, 70, 149, 224, CHAMBER, INK, 27, 60)
     panels(b, 518, 70, 196, 224, 'industrial-brick@brick-soot', INK, 36)
     # The space under the condenser is a valve room.
@@ -330,10 +330,13 @@ def hot_shop(m):
     panels(b, 447, 1130, 163, 210, 'industrial-brick@brick-grime', 'steel-plate@steel-matte', 34)
     b.rect(444, 1329, 164, 3, 'painted-steel@paint-oxide')
     for x in (481, 563):
-        tube(b, [(x, 1200), (x, 1320)], 8, COPPER, collar=35)
-    for x, y, tone in ((455, 1208, AMBER), (544, 1132, WHITE), (647, 1127, WHITE),
-                       (690, 1127, WHITE), (658, 1342, AMBER), (338, 1294, AMBER)):
+        tube(b, [(x, 1200), (x, 1320)], 8, DARK, collar=35)
+        for y in (1197, 1316):
+            bezel(b, x-8, y, 16, 10, 3, 2, VESSEL, INK)
+    for x, y, tone in ((455, 1208, AMBER), (658, 1342, AMBER), (338, 1294, AMBER)):
         tubelight(d, x, y, 24, tone)
+    tubelight(d, 544, 1132, 14, WHITE)
+    tubelight(d, 684, 1127, 18, WHITE)
     p.rect(406, 1030, 14, 125, CAST)
     p.rect(406, 1145, 82, 10, CAST).rect(406, 1145, 82, 2, LIP)
     p.line([(420, 1110), (456, 1147)], CAST, 7)
@@ -346,8 +349,8 @@ def hot_shop(m):
     rail_(d, 632, 1320, 88)
     for x in range(451, 605, 32):
         d.rect(x, 1342, 14, 3, HAZ)
-    # Orange release toe and removable inspection seal in the upper chamber
-    for x, y in ((165, 1126), (187, 1126), (607, 159), (607, 176)):
+    # The upper service seal. Split shoes dress the hot pot below.
+    for x, y in ((607, 159), (607, 176)):
         pilot(d, x, y)
     # The full-depth test wall stays dark enough to read the falling cullet.
     b.rect(641, 1124, 60, 192, SOOT)
@@ -372,7 +375,7 @@ def fittings(m):
     p.rect(646, 1121, 13, 4, 'signal-lamp@lamp-frost')
     b.rect(643, 1134, 76, 45, 'steel-plate@steel-grease')
     for x in (663, 683, 703):
-        cylinder(b, x-5, 1179, 11, 39, BRASS, top=4, bands=(.35, .79))
+        cylinder(b, x-5, 1179, 11, 39, DARK, top=4, bands=(.35, .79))
     for y in (1126, 1144, 1162, 1180):
         d.rect(643, y, 5, 1, SHEET)
     # The new salt charge sits directly above its copper bed.
@@ -382,9 +385,9 @@ def fittings(m):
     for x in (304, 327, 350, 373, 396):
         b.rect(x, 1268, 2, 8, 'copper').rect(x-2, 1267, 6, 2, 'bronze')
     d.rect(634, 1189, 9, 2, YEL)
-    for x in (241, 289):
-        d.rect(x, 245, 3, 14, HAZ)
-    d.rect(243, 240, 46, 2, 'brass-panel@brass-rivet')
+    # Rack end plates, set back from the removable plug and its clamps.
+    for x in (236, 292):
+        d.rect(x, 240, 4, 11, WELD).rect(x, 240, 1, 11, LIP)
 
 
 def build(m):
