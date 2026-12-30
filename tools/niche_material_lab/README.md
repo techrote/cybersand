@@ -9,7 +9,9 @@ One useful, behaviour-distinct new material at a time. No shader/finish pass; no
 | [003 Ember Drip](ember_drip/SPEC.md) | Finite falling ember grains that relay heat downward to dry solid fuel, unlike rising Fire | Actual isolated native World witness; no automatic emitters or active palette item |
 | [004 Hydrolatch](hydrolatch/SPEC.md) | Fixed water-dose swelling tongue for a repeatable local flow gate | Source-grounded draft plus executed standalone transition oracle; no native POC |
 
-**Next proposed niche (not yet started):** sacrificial wick-break foil for delayed humid-circuit isolation; compare Fuse, damp and DrainCord before drafting.
+| [005 Wickbreak Foil](wickbreak_foil/SPEC.md) | Delayed wet/steam exposure isolation with short-contact recovery and a permanent physical break | Source-grounded draft and standalone transition oracle; no native POC |
+
+**Next proposed niche (not yet started):** one-shot electronically stimulated powder clumping or draining granular cushioning; first compare stock smart powders and mechanical rows.
 
 ## Journal
 
@@ -20,3 +22,5 @@ One useful, behaviour-distinct new material at a time. No shader/finish pass; no
 - 2026-12-30, 06:23 UTC wake: Ember Drip closes a downward heat-carrier gap; explicit bounded native scratch kernel reuses stock solid-fuel ignition instead of broadening Fire. Isolated wet controls produce Ash immediately without consuming Water or Brine, blocked cell ages to Ash at t96, 36 pockets compare four-worker against one-worker exact tuples at t1/10/30/120; dry contacts ignite at t11, rising Fire and wet controls remain unlit, zero Drips at t120. No automatic emission, no shader, and provisional ID329 deliberately overlaps previous independent patches.
 
 - 2026-12-30, 07:23 UTC wake: existing SwellClay already wet-expands into random vacancies, so Hydrolatch focuses on fixed repeatable geometry and finite actual-water dose custody. Source review finds existing reservoir APIs explicitly refuse in-tick use. Standalone oracle passed 3,000 synthetic cycles, six negative controls, and three release controls. Native atomic transfer, water ledger/solver parity, and destruction/save compatibility remain open; this is a specification and model only, not a new runtime material. No active IDs, native patches or shader changes.
+
+- 2026-12-30, 08:23 UTC wake: Wickbreak Foil addresses the immediate powered CableCore wet-disintegration rule and differs from SparkFuse's one-shot signal, BareMesh's Brine-only Rust conversion and DrenchPad/DrainCord drying. Proposed contact-only exposure meter uses the existing four-tick thermal lane (12 Steam, 6 Water or 4 Brine samples to permanent one-cell Rust conversion), natural/vented dry recovery, explicit left contact power and no self-generated signal or water mass transfer. Standalone oracle passed 38 scenario cases and 23,040 transition combinations, including a nine-cell snapshot strip and permanent mid-strip discontinuity; actual engine scheduler, receiver, shard ownership and save/load remain unproved. No native patch, active ID, shader or runtime change.
