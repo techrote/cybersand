@@ -393,7 +393,7 @@ report that gap. An experimental build receipt does not waive it or authorize
 rewriting historical provenance.
 
 Documentation checks use `tools/ci/check_docs.py`,
-`tools/ci/check_m11_consistency.py`, `tools/ci/check_repository.py` and
+`tools/ci/check_repository.py` and
 `tools/docs/retrieval_eval.py`. The separate
 [PUBPRES playability retrieval questions](../reference/retrieval-questions-pubpres-playability.json)
 are additive; the frozen general questions and historical corpora remain intact.
