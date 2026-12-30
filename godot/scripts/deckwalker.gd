@@ -26,6 +26,7 @@ var _last_id := 0
 var _notice := ""
 var _notice_until := 0
 var _peer := 0
+var _rides := PackedInt64Array()
 var _refresh_at := 0
 var health := 0
 var failed := ""
@@ -73,6 +74,9 @@ func installed() -> void:
 	session.deckwalker = not _config.is_empty()
 	session.gameplay = {}
 	if not session.deckwalker: return
+	_rides.clear()
+	for actor: Dictionary in wb.applied.actors:
+		if actor.model in Cable.NAMES or actor.model == "swinger": _rides.append(actor.id)
 	_session = session.get_instance_id()
 	_epoch = session.epoch
 	var slot: int = session.slot_for_instance(_config.actor)
@@ -93,17 +97,16 @@ func _current() -> bool:
 func _near(id: int, pos: Vector2) -> int:
 	var best := REACH * REACH
 	var found := 0
-	for actor: Dictionary in wb.applied.actors:
-		if actor.id == id: continue
-		if id == int(_config.actor):
-			if actor.model not in Cable.NAMES and actor.model != "swinger": continue
-		elif actor.id != _config.actor: continue
-		var point: Variant = wb.goal.accepted_root(actor.id)
+	if id != int(_config.actor):
+		var runner: Variant = wb.goal.accepted_root(_config.actor)
+		return _config.actor if runner is Vector2 and pos.distance_squared_to(runner) <= best else 0
+	for ride: int in _rides:
+		var point: Variant = wb.goal.accepted_root(ride)
 		if not point is Vector2: continue
 		var distance := pos.distance_squared_to(point)
-		if distance < best:
+		if distance <= best:
 			best = distance
-			found = actor.id
+			found = ride
 	return found
 
 
@@ -115,10 +118,15 @@ func transfer() -> bool:
 	var peer := _near(id,pos) if pos is Vector2 else 0
 	if peer == 0: return wb.refuse("Move within 31 cells of a cable rig or the runner.")
 	if not wb.pilot_instance(peer): return false
+	return true
+
+
+func changed_pilot() -> void:
+	if not _current(): return
 	_peer = 0
 	_last_id = 0
 	_refresh_at = 0
-	return true
+	wb.host.physical_actor_session.gameplay = {}
 
 
 func _tell(text: String) -> void:
@@ -182,7 +190,9 @@ func publish() -> void:
 	session.gameplay = {"runner":_config.actor,"pilot":_last_id,"step":_step,
 		"health":health,"max_health":_config.health,"failure":failed,
 		"checkpoint":checkpoint,"stage":wb.route.progress,"total":wb.route._rows.size(),
-		"nearby_pilot":_peer,"handling":_config.handling.profile}
+		"nearby_pilot":_peer,"handling":_config.handling.profile,
+		"objective":wb.route._rows[wb.route.progress].action if wb.route.progress < wb.route._rows.size() else "",
+		"remaining_steps":maxi(0,_config.seconds*60 - (_step - _origin)) if _config.seconds > 0 else -1}
 
 
 func recover(label: String) -> void:
@@ -255,7 +265,7 @@ func refresh() -> void:
 	_pass.visible = _peer != 0 and not wb.host.paused
 	_swap.visible = runner
 	_swap.text = _config.handling.profile.capitalize()+"  A/B"
-	_restart.visible = wb.host.paused or not failed.is_empty()
+	_restart.visible = wb.host.paused and not wb.breakable.awake
 	var view: Dictionary = wb.actor_observation(pilot) if runner else {}
 	var state := "Paused · P" if wb.host.paused else str(view.get("player_movement",{}).get("mode","Pilot")).capitalize()
 	if _config.health > 0: state += "   ♥ %d/%d" % [health,_config.health]
@@ -267,5 +277,8 @@ func refresh() -> void:
 	_tool.text = Kit.summary(view.get("equipment",{})) if runner else "Return within 31 cells of the runner to transfer"
 	if runner and not view.get("equipment",{}).get("interaction",{}).is_empty():
 		_tool.text += " [%s]" % Handling.caption(_config.handling,"interact")
+	elif runner and wb.host.paused and not _config.kit.items.is_empty():
+		_tool.text += "    %s use" % Handling.caption(_config.handling,"trigger")
+		if _config.kit.items.size()>1: _tool.text += "   %s cycle" % Handling.caption(_config.handling,"cycle")
 	_tool.tooltip_text = _tool.text + "\n" + Kit.inspect(view.get("equipment",{}),_config.handling) if runner else _tool.text
 	_status.modulate = Color("ff9b82") if not failed.is_empty() else Color("8ae5d7")

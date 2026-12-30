@@ -33,7 +33,9 @@ func install(assemblies: Array, replace: bool = false) -> void:
 		clear()
 		_turn = 0
 	var next := {}
+	var has_contact := false
 	for row: Dictionary in assemblies:
+		has_contact = has_contact or row.has("traversal")
 		var prior: Dictionary = _fronts.get(row.id,{})
 		if not prior.is_empty() and (prior.phase != "attached" or prior.source == row):
 			next[row.id] = prior
@@ -56,9 +58,13 @@ func install(assemblies: Array, replace: bool = false) -> void:
 	# geometry to the displayed canvas would leave it in the host's space.
 	var session: Node = host.physical_actor_session
 	traversal.sync(session,_fronts if is_instance_valid(session) else {})
-	if not traversal.surfaces.is_empty():
-		for rig: Variant in session._rigs:
-			rig.enable_traversal(traversal)
+	if is_instance_valid(session):
+		var runner := int(_bench.applied.get("deckwalker",{}).get("actor",0))
+		var selected: int = session.slot_for_instance(runner) if runner > 0 else -1
+		for slot: int in session._rigs.size():
+			var rig: Variant = session._rigs[slot]
+			if has_contact or selected == slot: rig.enable_traversal(traversal)
+			else: rig.disable_traversal(traversal)
 	_redraw_fronts()
 
 

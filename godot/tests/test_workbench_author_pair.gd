@@ -108,8 +108,14 @@ func reopen() -> bool:
 	evidence.append(saved)
 	ui._name.text = LABEL
 	if not check(ui.load_setup(),"reopen pair") or not await until(paused_publication,"loaded start"): return false
+	# paint_version belongs to the file. Compare the entire transport and
+	# the complete decoded recipe at their respective boundaries.
+	var disk: Variant = JSON.parse_string(FileAccess.get_file_as_string(saved_path))
+	if not check(disk is Dictionary and disk.get("paint_version")==Setup.PAINT_VERSION
+		and JSON.parse_string(JSON.stringify(Setup.for_save(ui.applied),"",true,true))==disk,
+		"exact versioned setup on disk"): return false
 	if not check(ui.selected_id()==2 and ui.pilot_id()==2 and native_tick()==0 and physical_tick()==0
-		and JSON.parse_string(JSON.stringify(ui.applied,"",true,true))==JSON.parse_string(FileAccess.get_file_as_string(saved_path)),
+		and not ui.applied.has("paint_version") and Setup.read_named(LABEL).get("setup",{})==ui.applied,
 		"saved inspection chooses the initial pilot and the entire recipe reopens"): return false
 	for id: int in [2,5]:
 		var control: Dictionary = host.physical_actor_session.workbench_control(id)

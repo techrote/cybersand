@@ -1,6 +1,7 @@
 """Stage a private Windows evaluator from committed files and pinned LFS objects."""
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -43,7 +44,13 @@ def stage(out, engine):
         )
         (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
     guide = git("show", revision + ":docs/operations/deckwalker.md").decode("utf8")
-    (out / "START HERE.md").write_text(guide.replace("](../../godot/", "](Play/godot/"), "utf8")
+    # Keep the evaluator short and self-contained. Resolve companion
+    # references against the same Git revision packaged here.
+    text = guide.split("## Playing the Annex", 1)[1].split("## Windows evidence", 1)[0]
+    source = f"https://github.com/techrote/cybersand/blob/{revision}/docs/"
+    text = text.replace("](../systems/", "](" + source + "systems/")
+    text = re.sub(r"\]\(([a-z-]+\.md)\)", r"](" + source + r"operations/\1)", text)
+    (out / "START HERE.md").write_text("# Deckwalker · Playing the Annex" + text, "utf8")
     info["files"] = {p.relative_to(out).as_posix(): sha(p) for p in sorted(out.rglob("*")) if p.is_file()}
     (out / "binding.json").write_text(json.dumps(info, indent=2) + "\n", "utf8")
     archive = Path(shutil.make_archive(str(out), "zip", out.parent, out.name))

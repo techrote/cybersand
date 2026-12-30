@@ -2355,11 +2355,13 @@ func _stage_mechanical_interval(tick: int, sample: Dictionary, response: Diction
 	# the ordinary device and payload owners once, before snapshot composition.
 	# A failed interval holds the entire lease, never replay this packet.
 	if _leased_equipment and not _mechanical_lease_pause:
-		var frame: Dictionary = sample.get("equipment_frame",{})
-		if frame.get("epoch",-1) != _mechanical_actor_identity.epoch or not PhysicalUsables.frame_error(frame).is_empty():
-			return "mechanical_equipment_frame %s %s/%s" % [PhysicalUsables.frame_error(frame),frame.get("epoch",-1),_mechanical_actor_identity.epoch]
-		if _workbench_equipment.configured: _workbench_equipment.before_tick(_world)
-		_physical_usables.advance(FIXED_TIMESTEP,_world,frame,sample.equipment_requests,_workbench_extent,_workbench_equipment)
+		var frame: Variant = sample.get("equipment_frame")
+		if not frame is Dictionary or frame.get("epoch",-1) != _mechanical_actor_identity.epoch:
+			return "mechanical_equipment_frame"
+		if not sample.get("equipment_requests") is Array: return "mechanical_equipment_requests"
+		var equipment_error := _physical_usables.advance(FIXED_TIMESTEP, _world, frame,
+			sample.equipment_requests, _workbench_extent, _workbench_equipment, true)
+		if not equipment_error.is_empty(): return "mechanical_equipment_" + equipment_error
 		if _world.has_failed(): return "mechanical_equipment_world"
 	if not sample.get("pixelflyers",[]).is_empty():
 		var transfer: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,sample,
@@ -2387,6 +2389,8 @@ func workbench_mechanical_release(lease_id: int) -> Dictionary:
 		_mutex.unlock()
 		return {"accepted":false,"reason":"stale_mechanical_lease"}
 	_mechanical_lease_active = false
+	_leased_equipment = false
+	_workbench_equipment_commands.clear()
 	_running = false
 	_published_physics_snapshot = null
 	_mutex.unlock()
@@ -2991,7 +2995,9 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 	_mutex.lock()
 	# An extracted replacement is still in flight after _lab_request is cleared.
 	# Do not admit an old-World command that its commit would silently discard.
-	var ok := (not _mechanical_lease_active or _leased_equipment) and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+	var owner := (_mechanical_lease_active and _leased_equipment and _mechanical_publication_fault.is_empty()) \
+		or (not _mechanical_lease_active and not _mechanical_replacement_required)
+	var ok := owner and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
 		and _prepared_physical_publication.is_empty() \
 		and _lab_request.is_empty() and _workbench_equipment_commands.size() < 16 \
 		and str(request.get("command","")) in ["configure","valve","drain","nozzle","tune","stop","observe"]
@@ -3407,21 +3413,8 @@ func _set_physical_usable_state_locked(frame: Dictionary, requests: Array = [], 
 				reason = "lab_pending"
 			elif _published_snapshot != null and _published_snapshot.simulation_failed:
 				reason = "simulation_failed"
-			elif requests.size() > PhysicalUsables.MAX_REQUESTS:
-				reason = "batch_capacity"
 			else:
-				var owners: Dictionary = {}
-				for request: Variant in requests:
-					if not request is Dictionary:
-						reason = "request_type"
-						break
-					reason = PhysicalUsables.request_error(request, frame)
-					if not reason.is_empty():
-						break
-					if owners.has(request.actor_id) or _physical_usable_inflight.has(request.actor_id):
-						reason = "actor_inflight"
-						break
-					owners[request.actor_id] = true
+				reason = PhysicalUsables.batch_error(requests, frame, _physical_usable_inflight)
 	if not reason.is_empty():
 		result.status = "refused"
 		result.reason = reason

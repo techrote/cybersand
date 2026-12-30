@@ -185,10 +185,42 @@ func _interactions() -> void:
 	_check(result.actors[0].storage.stock == 15 and result.actors[0].charge < 83, "head selection preserves finite storage and charge")
 
 
+func _joined_admission() -> void:
+	_reset(1)
+	var devices := Liquids.new()
+	var extent := Vector2i(1024,1024)
+	var config := Liquids.empty_config()
+	config.valves = [[85,99,1,3]]
+	devices.command(world, {"command":"configure","serial":1,"config":config}, extent)
+	frame.actors[0].rack = true
+	var request := _request("interact")
+	var oversized := []
+	oversized.resize(Runtime.MAX_REQUESTS + 1)
+	var stale := request.duplicate()
+	stale.generation -= 1
+	for sample: Array in [[oversized,"batch_capacity"],[[request,request],"actor_inflight"],
+			[[request,null],"request_type"], [[request,stale],"generation"]]:
+		var error: String = runtime.advance(DT,world,frame,sample[0],extent,devices,true)
+		_check(error == sample[1] and world.material_at(85,100) == 0 and not devices.receipt().valves[0].open,
+			"joined batch refused before any operation or gate step: " + str(sample[1]))
+	frame.tick = 2
+	var error: String = runtime.advance(DT,world,frame,[request],extent,devices,true)
+	_check(error.is_empty() and world.material_at(85,100) == Liquids.GATE and devices.receipt().valves[0].open,
+		"joined owner steps once and accepts the command")
+	frame.tick = 1
+	error = runtime.advance(DT,world,frame,[],extent,devices,true)
+	_check(error == "frame_tick" and world.material_at(85,100) == Liquids.GATE,
+		"stale joined frame reports transition failure before stepping the gate")
+	frame.tick = 3
+	error = runtime.advance(DT,world,frame,[],extent,devices,true)
+	_check(error.is_empty() and world.material_at(85,100) == 0, "next accepted turn opens the gate")
+
+
 func _run() -> void:
 	world = ClassDB.instantiate(&"CyberNativeCellWorld")
 	_catalogue_and_panel()
 	_identity()
 	_interactions()
+	_joined_admission()
 	print("DECKWALKER KIT checks=", checks, " failures=", failures)
 	quit(1 if failures else 0)

@@ -28,19 +28,42 @@ func exercise() -> bool:
 	doc.foreground = [{"id":"upper","box":[243,240,114,4],"material":7,"physical":true,
 		"joins":["left","right"],"traversal":"drop"}]
 	config.structures = doc
+	var legacy := config.duplicate(true)
+	legacy.erase("deckwalker")
+	legacy.structures.foreground[0].erase("traversal")
+	if not check(ui.apply(legacy),"old pass-through start"): return false
+	if not await until(paused_publication,"old session installed"): return false
+	var old: Node = host.physical_actor_session
+	var field: RefCounted = ui.foreground.traversal
+	if not check(field.surfaces.is_empty() and not old.deckwalker and old._rigs[0]._traversal == null,
+			"legacy maps have no new filters or motor"): return false
+	var masks := [old._rigs[0]._parts[0].collision_mask,old._rigs[1]._parts[0].collision_mask]
+	ui.foreground.install(doc.foreground)
+	var prior: StaticBody2D = field.surfaces.upper.body
+	ui.foreground.install(doc.foreground)
+	check(field.surfaces.upper.body == prior and field.near(280).size() == 1,"unchanged install keeps one lip")
+	ui.foreground.install(legacy.structures.foreground)
+	check(prior.collision_layer == 0 and field.near(280).is_empty(),"undo retires immediately")
+	for slot: int in 2:
+		check(old._rigs[slot]._traversal == null and old._rigs[slot]._parts[0].collision_mask == masks[slot],
+			"undo restores original filters and motor")
+	ui.foreground.install(doc.foreground)
+	var replaced: int = field.surfaces.upper.body.get_instance_id()
 	if not check(ui.apply(config),"author · "+str(ui.message)): return false
 	if not await until(paused_publication,"installed"): return false
 	ui.breakable.want(true)
 	if not await until(func() -> bool: return ui.breakable.awake,"activated"): return false
 	var ctl: Node = host.workbench_mechanics
-	var field: RefCounted = ui.foreground.traversal
 	var id: int = field.surfaces.upper.body.get_instance_id()
+	check(id != replaced and field.surfaces.upper.body.get_parent() == host.physical_actor_session
+		and field.near(280).size() == 1,"replacement session owns one fresh lip")
 	if not check(ctl.structures.cut_join("left"),"first anchor cuts"): return false
 	check(field.surfaces.upper.body.get_instance_id() == id,"remaining anchor retains exact support")
 	if not check(ctl.structures.cut_join("right"),"last anchor cuts"): return false
 	var state: Dictionary = ui.foreground.state("upper")
 	if not check(not field.surfaces.has("upper") and state.phase == "physical","released deck enters Play once · "+str(state)): return false
-	check(not ctl.structures.release("upper"),"released identity cannot spawn twice")
+	ui.foreground.install(doc.foreground)
+	check(not field.surfaces.has("upper") and not ctl.structures.release("upper"),"reinstall cannot resurrect released contact or duplicate a body")
 	ctl.turn_finished.connect(_sample)
 	if not check(ui.toggle_pause(),"start"): return false
 	if not await until(func() -> bool: return physical_tick() > 96 or not ctl.active(),"drop"): return false

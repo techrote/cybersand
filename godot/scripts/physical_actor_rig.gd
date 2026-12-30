@@ -784,6 +784,12 @@ func enable_traversal(field: RefCounted = null) -> void:
 	if field != null: _traversal.bind(self,field)
 
 
+func disable_traversal(field: RefCounted) -> void:
+	if _traversal == null or _traversal.field != field: return
+	_traversal.unbind(self)
+	_traversal = null
+
+
 func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if not configured or not fault.is_empty():
 		return

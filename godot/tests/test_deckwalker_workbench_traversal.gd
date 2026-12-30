@@ -9,7 +9,7 @@ func wait_turns(count: int, label: String) -> bool:
 		return physical_tick() >= first+count or (ctl != null and not ctl.active()) or host.paused,label): return false
 	var actor: Dictionary = ui.actor_observation(1)
 	var row := {"phase":label,"turns":physical_tick()-first,"elapsed_us":Time.get_ticks_usec()-began,
-		"position":actor.get("position"),"traversal":actor.get("traversal"),"action":actor.get("action")}
+		"position":actor.get("position"),"traversal":actor.get("traversal"),"move":actor.get("action",{}).get("move")}
 	print("ANNEX ",row)
 	evidence.append(row)
 	return check((ctl == null or ctl.active()) and not host.paused,label+" · "+str(ui.message))

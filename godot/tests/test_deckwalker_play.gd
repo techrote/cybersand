@@ -66,7 +66,9 @@ func exercise() -> void:
 	var original: Dictionary = Maps.read("greenglass")
 	check(original.actors.is_empty() and original.route.is_empty() and original.cells != cells,"district unchanged")
 	check(root.get_visible_rect().encloses(strip.get_global_rect()),"strip fits")
+	await capture("deckwalker-start")
 	var old_id: int = session.get_instance_id()
+	check(not bench.apply_actor_equipment(1,Setup.Deckwalker.Kit.first_index(start.deckwalker.kit)),"no live reload via old selector")
 	strip._swap.pressed.emit()
 	check(bench.applied.deckwalker.handling.profile=="physical","button selects Physical")
 	tap(KEY_BACKSLASH)
@@ -129,6 +131,9 @@ func exercise() -> void:
 	check(saved!=0 and bench.breakable.blast(pin) and world.stored_material_at(pin.x,pin.y)!=saved,"hanger cut")
 	# Author a one-second failure before rebuilding. No editing of live clocks.
 	if not check(strip.open(),"author start"): return
+	if not OS.get_environment("CYBERSAND_CUMULATIVE_CAPTURE").is_empty():
+		for frame in 3: await process_frame
+		await capture("deckwalker-author",strip.panel)
 	strip.panel._fields.seconds.value = 1
 	if not check(strip.panel.apply_start(),"apply limit · "+bench.message): return
 	if not await replacement(old): return
@@ -140,6 +145,8 @@ func exercise() -> void:
 	old = host.get_instance_id()
 	if not check(bench.deckwalker.retry(),"retry"): return
 	if not await replacement(old): return
+	await capture("deckwalker-retry")
+	check(bench._camera.selected==1 and host.current_view_size==Vector2i(320,180),"retry retains the follow camera")
 	check(bench.deckwalker.failed.is_empty() and bench.deckwalker.health==3 and bench.route.progress==0 \
 		and bench.pilot_id()==1 and bench._material_baseline.cells==cells and bench.strata.document()==layer,"retry restores the whole start")
 

@@ -296,6 +296,7 @@ WORKBENCH_LAUNCH = {
     "test_deckwalker_equipment_play": ("--map=deckwalker", *_DECKWALKER),
     "test_deckwalker_input": _DECKWALKER,
     "test_deckwalker_play": ("--map=deckwalker", *_DECKWALKER),
+    "test_deckwalker_rope": ("--map=deckwalker", *_DECKWALKER),
     "test_deckwalker_rules": _DECKWALKER,
     "test_deckwalker_workbench_traversal": _DECKWALKER,
     # Cableworks fixtures use the ordinary Main launch, not a substitute

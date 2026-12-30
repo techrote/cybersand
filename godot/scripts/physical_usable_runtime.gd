@@ -45,7 +45,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		source_diagnostic.clear()
 
 	func advance_physical(delta: float, world: Object, next_frame: Dictionary, requests: Array,
-			extent: Vector2i = Vector2i(1024,1024), liquid_devices = null) -> void:
+			extent: Vector2i = Vector2i(1024,1024), liquid_devices = null, joined: bool = false) -> void:
 		if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
 			last_error = "world_extent"
 			return
@@ -53,6 +53,14 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if not error.is_empty():
 			last_error = error
 			return
+		if joined:
+			# The ordinary worker preflights the entire batch at mailbox admission.
+			# A joined Structures turn has no such enqueue, so do it here before
+			# advancing any charge, fuses, processors or liquid machinery.
+			error = CyberPhysicalUsableRuntime.batch_error(requests, next_frame)
+			if not error.is_empty():
+				last_error = error
+				return
 		if int(next_frame.epoch) < epoch:
 			last_error = "epoch"
 			return
@@ -86,6 +94,11 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			or (world.has_method(&"has_failed") and bool(world.has_failed())):
 			last_error = "world_unavailable"
 			return
+		if joined and liquid_devices != null and liquid_devices.configured:
+			liquid_devices.before_tick(world)
+			if world.has_failed():
+				last_error = "liquid_equipment_world"
+				return
 		run_id = str(next_frame.run_id)
 		frame = next_frame.duplicate(true)
 		last_error = ""
@@ -567,10 +580,11 @@ func step(delta: float, world: Object, frame: Dictionary, requests: Array = [],
 
 
 func advance(delta: float, world: Object, frame: Dictionary, requests: Array = [],
-		extent: Vector2i = Vector2i(1024,1024), liquid_devices = null) -> void:
+		extent: Vector2i = Vector2i(1024,1024), liquid_devices = null, joined: bool = false) -> String:
 	# The worker publishes its detached snapshot at the completed-image boundary.
 	# Advancing there must not construct a second snapshot whose return is unused.
-	_engine.advance_physical(delta, world, frame, requests, extent, liquid_devices)
+	_engine.advance_physical(delta, world, frame, requests, extent, liquid_devices, joined)
+	return _engine.last_error
 
 
 func snapshot() -> Dictionary:
@@ -680,6 +694,20 @@ static func frame_error(frame: Dictionary) -> String:
 			or not is_equal_approx(float(device.rotation), float(owner.rotation)) \
 			or Vector2(device.half_extents).x <= 0.0 or Vector2(device.half_extents).y <= 0.0:
 			return "device_pose"
+	return ""
+
+
+# The frame has already passed frame_error. No request may displace an
+# outstanding use, even when it has been extracted from the worker mailbox.
+static func batch_error(requests: Array, frame: Dictionary, inflight: Dictionary = {}) -> String:
+	if requests.size() > MAX_REQUESTS: return "batch_capacity"
+	var owners := {}
+	for request: Variant in requests:
+		if not request is Dictionary: return "request_type"
+		var reason := request_error(request, frame)
+		if not reason.is_empty(): return reason
+		if owners.has(request.actor_id) or inflight.has(request.actor_id): return "actor_inflight"
+		owners[request.actor_id] = true
 	return ""
 
 

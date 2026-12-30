@@ -29,6 +29,18 @@ func bind(rig, index: RefCounted) -> void:
 			rig._parts[i].collision_mask |= Field.LAYER
 
 
+func unbind(rig) -> void:
+	# Undoing the final Contact edit in a legacy map must also remove the
+	# extra filters and motor. A released piece keeps its role until removed
+	# from the document, so it can still supply moving support in Play.
+	for part: RigidBody2D in rig._parts:
+		if (part.collision_mask & Field.LAYER) == 0: continue
+		for body: Variant in _ignored.values():
+			if is_instance_valid(body): part.remove_collision_exception_with(body)
+		part.collision_mask &= ~Field.LAYER
+	_ignored.clear()
+
+
 func cancel() -> void:
 	_grip = ""
 	_mantle = 0
@@ -123,11 +135,12 @@ func prepare_contact(rig) -> void:
 	for id: String in _ignored.keys():
 		var body: Variant = _ignored[id]
 		var entry: Dictionary = field.surfaces.get(id,{})
-		if is_instance_valid(body) and entry.get("body") == body:
-			var area: Rect2 = entry.box
-			if p.x >= area.position.x-12.0 and p.x <= area.end.x+12.0 \
-					and p.y < area.position.y+12.0 and _feet > area.position.y:
-				continue
+		if is_instance_valid(body):
+			if entry.get("body") == body:
+				var area: Rect2 = entry.box
+				if p.x >= area.position.x-12.0 and p.x <= area.end.x+12.0 \
+						and p.y < area.position.y+12.0 and _feet > area.position.y:
+					continue
 			for part: RigidBody2D in rig._parts:
 				if part.collision_mask & Field.LAYER: part.remove_collision_exception_with(body)
 		if _drop == id: _drop = ""

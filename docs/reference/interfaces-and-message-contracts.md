@@ -1523,8 +1523,13 @@ accepted valve command records the operation independently of later
 gate-cell displacement. The physical processor's `cycles` count advances
 only on successful output. Structures collects the final equipment frame
 after the shared Rapier step and consumes it once on a successful turn.
-An entire incoming batch is admitted or refused, within the physical actor capacity and one
-in-flight request per actor. Refusal leaves other pending requests intact.
+The ordinary worker and joined Structures owner both validate the entire
+incoming batch against physical actor capacity and one in-flight request
+per actor. Refusal leaves other pending requests intact. On Structures,
+malformed batches and stale frame transitions hold publication before
+equipment advances. The liquid control mailbox still admits at most 16
+commands, including paused observations. Releasing the lease clears this
+mailbox and refuses new commands until World replacement.
 Copied admission fields include status (`no_requests`, `queued`, `refused`),
 reason, requested/queued/refused counts, capacity and pending count.
 

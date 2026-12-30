@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: deckwalker-${{ github.ref }}
-  cancel-in-progress: true
+  group: deckwalker-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   workbench:

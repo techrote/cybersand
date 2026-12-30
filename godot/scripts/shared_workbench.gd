@@ -1247,6 +1247,7 @@ func release_pilot() -> void:
 	_cancel()
 	_pilot_instance_id = 0
 	pilot_slot = -1
+	if applied.has("deckwalker"): deckwalker.changed_pilot()
 	_sync_roster()
 	message = "Human input released; autonomous controllers continue."
 
@@ -1277,6 +1278,7 @@ func pilot_instance(id: int) -> bool:
 	_cancel()
 	_pilot_instance_id = id
 	pilot_slot = host.physical_actor_session.slot_for_instance(id)
+	if applied.has("deckwalker"): deckwalker.changed_pilot()
 	select_instance(id)
 	_sync_roster()
 	message = "Piloting %s. Other actors keep their own controllers." % pilot_description()
@@ -1347,6 +1349,8 @@ func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> b
 
 func apply_actor_equipment(id: int, usable_index: int) -> bool:
 	if not _editable(): return false
+	if applied.has("deckwalker") and id == applied.deckwalker.actor:
+		return refuse("Choose the starting rack in Deckwalker (Ctrl+Shift+D). Use Cycle to swap live heads.")
 	var next := applied.duplicate(true)
 	var a := actor(next,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")

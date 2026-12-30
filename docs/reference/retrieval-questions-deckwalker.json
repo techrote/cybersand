@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-30",
+  "purpose": "Deckwalker operating and authoring checks for Shared Workbench.",
+  "questions": [
+    {
+      "id": "DW-001",
+      "query": "How do I compare Arcade and Physical handling on the same Deckwalker Afterimage?",
+      "canonical": [
+        "operations/deckwalker.md"
+      ],
+      "facts": [
+        "Press Backslash or use A/B. Original retains the previous tuning.",
+        "Choose Handling in Deckwalker and Save start to keep the banks."
+      ],
+      "sources": [
+        "../godot/scripts/deckwalker.gd",
+        "../godot/scripts/deckwalker_handling.gd"
+      ]
+    },
+    {
+      "id": "DW-002",
+      "query": "How do I author a Deckwalker one-way deck with drop-through and physical fallout?",
+      "canonical": [
+        "operations/deckwalker.md"
+      ],
+      "facts": [
+        "Use Deck over empty Play. Choose Contact independently from Physical fallout.",
+        "Down and jump drop through enabled decks. Join to a hardpoint for a releasable assembly."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_structures_lab.gd",
+        "../godot/scripts/deckwalker_traversal.gd"
+      ]
+    },
+    {
+      "id": "DW-003",
+      "query": "Does a Deckwalker checkpoint restore a destroyed district or rewind the World?",
+      "canonical": [
+        "operations/deckwalker.md"
+      ],
+      "facts": [
+        "A checkpoint refills health and records a split.",
+        "Again restores the authored start. Transient damage, stock and motion are discarded."
+      ],
+      "sources": [
+        "../godot/scripts/deckwalker.gd",
+        "../godot/scripts/workbench_route.gd"
+      ]
+    },
+    {
+      "id": "DW-004",
+      "query": "What counts as Operate device or Process material in the Deckwalker Course?",
+      "canonical": [
+        "operations/deckwalker.md"
+      ],
+      "facts": [
+        "Operate needs a new accepted interaction in the region.",
+        "Process requires an increased cycle count on the same deployed processor in the region."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_route.gd",
+        "../godot/scripts/workbench_work_orders.gd"
+      ]
+    }
+  ]
+}

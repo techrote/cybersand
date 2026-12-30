@@ -53,6 +53,7 @@ func run() -> void:
 	await until(func() -> bool: return phase == "feed" or turn >= 260 or not controller.active(), "active turns",60000)
 	if phase == "feed":
 		bench.toggle_pause()
+		await _paused_commands()
 		var gear: Dictionary = session.workbench_input_view(0).equipment
 		var inlet := Vector2i((gear.position + Vector2(-ceilf(gear.half_extents.x+2.0),-1.0).rotated(gear.rotation)).round())
 		check(bench.breakable.tool == 2, "editor starts with paint priority")
@@ -77,6 +78,20 @@ func run() -> void:
 	check(final.instance_id == initial and final.body_id == first.body_id, "same physical mount after use and switch")
 	records.append({"turn":turn,"valve":valve,"drilled":drilled,"deposited":deposited,"phase":phase,"installed_at":installed_at,"processed":processed,"recovered":recovered})
 	finish()
+
+
+func _paused_commands() -> void:
+	var admitted := 0
+	var packet := {"command":"observe","regions":{"shutter":[1400,470,1,1]}}
+	var interval: int = controller.completed_intervals
+	for serial: int in range(1,18):
+		packet.observation = serial
+		if host.workbench_equipment(packet): admitted += 1
+	check(admitted == 16, "joined liquid mailbox refuses the seventeenth request")
+	await until(func() -> bool:
+		return host.tower_context.get("workbench_equipment",{}).get("observation_serial",0) == 16,
+		"paused pump publishes the last admitted observation",6000)
+	check(controller.completed_intervals == interval, "paused inspection did not advance simulation time")
 
 
 func _feed(inlet: Vector2i) -> bool:
