@@ -1526,6 +1526,47 @@ def registered_cases():
     return [case for case in subject.discover_cases() if case.name in names]
 
 
+class CableworksLaunchTests(unittest.TestCase):
+    def test_native_cableworks_encounters_keep_the_documented_launch_context(self):
+        expected = {
+            "braces": ("--map=cableworks", "--cable-desk"),
+            "chase": ("--map=hanging-city", "--signal-box"),
+            "foundry": ("--map=flooded-foundry",),
+            "free_rope": ("--map=cableworks",),
+            "haul": ("--map=cableworks", "--ride=cw_winchbug"),
+            "impacts": ("--map=cableworks", "--six"),
+            "input": ("--map=cableworks",),
+            "lab": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
+            "npc": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance"),
+            "pivot": ("--map=cableworks", "--ride=cw_trihex"),
+            "play": ("--map=cableworks",),
+            "redirect": ("--map=cableworks", "--ride=cw_sidejet"),
+            "save": ("--map=cableworks",),
+            "shunt": ("--map=cableworks", "--shunt", "--ride=cw_winchbug"),
+            "spill": ("--map=flooded-foundry",),
+            "tripod_play": ("--map=cableworks", "--ride=cw_trihex"),
+            "documents": (), "rope": (), "starts": (), "trihex": (),
+        }
+        prefix = "test_cableworks_"
+        for platform in ("linux", "win32"):
+            cases = {case.name.removeprefix(prefix): case
+                     for case in subject.applicable_cases(subject.discover_cases(platform=platform), platform)
+                     if case.name.startswith(prefix)}
+            self.assertTrue(set(expected).issubset(cases))
+            for name, required in expected.items():
+                with self.subTest(platform=platform, encounter=name):
+                    case = cases[name]
+                    command = subject.case_command("godot", case, platform)
+                    self.assertIn("res://tests/" + prefix + name + ".gd", command)
+                    self.assertEqual(command.count("--"), int(bool(required)))
+                    actual = command[command.index("--") + 1:] if required else []
+                    self.assertTrue(set(required).issubset(actual), command)
+                    self.assertEqual(sum(arg.startswith("--map=") for arg in actual), int(bool(required)))
+                    # Input sends real mouse warps (dummy headless cannot do that).
+                    self.assertEqual(case.requires_display, name == "input")
+                    self.assertEqual("--headless" in command, name != "input")
+
+
 class ArchitectureContextTests(unittest.TestCase):
     def test_wave_hybrid_canvas_uses_graphical_owner_route_on_both_platforms(self):
         case = next(case for case in subject.discover_cases() if case.name == "test_wave_hybrid_canvas")
