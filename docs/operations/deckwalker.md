@@ -63,3 +63,36 @@ The first controller uses left stick movement, right stick aim, A/B/X for jump, 
 The shared session publishes support normal, motion, relative speed, drop, climb and ledge state, equipment availability, nearby control, last refusal and objective progress. An issued action still needs a valid actor, epoch, generation and lease. A producer cannot author a split. Impact scoring inspects the last four accepted descent samples and bearing relative to the support, with a 42-step hit cooldown. The timer uses accepted 60 Hz play steps. Free play can omit both rules and Course.
 
 Read [actor composition](../systems/workbench-actor-composition.md), [all 32 usable identities](../systems/actor-usables.md), [breakable worlds](breakable-worlds.md) and [Cableworks](cableworks.md) for ownership, comparisons and retained controls.
+
+## Windows evidence · 30 December 2026
+
+The integration is recoverable on `codex/deckwalker` at `dfc2f5069b16501d4f44f824d4f9cf5f47d75efd`. The Windows x64 World binary has SHA-256 `4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`. Its recorded build source is `a488657f7234158f9eedd772cf46161a5ffb75ed`. Native production inputs are unchanged. Qualification used Rapier 0.35.2, Godot 4.7 stable `5b4e0cb0f` and Windows Vulkan 1.4.312 Forward+ on a TITAN RTX. The private evaluation folder's binding.json records the exact commit and SHA-256 of each staged file, including the three materialized LFS objects. A private ZIP and its digest can be regenerated with `python tools/deckwalker/package.py <new-folder> <pinned-engine-directory>`.
+
+Run `./tools/deckwalker/test.ps1 -Engine <console-executable>` for the focused headless suite. The Windows workflow uses a 25-minute job limit. For normal-scale graphical checks, use the following with the pinned console binary in the source root. The play and equipment checks request one native worker. They allow 120 seconds for the district, with separate 8-second movement waits and 60/30-second equipment and processor waits.
+
+```powershell
+$engine = 'C:/Godot_v4.7-stable_win64_console.exe'
+$video = @('--path','godot','--rendering-method','forward_plus','--rendering-driver','vulkan','--windowed','--resolution','1440x900','--max-fps','60')
+$map = @('--map=deckwalker','--pilot-by-instance','--desk','--lighting')
+& $engine @video --script res://tests/test_deckwalker_play.gd -- @map --guest
+& $engine @video --script res://tests/test_deckwalker_equipment_play.gd -- @map
+& $engine @video --script res://tests/test_deckwalker_rope.gd -- @map
+```
+
+* Windows tests exercised relative contact, destroyed hangers and physical fallout, jumping, drop-through, lower support, ladders, focus, lease handoff and an editable start. A sustained hook-arm hold exposed radial drift. [Breakable worlds](breakable-worlds.md) records the reproduced failure and the bounded pre-step correction. The publication guard is unchanged.
+* An early one-step impact check missed a landing on articulated legs. The revised test requires one lost point, a real checkpoint crossing and a refill. The Course tests also reject old requests, skipped steps, wrong regions, changed epochs and blocked cycles.
+* The controlled Vulkan equipment run opened a shutter on turn 69, bored and deposited Water, placed the grinder on turn 158 and processed real Stone on turn 161. The player recovered the same body with 15 batches left on turn 179. Two editor PAINT clicks supplied feed. The 18 checks include a full command queue. Native material changes and worker receipts decide credit.
+* The original paired author and playtest readers expected the disk-only paint version in memory. Both failed on the kickoff revision too. The corrected readers verify exact versioned JSON on disk and exact decoded Setup in memory. The four writer/reader stages passed 86 checks and both file hashes matched kickoff.
+* The rope test originally depended on a synthetic mouse event. A live window could replace its aim with the desktop pointer. The revised test supplies the pointer to Main during sampling and retains ordinary projection, the cast, anchor, physical tension, release, pilot leases and camera. Headless and Vulkan passed 20 checks. The play test passed 38 checks including its separate guest.
+* A 3072 × 512 native canvas now exercises a tool, gate, drain and nozzle beyond column 2048. A separate older 2048 × 1024 extent test intermittently exited with Windows `0xc0000005` after reporting 29 passes. Four isolated reruns completed cleanly before a recurrence under shared application data. Scripted input and direct visual inspection do not establish physical gamepad ergonomics or owner preference.
+
+### Active turns
+
+The [turn probe](../../godot/tests/probe_deckwalker_turns.gd) ran on the integration worktree over `d96e1dcf9b` with pending equipment and traversal fixes, at the same 1440 × 900 resolution and 60 fps cap. Use the video arguments above and pass `-- --desk --pilot-by-instance --lighting`, then repeat with `--retained`. It samples 240 turns after 40 warm-up turns with automatic workers. Both cases use the same layered map, moving cast, camera and structural supports. The retained control omits the new handling, rack, Course and traversal roles. Both omit Water panel equipment because the retained ownership handoff rejected it.
+
+| Case | Median / p95 turn (ms) | Median / p95 interval between turns (ms) |
+| --- | --- | --- |
+| Retained | 10.13 / 13.65 | 16.65 / 19.82 |
+| Deckwalker | 10.94 / 13.35 | 16.68 / 19.92 |
+
+The observed median increase was about 0.81 ms. The turn measurement includes time waiting for asynchronous work. The paired samples contain different motion and cannot attribute the difference to an individual system. No WaveFlow or renderer changes were made.

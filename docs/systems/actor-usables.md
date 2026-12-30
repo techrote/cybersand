@@ -284,6 +284,10 @@ Earlier publications do not alias mutable runtime dictionaries.
 These are base budgets. The physical owner scales the collective counters
 by the number of admitted eight-actor groups, rounded up. A Deckwalker rack
 uses one mounted chassis, so it can run only one installed processor at a time.
+Physical equipment receives the committed [Workbench canvas](../../godot/scripts/workbench_canvas_limits.gd)
+extent, including a long side up to 8192 cells within the 8,388,608-cell
+limit. Canvas size does not increase the budgets below. The sampled
+compatibility route retains its 1024 × 1024 bounds.
 
 | Limit | Current value |
 |---|---:|

@@ -5,6 +5,7 @@ extends RefCounted
 # controller or main-thread callback crosses this copied-value boundary.
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const MAX_ACTORS: int = Capacity.MAX_ACTORS
 const MAX_REQUESTS: int = Capacity.MAX_ACTORS
 const MAX_DEVICES: int = Capacity.MAX_ACTORS * 2
@@ -46,7 +47,10 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 
 	func advance_physical(delta: float, world: Object, next_frame: Dictionary, requests: Array,
 			extent: Vector2i = Vector2i(1024,1024), liquid_devices = null, joined: bool = false) -> void:
-		if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
+		# Keep the smaller diagnostic worlds. Longer canvases must satisfy the
+		# ordinary Setup contract. Read and write budgets scale only with actors.
+		var small := extent.x > 0 and extent.y > 0 and extent.x <= 2048 and extent.y <= 2048
+		if not small and not CanvasLimits.valid(extent):
 			last_error = "world_extent"
 			return
 		var error: String = CyberPhysicalUsableRuntime.frame_error(next_frame)

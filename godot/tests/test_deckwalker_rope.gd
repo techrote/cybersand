@@ -8,14 +8,37 @@ var crossed := false
 var highest := INF
 
 
-func _aim(cell: Vector2) -> void:
-	var content: Rect2 = host.view_content_rect()
-	var local: Vector2 = content.position + (cell-host.presentation_camera_origin()) * content.size / Vector2(host.current_view_size)
-	var motion := InputEventMouseMotion.new()
-	motion.position = host.world_view.get_global_transform_with_canvas() * local
-	motion.global_position = motion.position
-	Input.parse_input_event(motion)
-	Input.flush_buffered_events()
+# A real window can replace a synthetic motion with the physical cursor
+# between samples. Supply just the local pointer while Main reads controls.
+# Main still checks the submitted frame, projects aim and submits the lease.
+class RopePilot extends Pilot:
+	var fixed_pointer := Vector2.INF
+	var sampling := false
+
+	func _publish_workbench_keyboard() -> void:
+		sampling = true
+		super._publish_workbench_keyboard()
+		sampling = false
+
+	func world_cell_from_pointer_position(local: Vector2, use_submitted_mapping := false) -> Vector2i:
+		return super.world_cell_from_pointer_position(fixed_pointer if sampling else local,use_submitted_mapping)
+
+	func world_position_from_local_point(local: Vector2, use_submitted_mapping := false) -> Vector2:
+		return super.world_position_from_local_point(fixed_pointer if sampling else local,use_submitted_mapping)
+
+
+func run() -> void:
+	root.size = Vector2i(1440,900)
+	set_meta("cybersand_feature","shared_workbench")
+	host = load("res://main.tscn").instantiate()
+	host.set_script(RopePilot)
+	root.add_child(host)
+	current_scene = host
+	bench = host.shared_workbench
+	if await until(func() -> bool: return bench.breakable.awake and not bench.busy(),"Annex shared owner",WAIT):
+		controller = host.workbench_mechanics
+		await exercise()
+	finish()
 
 
 func _observe_line() -> void:
@@ -42,10 +65,11 @@ func exercise() -> void:
 	var strip: Control = bench.cableworks
 	check(strip.visible and session.workbench_control(1).lease_remaining == 0
 		and host.workbench_presentation_frame.get("follow_instance_id") == 2,"camera and lease follow Pure Rope")
-	_aim(Vector2(1338,440))
+	var mapping: Transform2D = host.workbench_presentation_frame.camera_mapping
+	host.fixed_pointer = host._world_view_screen_transform().affine_inverse() * (mapping * Vector2(1338,440))
 	if not await turns(8): return
 	var sight: Vector2 = bench.actor_observation(2).cable.next
-	if not check(sight.is_finite() and sight.y < 430 and sight.x < start.x,"clear shot to Play above the gantry"): return
+	if not check(sight.is_finite() and sight.y < 430 and sight.x < start.x,"clear shot to Play above the gantry / "+str(sight)): return
 	if not strip.latch: strip._latch.pressed.emit()
 	controller.turn_finished.connect(_observe_line)
 	tap(KEY_SPACE)
@@ -75,5 +99,5 @@ func exercise() -> void:
 		and host.workbench_presentation_frame.get("follow_instance_id") == 1,"Acrobat walks again with the only lease")
 	check(session == host.physical_actor_session and bodies == session.bridge._body_rids
 		and controller.active() and bench.route.progress == 0,"one cast and no false Course credit")
-	records.append({"start":start,"anchor":swing.anchor,"peak":peak_tension,"highest":highest,
+	records.append({"controlled_pointer":host.fixed_pointer,"start":start,"anchor":swing.anchor,"peak":peak_tension,"highest":highest,
 		"swing":swing.position,"landed":landed.position,"support":landed.traversal.support,"runner":runner})

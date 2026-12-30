@@ -216,11 +216,82 @@ func _joined_admission() -> void:
 	_check(error.is_empty() and world.material_at(85,100) == 0, "next accepted turn opens the gate")
 
 
+func _long_canvas() -> void:
+	var extent := Vector2i(3072,512)
+	if not world.diagnostic_reset({"workers":1, "extent":extent}):
+		_check(false, "long native canvas required")
+		return
+	runtime.reset()
+	sequence = 0
+	frame = {"version":1, "run_id":"long-canvas", "epoch":1, "tick":0, "suspended":false,
+		"actors":[_actor(2, 0, Vector2(2600.5,100.5))], "devices":[]}
+	frame.actors[0].rack = true
+	_masks()
+	var packet := _request()
+	var revision: int = world.get_revision()
+	for invalid: Vector2i in [Vector2i(3073,512), Vector2i(8192,1088), Vector2i(8256,512)]:
+		_check(runtime.advance(DT,world,frame,[packet],invalid) == "world_extent" \
+			and world.get_revision() == revision, "refuse invalid long canvas before spending")
+	var result: Dictionary = runtime.step(DT,world,frame,[packet],extent)
+	_check(result.last_error.is_empty() and result.receipts[0].accepted and result.write_count_last > 0 \
+		and world.rigid_body_id_at(2600,100) == 1 and world.stored_material_at(2600,100) == 0,
+		"ordinary owner uses a physical tool beyond x2048 without editing its body mask")
+	_check(result.capacities.reads_per_tick == 2048 and result.capacities.writes_per_tick == 128,
+		"canvas area does not enlarge per-turn usable budgets")
+	var devices := Liquids.new()
+	var config := Liquids.empty_config()
+	config.nozzle = [2592,95,-90.0,1.0,1]
+	config.supply = 1
+	devices.command(world, {"command":"configure","serial":1,"config":config},extent)
+	frame.tick += 1
+	var error: String = runtime.advance(DT,world,frame,[_request("interact")],extent,devices,true)
+	_check(error.is_empty() and devices.receipt().nozzle.on, "joined actor operates far nozzle")
+	frame.tick += 1
+	error = runtime.advance(DT,world,frame,[],extent,devices,true)
+	_check(error.is_empty() and devices.receipt().nozzle.emitted == 1 and devices.receipt().pipe.stock == 0,
+		"long-canvas outlet spends its one supplied cell")
+	config = Liquids.empty_config()
+	config.valves = [[2584,99,1,3]]
+	config.drain = [2593,108,1,1,1]
+	config.links = [{"when":"wet", "at":[2586,120,2,2], "do":"drain"}]
+	for change: Dictionary in [{"valves":[[3071,99,1,3]]},{"drain":[3071,108,2,1,1]},
+			{"drain":[2593,108,97,1,1]},{"links":[{"when":"dry","at":[3072,50,1,1],"do":"drain"}]}]:
+		var invalid := config.duplicate(true)
+		invalid.merge(change,true)
+		_check(not Liquids.validate(invalid,extent).is_empty(), "bounds and device area limits still apply")
+	devices.command(world, {"command":"configure","serial":2,"config":config},extent)
+	frame.tick += 1
+	error = runtime.advance(DT,world,frame,[_request("interact")],extent,devices,true)
+	_check(error.is_empty() and world.material_at(2584,100) == Liquids.GATE \
+		and devices.receipt().valves[0].open, "joined actor operates far valve")
+	_emit(Vector2i(2593,108),3)
+	devices.command(world, {"command":"observe","observation":1,"regions":{"far":[2593,108,1,1]}},extent)
+	var report: Dictionary = devices.receipt()
+	_check(report.observations.get("far",{}).get("water_cells") == 1, "inspect real far native Water")
+	for area: Array in [[3071,108,2,1],[2593,108,257,1]]:
+		devices.command(world, {"command":"observe","observation":2,"regions":{"far":area}},extent)
+		_check(devices.receipt().observation_serial == 1 and devices.receipt().refused > report.refused,
+			"outside or oversized observation refused")
+		report = devices.receipt()
+	frame.tick += 1
+	frame.actors[0] = _actor(2, 0, Vector2(2600.5,103.5))
+	frame.actors[0].rack = true
+	_masks()
+	error = runtime.advance(DT,world,frame,[_request("interact")],extent,devices,true)
+	_check(error.is_empty() and world.material_at(2584,100) == 0 and devices.receipt().drain.open,
+		"far valve opens in World and joined actor operates far drain")
+	frame.tick += 1
+	error = runtime.advance(DT,world,frame,[],extent,devices,true)
+	_check(error.is_empty() and devices.receipt().drain.drained_water > 0 and world.material_at(2593,108) == 0,
+		"far drain books native Water removal")
+
+
 func _run() -> void:
 	world = ClassDB.instantiate(&"CyberNativeCellWorld")
 	_catalogue_and_panel()
 	_identity()
 	_interactions()
 	_joined_admission()
+	_long_canvas()
 	print("DECKWALKER KIT checks=", checks, " failures=", failures)
 	quit(1 if failures else 0)
