@@ -70,7 +70,50 @@ public:
         queue_[(head_+count_)%queue_.size()]=static_cast<std::uint32_t>(at);
         ++count_;
     }
+    // Endpoint identity follows material changes, including remove and
+    // restore before one deduplicated topology seed is consumed. Ordinary
+    // payload, temperature and simulation row refreshes keep the bond.
+    void watch_endpoints(std::vector<std::uint32_t> indices) {
+        std::sort(indices.begin(),indices.end());
+        endpoints_ = std::move(indices);
+        lost_.assign(endpoints_.size(),0U);
+        loss_ = false;
+    }
+    [[nodiscard]] bool endpoint_loss() const noexcept { return loss_; }
+    void consumed_loss() noexcept { loss_ = false; }
+    [[nodiscard]] bool endpoint_lost(std::uint32_t at) const noexcept {
+        auto i = std::lower_bound(endpoints_.begin(),endpoints_.end(),at);
+        return i != endpoints_.end() && *i == at && lost_[static_cast<std::size_t>(i - endpoints_.begin())];
+    }
+    // One marker per strength block, enabled only for general Breakable.
+    // The journal sees both serial edits and joined worker writes. Changes to
+    // temperature, timers and finishes cannot change the strain input.
+    void watch_loads(bool enabled) {
+        load_columns_=(width_+7U)/8U;
+        load_changed_.assign(enabled ? load_columns_*((height_+7U)/8U) : 0U,1U);
+    }
+    void load_rect(std::int64_t left, std::int64_t top, std::int64_t right, std::int64_t bottom) noexcept {
+        if (load_changed_.empty()) return;
+        left=std::max(left,x_); top=std::max(top,y_);
+        right=std::min(right,x_+width_-1); bottom=std::min(bottom,y_+height_-1);
+        if (right<left || bottom<top) return;
+        const auto last=load_index(left,bottom);
+        const auto width=load_index(right,top)-load_index(left,top)+1U;
+        for (auto at=load_index(left,top); at<=last; at+=load_columns_)
+            std::fill_n(load_changed_.begin()+static_cast<std::ptrdiff_t>(at),width,1U);
+    }
+    void moved_load(std::size_t block) noexcept {
+        if (block < load_changed_.size()) load_changed_[block]=1U;
+    }
+    [[nodiscard]] bool take_load(std::int64_t x, std::int64_t y) noexcept {
+        if (!contains(x,y) || load_changed_.empty()) return true;
+        auto& flag=load_changed_[load_index(x,y)];
+        const bool dirty=flag!=0;
+        flag=0;
+        return dirty;
+    }
     void invalidate_all() noexcept {
+        std::fill(load_changed_.begin(),load_changed_.end(),1U);
         end_owner_chemistry_tick();
         // Destructive replacement/reset is a new source incarnation. It must
         // invalidate a prepared capture even when the new tuples are identical.
@@ -244,6 +287,14 @@ private:
         return at / width_ / 64U * ((width_ + 63U) / 64U) + at % width_ / 64U;
     }
     void changed(std::size_t at, std::int64_t x, std::int64_t y, Material material) noexcept {
+        if (!load_changed_.empty()) load_changed_[load_index(x,y)]=1U;
+        if (!endpoints_.empty()) {
+            auto i = std::lower_bound(endpoints_.begin(),endpoints_.end(),at);
+            if (i != endpoints_.end() && *i == at) {
+                lost_[static_cast<std::size_t>(i - endpoints_.begin())] = 1U;
+                loss_ = true;
+            }
+        }
         if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
         const auto previous = topology_class(materials_[at]);
         if (hard(materials_[at]) != hard(material)) {
@@ -303,6 +354,11 @@ private:
     [[nodiscard]] std::size_t index(std::int64_t x, std::int64_t y) const noexcept {
         return static_cast<std::size_t>(y - y_) * width_ + static_cast<std::size_t>(x - x_);
     }
+    [[nodiscard]] std::size_t load_index(std::int64_t x,std::int64_t y) const noexcept {
+        return (static_cast<std::size_t>(y-y_)>>3U)*load_columns_+(static_cast<std::size_t>(x-x_)>>3U);
+    }
+    std::size_t load_columns_{};
+    std::vector<std::uint8_t> load_changed_;
     std::int64_t x_{}, y_{};
     std::uint32_t width_{}, height_{};
     std::uint64_t revision_{}, topology_revision_{}, incarnation_{1};
@@ -310,6 +366,9 @@ private:
     std::vector<std::uint64_t> revisions_;
     std::vector<Material> materials_;
     std::vector<std::uint8_t> queued_;
+    std::vector<std::uint32_t> endpoints_;
+    std::vector<std::uint8_t> lost_;
+    bool loss_{};
     std::vector<std::uint32_t> queue_;
     std::span<const std::uint32_t> fire_claims_{};
     std::uint64_t fire_claim_tick_{};

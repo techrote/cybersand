@@ -23,6 +23,7 @@ var _owner_extent := Vector2i.ZERO
 var assignments := 0
 var peak_assignment_usec := 0
 var owner_bytes := 0
+var last_fall := {}
 
 
 static func room_bounds(bench: Control) -> PackedInt32Array:
@@ -145,6 +146,9 @@ func turn(now: int) -> void:
 		if presenter.wear_is_stale(id): continue
 		var change: Array = _world.layer_wear_step(_slot(id),MOST)
 		if not change.is_empty():
+			var pieces: PackedInt32Array = change[2]
+			if pieces.size() >= 4:
+				last_fall = {"kind":"cosmetic fallout","turn":now,"id":"rear "+id,"x":pieces[0],"y":pieces[1]}
 			presenter.wear_layer(id,change[0],change[1],change[2],now,change[3] if change.size() > 3 else PackedInt32Array())
 
 

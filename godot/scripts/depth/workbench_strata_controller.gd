@@ -134,7 +134,10 @@ func _refuse(text: String) -> bool:
 func _host_admits_strata() -> bool:
 	if is_instance_valid(wb) and is_instance_valid(wb.host) and wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active():
 		return _refuse("Restore the Structures start before creating or opening a layered map.")
+	return _profile_admits_strata()
 
+
+func _profile_admits_strata() -> bool:
 	# Persistent profiles serialize one continued Play World and an exact
 	# authoring envelope. Decorative Worlds and CYSSTRAT settings have no
 	# admitted continuation codec there, even while layered presentation is off.
@@ -622,7 +625,10 @@ func load_demo(id: String, seed: int = -1) -> bool:
 
 
 func save_named(label: String, replace_existing: bool = true) -> bool:
-	if not _host_admits_strata(): return false
+	# This copies the existing authored planes and Play recipe. No access to
+	# the leased World, moving pieces, rear wear or release state is needed.
+	if not _profile_admits_strata(): return false
+	if not has_document(): return _refuse("No installed layer document to save.")
 	if authoring_busy(): return _refuse("Finish or stop native authoring and its readback before saving.")
 	if not _gesture.is_empty() or not _pending.is_empty() or _apply_serial > 0:
 		return _refuse("Finish or cancel the layer gesture/replacement before saving.")

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/object_shard.hpp"
+#include "cybersand/object_shard_structure.hpp"
 #include <algorithm>
 #include <array>
 #include <utility>
@@ -77,6 +78,28 @@ public:
     }
     // Whether cells of this material hold together as one part.
     [[nodiscard]] bool coheres(Material value) const noexcept { return cohesive(value); }
+    // Apply runs at a completed owner boundary. Preserve the drawing/lay
+    // contract while reseeding the catalogue under changed contact rules.
+    void configure_structure(const StructuralPlan* plan, bool reseed) {
+        structure_ = plan;
+        if (reseed) {
+            auto saved = std::move(laid_);
+            reset();
+            laid_ = std::move(saved);
+        }
+        withdrawn_.reserve(StructuralPlan::kMaxJoins);
+        if (plan) for (const auto& j : plan->joins)
+            if (plan->inside(j.bx,j.by)) laid_[plan->index(j.bx,j.by)] = kDisturbed;
+    }
+    void disturb(std::uint32_t at) noexcept { laid_[at] = kDisturbed; }
+    // Losing the last virtual tie changes a root without deleting the
+    // endpoint cell. Recheck it like a real cut, even mid-survey. A
+    // currently running walk must finish before revisiting its evidence.
+    void withdraw_root(std::uint32_t at) {
+        laid_[at] = kDisturbed;
+        withdrawn_.push_back(at);
+        dirty_ = true;
+    }
     void reset() noexcept {
         std::fill(labels_.begin(), labels_.end(), kNone);
         std::fill(generations_.begin(), generations_.end(), 0);
@@ -86,7 +109,7 @@ public:
         std::fill(lowest_.begin(), lowest_.end(), kNone);
         std::fill(foot_.begin(), foot_.end(), bounds_.height);
         std::fill(deck_.begin(), deck_.end(), Deck{});
-        roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); head_ = count_ = cursor_ = 0;
+        roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); withdrawn_.clear(); head_ = count_ = cursor_ = 0;
         stage_ = Stage::Idle; walking_ = false; next_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
         completed_ = invalidations_ = interrupted_ = finalized_ = visited_ = peeled_ = grafted_ = 0;
@@ -145,13 +168,16 @@ public:
         // Beside a cut whose walk is still to come, a cell that hangs by one side may be
         // where that walk would have started. It becomes part of the cut.
         if (!rooted_architecture_ || at >= labels_.size() || !current_label(at) || !cut_.empty()) return false;
+        if (structure_ && structure_->root(at)) return false;
         const auto root = labels_[at];
         auto& c = candidates_[root];
         const auto width = static_cast<std::uint32_t>(bounds_.width);
         const auto x = at % width, y = at / width;
         if (c.reason != AdmissionReason::UnknownBoundary || at == root || at == c.canonical ||
             x <= c.min_x || x >= c.max_x || y <= c.min_y || y >= c.max_y) return false;
-        const auto member = [&](std::uint32_t cell) { return current_label(cell) && labels_[cell] == root; };
+        const auto member = [&](std::uint32_t cell) {
+            return current_label(cell) && labels_[cell] == root && (!structure_ || structure_->connected(at,cell));
+        };
         const std::array<std::uint32_t, 8> ring{at - width, at - width + 1, at + 1, at + width + 1,
             at + width, at + width - 1, at - 1, at - width - 1};
         unsigned beside = 0, joined = 0;
@@ -238,11 +264,11 @@ public:
         }
         return used;
     }
-    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_ && stage_ == Stage::Idle && cut_.empty() && grown_.empty(); }
+    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_ && stage_ == Stage::Idle && cut_.empty() && grown_.empty() && withdrawn_.empty(); }
     // In the middle of finding out what the noted changes did: note no others now.
     [[nodiscard]] bool settling() const noexcept { return stage_ != Stage::Idle; }
     [[nodiscard]] bool exhausted() const noexcept { return exhausted_; }
-    [[nodiscard]] std::uint32_t pending() const noexcept { return static_cast<std::uint32_t>(count_ + cut_.size() + grown_.size()); }
+    [[nodiscard]] std::uint32_t pending() const noexcept { return static_cast<std::uint32_t>(count_ + cut_.size() + grown_.size() + withdrawn_.size()); }
     [[nodiscard]] std::uint32_t frontier_pending() const noexcept {
         return active_ ? static_cast<std::uint32_t>(frontier_.size() - cursor_) : 0;
     }
@@ -376,11 +402,11 @@ private:
         const auto x = static_cast<std::uint16_t>(at % bounds_.width);
         const auto y = at / bounds_.width;
         auto& foot = foot_[x];
-        if (y + 1U == foot) --foot;
+        if (y + 1U == foot && (foot == bounds_.height || !structure_ || structure_->connected(at,at + bounds_.width))) --foot;
         auto& d = deck_[y];
         if (d.right && y >= foot_[d.post]) {
-            if (x + 1U == d.left) --d.left;
-            if (x == d.right) ++d.right;
+            if (x + 1U == d.left && (!structure_ || structure_->connected(at,at + 1U))) --d.left;
+            if (x == d.right && (!structure_ || structure_->connected(at,at - 1U))) ++d.right;
         } else if (y >= foot) d = {x,static_cast<std::uint16_t>(x+1U),x};
     }
     void forget_post(std::uint32_t at) noexcept {
@@ -396,7 +422,8 @@ private:
     }
     [[nodiscard]] bool on_edge(std::uint32_t at) const noexcept {
         const auto x = at % static_cast<std::uint32_t>(bounds_.width), y = at / static_cast<std::uint32_t>(bounds_.width);
-        return x == 0 || y == 0 || x + 1U == bounds_.width || y + 1U == bounds_.height;
+        return x == 0 || y == 0 || x + 1U == bounds_.width || y + 1U == bounds_.height ||
+            (structure_ && structure_->root(at));
     }
     [[nodiscard]] bool grounded(std::uint32_t at) const noexcept {
         return current_label(at) && candidates_[labels_[at]].reason == AdmissionReason::UnknownBoundary;
@@ -420,7 +447,8 @@ private:
     std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at, std::uint32_t budget, bool deck_proof) noexcept {
         const auto structural = [&](std::uint32_t at) { return cohesive(material_at(at)); };
         if (stage_ == Stage::Idle) {
-            if (cut_.empty() && grown_.empty()) return 0;
+            if (cut_.empty() && grown_.empty() && withdrawn_.empty()) return 0;
+            withdrawals_ = withdrawn_.size();
             // A search still under way looks for cells without a part, as this does. Take it over.
             if (active_) { active_ = false; cursor_ = 0; ++interrupted_; grown_.push_back(seed_); }
             for (; count_ != 0; --count_) {
@@ -483,11 +511,14 @@ private:
         };
         while (stage_ == Stage::Stand && work < budget) {
             if (!walking_) {
-                if (next_ == cut_.size() * 4U || exhausted_) {
+                if (next_ == cut_.size() * 4U + withdrawals_ || exhausted_) {
                     for (const auto at : reached_) queued_[at] = 0;
-                    cut_.clear(); stage_ = Stage::Idle; break;
+                    cut_.clear();
+                    if (withdrawals_) withdrawn_.erase(withdrawn_.begin(), withdrawn_.begin() + static_cast<std::ptrdiff_t>(withdrawals_));
+                    stage_ = Stage::Idle; break;
                 }
-                const auto start = beside(cut_[next_ / 4U], static_cast<unsigned>(next_ % 4U));
+                const auto start = next_ < cut_.size() * 4U ?
+                    beside(cut_[next_ / 4U], static_cast<unsigned>(next_ % 4U)) : withdrawn_[next_ - cut_.size() * 4U];
                 ++next_;
                 if (start == kNone || queued_[start] || !grounded(start)) continue;
                 frontier_.clear(); row_ = top_ = start / width; walking_ = true;
@@ -529,19 +560,24 @@ private:
     // The cell on one side of another, in the order visit_neighbours goes; kNone off the grid.
     [[nodiscard]] std::uint32_t beside(std::uint32_t at, unsigned side) const noexcept {
         const auto width = static_cast<std::uint32_t>(bounds_.width);
+        std::uint32_t next = kNone;
         switch (side) {
-        case 0: return at % width ? at - 1U : kNone;
-        case 1: return at % width + 1U < width ? at + 1U : kNone;
-        case 2: return at >= width ? at - width : kNone;
-        default: return at + width < labels_.size() ? at + width : kNone;
+        case 0: next = at % width ? at - 1U : kNone; break;
+        case 1: next = at % width + 1U < width ? at + 1U : kNone; break;
+        case 2: next = at >= width ? at - width : kNone; break;
+        default: next = at + width < labels_.size() ? at + width : kNone; break;
         }
+        return next == kNone || !structure_ || structure_->connected(at,next) ? next : kNone;
     }
     template<class Visitor> void visit_neighbours(std::uint32_t at, Visitor visitor) noexcept {
         const auto width = static_cast<std::uint32_t>(bounds_.width);
-        if (at % width) visitor(at - 1);
-        if (at % width + 1 < width) visitor(at + 1);
-        if (at >= width) visitor(at - width);
-        if (at + width < labels_.size()) visitor(at + width);
+        const auto visit = [&](std::uint32_t next) {
+            if (!structure_ || structure_->connected(at,next)) visitor(next);
+        };
+        if (at % width) visit(at - 1);
+        if (at % width + 1 < width) visit(at + 1);
+        if (at >= width) visit(at - width);
+        if (at + width < labels_.size()) visit(at + width);
     }
     template<class Visitor> void visit_neighbours_and_self(std::uint32_t at, Visitor visitor) noexcept {
         visitor(at); visit_neighbours(at, visitor);
@@ -593,6 +629,9 @@ private:
         labels_[cell] = root_; generations_[cell] = generation_; frontier_.push_back(cell);
     }
     Bounds bounds_;
+    const StructuralPlan* structure_{};
+    std::vector<std::uint32_t> withdrawn_;
+    std::size_t withdrawals_{};
     Limits limits_;
     bool rooted_architecture_{};
     const bool every_solid_;

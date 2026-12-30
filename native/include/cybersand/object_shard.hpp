@@ -83,6 +83,19 @@ struct MassProperties {
     // local lattice origin, and square-cell intrinsic inertia is 1/6.
     double mass{}, com_x{}, com_y{}, inertia{};
 };
+// Sample the authored body once at transfer, before the solver sees it.
+// A later change to its geometry recomputes the unit-square distribution
+// first. A split inherits the recipe without looking up a moving world pose.
+struct BodyTuning {
+    double mass{1}, com_x{}, com_y{}, inertia{1};
+    void apply(MassProperties& value) const noexcept {
+        if (value.mass==0) return;
+        value.mass*=mass;
+        value.com_x+=com_x;
+        value.com_y+=com_y;
+        value.inertia*=inertia;
+    }
+};
 // Experimental M5 capture is a detached, nonauthoritative value. It may
 // describe an island when every rigid slot is occupied; it reserves nothing.
 struct FragmentAtom {
@@ -299,6 +312,7 @@ private:
     std::vector<std::int16_t> temperatures_;
     std::vector<std::uint64_t> occupied_mask_, structural_mask_, surface_mask_;
     Geometry geometry_{};
+    BodyTuning tuning_{};
     std::size_t peak_bytes_{};
     std::uint64_t construction_allocations_{};
 };
