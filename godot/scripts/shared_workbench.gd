@@ -756,6 +756,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 func _carried(play_on: bool = false) -> Dictionary:
 	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
 		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
+	if applied.get("deckwalker",{}).has("industry") and is_instance_valid(workspace_layout):
+		kept["industry_desk"] = {"collapsed":workspace_layout.collapsed,"performance":workspace_layout.group_visible("performance")}
 	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
 	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
@@ -781,6 +783,10 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
 	elif carried.has("size"):
+		if carried.has("industry_desk") and is_instance_valid(workspace_layout):
+			workspace_layout.set_collapsed(carried.industry_desk.collapsed)
+			if workspace_layout.group_visible("performance")!=carried.industry_desk.performance:
+				workspace_layout.toggle_group("performance")
 		_saved_view = {"origin":carried.origin,"size":carried.size}
 		if carried.has("map_views") and not carried.map_views.is_empty():
 			camera_navigation.offer_after_install.call_deferred(carried.map_views, _pending_request_serial)
@@ -1706,6 +1712,13 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water,"",_carried() if retain_layers else {})
 	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
 		return refuse("Wait for the current aircraft transaction.")
+	# Retaining live cells while rebuilding actor ownership would orphan
+	# placed frames and mint a second copy of spent starting stock. Cast edits
+	# remain available on a freshly restored, unplayed ordinary start.
+	if preserve and applied.get("deckwalker",{}).has("industry"):
+		var session: Node = host.physical_actor_session
+		if not host.paused or session==null or session.tick>0 or session.industry_tick>0:
+			return refuse("Use Again before changing the cast or settings. Live Industry stock and machines share the current World.")
 	if preserve and not pixel_flight.applying and pixel_flight.has_aircraft(applied):
 		return pixel_flight.queue_apply([candidate,preserve,reset_id,convert_liquid_inventory,resume_play,
 			generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers,

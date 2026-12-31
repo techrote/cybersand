@@ -290,6 +290,21 @@ _PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--pano
 _MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama")
 _DECKWALKER = ("--pilot-by-instance", "--desk", "--lighting")
 WORKBENCH_LAUNCH = {
+    "test_industry_authoring": _DECKWALKER,
+    "test_industry_breach_district": ("--map=industry", *_DECKWALKER),
+    "test_industry_grip": _DECKWALKER,
+    "test_industry_grip_belt": _DECKWALKER,
+    "test_industry_grip_contact": _DECKWALKER,
+    "test_industry_grip_district": ("--map=industry", *_DECKWALKER),
+    "test_industry_grip_input": _DECKWALKER,
+    "test_industry_hud": _DECKWALKER,
+    "test_industry_machine_author": ("--map=industry", *_DECKWALKER),
+    "test_industry_impacts": _DECKWALKER,
+    "test_industry_service_district": ("--map=industry", *_DECKWALKER),
+    "test_industry_machine_belt": _DECKWALKER,
+    "test_industry_machine_district": ("--map=industry", *_DECKWALKER),
+    "test_industry_machine_workbench": _DECKWALKER,
+    "test_industry_play": ("--map=industry", *_DECKWALKER),
     "test_deckwalker_authoring": _DECKWALKER,
     "test_deckwalker_coexistence": _DECKWALKER,
     "test_deckwalker_deck_release": _DECKWALKER,

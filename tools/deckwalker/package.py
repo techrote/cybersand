@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
 from package import CONSOLE, ENGINE, PLAYER, game, git, sha
 
 
-def stage(out, engine):
+def stage(out, engine, industry=False):
     revision = git("rev-parse", "HEAD").decode().strip()
     out.mkdir(parents=True, exist_ok=False)
     info = game(out / "Play", revision)
@@ -31,7 +31,11 @@ def stage(out, engine):
         subprocess.run([str(path), "--headless", "--script", str(script)],
                        cwd=binaries, stdout=notices, timeout=60, check=True)
     script.unlink()
-    for name, target in [("01 Deckwalker", "--map=deckwalker"), ("02 Workbench", "--workbench")]:
+    starts = [("01 Deckwalker", "--map=deckwalker"), ("02 Workbench", "--workbench")]
+    if industry:
+        starts = [("01 Industry", "--map=industry"), ("02 Equipment Lab", "--map=equipment-lab"),
+                  ("03 Workbench", "--workbench"), ("04 Original Annex", "--map=deckwalker")]
+    for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
             'set "APPDATA=%CD%\\Profile\\Data"\nset "LOCALAPPDATA=%CD%\\Profile\\Local"\n'
@@ -43,14 +47,19 @@ def stage(out, engine):
             'if errorlevel 1 pause\n'
         )
         (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
-    guide = git("show", revision + ":docs/operations/deckwalker.md").decode("utf8")
+    guide_name = "industry" if industry else "deckwalker"
+    guide = git("show", f"{revision}:docs/operations/{guide_name}.md").decode("utf8")
     # Keep the evaluator short and self-contained. Resolve companion
     # references against the same Git revision packaged here.
-    text = guide.split("## Playing the Annex", 1)[1].split("## Windows evidence", 1)[0]
+    if industry:
+        text = "# Deckwalker II · Industry and Improvisation\n\n" + guide.split("## Launch", 1)[1].split("## Qualification", 1)[0]
+        text += f"\nSource commit `{revision}`. See binding.json for all file digests.\n"
+    else:
+        text = "# Deckwalker · Playing the Annex" + guide.split("## Playing the Annex", 1)[1].split("## Windows evidence", 1)[0]
     source = f"https://github.com/techrote/cybersand/blob/{revision}/docs/"
     text = text.replace("](../systems/", "](" + source + "systems/")
     text = re.sub(r"\]\(([a-z-]+\.md)\)", r"](" + source + r"operations/\1)", text)
-    (out / "START HERE.md").write_text("# Deckwalker · Playing the Annex" + text, "utf8")
+    (out / "START HERE.md").write_text(text, "utf8")
     info["files"] = {p.relative_to(out).as_posix(): sha(p) for p in sorted(out.rglob("*")) if p.is_file()}
     (out / "binding.json").write_text(json.dumps(info, indent=2) + "\n", "utf8")
     archive = Path(shutil.make_archive(str(out), "zip", out.parent, out.name))
@@ -62,5 +71,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("engine", type=Path)
+    parser.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
     options = parser.parse_args()
-    stage(options.destination.resolve(), options.engine.resolve())
+    stage(options.destination.resolve(), options.engine.resolve(), options.industry)

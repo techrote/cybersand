@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: WB-ACTOR-COMPOSE-002R continuous-play manipulation, configurable physical capacity, independent producers and authored composition
 canonical-for: [workbench-actor-composition, workbench-actor-control]
-last-reviewed: 2026-12-30
+last-reviewed: 2026-12-31
 related-documents: [physical-actor-rigs.md, actor-rigs.md, physical-free-flight.md, ../architecture/shared-workbench-authoring-data.md, ../architecture/data-ownership-and-lifetimes.md, ../operations/workbench-actor-composition.md]
 ---
 
@@ -87,6 +87,104 @@ The authoring test passed 21 checks including a narrow 660-pixel window,
 applied speed and staged spawn edits. These are short in-process controls.
 Pad events used synthetic input on a spare device index. Physical gamepad
 coverage and subjective owner preference remain open.
+
+## Industry handling
+
+An authored `deckwalker.industry` block opts the same Afterimage runner into
+[physical handling](../../godot/scripts/industry_grip.gd). The Equipment Lab
+opens with **Ctrl+Shift+E**. Its **Handling** page sets reach, arm force,
+lifting and hauling limits, wet traction, shock threshold and three separate
+switches for grip, assistance and tool damage. Apply the start to install the
+changes. Legacy Deckwalker starts omit this block and retain their controls.
+
+| During Industry play | Control |
+| --- | --- |
+| Grip a loose assembly or dropped head | Aim and hold **G** (optionally **L**) or press and hold the right stick |
+| Push, pull or position | Walk toward or away from the load. Up and Down raise and lower light loads |
+| Brace | Hold Grip and Slide. Release Grip to let go. Release Slide before trying to roll |
+| Recover a head | Move it close and press Attach (**U** by default). Proximity and clearance still apply |
+| Step and mantle | Stride toward low rubble. Hold Up and toward a higher lip. Release Grip first |
+| Supply | **R** or left-stick press requests a refill. **0** deposits Water |
+| Machines | Interact (**I**), **J** place, **K** recover, **H** repair, **7** load and **8** unload |
+
+Hand and machine keys take precedence over editor shortcuts while the
+enrolled runner is playing. Pausing, losing focus or handing off to a nearby
+Cableworks pilot cancels the hand. A held key must return to neutral.
+A short equipment pulse and a held grip both use ordinary issued actor
+commands. Grip takes a boolean. A producer cannot specify a body ID,
+target point or impulse.
+
+The hand probes the live physics space within the rig's existing 24-ray
+budget. Aim has priority. A mint ring marks a nearby candidate and an amber
+one a load above the hauling limit. The probe must reach the exposed surface
+of an active loose ObjectShard or the runner's own released head. Fixed
+mounts, other actors and the current support are ineligible. A successful
+catch preserves the body and local contact. Each active turn rechecks
+identity, line of sight, reach and mass. A split, obstruction or excess
+stretch can end the grip. Releasing leaves momentum with the actual body.
+
+At stock settings the hand reaches 16 cells. A balanced lift handles up to
+18 mass units. Heavier shapes through 320 receive a pull at the touched
+point and can tip or resist the available force. The force cap is 4,200.
+When the load exceeds the lifting limit, brace while walking to trade speed
+for up to seven times the arm force horizontally. This requires real bearing.
+The load, carrier and bearing contact share the impulse, including a reaction
+on dynamic supports. A held head touching the load cannot count as footing. Weight and available arm force limit travel. Carrying
+a processor head has more effect than carrying a material tool.
+Arcade softens the head penalty and wet traction loss. Fresh native equipment
+observations supply Water contact and active conveyor strips. Conveyor
+velocity enters the same support-relative motor as moving decks.
+
+The assist buffers grip input for up to eight accepted turns, raises a
+dropped head toward mount range and gives short physical lifts at nearby
+walkable edges. The low step limit is 4.25 cells. Above that, up to 17.5
+cells, the player has to request a mantle. A low ceiling or fast fall
+can refuse the catch. The solver still decides whether the body clears
+the lip. Switching off assist retains the ordinary Deckwalker mantle.
+
+A shock needs actual Rapier contact and absorbed relative speed after a
+completed step. The default threshold is 128 cells/s. A hard contact can
+jam a mounted head for up to 1.5 seconds. Bracing cushions it. Tool shock
+can be disabled independently of the runner's health settings. The copied
+`grip` observation includes the nearby candidate, held body kind and ID,
+mass, bracing, wet state, refusal, impulses and last impact. Traversal
+reports `ledge_height`, `recovery` and belt support identity. Contacts,
+jams and active inputs are transient.
+
+### Windows checks on 31 December 2026
+
+Development checks used the Industry worktree based on
+`cca90f792582099047a5809de7c142fdd81883b1` through local integration of
+`cd11ce5beb3d777a`, with grip source SHA-256
+`55390e4bc81b5c93f6556dfb19274c914bc9adcc7e41724faa2bb736fb1e324e`.
+Windows x64, Godot 4.7 stable `5b4e0cb0f`, Rapier 0.35.2 and native library
+`4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`
+were used for these in-process checks. The [district test](../../godot/tests/test_industry_grip_district.gd)
+ran in Vulkan Forward+ on a TITAN RTX at 1440 by 900 with
+`--max-fps 60 --path godot --quit-after 9800 --script res://tests/test_industry_grip_district.gd -- --map=industry --pilot-by-instance --desk --lighting --independent-simulation --yard-workers=6`.
+It verified pickup range, a live transfer to the nearby cable rig, return,
+bracing and pause. The short run sampled 51 turn intervals with median
+16.69 ms and 95th percentile 31.73 ms. This includes frame pacing.
+
+Use the same flags without `--map=industry`, with `--headless --max-fps 144`
+and the respective test script for [load transfer](../../godot/tests/test_industry_grip.gd),
+[wet steps and shock](../../godot/tests/test_industry_grip_contact.gd),
+[reversed conveyor and disabled damage](../../godot/tests/test_industry_grip_belt.gd)
+and [equipment identity, settings and input](../../godot/tests/test_industry_grip_input.gd).
+The Equipment Lab uses a native Water wash to dissolve the rock salt collar
+of a timber spool near the runner. It is heavy enough to survive ordinary
+small-fragment shedding. Hold Grip and Slide, then walk to push or pull it.
+Use `--map=equipment-lab` in the district test for this separate case.
+The Vulkan run with the revised grip source SHA-256
+`79d49996e6c9048d12892c927a99a538dfec2298eebdd0ff879477419a0038db`
+passed 13 checks. A braced push moved the 170-unit body 3.79 cells in 22
+requested turns. Earlier unbraced trials gripped the load but did little to
+move it against friction. A subsequent trial exposed false support from
+the head resting against the load. The carrier now checks the feet and
+chassis for support while keeping tool collisions active.
+
+These are short controls. Real gamepad ergonomics and arbitrary rotating
+shards still need hands-on evaluation.
 
 ## Implementation and scope
 

@@ -18,6 +18,7 @@ var _last := -1
 var _receipt := ""
 var _device := ""
 var _cycles := -1
+var _runs := {}
 var _bearing: Array[Dictionary] = []
 var _tow := {}
 var _pin := 0
@@ -28,6 +29,7 @@ var _hook_y := 0.0
 func reset() -> void:
 	_receipt = ""
 	_device = ""
+	_runs.clear()
 	_cycles = -1
 	_last = -1
 	_bearing.clear()
@@ -80,17 +82,35 @@ func sample(wb: Control, row: Dictionary, id: int, step: int, pos: Vector2,
 func device(action: String, item: Dictionary, step: int, area: Rect2) -> Dictionary:
 	var consecutive := _last >= 0 and step == _last+1
 	_last = step
-	if action == "operate":
+	if action == "produce":
+		var snapshot: Dictionary = item.get("machines",{})
+		var next := {}
+		var result := _wait("Run a processor in the zone")
+		for u: Dictionary in snapshot.get("units",[]):
+			if u.kind not in preload("res://scripts/usable_catalog.gd").OBJECT_IDS or u.packed_by>=0 or not u.built: continue
+			var cell := Vector2(u.cell[0],u.cell[1])
+			if not area.has_point(cell): continue
+			var token := "%s/%s/%s/%s/%s" % [item.instance_id,item.equipment_epoch,item.body_id,u.id,u.generation]
+			next[token] = [snapshot.tick,u.cycles]
+			if consecutive and not snapshot.held and _runs.has(token) and snapshot.tick>_runs[token][0] and u.cycles>_runs[token][1]:
+				result = {"accepted":true,"hint":"Batch complete","device":token,"cycles":u.cycles,"position":cell}
+		_runs = next
+		return result
+	if action in ["operate","supply","service"]:
 		var receipt: Dictionary = item.get("last_receipt",{})
 		var prior := _receipt
 		_receipt = receipt.get("request_id","")
 		if consecutive and not _receipt.is_empty() and prior != _receipt \
-				and receipt.get("operation")=="interact" and receipt.get("accepted",false) and receipt.get("consumed",false) \
+				and receipt.get("accepted",false) and receipt.get("consumed",false) \
 				and receipt.get("equipment_epoch")==item.get("equipment_epoch") and receipt.get("body_id")==item.get("body_id"):
 			var target: Dictionary = receipt.get("target",{})
-			if target.get("cell") is Vector2i and area.has_point(Vector2(target.cell)):
+			var op: String = receipt.get("operation","")
+			var match_action: bool = (action=="operate" and op in ["interact","machine_use"]) \
+				or (action=="supply" and op=="machine_load" and target.get("reason")=="loaded") \
+				or (action=="service" and op in ["machine_place","machine_repair"] and target.get("reason") in ["placed","repaired"])
+			if match_action and target.get("cell") is Vector2i and area.has_point(Vector2(target.cell)):
 				return {"accepted":true,"hint":"Operated","request":_receipt,"target":target.duplicate(true)}
-		return _wait("Operate a control in the zone")
+		return _wait({"operate":"Operate a control in the zone","supply":"Load storage in the zone","service":"Repair or place a machine here"}[action])
 	var machine: Dictionary = item.get("processor_state",{})
 	var at: Variant = machine.get("position")
 	var key := "%s/%s/%s" % [item.get("instance_id",""),item.get("equipment_epoch",-1),item.get("body_id",-1)]

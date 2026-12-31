@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-31",
+  "purpose": "Equipment Lab, Industry and Improvisation authoring and gameplay.",
+  "questions": [
+    {
+      "id": "IND-001",
+      "query": "How do I change a head on the Equipment Lab rack and keep a personal preset in Industry?",
+      "canonical": [
+        "operations/industry.md"
+      ],
+      "facts": [
+        "Use Equip first to make a head the first of up to six distinct identities.",
+        "Save copy writes to the local shelf. Apply and save the editable start to keep a map definition."
+      ],
+      "sources": [
+        "../godot/scripts/industry_editor.gd",
+        "../godot/scripts/industry_library.gd",
+        "../godot/scripts/industry_lab.gd"
+      ]
+    },
+    {
+      "id": "IND-002",
+      "query": "What does Collect retain in Industry Finite play and what happens on Again?",
+      "canonical": [
+        "operations/industry.md"
+      ],
+      "facts": [
+        "Water bins track exact integer quantity including overfill. Other bins count occupied slots.",
+        "Again restores starting stock. A full collection bin leaves the material in place."
+      ],
+      "sources": [
+        "../godot/scripts/industry_stock.gd",
+        "../godot/scripts/physical_usable_runtime.gd",
+        "../godot/scripts/deckwalker.gd"
+      ]
+    },
+    {
+      "id": "IND-003",
+      "query": "How do I build a hopper and Stone Grinder line and stop a machine with a switch in Industry?",
+      "canonical": [
+        "operations/industry.md"
+      ],
+      "facts": [
+        "Adjacent ports share an actual Play cell. Put the frames on solid Play.",
+        "Add a switch ID as a required source. A disconnected source stops the dependent unit."
+      ],
+      "sources": [
+        "../godot/scripts/industry_machine_layout.gd",
+        "../godot/scripts/industry_machines.gd",
+        "../godot/scripts/industry_machine_panel.gd"
+      ]
+    },
+    {
+      "id": "IND-004",
+      "query": "Which Equipment Lab contracts complete on a fresh installed batch or a storage transfer?",
+      "canonical": [
+        "operations/industry.md"
+      ],
+      "facts": [
+        "Production needs a cycle increase. Supply needs a successful load.",
+        "Service accepts a new placement or a repair in the chosen region."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_work_orders.gd",
+        "../godot/scripts/industry_lab.gd"
+      ]
+    }
+  ]
+}

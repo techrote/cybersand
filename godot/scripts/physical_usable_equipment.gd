@@ -3,6 +3,8 @@ extends RefCounted
 
 # Main-thread ownership for one physical piece of equipment. The cellular owner
 # receives copied poses/identities and returns receipts; it never sees this rig.
+const Heads = preload("res://scripts/industry_heads.gd")
+const Layout = preload("res://scripts/industry_machine_layout.gd")
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const VERSION: int = 1
@@ -12,8 +14,11 @@ const SETTLE_ANGULAR_SPEED: float = 0.45
 const SETTLE_TICKS: int = 8
 const MAX_SETTLE_TICKS: int = 360
 const ACTION_KEYS: Array[String] = ["usable_index", "instance_id", "equipment_epoch", "aim",
-	"power", "trigger", "alternate", "drop", "attach", "cycle", "interact"]
-const BUTTON_KEYS: Array[String] = ["trigger", "alternate", "drop", "attach", "cycle", "interact"]
+	"power", "trigger", "alternate", "drop", "attach", "cycle", "interact", "machine_kind",
+	"machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload","refill","deposit"]
+const INDUSTRY_KEYS := ["machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload","refill","deposit"]
+const BUTTON_KEYS: Array[String] = ["trigger", "alternate", "drop", "attach", "cycle", "interact",
+	"machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload","refill","deposit"]
 
 var actor_id: int = -1
 var instance_id: String = ""
@@ -54,6 +59,26 @@ var _rack_enabled := false
 var _heads := PackedInt32Array()
 var _power := 1.0
 var _interaction := {}
+var _industry := {}
+var _stock := {}
+var _stowed := {}
+var _machines := {}
+var _machine_kind := "stone_grinder"
+var _wet := false
+var _jam := 0.0
+var _configured := false
+var _definitions := {}
+
+
+func _head() -> Dictionary:
+	return _definitions.get(usable_index,{}) if not _industry.is_empty() else Catalog.entry(usable_index)
+
+
+func damage(amount: float) -> void:
+	# Called only by the accepted contact owner on a fresh equipment hit.
+	if _industry.is_empty() or not is_finite(amount) or amount <= 0: return
+	_jam = maxf(_jam,clampf(amount * 0.04,0.08,1.5))
+	last_result = "impact_jam"
 
 
 static func definition(base: Dictionary, _loadout: Dictionary = {}) -> Dictionary:
@@ -154,6 +179,9 @@ static func normalized_action(value: Variant) -> Dictionary:
 		if value.has(button) and not value[button] is bool:
 			return {}
 		result[button] = bool(value.get(button, false))
+	if value.has("machine_kind"):
+		if not value.machine_kind is String or (value.machine_kind != "" and value.machine_kind not in Layout.KINDS): return {}
+		result.machine_kind = value.machine_kind
 	if value.has("power"):
 		if not (value.power is int or value.power is float) or not is_finite(float(value.power)):
 			return {}
@@ -189,6 +217,10 @@ func configure(rig, session_run: String, actor_epoch: int, slot: int, first_body
 
 
 func matches(action: Dictionary) -> bool:
+	if _industry.is_empty():
+		if action.get("machine_kind","") != "": return false
+		for key: String in INDUSTRY_KEYS:
+			if action.get(key,false): return false
 	if not _rack_enabled and (action.get("cycle", false) or action.get("interact", false)): return false
 	return action.get("instance_id") == instance_id \
 		and int(action.get("equipment_epoch", -1)) == equipment_epoch
@@ -196,10 +228,15 @@ func matches(action: Dictionary) -> bool:
 
 # Bound once per authored actor session. Re-observing a session must never
 # resurrect a dropped body, replenish a head or undo a player's selection.
-func install_rack(heads: PackedInt32Array, power: float) -> bool:
+func install_rack(heads: PackedInt32Array, power: float, industry: Dictionary = {}) -> bool:
 	if _absent or salvage != null: return false
-	if _rack_enabled: return _heads == heads and is_equal_approx(_power, power)
+	if _rack_enabled: return _heads == heads and is_equal_approx(_power, power) and _industry == industry
 	if usable_index != (-1 if heads.is_empty() else heads[0]): return false
+	if not industry.is_empty():
+		if not Heads.problem(industry.get("tools")).is_empty() or not industry.get("machines") is Dictionary: return false
+		_industry = industry.duplicate(true)
+		for head: int in heads: _definitions[head] = Heads.entry(industry.tools,head)
+		if industry.tools.mode == "finite" and industry.tools.stock.charge: charge = industry.tools.stock.initial
 	_heads = heads.duplicate()
 	_power = power
 	_rack_enabled = true
@@ -222,7 +259,10 @@ func pre_advance(action: Dictionary, fallback_aim: Vector2, allowed: bool) -> vo
 		aim = fallback_aim
 	if aim.length_squared() > 0.00001:
 		_requested_aim = aim.normalized()
-	_rig.set_equipment_aim(_requested_aim, state in ["held", "none"], _rack_enabled)
+	if _industry.is_empty():
+		_rig.set_equipment_aim(_requested_aim, state in ["held", "none"], _rack_enabled)
+	else:
+		_rig.set_equipment_aim(_requested_aim, state in ["held", "none"], true, _head().get("aim_speed",1.0))
 
 
 func advance(action: Dictionary, delta: float, current_tick: int, generation: int, deadline: int, allowed: bool) -> void:
@@ -232,7 +272,9 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 	_generation = generation
 	_deadline = deadline
 	cooldown = maxf(0.0, cooldown - minf(delta, 1.0 / 30.0))
-	charge = minf(100.0, charge + minf(delta, 1.0 / 30.0) * 6.0)
+	_jam = maxf(0.0, _jam - minf(delta,1.0 / 30.0))
+	if _industry.is_empty():
+		charge = minf(100.0, charge + minf(delta, 1.0 / 30.0) * 6.0)
 	if not allowed:
 		cancel(generation)
 		return
@@ -242,6 +284,22 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 		for button: String in BUTTON_KEYS:
 			pressed[button] = bool(action.get(button, false)) and not bool(_buttons.get(button, false))
 			_buttons[button] = bool(action.get(button, false))
+		if not _industry.is_empty():
+			if _pending.is_empty() and action.get("machine_kind","") != "": _machine_kind = action.machine_kind
+			var operation := ""
+			for key: String in INDUSTRY_KEYS:
+				if not pressed[key]: continue
+				if operation != "" or pressed.trigger or pressed.alternate or pressed.cycle or pressed.drop or pressed.attach or pressed.interact:
+					_refuse("ambiguous_action")
+					return
+				operation = key
+			if not operation.is_empty():
+				if _pending.is_empty(): _request(operation,1.0)
+				else: _refuse("pending")
+				return
+			if _jam > 0 and (action.trigger or action.alternate):
+				_refuse("impact_jam")
+				return
 		if _rack_enabled:
 			if not _pending.is_empty() and (pressed.cycle or pressed.drop or pressed.attach or pressed.interact):
 				_refuse("pending")
@@ -259,12 +317,13 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 				return
 		if requested != usable_index:
 			if can_select(requested):
+				_remember_processor()
 				usable_index = requested
 				equipment_epoch += 1
 				_retire_pending()
 				if salvage != null: salvage.cancel()
 				_rearm = bool(action.trigger) or bool(action.alternate)
-				processor_state = {"state":"inactive"}
+				processor_state = _stowed.get(usable_index,{"state":"inactive"}).duplicate()
 				state = "held" if usable_index >= 0 else "none"
 				last_result = "equipped_release_to_arm" if _rearm else ("equipped" if usable_index >= 0 else "unequipped")
 				return
@@ -300,7 +359,7 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 					if not _processor_available():
 						_refuse("exhausted_device")
 						return
-					if cooldown > 0.0 or charge < float(Catalog.entry(usable_index).cost):
+					if cooldown > 0.0 or charge < float(_head().cost):
 						_refuse("cooldown" if cooldown > 0.0 else "resource")
 						return
 				_deploy_power = power
@@ -326,13 +385,25 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 					_refuse("equipment_not_held")
 	elif action.is_empty():
 		_buttons.clear()
-	if _deploy_intent and state == "released":
+	if _deploy_intent and state == "released" and _pending.is_empty():
 		_settle_deployment()
 
 
+# A rapid pickup or cycle can return to a head before the worker publishes
+# another row. Preserve only its last confirmed counters. The worker owns
+# admission and history, and a copied UI observation cannot refill either.
+func _remember_processor() -> void:
+	if _industry.is_empty() or not processor_state.has("stock") or Catalog.category_for(usable_index) != Catalog.CATEGORY_OBJECT:
+		return
+	var progress := {"state":"inactive"}
+	for key: String in ["stock","age","cycles","lifetime","cooldown"]:
+		if processor_state.has(key): progress[key] = processor_state[key]
+	_stowed[usable_index] = progress
+
+
 func _processor_available() -> bool:
-	return processor_state.get("stock", 1) > 0 \
-		and processor_state.get("age", 0.0) < processor_state.get("lifetime", 45.0)
+	if processor_state.get("stock",1) <= 0 and Heads.Stock.batch_limited(_stock,_head().id): return false
+	return not _stock.get("devices",true) or processor_state.get("age",0.0) < processor_state.get("lifetime",45.0)
 
 
 func _drop(deploy: bool) -> void:
@@ -362,7 +433,8 @@ func _attach() -> void:
 	state = "held" if usable_index >= 0 else "none"
 	_deploy_intent = false
 	_rearm = true
-	processor_state = {"state": "inactive"}
+	_remember_processor()
+	processor_state = _stowed.get(usable_index,{"state":"inactive"}).duplicate()
 	last_result = "reattached_release_to_arm"
 	_rig.refresh_observation()
 
@@ -394,22 +466,23 @@ func _settle_deployment() -> void:
 func _request(operation: String, power: float) -> void:
 	if not _pending.is_empty():
 		return
+	var local := operation == "interact" or operation in INDUSTRY_KEYS
 	var payload_alternate: bool = operation == "alternate" and Catalog.category_for(usable_index) == Catalog.CATEGORY_PROJECTILE
-	if operation not in ["deploy", "interact"] and not payload_alternate and cooldown > 0.0:
+	if not local and operation != "deploy" and not payload_alternate and cooldown > 0.0:
 		_refuse("cooldown")
 		return
 	if power <= 0.0 and not payload_alternate:
 		_refuse("zero_power")
 		return
-	var definition_value: Dictionary = Catalog.entry(usable_index)
+	var definition_value: Dictionary = _head()
 	# U01-U32 costs are authored per accepted activation; power controls the
 	# effect, not its accounting charge. The worker owns the final decision.
 	var required: float = float(definition_value.get("cost", 0.0))
-	if charge < required and not payload_alternate and operation != "interact":
+	if charge < required and not payload_alternate and not local:
 		_refuse("resource")
 		return
 	var pose: Dictionary = _rig.equipment_mount_state()
-	if pose.is_empty() or (operation not in ["deploy", "interact"] and not payload_alternate and not bool(pose.clearance)):
+	if pose.is_empty() or (not local and operation != "deploy" and not payload_alternate and not bool(pose.clearance)):
 		_refuse("muzzle_blocked")
 		return
 	_request_sequence += 1
@@ -506,6 +579,7 @@ func accept_receipt(receipt: Dictionary, generation: int, current_tick: int, dea
 			magnitude = 0.0
 		elif operation == "alternate":
 			magnitude *= 0.35
+		if not _industry.is_empty(): magnitude *= float(_head().get("recoil",1.0))
 		last_recoil = _rig.apply_equipment_recoil(magnitude)
 	return true
 
@@ -528,6 +602,11 @@ func accept_readback(row: Dictionary, feedback: Dictionary, generation: int) -> 
 	cooldown = float(row.cooldown)
 	if _rack_enabled:
 		_interaction = row.get("interaction", {}).duplicate(true)
+		if not _industry.is_empty() and row.has("stock"):
+			_configured = true
+			_stock = row.stock.duplicate(true)
+			_machines = feedback.get("machines",{}).duplicate(true)
+			_wet = row.get("wet",false)
 		if state == "held" and row.has("storage"):
 			processor_state = row.storage.duplicate(true)
 	if row.get("cell_patch") is Dictionary:
@@ -547,7 +626,7 @@ func accept_readback(row: Dictionary, feedback: Dictionary, generation: int) -> 
 	return true
 
 
-func observation() -> Dictionary:
+func observation(include_network := true) -> Dictionary:
 	if _absent:
 		return {"preparation": "none", "state": "none", "usable_index": -1,
 			"body_id": 0, "available": false, "ready": false, "cell_patch": {}}
@@ -561,7 +640,7 @@ func observation() -> Dictionary:
 		result["rack"] = _heads.duplicate()
 		result["power"] = _power
 		result["interaction"] = _interaction.duplicate(true)
-	var definition_value: Dictionary = Catalog.entry(usable_index)
+	var definition_value: Dictionary = _head()
 	result.merge({"instance_id": instance_id, "equipment_epoch": equipment_epoch, "body_id": body_id,
 		"usable_index": usable_index, "usable_id": str(definition_value.get("id", "")),
 		"name": str(definition_value.get("name", "None")), "category": str(definition_value.get("category", "")),
@@ -574,6 +653,20 @@ func observation() -> Dictionary:
 		"accepted_uses": accepted_uses, "refused_uses": refused_uses, "last_recoil": last_recoil,
 		"deploy_intent": _deploy_intent, "processor_state": processor_state.duplicate(true),
 		"cell_patch": _cell_patch.duplicate(true), "projectiles": _projectiles.duplicate(true)}, true)
+	if not _industry.is_empty():
+		result["industry"] = definition_value.duplicate(true)
+		result["stock"] = _stock.duplicate(true)
+		# Copy large installation telemetry once for a full observation.
+		# Issuing a keyboard lease only needs the selected head and local control.
+		if include_network: result["machines"] = _machines
+		result["machine_kind"] = _machine_kind
+		result["wet"] = _wet
+		result["jam"] = _jam
+		if _jam > 0: result.ready = false
+		if result.ready and _stock.get("materials",false):
+			var needed := Heads.ammo(definition_value)
+			if needed > 0 and int(_stock.amounts.get(needed,0)) < (int(_stock.water_unit) if needed == 3 else 1):
+				result.ready = false
 	if _rack_enabled and result.ready:
 		if definition_value.category == Catalog.CATEGORY_OBJECT:
 			result.ready = _processor_available()
@@ -592,6 +685,9 @@ func frame(generation: int, current_tick: int, deadline: int, enabled: bool, par
 		"muzzle": pose.muzzle, "direction": pose.aim_direction, "owner_origin": pose.owner_origin,
 		"active": enabled and current_tick < deadline, "lease_deadline": deadline, "parts": parts.duplicate(true)}
 	if _rack_enabled: packet["rack"] = true
+	if not _industry.is_empty():
+		packet["machine_kind"] = _machine_kind
+		if not _configured: packet["industry"] = _industry.duplicate(true)
 	return packet
 
 

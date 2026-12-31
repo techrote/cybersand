@@ -10,6 +10,8 @@ related-documents: [breakable-worlds.md, cableworks.md, ../systems/actor-usables
 
 # Deckwalker
 
+For the separate continuation see [Industry and Improvisation](industry.md). The following controls and evaluation record describe the original Annex.
+
 ## Starting point and implementation plan
 
 The independent draft starts at `e976957db08a2406361effc1b52fdfd7e3496caf`.

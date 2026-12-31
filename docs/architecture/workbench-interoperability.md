@@ -10,6 +10,8 @@ related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mec
 
 # Workbench interoperability for vehicles and destruction
 
+[Industry](../operations/industry.md) enrolls one runner in the same session. An optional subdocument configures the accepted equipment frame. The cellular worker services machine ports and stock under its existing exclusive World access. The main thread handles grip, payload impulses and presentation from copied observations. Installation footprints occupy Play independently of visual trim and foreground contact. An authoring change to a bound frame is staged against the editable baseline and ordered paint overlays before restart. Ordinary saves exclude live machine damage, stock transfers and hand targets.
+
 [Deckwalker](../operations/deckwalker.md) adds an optional versioned start to the same Setup. The runner is an existing Acrobat instance. Its input and local traversal observations pass through the physical session. The mechanical owner accepts equipment requests at the joined material and body boundary. A nearby Cableworks pilot transfer changes the active lease and retains both poses. Course counts device work only from consecutive accepted steps. The editable start omits transient health, inventory spending and damage.
 
 ## From Maps to Test copy

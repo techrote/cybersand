@@ -300,6 +300,8 @@
     "operations/materials-reactions-light.md",
     "operations/cableworks.md",
     "operations/deckwalker.md",
+    "operations/industry.md",
+    "operations/industry-journal.md",
     "operations/destruction-at-scale.md",
     "operations/reaction-quality.md",
     "operations/full-material-pass.md",

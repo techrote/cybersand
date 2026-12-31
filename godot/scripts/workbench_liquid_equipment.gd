@@ -96,6 +96,8 @@ var _nozzle_refused := {}
 var _pump := false
 var _stock := 0
 var _supplied := 0
+var _actor_in := 0
+var _actor_out := 0
 var _pipe_capacity := 0
 var _links: Array[Dictionary] = []
 var _ticks := 0
@@ -240,6 +242,8 @@ func _reset_runtime() -> void:
 	_pump = false
 	_stock = 0
 	_supplied = 0
+	_actor_in = 0
+	_actor_out = 0
 	_pipe_capacity = 0
 	_links = []
 	_ticks = 0
@@ -662,11 +666,11 @@ func _place_full(world: Object, cell: Vector2i, column: bool) -> bool:
 # The local pilot uses the same serial and controls as the Water panel.
 # Resolve from a copied rig origin on the exclusive World owner. No pointer
 # coordinate or device index from a producer is trusted.
-func nearby_device(origin: Vector2) -> Dictionary:
+func nearby_device(origin: Vector2, nozzle_only: bool = false) -> Dictionary:
 	if not configured: return {}
 	var nearest := {}
 	var limit := 14.0 * 14.0
-	for index: int in range(_valves.size() + 2):
+	for index: int in range(_valves.size() + 1 if nozzle_only else 0, _valves.size() + 2):
 		var area: Rect2i
 		var kind: String
 		var active: bool
@@ -695,6 +699,26 @@ func nearby_device(origin: Vector2) -> Dictionary:
 	return nearest
 
 
+# Hand delivery at a visible nozzle. Both bins use the exact same native
+# Water unit, including fragments. Neither operation creates or erases cells.
+func transfer_water(stock, owner: int, into_pipe: bool) -> Dictionary:
+	if not configured or _nozzle.x < 0 or _unit <= 0 or _unit != stock.water_unit:
+		return {"accepted":false,"reason":"no_pipe"}
+	var count := mini(_pipe_capacity - _stock,stock.get_amount(owner,WATER)) if into_pipe \
+		else mini(_stock,stock.room(owner,WATER))
+	count = mini(count,16 * _unit)
+	if count <= 0: return {"accepted":false,"reason":"empty_source_or_full_destination"}
+	if into_pipe:
+		if not stock.withdraw(owner,WATER,count): return {"accepted":false,"reason":"water_shortfall"}
+		_stock += count
+		_actor_in += count
+	else:
+		if not stock.deposit(owner,WATER,count): return {"accepted":false,"reason":"water_bin_full"}
+		_stock -= count
+		_actor_out += count
+	return {"accepted":true,"reason":"pipe_filled" if into_pipe else "water_drawn","amount":count,"material":WATER}
+
+
 func receipt() -> Dictionary:
 	var counts := {}
 	for material: int in _drained_cells: counts[str(material)] = _drained_cells[material]
@@ -714,7 +738,7 @@ func receipt() -> Dictionary:
 		"nozzle":{"installed":_nozzle.x >= 0,"on":_nozzle_on,"angle":_angle,"speed":_speed,"rate":_nozzle_rate,
 			"emitted":_emitted,"cell_emissions":_cell_emissions,"injected_water":_injected_water,"topped_up":_topped_up,
 			"column_injections":_column_injections,"refused":_nozzle_refused.duplicate()},
-		"pipe":{"pump":_pump,"stock":_stock,"supplied":_supplied,"capacity":_pipe_capacity},
+		"pipe":{"pump":_pump,"stock":_stock,"supplied":_supplied,"capacity":_pipe_capacity,"actor_in":_actor_in,"actor_out":_actor_out},
 		"links":_links.map(func(link: Dictionary) -> Dictionary: return {"when":link.when,"do":link.do,"done":link.done,"held":link.held}),
 		"last":_last.duplicate(),"last_refusal":_last_refusal,"refused":_refused,
 		"observation_serial":_observation_serial,"observations":_observations.duplicate(true)}

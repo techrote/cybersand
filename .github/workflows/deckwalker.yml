@@ -3,7 +3,7 @@ name: Deckwalker Windows Workbench
 on:
   workflow_dispatch:
   push:
-    branches: [codex/deckwalker]
+    branches: [codex/deckwalker, codex/deckwalker-industry]
 
 permissions:
   contents: read

@@ -37,7 +37,7 @@ const FINISH_REGION := "finish_region"
 # actions are always local to a live play session.
 const ROUTE_EVENTS := "route_events"
 const MAX_ROUTE_EVENTS := 16
-const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey","checkpoint","operate","process"]
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey","checkpoint","operate","process","produce","supply","service"]
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
@@ -710,6 +710,9 @@ static func route_action_label(action: String) -> String:
 		"checkpoint": return "Checkpoint · recover"
 		"operate": return "Operate device"
 		"process": return "Process material"
+		"produce": return "Run installation"
+		"supply": return "Load storage"
+		"service": return "Restore machinery"
 		"mark": return "Mark progress"
 		"pause": return "Pause"
 		"pilot": return "Pilot another"
@@ -727,6 +730,9 @@ static func route_action_hint(action: String) -> String:
 	match action:
 		"checkpoint": return "Enter to record the split and restore health. Retry still rebuilds the start."
 		"operate": return "Use a local control in this area. A new accepted interaction is required."
+		"produce": return "Complete a new batch on an installed processor in this area."
+		"supply": return "Transfer a cell into a hopper or Water sentry in this area."
+		"service": return "Repair or place a machine in this area."
 		"process": return "Complete a new recipe with a deployed processor inside this area."
 		"mark": return "Enter from outside to mark the checkpoint."
 		"pause": return "Enter from outside to pause."
@@ -975,8 +981,16 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			var control := ActorCatalog.control_for(a)
 			if not control.enabled or control.source != "human": return "Starting pilot must have human control."
 	if value.has("deckwalker"):
-		var why := Deckwalker.problem(value.deckwalker,value.actors)
+		var why := Deckwalker.problem(value.deckwalker,value.actors,size)
 		if not why.is_empty(): return why
+	# Only the enrolled runner receives installation readback. A generic
+	# "current pilot" step can still be completed after transferring back.
+	for job: Dictionary in value.get(ROUTE_EVENTS,[]):
+		if job.action not in ["produce","supply","service"]: continue
+		if not value.get("deckwalker",{}).has("industry"):
+			return "Enable Industry or remove the installation steps in Course first."
+		if job.actor!=0 and job.actor!=value.deckwalker.actor:
+			return "Assign installation steps to the Industry runner or Current pilot in Course."
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."
@@ -1361,6 +1375,7 @@ static func read_path(path: String) -> Dictionary:
 # All save envelopes carry Setup-v2. Restore authored integer identities
 # in place only after strict validation of the decoded JSON.
 static func canonical_start(setup_data: Dictionary) -> Dictionary:
+	if setup_data.has(LOOKS_KEY): setup_data[LOOKS_KEY] = int(setup_data[LOOKS_KEY])
 	if setup_data.has("deckwalker"): Deckwalker.canonical(setup_data.deckwalker)
 	if setup_data.has("structures"): Structures.canonical(setup_data.structures)
 	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:

@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental U01-U32 catalogue, physical equipment and deployed processors; retained sampled equipment compatibility, copied control and native material authority
 canonical-for: [actor-usables-catalogue, actor-usable-behaviour, actor-usable-control]
-last-reviewed: 2026-12-30
+last-reviewed: 2026-12-31
 related-documents: [physical-actor-rigs.md, actor-rigs.md, actor-control-prototypes.md, materials-and-rule-kernels.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md, ../operations/local-build-and-validation.md, ../reference/status-and-roadmap.md, ../audits/2026-10-19-act005-physical-usables.md]
 ---
 
@@ -79,6 +79,111 @@ and successful cycles on a placed processor. Other actors retain their own
 equipment. Saving the editable start records the initial rack and power.
 Restart discards spent charge, payloads, processing and loose poses.
 
+## Industry equipment and supplies
+
+Open **Deckwalker → Author → Equipment** for the selected runner. **Original**
+clears the selected head's overrides. Select **Legacy** in Resources to use
+the base charge, wear and sink rules below. Existing documents without the
+optional Industry block retain those rules. A new Industry start defaults to
+**Creative**. Apply rebuilds the start. Save it to keep the definitions,
+initial rack, supplies and installations together. Personal presets are local
+authoring copies. Play state, including recovered stock, stays in that run.
+
+The [editor](../../godot/scripts/industry_editor.gd) and cellular owner share
+[version 1 definitions](../../godot/scripts/industry_heads.gd).
+`deckwalker.industry.tools` contains `version`, `mode`, `heads` and `stock`.
+Each sparse head row uses a U01–U32 ID. Its name can change while its operation,
+mount, history key and recipe retain their identities. A rack has one setting
+per base ID. Choose a different preset to compare another tuning of that head.
+Unknown fields, invalid materials, non-finite numbers and incompatible
+operation settings fail validation before admission.
+
+| Family | Examples of controls and effects |
+|---|---|
+| All heads | Shared battery cost, cooldown, joint aiming rate, cue flash, pitch and volume. A held tool or launcher can scale its accepted recoil. |
+| U01–U12 | Reach, cell limit and operation-specific pattern. Change the fan geometry, bead width, stamp shape or excavation radius. Cutters can replace a selected material. Rust repair consumes one Metal per converted Rust in finite play. |
+| U13–U22 | Speed, drop, flight time, direct actor damage and appropriate fuse, impact radius, fragment count, sensor, penetration or rebound controls. A launched payload retains its owner's settings after a switch. |
+| U23–U32 | Mounted batch allowance, lifetime, processing interval and applicable sensor radius. Feed, catalyst and clear output checks remain mandatory. A separate anchored installation uses its [machine plan](../../godot/scripts/industry_machine_layout.gd). |
+
+The 36 presets include Loam bed, Trellis pin, Bank moss, Leak stopper,
+Clay recovery, Liquid trigger, Pulse witness, Signal trace and Mortar graft.
+Try a Trellis Bud directly above Rich or Spent Loam with fresh Water beside
+the root. Let Swell Clay settle beside Water. Wet a Lime Mortar joint and let
+it dry. Connect a Moist Cell to a Signal Lamp with Synaptech before flooding
+the sensor. Depositing these materials starts ordinary
+[native rules](materials-and-rule-kernels.md). Support, room, timing and
+neighbours determine the result. The preview shows candidate positions for
+the primary action at rack power. Original stamps mark the centre and four
+diagonals. Cross uses the four axial neighbours instead. Hollow Patch marks
+require nearby matching material. The schematic cannot predict a trajectory's
+contacts, growth or circuit response.
+
+### Resource rules
+
+| Mode | Account and constraints |
+|---|---|
+| Creative | No charge spending, ammunition cost, material cost or mounted device wear. Cooldowns, reach, valid contacts, recipe inputs and bounded work still apply. |
+| Legacy | 100 shared charge, six charge per simulation second, mounted device wear, free emission. U08–U10 default to Sink. |
+| Finite | Independent switches for charge, material supply and device limits. Defaults are 100 initial charge, zero passive recharge, no initial materials and 256 full cell equivalents per bin. U08–U10 default to Collect. |
+
+The Lab reports charge and material spending separately. An unlimited output
+can still cost charge. In play a filtered collector shows the actual bin even
+when spending is disabled. An unfiltered intake shows Collect or Sink. Hover
+the supply label for all live bins and exact Water units.
+
+Set finite battery capacity to 1–100, starting charge to 0–capacity, recharge
+to 0–30 per second and each material's starting cells to 0–hold. Hold is a
+shared per-material limit of 1–8,192 cells. Leave a source of Coal or enable
+recharge if tools can empty the battery. A collection tool also needs enough
+charge to work. The [inventory](../../godot/scripts/industry_stock.gd) is
+created once for the enrolled physical actor in the worker epoch. A new head,
+pilot handoff or repeated configuration cannot refill it. The original
+instance, body and last accepted equipment epoch stay bound through suspension,
+including a pause with no actor rows. An empty rack still permits local
+machine and supply actions.
+
+* **Sink** destroys the eligible cells. **Collect** admits a cell only if its
+  supported bin can take the entire quantity. A full or unsupported bin leaves
+  that cell in the World. Use a material filter to protect nearby stock.
+  The original powder family is unchanged. Select Swell Clay explicitly to
+  recover dry grains. The swollen solid stays in place.
+* Water uses integer native units. One full cell equals the World's reported
+  maximum. Removal accounts for visible quantity plus pressure overfill.
+  Emission requires a whole cell. Fractions remain available for transfer.
+  All other bins count occupied material slots. Re-emission initializes
+  the native state, so temperature, wetness, stored signals and motion do
+  not travel with a slot. Used Rich Loam, spent Thirst Moss and grown
+  Trellis stem segments cannot be harvested as fresh stock. Damp Sand,
+  Dust and Gunpowder stay in place until dry. Their native wetness describes
+  powder behaviour and carries no separate liquid quantity.
+* With material limits enabled, only accepted deposits and replacements
+  spend stock. U18–U21 reserve available whole payload slots at launch.
+  Their space stays reserved in the pack. Only actual output is consumed.
+  Expiry, missed contact or blocked output releases the remainder. Other
+  launchers use one Metal per launch. U17 fragments share that cost.
+  U19 and U22 retain the native Fire trigger. Processor recipes count
+  authored input and output slots as described below. When material limits
+  apply, mounted recipes wait for a whole Water slot before consuming any
+  ingredient. A mounted Firewarden has a sealed pulse allowance. Turning
+  off device wear can extend its service life, but those pulses still run
+  out while material limits apply.
+
+| Default key | Local action while piloting the Industry runner |
+|---|---|
+| R / 0 | Draw Water from a visible nozzle reservoir / return Water, up to 16 full cells per press including any fraction. A blocked outlet or full bin refuses the transfer and leaves Coal untouched. Away from a nozzle, R spends one Coal for up to 25 charge. |
+| 7 / 8 | Load / unload one matching whole cell at a hopper or persistent Firewarden. Machine storage accepts its own configured material list. |
+| J / K | Place the selected machine on clear support / pack the intact unit. A packed unit of the chosen kind is reused first. A fresh build spends one Metal per frame cell under material limits. |
+| I / H | Operate the targeted machine / repair missing frame cells with Metal. A machine takes priority over the ordinary I interactions in reach. |
+
+The existing equipment command accepts the additional edges `machine_place`,
+`machine_recover`, `machine_use`, `machine_repair`, `machine_load`,
+`machine_unload`, `refill` and `deposit`, plus an optional `machine_kind`.
+Choose one operation per edge. The owner supplies the pose and decides
+reachability. Copied `equipment.industry`, `stock` (including `amounts`,
+`in_flight` and `water_unit`), `machines`, `wet`, `jam` and `last_receipt`
+expose applied settings, quantities, proximity and outcomes. If Tool shock
+is enabled, a hard contact can jam firing for up to 1.5 simulated seconds.
+
 ## F5 and sampled compatibility controls
 
 Open **F5**, select the actor rig as usual, then choose equipment. **Equip only**
@@ -131,7 +236,8 @@ parts, rather than an aggregate actor rectangle. Emitted materials subsequently 
 interaction rules; usable code does not duplicate Acid, Fire, Water or growth
 chemistry.
 
-The vacuum and drain are explicit sinks. Removed slots are not hidden inventory.
+The base vacuum and drain are explicit sinks. Industry collection is opt-in
+outside finite play.
 
 ## U13–U22: ballistic payloads
 
@@ -155,8 +261,8 @@ pixel-material `Rocket`.
 A swept non-owner actor contact publishes a bounded hit receipt containing tick,
 owner, target, projectile and usable identity. Physical hits also identify the
 target body part. Accepted physical use applies bounded recoil through the
-main-thread equipment owner. The catalogue does **not** add health, damage numbers
-or a general damage/impact impulse system.
+main-thread equipment owner. An Industry runner's shot can carry authored
+damage in its hit receipt. Optional game rules own health and damage application.
 
 Fuse time is simulation time and still advances if the movement read budget is
 exhausted; position remains at the last verified point. Collision sweep examines
@@ -300,8 +406,8 @@ compatibility route retains its 1024 × 1024 bounds.
 | Material reads per usable owner step | 2,048 |
 | Material writes per usable owner step | 128 |
 | Projectile trace samples | 96 |
-| Shared actor equipment charge | 100 |
-| Charge regeneration | 6 per simulation second |
+| Legacy shared actor equipment charge | 100 |
+| Legacy charge regeneration | 6 per simulation second |
 | Maximum accepted usable delta | 1/15 second |
 
 Capacity exhaustion refuses/defer work; it does not silently replace another
@@ -334,6 +440,10 @@ godot --headless --path godot -s res://tests/test_usable_session.gd
 godot --headless --path godot -s res://tests/test_actor_usables_integration.gd
 godot --headless --path godot -s res://tests/test_physical_usables_runtime.gd
 godot --headless --path godot -s res://tests/test_deckwalker_kit.gd
+godot --headless --path godot -s res://tests/test_industry_heads.gd
+godot --headless --path godot -s res://tests/test_industry_heads_living.gd
+godot --headless --path godot -s res://tests/test_industry_stock.gd
+godot --headless --path godot -s res://tests/test_industry_stock_lifetime.gd
 godot --headless --path godot -s res://tests/test_deckwalker_equipment_play.gd -- --map=deckwalker --pilot-by-instance --desk --lighting
 ```
 

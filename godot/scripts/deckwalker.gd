@@ -9,6 +9,8 @@ const REACH := 31.0
 var camera := Handling.new()
 var wb: Control
 var panel: Window
+var lab: Window
+var industry_view := preload("res://scripts/industry_overlay.gd").new()
 var _status := Label.new()
 var _tool := Label.new()
 var _pass: Button
@@ -41,6 +43,8 @@ func mount(bench: Control) -> void:
 	wb.actions.register_action("drive.deckwalker","Deckwalker · Start and controls",
 		"Player spawn, Arcade and Physical handling, kit, decks and course. Ctrl+Shift+D",open)
 	wb._button(self,"Deckwalker",open).tooltip_text = "Ctrl+Shift+D · Author this start and remap controls"
+	wb.actions.register_action("drive.equipment_lab","Equipment Lab","Edit heads, resources, installations, grip and contracts. Ctrl+Shift+E while paused or piloting the runner",open_lab)
+	wb._button(self,"Equipment",open_lab).tooltip_text = "Tools, stock, machines and contracts · Ctrl+Shift+E while paused or piloting the runner"
 	_swap = wb._button(self,"A/B",compare)
 	_swap.tooltip_text = "Backslash swaps Arcade and Physical without restarting or changing equipment"
 	for label: Label in [_status,_tool]:
@@ -48,7 +52,8 @@ func mount(bench: Control) -> void:
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		add_child(label)
 	_status.modulate = Color("8ae5d7")
-	_tool.size_flags_stretch_ratio = 1.5
+	_tool.size_flags_stretch_ratio = 2.2
+	industry_view.mount(wb,self)
 	_pass = wb._button(self,"Transfer · `",transfer)
 	_pass.tooltip_text = "Take control of a nearby rig. Each body stays where it is."
 	_restart = wb._button(self,"Again",retry)
@@ -57,6 +62,7 @@ func mount(bench: Control) -> void:
 
 func installed() -> void:
 	_config = wb.applied.get("deckwalker",{})
+	industry_view.reset(_config.has("industry"))
 	wb.foreground.fade = _config.get("fade",false)
 	_step = -1
 	_origin = -1
@@ -68,6 +74,7 @@ func installed() -> void:
 	checkpoint = ""
 	failed = ""
 	if is_instance_valid(panel): panel.hide()
+	if is_instance_valid(lab): lab.hide()
 	var session: Node = wb.host.physical_actor_session
 	visible = false
 	if session == null: return
@@ -80,7 +87,12 @@ func installed() -> void:
 	_session = session.get_instance_id()
 	_epoch = session.epoch
 	var slot: int = session.slot_for_instance(_config.actor)
-	if not Kit.configure(session,slot,_config.kit):
+	var industry: Dictionary = _config.get("industry",{})
+	session.industry_contact = industry.get("hits",false)
+	if not Start.Industry.Grip.install(wb,industry.get("grip",{})):
+		wb.refuse("Industry grip rejected by the current rig.")
+		return
+	if not Kit.configure(session,slot,_config.kit,industry):
 		wb.refuse("Deckwalker loadout rejected by the physical mount.")
 		return
 	Handling.apply(session,_config.handling,_config.actor)
@@ -154,7 +166,13 @@ func completed_step() -> void:
 	_step = now
 	_last_id = id
 	_peer = _near(id,pos)
+	var damage := industry_view.step(session,consecutive,id==_config.actor)
 	if _config.health > 0 and id == _config.actor:
+		if damage>0 and _config.industry.hits and now>=_hurt:
+			health = maxi(0,health-damage)
+			_hurt = now+42
+			_damage_tick = now
+			_tell("Payload hit · −%d" % damage)
 		# An articulated landing can take several solver intervals. Require
 		# actual bearing and compare descent relative to this contact point.
 		var rig: Node = session._rigs[wb.pilot_slot]
@@ -235,6 +253,10 @@ func key_input(event: InputEvent) -> bool:
 	if focus is LineEdit or focus is TextEdit or not wb.host._actor_window_has_focus(): return false
 	if event is InputEventKey and event.pressed and not event.echo and not (event.alt_pressed or event.meta_pressed):
 		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_D: return open()
+		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_E:
+			# Other pilots can combine pump, brace and trim in flight or at sea.
+			if wb.host.paused or (_current() and wb.pilot_id() == _config.actor): return open_lab()
+			return false
 		if not _config.is_empty() and not event.ctrl_pressed:
 			if event.keycode == KEY_BACKSLASH: return compare()
 			if event.keycode == KEY_QUOTELEFT and not wb.host._actor_input_rearm: return transfer()
@@ -242,6 +264,16 @@ func key_input(event: InputEvent) -> bool:
 		var pads := Input.get_connected_joypads()
 		if not pads.is_empty() and event.device == pads[0] and not wb.host._actor_input_rearm: return transfer()
 	return Handling.key_input(wb,event)
+
+
+func open_lab() -> bool:
+	if not wb.applied.has("deckwalker"): return open()
+	if wb.busy(): return wb.refuse("Wait for the installed start.")
+	if not wb.host.paused and not wb.toggle_pause(): return false
+	if not is_instance_valid(lab):
+		lab = preload("res://scripts/industry_lab.gd").new()
+		lab.mount(self)
+	return lab.present()
 
 
 func open() -> bool:
@@ -268,6 +300,13 @@ func refresh() -> void:
 	_restart.visible = wb.host.paused and not wb.breakable.awake
 	var view: Dictionary = wb.actor_observation(pilot) if runner else {}
 	var state := "Paused · P" if wb.host.paused else str(view.get("player_movement",{}).get("mode","Pilot")).capitalize()
+	industry_view.update_hud(view.get("equipment",{}),runner)
+	var hand: Dictionary = view.get("grip",{})
+	if not wb.host.paused and not hand.is_empty():
+		if hand.held or hand.braced: state = str(hand.mode).capitalize()
+		elif hand.wet: state += " · wet"
+		if hand.get("refusal","") not in ["","ready","idle","released","cancelled"] and not hand.held:
+			state += " · "+str(hand.refusal).replace("_"," ")
 	if _config.health > 0: state += "   ♥ %d/%d" % [health,_config.health]
 	if _config.seconds > 0: state += "   %ds" % maxi(0,_config.seconds-int((_step-_origin)/60.0))
 	if now < _notice_until: state = _notice
@@ -277,6 +316,9 @@ func refresh() -> void:
 	_tool.text = Kit.summary(view.get("equipment",{})) if runner else "Return within 31 cells of the runner to transfer"
 	if runner and not view.get("equipment",{}).get("interaction",{}).is_empty():
 		_tool.text += " [%s]" % Handling.caption(_config.handling,"interact")
+		var near: Dictionary = view.equipment.interaction
+		if near.get("kind")=="hopper":
+			_tool.text += " · %d/%d" % [near.stored,near.capacity]
 	elif runner and wb.host.paused and not _config.kit.items.is_empty():
 		_tool.text += "    %s use" % Handling.caption(_config.handling,"trigger")
 		if _config.kit.items.size()>1: _tool.text += "   %s cycle" % Handling.caption(_config.handling,"cycle")

@@ -14,6 +14,10 @@ var _ladder := {}
 var _grip := ""
 var _ledge := 0
 var _mantle := 0
+var _edges := {}
+var _crest_steps := 0
+var _ledge_height := 0.0
+var _recovery := ""
 var _refusal := ""
 var _feet := 0.0
 var _candidate := {}
@@ -44,6 +48,8 @@ func unbind(rig) -> void:
 func cancel() -> void:
 	_grip = ""
 	_mantle = 0
+	_crest_steps = 0
+	_recovery = ""
 	_refusal = ""
 	# A live drop filter belongs to contact, not to the revoked command.
 
@@ -80,6 +86,9 @@ func sense(rig) -> void:
 	_candidate = {}
 	_ladder = {}
 	_ledge = 0
+	_ledge_height = 0.0
+	_edges.clear()
+	var assisted: bool = rig._industry != null and rig._industry.config.assist
 	var p: Vector2 = rig.centre()
 	var box := _bounds(rig)
 	_feet = box.end.y
@@ -97,6 +106,7 @@ func sense(rig) -> void:
 		var dx := p.x-clampf(p.x,area.position.x,area.end.x)
 		if rig._cable == null and absf(dx) <= 9.0 and absf(dx) > 2.0 and y >= p.y-6.0 and y < _feet-1.0:
 			_ledge = -signi(roundi(dx))
+			if assisted: _edges[_ledge] = {"rise":_feet-y,"point":Vector2(p.x-dx,y),"velocity":Vector2.ZERO}
 		if box.position.x >= area.end.x or box.end.x <= area.position.x: continue
 		var gap := y-_feet
 		if gap >= -1.0:
@@ -109,7 +119,22 @@ func sense(rig) -> void:
 	if not _candidate.is_empty():
 		rig._support = {"normal":Vector2.UP,"kind":"deck","surface":_candidate.id,
 			"rid":_candidate.body.get_rid(),"velocity":Vector2.ZERO,"position":Vector2(p.x,_candidate.box.position.y)}
-	if rig._cable == null and _ledge == 0 and rig._sensors.ceiling_distance > 13.0:
+	if assisted:
+		# Revalidate both nearby lips every turn. A cylinder, sloping
+		# fragment or heap of rubble may change while the feet approach it.
+		for side: int in [-1,1]:
+			var end := Vector2(p.x+7.0*side,_feet)
+			var hit: Dictionary = rig._ray(end-Vector2(0,19),end)
+			if hit.is_empty() or hit.normal.y > -0.65: continue
+			var rise := _feet-float(hit.position.y)
+			if rise < 1.7 or rise>17.5 or rise < _edges.get(side,{}).get("rise",0.0): continue
+			if not rig._support.is_empty() and rig._support.normal.y>-0.93 and hit.rid==rig._support.rid: continue
+			_point_velocity(hit)
+			_edges[side] = {"rise":rise,"point":hit.position,"velocity":hit.velocity}
+		if not _edges.is_empty():
+			_ledge = int(rig._facing) if _edges.has(int(rig._facing)) else int(_edges.keys()[0])
+			_ledge_height = _edges[_ledge].rise
+	elif rig._cable == null and _ledge == 0 and rig._sensors.ceiling_distance > 13.0:
 		# At most two local ledge probes inside the existing ray budget.
 		for side: int in [-1,1]:
 			var edge: Vector2 = p+Vector2(8.0*side,-6.0)
@@ -158,6 +183,48 @@ func _push(rig, velocity: Vector2, maximum: float) -> void:
 	rig._apply_rig_impulse(impulse*rig._total_mass)
 
 
+func _recover(rig, move: Vector2, jump: bool, dt: float) -> bool:
+	# A low step gets a short toe lift while striding. Higher lips require
+	# deliberate Up + toward, including a catch during a short fall.
+	if _crest_steps>0:
+		_crest_steps -= 1
+		if _crest_steps==0 or jump or move.x*_mantle <= 0.0:
+			_crest_steps = 0
+			_recovery = ""
+	if _crest_steps==0 and not rig._support.is_empty() and rig._velocities[0].y>=-4.0:
+		_mantle = 0
+	var side := signi(roundi(move.x))
+	if jump or _mantle!=0 or not _edges.has(side) or move.y>0.4: return false
+	var edge: Dictionary = _edges[side]
+	_ledge_height = edge.rise
+	_ledge = side
+	var step: bool = _ledge_height<=4.25 and not rig._support.is_empty()
+	if not step and move.y>=-0.4: return false
+	var relative := Vector2(rig._velocities[0])-Vector2(edge.velocity)
+	if relative.y < -4.0: return false
+	if relative.y > 60.0:
+		_refusal = "Too fast to catch"
+		return false
+	var headroom := _ledge_height+8.0
+	var head: Vector2 = rig.centre()-Vector2(0,headroom)
+	if rig._sensors.ceiling_distance < headroom or rig._ray_count>=rig.MAX_RAYS \
+			or not rig._ray(head,Vector2(edge.point.x,head.y)).is_empty():
+		_refusal = "Low overhead"
+		return false
+	var lift := sqrt(2.0*maxf(20.0,rig._gravity)*(_ledge_height+(2.0 if step else 4.0)))
+	var velocity := Vector2(side*clampf(relative.x*side,23.0,44.0),-lift)+Vector2(edge.velocity)
+	var impulse := (velocity-Vector2(rig._velocities[0])).limit_length(96.0)*float(rig._total_mass)
+	rig._apply_rig_impulse(impulse)
+	rig._react_support(-impulse)
+	rig._gyro(-side*0.10,dt,1.6)
+	rig._player_joint_targets = {"hip_-1":-side*0.65,"hip_1":side*0.65}
+	if not step: rig._player_controller.depart_support()
+	_mantle = side
+	_crest_steps = 10 if step else 16
+	_recovery = "step" if step else "mantle"
+	return true
+
+
 func drive(rig, action: Dictionary, dt: float) -> bool:
 	var move := Vector2(action.get("move",Vector2.ZERO)).limit_length(1.0)
 	var jump := bool(action.get("primary",false))
@@ -165,6 +232,8 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 	_refusal = ""
 	if press and move.y > 0.4 and _candidate.get("role") == "drop":
 		_drop = _candidate.id
+		_crest_steps = 0
+		_recovery = ""
 		_ignore(rig,_candidate)
 		_candidate = {}
 		rig._support = {}
@@ -174,6 +243,11 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 		rig._player_controller.depart_support(true)
 		_push(rig,Vector2(rig._velocities[0].x,18.0),20.0)
 		return true
+	if rig._industry != null and action.get("grip",false):
+		_grip = ""
+		_crest_steps = 0
+		_recovery = ""
+		return false
 	if _ladder.get("id","") != _grip: _grip = ""
 	if _grip != "" and press:
 		_grip = ""
@@ -184,6 +258,8 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 	if _grip == "" and not jump and not _ladder.is_empty() and absf(move.y) > 0.4:
 		if move.y < 0.0 or rig._support.is_empty():
 			_grip = _ladder.id
+			_crest_steps = 0
+			_recovery = ""
 			rig._player_controller.cancel()
 			_mantle = 0
 		elif _candidate.get("role") == "drop": _refusal = "Down + Jump to descend"
@@ -198,6 +274,7 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 		var reach := sin(float(rig.gait_phase))*0.48
 		rig._player_joint_targets = {"hip_-1":reach,"hip_1":-reach}
 		return true
+	if rig._industry != null and rig._industry.config.assist: return _recover(rig,move,jump,dt)
 	if not rig._support.is_empty() and move.y >= -0.4: _mantle = 0
 	if _ledge != 0 and move.x*_ledge > 0.25 and move.y < -0.4 and not jump \
 			and _mantle == 0 and rig._velocities[0].y >= -4.0:
@@ -215,9 +292,13 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 func observation(rig) -> Dictionary:
 	var support: Dictionary = rig._support
 	var velocity := Vector2(support.get("velocity",Vector2.ZERO))
-	return {"support":support.get("kind","air"),"surface":support.get("surface",""),
+	var view := {"support":support.get("kind","air"),"surface":support.get("surface",""),
 		"normal":support.get("normal",Vector2.ZERO),"velocity":velocity,
 		"relative_velocity":Vector2(rig._velocities[0])-velocity,
 		"drop":rig._cable == null and _candidate.get("role") == "drop","dropping":_drop,"ledge":_ledge,"mantle":_mantle,
 		"can_climb":not _ladder.is_empty(),"climbing":_grip != "","ladder":_ladder.get("id",""),
 		"refusal":_refusal}
+	if rig._industry != null:
+		view.recovery = _recovery
+		view.ledge_height = _ledge_height
+	return view
