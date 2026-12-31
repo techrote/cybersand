@@ -1977,14 +1977,24 @@ func cable_npc_winchbug_advance(goal: Vector2, landing: Dictionary) -> bool:
 
 
 func cable_npc_local_advance(goal: Vector2, landing: Dictionary) -> bool:
-	if rig_id not in [&"cw_winchbug",&"cw_sidejet"] or landing.is_empty() or landing.has("alternate"): return false
+	if rig_id not in [&"cw_winchbug",&"cw_sidejet",&"cw_pure"] or landing.is_empty() or landing.has("alternate"): return false
 	var pos := centre()
 	var dx := goal.x-pos.x
 	var floor_y := float(landing.get("floor_y", INF))
 	if absf(dx)<8.0 or absf(goal.y-pos.y)>14.0 or floor_y-pos.y<3.0 or floor_y-pos.y>22.0: return false
 	var local := Vector2(pos.x+signf(dx)*minf(absf(dx),12.0),floor_y-11.0)
-	var probe := _cable_npc_landing_at(local,get_world_2d().direct_space_state,pos,false,true)
-	return not probe.is_empty() and bool(probe.walkable) and absf(float(probe.floor_y)-floor_y)<=3.0
+	var state := get_world_2d().direct_space_state
+	var probe := _cable_npc_landing_at(local,state,pos,false,true)
+	if probe.is_empty() or not bool(probe.walkable) or absf(float(probe.floor_y)-floor_y)>3.0: return false
+	# Pure Rope can approach an intact distant goal on foot without a
+	# needless cast, but only on live local floor and with headroom.
+	# The existing Sidejet and Winchbug short-catch paths are unchanged.
+	if rig_id == &"cw_pure":
+		var head := Vector2(0,-5)
+		var query := PhysicsRayQueryParameters2D.create(pos+head,local+head,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty(): return false
+	return true
 
 # Local waiting place only: an actual flat static deck, not another body.
 func cable_npc_wait_landing(goal: Vector2) -> Dictionary:

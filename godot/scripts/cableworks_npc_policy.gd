@@ -39,6 +39,16 @@ static func _hauler_side_drop(view: Dictionary,goal: Vector2) -> Dictionary:
 	var drive:=clampf((Vector2(stage.waypoint).x-position.x-0.25*velocity.x)/10.0,-1.0,1.0)
 	return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"hauler stages observed side drop","target":goal,"air_stage":stage}
 
+# Prefer an ordinary grounded approach to a distant, still-observed
+# goal rather than spending the whole traversal on unnecessary casts.
+# Session probes only in this bounded decision envelope; a local gap,
+# moving shard, low overhead or absent observation falls through to rope.
+static func pure_ground_approach_due(view: Dictionary,goal: Vector2) -> bool:
+	var landing: Dictionary=view.get("landing",{})
+	if landing.is_empty() or landing.has("alternate"): return false
+	var delta:=goal-Vector2(view.position)
+	return bool(view.get("grounded",false)) and not bool(view.get("rope_attached",false)) and absf(delta.x)>32.0 and absf(delta.y)<=14.0
+
 static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array) -> Dictionary:
 	var position: Vector2 = view.position
 	var velocity: Vector2 = view.velocity
@@ -191,6 +201,9 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		# live-support recovery resumes outside this small capture envelope.
 		if not grounded and delta.y >= -4.0 and absf(delta.x - 0.18 * velocity.x) < 7.0 and absf(velocity.x) < 24.0:
 			return {"action":action,"reason":"release into alternate landing" if target != goal else "release into observed landing","target":target}
+	if profile=="cw_pure" and pure_ground_approach_due(view,goal) and bool(view.get("local_advance",false)):
+		action.move=Vector2(clampf((delta.x-0.30*velocity.x)/14.0,-1.0,1.0),0)
+		return {"action":action,"reason":"pure walks on observed deck","target":goal}
 	if sidejet and (attached or not grounded) and absf(delta.x) > 20.0 and velocity.x * side < 18.0 and float(cable.get("reserve",0.0)) >= 1.0 and int(cable.get("jet",0)) == 0:
 		action.cw_jet = int(side)
 	if grounded and delta.length_squared() < GOAL_RADIUS * GOAL_RADIUS and not landing.is_empty():
