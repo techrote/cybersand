@@ -1926,7 +1926,11 @@ func _cable_npc_drop_column_clear(waypoint: Vector2) -> bool:
 # A short local deck advance, not a route or a replacement goal. Check
 # torso space, floor support and the next corridor on each decision.
 func cable_npc_winchbug_advance(goal: Vector2, landing: Dictionary) -> bool:
-	if rig_id != &"cw_winchbug" or landing.is_empty() or landing.has("alternate"): return false
+	return rig_id == &"cw_winchbug" and cable_npc_local_advance(goal,landing)
+
+
+func cable_npc_local_advance(goal: Vector2, landing: Dictionary) -> bool:
+	if rig_id not in [&"cw_winchbug",&"cw_sidejet"] or landing.is_empty() or landing.has("alternate"): return false
 	var pos := centre()
 	var dx := goal.x-pos.x
 	var floor_y := float(landing.get("floor_y", INF))

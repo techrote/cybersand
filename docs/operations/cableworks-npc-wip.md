@@ -1018,3 +1018,54 @@ trajectory remains identical. No Main use, release, merge or broad
 navigation claim.
 Manual native Winchbug haul 17/17 also passed: actual 303-mass billet,
 ordinary cast/blast/break t28/44/45; no changed human motor.
+
+
+### 2026-12-31 02:42 UTC — Sidejet long-deck clearance
+
+Exact starting #1092 head 8949b5f7da76e7398f58fe3f25f6dbcdc6d6cee3.
+DevRig Windows Godot 4.7 official, Rapier2D 0.35.2; retained native SHA-256
+4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496.
+Real Sidejet from (150,216) to (48,219), native scripted ordinary policy.
+The intact control kept its short rope beneath the overhang, spent lateral
+pulses, and finished at (100.315,213.014) with zero stable goal ticks.
+A 302-cell early blast at (108,200), radius 12, turn 90, created falling
+debris; stock finished (101.866,223.648), also zero stable ticks.
+Naive short rear-catch release and retreat variants did not solve that case
+and are not retained.
+
+The retained policy reuses the live local static-deck probe originally
+written for Winchbug. It only attempts a bounded ordinary release/walk when
+a Sidejet's short catch has stalled, the original landing is valid, the
+route is still more than 24 cells distant, and the next small supported
+corridor independently passes collision and floor checks. Each decision
+rechecks that corridor; geometry occlusion or missing support returns to
+ordinary navigation. No force, rig, human input, or route placement changes.
+Existing Winchbug helper remains compatible; its dynamic debris logic is
+unchanged.
+
+Final intact native run passed 7/7: first recovery decision t145, ordinary
+walking resumed at t250, settled at t364, 488 consecutive stable ticks to
+t850, endpoint (48.887,226.275), jet reserve 3/3. Hook and ordinary pulse
+used, original body and goal retained, manual retake excludes NPC. Final
+Winchbug debris regression passed 14/14, matched 302-cell t204 blast, 648
+stable goal ticks to t1100. Sidejet damaged negative remained exactly stock
+at t850, zero stable ticks, so no claim of debris recovery or universal
+locomotion.
+
+Manual Windows Vulkan CUA on isolated stock source: using the actual
+Workbench Controllers tab, set (48,219), Send Cable NPC and Play (6-tick
+decision interval). At t441 the actor was snagged beneath the overhang
+near (96.4,212.5) and still near (95.3,212.1) at paused t704. A real
+radius-12 blast removed 277 cells and released one shelf; at paused t1120
+the actor remained blocked by the shelf at (91.3,224.2), rotated -110.4
+degrees. Pilot retake visibly restored Human/Pilot with 188 accepted,
+0 refused and no active lease; the isolated window was closed. This is
+a separate GUI witness of the failure, not a final GUI qualification.
+
+Focused native reproduction:
+`godot --headless --path godot -s res://tests/test_cableworks_npc_sidejet_deck.gd -- --map=cableworks --cable-desk --desk --pilot-by-instance --ride=cw_sidejet`
+The optional `--deck-cut` is a strict known-failing damage diagnostic,
+not a CI target; it requires a real 302-cell blast and stable goal, never
+waives the latter. Next investigate actual body-local obstruction geometry
+and an observed static overhead route for Sidejet; do not reuse unstable
+retreat variants. No Main use, merge or release.

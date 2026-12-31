@@ -180,6 +180,17 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	# goal corridor is too long to classify walkable, but a local static
 	# floor is independently observed. Release instead of winching forever;
 	# recheck the small corridor on every decision, never teleport/force.
+	# A light Sidejet can likewise get hung beneath an intact overhang.
+	# Let go and follow only a locally measured, continuous static deck.
+	# This uses the shared ground motor; the existing jet reserve is retained.
+	if sidejet and bool(view.get("local_advance",false)) and absf(delta.x)>24.0:
+		var age: int=view.get("reason_age",0)
+		var clearing: bool=view.get("previous_reason","")=="sidejet follows observed deck" and age<180
+		var stale: bool=attached and float(cable.get("payout",INF))<=10.0 and velocity.length()<8.0 and age>=36
+		if clearing or stale:
+			action.erase("cw_jet")
+			action.move=Vector2(clampf((delta.x-0.30*velocity.x)/14.0,-1.0,1.0),0)
+			return {"action":action,"reason":"sidejet follows observed deck","target":target}
 	if winchbug and bool(view.get("local_advance",false)) and absf(delta.x)>24.0:
 		var clearing: bool = view.get("previous_reason","")=="winchbug clears stalled catch on observed deck"
 		if (clearing and int(view.get("reason_age",0))<180 and (int(view.get("reason_age",0))<48 or velocity.x*side>3.0)) or (not clearing and attached and float(cable.get("payout",INF))<=10.0 and velocity.length()<5.0 and int(view.get("reason_age",0))>=36):
