@@ -12,4 +12,6 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-006](EL-006.md) | Wider native catch basin and actual Wave overfill rejection | 2,519 native checks; actual partial accumulation, exact-total refusal, and 292-unit overfill held. No full-host/UI claim. |
 
+| [EL-007](EL-007.md) | Complementary finite discharge switch, live unblock and fail-closed damage | 1,819 native assertions; actual separate reservoirs/compartments, no shared tank or UI claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
