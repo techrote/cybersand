@@ -1069,3 +1069,50 @@ not a CI target; it requires a real 302-cell blast and stable goal, never
 waives the latter. Next investigate actual body-local obstruction geometry
 and an observed static overhead route for Sidejet; do not reuse unstable
 retreat variants. No Main use, merge or release.
+
+
+### 2026-12-31 03:42 UTC — Sidejet fallen-debris investigation and GUI qualification
+
+Exact #1092 starting head `55b4dc3e64eebfa3c6f13312a98707093d27b708`; local policy, session,
+rig and Sidejet test blob hashes independently matched that commit.
+DevRig Windows Godot 4.7 official, Rapier2D 0.35.2, native SHA-256
+4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496.
+
+Actual Vulkan Forward+ (GTX 1650 SUPER) computer-use check in the second
+local experimental candidate, whose intact-deck branch was unchanged and
+whose new debris stage did not activate in this intact scenario: opened
+Cableworks, Sidejet, Actors & sources / Configuration / Controllers;
+selected External Policy, entered goal (48,219), Send Cable NPC and Play
+at the default six-tick interval. UI showed “sidejet follows observed deck”,
+then “settled on goal support” with no anchor. Actor moved from the right
+side beneath the shelf to a stationary position on the left deck. Paused
+with 172 accepted / 0 refused decisions. Pilot inspected restored Human/Pilot,
+removed the active goal and showed jet reserve 3/3. Closed only that instance.
+This is a GUI witness of the retained intact behavior, not an exact-head
+GUI certification or a damaged-layout success.
+
+The known-failing 302-cell radius-12 turn-90 cut was rerun on exact source
+with temporary local observations. Baseline failed the stable-goal check
+at turn 850: (101.866,223.648), nearest 47.717, zero stable ticks. At t120
+the moving CoherentMaterial_1 was both the first forward torso-space ray
+hit and actual held body. At t150 onward it remained the true first
+obstacle, while the hook had transferred to a static contact behind the
+actor at roughly (115.914,191); the static catch rays were behind it, and
+local-deck clearance false. These observations distinguish a physical
+pin from simple goal selection or a missing anchor.
+
+Three bounded temporary experiments using ordinary actor input, not retained:
+* Move toward and reel the observed static hook, then swing if lifted:
+  reached a 6-cell payout but never lifted clear; endpoint (101.609,223.710).
+* Release, retreat 24 cells locally, then recast at a visible high static
+  support: timed out without retreat clearance; endpoint (101.958,223.707).
+* Earlier release at t112 while still holding obstructing moving matter,
+  with available ordinary reverse lateral pulses: still became trapped;
+  endpoint (101.220,223.736).
+All three produced the same true 302-cell material cut, 0 stable goal
+ticks, and the real goal condition remained failing. No candidate code
+or relaxed assertion was admitted. Next investigate whether early local
+collision observation predicts a falling obstruction before it contacts
+this light chassis, rather than repeatedly attempting recovery after the
+pin. Continue to preserve live geometry, normal motor/energy, existing
+intact/winchbug evidence and manual retake. No Main use, merge or release.
