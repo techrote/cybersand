@@ -3,7 +3,7 @@ name: Deckwalker Windows Workbench
 on:
   workflow_dispatch:
   push:
-    branches: [codex/deckwalker, codex/deckwalker-industry]
+    branches: [codex/deckwalker, codex/deckwalker-industry, codex/deckwalker-pressure]
 
 permissions:
   contents: read
@@ -52,3 +52,26 @@ jobs:
       - name: Run focused Windows controls on the real World and Rapier
         shell: pwsh
         run: ./tools/deckwalker/test.ps1 -Engine $env:GODOT_EXE
+
+  lower-platform:
+    if: github.ref == 'refs/heads/codex/deckwalker-pressure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: godot
+      - name: Check held drop with pinned Linux Rapier
+        run: |
+          native=godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so
+          rapier=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          git lfs pull --include="$native,$rapier" --exclude=''
+          for file in "$native" "$rapier"; do
+            git show "HEAD:$file" | grep -Fx "oid sha256:$(sha256sum "$file" | cut -d ' ' -f1)"
+          done
+          curl -fL --retry 3 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  godot.zip" | sha256sum -c -
+          unzip -q godot.zip
+          chmod +x Godot_v4.7-stable_linux.x86_64
+          ./Godot_v4.7-stable_linux.x86_64 --headless --path godot -s res://tests/test_deckwalker_traversal.gd

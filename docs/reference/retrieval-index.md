@@ -998,6 +998,7 @@ production-default promotion.
 | How do I tune Deckwalker, equip the runner or retry the editable Annex? | [Deckwalker](../operations/deckwalker.md) |
 | How do I play Industry, use the Equipment Lab, collect supplies and connect machines? | [Industry operating guide](../operations/industry.md) |
 | What changed during Industry and Improvisation development? | [Engineering journal](../operations/industry-journal.md) |
+| What changed during Pressure District integration? | [Pressure District journal](../operations/pressure-journal.md) |
 | How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
 | How do I paint Fixed to hull, copy a join and inspect which hanger carries a deck? | [Structures & Mechanics Lab](../operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) |
