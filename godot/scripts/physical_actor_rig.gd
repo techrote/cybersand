@@ -1796,6 +1796,36 @@ func cable_npc_anchors(peer_bodies: Array[RID] = [], static_only: bool = false) 
 
 # Read-only local forward obstruction. The held detached body must be
 # the actual first obstacle, not an arbitrary moving anchor elsewhere.
+# Sidejet-only game debris cue on the nearby deck. The rectangle observes
+# actual collision shapes from this physics world, not future map events.
+func cable_npc_sidejet_shelf(goal: Vector2, landing: Dictionary, stage: Dictionary) -> Dictionary:
+	if rig_id != &"cw_sidejet" or not configured or not fault.is_empty() or landing.is_empty() or landing.has("alternate"): return {}
+	var pos := centre()
+	var side := signf(goal.x-pos.x)
+	var floor_y := float(landing.floor_y)
+	if absf(goal.y-pos.y)>14.0 or floor_y-pos.y<3.0 or floor_y-pos.y>22.0 or absf(goal.x-pos.x)<24.0: return {}
+	var origin: Vector2=stage.get("origin",pos)
+	if absf(origin.x-pos.x)>32.0: return {}
+	var shape := RectangleShape2D.new()
+	shape.size=Vector2(48,52)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape=shape
+	query.transform=Transform2D(0.0,origin+Vector2(side*10,-22))
+	query.collision_mask=TERRAIN_MASK
+	query.exclude=_exclusions
+	var occupied := false
+	var falling := false
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(query,32):
+		var body: Variant=hit.get("collider")
+		if body is RigidBody2D and not body.freeze and str(body.name).begins_with("CoherentMaterial_"):
+			occupied=true
+			falling=falling or body.linear_velocity.y>5.0
+	if not occupied and stage.is_empty(): return {}
+	var retreat: Vector2=stage.get("retreat",Vector2(origin.x-side*16.0,floor_y-11.0))
+	var support := _cable_npc_landing_at(retreat,get_world_2d().direct_space_state,pos,false,true)
+	return {"falling":falling,"occupied":occupied,"retreat":retreat,"supported":not support.is_empty() and bool(support.walkable) and absf(float(support.floor_y)-floor_y)<=3.0}
+
+
 func cable_npc_debris_blocks(goal: Vector2, body: RigidBody2D) -> bool:
 	if not is_instance_valid(body) or rig_id != &"cw_winchbug": return false
 	var from := centre()

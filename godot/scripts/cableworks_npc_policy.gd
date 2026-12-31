@@ -57,6 +57,21 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	if profile == "cw_trihex":
 		return decide_trihex(view,goal,target,anchors)
 	var sidejet := profile == "cw_sidejet"
+	if sidejet:
+		var shelf: Dictionary=view.get("sidejet_shelf",{})
+		var wait_stage: Dictionary=view.get("air_stage",{}).duplicate()
+		var waiting: bool=wait_stage.get("kind","")=="sidejet_shelf"
+		if not waiting and bool(shelf.get("falling",false)) and bool(shelf.get("supported",false)):
+			wait_stage={"kind":"sidejet_shelf","origin":position,"retreat":shelf.retreat}
+			waiting=true
+		if waiting:
+			if shelf.is_empty() or not bool(shelf.get("supported",false)) or not bool(shelf.get("occupied",false)):
+				# Explicitly clear the stage; the next decision resumes normal
+				# goal selection only from live game observations.
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet clears shelf caution","target":goal,"air_stage":{}}
+			var retreat: Vector2=wait_stage.retreat
+			var drive:=clampf((retreat.x-position.x-0.35*velocity.x)/10.0,-0.85,0.85)
+			return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"sidejet yields to falling shelf" if bool(shelf.falling) else "sidejet waits beside material shelf","target":goal,"air_stage":wait_stage}
 	var hauler := profile == "cw_hauler"
 	if hauler:
 		var staged:=_hauler_side_drop(view,goal)
