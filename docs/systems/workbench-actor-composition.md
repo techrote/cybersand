@@ -186,6 +186,55 @@ chassis for support while keeping tool collisions active.
 These are short controls. Real gamepad ergonomics and arbitrary rotating
 shards still need hands-on evaluation.
 
+## Pressure flight roster
+
+Pressure adds optional flight orders to existing actors. Open **Rules →
+Flyers** to enrol up to eight placed craft by instance ID. The supported
+vertical-launch family comprises the eight Workbench flyers from Midge
+through Scooper and the PixelFlyers thrust models Wisp and Helix. Each
+keeps its own hull, mass and controls. Runway aircraft remain available
+through their ordinary controls. Each chosen actor needs enabled Human or
+Passive control. Remove it from the flight roster before reassigning its
+controller or replacing the actor.
+
+The default limits are three flights and two simultaneous autopilots.
+Authors may set one to eight flights and zero to that many autopilots.
+The whole Workbench continues to have one direct human pilot. A departure
+reserves a flight slot until nine consecutive supported slow turns after
+a landing order or unpowered descent. The roster counts active orders
+and descents. Parked objects moved by outside forces are still physical.
+Clear nine cells above each hull before launch. The departure check uses
+the current physical space and covers the width of the rotated hull.
+
+| Control | Effect |
+| --- | --- |
+| **Pilot** | Take the ordinary pilot lease on this actor. On Midge, W lifts, A/D rotate, C levels and Ctrl brakes. The Pilot tooltip lists the chosen model's controls. |
+| **Lift / Hold** | Rise up to 28 cells or brake to hold the current location. |
+| **Move** | Click a point within 192 cells of the craft in the presented world. Right click, Escape or loss of focus cancels targeting. |
+| **Follow** | Steer toward a position above the runner. Other orders leave the runner free to travel. |
+| **Home / Land** | Approach the starting pad and descend, or descend here. Check the actual touchdown location when the route is obstructed. |
+| **Runner** | Return direct control to Afterimage. Grave accent or pad Y also returns from a flyer. With no free autopilot, the released craft falls under gravity until touchdown. |
+
+The [flight roster](../../godot/scripts/pressure_fleet.gd) resolves each
+actor in the installed session. Direct control goes through `pilot_instance`.
+Each independent flight submits a three-turn policy lease from a newly
+issued observation. [Local guidance](../../godot/scripts/pressure_fleet_guidance.gd)
+uses observed clearance, speed, attitude and the model's actual actuator
+profile. Midge banks to translate. Side jets, hoverboards and thrust-axis
+aircraft receive their own inputs. There is no route planner. A wall or
+overhang can stop a flight. Switching, landing and recovery keep the
+existing Rapier body and the rest of the world in place.
+
+An authored stock of zero on Midge permits unlimited recovery. Positive
+stock counts hulls including the first. A normal landing costs nothing.
+Accepted hits and hard landings can disable a vehicle. A disabled vehicle
+loses propulsion and one finite hull. With supply remaining, it can recover
+on the ground over 60 supported turns. This restores flight availability.
+Material loss, fuel use and payload spending stay with their original owners.
+An unrecoverable body outside the map or an exhausted pad requires restoring
+the authored start. Save records pad identities, model, stock and limits.
+Current orders, flight damage and spending remain transient.
+
 ## Implementation and scope
 
 **WB-ACTOR-COMPOSE-002R Draft/HOLD candidate for [#737](https://github.com/techrote/cybersand/issues/737).**
