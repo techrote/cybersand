@@ -876,6 +876,7 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 	if str(_definitions[index].model)!="cw_winchbug" or not bool(view.get("grounded",false)): return {}
 	var p:Vector2=view.position
 	if p.distance_to(goal)>32.0:return {}
+	var blocked: Dictionary={}
 	for peer:int in range(_rigs.size()):
 		if peer==index or str(_definitions[peer].model) not in ["cw_winchbug","cw_hauler"] or not str(_rigs[peer].fault).is_empty():continue
 		var other:Dictionary=_rigs[peer].observation()
@@ -891,14 +892,23 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 		var side:=signf(p.x-goal.x)
 		if side==0:side=-1.0 if index>peer else 1.0
 		var waiting:=goal+Vector2(side*20.0,0)
-		if Vector2(other.position).distance_to(waiting)<16.0:continue
-		var local:Dictionary=_rigs[index].cable_npc_wait_landing(waiting)
-		if local.is_empty() or not bool(local.walkable):continue
+		var local:Dictionary={}
+		if Vector2(other.position).distance_to(waiting)>=16.0:
+			local=_rigs[index].cable_npc_wait_landing(waiting)
+		if local.is_empty() or not bool(local.walkable):
+			# Occupancy is still real when the nominal wait pocket is
+			# blocked, unsupported, or too close to the parked actor.
+			# Preserve one observation only until the next live decision.
+			# Do not add a permanent hold between two simultaneously
+			# competing same-model policies; preserve their existing route.
+			if mixed and blocked.is_empty():
+				blocked={"peer_wait_blocked":true,"peer_wait_instance":peer_id}
+			continue
 		local["alternate"]=waiting
 		local["peer_wait"]=true
 		if mixed:local["peer_wait_instance"]=peer_id
 		return local
-	return {}
+	return blocked
 
 func get_cable_npc_decision(instance_id: int) -> Dictionary:
 	var slot := slot_for_instance(instance_id)
@@ -1766,7 +1776,8 @@ func advance(delta: float) -> void:
 			view["reason_age"] = tick - int(prior.get("since",tick))
 			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
 			var wait:Dictionary=_cable_npc_peer_wait(index,view,cable_goal.goal)
-			if not wait.is_empty():view["landing"]=wait
+			if bool(wait.get("peer_wait_blocked",false)):view["peer_wait_blocked"]=true
+			elif not wait.is_empty():view["landing"]=wait
 			view["air_stage"] = prior.get("air_stage",{})
 			if str(_definitions[index].model)=="cw_sidejet":
 				var shelf_stage: Dictionary=view.air_stage

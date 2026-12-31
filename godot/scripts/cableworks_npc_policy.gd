@@ -64,6 +64,11 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	# Release through the normal primary edge; don't tow another actor.
 	if bool(view.get("peer_hook",false)):
 		return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"release peer long rope","target":target}
+	# A physically occupied destination with no admissible nearby wait
+	# pocket is not permission to drive through the parked actor. Use
+	# only the ordinary grounded brake and reconsider on the next decision.
+	if profile=="cw_winchbug" and grounded and bool(view.get("peer_wait_blocked",false)):
+		return {"action":{"move":Vector2(0,1),"primary":false},"reason":"winchbug holds before occupied goal","target":goal}
 	if profile == "cw_trihex":
 		return decide_trihex(view,goal,target,anchors)
 	var sidejet := profile == "cw_sidejet"
