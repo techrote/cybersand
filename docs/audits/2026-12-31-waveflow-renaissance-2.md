@@ -68,3 +68,84 @@ lose. The part outside Wave grows with every thread (slosh 0.06 at one worker,
 Wave regressions on unmodified main: `test_wave_flow` 39/39, `test_wave_spill`
 47/47, `test_wave_hybrid` 10/10, `test_wave_body_boundary` 0 failures,
 `test_wave_empty_derived` exit 0.
+
+## Entry 2 · exact work reduction
+
+Everything in this entry returns the same World as unmodified main. Two judges:
+`same`, 42 pairs of scene and law whose state hash is compared with a build of
+main every 5 ticks; and `test_wave_rows`, random Worlds solved with the
+shortcuts and with the literal full solve, compared after **every** tick (state
+hash, body pushes, public counters). Unmodified main passes that fuzz too, so it
+judges the new code and not old faults.
+
+| Step | What stopped being done | `rooms` ms | `mixed` ms |
+|---|---|---:|---:|
+| main | | 20 to 22 | 23 to 26 |
+| Rows as 64-bit masks; settled pools as surface and remainder | walking each cell of a pool to settle it and weigh it | 16.8 | 23.2 |
+| Faces and transfers eight at a time | the literal law on faces inside pools | 12.0 | 19.9 |
+| Packing under falling Water, tails under every floor | walking 50 rows because one drop hangs above | 7.8 | 17.0 |
+| Deep rows left alone, heads on demand | rereading and rewriting the inside of a pool each round | 7.1 | 10.3 |
+| Quiet edges; rows with nothing that could react | one cache miss per quiet row; the generic scheduler's scan | 7.5 | 10.1 |
+| One chained dispatch | six sleeping barriers a tick | 7.9 | 9.3 to 11 |
+| No flux snapshot | copying the whole flux field every round | 6.0 | 5.7 |
+
+Six workers, main against the candidate, both orders, whole tick:
+
+| Scene | Main | Candidate | |
+|---|---:|---:|---:|
+| flood | 2.84 | 1.10 | 2.6x |
+| slosh | 1.35 | 0.31 | 4.4x |
+| deep | 6.33 | 1.81 | 3.5x |
+| rooms | 20.83 | 5.96 | 3.5x |
+| glug | 3.28 | 1.42 | 2.3x |
+| bodies | 5.85 | 2.03 | 2.9x |
+| mixed, 3.4 million cells | 25.43 | 5.66 | 4.5x |
+| owner water-silly-adv2 | 2.79 | 1.49 | 1.9x |
+
+### How does each shortcut stay exact?
+
+- **Pool.** One unbroken run of Water on a solid, every cell under its top Full
+  before. Support passes down all of it, so the settle fills gaps from above at
+  any distance, and the result is the same Water packed from the floor. Where a
+  cell was not Full, what lies above falls at most `fall` rows, so the gaps
+  below must add up to no more than that many cells.
+- **Solids part clusters.** Water over a solid cannot fall past it, so what is
+  above and below settles separately.
+- **Deep row.** Solids and exact full cells below every responding band, with no
+  body. Its faces carry nothing, and a head there is one number per column plus
+  255 a row. The first and last column and the last row of a chunk stay stored,
+  because neighbours read them. `head_at` answers for the hash and the save.
+- **Faces.** Zero faces (a solid, no Water, or both sides deep), pairs of full
+  resting cells, sealed pairs, falling pairs, and falling beside air follow the
+  same integer law in AVX2. A flux too large for 32 bits goes to the literal law.
+  Processors without AVX2, and the Web, use the literal law for every face.
+- **Chaining.** A strip starts its next pass when it and the strips beside it
+  have finished the last one. A waiting worker takes any strip that is ready.
+
+### What went wrong on the way
+
+| Fault | Found by |
+|---|---|
+| The band restarts under a body; the first bound ignored it | `same`, moving hulls |
+| A window rising against a solid overwrote the last row above that solid | `same`, Oil canvas |
+| The look-ahead of a rising window reloaded rows already packed above it | fuzz, 9% of Worlds |
+| Row transfers ignored a face closed by a paused region | fuzz |
+| Marks kept from a solid that had since turned to Water | fuzz |
+| The fuzz itself could not see the scheduler shortcut, because both Worlds used it | review; the reference World now ignores it |
+| Twelve workers were twice as slow as eight while waiting workers spun | scaling runs; they now take ready strips |
+
+### Tried or considered, and left out
+
+- A signature per row to skip unchanged responding rows: it would rest on a hash
+  not colliding, which is not exact.
+- Splitting a tick into trapezoids to save cache traffic: needs far wider Worlds
+  than these for enough parallel blocks. The chained dispatch took its place.
+
+## Entry 3 · what the witness found
+
+The [behaviour witness](2026-12-31-waveflow-renaissance-2-witness.md) and the
+[worker study](2026-12-31-waveflow-renaissance-2-workers.md) are separate
+records. Two findings steer the rest of this work. Glugging is made by thrown
+parcels caught in the falling stream, so launch order, budget and catching are
+part of the character. And a disturbed pool under the shipped damping never comes
+to rest: level to a tenth of a cell, and solved for ever.
