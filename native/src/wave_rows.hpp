@@ -17,6 +17,15 @@
 #define CYBERSAND_WAVE_AVX2_TARGET __attribute__((target("avx2")))
 #endif
 
+namespace cybersand::detail {
+// One short breath while another worker finishes a neighbouring strip.
+inline void pause_briefly() noexcept {
+#if defined(CYBERSAND_WAVE_AVX2)
+    _mm_pause();
+#endif
+}
+} // namespace cybersand::detail
+
 namespace cybersand::detail::wave_rows {
 
 // Bit k describes column k of the strip.

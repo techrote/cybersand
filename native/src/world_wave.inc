@@ -283,6 +283,13 @@ struct World::WaveChunk {
     }
 };
 
+// What tells one round from the next inside the passes.
+struct World::WaveStep {
+    std::uint32_t round = 0;       // phases the transfer rounding; hashed
+    std::uint64_t column_pass = 0; // consecutive column passes, for derived certificates
+    bool final_round = false;      // the tick's last: Oil rides and faces throw
+};
+
 struct World::WaveState {
     struct Entry {
         ChunkCoord coord;
@@ -335,7 +342,7 @@ struct World::WaveState {
         std::vector<std::int32_t> hvx, hvy; // #1015 hybrid: per-row velocity carried through the settle
         std::vector<Launch> launch;      // fixed capacity; filled only in the last round
         std::uint64_t launch_overflow = 0;
-        std::uint64_t job_ns = 0;
+        std::array<std::uint64_t, 4> pass_ns{}; // column, flux, reconcile, apply
         std::uint32_t reused = 0;
 
         // The strip visits faces in vertical order. A full list must not
@@ -377,9 +384,17 @@ struct World::WaveState {
     // Keep the original region for dry/clean classification so this elides
     // only lookups known to return zero, without changing derived state.
     RectI64 occupied_mask_bounds{};
-    // Hybrid release. `launch` and `final_round` are tick-local; `launch_backoff`
+    // Hybrid release. `launch` is tick-local; `launch_backoff`
     // is carried state: the tick after a refused or deferred launch spills natively.
-    bool launch = false, final_round = false, launch_backoff = false;
+    bool launch = false, launch_backoff = false;
+    // One dispatch runs every pass of the tick. A strip starts its next pass once it
+    // and the strips on either side have finished the last one, so nobody waits for
+    // the whole World. Strips in one half of a chunk column share a slot.
+    std::vector<std::uint32_t> slots;                    // by task
+    std::vector<std::array<std::uint32_t, 2>> beside;    // by slot, the slots west and east, or kNone
+    std::unique_ptr<std::atomic<std::uint32_t>[]> pending; // by pass and slot, strips still to finish
+    std::size_t pending_size = 0;
+    static constexpr std::uint32_t kNone = ~std::uint32_t{0};
     WaveFlowDiagnostics diagnostics{};
 };
 
@@ -651,6 +666,8 @@ WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
     result.storage_bytes += wave_->sorted.capacity() * sizeof(WaveState::Entry) +
                             wave_->grow.capacity() * sizeof(ChunkCoord) +
                             wave_->tasks.capacity() * sizeof(WaveState::Task) +
+                            wave_->slots.capacity() * sizeof(std::uint32_t) + wave_->beside.capacity() * sizeof(std::array<std::uint32_t, 2>) +
+                            wave_->pending_size * sizeof(std::atomic<std::uint32_t>) +
                             wave_->scratch.capacity() * sizeof(WaveState::Scratch) + sizeof(WaveState);
     result.storage_bytes += (transient_obstacles_->wave_column_first_row.capacity() +
                              transient_obstacles_->wave_column_last_row.capacity()) * sizeof(std::uint64_t);
@@ -806,7 +823,7 @@ void World::wake_wave_chunk_for_body(Chunk& chunk) noexcept {
     chunk.wave->stirred = tick_index_;
 }
 
-void World::wave_column_task(std::size_t task_index) noexcept {
+void World::wave_column_task(std::size_t task_index, const WaveStep& step) noexcept {
     // The extra certificate addresses allocated mask coverage suppressing the
     // original dry/clean shortcuts. It adds no skip when no configured mask
     // column crosses this strip. Choose once per task; compile all redundant
@@ -825,7 +842,7 @@ void World::wave_column_task(std::size_t task_index) noexcept {
         mask_covered = ys[0] < ys[1] && xs[0] < last_x && xs[1] > first_x;
     }
     if (mask_covered) {
-        wave_column_task_impl<true>(task_index);
+        wave_column_task_impl<true>(task_index, step);
     } else {
         // Retire older mask-era certificates once per owned half, including
         // partial selections and long groups. The original column path need
@@ -835,12 +852,12 @@ void World::wave_column_task(std::size_t task_index) noexcept {
             auto& certificate = wave_->sorted[task.first + c].chunk->wave->empty_derived[task.half];
             if (certificate) certificate = false;
         }
-        wave_column_task_impl<false>(task_index);
+        wave_column_task_impl<false>(task_index, step);
     }
 }
 
 template <bool WithEmptyDerived>
-void World::wave_column_task_impl(std::size_t task_index) noexcept {
+void World::wave_column_task_impl(std::size_t task_index, const WaveStep& step) noexcept {
     using P = WaveFlowParameters;
     auto& state = *wave_;
     const auto& task = state.tasks[task_index];
@@ -939,7 +956,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     for (std::uint32_t c = 0; c < task.count; ++c) {
         auto& wave = *entries[c].chunk->wave;
         const auto& cache = wave.settled[task.half];
-        if (cache.pass + 1 != state.column_pass || cache.count != task.count || cache.rank != c)
+        if (cache.pass + 1 != step.column_pass || cache.count != task.count || cache.rank != c)
             reusable = 0;
         reusable &= cache.fixed;
         if (!wave.dry_reset[task.half]) continue;
@@ -1441,7 +1458,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             const auto row_fall = [&](std::int32_t r) noexcept {
                 if (!hybrid) return fall;
                 auto k = static_cast<std::uint32_t>(origin_x + lx) * 2654435761U;
-                k ^= static_cast<std::uint32_t>(origin_y + r) * 40503U + state.round * 2246822519U;
+                k ^= static_cast<std::uint32_t>(origin_y + r) * 40503U + step.round * 2246822519U;
                 k ^= k >> 13;
                 k *= 0x5bd1e995U;
                 const auto d = (hvy[r] + static_cast<std::int32_t>((k >> 9) & 15U)) >> 4;
@@ -1618,7 +1635,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 if (value < 0) {
                     // Propagate a rigid cap through Oil trapped immediately under
                     // it. A body mask or paused cell is always a rigid cap.
-                    if (value == oil_lid && state.final_round && r + 1 < rows && mass[r + 1] > 0 &&
+                    if (value == oil_lid && step.final_round && r + 1 < rows && mass[r + 1] > 0 &&
                         ((r >= 2 && mass[r - 1] == oil_lid && mass[r - 2] == oil_lid) ||
                          mass[r + 1] > state.oil_lift_threshold() ||
                          (mass[r + 1] < state.oil_drop_threshold() && r + 2 < rows && mass[r + 2] >= maximum))) {
@@ -2125,7 +2142,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         for (std::uint32_t c = 0; c < task.count; ++c) {
             auto& cache = entries[c].chunk->wave->settled[task.half];
             if (cache.occupied & skipped) empty[c] = false;
-            cache = {state.column_pass, fixed, masked, cache.occupied, c, task.count};
+            cache = {step.column_pass, fixed, masked, cache.occupied, c, task.count};
         }
     }
     if (spill) {
@@ -2261,7 +2278,7 @@ void World::wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, s
     cell.set_state_a(static_cast<std::uint16_t>(after));
 }
 
-void World::wave_flux_task(std::size_t task_index) noexcept {
+void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcept {
     using P = WaveFlowParameters;
     auto& state = *wave_;
     const auto& task = state.tasks[task_index];
@@ -2440,7 +2457,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                         line.below[n + 1U] = has_east ? east_chunk->wave->meta[beyond + stride] : std::uint8_t{0};
                     }
                     const auto taken = state.kernels.faces(wave.flux.data() + at, line, todo & ~solved, key,
-                        static_cast<std::uint32_t>(origin_y + ly) * 3093U + state.round * 2333U, has_below, law, columns);
+                        static_cast<std::uint32_t>(origin_y + ly) * 3093U + step.round * 2333U, has_below, law, columns);
                     solved |= taken.done;
                     auto& half = wave.half[task.half];
                     half.pending_flux = half.pending_flux || taken.moving;
@@ -2805,7 +2822,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                         if (thrown < spill.launch_min) {
                             // Too little left to throw: the whole share pours.
                         } else if (full_face || list.launch.size() < WaveSpillConfig::kLaunchCandidatesPerTask) {
-                            if (state.final_round) {
+                            if (step.final_round) {
                                 // Carry the outward Wave velocity (mass flux / donor
                                 // mass, converted from rounds to ticks) into crest flight.
                                 std::int32_t crest_speed_q = -1;
@@ -2817,7 +2834,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                                 }
                                 list.nominate({origin_x + lx + (rightward ? 0 : 1), origin_y + ly,
                                                full_face ? donor_head : std::abs(head), thrown, rightward ? 1 : -1,
-                                               crest_speed_q}, full_face, state.round);
+                                               crest_speed_q}, full_face, step.round);
                             }
                             // The receiver is Empty: two faces share its room.
                             // The launch takes what the cell still holds after
@@ -2827,7 +2844,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                             const auto grid_budget = (full_face || spill.sheet_rate != 0 || spill.coyote_ticks != 0)
                                 ? (donor_mass >> 1) - thrown : available;
                             available = std::min({keep + drawn, grid_budget, available, maximum >> 1});
-                        } else if (state.final_round) {
+                        } else if (step.final_round) {
                             ++list.launch_overflow;
                         }
                     }
@@ -2911,7 +2928,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 if (spill_kind != 0) {
                     // The apply pass moves exactly this many units through the face.
                     const auto units = static_cast<std::uint64_t>(std::abs(
-                        wave_transfer(static_cast<std::int32_t>(flux), origin_x + lx, origin_y + ly, state.round)));
+                        wave_transfer(static_cast<std::int32_t>(flux), origin_x + lx, origin_y + ly, step.round)));
                     auto& counters = wave.half[task.half];
                     if (spill_kind == 2) counters.relief_units += units;
                     else { counters.spill_units += units; counters.spill_faces += units != 0U ? 1U : 0U; }
@@ -2934,14 +2951,14 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
 #endif
 }
 
-void World::wave_apply_task(std::size_t task_index) noexcept {
+void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexcept {
     auto& state = *wave_;
     const auto& task = state.tasks[task_index];
     const auto size = config_.chunk_size;
     const auto stride = static_cast<std::size_t>(size);
     const auto first_x = task.half == 0U ? 0 : size / 2;
     const auto last_x = task.half == 0U ? size / 2 : size;
-    const auto round = state.round;
+    const auto round = step.round;
     const bool hybrid = config_.wave_flow.hybrid.enabled != 0;
     const auto columns = last_x - first_x;
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
@@ -3026,7 +3043,7 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             }
 #endif
             if (hybrid) {
-                wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y);
+                wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y, round);
                 continue;
             }
             for (auto lx = begin_x; lx < end_x; ++lx) {
@@ -3079,7 +3096,7 @@ namespace {
 // Reconcile: a donor whose outgoing faces would together take more than it
 // holds has every outgoing face scaled down by one common factor. Reads the
 // flux written by the preceding barrier; writes only its own cells' factors.
-void World::wave_reconcile_task(std::size_t task_index) noexcept {
+void World::wave_reconcile_task(std::size_t task_index, const WaveStep&) noexcept {
     auto& state = *wave_;
     const auto& task = state.tasks[task_index];
     const auto size = config_.chunk_size;
@@ -3213,14 +3230,14 @@ bool World::wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std
 // The hybrid apply of one row: scaled transfers, and the horizontal velocity
 // of unsupported Water as the mass-weighted mean of what stays and arrives.
 void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly,
-                                  std::int32_t begin_x, std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept {
+                                  std::int32_t begin_x, std::int32_t end_x, std::int64_t origin_x, std::int64_t y,
+                                  std::uint32_t round) noexcept {
     auto& state = *wave_;
     auto& wave = *chunk.wave;
     auto& half = wave.half[half_index];
     const auto size = config_.chunk_size;
     const auto stride = static_cast<std::size_t>(size);
     const auto row = static_cast<std::size_t>(ly) * stride;
-    const auto round = state.round;
     const auto* left = wave.left;
     const auto* right = wave.right;
     std::int32_t incoming = 0, incoming_v = 0;
@@ -3589,6 +3606,28 @@ void World::advance_wave_flow(TickStats& stats) {
         }
         wave.half = {};
     }
+    // Slots in order of x; a task's neighbours are the slots one half to either side.
+    state.slots.clear();
+    state.beside.clear();
+    std::int64_t last_half = 0;
+    for (const auto& task : state.tasks) {
+        const auto half = state.sorted[task.first].coord.x * 2 + task.half;
+        std::uint32_t slot = 0;
+        // Tasks come as pairs of halves for each group of a chunk column.
+        if (!state.beside.empty() && half <= last_half) slot = static_cast<std::uint32_t>(state.beside.size() - static_cast<std::size_t>(last_half - half) - 1U);
+        else {
+            const bool joined = !state.beside.empty() && half == last_half + 1;
+            slot = static_cast<std::uint32_t>(state.beside.size());
+            if (joined) state.beside.back()[1] = slot;
+            state.beside.push_back({joined ? slot - 1U : WaveState::kNone, WaveState::kNone});
+            last_half = half;
+        }
+        state.slots.push_back(slot);
+    }
+    if (const auto wanted = state.beside.size() * 4U * config_.wave_flow.substeps; wanted > state.pending_size) {
+        state.pending = std::make_unique<std::atomic<std::uint32_t>[]>(wanted);
+        state.pending_size = wanted;
+    }
     // Scratch grows only when the tallest solved column grows.
     if (state.scratch.size() < state.tasks.size()) state.scratch.resize(state.tasks.size());
     const auto rows = tallest * stride;
@@ -3684,66 +3723,102 @@ void World::advance_wave_flow(TickStats& stats) {
         return;
     }
 
-    using Pass = void (World::*)(std::size_t) noexcept;
+    using Pass = void (World::*)(std::size_t, const WaveStep&) noexcept;
+    struct Stage { Pass pass; std::uint32_t kind; WaveStep step; };
+    std::array<Stage, 4U * WaveFlowParameters::kMaximumSubsteps> stages;
+    std::size_t stage_count = 0;
+    const bool reconciles = config_.wave_flow.hybrid.enabled != 0;
+    for (std::uint8_t substep = 0; substep < config_.wave_flow.substeps; ++substep) {
+        const WaveStep step{++state.round, ++state.column_pass, substep + 1 == config_.wave_flow.substeps};
+        ++diagnostics.rounds;
+        stages[stage_count++] = {&World::wave_column_task, 0U, step};
+        stages[stage_count++] = {&World::wave_flux_task, 1U, step};
+        if (reconciles) stages[stage_count++] = {&World::wave_reconcile_task, 2U, step};
+        stages[stage_count++] = {&World::wave_apply_task, 3U, step};
+    }
+    const auto count = state.tasks.size();
+    for (std::size_t index = 0; index < count; ++index) state.scratch[index].pass_ns = {};
     struct Dispatch {
         World* world;
-        Pass pass;
-        WaveState::Scratch* timings;
-    };
-    const auto run = [&](Pass pass, std::uint64_t& nanoseconds) {
-        const auto from = Clock::now();
-        Dispatch dispatch{this, pass, state.time_tasks ? state.scratch.data() : nullptr};
-        const auto execute = +[](void* raw, std::size_t index) noexcept {
-            auto& context = *static_cast<Dispatch*>(raw);
-            if (!context.timings) {
-                (context.world->*context.pass)(index);
-                return;
-            }
+        WaveState* state;
+        const Stage* stages;
+        std::size_t count, slots;
+        void run(std::size_t job) const noexcept {
+            const auto& stage = stages[job / count];
+            const auto index = job % count;
             const auto begin = Clock::now();
-            (context.world->*context.pass)(index);
-            context.timings[index].job_ns = static_cast<std::uint64_t>(
+            (world->*stage.pass)(index, stage.step);
+            state->scratch[index].pass_ns[stage.kind] += static_cast<std::uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - begin).count());
-        };
-        std::uint32_t participants = 1;
-        if (parallel_ != nullptr && parallel_->pool != nullptr && state.tasks.size() >= 2U) {
-            parallel_->pool->dispatch(state.tasks.size(), &dispatch, execute);
-            participants = parallel_->pool->participating_workers();
-        } else {
-            for (std::size_t index = 0; index < state.tasks.size(); ++index) execute(&dispatch, index);
         }
-        diagnostics.maximum_participants = std::max(diagnostics.maximum_participants, participants);
-        stats.worker_threads_observed = std::max(stats.worker_threads_observed, participants);
-        diagnostics.tasks += state.tasks.size();
-        nanoseconds += elapsed(from);
+    } const dispatch{this, &state, stages.data(), count, state.beside.size()};
+    const auto solving = Clock::now();
+    std::uint32_t participants = 1;
+    // A drain slot can look past the strip beside a pour when strips are narrow.
+    const bool chained = parallel_ != nullptr && parallel_->pool != nullptr && count >= 2U &&
+        (config_.chunk_size >= 128 || config_.wave_flow.hybrid.slot == 0);
+    if (chained) {
+        const auto slots = state.beside.size();
+        for (std::size_t stage = 0; stage < stage_count; ++stage)
+            for (std::size_t slot = 0; slot < slots; ++slot) state.pending[stage * slots + slot].store(0U, std::memory_order_relaxed);
+        for (std::size_t stage = 0; stage < stage_count; ++stage)
+            for (const auto slot : state.slots) state.pending[stage * slots + slot].fetch_add(1U, std::memory_order_relaxed);
+        // Jobs are claimed in order and depend only on earlier ones, so whoever holds
+        // the earliest unfinished job never waits: this cannot lock up.
+        parallel_->pool->dispatch(stage_count * count, const_cast<Dispatch*>(&dispatch), +[](void* raw, std::size_t job) noexcept {
+            const auto& all = *static_cast<const Dispatch*>(raw);
+            const auto stage = job / all.count;
+            const auto slot = all.state->slots[job % all.count];
+            if (stage != 0U) {
+                const auto* const before = all.state->pending.get() + (stage - 1U) * all.slots;
+                const auto done = [before](std::uint32_t at) noexcept {
+                    if (at == WaveState::kNone) return;
+                    for (std::uint32_t turns = 0; before[at].load(std::memory_order_acquire) != 0U; ++turns)
+                        if (turns < 256U) detail::pause_briefly(); else std::this_thread::yield();
+                };
+                done(slot);
+                done(all.state->beside[slot][0]);
+                done(all.state->beside[slot][1]);
+            }
+            all.run(job);
+            all.state->pending[stage * all.slots + slot].fetch_sub(1U, std::memory_order_release);
+        });
+        participants = parallel_->pool->participating_workers();
+    } else if (parallel_ != nullptr && parallel_->pool != nullptr && count >= 2U) {
+        for (std::size_t stage = 0; stage < stage_count; ++stage) {
+            struct Pass1 { const Dispatch* all; std::size_t first; } one{&dispatch, stage * count};
+            parallel_->pool->dispatch(count, &one, +[](void* raw, std::size_t index) noexcept {
+                const auto& pass = *static_cast<const Pass1*>(raw);
+                pass.all->run(pass.first + index);
+            });
+            participants = std::max(participants, parallel_->pool->participating_workers());
+        }
+    } else for (std::size_t job = 0; job < stage_count * count; ++job) dispatch.run(job);
+    diagnostics.maximum_participants = std::max(diagnostics.maximum_participants, participants);
+    stats.worker_threads_observed = std::max(stats.worker_threads_observed, participants);
+    diagnostics.tasks += stage_count * count;
+    {
+        // The passes overlap now: share the time the tick waited by the work each took.
+        const auto waited = elapsed(solving);
+        std::array<std::uint64_t, 4> total{}, longest{};
+        for (std::size_t index = 0; index < count; ++index) {
+            const auto& scratch = state.scratch[index];
+            for (std::size_t kind = 0; kind < 4U; ++kind) {
+                total[kind] += scratch.pass_ns[kind];
+                longest[kind] = std::max(longest[kind], scratch.pass_ns[kind]);
+            }
+            if (state.time_tasks) diagnostics.columns_reused += scratch.reused;
+        }
+        const auto all = static_cast<double>(std::max<std::uint64_t>(1U, total[0] + total[1] + total[2] + total[3]));
+        const auto share = [&](std::uint64_t part) { return static_cast<std::uint64_t>(static_cast<double>(waited) * static_cast<double>(part) / all); };
+        diagnostics.column_nanoseconds += share(total[0]);
+        diagnostics.flux_nanoseconds += share(total[1]);
+        diagnostics.apply_nanoseconds += share(total[2] + total[3]);
         if (state.time_tasks) {
-            std::uint64_t total = 0, longest = 0;
-            for (std::size_t i = 0; i < state.tasks.size(); ++i) {
-                const auto& scratch = state.scratch[i];
-                total += scratch.job_ns;
-                longest = std::max(longest, scratch.job_ns);
-                if (pass == &World::wave_column_task) diagnostics.columns_reused += scratch.reused;
-            }
-            if (pass == &World::wave_column_task) {
-                diagnostics.column_job_max_ns += longest;
-                diagnostics.column_job_sum_ns += total;
-            } else if (pass == &World::wave_flux_task) {
-                diagnostics.flux_job_max_ns += longest;
-                diagnostics.flux_job_sum_ns += total;
-            } else {
-                diagnostics.apply_job_max_ns += longest;
-                diagnostics.apply_job_sum_ns += total;
-            }
+            diagnostics.column_job_max_ns += longest[0]; diagnostics.column_job_sum_ns += total[0];
+            diagnostics.flux_job_max_ns += longest[1]; diagnostics.flux_job_sum_ns += total[1];
+            diagnostics.apply_job_max_ns += longest[2] + longest[3]; diagnostics.apply_job_sum_ns += total[2] + total[3];
         }
-    };
-    for (std::uint8_t substep = 0; substep < config_.wave_flow.substeps; ++substep) {
-        ++state.round;
-        ++state.column_pass;
-        ++diagnostics.rounds;
-        state.final_round = substep + 1 == config_.wave_flow.substeps;
-        run(&World::wave_column_task, diagnostics.column_nanoseconds);
-        run(&World::wave_flux_task, diagnostics.flux_nanoseconds);
-        if (config_.wave_flow.hybrid.enabled != 0) run(&World::wave_reconcile_task, diagnostics.apply_nanoseconds);
-        run(&World::wave_apply_task, diagnostics.apply_nanoseconds);
     }
 
     // Owner-side reduction: activity, render dirtiness and occupancy.

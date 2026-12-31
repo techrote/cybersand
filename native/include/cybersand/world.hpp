@@ -953,6 +953,7 @@ private:
     struct PressureChunk;
     struct WaveChunk;
     struct WaveHalf;
+    struct WaveStep;
     struct WaveState;
     struct PressureState;
     struct PressureCache;
@@ -1023,18 +1024,18 @@ private:
     void advance_wave_flow(TickStats& stats);
     [[nodiscard]] bool rest_wave_columns();
     void advance_floating_oil();
-    void wave_column_task(std::size_t task_index) noexcept;
+    void wave_column_task(std::size_t task_index, const WaveStep& step) noexcept;
     template <bool WithEmptyDerived>
-    void wave_column_task_impl(std::size_t task_index) noexcept;
-    void wave_flux_task(std::size_t task_index) noexcept;
-    void wave_apply_task(std::size_t task_index) noexcept;
-    void wave_reconcile_task(std::size_t task_index) noexcept;
+    void wave_column_task_impl(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_flux_task(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_apply_task(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_reconcile_task(std::size_t task_index, const WaveStep& step) noexcept;
     // DISCHARGE-005: whether the open run beyond a pour's receiver ends within
     // `hybrid.slot` cells (a drain rather than a brink over open air).
     [[nodiscard]] bool wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std::int32_t ly,
                                                  bool rightward) const noexcept;
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
-                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
+                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y, std::uint32_t round) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
