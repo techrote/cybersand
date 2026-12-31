@@ -1892,6 +1892,23 @@ func cable_npc_trihex_stage(goal: Vector2, landing: Dictionary) -> Dictionary:
 	var lift_drive := 0.30 if state.intersect_ray(shoulder_query).is_empty() else 0.12
 	return {"kind":"airborne_waypoint","phase":"lift","side":side,"lift_drive":lift_drive,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
 
+# Re-observe the actual current centre-to-landing transfer before spending
+# the second Trihex dose. Both the torso and upper hull lanes must be open;
+# any new static or moving collider is an obstruction. This is bounded
+# sampled local perception, not a full swept-body path guarantee.
+func cable_npc_trihex_transfer_clear(goal: Vector2, stage: Dictionary) -> bool:
+	if rig_id != &"cw_trihex" or stage.get("kind","")!="airborne_waypoint" or stage.get("phase","")!="lift" or not goal.is_finite(): return false
+	var from := centre()
+	var delta := goal-from
+	if delta.x*float(stage.get("side",0.0))<=3.0 or absf(delta.x)>42.0 or absf(delta.y)>20.0: return false
+	var state := get_world_2d().direct_space_state
+	for offset: Vector2 in [Vector2.ZERO,Vector2(0,-4)]:
+		var query := PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty(): return false
+	return true
+
+
 # A short outward descent bypasses a hanger whose direct lower-goal ray
 # remains blocked. These are copied local terrain observations, not a route
 # or an extra motor. Only the policy may select and hold the temporary lane.

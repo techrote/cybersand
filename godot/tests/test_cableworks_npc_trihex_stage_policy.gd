@@ -32,6 +32,7 @@ func _initialize() -> void:
 	view["air_stage"]=stage.duplicate()
 	view.player_movement={"feet":0,"phase":"reach","reserve":2.0}
 	view.position=Vector2(72,197)
+	view["transfer_clear"]=true
 	decision=Policy.decide(view,goal,anchors)
 	check(decision.reason=="trihex staged lateral burst" and decision.action.move.y<0 and decision.air_stage.phase=="transfer","observed clearance and fresh edge authorize transfer")
 	view.previous_move=Vector2(0,-0.8)

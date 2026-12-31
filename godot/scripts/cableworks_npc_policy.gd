@@ -257,6 +257,16 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	return {"action":action,"reason":"cast at live support" if best.is_finite() else "approach / recover", "anchor":best}
 
 
+# A second dose is only considered at the actual freshly observed airborne
+# lip height. Share the predicate with the session so live corridor probes
+# run on eligible decisions, not every motor tick.
+static func trihex_transfer_due(view: Dictionary, stage: Dictionary) -> bool:
+	if stage.get("phase","")!="lift" or not stage.has("waypoint"): return false
+	var state: Dictionary=view.get("player_movement",{})
+	var busy: bool=state.get("phase","reach") in ["coil","kick","burst","twist","tuck"]
+	return not busy and int(state.get("feet",0))==0 and Vector2(view.position).y<=Vector2(stage.waypoint).y and float(state.get("reserve",0.0))>=1.0 and Vector2(view.get("previous_move",Vector2.ZERO)).y>=-0.3
+
+
 # Trihex uses the actual tripod controller: W is an edge-triggered coil or
 # finite burst; S is a short foot catch, not Hauler's brake. No direct wrench.
 static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anchors: PackedVector2Array) -> Dictionary:
@@ -287,7 +297,10 @@ static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anch
 			stage.phase="spent"
 			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"trihex staged support changed","target":target,"air_stage":stage}
 		if stage.phase=="lift":
-			if not busy and feet==0 and position.y<=Vector2(stage.waypoint).y and reserve>=1.0 and old_y>=-0.3:
+			if trihex_transfer_due(view,stage):
+				if not bool(view.get("transfer_clear",false)):
+					stage.phase="spent"
+					return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"trihex staged transfer obstruction","target":target,"air_stage":stage}
 				stage.phase="transfer"
 				return {"action":{"move":Vector2(float(stage.side),-0.8),"primary":false},"reason":"trihex staged lateral burst","target":target,"air_stage":stage}
 			if not busy and (feet>=2 or (velocity.y>0 and position.y>Vector2(stage.waypoint).y and old_y>=-0.3)):

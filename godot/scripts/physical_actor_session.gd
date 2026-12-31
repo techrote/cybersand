@@ -1781,6 +1781,8 @@ func advance(delta: float) -> void:
 				var movement: Dictionary = view.get("player_movement",{})
 				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:
 					view["stage_opportunity"] = _rigs[index].cable_npc_trihex_stage(cable_goal.goal,view.landing)
+			if str(_definitions[index].model) == "cw_trihex" and CableNpc.trihex_transfer_due(view,view.air_stage):
+				view["transfer_clear"]=_rigs[index].cable_npc_trihex_transfer_clear(cable_goal.goal,view.air_stage)
 			if str(_definitions[index].model) == "cw_hauler":
 				var stage: Dictionary=view.air_stage
 				if stage.get("kind","")=="hauler_side_drop" and stage.get("phase","") in ["drop","approach"]:
