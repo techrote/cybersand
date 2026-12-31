@@ -47,6 +47,7 @@ var _landing := 0.0
 var _fall_speed := 0.0
 var _support_velocity := Vector2.ZERO
 var _drop_held := false
+var _drop_chord := false
 
 
 # Only the authored owner can replace a bank. Never reset inventory, gates
@@ -57,7 +58,8 @@ func configure(name: String, values: Dictionary) -> void:
 	if _bank.is_empty(): _landing = 0.0
 
 
-func depart_support() -> void:
+func depart_support(one_way := false) -> void:
+	_drop_chord = one_way
 	_grounded = false
 	_coyote_left = 0.0
 	_support_time = 0.0
@@ -115,6 +117,7 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		int(bool(action.get("secondary", false))), int(bool(action.get("auxiliary", false))))
 	if _drop_held:
 		_drop_held = buttons.x != 0
+		if not _drop_held: _drop_chord = false
 		buttons.x = 0
 	var pressed := Vector3i(int(buttons.x > _previous_buttons.x),
 		int(buttons.y > _previous_buttons.y), int(buttons.z > _previous_buttons.z))
@@ -210,7 +213,7 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 	if released.y != 0:
 		_secondary_duration = 0.0
 	_sliding = _grounded and _roll_left <= 0.0 and not launched and not _slide_suppressed \
-		and buttons.z == 0 and (buttons.y != 0 or move.y > 0.4)
+		and buttons.z == 0 and (buttons.y != 0 or (move.y > 0.4 and not _drop_chord))
 	var gliding: bool = not _grounded and not launched and buttons.z != 0 \
 		and speed.y >= -16.0 and _glide_used < GLIDE_SECONDS
 	if gliding:
@@ -266,7 +269,7 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 	# loss as the chassis settles lower. Otherwise folding a foot away from the
 	# floor would immediately unfold it and create a one-frame stance oscillation.
 	var tuck_held: bool = not _slide_suppressed and buttons.z == 0 \
-		and (buttons.y != 0 or move.y > 0.4)
+		and (buttons.y != 0 or (move.y > 0.4 and not _drop_chord))
 	var tucked: bool = _sliding or _roll_left > 0.0 or _mode == "bullet-jump" or tuck_held
 	_stance = "tucked" if tucked else "standing"
 	var targets: Dictionary = {}
@@ -346,6 +349,7 @@ func cancel() -> void:
 	_landing = 0.0
 	_fall_speed = 0.0
 	_drop_held = false
+	_drop_chord = false
 	_coyote_left = 0.0
 	_jump_buffer_left = 0.0
 	_buffer_bullet = false

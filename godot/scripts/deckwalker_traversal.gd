@@ -169,7 +169,9 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 		_candidate = {}
 		rig._support = {}
 		_grip = ""
-		rig._player_controller.depart_support()
+		# Consume the down chord through landing. A held drop must not
+		# fold the legs into a crouch on the next intact platform.
+		rig._player_controller.depart_support(true)
 		_push(rig,Vector2(rig._velocities[0].x,18.0),20.0)
 		return true
 	if _ladder.get("id","") != _grip: _grip = ""
