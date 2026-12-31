@@ -82,9 +82,10 @@ struct Case { WorldConfig config; int width = 0, height = 0, bodies = 0; bool re
 Case make_case(Rng& rng) {
     Case c;
     auto& cfg = c.config;
-    cfg.chunk_size = pick(rng, 0, 4) == 0 ? 64 : 128;
-    c.width = cfg.chunk_size * pick(rng, 2, 4);
-    c.height = cfg.chunk_size * pick(rng, 2, 5);
+    const auto side = pick(rng, 0, 9);
+    cfg.chunk_size = side < 2 ? 64 : side == 2 ? 256 : 128;
+    c.width = cfg.chunk_size * pick(rng, 2, side == 2 ? 2 : 4);
+    c.height = cfg.chunk_size * pick(rng, 2, side == 2 ? 2 : 5);
     cfg.worker_threads = static_cast<std::uint32_t>(pick(rng, 1, 3));
     cfg.parallel_job_threshold = 2;
     auto request = LiquidSolverPolicy::default_request();
