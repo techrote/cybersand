@@ -37,5 +37,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-019](EL-019.md) | Legacy virtual station retrieval, same-turn physical processing, owner/identity and natural expiry | 1,438 actual native checks, 703 World turns; no charge refund or packed custody, existing product preserved. CPU/headless, no production change. |
 
+| [EL-020](EL-020.md) | Native selective cleanup tools, complementary material sinks, contact disc and actor clearance | 42 actual native checks, 5 World turns; matched mixed/unsupported and protected controls; no carried stock or production change. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

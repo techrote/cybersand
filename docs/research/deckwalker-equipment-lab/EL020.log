@@ -1,0 +1,8 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"after":[13,0,3,0,3,13,2],"arm":"vacuum_mixed","charge":99.25,"result":"applied","sink":2,"source":0}
+{"after":[13,2,0,2,0,13,2],"arm":"drain_mixed","charge":99.15,"result":"applied","sink":2,"source":0}
+{"after":[13,0,3,2,3,13,2],"arm":"vacuum_protected","charge":99.25,"result":"applied","sink":1,"source":0}
+{"arm":"vacuum_blocked","charge":100.0,"result":"blocked","sink":0}
+{"arm":"drain_blocked","charge":100.0,"result":"blocked","sink":0}
+EL020 checks=42 failures=0 actual_native_turns=5
