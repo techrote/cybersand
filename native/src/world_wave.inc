@@ -3808,7 +3808,7 @@ void World::advance_wave_flow(TickStats& stats) {
                 }
                 if (turns < 64U) detail::pause_briefly(); else std::this_thread::yield();
             }
-        });
+        }, {.trial = true, .most = static_cast<std::uint32_t>(count)});
         participants = parallel_->pool->participating_workers();
     } else if (parallel_ != nullptr && parallel_->pool != nullptr && count >= 2U) {
         for (std::size_t stage = 0; stage < stage_count; ++stage) {

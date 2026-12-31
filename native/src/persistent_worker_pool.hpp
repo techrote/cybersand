@@ -48,22 +48,109 @@ struct WorkerTeamTuning {
     std::uint32_t wake_fan = 4;
     // Threads beyond the host's own can only take turns.
     std::uint32_t team_limit = 0;
-    // Start the tasks that took longest last time first, once each worker has
-    // this much work (0: never). A long task begun last keeps all others idle.
-    std::uint32_t longest_first_ns = 100'000;
-    // With this much work for each worker the caller sleeps and leaves its
-    // place to a pool thread (0: never). See dispatch_long.
+    // In a dispatch expected to last this long the caller sleeps and leaves
+    // its place to a pool thread (0: never).
     std::uint32_t stand_aside_ns = 100'000;
+};
+
+// Tasks are always claimed in index order, whatever the options.
+struct WorkerDispatchOptions {
+    // Choose the team by TeamTrial, from how long the whole dispatch takes. For
+    // tasks that wait for one another or differ too much for a mean to say what
+    // one more worker is worth.
+    bool trial = false;
+    // Never more participants than this (0: no limit of its own).
+    std::uint32_t most = 0;
+};
+
+// Finds the team that finishes one kind of dispatch soonest by trying a
+// slightly different one now and then, both in turn so that a changing load
+// reaches them alike. A larger team must be clearly faster to be kept; a
+// smaller one only as fast. Decides who runs jobs, never what they compute.
+class TeamTrial {
+public:
+    // The team for the next dispatch, at most `most`.
+    [[nodiscard]] std::uint32_t next(std::uint32_t most) noexcept {
+        most = std::max(most, 1U);
+        if (team_ == 0U) team_ = (most + 1U) / 2U;
+        if (team_ > most) { team_ = most; stop(); }
+        if (other_ > most) stop();
+        if (other_ == 0U && rest_ == 0U && most > 1U) {
+            other_ = step(most);
+            if (other_ == team_) { grow_ = !grow_; other_ = step(most); }
+            taken_ = 0U;
+        }
+        return other_ != 0U && others_turn(taken_) ? other_ : team_;
+    }
+
+    // What the dispatch given by next() took.
+    void took(std::uint64_t ns) noexcept {
+        const auto sample = static_cast<std::uint32_t>(std::min<std::uint64_t>(ns, 0xFFFFFFFFU));
+        if (other_ == 0U) {
+            // One stall of the machine is not a change of load, two long ones are.
+            const auto believed = std::min<std::uint64_t>(sample, std::uint64_t{expected_} * 2U);
+            expected_ = expected_ == 0U ? sample : static_cast<std::uint32_t>((std::uint64_t{expected_} * 3U + believed) / 4U);
+            // A different load may want a different team.
+            if (judged_ != 0U && (expected_ / 3U > judged_ / 2U || judged_ / 3U > expected_ / 2U)) {
+                judged_ = expected_;
+                patience_ = kShortRest;
+                rest_ = 0U;
+            }
+            if (rest_ != 0U) --rest_;
+            return;
+        }
+        (others_turn(taken_) ? with_other_ : with_team_)[taken_ / 2U] = sample;
+        if (++taken_ < 2U * kPairs) return;
+        const std::uint64_t now = middle(with_team_), then = middle(with_other_);
+        const bool better = other_ > team_ ? then * 100U < now * 96U : then * 100U <= now * 101U;
+        judged_ = expected_ = static_cast<std::uint32_t>(better ? then : now);
+        if (better) {
+            team_ = other_;
+            refused_ = 0U;
+            patience_ = kShortRest;
+        } else {
+            grow_ = !grow_;
+            // Neither more nor fewer: look again later, and ever less often.
+            if (++refused_ >= 2U) { refused_ = 0U; rest_ = patience_; patience_ = std::min(patience_ * 2U, kLongRest); }
+        }
+        other_ = 0U;
+    }
+
+    [[nodiscard]] std::uint32_t team() const noexcept { return team_; }
+    [[nodiscard]] std::uint32_t expected_ns() const noexcept { return expected_; }
+
+private:
+    static constexpr std::uint32_t kPairs = 4, kShortRest = 16, kLongRest = 512;
+    using Samples = std::array<std::uint32_t, kPairs>;
+
+    // One of each in every pair, but in the order ABBA BAAB: strict alternation
+    // would compare the odd phases of a tick with the even ones.
+    static bool others_turn(std::uint32_t turn) noexcept { return (std::popcount(turn) & 1) != 0; }
+    static std::uint64_t middle(Samples samples) noexcept {
+        std::sort(samples.begin(), samples.end());
+        return (std::uint64_t{samples[kPairs / 2U - 1U]} + samples[kPairs / 2U]) / 2U;
+    }
+    [[nodiscard]] std::uint32_t step(std::uint32_t most) const noexcept {
+        const auto by = std::max(1U, team_ / 4U);
+        return grow_ ? std::min(team_ + by, most) : team_ > by ? team_ - by : 1U;
+    }
+    void stop() noexcept { other_ = 0U; rest_ = 0U; }
+
+    std::uint32_t team_ = 0, other_ = 0, taken_ = 0, rest_ = 0, patience_ = kShortRest, refused_ = 0;
+    std::uint32_t expected_ = 0, judged_ = 0;
+    bool grow_ = true;
+    Samples with_team_{}, with_other_{};
 };
 
 // Exclusive external owner. Each dispatch borrows its caller's context only
 // until this function returns; pool workers never call engine APIs.
 //
-// N configured workers are the calling thread and N-1 pool threads. A dispatch
-// calls only as many threads as its work is worth, and a thread borrows the
-// context only by joining an open dispatch. The caller closes the dispatch
-// once no task is left, so a thread that wakes late finds nothing to join and
-// is never waited for.
+// N configured workers never mean more than N busy threads. In a short dispatch
+// the caller is the first worker and starts at once; in a long one it sleeps
+// and a pool thread takes its place. A dispatch calls only as many threads as
+// its work is worth, and a thread borrows the context only by joining an open
+// dispatch. The caller closes the dispatch once no task is left, so a thread
+// that wakes late finds nothing to join and is never waited for.
 //
 // task_completion_barrier selects the PUBPRES experiment unchanged: N pool
 // threads, a sleeping caller, and every task claimed under one mutex.
@@ -118,7 +205,7 @@ public:
     PersistentWorkerPool(const PersistentWorkerPool&) = delete;
     PersistentWorkerPool& operator=(const PersistentWorkerPool&) = delete;
 
-    void dispatch(std::size_t task_count, void* context, TaskFunction function) {
+    void dispatch(std::size_t task_count, void* context, TaskFunction function, WorkerDispatchOptions options = {}) {
         if (task_count == 0) return;
         if (function == nullptr)
             throw std::invalid_argument("persistent pool task function must be present");
@@ -132,8 +219,8 @@ public:
             ~DispatchOwnership() { flag.clear(std::memory_order_release); }
         } ownership{dispatching_};
         for (auto& mask:participants_) mask.store(0,std::memory_order_relaxed);
-        if (task_completion_barrier_) dispatch_actual_tasks(task_count, context, function);
-        else dispatch_team(task_count, context, function);
+        if (task_completion_barrier_) dispatch_actual_tasks(task_count, context, function, options);
+        else dispatch_team(task_count, context, function, options);
         // Both modes report completed real tasks only. These owner-only
         // counters are observation, never admission or physical authority.
         ++completed_dispatches_;
@@ -160,7 +247,9 @@ public:
 private:
     using Clock = std::chrono::steady_clock;
     static constexpr std::uint32_t kAwake = 0, kCalled = 1, kAsleep = 2;
-    static constexpr std::uint32_t kOpen = 1U << 31U, kCallerAsleep = 1U << 30U, kJoined = kCallerAsleep - 1U;
+    // The gate: who may join, and how many have. The team stands in it, so a
+    // thread called for an earlier dispatch cannot enlarge a smaller later one.
+    static constexpr std::uint32_t kOpen = 1U << 31U, kCallerAsleep = 1U << 30U, kTeamShift = 12U, kJoined = (1U << kTeamShift) - 1U;
 
     // One per worker, so waking a few never disturbs the rest.
     struct alignas(64) Seat {
@@ -168,13 +257,11 @@ private:
         std::mutex mutex;
         std::condition_variable called;
     };
-    // What a kind of dispatch took last time: a mean per task, and each task.
-    static constexpr std::size_t kTimedTasks = 512;
+    // What earlier dispatches of one function say about the next.
     struct TaskCost {
         TaskFunction function = nullptr;
-        std::uint64_t ns = 0;
-        std::size_t timed = 0;
-        std::array<std::uint32_t,kTimedTasks> each{};
+        std::uint64_t ns = 0; // mean per task
+        TeamTrial trial;
     };
 
     static void relax() noexcept {
@@ -245,18 +332,11 @@ private:
 
     std::size_t run_tasks(std::uint32_t worker_index) noexcept {
         std::size_t ran = 0;
-        auto from = timed_ != nullptr ? Clock::now() : Clock::time_point{};
         for (;;) {
-            const auto claim = next_task_.fetch_add(1, std::memory_order_relaxed);
-            if (claim >= task_count_) return ran;
+            const auto task = next_task_.fetch_add(1, std::memory_order_relaxed);
+            if (task >= task_count_) return ran;
             if (ran++ == 0) participate(worker_index);
-            const auto task = ordered_ ? std::size_t{order_[claim]} : claim;
             function_(context_, task);
-            if (timed_ == nullptr) continue;
-            const auto now = Clock::now();
-            timed_[task] = static_cast<std::uint32_t>(std::min<std::int64_t>(
-                std::chrono::duration_cast<std::chrono::nanoseconds>(now - from).count(), 0xFFFFFFFF));
-            from = now;
         }
     }
 
@@ -268,16 +348,14 @@ private:
     TaskCost& cost_of(TaskFunction function) noexcept {
         for (auto& cost : costs_) if (cost.function == function) return cost;
         auto& cost = costs_[next_cost_++ % costs_.size()];
+        cost = {};
         cost.function = function;
-        cost.ns = 0;
-        cost.timed = 0;
         return cost;
     }
 
     // The caller and one more always share a dispatch of several tasks. Each
     // further thread must be worth calling. An unknown task may be a large one.
-    std::uint32_t team_for(std::size_t task_count, std::uint64_t task_ns) const noexcept {
-        const auto most = static_cast<std::uint32_t>(std::min<std::size_t>(task_count, team_limit_));
+    std::uint32_t team_for(std::size_t task_count, std::uint64_t task_ns, std::uint32_t most) const noexcept {
         if (most <= 2U || task_ns == 0U) return most;
         const auto work = task_ns * task_count;
         std::uint32_t team = 2;
@@ -288,60 +366,42 @@ private:
         return team;
     }
 
-    // Any order gives the same results; this one shortens the wait at the end.
-    void order_tasks(TaskCost& cost) noexcept {
-        const bool worth = tuning_.longest_first_ns != 0U && task_count_ > team_ && task_count_ <= kTimedTasks &&
-                           team_ > 1U && cost.ns * task_count_ / team_ >= tuning_.longest_first_ns;
-        ordered_ = worth && cost.timed == task_count_;
-        if (ordered_) {
-            for (std::size_t i = 0; i < task_count_; ++i) order_[i] = static_cast<std::uint16_t>(i);
-            std::sort(order_.begin(), order_.begin() + static_cast<std::ptrdiff_t>(task_count_),
-                      [&each = cost.each](std::uint16_t a, std::uint16_t b) { return each[a] != each[b] ? each[a] > each[b] : a < b; });
-        }
-        timed_ = worth ? cost.each.data() : nullptr;
-        cost.timed = worth ? task_count_ : 0U;
-    }
-
-    void dispatch_team(std::size_t task_count, void* context, TaskFunction function) noexcept {
+    void dispatch_team(std::size_t task_count, void* context, TaskFunction function, WorkerDispatchOptions options) noexcept {
         auto& cost = cost_of(function);
+        auto most = static_cast<std::uint32_t>(std::min<std::size_t>(task_count, team_limit_));
+        if (options.most != 0U) most = std::min(most, options.most);
         // Closed and empty: no thread reads these until the gate opens.
         context_ = context;
         function_ = function;
         task_count_ = task_count;
-        team_ = team_for(task_count, cost.ns);
-        order_tasks(cost);
+        team_ = options.trial ? cost.trial.next(most) : team_for(task_count, cost.ns, most);
+        const auto expected = options.trial ? cost.trial.expected_ns() : cost.ns * task_count / team_;
+        const bool aside = team_ > 1U && tuning_.stand_aside_ns != 0U && expected >= tuning_.stand_aside_ns;
         next_task_.store(0, std::memory_order_relaxed);
-        const bool aside = tuning_.stand_aside_ns != 0U && team_ > 1U && timed_ != nullptr &&
-                           cost.ns * task_count / team_ >= tuning_.stand_aside_ns;
         next_seat_.store(aside ? 0U : 1U, std::memory_order_relaxed);
-        if (aside) {
-            gate_.store(kOpen | kCallerAsleep, std::memory_order_release);
-            call_more();
-            {
-                std::unique_lock lock(mutex_);
-                done_condition_.wait(lock, [this] {
-                    return next_task_.load(std::memory_order_relaxed) >= task_count_ &&
-                           (gate_.load(std::memory_order_acquire) & kJoined) == 0U;
-                });
-            }
-            close_and_wait(0U);
-            std::uint64_t sum = 0;
-            for (std::size_t i = 0; i < task_count; ++i) sum += cost.each[i];
-            cost.ns = sum / task_count + 1U;
-            return;
-        }
-        if (team_ > 1U) {
-            gate_.store(kOpen, std::memory_order_release);
-            call_more();
-        }
         const auto begin = Clock::now();
-        const auto ran = run_tasks(0);
-        if (ran != 0) {
-            const auto ns = static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
-                Clock::now() - begin).count()) / ran + 1U;
-            cost.ns = cost.ns == 0U ? ns : (cost.ns * 3U + ns) / 4U;
+        if (team_ > 1U) {
+            gate_.store(kOpen | (aside ? kCallerAsleep : 0U) | team_ << kTeamShift, std::memory_order_release);
+            call_more();
         }
-        if (team_ > 1U) close_and_wait(tuning_.caller_linger_ns);
+        std::size_t ran = 0;
+        if (aside) {
+            std::unique_lock lock(mutex_);
+            done_condition_.wait(lock, [this] {
+                return next_task_.load(std::memory_order_relaxed) >= task_count_ &&
+                       (gate_.load(std::memory_order_acquire) & kJoined) == 0U;
+            });
+        } else ran = run_tasks(0);
+        const auto own = Clock::now();
+        if (team_ > 1U) close_and_wait(aside ? 0U : tuning_.caller_linger_ns);
+        const auto ns = [begin](Clock::time_point end) {
+            return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(end - begin).count());
+        };
+        if (options.trial) cost.trial.took(ns(Clock::now()));
+        else if (aside || ran != 0U) {
+            const auto each = (aside ? ns(own) * team_ / task_count : ns(own) / ran) + 1U;
+            cost.ns = cost.ns == 0U ? each : (cost.ns * 3U + each) / 4U;
+        }
     }
 
     // Every task is claimed. Nobody else may join; wait for those who did.
@@ -365,20 +425,25 @@ private:
             // Joining is the only way to borrow the context. A late thread may
             // join a newer dispatch than the one that called it, never an old one.
             auto gate = gate_.load(std::memory_order_relaxed);
-            while ((gate & kOpen) != 0U &&
+            // The first place is the caller's unless it stands aside.
+            const auto place = [worker_index](std::uint32_t g) {
+                return (g & kOpen) != 0U && worker_index < (g & ~(kOpen | kCallerAsleep)) >> kTeamShift &&
+                       (worker_index != 0U || (g & kCallerAsleep) != 0U);
+            };
+            while (place(gate) &&
                    !gate_.compare_exchange_weak(gate, gate + 1U, std::memory_order_acq_rel, std::memory_order_relaxed)) {}
-            if ((gate & kOpen) == 0U) continue;
+            if (!place(gate)) continue;
             call_more();
             (void)run_tasks(worker_index);
             // No task, context or statistics access may follow this edge.
-            if ((gate_.fetch_sub(1U, std::memory_order_acq_rel) & ~kOpen) == (kCallerAsleep | 1U)) {
+            if ((gate_.fetch_sub(1U, std::memory_order_acq_rel) & (kCallerAsleep | kJoined)) == (kCallerAsleep | 1U)) {
                 { std::lock_guard lock(mutex_); }
                 done_condition_.notify_one();
             }
         }
     }
 
-    void dispatch_actual_tasks(std::size_t task_count, void* context, TaskFunction function) {
+    void dispatch_actual_tasks(std::size_t task_count, void* context, TaskFunction function, WorkerDispatchOptions options) {
         {
             std::lock_guard lock(mutex_);
             context_ = context;
@@ -386,10 +451,17 @@ private:
             task_count_ = task_count;
             tasks_remaining_ = task_count;
             next_claim_ = 0;
+            most_claimants_ = options.most != 0U ? options.most : seat_count_;
         }
         start_condition_.notify_all();
         std::unique_lock lock(mutex_);
         done_condition_.wait(lock, [this] { return tasks_remaining_ == 0; });
+    }
+
+    // Under the mutex: this worker has claimed before, or there is room for one more.
+    [[nodiscard]] bool may_claim(std::uint32_t worker_index) const noexcept {
+        return participating_workers() < most_claimants_ ||
+               (participants_[worker_index/64U].load(std::memory_order_relaxed) >> (worker_index%64U) & 1U) != 0U;
     }
 
     // A worker can borrow context only while atomically claiming one real
@@ -398,8 +470,8 @@ private:
     void worker_loop_actual_tasks(std::uint32_t worker_index) noexcept {
         std::unique_lock lock(mutex_);
         for (;;) {
-            start_condition_.wait(lock, [this] {
-                return stopping_.load(std::memory_order_relaxed) || next_claim_ < task_count_;
+            start_condition_.wait(lock, [this, worker_index] {
+                return stopping_.load(std::memory_order_relaxed) || (next_claim_ < task_count_ && may_claim(worker_index));
             });
             if (stopping_.load(std::memory_order_relaxed)) return;
             const auto task = next_claim_++;
@@ -429,9 +501,6 @@ private:
     TaskFunction function_ = nullptr;
     std::size_t task_count_ = 0;
     std::uint32_t team_ = 1;
-    bool ordered_ = false;
-    std::uint32_t* timed_ = nullptr;
-    std::array<std::uint16_t,kTimedTasks> order_{};
     // Each on its own line: all three change under many threads at once.
     alignas(64) std::atomic<std::size_t> next_task_{0};
     alignas(64) std::atomic<std::uint32_t> gate_{0};
@@ -446,6 +515,7 @@ private:
     std::size_t next_cost_ = 0;
     std::uint64_t completed_dispatches_ = 0, completed_tasks_ = 0;
     std::size_t tasks_remaining_ = 0, next_claim_ = 0;
+    std::uint32_t most_claimants_ = 0;
 };
 
 }  // namespace cybersand::detail
