@@ -1773,9 +1773,9 @@ func advance(delta: float) -> void:
 				if shelf_stage.get("kind","")!="sidejet_shelf": shelf_stage={}
 				view["sidejet_shelf"]=_rigs[index].cable_npc_sidejet_shelf(cable_goal.goal,view.landing,shelf_stage)
 			if str(_definitions[index].model) in ["cw_winchbug","cw_sidejet"]:
-				var continuing: bool = prior.get("reason","") in ["winchbug clears stalled catch on observed deck","sidejet follows observed deck"]
+				var continuing: bool = prior.get("reason","") in ["winchbug clears stalled catch on observed deck","sidejet follows observed deck","sidejet resumes clear deck"]
 				var stalled: bool = bool(view.get("rope_attached",false)) and float(view.get("cable",{}).get("payout",INF))<=10.0 and Vector2(view.velocity).length()<(8.0 if str(_definitions[index].model)=="cw_sidejet" else 5.0) and view.reason_age>=36
-				if stalled or continuing:
+				if stalled or continuing or (view.air_stage.get("kind","")=="sidejet_shelf" and not bool(view.get("sidejet_shelf",{}).get("occupied",false))):
 					view["local_advance"]=_rigs[index].cable_npc_local_advance(cable_goal.goal,view.landing)
 			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
 				var movement: Dictionary = view.get("player_movement",{})

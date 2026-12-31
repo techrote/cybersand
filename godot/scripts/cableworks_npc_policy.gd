@@ -65,10 +65,16 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 			wait_stage={"kind":"sidejet_shelf","origin":position,"retreat":shelf.retreat}
 			waiting=true
 		if waiting:
-			if shelf.is_empty() or not bool(shelf.get("supported",false)) or not bool(shelf.get("occupied",false)):
-				# Explicitly clear the stage; the next decision resumes normal
-				# goal selection only from live game observations.
-				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet clears shelf caution","target":goal,"air_stage":{}}
+			if shelf.is_empty() or not bool(shelf.get("supported",false)):
+				# Missing or invalid observations are not proof of a clearance.
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet holds for shelf observation","target":goal,"air_stage":wait_stage}
+			if not bool(shelf.get("occupied",false)):
+				# The obstacle has cleared; only leave the stable waiting
+				# pose on a currently observed compatible static deck.
+				if grounded and velocity.length()<8.0 and bool(view.get("local_advance",false)):
+					var resume:=clampf((goal.x-position.x-0.30*velocity.x)/14.0,-1.0,1.0)
+					return {"action":{"move":Vector2(resume,0),"primary":false},"reason":"sidejet resumes clear deck","target":goal,"air_stage":{}}
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet holds for clear deck","target":goal,"air_stage":wait_stage}
 			var retreat: Vector2=wait_stage.retreat
 			var drive:=clampf((retreat.x-position.x-0.35*velocity.x)/10.0,-0.85,0.85)
 			return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"sidejet yields to falling shelf" if bool(shelf.falling) else "sidejet waits beside material shelf","target":goal,"air_stage":wait_stage}
@@ -200,7 +206,7 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	# This uses the shared ground motor; the existing jet reserve is retained.
 	if sidejet and bool(view.get("local_advance",false)) and absf(delta.x)>24.0:
 		var age: int=view.get("reason_age",0)
-		var clearing: bool=view.get("previous_reason","")=="sidejet follows observed deck" and age<180
+		var clearing: bool=view.get("previous_reason","") in ["sidejet resumes clear deck","sidejet follows observed deck"] and age<180
 		var stale: bool=attached and float(cable.get("payout",INF))<=10.0 and velocity.length()<8.0 and age>=36
 		if clearing or stale:
 			action.erase("cw_jet")
