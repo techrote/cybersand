@@ -184,6 +184,62 @@ reachability. Copied `equipment.industry`, `stock` (including `amounts`,
 expose applied settings, quantities, proximity and outcomes. If Tool shock
 is enabled, a hard contact can jam firing for up to 1.5 simulated seconds.
 
+## Pressure District combat and encounters
+
+The [district loadout](../../godot/scripts/pressure_combat.gd) uses six
+ordinary Equipment Lab heads on Afterimage. Press **comma** to cycle, **M**
+to use and **/** for the short tool pulse. These defaults follow the existing
+Deckwalker bindings. The authored battery recharges two units per second.
+Each bin holds 384 whole cell equivalents. The initial supplies are 108 Water,
+84 Cement, 90 Metal and six Coal. Pilot changes leave the pack on the runner.
+
+| Head | Use in the district |
+|---|---|
+| U18 Deluge pod | Send Water across a gap, douse a surface or hit a rig for 14 damage. |
+| U21 Mortar sling | Lob heavier Cement into open spaces, with 22 damage on a rig hit. |
+| U13 Knuckle driver | Spend one Metal on a short kinetic shot. At stock power the 0.23 s expiry limits travel to about 22 cells. A hit deals 36 damage and a bounded physical impulse. |
+| U07 Seam laser | Cut up to five cells along a 74-cell ray. Actors and protected walls stop it and take no damage. |
+| U08 Salvage auger | Collect supported solids including Synaptech and Concrete. A full bin leaves the cell intact. |
+| U10 Bilge siphon | Drain nearby liquid into the corresponding bins. Water keeps its integer quantity. |
+
+With Pressure enabled, U07 and U11 use an occluded utility beam. A selected
+filter, an obstruction or the write limit can end the beam early. A replacement
+stops at the first repair. The cue shows the actual trace returned by the
+worker. A miss cannot spend charge or damage an actor. U18–U21 can release
+native material at the incident face of an actor contact. Rig masks remain
+protected. Only successful output spends the runner's reserved cargo. These
+rules also apply to authored Pressure starts outside the district.
+
+Open **Rules** to edit [encounters](../../godot/scripts/pressure_threat_panel.gd).
+Place an Afterimage in Scene, choose that instance and a role, then use **Arm**
+to set External Policy and its physical equipment on the draft. Removing a
+role leaves the rig in the cast. The runner cannot be assigned a hostile role.
+Each of up to six opponents has 1–200 health, 1–32 successful launches,
+24–384 cells of arrival range and an optional requirement of up to 16 completed
+jobs. Jobs above the available count leave the role waiting. Arrival uses
+distance to the runner or the currently piloted rig. Sight lines and passage
+through walls are never guaranteed. Projectiles still meet native obstacles.
+
+* A square marks a Warden holding its ground with Water capsules.
+* A ring marks a Skipper that changes range, hops and lobs Cement.
+* A chevron marks a Seeker approaching in bursts with chip rounds.
+
+The upper bar shows health and the pale line shows shots left. Red signals
+aiming or firing. A grey dash means down or out of shots. **Show signals**
+hides these cues and the beam. Defeated rigs remain physical and cannot
+restart their policy by losing and regaining the pilot. Committed shots
+continue. Their supply counts launches of a standard payload and is separate
+from the runner's bins. The runner remains exposed while a flyer is piloted.
+
+The [opponent producer](../../godot/scripts/pressure_threats.gd) uses a
+three-tick decision interval and five-tick command leases. The physical
+session checks generation and body ownership before reporting impacts.
+Optional target proxy ranges cover unmounted vehicles without granting
+equipment actions. The material worker samples up to 32 authored probe
+points and six cells around the runner, publishing detached values.
+Health, ammunition, aim and alert state are transient. Again rebuilds
+the authored start.
+
 ## F5 and sampled compatibility controls
 
 Open **F5**, select the actor rig as usual, then choose equipment. **Equip only**
@@ -444,6 +500,9 @@ godot --headless --path godot -s res://tests/test_industry_heads.gd
 godot --headless --path godot -s res://tests/test_industry_heads_living.gd
 godot --headless --path godot -s res://tests/test_industry_stock.gd
 godot --headless --path godot -s res://tests/test_industry_stock_lifetime.gd
+godot --headless --path godot -s res://tests/test_pressure_combat.gd
+godot --headless --path godot -s res://tests/test_pressure_threats.gd -- --pilot-by-instance --desk --lighting
+godot --headless --path godot -s res://tests/test_pressure_encounters.gd -- --pilot-by-instance --desk --lighting
 godot --headless --path godot -s res://tests/test_deckwalker_equipment_play.gd -- --map=deckwalker --pilot-by-instance --desk --lighting
 ```
 

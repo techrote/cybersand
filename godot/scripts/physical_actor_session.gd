@@ -137,6 +137,9 @@ var _flight_pause_step: int = 0
 var _fallback_reasons: Array[String] = []
 # Optional one-runner grip. These receipts are from the joined native
 # publication. Neither feedback nor the wire format contains a physics RID.
+var pressure_active := false
+var pressure_probes := []
+var pressure_sample := {}
 var industry_actor := -1
 var industry_tick := -1
 var industry_hits: Array = []
@@ -1907,6 +1910,7 @@ func drain_effects() -> Array:
 
 
 func equipment_frame() -> Dictionary:
+	var targets := []
 	var actors: Array = []
 	var devices: Array = []
 	if _active:
@@ -1922,11 +1926,20 @@ func equipment_frame() -> Dictionary:
 				not _suspended and str(_rigs[index].fault).is_empty(), parts)
 			if not frame.is_empty():
 				actors.append(frame)
+			elif pressure_active and bridge is WorkbenchBridge:
+				var span: Dictionary = bridge.actor_proxy_range(index)
+				if not span.is_empty():
+					targets.append({"actor_id":index,"generation":_generations[index],
+						"first_proxy":span.first_proxy,"count":span.count})
 			var device: Dictionary = _equipment[index].device_frame()
 			if not device.is_empty():
 				devices.append(device)
-	return {"version": Equipment.VERSION, "run_id": run_id, "epoch": epoch, "tick": tick,
+	var result := {"version": Equipment.VERSION, "run_id": run_id, "epoch": epoch, "tick": tick,
 		"suspended": _suspended or not _active, "actors": actors, "devices": devices}
+	if pressure_active:
+		result["targets"] = targets
+		result["probes"] = pressure_probes.duplicate()
+	return result
 
 
 func drain_equipment_requests() -> Array:
@@ -1952,7 +1965,7 @@ func _industry_contacts(hits: Array, previous: int) -> void:
 		if not item is Dictionary or not _integer(item.get("tick"),maxi(previous+1,industry_tick-3),industry_tick) or not item.get("direction") is Vector2 \
 				or not item.direction.is_finite() or not _integer(item.get("target"),0,_rigs.size()-1) \
 				or not _integer(item.get("owner"),0,_rigs.size()-1) or item.owner==item.target \
-				or (item.owner!=industry_actor and item.target!=industry_actor): continue
+				or (not pressure_active and item.owner!=industry_actor and item.target!=industry_actor): continue
 		var slot: int = item.target
 		if seen.has(slot) or item.get("target_generation")!=_generations[slot] or not str(_rigs[slot].fault).is_empty(): continue
 		var proxies: Dictionary = bridge.actor_proxy_range(slot)
@@ -2000,6 +2013,7 @@ func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 			and _integer(snapshot_value.get("tick"),industry_tick+1,9007199254740991):
 		var previous := industry_tick
 		industry_tick = int(snapshot_value.tick)
+		if pressure_active: pressure_sample = snapshot_value.get("pressure",{}).duplicate(true)
 		_industry_contacts(snapshot_value.get("contacts",snapshot_value.get("hits_last",[])),previous)
 		if fresh_footing and str(_rigs[industry_actor].fault).is_empty():
 			_rigs[industry_actor]._industry.feedback(snapshot_value.get("machines",{}),_equipment[industry_actor]._wet)
@@ -2121,6 +2135,9 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	pressure_active = false
+	pressure_probes = []
+	pressure_sample = {}
 	industry_actor = -1
 	industry_tick = -1
 	industry_contact = false

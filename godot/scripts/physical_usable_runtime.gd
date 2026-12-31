@@ -30,6 +30,8 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 	var receipts: Dictionary = {}
 	var last_sequences: PackedInt64Array = PackedInt64Array()
 	var body_owners: Dictionary = {}
+	var _target_generations := {}
+	var _pressure := {}
 	var device_history: Dictionary = {} # Bounded admitted actors × ten catalogue processors.
 	var active_world: Object
 	var world_extent := Vector2i(1024,1024)
@@ -110,6 +112,8 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		frame = {}
 		receipts.clear()
 		body_owners.clear()
+		_target_generations.clear()
+		_pressure.clear()
 		device_history.clear()
 		_contacts.clear()
 		machines = null
@@ -137,6 +141,10 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if not error.is_empty():
 			last_error = error
 			return
+		for point: Vector2i in next_frame.get("probes",[]):
+			if point.x>=extent.x or point.y>=extent.y:
+				last_error = "probe_extent"
+				return
 		if joined:
 			# The ordinary worker preflights the entire batch at mailbox admission.
 			# A joined Structures turn has no such enqueue, so do it here before
@@ -194,9 +202,17 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		active_world = world
 		world_extent = extent
 		body_owners.clear()
+		_target_generations.clear()
+		# Unmounted craft are targets only. They never acquire an equipment
+		# owner, a charge balance or permission to send a use request here.
+		for target: Dictionary in frame.get("targets",[]):
+			_target_generations[target.actor_id] = target.generation
+			for proxy: int in range(target.first_proxy,target.first_proxy+target.count):
+				body_owners[proxy] = target.actor_id
 		_centres.resize(_actors.size())
 		for actor: Dictionary in frame.actors:
 			var owner: int = int(actor.actor_id)
+			_target_generations[owner] = actor.generation
 			_centres[owner] = actor.muzzle
 			_actors[owner].usable_index = actor.usable_index
 			_actors[owner].position = actor.position
@@ -250,6 +266,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			last_sequences[owner] = int(request.sequence)
 			_execute(request, world, liquid_devices)
 		_observe_local(world, liquid_devices)
+		if frame.has("targets") and runner>=0:
+			_pressure = preload("res://scripts/pressure_probe.gd").sample(world,frame.get("probes",[]),
+				_actor_frame(runner).get("owner_origin",Vector2.ZERO),world_extent)
 		active_world = null
 
 	func _observe_local(world: Object, liquid_devices) -> void:
@@ -381,6 +400,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		var category: StringName = StringName(str(definition.category))
 		var writes_before: int = write_count_last
 		source_diagnostic.clear()
+		var beam := {}
 		var reason: String = ""
 		if operation == "alternate" and category == Catalog.CATEGORY_PROJECTILE:
 			# A command to an already committed owned payload has no barrel
@@ -412,8 +432,12 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			reason = "no-charge"
 		elif category == Catalog.CATEGORY_TOOL:
 			if owner == runner: _begin_meter(definition)
-			reason = _apply_tool(owner, definition, Vector2(pose.direction).normalized(),
-				float(request.power) * (0.35 if operation == "alternate" else 1.0), world)
+			var power := float(request.power) * (0.35 if operation == "alternate" else 1.0)
+			if owner == runner and frame.has("targets") and definition.operation in [&"line_cut",&"glass_cut"]:
+				beam = _laser(pose,definition,power,world)
+				reason = "applied" if write_count_last > writes_before else "blocked"
+			else:
+				reason = _apply_tool(owner, definition, Vector2(pose.direction).normalized(), power, world)
 			if owner == runner:
 				_meter = {}
 				if reason == "blocked" and not _meter_error.is_empty(): reason = _meter_error
@@ -441,6 +465,32 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if owner == runner:
 			receipts[owner]["collected"] = _collected.duplicate()
 			receipts[owner]["spent"] = _spent.duplicate()
+			if not beam.is_empty(): receipts[owner]["beam"] = beam
+
+	# Pressure cutters use first-solid contact along the native, corner-aware
+	# trace. Advance only through cells the metered tool actually removed.
+	# No actor hit is generated. The end point is for a short readback cue.
+	func _laser(pose: Dictionary, definition: Dictionary, power: float, world: Object) -> Dictionary:
+		var start: Vector2 = pose.muzzle
+		var reach := float(definition.range) * lerpf(0.35,1.0,power)
+		var end := start + Vector2(pose.direction).normalized() * reach
+		var beam := {"start":start,"end":start,"material":0}
+		var cursor := start
+		for pulse: int in mini(definition.limit,ceili(reach*2.0)):
+			var contact := _trace_contact(cursor,end,world)
+			if not contact.get("hit",false):
+				if contact.get("budget_refused",false) or contact.get("out_of_bounds",false):
+					beam.end = Vector2(contact.get("previous",Vector2i(cursor.floor())))+Vector2(0.5,0.5)
+				else: beam.end = end
+				break
+			var cell: Vector2i = contact.point
+			beam.end = Vector2(cell)+Vector2(0.5,0.5)
+			beam.material = contact.material
+			if contact.body_id!=0 or contact.material==WALL: break
+			if definition.operation==&"glass_cut" and contact.material not in GLASSES: break
+			if not _write(cell,definition.replacement,world) or definition.replacement!=EMPTY: break
+			cursor = cursor.lerp(end,contact.t)
+		return beam
 
 	func _store_receipt(request: Dictionary, accepted: bool, consumed: bool, reason: String, changed: int) -> void:
 		var receipt: Dictionary = CyberPhysicalUsableRuntime.receipt(request, accepted, consumed, reason)
@@ -691,12 +741,17 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			if _hits_last.size() > count:
 				_hits_last[-1]["target_body_id"] = body
 				if projectile.owner == runner: _hits_last[-1]["damage"] = definition.get("damage",0)
-				if runner>=0 and (projectile.owner==runner or target==runner):
+				if runner>=0 and (projectile.owner==runner or target==runner or frame.has("targets")):
 					_hits_last[-1]["direction"] = Vector2(projectile.velocity).normalized()
-					_hits_last[-1]["target_generation"] = _actor_frame(target).get("generation",-1)
+					_hits_last[-1]["target_generation"] = _target_generations.get(target,-1)
 					if _contacts.has(target) or _contacts.size()<MAX_HITS: _contacts[target] = _hits_last[-1]
-			_projectiles.remove_at(index)
-			return false
+			if not frame.has("targets") or definition.operation not in [&"material_payload",&"staged_igniter"]:
+				_projectiles.remove_at(index)
+				return false
+			# Emit on the incident face as well as recording the physical hit.
+			# The same cargo reservation, empty-cell check and stock meter as
+			# a terrain impact apply. Never overwrite a body to make room.
+			contact.point = contact.previous
 		if projectile.owner == runner:
 			_begin_meter(definition)
 			if _resources.materials and definition.operation in [&"material_payload",&"staged_igniter"]:
@@ -795,6 +850,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		result["physical"] = true
 		if machines != null:
 			result["machines"] = machines.snapshot()
+			if frame.has("targets") and runner>=0: result["pressure"] = _pressure.duplicate(true)
 			if not _contacts.is_empty(): result["contacts"] = _contacts.values().duplicate(true)
 		return result
 
@@ -833,7 +889,7 @@ static func actor_row(frame: Dictionary, actor_id: int) -> Dictionary:
 
 
 static func frame_error(frame: Dictionary) -> String:
-	if not _allowed_keys(frame, ["version", "run_id", "epoch", "tick", "suspended", "actors", "devices"]):
+	if not _allowed_keys(frame, ["version","run_id","epoch","tick","suspended","actors","devices","targets","probes"]):
 		return "frame_fields"
 	if frame.get("version") != 1 or not frame.get("epoch") is int or int(frame.epoch) <= 0 \
 		or not frame.get("tick") is int or int(frame.tick) < 0:
@@ -844,6 +900,12 @@ static func frame_error(frame: Dictionary) -> String:
 		or frame.actors.size() > MAX_ACTORS or not frame.get("devices") is Array \
 		or frame.devices.size() > MAX_DEVICES:
 		return "frame_capacity"
+	if frame.has("probes"):
+		if not frame.has("targets") or not frame.probes is Array or frame.probes.size()>32:
+			return "probe_capacity"
+		for point: Variant in frame.probes:
+			if not point is Vector2i or point.x<0 or point.y<0 or point.x>=8192 or point.y>=8192:
+				return "probe_extent"
 	var seen_actors: Dictionary = {}
 	var has_industry := false
 	var seen_bodies: Dictionary = {}
@@ -908,6 +970,21 @@ static func frame_error(frame: Dictionary) -> String:
 			if seen_bodies.has(row.body_id) and int(seen_bodies[row.body_id]) != int(row.actor_id):
 				return "duplicate_body_owner"
 			seen_bodies[row.body_id] = row.actor_id
+	if frame.has("targets"):
+		if not frame.targets is Array or frame.targets.size()+seen_actors.size()>MAX_ACTORS: return "target_capacity"
+		for row: Variant in frame.targets:
+			if not row is Dictionary or row.size()!=4 or not row.has_all(["actor_id","generation","first_proxy","count"]):
+				return "target_fields"
+			for key: String in ["actor_id","generation","first_proxy","count"]:
+				if not row[key] is int: return "target_identity"
+			if row.actor_id<0 or row.actor_id>=MAX_ACTORS or seen_actors.has(row.actor_id) or row.generation<0 \
+					or row.first_proxy<1 or row.count<1 or row.first_proxy>CyberRigidBodyCoupling.MAX_BODIES \
+					or row.count>CyberRigidBodyCoupling.MAX_BODIES-row.first_proxy+1:
+				return "target_identity"
+			seen_actors[row.actor_id] = true
+			for proxy: int in range(row.first_proxy,row.first_proxy+row.count):
+				if seen_bodies.has(proxy): return "duplicate_body_owner"
+				seen_bodies[proxy] = row.actor_id
 	var seen_devices: Dictionary = {}
 	for device: Variant in frame.devices:
 		if not device is Dictionary:
