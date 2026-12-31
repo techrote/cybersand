@@ -42,4 +42,3 @@ func exercise() -> bool:
 		if i==6: area.position.x=70
 		check(orders.device("produce",item,i,area).accepted==(i==5),"fresh installed batch %d" % i)
 	return true
-

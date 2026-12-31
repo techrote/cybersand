@@ -78,4 +78,3 @@ func exercise() -> void:
 	check(bench.applied.deckwalker.industry.tools.mode=="finite","finite restart")
 	check(bench.applied.deckwalker.kit.items.front()=="sand_scatter","preset equipped")
 	print("APPLIED ",bench.applied.deckwalker.industry.tools.mode," ",bench.route._rows)
-

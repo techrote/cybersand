@@ -65,4 +65,3 @@ func exercise() -> bool:
 	check(_state(1).packed_by<0 and _state(1).generation==3,"reinstall the same switch")
 	check(ui.applied.deckwalker.industry.machines==industry.machines,"live state never rewrites the start")
 	return true
-

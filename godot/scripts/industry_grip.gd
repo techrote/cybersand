@@ -371,8 +371,10 @@ func drive(rig, action: Dictionary, dt: float) -> Dictionary:
 	_guard = held and bool(action.get("secondary",false))
 	_block_slide = _guard or (_block_slide and action.get("secondary",false))
 	braced = _guard and not rig._support.is_empty()
-	if _kind!="":
-		if action.get("primary",false) and (_mass>config.lift or move.y>0.35): _release("Released for jump")
+	var carrying := _kind!=""
+	if carrying:
+		if action.get("primary",false) and rig._previous_buttons.x==0 and (_mass>config.lift or move.y>0.35):
+			_release("Released for jump")
 		else: _carry(rig,move,dt)
 	if _kind=="": _mode = "brace" if braced else "free"
 	if not held and not _block_slide: return action
@@ -380,7 +382,7 @@ func drive(rig, action: Dictionary, dt: float) -> Dictionary:
 	# Never spend a roll, drop or bullet jump for a brace.
 	var motor := action.duplicate()
 	motor.secondary = false
-	if _kind!="": motor.move = Vector2(move.x,0)
+	if carrying or _guard: motor.move = Vector2(move.x,0)
 	return motor
 
 
@@ -420,7 +422,7 @@ func complete(rig, tick: int, item) -> void:
 			var absorbed := (state.linear_velocity-_before).dot(normal)
 			if absorbed < maxf(8.0,speed*0.20): continue
 			strongest = speed
-			var level := clampf(speed/config.shock-0.85,0.0,1.0)
+			var level := clampf(speed/config.shock-0.9,0.0,1.0) if speed>=config.shock else 0.0
 			if _guard: level *= 0.33
 			hit = {"tick":tick,"normal":normal,"point":state.get_contact_collider_position(c),
 				"speed":speed,"severity":level,"braced":_guard,
@@ -428,7 +430,7 @@ func complete(rig, tick: int, item) -> void:
 	if hit.is_empty(): return
 	impact = hit
 	_age = 0
-	_cool = tick+24
+	_cool = tick+(24 if impact.severity>0.0 else 4)
 	if config.damage and _mounted and item.state=="held" and impact.severity>0.0:
 		item.damage(impact.severity*25.0)
 

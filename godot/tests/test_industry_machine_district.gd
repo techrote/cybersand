@@ -29,4 +29,3 @@ func exercise() -> void:
 		"runner selects alternate receiver")
 	check(second[3].cycles==second[4].stored+second[6].stored,"exact goods through both branches")
 	check(second[9].stored>0 and second[8].cycles>=9,"physical belt deliveries")
-
