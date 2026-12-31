@@ -8154,6 +8154,30 @@ var workbench_toggle_hold := false
 var _workbench_latch := MovementLatch.new()
 var _deck_alt_armed := false
 var _deck_alt_tap := false
+const IndustryGrip = preload("res://scripts/industry_grip.gd")
+var industry_kind := ""
+var _industry_request := ""
+var _industry_admitted := false
+
+
+# A click publishes through the ordinary issued human command. Nothing
+# survives for a later actor, lease, hover, unpause or equipment epoch.
+func industry_pulse(operation: String) -> bool:
+	if operation not in IndustryGrip.COMMANDS.values() and operation!="machine_use": return false
+	if not is_instance_valid(shared_workbench) or not is_instance_valid(physical_actor_session) \
+			or shared_workbench.pilot_slot<0 or shared_workbench.pilot_slot!=physical_actor_session.industry_actor \
+			or paused or _actor_input_rearm or shared_workbench.busy() or not _actor_window_has_focus() \
+			or shared_workbench.modal_input_blocked() or shared_workbench.actor_interaction.blocks_human_input() \
+			or engine_lab_replay_active or engine_lab_scripted_input: return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	var slot: int = shared_workbench.pilot_slot
+	if physical_actor_session._accepted_buttons[slot].get("equipment_"+operation,false): return false
+	_industry_request = operation
+	_industry_admitted = false
+	_publish_workbench_keyboard()
+	_industry_request = ""
+	return _industry_admitted
 
 func set_workbench_toggle_hold(enabled: bool) -> void:
 	if enabled == workbench_toggle_hold: return
@@ -8264,6 +8288,11 @@ func _publish_workbench_keyboard() -> void:
 				cancel_playable_course_input()
 		return
 	var slot: int = shared_workbench.pilot_slot
+	var industry := {}
+	if physical_actor_session.industry_actor >= 0:
+		industry = IndustryGrip.inputs(physical_actor_session._rigs[physical_actor_session.industry_actor]._industry.config)
+		# Any pilot must see neutral after a transfer, including G/H on a boat.
+		if _actor_input_rearm and not industry.is_empty(): return
 	var observed: Dictionary = physical_actor_session.workbench_input_view(slot)
 	var model: String = str(observed.get("model",""))
 	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
@@ -8356,8 +8385,17 @@ func _publish_workbench_keyboard() -> void:
 			stick = Vector2(Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_X), Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_Y))
 		preload("res://scripts/deckwalker_kit.gd").extend(action, DeckHandling.held(handling,"cycle",self),
 			DeckHandling.held(handling,"interact",self), stick)
+	if deck_keys and slot == physical_actor_session.industry_actor:
+		if industry.get("grip",false): action.grip = true
+		if action.has("equipment"):
+			if not _industry_request.is_empty(): industry[_industry_request] = true
+			for op: String in industry:
+				if op!="grip": action.equipment[op] = true
+			if not industry_kind.is_empty(): action.equipment.machine_kind = industry_kind
 	if cable != null: cable.extend_action(action,ports,observed)
 	var accepted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
+	if not _industry_request.is_empty():
+		_industry_admitted = accepted and action.get("equipment",{}).get(_industry_request,false)
 	if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(accepted)
 
 func publish_actor_keyboard_input() -> void:

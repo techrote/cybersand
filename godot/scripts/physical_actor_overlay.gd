@@ -325,6 +325,33 @@ func _draw_markings(part: Dictionary) -> void:
 			draw_line(_point(pose*Vector2(0,-half.y*.75)),_point(pose*Vector2(0,half.y*.55)),Color("213448"),2.0)
 
 
+func _draw_grip(part: Dictionary) -> void:
+	var hand: Dictionary = part.cue.grip
+	var p: Vector2 = part.transform.origin
+	var unit := maxf(1.0,size.x/_view_size.x)
+	if hand.has("point"):
+		var dir := Vector2(hand.point)-p
+		var shoulder := p+Vector2(signf(dir.x),-1.5)
+		var elbow := shoulder.lerp(hand.point,0.55)+Vector2(0,clampf(4.0-dir.length()*0.2,0.0,2.5))
+		var arm := PackedVector2Array([_point(shoulder),_point(elbow),_point(hand.point)])
+		var tint := Color("f6b365") if hand.loaded else Color("9fe9cf")
+		draw_polyline(arm,Color("263345"),unit*1.9)
+		draw_polyline(arm,tint,unit*0.85)
+		draw_circle(_point(hand.point),unit*1.2,Color("f8edce"))
+	elif hand.has("nearby"):
+		var ring := Color("a4ffe7b0") if hand.available else Color("ec865db0")
+		draw_arc(_point(hand.nearby),unit*1.55,0.0,TAU,10,ring,maxf(1.0,unit*0.43))
+	if hand.braced:
+		for side: float in [-1.0,1.0]:
+			draw_line(_point(p+Vector2(side*2.0,6.8)),_point(p+Vector2(side*5.0,8.0)),Color("f6b365"),unit)
+	if hand.has("hit"):
+		var age := clampf(float(hand.age)/14.0,0.0,1.0)
+		for offset: float in [-1.0,-0.45,0.45,1.0]:
+			var ray := Vector2(hand.normal).rotated(offset)
+			var a := Vector2(hand.hit)+ray*(2.0+age*5.0)
+			draw_line(_point(a),_point(a+ray*2.2),Color(1.0,0.8,0.48,1.0-age),unit)
+
+
 func _draw() -> void:
 	if _view_size.x <= 0.0 or _view_size.y <= 0.0:
 		return
@@ -336,6 +363,7 @@ func _draw() -> void:
 	if not equipment_markers.is_empty(): _draw_equipment()
 	var braking := {}
 	for part: Dictionary in _parts:
+		if not _is_water_layer and part.has("cue") and part.cue.has("grip"): _draw_grip(part)
 		if not _is_water_layer and part.has("cue") and part.cue.has("cable"):
 			if _cable_art == null: _cable_art = CableArt.new()
 			_cable_art.draw(self,part)

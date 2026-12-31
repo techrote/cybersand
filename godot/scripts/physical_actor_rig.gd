@@ -94,6 +94,7 @@ var _grip_normal: Vector2 = Vector2.UP
 var _grip_local_offset: Vector2 = Vector2.ZERO
 var _support: Dictionary = {}
 var _traversal: RefCounted
+var _industry: RefCounted
 var _sensors: Dictionary = {}
 var _ray_count: int = 0
 var _tick: int = 0
@@ -111,6 +112,7 @@ var _support_age: float = 1.0
 var _equipment_aim: Vector2 = Vector2.RIGHT
 var _equipment_aim_enabled: bool = false
 var _rack_tracking := false
+var _aim_speed := 1.0
 var _equipment_state: Dictionary = {}
 var _fixed_equipment: Dictionary = {}
 var _player_controller: RefCounted
@@ -319,7 +321,7 @@ static func valid_action(action: Dictionary) -> bool:
 	for key: String in ["effort", "trim", "reel"]:
 		if action.has(key) and not _finite_number(action[key]):
 			return false
-	for key: String in ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]:
+	for key: String in ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "grip"]:
 		if action.has(key) and typeof(action[key]) != TYPE_BOOL:
 			return false
 	return true
@@ -860,8 +862,9 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 		_player_joint_targets.clear()
 		_player_wheel_speeds.clear()
 		_player_free_joints.clear()
-		if _traversal == null or _cable != null or not _traversal.drive(self,action,dt):
-			_player_controller.advance(self, action, dt, effort)
+		var motor: Dictionary = _industry.drive(self,action,dt) if _industry != null else action
+		if _traversal == null or _cable != null or not _traversal.drive(self,motor,dt):
+			_player_controller.advance(self, motor, dt, effort)
 	else:
 		_apply_locomotion(family, buttons, dt, effort)
 		if _cable == null:
@@ -1417,7 +1420,7 @@ func _drive_joints(buttons: Vector3i, dt: float, effort: float) -> void:
 			# Reversals retain a little mechanical play without one-tick kicks.
 			# Equipment aiming has its own command authority. A carrier may set
 			# locomotion effort to zero while continuing to turn its held nozzle.
-			var motor_effort: float = 1.0 if bool(joint.get("equipment_aim", false)) else minf(effort, 1.2)
+			var motor_effort: float = _aim_speed if bool(joint.get("equipment_aim", false)) else minf(effort, 1.2)
 			pin.motor_target_velocity = move_toward(pin.motor_target_velocity,
 				target * motor_effort, (110.0 if tracking else 20.0) * dt)
 			joint.target = target
@@ -1793,6 +1796,7 @@ func _sense() -> void:
 					_support = {"position": direct.get_contact_collider_position(contact), "normal": normal, "rid": rid, "part": index}
 					break
 	if _traversal != null: _traversal.sense(self)
+	if _industry != null: _industry.support(self)
 
 
 func _ray(from: Vector2, to: Vector2) -> Dictionary:
@@ -2011,6 +2015,7 @@ func _publish_observation() -> void:
 		_observation["cable"] = _cable.observation(self)
 	_observation.merge(_sensors)
 	if _traversal != null: _observation["traversal"] = _traversal.observation(self)
+	if _industry != null: _observation["grip"] = _industry.observation()
 	if _player_controller != null:
 		_observation["player_movement"] = _player_controller.observation()
 		if _traversal != null and _observation.traversal.climbing:
@@ -2040,6 +2045,7 @@ func presentation_cue() -> Dictionary:
 		cue.rope = null
 		cue["cable"] = _cable.observation(self)
 		if _player_controller != null: cue["tripod"] = _player_controller.observation()
+	if _industry != null: cue["grip"] = _industry.cue()
 	return cue
 
 
@@ -2216,7 +2222,8 @@ func attach_usable(index: int = 0) -> bool:
 	return true
 
 
-func set_equipment_aim(direction: Vector2, enabled: bool, rack_tracking: bool = false) -> void:
+func set_equipment_aim(direction: Vector2, enabled: bool, rack_tracking: bool = false, aim_speed: float = 1.0) -> void:
+	_aim_speed = clampf(aim_speed,0.3,2.0) if is_finite(aim_speed) else 1.0
 	_rack_tracking = rack_tracking
 	_equipment_aim_enabled = enabled and direction.is_finite() and direction.length_squared() > 0.00001
 	if _equipment_aim_enabled:
@@ -2303,6 +2310,7 @@ func _update_detached(dt: float) -> void:
 
 func cancel() -> void:
 	if _traversal != null: _traversal.cancel()
+	if _industry != null: _industry.cancel()
 	_review_boost_held = false
 	# Revocation discards future work/charge; it never performs a release action,
 	# erases momentum, resets a spring, or launches a charged leap.
@@ -2403,6 +2411,7 @@ func _draw() -> void:
 func close() -> void:
 	cancel()
 	_traversal = null
+	_industry = null
 	if _cable != null:
 		_cable = null
 		live_anchors = false

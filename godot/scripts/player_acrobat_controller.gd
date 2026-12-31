@@ -75,6 +75,7 @@ func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
 		"rotation": rig._transforms[0].get_rotation(), "gravity": rig._gravity,
 		"grounded": not rig._support.is_empty(),
 		"contact_normal": rig._support.get("normal", Vector2.ZERO)}
+	if rig._industry != null: view.load = rig._industry.handling(rig)
 	var plan: Dictionary = calculate(view, action, dt, effort)
 	var impulse: Vector2 = Vector2(plan.delta_velocity) * rig._total_mass
 	rig._apply_rig_impulse(impulse)
@@ -105,6 +106,8 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		return _neutral_plan()
 	var dt: float = minf(delta, DT_LIMIT)
 	var power: float = clampf(effort, 0.15, 1.2)
+	var cargo: Dictionary = view.get("load",{})
+	var braced: bool = cargo.get("braced",false)
 	var move: Vector2 = Vector2(movement).limit_length(1.0)
 	var speed: Vector2 = velocity
 	var gravity: float = clampf(float(view.get("gravity", 156.0)), 0.0, 500.0)
@@ -152,7 +155,10 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		_coyote_left = maxf(0.0, _coyote_left - dt)
 	if buttons.y != 0:
 		_secondary_duration += dt
-	var tap_cancelled: bool = _slide_suppressed or pressed.z != 0
+	var tap_cancelled: bool = _slide_suppressed or pressed.z != 0 or braced or cargo.get("loaded",false)
+	if braced or cargo.get("loaded",false):
+		_roll_left = 0.0
+		_sliding = false
 	if released.y != 0:
 		_slide_suppressed = false
 	if pressed.z != 0:
@@ -174,6 +180,7 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 	var jump_speed := 78.0
 	if tuned:
 		jump_speed = clampf(float(_bank.jump)*sqrt(maxf(gravity,32.0)/156.0),32.0,MAX_DELTA_SPEED)
+	jump_speed *= float(cargo.get("jump",1.0))
 	if _jump_buffer_left > 0.0:
 		if _buffer_bullet and _bullet_available:
 			var direction: Vector2 = _bullet_direction(Vector2(aim), move, can_ground_jump)
@@ -232,6 +239,9 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		acceleration = (float(_bank.slide) if tuned else 140.0) * power
 	elif _roll_left > 0.0:
 		acceleration = (float(_bank.slide) * 0.72 if tuned else 95.0) * power
+	var grip_scale: float = float(cargo.get("traction",1.0)) if _grounded and not braced else 1.0
+	max_speed *= float(cargo.get("travel",1.0))
+	acceleration *= grip_scale * maxf(float(cargo.get("travel",1.0)),0.55)
 	if braking:
 		var brake := maxf(760.0,float(_bank.brake)*1.45) if tuned else 760.0
 		dv.x += clampf(-speed.x, -brake * dt, brake * dt)
@@ -243,6 +253,7 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 			dv.x += clampf(target_speed - speed.x, -acceleration * dt, acceleration * dt)
 	elif _grounded and _roll_left <= 0.0:
 		var drag: float = 19.0 if _sliding else (float(_bank.brake) if tuned else 210.0)
+		drag *= 1.6 if braced else grip_scale
 		dv.x += clampf(-speed.x, -drag * dt, drag * dt)
 	if (released.x != 0 or (tuned and launched and buttons.x == 0)) and _jump_cut_armed:
 		_jump_cut_active = true
@@ -281,6 +292,9 @@ func calculate(view: Dictionary, action: Dictionary, delta: float, effort: float
 		if bend > 0.0:
 			targets = {"hip_-1":bend, "hip_1":-bend, "ankle_-1":-bend, "ankle_1":bend}
 			if _mode == "idle": _mode = "land"
+	if braced and not launched:
+		_mode = "brace"
+		targets = {"hip_-1":0.52,"hip_1":-0.52,"ankle_-1":-0.42,"ankle_1":0.42}
 	var target_angle: float = move.x * 0.10
 	if tuned:
 		target_angle += clampf(dv.x*0.008,-0.12,0.12)

@@ -174,6 +174,14 @@ static func key_input(wb: Control, event: InputEvent) -> bool:
 					host._deck_alt_tap = false
 				host._deck_alt_armed = false
 			return true
+	var session: Node = host.physical_actor_session
+	if is_instance_valid(session) and session.industry_actor==wb.pilot_slot \
+			and preload("res://scripts/industry_grip.gd").handles(session._rigs[wb.pilot_slot]._industry.config,event):
+		# Grip and repair override the Drain and Reset shortcuts only while
+		# actively piloting an Industry runner. Editing keeps its shortcuts.
+		if not host._actor_input_rearm and not (event is InputEventKey and event.echo):
+			host._publish_workbench_keyboard()
+		return true
 	var config: Dictionary = wb.applied.deckwalker.handling
 	for action: String in KEYS:
 		if not matches(config,action,event): continue

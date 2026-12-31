@@ -134,6 +134,11 @@ var _flight_prepared: bool = false
 var _flight_step_fault: String = ""
 var _flight_pause_step: int = 0
 var _fallback_reasons: Array[String] = []
+# Optional one-runner grip. These receipts are from the joined native
+# publication. Neither feedback nor the wire format contains a physics RID.
+var industry_actor := -1
+var industry_tick := -1
+var industry_hits: Array = []
 var _button_edges: Array = []
 var _accepted_buttons: Array = []
 var _applied_buttons: Array = []
@@ -1334,7 +1339,7 @@ static func _integer(value: Variant, minimum: int, maximum: int) -> bool:
 		and float(value) == floorf(float(value)) and float(value) >= minimum and float(value) <= maximum
 
 
-static func normalized_action(value: Variant, boat_axes: bool = false, cable_model: String = "") -> Dictionary:
+static func normalized_action(value: Variant, boat_axes: bool = false, cable_model: String = "", hand: bool = false) -> Dictionary:
 	if not value is Dictionary or value.is_empty():
 		return {}
 	var result: Dictionary = {"move": Vector2.ZERO, "aim": Vector2.ZERO, "effort": 0.7,
@@ -1345,6 +1350,10 @@ static func normalized_action(value: Variant, boat_axes: bool = false, cable_mod
 			return {}
 		var name: String = str(key)
 		var item: Variant = value[key]
+		if hand and name == "grip" and cable_model=="acrobat":
+			if not item is bool: return {}
+			result.grip = item
+			continue
 		if name not in ACTION_KEYS:
 			# Keep the wire contract closed for every stock actor.
 			if cable_model not in CableSettings.IDS: return {}
@@ -1456,7 +1465,9 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		return _reject("observation_not_issued", actor_id)
 	var flight: bool = is_flight_actor(actor_id)
 	var boat_axes: bool = StringName(str(_definitions[actor_id].model)) in Boats.IDS
-	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"),boat_axes,str(_definitions[actor_id].model))
+	var hand: bool = actor_id == industry_actor and _rigs[actor_id]._industry.config.enabled
+	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else \
+		normalized_action(command.get("action"),boat_axes,str(_definitions[actor_id].model),hand)
 	if action.is_empty():
 		return _reject("action", actor_id)
 	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
@@ -1492,6 +1503,9 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
 			edges.append({"button": key, "pressed": bool(equipment_action.get(button, false))})
+			if actor_id == industry_actor and edges.back().pressed and button.begins_with("machine_"):
+				edges.back().machine_kind = equipment_action.get("machine_kind","")
+				edges.back().aim = equipment_action.aim
 			if button == "trigger" and edges.back().pressed and action.has("cw_tool"):
 				# The next sample can change both the payload and the aim
 				# before the trigger edge reaches the equipment owner.
@@ -1738,6 +1752,9 @@ func advance(delta: float) -> void:
 				_applied_buttons[index][edge.button] = edge.pressed
 				changed[edge.button] = true
 				if edge.has("cast_aim"): command.aim = edge.cast_aim
+				if edge.has("machine_kind") and not command.equipment.is_empty():
+					command.equipment.machine_kind = edge.machine_kind
+					command.equipment.aim = edge.aim
 				if edge.has("cw_tool") and not command.equipment.is_empty():
 					command.cw_tool = edge.cw_tool
 					command.cw_brace = edge.cw_brace
@@ -1757,6 +1774,8 @@ func advance(delta: float) -> void:
 			command = command.duplicate()
 			command.merge(command.tracks, true)
 			command.erase("tracks")
+		if index == industry_actor and not command.is_empty():
+			_rigs[index]._industry.before(_rigs[index],_equipment[index],tick)
 		_rigs[index].advance(command, delta, not command.is_empty())
 		if _boat_towing != null and StringName(str(_definitions[index].model)) in Boats.IDS:
 			var source := int(_definitions[index].instance_id)
@@ -1861,6 +1880,8 @@ func complete_step(shared: bool = false) -> void:
 		for index: int in range(_rigs.size()):
 			_capture_flight_step(index)
 			_rigs[index].complete_step()
+			if index == industry_actor and str(_rigs[index].fault).is_empty():
+				_rigs[index]._industry.complete(_rigs[index],tick,_equipment[index])
 			_rigs[index].refresh_observation()
 			# Fault quarantine retires both unconsumed input and copied tool work.
 			# Healthy actors keep their separate leases and continue the session.
@@ -1930,10 +1951,18 @@ func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 			continue
 		if _equipment[index].accept_receipt(receipt, _generations[index], tick, _deadlines[index]):
 			accepted += 1
+	var fresh_footing := false
 	for row: Variant in snapshot_value.get("actors", []):
 		if row is Dictionary and _integer(row.get("actor_id"), 0, _equipment.size() - 1):
 			var index: int = int(row.actor_id)
-			_equipment[index].accept_readback(row, snapshot_value, _generations[index])
+			if _equipment[index].accept_readback(row, snapshot_value, _generations[index]) and index == industry_actor:
+				fresh_footing = true
+	if industry_actor >= 0 and not _suspended and not snapshot_value.get("suspended",false) \
+			and _integer(snapshot_value.get("tick"),industry_tick+1,9007199254740991):
+		industry_tick = int(snapshot_value.tick)
+		industry_hits = snapshot_value.get("hits_last",[]).duplicate(true)
+		if fresh_footing and str(_rigs[industry_actor].fault).is_empty():
+			_rigs[industry_actor]._industry.feedback(snapshot_value.get("machines",{}),_equipment[industry_actor]._wet)
 	return accepted
 
 
@@ -2052,6 +2081,9 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	industry_actor = -1
+	industry_tick = -1
+	industry_hits = []
 	_load_paths = null
 	_route_bearing = false
 	_drive_bearing = false
