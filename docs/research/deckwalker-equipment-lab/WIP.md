@@ -19,3 +19,11 @@
 - #1094 exact cca90f792582099047a5809de7c142fdd81883b1 and #1095 exact 94de86014a12943eb65d4f433d7b6a993c47e079 open Ready. Native World DLL unchanged, three directly exercised Industry scripts matched raw Git blobs; independent disposable copy only.
 - Native U29, Water 64/128/255 against actual World, blocked output then clear without redeployment. Legacy mounted route produced 255 even from 64/128 (+191/+127); Industry preserves exact partial inlet and finite stock until explicit full-cell feed, then one real accepted 255-output cycle. Full control both conserved. Actual jam-priority blocked_output first, partial_water after clearing. Initial status expectation corrected, final 72/72 passes; independent region quantity confirms. See EL-003, isolated fixture and sanitized native log. Not full #1095 integration, motion or universal volume semantics; no production changes.
 - Next: actual inter-cycle native free-fluid steps and separated one-cell gap with spatial/quantity readback, then controlled accumulation/persistence under a matched sealed negative. Keep exact route ownership and stock boundaries distinct.
+
+## 2026-12-31 05:45 UTC - EL-004 gravity-coupled hopper pair
+
+- Exact #1096 parent a3b5678 and #1095 94de860 verified. Reused isolated source-matched native World 4986bf6 and byte-verified actual Industry scripts. No production source changes.
+- Two native hoppers separated by one empty vertical cell: open packet reaches gap at t1, inlet at t2, collector at t3. Sealed gap retains 255 in the world; blocked output retains initial source slot; no native step leaves packet stationary. Cut only the actual hard obstruction at t6 and both initial jam types recover to collector at t8.
+- Six independent arms, 649/649 checks. Each real machine/native step reconciles stored full slots plus measured regional Water, and final full-world census confirms no escape. Initial four-arm 330/330; expanded controls qualify actual live unblock. No claim of full host ordering, partial-cell collection or unrestricted flow.
+- Next: multiple packets with wider catch basin and partial accumulation, capacity backpressure/restart; inspect exact material quantity and matched sealed/full controls. Keep source ownership and prior production branch unmodified.
+

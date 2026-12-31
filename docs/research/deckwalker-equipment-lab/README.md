@@ -7,5 +7,6 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 | [EL-001](el001-reclaim-custody.md) | Finite reclaim and transfer vs explicit sink/source; single-cell custody and two independent compartments | [Standalone oracle](el001-custody-oracle.mjs), 4,608 cases, 36,566 assertions; not native. |
 | [EL-002](EL-002.md) | Adjacent native U25→U29 processor slots in clear and jam states | 30 actual native checks; slot census, not Water mass or transport. |
 | [EL-003](EL-003.md) | Native partial Water and live jam recovery, mounted vs Industry route | 72 actual native checks; quantified legacy slot normalization, Industry refusal and full-feed recovery. No free-fluid motion or full-host claim. |
+| [EL-004](EL-004.md) | Real gravity-linked Water hoppers, one-cell gap, sealed/blocked and live recovery | 649 native checks; full-slot custody over 100 native steps, no production host claim. |
 
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
