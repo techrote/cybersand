@@ -119,7 +119,12 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 			waiting=true
 		if waiting:
 			if shelf.is_empty() or not bool(shelf.get("supported",false)):
-				# Missing or invalid observations are not proof of a clearance.
+				# Missing observations alone do not imply clearance. Actual
+				# unsupported descent, however, means this retreat pose is
+				# no longer a refuge. Clear it on a released input edge;
+				# the ordinary live catch planner owns the next decision.
+				if not grounded and velocity.y>8.0:
+					return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet abandons lost retreat support","target":goal,"air_stage":{}}
 				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"sidejet holds for shelf observation","target":goal,"air_stage":wait_stage}
 			if not bool(shelf.get("occupied",false)):
 				# The obstacle has cleared; only leave the stable waiting
