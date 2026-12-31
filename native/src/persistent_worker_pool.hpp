@@ -72,7 +72,8 @@ public:
     // The team for the next dispatch, at most `most`.
     [[nodiscard]] std::uint32_t next(std::uint32_t most) noexcept {
         most = std::max(most, 1U);
-        if (team_ == 0U) team_ = (most + 1U) / 2U;
+        // A poor first guess costs a second of play; six is rarely far off.
+        if (team_ == 0U) team_ = std::min(most, std::max(6U, most / 2U));
         if (team_ > most) { team_ = most; stop(); }
         if (other_ > most) stop();
         if (other_ == 0U && rest_ == 0U && most > 1U) {
@@ -120,7 +121,7 @@ public:
     [[nodiscard]] std::uint32_t expected_ns() const noexcept { return expected_; }
 
 private:
-    static constexpr std::uint32_t kPairs = 4, kShortRest = 16, kLongRest = 512;
+    static constexpr std::uint32_t kPairs = 4, kShortRest = 32, kLongRest = 512;
     using Samples = std::array<std::uint32_t, kPairs>;
 
     // One of each in every pair, but in the order ABBA BAAB: strict alternation
@@ -131,7 +132,7 @@ private:
         return (std::uint64_t{samples[kPairs / 2U - 1U]} + samples[kPairs / 2U]) / 2U;
     }
     [[nodiscard]] std::uint32_t step(std::uint32_t most) const noexcept {
-        const auto by = std::max(1U, team_ / 4U);
+        const auto by = std::max(1U, team_ / 3U);
         return grow_ ? std::min(team_ + by, most) : team_ > by ? team_ - by : 1U;
     }
     void stop() noexcept { other_ = 0U; rest_ = 0U; }
