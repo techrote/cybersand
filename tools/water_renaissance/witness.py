@@ -28,7 +28,7 @@ far (pack --held). A candidate fails when more checks stray than that rate
 explains in 99 of 100 cases, or when one strays half as far again as the worst
 held-back run did.
 """
-import argparse, csv, hashlib, itertools, json, os, re, statistics, subprocess, sys
+import argparse, csv, hashlib, itertools, json, os, re, statistics, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -296,7 +296,7 @@ def load_set(directory, scenes=None):
     data = {}
     found = runs_in(directory)
     if not found:
-        sys.exit(f"no runs in {directory}")
+        raise ValueError(f"no runs in {directory}")
     for scene, starts in found.items():
         if scenes and scene not in scenes:
             continue
@@ -479,26 +479,27 @@ def cmd_exact(a):
                 other = ref.get(scene, {}).get(k)
                 if other is None:
                     continue
-                at = next((t for t, (x, y) in enumerate(zip(other["cells"], r["cells"])) if x != y), None)
+                at = next((f"from tick {t}" for t, (x, y) in enumerate(zip(other["cells"], r["cells"])) if x != y), None)
                 if at is None and len(other["cells"]) != len(r["cells"]):
-                    at = min(len(other["cells"]), len(r["cells"]))
-                hidden = next((t for t, (x, y) in enumerate(zip(other["phys"], r["phys"])) if x != y), None)
+                    at = "in length"
+                hidden = next((f"from tick {t}" for t, (x, y) in enumerate(zip(other["phys"], r["phys"])) if x != y), None)
             else:
                 e = packed["scenes"].get(scene)
                 if e is None or str(k) not in e["chain"]:
                     continue
-                at = None if chain(r) == e["chain"][str(k)] else "?"
+                at = None if chain(r) == e["chain"][str(k)] else "somewhere in the run"
                 if at and k == e["starts"][0]:
-                    at = next((f"by {t}" for t, (c, _) in e["check"].items() if int(t) >= len(r["cells"]) or r["cells"][int(t)] != c), "after the last checkpoint")
+                    at = next((f"before tick {t}" for t, (c, _) in e["check"].items() if int(t) >= len(r["cells"]) or r["cells"][int(t)] != c), "after the last checkpoint")
                 end = next((h for h in reversed(r["phys"]) if int(h, 16)), "")
-                hidden = None if end == e["phys_end"][str(k)] else "end"
+                hidden = None if end == e["phys_end"][str(k)] else "at the end"
             if at is None and hidden is None:
                 same += 1
                 continue
             differ += 1
-            print(f"DIFFERS  {scene} start {k}: " + (f"cells or parcels from tick {at}" if at is not None else f"cells equal, World hash from tick {hidden}"))
+            print(f"DIFFERS  {scene} start {k}: " + (f"cells or parcels, {at}" if at is not None else f"cells equal, World hash differs {hidden}"))
     bad = control_failures(cand)
-    print("\n".join(bad))
+    if bad:
+        print("\n".join(bad))
     print(f"EXACT {'FAIL' if differ or bad or not same else 'PASS'}: {same} runs identical, {differ} differ")
     return 1 if differ or bad or not same else 0
 
@@ -524,7 +525,8 @@ def cmd_character(a):
         print(f"{s:<10} {g:<8} {n:<15} {was:>10.4g} {low:>11.4g} ..{high:>10.4g} {'gone' if now != now else format(now, '.4g'):>10} {d:>7.2f}{'' if d <= 1 else ' out' if d <= far else ' FAR'}")
     if not a.all and len(shown) > a.top:
         print(f"... and {len(shown) - a.top} more")
-    print("\n".join(bad))
+    if bad:
+        print("\n".join(bad))
     print("group     inside  outside  median distance (1 = edge)")
     for g in dict.fromkeys(c[1] for c in checks):
         ds = [c[7] for c in checks if c[1] == g]
@@ -547,7 +549,7 @@ def frame_of(where, scene, k, tick):
 
 
 def split_source(text):
-    m = re.fullmatch(r"(.+):(\w+?)(?:\.p(\d+))?(?:@([\d,]+))?", text)
+    m = re.fullmatch(r"(.+):([\w-]+?)(?:\.p(\d+))?(?:@([\d,]+))?", text)
     if not m:
         sys.exit(f"expected DIR:SCENE@T,T not {text}")
     return m[1], m[2], int(m[3] or 0), [int(t) for t in (m[4] or "").split(",") if t]
@@ -580,21 +582,23 @@ def cmd_sheet(a):
 
 
 def cmd_clip(a):
-    inputs, filters = [], []
-    for n, src in enumerate(a.sources):
-        where, scene, k, _ = split_source(src)
-        files = sorted(Path(where).glob(f"{scene}.p{k}-t*.ppm"))
-        if len(files) < 2:
-            sys.exit(f"no frames for {src}")
-        step = int(files[1].stem[-5:]) - int(files[0].stem[-5:])
-        if step != 1:
-            print(f"note: frames are {step} ticks apart")
-        inputs += ["-framerate", str(a.fps), "-start_number", files[0].stem[-5:], "-i", str(Path(where) / f"{scene}.p{k}-t%05d.ppm")]
-        cut = "crop={2}:{3}:{0}:{1},".format(*a.crop.split(",")) if a.crop else ""
-        filters.append(f"[{n}]{cut}scale=iw*{a.scale}:-2:flags=neighbor,pad=iw+4:ih:0:0:gray[v{n}]")
-    names = "".join(f"[v{n}]" for n in range(len(filters)))
-    joined = ";".join(filters) + (f";{names}hstack={len(filters)}" if len(filters) > 1 else f";{names}null") + ",pad=ceil(iw/2)*2:ceil(ih/2)*2[o]"
-    return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", joined, "-map", "[o]", "-c:v", "libx264", "-crf", str(a.crf), "-pix_fmt", "yuv420p", a.out]).returncode
+    """Side by side, one picture per saved frame, whatever the number of ticks between them."""
+    with tempfile.TemporaryDirectory() as temp:
+        inputs, filters = [], []
+        for n, src in enumerate(a.sources):
+            where, scene, k, _ = split_source(src)
+            files = sorted(Path(where).glob(f"{scene}.p{k}-t*.ppm"))
+            if len(files) < 2:
+                raise ValueError(f"no frames for {src}")
+            names = Path(temp) / f"{n}.txt"
+            names.write_text("".join(f"file '{f.as_posix()}'\nduration {1 / a.fps:.6f}\n" for f in files), encoding="utf-8")
+            inputs += ["-f", "concat", "-safe", "0", "-i", str(names)]
+            cut = "crop={2}:{3}:{0}:{1},".format(*a.crop.split(",")) if a.crop else ""
+            filters.append(f"[{n}]{cut}scale=iw*{a.scale}:-2:flags=neighbor,pad=iw+4:ih:0:0:gray[v{n}]")
+        names = "".join(f"[v{n}]" for n in range(len(filters)))
+        joined = ";".join(filters) + f";{names}" + (f"hstack={len(filters)}" if len(filters) > 1 else "null") + ",pad=ceil(iw/2)*2:ceil(ih/2)*2[o]"
+        return subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", joined, "-map", "[o]", "-r", str(a.fps),
+                               "-c:v", "libx264", "-crf", str(a.crf), "-pix_fmt", "yuv420p", a.out]).returncode
 
 
 def main():
