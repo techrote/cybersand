@@ -1547,6 +1547,8 @@ class CableworksLaunchTests(unittest.TestCase):
             "npc_hauler_policy": (),
             "npc_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--cable-npc-mirror"),
             "npc_missing": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--landing-low", "--missing-landing"),
+            "npc_sidejet_delayed_clearance": ("--map=cableworks", "--ride=cw_sidejet"),
+            "npc_sidejet_partial_only": ("--map=cableworks", "--ride=cw_sidejet", "--partial-only"),
             "pivot": ("--map=cableworks", "--ride=cw_trihex"),
             "play": ("--map=cableworks",),
             "redirect": ("--map=cableworks", "--ride=cw_sidejet"),
