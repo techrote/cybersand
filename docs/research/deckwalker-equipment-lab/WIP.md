@@ -13,3 +13,9 @@
 - Baseline #1094 cca90f792582099047a5809de7c142fdd81883b1, independently inspected #1095 current 94de86014a12943eb65d4f433d7b6a993c47e079. No source changes to either. Fixture targets existing physical processor runtime, no new engine features or IDs.
 - Isolated DevRig copy, actual native World DLL 4986bf6b… verified, headless. U25→U29 shared cell bridge: matched clear/salt-jam/dust-jam and both deployment orders. All six arms, 30/30 checks pass; see EL-002 receipt, script and raw log. Slot census and finite stock, not exact Water volume or real fluid travel.
 - Next: after #1095 admission, test real stepping and partial-water stock ownership, one-cell offset and live unblock recovery without reconstructing either device.
+
+## 2026-12-31 04:45 UTC - EL-003 partial native Water and live jam recovery
+
+- #1094 exact cca90f792582099047a5809de7c142fdd81883b1 and #1095 exact 94de86014a12943eb65d4f433d7b6a993c47e079 open Ready. Native World DLL unchanged, three directly exercised Industry scripts matched raw Git blobs; independent disposable copy only.
+- Native U29, Water 64/128/255 against actual World, blocked output then clear without redeployment. Legacy mounted route produced 255 even from 64/128 (+191/+127); Industry preserves exact partial inlet and finite stock until explicit full-cell feed, then one real accepted 255-output cycle. Full control both conserved. Actual jam-priority blocked_output first, partial_water after clearing. Initial status expectation corrected, final 72/72 passes; independent region quantity confirms. See EL-003, isolated fixture and sanitized native log. Not full #1095 integration, motion or universal volume semantics; no production changes.
+- Next: actual inter-cycle native free-fluid steps and separated one-cell gap with spatial/quantity readback, then controlled accumulation/persistence under a matched sealed negative. Keep exact route ownership and stock boundaries distinct.
