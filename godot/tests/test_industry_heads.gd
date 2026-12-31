@@ -1,6 +1,9 @@
 extends "res://tests/test_physical_usables_runtime.gd"
 
 const Heads = preload("res://scripts/industry_heads.gd")
+const Preview = preload("res://scripts/industry_preview.gd")
+const Editor = preload("res://scripts/industry_editor.gd")
+const Overlay = preload("res://scripts/industry_overlay.gd")
 const Layout = preload("res://scripts/industry_machine_layout.gd")
 const Session = preload("res://scripts/physical_actor_session.gd")
 const Kit = preload("res://scripts/deckwalker_kit.gd")
@@ -66,6 +69,65 @@ func _schema() -> void:
 		_check(not Heads.problem(edited).is_empty(), "reject malformed setting " + str(bad.keys()))
 	_check(Equipment.normalized_action({"instance_id":"foo","equipment_epoch":1,"usable_index":2,"machine_kind":"fake"}).is_empty(),
 		"unknown machine kind refused")
+
+
+func _display() -> void:
+	var tools := Heads.defaults()
+	_check(Preview.ray_angle({"rays":1,"spread":0.9},0)==0.0 and
+		Preview.samples(Heads.entry(tools,4))==PackedInt32Array([2,4]),"single straight ray and sparse fan samples")
+	for shape: int in 3:
+		tools.heads.brick_stamper = {"shape":shape,"range":20}
+		_start(3,tools)
+		var command := _request()
+		command.power = 0.1
+		var report := _turn([command])
+		var reach := Preview.reach_cells(Heads.entry(tools,3),command.power)
+		var center := Vector2i((Vector2(frame.actors[0].muzzle)+Vector2.RIGHT*reach).floor())
+		var offsets := Preview.stamp_offsets(shape)
+		var matches: bool = report.write_count_last==offsets.size()
+		for offset: Vector2i in offsets:
+			var cell := center+offset
+			matches = matches and world.material_at(cell.x,cell.y)==57
+		_check(matches,"low-power stamp preview matches native cells, shape %d" % shape)
+	_check(Preview.stamp_offsets(3)==Preview.stamp_offsets(2),"patch candidates span the block")
+	_start(12,tools)
+	var shot := _request()
+	shot.power = 0.1
+	var launch := _turn([shot])
+	_check(launch.projectiles.size()==1 and is_equal_approx(launch.projectiles[0].velocity.x,
+		Preview.launch_speed(Heads.entry(tools,12),shot.power)),"low-power preview matches launch")
+
+	tools.mode = "finite"
+	var editor := Editor.new()
+	var resources := VBoxContainer.new()
+	root.add_child(editor)
+	root.add_child(resources)
+	editor.mount_resources(resources)
+	editor.tools = tools.duplicate(true)
+	editor.choose(1)
+	editor._edit(16,"material")
+	editor._edit(5.5,"cost")
+	var hint := editor._items.get_item_tooltip(1)
+	_check("Oil" in hint and "5.50 charge" in hint and "Water deposition" not in editor._tip.text,
+		"head list and detail refresh after editing")
+	editor._stock_edit(false,"charge")
+	editor._stock_edit(false,"materials")
+	_check("Free" in editor._items.get_item_tooltip(1) and "no charge" in editor._rate.text and
+		"Oil unlimited" in editor._rate.text,"lab reports independently waived costs")
+	editor.free()
+	resources.free()
+
+	var stock := {"mode":"finite","materials":true,"amounts":{3:254},"water_unit":255}
+	_check(Overlay.supply_label(stock,Heads.entry(tools,1))=="Water 0.996","partial water cannot read as one usable slot")
+	_check(Overlay.supply_label(stock,Heads.entry(tools,7))=="Collect" and
+		Overlay.supply_label(stock,Heads.entry(tools,6))=="Finite" and
+		Overlay.supply_label(stock,Heads.entry(tools,22))=="Finite","no phantom metal on non-spending heads")
+	stock.materials = false
+	tools.heads.liquid_drain = {"filter":3}
+	_check(Overlay.supply_label(stock,Heads.entry(tools,1))=="Water unlimited" and
+		Overlay.supply_label(stock,Heads.entry(tools,9))=="Water 0.996","unlimited deposition retains actual collection readback")
+	tools.heads.liquid_drain.collect = 0
+	_check(Overlay.supply_label(stock,Heads.entry(tools,9))=="Sink","sink identified explicitly")
 
 
 func _tools() -> void:
@@ -220,6 +282,7 @@ func _owner_protocol() -> void:
 func _run() -> void:
 	world = ClassDB.instantiate(&"CyberNativeCellWorld")
 	_schema()
+	_display()
 	_all_catalogue_native()
 	_payload_lifecycle()
 	_tools()

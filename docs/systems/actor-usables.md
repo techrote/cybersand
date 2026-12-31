@@ -112,8 +112,11 @@ the root. Let Swell Clay settle beside Water. Wet a Lime Mortar joint and let
 it dry. Connect a Moist Cell to a Signal Lamp with Synaptech before flooding
 the sensor. Depositing these materials starts ordinary
 [native rules](materials-and-rule-kernels.md). Support, room, timing and
-neighbours determine the result. The preview shows the pattern at rack power.
-It cannot predict a trajectory's contacts, growth or circuit response.
+neighbours determine the result. The preview shows candidate positions for
+the primary action at rack power. Original stamps mark the centre and four
+diagonals. Cross uses the four axial neighbours instead. Hollow Patch marks
+require nearby matching material. The schematic cannot predict a trajectory's
+contacts, growth or circuit response.
 
 ### Resource rules
 
@@ -122,6 +125,11 @@ It cannot predict a trajectory's contacts, growth or circuit response.
 | Creative | No charge spending, ammunition cost, material cost or mounted device wear. Cooldowns, reach, valid contacts, recipe inputs and bounded work still apply. |
 | Legacy | 100 shared charge, six charge per simulation second, mounted device wear, free emission. U08–U10 default to Sink. |
 | Finite | Independent switches for charge, material supply and device limits. Defaults are 100 initial charge, zero passive recharge, no initial materials and 256 full cell equivalents per bin. U08–U10 default to Collect. |
+
+The Lab reports charge and material spending separately. An unlimited output
+can still cost charge. In play a filtered collector shows the actual bin even
+when spending is disabled. An unfiltered intake shows Collect or Sink. Hover
+the supply label for all live bins and exact Water units.
 
 Set finite battery capacity to 1–100, starting charge to 0–capacity, recharge
 to 0–30 per second and each material's starting cells to 0–hold. Hold is a

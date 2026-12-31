@@ -5,6 +5,7 @@ const Heads = Shelf.Heads
 const Stock = Heads.Stock
 const Catalog = Heads.Catalog
 const Kit = preload("res://scripts/deckwalker_kit.gd")
+const Preview = preload("res://scripts/industry_preview.gd")
 signal note(text: String)
 signal changed
 var library := Shelf.new()
@@ -22,7 +23,7 @@ var _remove: Button
 var _first: Button
 var _power := SpinBox.new()
 var _grid := GridContainer.new()
-var _preview := preload("res://scripts/industry_preview.gd").new()
+var _preview := Preview.new()
 var _rate := Label.new()
 var _mode := OptionButton.new()
 var _flags := HBoxContainer.new()
@@ -200,6 +201,9 @@ func _resources() -> void:
 
 func _stock_edit(value: Variant, key: String) -> void:
 	tools.stock[key] = value
+	if key in Stock.FLAGS:
+		_update_preview()
+		_list()
 	changed.emit()
 
 
@@ -219,6 +223,20 @@ func configure(config: Dictionary, rack: Dictionary) -> void:
 	choose(Kit.first_index(kit) if not kit.items.is_empty() else 0)
 
 
+func _rules() -> Dictionary:
+	if tools.mode=="finite": return tools.stock
+	return {"charge":tools.mode=="legacy","devices":tools.mode=="legacy","materials":false}
+
+
+func _hint(index: int, item: Dictionary) -> String:
+	var rules := _rules()
+	var tooltip := Kit.hint(index,item,rules)
+	var ammo := Heads.ammo(item)
+	if ammo>0:
+		tooltip += "\n%s %s" % [Stock.MATERIALS[ammo],"from bins" if rules.materials else "unlimited"]
+	return tooltip
+
+
 func _list() -> void:
 	_items.clear()
 	for i: int in Catalog.count():
@@ -227,7 +245,7 @@ func _list() -> void:
 		if not _filter.text.is_empty() and (caption+" "+Catalog.name_for(i)+" "+str(entry.category)).findn(_filter.text)<0: continue
 		var at := _items.add_item(caption)
 		_items.set_item_metadata(at,i)
-		_items.set_item_tooltip(at,Kit.hint(i))
+		_items.set_item_tooltip(at,_hint(i,entry))
 		if str(entry.id) in kit.items: _items.set_item_custom_fg_color(at,Color("86edca"))
 		if _index==i: _items.select(at)
 	_items.ensure_current_is_visible()
@@ -276,7 +294,6 @@ func choose(i: int) -> void:
 	for entry: Dictionary in library.rows:
 		_preset.add_item("Mine · "+entry.values.get("name",Catalog.name_for(entry.base)))
 	_preset.select(0)
-	_tip.text = "U%02d · %s   %s" % [i+1,Catalog.name_for(i),Catalog.entry(i).description]
 	_name.text = Heads.entry(tools,i).name
 	clear(_grid)
 	for spec: Dictionary in Heads.fields(base):
@@ -292,10 +309,32 @@ func _update_preview() -> void:
 	_preview.head = item
 	_preview.power = kit.power
 	_preview.queue_redraw()
-	var material: String = Stock.MATERIALS.get(int(item.get("material",0)),"")
-	if item.has("collect"): material = "Collect" if item.collect else "Sink"
-	_rate.text = "%s  ·  %.2fs cooldown  ·  %s" % [material if material else String(item.operation).capitalize(),item.cooldown,
-		"free" if tools.mode=="creative" else "%.1f base charge" % item.cost]
+	var rules := _rules()
+	var ammo := Heads.ammo(item)
+	var material: String = Stock.MATERIALS.get(ammo,"")
+	if material and not rules.materials: material += " unlimited"
+	var target: String = Stock.MATERIALS.get(item.get("filter",0),"")
+	var detail: String = item.description
+	match item.category:
+		Catalog.CATEGORY_TOOL:
+			if item.has("collect"):
+				material = ("Collect " if item.collect else "Sink ")+target
+			elif target: material = ("Cut "+target) if not material else target+" → "+material
+			detail = "%.1f cells reach" % Preview.reach_cells(item,kit.power)
+		Catalog.CATEGORY_PROJECTILE:
+			detail = "%.1f cells/s launch" % Preview.launch_speed(item,kit.power)
+		Catalog.CATEGORY_OBJECT:
+			if item.id==&"firewarden": detail = "Detects nearby Fire and emits Water."
+			material = "%.2fs cycle" % item.period
+	_tip.text = "U%02d · %s   %s" % [_index+1,Catalog.name_for(_index),detail]
+	if not tools.heads.has(base) and not item.has("collect") and item.category!=Catalog.CATEGORY_OBJECT:
+		_tip.text += " · "+item.description
+	_rate.text = "%s  ·  %.2fs cooldown  ·  %s" % [material.strip_edges() if material else String(item.operation).capitalize(),item.cooldown,
+		"%.2f charge" % item.cost if rules.charge and item.cost>0 else "no charge"]
+	for i: int in _items.item_count:
+		if _items.get_item_metadata(i)==_index:
+			_items.set_item_tooltip(i,_hint(_index,item))
+			break
 
 
 func _edit(value: Variant, key: String) -> void:

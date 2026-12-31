@@ -117,6 +117,22 @@ func reset(active: bool) -> void:
 	else: wb.host.industry_kind = ""
 
 
+static func supply_label(stock: Dictionary, head: Dictionary) -> String:
+	var mode := str(stock.get("mode","Syncing")).capitalize()
+	if head.is_empty() or stock.is_empty(): return mode
+	var id := Heads.ammo(head)
+	# An intake still needs space when spending is waived.
+	if head.has("collect"):
+		if not head.collect: return "Sink"
+		id = head.filter
+		if id==0: return "Collect"
+	elif stock.mode!="finite" or id==0: return mode
+	elif not stock.materials: return Heads.Stock.MATERIALS[id]+" unlimited"
+	var n: int = stock.amounts.get(id,0)
+	var value := String.num(float(n)/maxi(1,stock.water_unit),3) if id==Heads.Stock.WATER else str(n)
+	return "%s %s" % [Heads.Stock.MATERIALS[id],value]
+
+
 func update_hud(gear: Dictionary, runner: bool) -> void:
 	menu.visible = visible and runner
 	supply.visible = visible and runner
@@ -125,16 +141,8 @@ func update_hud(gear: Dictionary, runner: bool) -> void:
 		return
 	var stock: Dictionary = gear.get("stock",{})
 	var head: Dictionary = gear.get("industry",{})
-	supply.text = str(stock.get("mode","Syncing")).capitalize()
+	supply.text = supply_label(stock,head)
 	supply.tooltip_text = Lab.bins(stock)+"\nAim to select · J place · K pack · "+_interact()+" switch · H repair · 7 / 8 transfer"
-	if stock.get("mode")=="finite" and not head.is_empty():
-		var id := int(head.get("material",head.get("filter",0)))
-		if head.get("replacement",0)>0: id = head.replacement
-		if head.category==Heads.Catalog.CATEGORY_PROJECTILE: id = Heads.ammo(head)
-		if id==0: id = 28
-		var n: int = stock.amounts.get(id,0)
-		var value := "%.1f" % (float(n)/maxi(1,stock.water_unit)) if id==3 else str(n)
-		supply.text = "%s %s" % [Heads.Stock.MATERIALS.get(id,"Bin"),value]
 	var near: Dictionary = gear.get("interaction",{})
 	if near.get("machine",false):
 		supply.tooltip_text += "\n%s #%d · %s · %d cycles · %d/%d stored" % [
