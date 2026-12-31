@@ -3,7 +3,7 @@ extends "res://tests/test_deckwalker_play.gd"
 # -- --map=pressure --desk --pilot-by-instance --lighting
 # One paired observation, no speed threshold. Same authored start, camera,
 # natural input and valve requests. Only flight dispatch differs. The retry
-# between arms replaces the World, its inventory and all four physical pads.
+# between arms replaces the World, its inventory and all five physical pads.
 const ORIGIN := Vector2(1240,407)
 const SIZE := Vector2i(320,180)
 var _turns := PackedInt64Array()

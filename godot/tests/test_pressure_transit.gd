@@ -65,18 +65,22 @@ func exercise() -> void:
 	for i: int in 15:
 		if game.restored: break
 		if not await turns(20): return
-	var liquid: Dictionary = host.tower_context.get("workbench_equipment",{})
+	# turns() joins the public interval before Main necessarily presents it.
+	var publication := host.simulation_worker.take_latest_snapshot(-1) as CyberSimulationSnapshot
+	var liquid: Dictionary = publication.lab_context.workbench_equipment
 	print("GATE ",game.jobs," ",game.relays," ",game.wet," ",liquid.get("valves",[])," ",bench.message)
 	if not check(game.restored and game.count()==3 and not game.won,"three jobs open lock but do not finish"): return
-	check(liquid.valves[0].opened_cells>0 and liquid.valves[1].opened_cells>0,"worker opened bulkhead and header")
+	check(liquid.valves[0].opened_cells==58 and liquid.valves[1].opened_cells==24,"worker opened bulkhead and header")
 	var session: Node = host.physical_actor_session
 	var pending := liquid.duplicate(true)
 	pending.valves[0].waiting = 1
-	check(not game._valve("gate",session,pending),"pending joined frame overrides open presentation")
+	check(not game._valve("gate",session,pending),"pending gate cannot confirm opening")
 	pending.valves[0].waiting = 0
 	pending.serial -= 1
 	check(not game._valve("gate",session,pending),"stale configuration cannot confirm opening")
 	if not await turns(60): return
+	var display: Dictionary = host.tower_context.workbench_equipment
+	check(display.valves[0].opened_cells==58 and display.valves[1].opened_cells==24,"presentation adopted both open gates")
 	check(bench.foreground.state("header-gallery").phase=="physical" and bench.foreground.state("cargo-gallery").phase=="attached","only local gallery releases")
 	await capture("pressure-release")
 	key(KEY_D,true)
