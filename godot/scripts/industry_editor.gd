@@ -361,4 +361,3 @@ func _paste() -> void:
 		note.emit("Invalid clipboard preset. Use Copy on a valid head.")
 		return
 	_adopt(entry)
-

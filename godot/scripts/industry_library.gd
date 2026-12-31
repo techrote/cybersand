@@ -62,4 +62,3 @@ func store(base: String, values: Dictionary, remove := -1) -> String:
 	if DirAccess.rename_absolute(path+".tmp",path)!=OK: return "Could not replace the personal shelf."
 	rows = next
 	return ""
-

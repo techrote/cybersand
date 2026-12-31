@@ -234,4 +234,3 @@ func apply_start() -> bool:
 	if ok: hide()
 	else: _note(wb.message)
 	return ok
-

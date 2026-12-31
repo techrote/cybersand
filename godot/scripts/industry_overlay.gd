@@ -182,4 +182,3 @@ func _draw() -> void:
 	if _flash>0:
 		var elapsed := clampf((Time.get_ticks_msec()-_issued)/105.0,0,1)
 		draw_arc(map*_point,(1+elapsed*3)*map.x.length(),0,TAU,14,Color(_color,minf(1,(1-elapsed)*_flash)),2)
-

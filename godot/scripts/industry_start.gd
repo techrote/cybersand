@@ -27,4 +27,3 @@ static func canonical(value: Dictionary) -> void:
 	value.tools = Heads.canonical(value.tools)
 	value.machines = Layout.canonical(value.machines)
 	value.grip = Grip.canonical(value.grip)
-

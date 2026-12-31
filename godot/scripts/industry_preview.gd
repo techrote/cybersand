@@ -52,4 +52,3 @@ func _draw() -> void:
 				for x: int in range(-1,2):
 					for y: int in range(-1,2):
 						if head.shape==2 or x*y==0: draw_circle(end+Vector2(x,y)*4,1.7,ink)
-

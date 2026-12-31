@@ -9,11 +9,7 @@ $cases += Get-ChildItem -Path godot/tests/test_industry*.gd | ForEach-Object { $
 foreach ($case in $cases) {
     $test = $case -replace '^deckwalker_', ''
     $options = @('--pilot-by-instance','--desk','--lighting','--independent-simulation','--yard-workers=6')
-    if ($test -in 'equipment_play','rope','play'
-$cases = @($retained | ForEach-Object { "deckwalker_$_" })
-$cases += Get-ChildItem -Path godot/tests/test_industry*.gd | ForEach-Object { $_.BaseName.Substring(5) }
-foreach ($case in $cases) {
-    $test = $case -replace '^deckwalker_', '' $options = @('--map=deckwalker','--pilot-by-instance','--desk','--lighting') }
+    if ($test -in 'equipment_play','rope','play') { $options = @('--map=deckwalker','--pilot-by-instance','--desk','--lighting') }
     if ($test -in 'play','coexistence') { $options += '--guest' }
     if ($test -match '^industry_(.*_district|play)$') {
         $options = @('--map=industry','--pilot-by-instance','--desk','--lighting')

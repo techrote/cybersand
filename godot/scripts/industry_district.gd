@@ -162,4 +162,3 @@ static func dress(map: Dictionary, lab: bool) -> void:
 		spot.reach = 123.0
 		spot.mounted = false
 		map.lights.append(spot)
-
