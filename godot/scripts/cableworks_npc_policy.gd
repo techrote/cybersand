@@ -259,9 +259,12 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	# This uses the shared ground motor; the existing jet reserve is retained.
 	if sidejet and bool(view.get("local_advance",false)) and absf(delta.x)>24.0:
 		var age: int=view.get("reason_age",0)
-		var clearing: bool=view.get("previous_reason","") in ["sidejet resumes clear deck","sidejet follows observed deck"] and age<180
+		var clearing: bool=view.get("previous_reason","") in ["sidejet resumes clear deck","sidejet follows observed deck"]
 		var stale: bool=attached and float(cable.get("payout",INF))<=10.0 and velocity.length()<8.0 and age>=36
-		if clearing or stale:
+		# Local floor is permission to attempt walking, not proof that it
+		# works. Yield to fresh live catches after sustained lack of forward
+		# progress, while a moving rig keeps its ordinary release/approach.
+		if (clearing and age<180 and (age<48 or velocity.x*side>3.0)) or (not clearing and stale):
 			action.erase("cw_jet")
 			action.move=Vector2(clampf((delta.x-0.30*velocity.x)/14.0,-1.0,1.0),0)
 			return {"action":action,"reason":"sidejet follows observed deck","target":target}
