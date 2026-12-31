@@ -1,0 +1,6 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"A":0,"B":255,"cycles":4,"mode":"clear","moved":[161,120],"new_generation":3,"old":[80,120],"old_generation":1,"packed_remaining":2699,"state":"empty","stock":12,"stored":0,"tick":54,"world":1020}
+{"A":0,"B":255,"cycles":0,"mode":"blocked","moved":[161,120],"new_generation":3,"old":[80,120],"old_generation":1,"packed_remaining":2699,"state":"blocked_output","stock":16,"stored":4,"tick":54,"world":0}
+{"B_metal":0,"cells":[[161,120],[116,120]],"generations":[3,1],"ids":[1,2],"materials":[3,2],"mode":"paid_fresh","stored":[3,0],"world":0}
+EL012 checks=624 failures=0

@@ -22,5 +22,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-011](EL-011.md) | Finite native pipe and partial-mouth live unblock | 1,213 actual native assertions; exact partial-stock refusal, full pipe preserves inlet, unblock and native top-up resume. CPU/headless, not UI or full-host. |
 
+| [EL-012](EL-012.md) | Owner-bound stocked hopper relocation, distinct paid new module | 624 native checks; exact 15-cell relocation, retained Water, refusal, separate actor purchase; headless owner-level, not full-host/UI. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
