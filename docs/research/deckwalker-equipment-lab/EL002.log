@@ -1,0 +1,10 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+PHYSICS ENGINE 2D: Rapier2D v0.35.2
+{"cells":[0,0,0,23,0,3,14],"jam":"none","reversed":false,"states":{"0":["processed",1,15],"1":["processed",1,15]}}
+{"cells":[24,24,0,13,32,0,0],"jam":"salt","reversed":false,"states":{"0":["blocked-output",0,16],"1":["waiting-input",0,16]}}
+{"cells":[0,0,3,23,32,0,13],"jam":"dust","reversed":false,"states":{"0":["processed",1,15],"1":["blocked-output",0,16]}}
+{"cells":[0,0,0,23,0,3,14],"jam":"none","reversed":true,"states":{"0":["processed",1,15],"1":["processed",1,15]}}
+{"cells":[24,24,0,13,32,0,0],"jam":"salt","reversed":true,"states":{"0":["blocked-output",0,16],"1":["waiting-input",0,16]}}
+{"cells":[0,0,3,23,32,0,13],"jam":"dust","reversed":true,"states":{"0":["processed",1,15],"1":["blocked-output",0,16]}}
+EL002 checks=30 failures=0
