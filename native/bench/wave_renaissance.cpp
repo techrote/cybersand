@@ -181,6 +181,9 @@ double pct(std::vector<double> v, double p) {
     std::sort(v.begin(), v.end());
     return v[std::min(v.size() - 1, static_cast<std::size_t>(p * static_cast<double>(v.size())))];
 }
+// Counters newer than the baseline this bench is also built against.
+template <class T> double pool_rows(const T& d) { if constexpr (requires { d.pool_rows; }) return static_cast<double>(d.pool_rows); else return 0; }
+template <class T> double pool_columns(const T& d) { if constexpr (requires { d.pool_columns; }) return static_cast<double>(d.pool_columns); else return 0; }
 double mean(const std::vector<double>& v) {
     double sum = 0; for (const auto x : v) sum += x;
     return v.empty() ? 0 : sum / static_cast<double>(v.size());
@@ -313,6 +316,9 @@ int main(int argc, char** argv) {
                             per(r.work.column_job_max_ns) / 1e6, per(r.work.column_job_sum_ns) / 1e6, per(r.work.flux_job_max_ns) / 1e6,
                             per(r.work.flux_job_sum_ns) / 1e6, per(r.work.apply_job_max_ns) / 1e6, per(r.work.apply_job_sum_ns) / 1e6,
                             per(r.work.column_rows), per(r.work.deep_rows), per(r.work.internal_faces), per(r.work.moved_units), per(r.work.columns_reused));
+                if (pool_rows(r.work) > 0)
+                    std::printf("    pools per tick over the whole run: rows %.0f columns %.0f\n", pool_rows(r.work) / static_cast<double>(ticks + warm),
+                                pool_columns(r.work) / static_cast<double>(ticks + warm));
             }
         }
         if (!same) { std::printf("FAIL: worker counts disagree\n"); return 2; }

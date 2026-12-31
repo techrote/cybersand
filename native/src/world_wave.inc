@@ -240,18 +240,21 @@ struct World::WaveState {
         std::int32_t side = 0;       // +1 right, -1 left
         std::int32_t crest_speed_q = -1; // horizontal carried speed, or -1 for ordinary spray
     };
-    // Liquid of one column that settles by itself: runs too close together to part.
+    // Liquid of one column that settles by itself: runs a fall could join. A run
+    // on a solid parts from whatever lies under that solid.
     struct Cluster {
         std::int32_t from = 0, to = 0; // first and last row with liquid
-        std::int32_t run = 0;          // first row of the lowest unbroken run
+        // The rest describes its lowest unbroken run:
+        std::int32_t run = 0;          // first row
         std::int32_t odd = 0;          // lowest row that is not one exact full cell, Full before
-        std::int32_t excess = 0;       // mass beyond one full cell a row, over all its rows
+        std::int32_t excess = 0;       // mass beyond one full cell a row
+        std::int32_t lacking = 0;      // mass missing from the cells below its top
         std::uint8_t marks = 0;
     };
-    static constexpr std::uint8_t kMixed = 1;  // Oil, or more than one run
-    static constexpr std::uint8_t kLoose = 2;  // a cell below the top did not carry support
-    static constexpr std::uint8_t kOpen = 4;   // nothing solid under the lowest run
-    static constexpr std::uint8_t kOver = 8;   // holds an overfilled cell
+    static constexpr std::uint8_t kForeign = 1; // the cluster holds Oil or an empty Water cell
+    static constexpr std::uint8_t kLoose = 2;   // a cell below the top did not carry support
+    static constexpr std::uint8_t kOpen = 4;    // nothing solid under it
+    static constexpr std::uint8_t kOver = 8;    // holds an overfilled cell
     static constexpr std::uint8_t kTopFull = 16; // the top cell was Full before
     // From this row down a column's head is base + maximum * row, under these marks.
     struct Segment {
@@ -357,14 +360,17 @@ namespace {
 // still differ from its rounded total in a given round. Spreading the thresholds
 // reduces the observed sampling noise without moving identical rows in lockstep;
 // independent random rounding had kept disturbed pools sloshing indefinitely.
-[[nodiscard]] inline std::int32_t wave_transfer(std::int32_t flux, std::int64_t x, std::int64_t y,
-                                                std::uint32_t round) noexcept {
-    if (flux == 0) return 0;
+[[nodiscard]] inline std::uint32_t wave_transfer_key(std::int64_t x) noexcept {
     std::uint32_t k = static_cast<std::uint32_t>(x) * 73856093U;
     k ^= k >> 15;
     k *= 0x2C1B3C6DU;
     k ^= k >> 12;
-    k += static_cast<std::uint32_t>(y) * 3093U + round * 2333U;
+    return k;
+}
+[[nodiscard]] inline std::int32_t wave_transfer(std::int32_t flux, std::int64_t x, std::int64_t y,
+                                                std::uint32_t round) noexcept {
+    if (flux == 0) return 0;
+    const auto k = wave_transfer_key(x) + static_cast<std::uint32_t>(y) * 3093U + round * 2333U;
     return (flux + static_cast<std::int32_t>(k & 4095U)) >> WaveFlowParameters::kFluxShift;
 }
 
@@ -910,9 +916,10 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     //   a pool   one unbroken run of supported Water on a floor. Settling only packs
     //            it downward, so its surface row and remainder say everything, and
     //            its heads are written row by row across the strip;
+    //   a pack   the same run with loose Water above it. The loose rows, and the
+    //            surface they land on, are walked cell by cell under the literal law;
     //   a tail   the exact full rows under the responding band of any other cluster,
-    //            written the same way;
-    //   the rest walked cell by cell under the literal law.
+    //            the rest of which is walked.
     // No column reads another's cells, so the order between columns is free. Rows
     // outside a partly covered chunk are walls, as below: unread and unwritten.
     constexpr std::int32_t kSweep = static_cast<std::int32_t>(WaveState::kSweepColumns);
@@ -966,46 +973,55 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         std::fill_n(wet_in, task.count, std::uint64_t{0});
         std::fill_n(oil_in, task.count, std::uint64_t{0});
         std::fill_n(any_in, task.count, std::uint64_t{0});
-        std::uint64_t liquid_above = 0, oil_above = 0, loose = 0;
+        std::uint64_t liquid_above = 0, oil_above = 0, loose = 0, over = 0, hollow = 0;
+        std::int32_t excess[kSweep] = {}, lacking[kSweep] = {}, odd[kSweep] = {}; // of each column's current run
         const auto latest = [&](std::int32_t k) -> State::Cluster& {
             return scratch.clusters[static_cast<std::size_t>(k * kWindows + cluster_count[k] - 1)];
+        };
+        const auto finish = [&](std::uint64_t ended, std::uint64_t solid, std::int32_t r) {
+            each(ended, [&](std::int32_t k) {
+                auto& cluster = latest(k);
+                const auto has = [&](std::uint64_t mask, std::uint8_t mark) { return ((mask >> k) & 1U) != 0U ? mark : std::uint8_t{0}; };
+                cluster.to = r - 1;
+                cluster.odd = has(oil_above, 1) != 0U ? r - 1 : odd[k]; // Oil never stands in an exact tail
+                cluster.excess = excess[k];
+                cluster.lacking = lacking[k];
+                cluster.marks = static_cast<std::uint8_t>((cluster.marks & (State::kForeign | State::kTopFull)) | has(hollow, State::kForeign) |
+                    has(~solid, State::kOpen) | has(loose, State::kLoose) | has(over, State::kOver));
+            });
         };
         const auto take_row = [&](std::int32_t r, const detail::wave_rows::Masks& row, std::uint64_t solid) {
             const auto liquid = row.water | row.oil;
             if ((liquid | liquid_above) == 0U) return;
-            // Oil neither packs like Water nor stands in an exact tail.
-            if (oil_above != 0U) each(oil_above & ~row.oil, [&](std::int32_t k) { latest(k).odd = r - 1; });
-            each(liquid_above & ~liquid, [&](std::int32_t k) {
-                auto& cluster = latest(k);
-                cluster.to = r - 1;
-                const auto own = std::uint64_t{1} << k;
-                cluster.marks = static_cast<std::uint8_t>((cluster.marks & ~State::kOpen) |
-                    ((solid & own) == 0U ? State::kOpen : 0U) | ((loose & own) != 0U ? State::kLoose : 0U));
-            });
+            finish(liquid_above & ~liquid, solid, r);
+            if (oil_above != 0U) each(oil_above & ~row.oil, [&](std::int32_t k) { odd[k] = r - 1; });
             const auto begins = liquid & ~liquid_above;
-            loose &= liquid & ~begins;
+            const auto goes_on = liquid & ~begins;
+            loose &= goes_on;
+            over &= goes_on;
+            hollow &= goes_on;
             each(begins, [&](std::int32_t k) {
                 auto& count = cluster_count[k];
-                if (count != 0 && (r - latest(k).to <= apart || count == kWindows)) {
-                    latest(k).marks |= State::kMixed;
-                } else {
+                // Only Water with nothing solid under it can fall into the next run.
+                if (count == 0 || ((r - latest(k).to > apart || (latest(k).marks & State::kOpen) == 0U) && count != kWindows)) {
                     ++count;
-                    latest(k) = {r, r, r, r - 1, 0, static_cast<std::uint8_t>(((row.full >> k) & 1U) != 0U ? State::kTopFull : 0U)};
+                    latest(k) = {r, r, r, r - 1, 0, 0, 0};
                 }
-                latest(k).run = r;
-            });
-            if (row.oil != 0U) each(row.oil & ~oil_above, [&](std::int32_t k) { latest(k).marks |= State::kMixed; });
-            loose |= row.water & ~row.full & ~begins;
-            each(row.water & ~(row.exact & row.full), [&](std::int32_t k) {
                 auto& cluster = latest(k);
-                const auto held = static_cast<std::int32_t>(entries[r / size].chunk->cells[
-                    static_cast<std::size_t>(r % size) * static_cast<std::size_t>(size) + static_cast<std::size_t>(first_x + k)].state_a_value());
-                cluster.odd = r;
-                cluster.excess += held - maximum;
-                if (held > maximum) cluster.marks |= State::kOver;
-                if (held == 0) cluster.marks |= State::kMixed;
+                cluster.run = r;
+                cluster.marks = static_cast<std::uint8_t>((cluster.marks & ~State::kTopFull) | (((row.full >> k) & 1U) != 0U ? State::kTopFull : 0U));
+                excess[k] = lacking[k] = 0;
+                odd[k] = r - 1;
             });
+            if (row.oil != 0U) each(row.oil & (~oil_above | begins), [&](std::int32_t k) { latest(k).marks |= State::kForeign; });
+            loose |= row.water & ~row.full & goes_on;
             uneven[r] = row.water & ~row.exact;
+            if (const auto irregular = row.water & ~(row.exact & row.full); irregular != 0U) {
+                const auto* cells = entries[r / size].chunk->cells.data() + static_cast<std::size_t>(r % size) * static_cast<std::size_t>(size) + first_x;
+                const auto extremes = state.kernels.tally(cells, irregular, goes_on, r, maximum, excess, lacking, odd, columns);
+                over |= extremes.over;
+                hollow |= extremes.hollow;
+            }
             liquid_above = liquid;
             oil_above = row.oil;
         };
@@ -1033,15 +1049,13 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             }
             if (w.max_y < size) take_row(base + w.max_y, {}, every);
         }
-        each(liquid_above, [&](std::int32_t k) { // The bottom of what is solved carries, as a floor does.
-            auto& cluster = latest(k);
-            cluster.to = rows - 1;
-            if (((oil_above >> k) & 1U) != 0U) cluster.odd = rows - 1;
-            cluster.marks = static_cast<std::uint8_t>((cluster.marks & ~State::kOpen) | (((loose >> k) & 1U) != 0U ? State::kLoose : 0U));
-        });
+        finish(liquid_above, every, rows); // The bottom of what is solved carries, as a floor does.
     };
     // A pool, packed: `full` rows stand on row `to`, with `rest` units in row `mark` above them.
     struct Pool { std::int32_t from, to, mark, full, rest; std::uint8_t marks; };
+    // The same under a walked window that ends in row `mark`. The heads pass says how
+    // the stack that reaches the packed rows began: its first row, depth and head.
+    struct Pack { std::int32_t run = 0, to = 0, full = 0, rest = 0, start = 0, head = 0; std::uint8_t marks = 0, gain = 0, depth = 0; };
 
     for (auto lx = first_x; lx < last_x; ++lx) {
         // Rectangular coverage has a uniform horizontal span down the
@@ -1135,6 +1149,8 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         Window span[kWindows] = {{0, rows}};
         Window tail[kWindows] = {}; // the exact full rows left out under each window
         Pool pool[kWindows];
+        Pack pack[kWindows];
+        std::int32_t held[kWindows] = {}; // the last liquid row each window answers for
         std::int32_t spans = 1, pools = 0;
         std::uint32_t pooled = 0; // which of the column's clusters are pools
         bool windowed = false;
@@ -1156,28 +1172,45 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 // A run resting on a floor, every cell under its top Full before: support
                 // passes down all of it, so the settle fills each gap from above whatever
                 // the distance. What is left is the same Water packed from the floor up.
+                // Where a cell was not Full, what is above it falls at most `fall` rows:
+                // enough while the gaps below add up to no more than that many cells.
                 // With a fall of one, a gap can stay open where a whole cell drained away.
-                if (pooling && (cluster.marks & (State::kMixed | State::kLoose | State::kOpen)) == 0U &&
+                held[spans] = cluster.to;
+                const bool alone = cluster.from == cluster.run;
+                const bool loose = (cluster.marks & State::kLoose) != 0U;
+                if (pooling && (cluster.marks & (State::kForeign | State::kOpen)) == 0U &&
+                    (!loose || (!hybrid && cluster.lacking <= maximum * reach)) &&
                     (multi || ((cluster.marks & State::kOver) == 0U && cluster.excess > -maximum))) {
-                    const auto total = static_cast<std::int64_t>(cluster.to - cluster.from + 1) * maximum + cluster.excess;
+                    const auto total = static_cast<std::int64_t>(cluster.to - cluster.run + 1) * maximum + cluster.excess;
                     const auto full = static_cast<std::int32_t>(total / maximum), rest = static_cast<std::int32_t>(total % maximum);
                     const auto mark = cluster.to - full, top = rest != 0 ? mark : mark + 1;
-                    bool fits = top >= 1 && top >= cluster.from - 4 && clear_of(std::min(top, cluster.from) - 1, cluster.to + 1) &&
+                    bool fits = top >= 1 && top >= cluster.run - (alone ? 4 : 1) && clear_of(std::min(top, cluster.run) - 2, cluster.to + 1) &&
                                 // A full top cell under a lid presses; that is the literal law's.
                                 (rest != 0 || ((solids[top - 1] >> k) & 1U) == 0U);
-                    for (auto r = top; r < cluster.from && fits; ++r) fits = ((solids[r] >> k) & 1U) == 0U;
+                    for (auto r = top; r < cluster.run && fits; ++r) fits = ((solids[r] >> k) & 1U) == 0U;
                     if (hybrid && fits)
-                        fits = entries[cluster.from / size].chunk->wave->vy[static_cast<std::size_t>(cluster.from % size) *
+                        fits = entries[cluster.run / size].chunk->wave->vy[static_cast<std::size_t>(cluster.run % size) *
                                    static_cast<std::size_t>(size) + static_cast<std::size_t>(lx)] == 0U;
-                    if (fits) {
+                    if (fits && alone) {
                         pool[pools++] = {cluster.from, cluster.to, mark, full, rest, cluster.marks};
                         pooled |= 1U << n;
                         continue;
                     }
+                    if (fits && full != 0) {
+                        span[spans] = {cluster.from, mark + 1};
+                        pack[spans].run = cluster.run;
+                        pack[spans].to = cluster.to;
+                        pack[spans].full = full;
+                        pack[spans].rest = rest;
+                        pack[spans].marks = cluster.marks;
+                        ++spans;
+                        continue;
+                    }
                 }
-                // Far enough down that nothing in it lands on the last row, which then
-                // stands for the whole open or closed run beneath.
-                span[spans] = {cluster.from, std::min(rows, cluster.to + reach + 2)};
+                // A solid under the last row holds it. Without one, go far enough down that
+                // nothing lands on the last row, which then stands for the open run beneath.
+                const bool open = (cluster.marks & State::kOpen) != 0U;
+                span[spans] = {cluster.from, open ? std::min(rows, cluster.to + reach + 2) : cluster.to + 1};
                 // Full rows that rest on a floor take no mass from above and transmit
                 // support. Keep the entire responding band and one additional full row
                 // in the literal law. No assumptions about the motion, overfill, or
@@ -1186,7 +1219,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 auto exact = std::max(cluster.odd, cluster.run - 1) + 1;
                 if (!clear_of(exact, cluster.to + reach + 2)) exact = body_last;
                 const auto deep = exact + keep;
-                if (certify && (cluster.marks & State::kOpen) == 0U && cluster.to + 1 - deep >= 4) {
+                if (certify && !open && cluster.to + 1 - deep >= 4) {
                     tail[spans] = {deep, cluster.to + 1};
                     span[spans].to = deep;
                 }
@@ -1268,8 +1301,16 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             if (first_row > stop) break;
             read_chunk(c, std::max(0, trim - 2 - first_row), std::min(size, stop + 1 - first_row));
         }
-        for (std::int32_t w = 0; w < spans; ++w)
+        for (std::int32_t w = 0; w < spans; ++w) {
             if (tail[w].to != 0) mass[tail[w].from] = -1; // support below the literal band
+            if (pack[w].full == 0) continue;
+            // The run below has settled already: its surface, and full rows under it.
+            const auto mark = span[w].to - 1;
+            for (auto r = pack[w].run; r < mark; ++r) mass[r] = 0;
+            if (mark >= pack[w].run - 1) mass[mark] = pack[w].rest;
+            if (hybrid) for (auto r = pack[w].run; r <= mark; ++r) hvx[r] = hvy[r] = 0;
+            mass[mark + 1] = -1;
+        }
         if (body_column) for (std::int32_t w = 0; w < spans; ++w) {
             const auto trim = span[w].from, stop = span[w].to;
             const auto last_body = std::min(body_last, stop + 1);
@@ -1379,21 +1420,27 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 const auto boundary = span[w].from > 0 ? span[w].from : claim;
                 for (auto r = span[w].to - 1; r >= boundary; --r) settle_row(r);
                 // A surface that rises takes the dry rows it needs above its window, a few as a
-                // rule, and stops well short of what could fall from the next one.
-                const auto limit = w > 0 ? span[w - 1].to + 4 : 0;
+                // rule, and stops well short of what could fall from the next one. A window
+                // that ends on a solid lets nothing fall, and that solid stops the rise.
+                const auto limit = w == 0 ? 0 : mass[span[w - 1].to] < 0 ? span[w - 1].to - 1 : span[w - 1].to + 4;
                 while (windowed && carry != 0 && !left_window && span[w].from > limit) {
                     const auto r = --span[w].from;
-                    if (r >= 2) {
+                    // Never read back over a window that is already prepared above a solid.
+                    if (r >= 2 && (w == 0 || r - 2 > held[w - 1])) {
                         const auto c = static_cast<std::uint32_t>((r - 2) / size);
                         read_chunk(c, (r - 2) % size, (r - 2) % size + 1);
                         if (r - 2 >= body_first && r - 2 < body_last && obstacle_at(origin_x + lx, origin_y + r - 2) != 0U) mass[r - 2] = -1;
                     }
                     settle_row(r);
+                    if (mass[r] < 0) ++span[w].from; // stopped by a solid, which stays outside
                 }
                 left_window = left_window || (windowed && carry != 0);
+                // Overfill kept under a lid presses on the whole stack below it.
+                if (pack[w].full != 0) for (auto r = span[w].from; r < span[w].to; ++r) left_window = left_window || mass[r] > maximum;
             }
             if (left_window) {
                 std::fill_n(tail, kWindows, Window{});
+                std::fill_n(pack, kWindows, Pack{});
                 pools = 0;
                 pooled = 0;
                 // Overfill leaves its window: take the whole column instead. Its
@@ -1567,13 +1614,22 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             // Depth class of every stack: how many rows respond together. A shallow
             // layer may level a larger share of its head difference per round than
             // a deep one without overshooting.
+            auto& under = pack[w];
+            if (under.full != 0) { // A thin or dry surface starts a new stack in the first packed row.
+                under.start = stop;
+                under.head = (flags[stop - 1] & WaveChunk::kWet) != 0U ? weight[stop - 1] : 0;
+                under.gain = WaveChunk::kGainNormal;
+                under.depth = static_cast<std::uint8_t>(std::bit_width(static_cast<std::uint32_t>(std::min(under.full, config_.wave_flow.active_rows) - 1)));
+            }
             for (std::int32_t r = trim; r < stop;) {
                 if ((flags[r] & WaveChunk::kWet) == 0U || (flags[r] >> WaveChunk::kDepthShift) == WaveChunk::kFalling) { ++r; continue; }
                 auto end = r;
                 while (end + 1 < stop && (flags[end] & WaveChunk::kFull) != 0U && (flags[end + 1] & WaveChunk::kWet) != 0U) ++end;
-                const auto length = std::min(end - r + 1, config_.wave_flow.active_rows);
+                const bool joined = under.full != 0 && end == stop - 1 && (flags[end] & WaveChunk::kFull) != 0U;
+                const auto length = std::min(end - r + 1 + (joined ? under.full : 0), config_.wave_flow.active_rows);
                 std::uint8_t depth = 0;
                 while ((1 << depth) < length) ++depth;
+                if (joined) { under.start = r; under.depth = depth; under.gain = confined ? WaveChunk::kGainConfined : WaveChunk::kGainNormal; }
                 // Overfill collects in the top cell of a sealed stack while inflow
                 // arrives at any row, so a stack at the carrier ceiling is marked
                 // whole and refuses further inflow.
@@ -1613,7 +1669,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         bool stable = certify && !body_column && (above == nullptr || spans == 0 || span[0].from > 0) &&
                       falling_before == falling_cells;
         if (work) for (std::int32_t w = 0; w < spans; ++w)
-            work->column_rows += static_cast<std::uint64_t>(span[w].to - span[w].from + tail[w].to - tail[w].from);
+            work->column_rows += static_cast<std::uint64_t>(span[w].to - span[w].from + tail[w].to - tail[w].from + pack[w].full);
         // Pools and tails leave here as runs of head = base + maximum * row.
         if (sweepable && !(spans == 1 && !windowed)) {
             auto* segment = scratch.segments.data() + static_cast<std::size_t>(k) * State::kSegments;
@@ -1626,8 +1682,51 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 pool_first = std::min(pool_first, from);
                 pool_end = std::max(pool_end, to + 1);
             };
+            // Rows [from, to] of a packed run: write each, whatever it held.
+            const auto put = [&](std::int32_t from, std::int32_t to, std::int32_t top, std::int32_t mark, std::int32_t rest) {
+                for (auto r = from; r <= to; ++r) {
+                    auto& chunk = *entries[r / size].chunk;
+                    auto& wave = *chunk.wave;
+                    const auto ly = r % size;
+                    const auto at = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size) + static_cast<std::size_t>(lx);
+                    if (hybrid && (wave.vx[at] != 0 || wave.vy[at] != 0)) {
+                        wave.vx[at] = 0;
+                        wave.vy[at] = 0;
+                        stable = false;
+                    }
+                    const auto& cell = chunk.cells[at];
+                    const auto before = cell.material_value() == Material::Water ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
+                    const auto after = r < top ? 0 : r == mark ? rest : maximum;
+                    if (before == after) continue;
+                    stable = false;
+                    auto& half = wave.half[task.half];
+                    wave_write_mass(chunk, at, before, after, half);
+                    if (after == 0 && !wave.paused_at(lx, ly, size)) wave.flux[at] = 0;
+                    half.touch(lx, ly);
+                    half.peak = std::max(half.peak, std::abs(after - before));
+                }
+            };
             std::int32_t w = 0, p = 0;
             for (std::int32_t n = 0; n < cluster_count[k]; ++n) {
+                if ((pooled & (1U << n)) == 0U && pack[w].full != 0) {
+                    const auto& packed = pack[w];
+                    const auto first = span[w++].to;
+                    if (first < packed.run) put(first, packed.run - 1, first, first - 1, 0); // the surface rose into the gap
+                    if ((packed.marks & State::kLoose) != 0U || (first <= packed.run && (packed.marks & State::kTopFull) == 0U)) stable = false;
+                    const auto base = packed.head - maximum * (first - 1);
+                    const auto band_end = packed.start + config_.wave_flow.active_rows;
+                    if (band_end > first)
+                        begin_run(first, base, WaveChunk::kWet | WaveChunk::kFull | packed.gain |
+                                                   (static_cast<std::uint32_t>(packed.depth) << WaveChunk::kDepthShift));
+                    if (band_end <= packed.to) begin_run(std::max(band_end, first), base, WaveChunk::kWet | WaveChunk::kFull);
+                    begin_run(packed.to + 1, 0, 0U);
+                    cover(first, packed.to);
+                    if (work) {
+                        ++work->pool_columns;
+                        work->pool_rows += static_cast<std::uint64_t>(packed.full);
+                    }
+                    continue;
+                }
                 if ((pooled & (1U << n)) == 0U) {
                     const auto deep = tail[w++];
                     if (deep.to == 0) continue;
@@ -1651,28 +1750,8 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 const auto top = packed.rest != 0 ? packed.mark : packed.mark + 1;
                 // Rows about the surface can change either way; below it only an
                 // uneven cell can, and the row writer fills those.
-                for (auto r = std::min(top, packed.from); r <= std::min(std::max(top, packed.from), packed.to); ++r) {
-                    auto& chunk = *entries[r / size].chunk;
-                    auto& wave = *chunk.wave;
-                    const auto ly = r % size;
-                    const auto at = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size) + static_cast<std::size_t>(lx);
-                    if (hybrid && (wave.vx[at] != 0 || wave.vy[at] != 0)) {
-                        wave.vx[at] = 0;
-                        wave.vy[at] = 0;
-                        stable = false;
-                    }
-                    const auto& cell = chunk.cells[at];
-                    const auto before = cell.material_value() == Material::Water ? static_cast<std::int32_t>(cell.state_a_value()) : 0;
-                    const auto after = r < top ? 0 : r == packed.mark ? packed.rest : maximum;
-                    if (before == after) continue;
-                    stable = false;
-                    auto& half = wave.half[task.half];
-                    wave_write_mass(chunk, at, before, after, half);
-                    if (after == 0 && !wave.paused_at(lx, ly, size)) wave.flux[at] = 0;
-                    half.touch(lx, ly);
-                    half.peak = std::max(half.peak, std::abs(after - before));
-                }
-                if (((packed.marks & State::kTopFull) != 0U) != (packed.rest == 0)) stable = false;
+                put(std::min(top, packed.from), std::min(std::max(top, packed.from), packed.to), top, packed.mark, packed.rest);
+                if (((packed.marks & State::kTopFull) != 0U) != (packed.rest == 0) || (packed.marks & State::kLoose) != 0U) stable = false;
                 const auto base = packed.rest - maximum * packed.mark;
                 if (packed.rest != 0) begin_run(packed.mark, base, WaveChunk::kWet | WaveChunk::kGainNormal);
                 if (packed.full != 0) {
@@ -2120,9 +2199,36 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
 #endif
         const auto origin_x = state.sorted[task.first + c].coord.x * size;
         const auto origin_y = state.sorted[task.first + c].coord.y * size;
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+        // Most live faces join two full cells well inside a pool. Eight of them
+        // go through the same integer law at once; the kernel leaves every
+        // other face, and any flux beyond its range, to the literal law below.
+        const auto& tune = config_.wave_flow;
+        const bool whole = !wave.split_rows && wave.min_x == 0 && wave.max_x == size;
+        const bool pool_law = state.kernels.vector && !state.full_solve && whole && !hybrid && last_x - first_x <= 64 && last_x - first_x >= 16 &&
+            tune.gain <= 128 && tune.deep_gain <= 128;
+        detail::wave_rows::PoolLaw law;
+        law.smoothing = tune.flux_smoothing; law.calm = calm; law.calm_shift = calm_damp_shift; law.damp_shift = damp_shift;
+        law.gain = tune.deep_gain != 0 ? tune.deep_gain : tune.gain;
+        law.rest_head = rest_head; law.stick = stick; law.level_shift = tune.level_shift; law.share_shift = tune.flow_share_shift;
+        law.coast = tune.coast; law.draw = spill.draw; law.deep_draw = spill.deep_draw; law.draw_head = spill.draw_head;
+        law.drawing = spill.enabled;
+        // Smoothing looks one face further on each side.
+        const auto pool_from = first_x == 0 ? 1 : 0, pool_to = last_x == size ? last_x - first_x - 2 : last_x - first_x;
+#endif
         for (std::int32_t ly = 0; ly < size; ++ly) {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+            std::uint64_t solved = 0;
+            if (pool_law && start_x == first_x) {
+                const auto at = row + static_cast<std::size_t>(first_x);
+                const auto faces = state.kernels.pool_faces(wave.flux.data() + at, tune.flux_smoothing != 0 ? wave.prior_flux.data() + at : nullptr,
+                    wave.weight.data() + at, wave.meta.data() + at, chunk.cells.data() + at, pool_from, pool_to, law);
+                solved = faces.done;
+                wave.half[task.half].pending_flux = wave.half[task.half].pending_flux || faces.moving;
+            }
+#endif
             const auto row_begin = std::max(start_x, wave.left_x(ly));
             const auto row_end = std::min(last_x, wave.right_x(ly));
             if (state.time_tasks && row_begin < row_end) {
@@ -2139,6 +2245,11 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
             for (auto lx = row_begin; lx < row_end; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+                if (((solved >> (lx - first_x)) & 1U) != 0U) {
+                    const auto left = ~(solved >> (lx - first_x));
+                    lx += (left != 0U ? std::countr_zero(left) : last_x - lx) - 1; // the loop steps past the last one
+                    continue;
+                }
                 if ((lx & 7) == 0 && lx + 8 <= limit) {
                     std::uint64_t a, b;
                     std::memcpy(&a, wave.meta.data() + i, sizeof(a));
@@ -2609,6 +2720,14 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
     const auto last_x = task.half == 0U ? size / 2 : size;
     const auto round = state.round;
     const bool hybrid = config_.wave_flow.hybrid.enabled != 0;
+    const auto columns = last_x - first_x;
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+    // Every face of a row at once; only cells that change are then visited.
+    const bool by_row = state.kernels.vector && !state.full_solve && !hybrid && columns <= 64 && columns % 8 == 0 && task.count != 0;
+    std::uint32_t key[64];
+    if (by_row) for (std::int32_t k = 0; k < columns; ++k)
+        key[k] = wave_transfer_key(state.sorted[task.first].coord.x * size + first_x + k);
+#endif
     for (std::uint32_t c = 0; c < task.count; ++c) {
         const auto& entry = state.sorted[task.first + c];
         auto& chunk = *entry.chunk;
@@ -2635,6 +2754,43 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             if (apply_claim) continue;
 #endif
             const bool clean = wave.clean[task.half];
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+            // The last face can be closed, by the chunk's edge or a paused region: literal below.
+            const bool closed_edge = end_x == size ? wave.right == nullptr || !wave.right->wave->included(0, ly) : end_x >= wave.right_x(ly);
+            if (by_row && !clean && begin_x == first_x && end_x == last_x && !closed_edge && !wave.split_rows) {
+                std::int32_t out[64], delta[64];
+                auto changed = state.kernels.transfers(wave.flux.data() + row + static_cast<std::size_t>(first_x), key,
+                    static_cast<std::uint32_t>(y) * 3093U + round * 2333U, WaveFlowParameters::kFluxShift, incoming, out, delta, columns);
+                if (state.time_tasks && end_x == size) half.work.boundary_transfers += static_cast<std::uint64_t>(std::abs(out[columns - 1]));
+                if (changed == 0U) continue;
+                wave.settled[task.half].fixed &= ~changed;
+                half.touch(first_x + std::countr_zero(changed), ly);
+                half.touch(first_x + 63 - std::countl_zero(changed), ly);
+                std::uint64_t moved = 0;
+                auto peak = half.peak;
+                for (; changed != 0U; changed &= changed - 1U) {
+                    const auto k = std::countr_zero(changed);
+                    const auto before_face = k == 0 ? incoming : out[k - 1];
+                    peak = std::max({peak, std::abs(before_face), std::abs(out[k])});
+                    moved += static_cast<std::uint64_t>(std::abs(delta[k]));
+                    const auto i = row + static_cast<std::size_t>(first_x + k);
+                    auto& cell = chunk.cells[i];
+                    if (cell.material_value() == Material::Water) {
+                        const auto before = static_cast<std::int32_t>(cell.state_a_value());
+                        const auto after = before + delta[k];
+                        if (after > 0 && after <= 65535) { // wet before and after: only its mass
+                            cell.set_state_a(static_cast<std::uint16_t>(after));
+                            ++half.changed;
+                            continue;
+                        }
+                        wave_write_mass(chunk, i, before, after, half);
+                    } else wave_write_mass(chunk, i, 0, delta[k], half);
+                }
+                half.peak = peak;
+                half.moved += moved;
+                continue;
+            }
+#endif
             if (hybrid) {
                 wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y);
                 continue;

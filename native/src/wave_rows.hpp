@@ -65,6 +65,28 @@ inline Masks classify(const void* row, const std::uint8_t* meta, std::int32_t co
     return {pack(w, columns), pack(o, columns), pack(e, columns), pack(x, columns), pack(f, columns)};
 }
 
+struct Extremes { std::uint64_t over = 0, hollow = 0; };
+
+// Add one row to each column's running account of its current run.
+inline Extremes tally(const void* row, std::uint64_t which, std::uint64_t below_top, std::int32_t r, std::int32_t maximum,
+                      std::int32_t* excess, std::int32_t* lacking, std::int32_t* odd, std::int32_t) noexcept {
+    Extremes result;
+    const auto* bytes = static_cast<const unsigned char*>(row);
+    for (; which != 0U; which &= which - 1U) {
+        const auto k = std::countr_zero(which);
+        const auto own = std::uint64_t{1} << k;
+        std::uint64_t word;
+        std::memcpy(&word, bytes + static_cast<std::size_t>(k) * 8U, sizeof(word));
+        const auto held = static_cast<std::int32_t>((word >> 16U) & 65535U);
+        excess[k] += held - maximum;
+        if (held < maximum && (below_top & own) != 0U) lacking[k] += maximum - held;
+        if (held > maximum) result.over |= own;
+        if (held == 0) result.hollow |= own;
+        odd[k] = r;
+    }
+    return result;
+}
+
 // Heads and marks of the live columns of one row: head = base + rise, bounded.
 inline void pool_heads(std::int32_t* heads, std::uint8_t* meta, const std::int32_t* base, std::int32_t rise, std::int32_t most,
                        const std::uint8_t* marks, std::uint64_t live, std::int32_t columns) noexcept {
@@ -153,6 +175,33 @@ CYBERSAND_WAVE_AVX2_TARGET inline Masks classify(const void* row, const std::uin
         const auto marks = _mm_loadu_si128(reinterpret_cast<const __m128i*>(meta + k));
         const auto set = _mm_cmpeq_epi8(_mm_and_si128(marks, bit), bit);
         result.full |= static_cast<std::uint64_t>(static_cast<std::uint32_t>(_mm_movemask_epi8(set))) << k;
+    }
+    return result;
+}
+
+CYBERSAND_WAVE_AVX2_TARGET inline portable::Extremes tally(const void* row, std::uint64_t which, std::uint64_t below_top, std::int32_t r,
+                                                          std::int32_t maximum, std::int32_t* excess, std::int32_t* lacking, std::int32_t* odd,
+                                                          std::int32_t columns) noexcept {
+    if ((columns & 7) != 0 || std::popcount(which) < 6)
+        return portable::tally(row, which, below_top, r, maximum, excess, lacking, odd, columns);
+    portable::Extremes result;
+    const auto* bytes = static_cast<const unsigned char*>(row);
+    const auto most = _mm256_set1_epi32(maximum), zero = _mm256_setzero_si256(), here = _mm256_set1_epi32(r);
+    for (std::int32_t k = 0; k < columns; k += 8) {
+        const auto lane = (which >> k) & 255U;
+        if (lane == 0U) continue;
+        const auto take = spread(lane), below = spread(below_top >> k);
+        const auto held = _mm256_srli_epi32(low_words(bytes + static_cast<std::size_t>(k) * 8U), 16);
+        const auto more = _mm256_sub_epi32(held, most);
+        auto* const e = reinterpret_cast<__m256i*>(excess + k);
+        auto* const l = reinterpret_cast<__m256i*>(lacking + k);
+        auto* const o = reinterpret_cast<__m256i*>(odd + k);
+        _mm256_storeu_si256(e, _mm256_add_epi32(_mm256_loadu_si256(e), _mm256_and_si256(more, take)));
+        const auto less = _mm256_max_epi32(_mm256_sub_epi32(zero, more), zero);
+        _mm256_storeu_si256(l, _mm256_add_epi32(_mm256_loadu_si256(l), _mm256_and_si256(less, _mm256_and_si256(take, below))));
+        _mm256_storeu_si256(o, _mm256_blendv_epi8(_mm256_loadu_si256(o), here, take));
+        result.over |= (lanes(_mm256_cmpgt_epi32(held, most)) & lane) << k;
+        result.hollow |= (lanes(_mm256_cmpeq_epi32(held, zero)) & lane) << k;
     }
     return result;
 }
@@ -331,6 +380,7 @@ CYBERSAND_WAVE_AVX2_TARGET inline std::uint64_t transfers(const std::int32_t* fl
 
 struct Kernels {
     decltype(&portable::classify) classify = portable::classify;
+    decltype(&portable::tally) tally = portable::tally;
     decltype(&portable::pool_heads) pool_heads = portable::pool_heads;
     decltype(&portable::dry_cells) dry_cells = portable::dry_cells;
     decltype(&portable::pool_faces) pool_faces = portable::pool_faces;
@@ -357,7 +407,7 @@ struct Kernels {
 #if defined(CYBERSAND_WAVE_AVX2)
     static const bool available = processor_has_avx2();
     if (allow_vector && available)
-        kernels = {avx2::classify, avx2::pool_heads, avx2::dry_cells, avx2::pool_faces, avx2::transfers, true};
+        kernels = {avx2::classify, avx2::tally, avx2::pool_heads, avx2::dry_cells, avx2::pool_faces, avx2::transfers, true};
 #endif
     (void)allow_vector;
     return kernels;
