@@ -1,0 +1,11 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"dry","before_owner":0,"cycles":1,"final_inlet":0,"final_outlet":2,"final_wetness":0,"first_reason":"transferred","initial":0,"t":0,"water":0}
+{"arm":"disabled","before_owner":0,"cycles":1,"final_inlet":0,"final_outlet":2,"final_wetness":0,"first_reason":"transferred","initial":0,"t":48,"water":255}
+{"arm":"wet_hold","before_owner":255,"cycles":0,"final_inlet":2,"final_outlet":0,"final_wetness":255,"first_reason":"damp_powder","initial":255,"t":60,"water":255}
+{"arm":"drying","dry_turn":1665,"initial_wetness":255,"last_nonzero":7}
+{"arm":"drying","before_owner":255,"cycles":1,"final_inlet":0,"final_outlet":2,"final_wetness":0,"first_reason":"damp_powder","initial":255,"t":1725,"water":0}
+{"arm":"blocked","before_owner":0,"cycles":1,"final_inlet":0,"final_outlet":2,"final_wetness":0,"first_reason":"transferred","initial":0,"t":0,"water":0}
+{"arm":"pause_wetting","before_owner":255,"cycles":1,"final_inlet":0,"final_outlet":2,"final_wetness":0,"first_reason":"transferred","initial":255,"t":48,"water":255}
+{"arm":"pause_wetting_hold","before_owner":255,"cycles":0,"final_inlet":2,"final_outlet":0,"final_wetness":255,"initial":255,"t":60,"water":255}
+EL013 checks=8894 failures=0

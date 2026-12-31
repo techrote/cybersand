@@ -87,3 +87,10 @@
 - Actual packed loaded Water hopper removed its 15-cell frame, retains 3 slots and finite allowance/lifetime through eight native turns, refuses wrong-owner free placement and owner's unsupported placement. Redeploy same ID at new site generation3 without paying duplicate Metal, full actor-bin refusal and exact one-packet load/unload/reload.
 - Matched clear versus blocked outlet results: 4 cycles/0 held/1020 native World Water versus 0 cycles/4 held/0 World Water, with actor B's 255 unchanged. Paid second-owner control spends 15 Metal for distinct fresh empty Sand hopper #2 while A retains and relocates original Water hopper #1. 624/624 assertions over 110 native turns. No UI, actor traversal, save/reload or full-host claim.
 - Next distinct native proof: state-aware selective recovery of fresh/used living or dry/damp stock, rather than repeating pipe, hopper, or valve capacity.
+
+## 2026-12-31 14:45 UTC - EL-013 live damp-state transfer
+
+- Exact #1096 parent de5b1455; native Linux LFS SHA132a5d15 and actual four #1095 owner scripts verified. Isolated CPU-only minimal project, no foreground/GPU, production source unchanged.
+- One real supported native transfer, no inventory storage: dry Sand and control with wetting disabled from start transfer once; actual Water contact yields native state255, transfer refuses as damp_powder and preserves source, unlike ordinary output obstruction. Cut only Water witness: native drying takes 1,665 turns and transfer admits once at zero (previous nonzero7).
+- Distinct paused-state finding: toggle wetting off after soaking and native state255 remains, as shown by matched no-owner 12-tick hold. Same state is admitted by transfer while paused, destination fresh0. Avoid treating toggle as a conversion; recommend a conservative retained-state guard or explicit state-carrying contract for future production work. No fix in research.
+- Seven arms, 8,894/8,894 native assertions, 1,941 actual native turns, exact Sand census and Water ledger, zero stock invention; see EL013 fixture and log. No rendered/manual/full-host/save qualification. Next distinct fresh-vs-depleted living state guard.
