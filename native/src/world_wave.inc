@@ -2339,21 +2339,29 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
         const auto origin_x = state.sorted[task.first + c].coord.x * size;
         const auto origin_y = state.sorted[task.first + c].coord.y * size;
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
-        // Most live faces join two full cells well inside a pool. Eight of them
-        // go through the same integer law at once; the kernel leaves every
-        // other face, and any flux beyond its range, to the literal law below.
+        // Whole rows of faces go through the row kernels first: those that carry nothing,
+        // then the common kinds of live face, eight at once under the same integer law.
+        // Whatever they leave is solved literally below.
         const auto& tune = config_.wave_flow;
         const bool whole = !wave.split_rows && wave.min_x == 0 && wave.max_x == size;
-        const bool pool_law = state.kernels.vector && !state.full_solve && whole && !hybrid && last_x - first_x <= 64 && last_x - first_x >= 16 &&
+        const auto columns = last_x - first_x;
+        const bool by_row = state.kernels.vector && !state.full_solve && whole && !hybrid && columns <= 64 && columns % 16 == 0 &&
             tune.gain <= 128 && tune.deep_gain <= 128;
-        detail::wave_rows::PoolLaw law;
-        law.smoothing = tune.flux_smoothing; law.calm = calm; law.calm_shift = calm_damp_shift; law.damp_shift = damp_shift;
-        law.gain = tune.deep_gain != 0 ? tune.deep_gain : tune.gain;
-        law.rest_head = rest_head; law.stick = stick; law.level_shift = tune.level_shift; law.share_shift = tune.flow_share_shift;
-        law.coast = tune.coast; law.draw = spill.draw; law.deep_draw = spill.deep_draw; law.draw_head = spill.draw_head;
-        law.drawing = spill.enabled;
-        // Smoothing looks one face further on each side.
-        const auto pool_from = first_x == 0 ? 1 : 0, pool_to = last_x == size ? last_x - first_x - 2 : last_x - first_x;
+        detail::wave_rows::FaceLaw law;
+        if (by_row) {
+            law.smoothing = tune.flux_smoothing; law.calm = calm; law.calm_shift = calm_damp_shift; law.damp_shift = damp_shift;
+            law.gain = tune.deep_gain != 0 ? tune.deep_gain : tune.gain;
+            law.deep_stacks = law.gain != tune.gain;
+            law.rest_head = rest_head; law.stick = stick; law.level_shift = tune.level_shift; law.share_shift = tune.flow_share_shift;
+            law.coast = tune.coast; law.draw = spill.draw; law.deep_draw = spill.deep_draw; law.draw_head = spill.draw_head;
+            law.drawing = spill.enabled;
+            law.lid_gain = tune.gain_confined; law.lid_damp_shift = rested ? std::min(damp_shift, kSettleLidShift) : damp_shift;
+            law.lid_rest_head = rested ? std::max(rest_head, 2 * tune.stiffness) : rest_head;
+            law.loose_gain = tune.gain; law.stream = spill.stream; law.pour_shift = tune.empty_pour_shift; law.maximum = maximum;
+        }
+        std::uint32_t key[64];
+        if (by_row) for (std::int32_t k = 0; k < columns; ++k) key[k] = wave_transfer_key(state.sorted[task.first + c].coord.x * size + first_x + k);
+        detail::wave_rows::FaceRow line{};
         // Rows the column pass proved quiet, without liquid or inside a pool, carry no
         // flux between their own cells. Only the face to the next half is live.
         const bool rowwise = whole && size <= 128 && wave.min_y == 0 && wave.max_y == size && !state.full_solve;
@@ -2392,12 +2400,52 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 }
                 WaveChunk::put(wave.edge_rows, task.half, ly, false);
             }
-            if (!quiet && pool_law && start_x == first_x) {
+            if (!quiet && by_row && start_x == first_x) {
+                const auto n = static_cast<std::size_t>(columns);
                 const auto at = row + static_cast<std::size_t>(first_x);
-                const auto faces = state.kernels.pool_faces(wave.flux.data() + at, tune.flux_smoothing != 0 ? wave.prior_flux.data() + at : nullptr,
-                    wave.weight.data() + at, wave.meta.data() + at, chunk.cells.data() + at, pool_from, pool_to, law);
-                solved = faces.done;
-                wave.half[task.half].pending_flux = wave.half[task.half].pending_flux || faces.moving;
+                // The strip's own cells, one cell west and two east. What is missing or
+                // paused reads as nothing, which is how smoothing treats it; the last
+                // face itself is only taken when the cell beyond it is solved.
+                std::memcpy(line.meta + 1, wave.meta.data() + at, n);
+                const Chunk* const west_chunk = first_x != 0 ? &chunk : wave.left;
+                const auto west_x = first_x != 0 ? first_x - 1 : size - 1;
+                const bool has_west = west_chunk != nullptr && west_chunk->wave->included(west_x, ly);
+                line.meta[0] = has_west ? west_chunk->wave->meta[row + static_cast<std::size_t>(west_x)] : std::uint8_t{0};
+                const Chunk* const east_chunk = last_x < size ? &chunk : right;
+                const auto east_x = last_x < size ? last_x : 0;
+                const bool has_east = east_chunk != nullptr && !(last_x == size && wave.right_paused) && east_chunk->wave->included(east_x, ly);
+                const auto beyond = row + static_cast<std::size_t>(east_x);
+                line.meta[n + 1U] = has_east ? east_chunk->wave->meta[beyond] : std::uint8_t{0};
+                line.meta[n + 2U] = has_east && east_chunk->wave->included(east_x + 1, ly) ? east_chunk->wave->meta[beyond + 1U] : std::uint8_t{0};
+                const auto every = columns == 64 ? ~std::uint64_t{0} : (std::uint64_t{1} << columns) - 1U;
+                const auto todo = has_east ? every : every >> 1U;
+                const bool pressed = state.mask_present && origin_y + ly >= state.occupied_mask_bounds.y &&
+                                     origin_y + ly - state.occupied_mask_bounds.y < state.occupied_mask_bounds.height;
+                solved = state.kernels.zero_faces(wave.flux.data() + at, line.meta, todo, pressed, columns);
+                if (solved != todo) {
+                    std::copy_n(wave.weight.data() + at, n, line.heads + 1);
+                    state.kernels.masses(chunk.cells.data() + at, line.mass + 1, columns);
+                    if (has_east) {
+                        line.heads[n + 1U] = east_chunk->wave->weight[beyond];
+                        line.mass[n + 1U] = static_cast<std::int32_t>(east_chunk->cells[beyond].state_a_value());
+                    }
+                    if (tune.flux_smoothing != 0) {
+                        std::copy_n(wave.prior_flux.data() + at, n, line.prior + 1);
+                        line.prior[0] = has_west ? west_chunk->wave->prior_flux[row + static_cast<std::size_t>(west_x)] : 0;
+                        line.prior[n + 1U] = has_east ? east_chunk->wave->prior_flux[beyond] : 0;
+                    }
+                    const bool has_below = ly + 1 < wave.max_y && (east_chunk == nullptr || east_chunk->wave->included(east_x, ly + 1));
+                    if (has_below) {
+                        std::memcpy(line.below + 1, wave.meta.data() + at + stride, n);
+                        line.below[n + 1U] = has_east ? east_chunk->wave->meta[beyond + stride] : std::uint8_t{0};
+                    }
+                    const auto taken = state.kernels.faces(wave.flux.data() + at, line, todo & ~solved, key,
+                        static_cast<std::uint32_t>(origin_y + ly) * 3093U + state.round * 2333U, has_below, law, columns);
+                    solved |= taken.done;
+                    auto& half = wave.half[task.half];
+                    half.pending_flux = half.pending_flux || taken.moving;
+                    half.relief_units += taken.relief;
+                }
             }
 #endif
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)

@@ -202,8 +202,12 @@ void run_seed(std::uint64_t seed, int ticks) {
         for (std::uint16_t id = 1; id <= c.bodies; ++id)
             pushes = pushes && quick.transient_contact_impulse_x(id) == full.transient_contact_impulse_x(id) &&
                      quick.transient_contact_impulse_y(id) == full.transient_contact_impulse_y(id);
-        if (quick.physical_state_hash() == full.physical_state_hash() && pushes) continue;
-        std::string where = pushes ? "derived state only" : "body push";
+        const auto x1 = quick.wave_flow_diagnostics(), x2 = full.wave_flow_diagnostics();
+        const bool counted = x1.moved_units == x2.moved_units && x1.spill_units == x2.spill_units && x1.relief_units == x2.relief_units &&
+            x1.spill_faces == x2.spill_faces && x1.last_falling_units == x2.last_falling_units && x1.last_falling_cells == x2.last_falling_cells &&
+            x1.launched_units == x2.launched_units && x1.launch_deferrals == x2.launch_deferrals;
+        if (quick.physical_state_hash() == full.physical_state_hash() && pushes && counted) continue;
+        std::string where = !pushes ? "body push" : !counted ? "counters" : "derived state only";
         for (int y = 0; y < c.height; ++y) for (int x = 0; x < c.width; ++x)
             if (quick.get(x, y) != full.get(x, y) || quick.liquid_mass(x, y) != full.liquid_mass(x, y) || quick.wave_flow_flux(x, y) != full.wave_flow_flux(x, y)) {
                 where = "first at " + std::to_string(x) + "," + std::to_string(y) + ": mass " + std::to_string(quick.liquid_mass(x, y)) + " / " +

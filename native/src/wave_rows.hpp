@@ -26,18 +26,35 @@ struct Masks {
     std::uint64_t full = 0;  // the Full mark of the previous column pass
 };
 
-// The face law between two resting, full, deep-stacked cells, with every
-// setting already resolved for the chunk (rested chunks use other damping).
-struct PoolLaw {
+// The face law with every setting resolved for one chunk (rested chunks use other
+// damping), for the kinds of face that make up nearly all of a moving pool and its
+// falls. Everything else is left to the literal law in world_wave.inc.
+struct FaceLaw {
     std::int32_t smoothing = 0, calm = 0, calm_shift = 0, damp_shift = 0, gain = 0;
     std::int32_t rest_head = 0, stick = 0, level_shift = 0, share_shift = 0;
     std::int32_t coast = 0, draw = 0, deep_draw = 0, draw_head = 0;
-    bool drawing = false; // spill is on: a bulk face may exceed coast
+    // Sealed stacks:
+    std::int32_t lid_gain = 0, lid_damp_shift = 0, lid_rest_head = 0;
+    // Falling Water:
+    std::int32_t loose_gain = 0, stream = 0, pour_shift = 0, maximum = 0;
+    bool drawing = false;       // spill is on: a bulk face may exceed coast
+    bool deep_stacks = false;   // `gain` is only right between stacks of three rows or more
 };
-struct PoolFaces {
-    std::uint64_t done = 0;  // faces whose flux was written
-    bool moving = false;     // any of them is not zero
+// One row of a strip and what it touches: element 0 is the cell or face west of
+// column 0, so column k is element k + 1; two cells east of the last column follow.
+struct FaceRow {
+    alignas(32) std::int32_t prior[72], heads[72], mass[72];
+    std::uint8_t meta[96];
+    std::uint8_t below[96]; // the same columns one row down
 };
+struct Faces {
+    std::uint64_t done = 0;   // faces whose flux was written
+    std::uint64_t relief = 0; // whole units falling Water sheds through them this round
+    bool moving = false;      // any of them is not zero
+};
+// Bits of the derived cell marks, as in World::WaveChunk.
+inline constexpr std::uint8_t kGain = 3, kNormal = 1, kConfined = 2, kFull = 4, kSolid = 8, kWet = 16;
+inline constexpr int kDepthShift = 5, kFalling = 6;
 
 namespace portable {
 
@@ -107,9 +124,33 @@ inline void dry_cells(std::int32_t* heads, std::uint8_t* meta, std::uint64_t whi
     }
 }
 
-inline PoolFaces pool_faces(std::int32_t*, const std::int32_t*, const std::int32_t*, const std::uint8_t*,
-                            const void*, std::int32_t, std::int32_t, const PoolLaw&) noexcept {
+// Faces that carry nothing: a solid on either side, no Water on either side, or two
+// wet cells below every responding band. `pressed` keeps Water beside a solid out,
+// because the solid may be a body that has to feel it. meta[0] is the west cell.
+inline std::uint64_t zero_faces(std::int32_t* flux, const std::uint8_t* meta, std::uint64_t todo, bool pressed, std::int32_t columns) noexcept {
+    std::uint64_t zero = 0;
+    for (std::int32_t k = 0; k < columns; ++k) {
+        const auto a = meta[k + 1], b = meta[k + 2];
+        const auto any = static_cast<std::uint8_t>(a | b), both = static_cast<std::uint8_t>(a & b);
+        const bool wet = (any & kWet) != 0U;
+        const bool nothing = !wet || ((any & kSolid) != 0U && !pressed) || ((both & kWet) != 0U && (any & kGain) == 0U);
+        zero |= static_cast<std::uint64_t>(nothing) << k;
+    }
+    zero &= todo;
+    for (std::int32_t k = 0; k < columns; ++k) if (((zero >> k) & 1U) != 0U) flux[k] = 0;
+    return zero;
+}
+
+inline Faces faces(std::int32_t*, const FaceRow&, std::uint64_t, const std::uint32_t*, std::uint32_t, bool, const FaceLaw&, std::int32_t) noexcept {
     return {}; // the literal face law handles every face
+}
+inline void masses(const void* row, std::int32_t* out, std::int32_t columns) noexcept {
+    const auto* bytes = static_cast<const unsigned char*>(row);
+    for (std::int32_t k = 0; k < columns; ++k) {
+        std::uint64_t word;
+        std::memcpy(&word, bytes + static_cast<std::size_t>(k) * 8U, sizeof(word));
+        out[k] = static_cast<std::int32_t>((word >> 16U) & 65535U);
+    }
 }
 
 // Whole units through each face, and the change each cell sees. `incoming` is
@@ -260,96 +301,159 @@ CYBERSAND_WAVE_AVX2_TARGET inline __m256i load(const std::int32_t* at) noexcept 
 CYBERSAND_WAVE_AVX2_TARGET inline __m256i wide(const std::uint8_t* at) noexcept {
     return _mm256_cvtepu8_epi32(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(at)));
 }
-// Full, resting, with ordinary gain, in a stack of three or more responding rows.
-CYBERSAND_WAVE_AVX2_TARGET inline __m256i deep_pool(__m256i marks, __m256i depth) noexcept {
-    return _mm256_and_si256(_mm256_cmpeq_epi32(_mm256_and_si256(marks, _mm256_set1_epi32(31)), _mm256_set1_epi32(16 | 4 | 1)),
-        _mm256_and_si256(_mm256_cmpgt_epi32(depth, _mm256_set1_epi32(1)), _mm256_cmpgt_epi32(_mm256_set1_epi32(6), depth)));
+CYBERSAND_WAVE_AVX2_TARGET inline __m256i all(int value) noexcept { return _mm256_set1_epi32(value); }
+CYBERSAND_WAVE_AVX2_TARGET inline __m256i is(__m256i marks, int bits, int value) noexcept {
+    return _mm256_cmpeq_epi32(_mm256_and_si256(marks, all(bits)), all(value));
 }
 // Resting Water with ordinary gain: the only neighbour smoothing listens to.
-CYBERSAND_WAVE_AVX2_TARGET inline __m256i joins(const std::uint8_t* at) noexcept {
-    const auto marks = wide(at);
-    return _mm256_and_si256(
-        _mm256_cmpeq_epi32(_mm256_and_si256(marks, _mm256_set1_epi32(16 | 3)), _mm256_set1_epi32(16 | 1)),
-        _mm256_cmpgt_epi32(_mm256_set1_epi32(6), _mm256_srli_epi32(marks, 5)));
+CYBERSAND_WAVE_AVX2_TARGET inline __m256i joins(__m256i marks) noexcept {
+    return _mm256_and_si256(is(marks, kWet | kGain, kWet | kNormal), _mm256_cmpgt_epi32(all(kFalling), _mm256_srli_epi32(marks, kDepthShift)));
+}
+CYBERSAND_WAVE_AVX2_TARGET inline __m256i bounded(__m256i value, __m256i most) noexcept { // |value| <= most
+    return _mm256_cmpeq_epi32(_mm256_max_epi32(_mm256_abs_epi32(value), most), most);
 }
 
-// Faces first..last-1 of one row, all inside one chunk with a cell to spare on
-// either side. Only faces between two full resting cells of stacks at least
-// three responding rows deep are taken; a row holding a flux too large for
-// 32-bit arithmetic is left to the literal law. Pointers address the strip's
-// first column.
-CYBERSAND_WAVE_AVX2_TARGET inline PoolFaces pool_faces(std::int32_t* flux, const std::int32_t* prior, const std::int32_t* heads,
-                                                       const std::uint8_t* meta, const void* row, std::int32_t first, std::int32_t last,
-                                                       const PoolLaw& law) noexcept {
-    PoolFaces result;
+CYBERSAND_WAVE_AVX2_TARGET inline void masses(const void* row, std::int32_t* out, std::int32_t columns) noexcept {
+    if ((columns & 7) != 0) { portable::masses(row, out, columns); return; }
     const auto* bytes = static_cast<const unsigned char*>(row);
-    const auto one = _mm256_set1_epi32(1), zero = _mm256_setzero_si256();
-    const auto order = _mm256_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7);
-    const auto calm = _mm256_set1_epi32(law.calm), limit = _mm256_set1_epi32(1 << 22);
-    const auto calm_shift = _mm_cvtsi32_si128(law.calm_shift), damp_shift = _mm_cvtsi32_si128(law.damp_shift);
-    const auto share_shift = _mm_cvtsi32_si128(law.share_shift);
-    const auto deep_draw = _mm256_set1_epi32(law.deep_draw != 0 ? std::min(law.draw, law.deep_draw) : law.draw);
-    const auto draw = _mm256_set1_epi32(law.draw), coast = _mm256_set1_epi32(law.coast);
-    if (last - first < 8) return result;
-    for (auto next = first; next < last;) {
-        // The last group reaches back over faces already done, and leaves them.
-        const auto k = std::min(next, last - 8);
-        const auto fresh = _mm256_cmpgt_epi32(order, _mm256_set1_epi32(next - k - 1));
-        next = k + 8;
-        const auto meta_a = wide(meta + k), meta_b = wide(meta + k + 1);
-        const auto depth_a = _mm256_srli_epi32(meta_a, 5), depth_b = _mm256_srli_epi32(meta_b, 5);
-        const auto take = _mm256_and_si256(fresh, _mm256_and_si256(deep_pool(meta_a, depth_a), deep_pool(meta_b, depth_b)));
+    for (std::int32_t k = 0; k < columns; k += 8)
+        _mm256_storeu_si256(reinterpret_cast<__m256i*>(out + k), _mm256_srli_epi32(low_words(bytes + static_cast<std::size_t>(k) * 8U), 16));
+}
+
+CYBERSAND_WAVE_AVX2_TARGET inline std::uint64_t zero_faces(std::int32_t* flux, const std::uint8_t* meta, std::uint64_t todo, bool pressed,
+                                                           std::int32_t columns) noexcept {
+    if ((columns & 15) != 0) return portable::zero_faces(flux, meta, todo, pressed, columns);
+    const auto none = _mm_setzero_si128();
+    const auto wet = _mm_set1_epi8(static_cast<char>(kWet)), solid = _mm_set1_epi8(static_cast<char>(kSolid)), gain = _mm_set1_epi8(static_cast<char>(kGain));
+    std::uint64_t zero = 0;
+    for (std::int32_t k = 0; k < columns; k += 16) {
+        const auto a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(meta + k + 1));
+        const auto b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(meta + k + 2));
+        const auto any = _mm_or_si128(a, b), both = _mm_and_si128(a, b);
+        const auto dry = _mm_cmpeq_epi8(_mm_and_si128(any, wet), none);
+        const auto deep = _mm_and_si128(_mm_cmpeq_epi8(_mm_and_si128(both, wet), wet), _mm_cmpeq_epi8(_mm_and_si128(any, gain), none));
+        auto nothing = _mm_or_si128(dry, deep);
+        if (!pressed) nothing = _mm_or_si128(nothing, _mm_cmpeq_epi8(_mm_and_si128(any, solid), solid));
+        zero |= static_cast<std::uint64_t>(static_cast<std::uint32_t>(_mm_movemask_epi8(nothing))) << k;
+    }
+    zero &= todo;
+    for (std::int32_t k = 0; k < columns; k += 8) {
+        const auto here = (zero >> k) & 255U;
+        if (here == 0U) continue;
+        auto* const at = reinterpret_cast<__m256i*>(flux + k);
+        _mm256_storeu_si256(at, _mm256_andnot_si256(spread(here), _mm256_loadu_si256(at)));
+    }
+    return zero;
+}
+
+// Eight faces at a time, for the faces in `todo`. Three kinds of pair are taken:
+//   resting   two full resting cells; ordinary gain with smoothing, or sealed;
+//   falling   two unsupported cells;
+//   shedding  an unsupported cell beside Empty air (needs the row below).
+// A pair whose numbers could leave 32 bits is left to the literal law.
+CYBERSAND_WAVE_AVX2_TARGET inline Faces faces(std::int32_t* flux, const FaceRow& row, std::uint64_t todo, const std::uint32_t* key,
+                                              std::uint32_t phase, bool has_below, const FaceLaw& law, std::int32_t columns) noexcept {
+    Faces result;
+    if ((columns & 7) != 0) return result;
+    const auto zero = _mm256_setzero_si256(), one = all(1), ones = all(-1);
+    const auto calm_shift = _mm_cvtsi32_si128(law.calm_shift), damp_shift = _mm_cvtsi32_si128(law.damp_shift), lid_damp = _mm_cvtsi32_si128(law.lid_damp_shift);
+    const auto share_shift = _mm_cvtsi32_si128(law.share_shift), pour_shift = _mm_cvtsi32_si128(law.pour_shift);
+    const auto drawn_deep = all(law.deep_draw != 0 ? std::min(law.draw, law.deep_draw) : law.draw);
+    auto relief = _mm256_setzero_si256();
+    for (std::int32_t k = 0; k < columns; k += 8) {
+        const auto here = (todo >> k) & 255U;
+        if (here == 0U) continue;
+        const auto a = wide(row.meta + k + 1), b = wide(row.meta + k + 2);
+        const auto depth_a = _mm256_srli_epi32(a, kDepthShift), depth_b = _mm256_srli_epi32(b, kDepthShift);
+        const auto both = _mm256_and_si256(a, b);
+        const auto depth = _mm256_max_epi32(depth_a, depth_b);
+        const auto full = _mm256_and_si256(is(both, kWet | kFull, kWet | kFull), _mm256_cmpgt_epi32(all(kFalling), depth));
+        const auto lid = _mm256_and_si256(full, _mm256_or_si256(is(a, kGain, kConfined), is(b, kGain, kConfined)));
+        auto pool = _mm256_andnot_si256(lid, _mm256_and_si256(full, _mm256_or_si256(is(a, kGain, kNormal), is(b, kGain, kNormal))));
+        if (law.deep_stacks) pool = _mm256_and_si256(pool, _mm256_and_si256(is(both, kGain, kNormal),
+            _mm256_cmpgt_epi32(_mm256_min_epi32(depth_a, depth_b), one)));
+        const auto falls_a = _mm256_cmpeq_epi32(depth_a, all(kFalling)), falls_b = _mm256_cmpeq_epi32(depth_b, all(kFalling));
+        const auto falling = _mm256_and_si256(falls_a, falls_b);
+        const auto shedding = !has_below ? zero
+            : _mm256_or_si256(_mm256_and_si256(falls_a, _mm256_cmpeq_epi32(b, zero)), _mm256_and_si256(falls_b, _mm256_cmpeq_epi32(a, zero)));
+        const auto loose = _mm256_or_si256(falling, shedding);
+        auto take = _mm256_and_si256(spread(here), _mm256_or_si256(_mm256_or_si256(pool, lid), loose));
+        if (_mm256_testz_si256(take, take)) continue;
+
+        auto flow = load(flux + k);
+        take = _mm256_and_si256(take, bounded(flow, _mm256_blendv_epi8(all(1 << 28), all(1 << 22), pool)));
+        if (law.smoothing != 0 && !_mm256_testz_si256(pool, take)) {
+            // Anything but connected resting Water is a zero gradient.
+            const auto west = _mm256_blendv_epi8(flow, load(row.prior + k), joins(wide(row.meta + k)));
+            const auto east = _mm256_blendv_epi8(flow, load(row.prior + k + 2), joins(wide(row.meta + k + 3)));
+            const auto fits = _mm256_and_si256(bounded(west, all(1 << 22)), bounded(east, all(1 << 22)));
+            take = _mm256_andnot_si256(_mm256_andnot_si256(fits, pool), take);
+            const auto curve = _mm256_sub_epi32(_mm256_add_epi32(west, east), _mm256_slli_epi32(flow, 1));
+            const auto scaled = _mm256_mullo_epi32(curve, all(law.smoothing));
+            // Division by 256 toward zero, as in the literal law.
+            const auto bias = _mm256_and_si256(_mm256_srai_epi32(scaled, 31), all(255));
+            flow = _mm256_add_epi32(flow, _mm256_and_si256(pool, _mm256_srai_epi32(_mm256_add_epi32(scaled, bias), 8)));
+        }
+        const auto head = _mm256_sub_epi32(load(row.heads + k + 1), load(row.heads + k + 2));
+        const auto steep = _mm256_abs_epi32(head);
+        const auto gain = _mm256_blendv_epi8(_mm256_blendv_epi8(all(law.gain), all(law.loose_gain), loose), all(law.lid_gain), lid);
+        take = _mm256_and_si256(take, _mm256_cmpgt_epi32(all((1 << 29) / std::max({1, law.gain, law.loose_gain, law.lid_gain})), steep));
         const auto taken = lanes(take);
         if (taken == 0U) continue;
-        auto flow = load(flux + k);
-        auto large = _mm256_cmpgt_epi32(_mm256_abs_epi32(flow), limit);
-        if (law.smoothing != 0) {
-            // Anything but connected resting Water is a zero gradient.
-            const auto west = _mm256_blendv_epi8(flow, load(prior + k - 1), joins(meta + k - 1));
-            const auto east = _mm256_blendv_epi8(flow, load(prior + k + 1), joins(meta + k + 2));
-            large = _mm256_or_si256(large, _mm256_or_si256(_mm256_cmpgt_epi32(_mm256_abs_epi32(west), limit),
-                                                          _mm256_cmpgt_epi32(_mm256_abs_epi32(east), limit)));
-            const auto curve = _mm256_sub_epi32(_mm256_add_epi32(west, east), _mm256_slli_epi32(flow, 1));
-            const auto scaled = _mm256_mullo_epi32(curve, _mm256_set1_epi32(law.smoothing));
-            // Division by 256 toward zero, as in the literal law.
-            const auto bias = _mm256_and_si256(_mm256_srai_epi32(scaled, 31), _mm256_set1_epi32(255));
-            flow = _mm256_add_epi32(flow, _mm256_srai_epi32(_mm256_add_epi32(scaled, bias), 8));
-        }
-        if (!_mm256_testz_si256(large, take)) continue;
-        const auto head = _mm256_sub_epi32(load(heads + k), load(heads + k + 1));
-        const auto steep = _mm256_abs_epi32(head);
+
         const auto speed = _mm256_abs_epi32(flow);
-        const auto lost = _mm256_max_epi32(one, _mm256_blendv_epi8(_mm256_srl_epi32(speed, damp_shift),
-            _mm256_srl_epi32(speed, calm_shift), _mm256_cmpgt_epi32(calm, speed)));
-        flow = _mm256_add_epi32(_mm256_sub_epi32(flow, _mm256_sign_epi32(lost, flow)),
-                                _mm256_mullo_epi32(head, _mm256_set1_epi32(law.gain)));
-        const auto level = _mm256_andnot_si256(_mm256_cmpgt_epi32(steep, _mm256_set1_epi32(law.rest_head)),
-                                               _mm256_cmpgt_epi32(_mm256_set1_epi32(law.stick), _mm256_abs_epi32(flow)));
+        const auto damped = _mm256_blendv_epi8(_mm256_srl_epi32(speed, damp_shift), _mm256_srl_epi32(speed, lid_damp), lid);
+        const auto lost = _mm256_max_epi32(one, _mm256_blendv_epi8(damped, _mm256_srl_epi32(speed, calm_shift), _mm256_cmpgt_epi32(all(law.calm), speed)));
+        flow = _mm256_add_epi32(_mm256_sub_epi32(flow, _mm256_sign_epi32(lost, flow)), _mm256_mullo_epi32(head, gain));
+        const auto even = _mm256_blendv_epi8(all(law.rest_head), all(law.lid_rest_head), lid);
+        const auto level = _mm256_andnot_si256(shedding, _mm256_andnot_si256(_mm256_cmpgt_epi32(steep, even),
+                                                                            _mm256_cmpgt_epi32(all(law.stick), _mm256_abs_epi32(flow))));
         flow = _mm256_andnot_si256(level, flow);
+
         const auto east = _mm256_cmpgt_epi32(flow, zero);
-        const auto along = _mm256_cmpeq_epi32(_mm256_cmpgt_epi32(head, zero), east);
-        const auto depth = _mm256_max_epi32(depth_a, depth_b);
-        const auto downhill = _mm256_and_si256(along,
-            _mm256_srlv_epi32(steep, _mm256_add_epi32(depth, _mm256_set1_epi32(law.level_shift))));
-        auto carry = coast;
-        if (law.drawing) {
-            const auto feeds = _mm256_or_si256(along,
-                _mm256_xor_si256(_mm256_cmpgt_epi32(steep, _mm256_set1_epi32(law.draw_head)), _mm256_set1_epi32(-1)));
-            const auto drawn = _mm256_blendv_epi8(draw, deep_draw, _mm256_cmpgt_epi32(depth, _mm256_set1_epi32(2)));
-            carry = _mm256_blendv_epi8(coast, _mm256_max_epi32(coast, drawn), feeds);
-        }
-        const auto mass_a = _mm256_srli_epi32(low_words(bytes + static_cast<std::size_t>(k) * 8U), 16);
-        const auto mass_b = _mm256_srli_epi32(low_words(bytes + static_cast<std::size_t>(k + 1) * 8U), 16);
+        const auto mass_a = load(row.mass + k + 1), mass_b = load(row.mass + k + 2);
         const auto donor = _mm256_blendv_epi8(mass_b, mass_a, east), other = _mm256_blendv_epi8(mass_a, mass_b, east);
+        const auto along = _mm256_cmpeq_epi32(_mm256_cmpgt_epi32(head, zero), east);
+        const auto downhill = _mm256_and_si256(along, _mm256_srlv_epi32(steep, _mm256_add_epi32(depth, all(law.level_shift))));
+        auto carry = all(law.coast);
+        if (law.drawing) {
+            const auto feeds = _mm256_or_si256(along, _mm256_xor_si256(_mm256_cmpgt_epi32(steep, all(law.draw_head)), ones));
+            const auto drawn = _mm256_blendv_epi8(all(law.draw), drawn_deep, _mm256_cmpgt_epi32(depth, all(2)));
+            carry = _mm256_blendv_epi8(carry, _mm256_max_epi32(carry, drawn), feeds);
+        }
         auto units = _mm256_min_epi32(_mm256_srl_epi32(donor, share_shift), _mm256_max_epi32(carry, downhill));
-        units = _mm256_min_epi32(units, _mm256_srli_epi32(_mm256_sub_epi32(_mm256_set1_epi32(65535), other), 1));
+        auto sheds = zero;
+        if (!_mm256_testz_si256(loose, take)) {
+            // Only the dense part of a stream spreads, into half the room there is.
+            const auto spare = _mm256_srli_epi32(_mm256_max_epi32(zero, _mm256_sub_epi32(donor, all(law.stream))), 1);
+            const auto room = _mm256_srli_epi32(_mm256_max_epi32(zero, _mm256_sub_epi32(all(law.maximum), other)), 1);
+            auto open = falling;
+            if (has_below) { // Air over nothing that could hold Water up.
+                const auto under = _mm256_blendv_epi8(wide(row.below + k + 1), wide(row.below + k + 2), east);
+                const auto free = _mm256_andnot_si256(is(under, kSolid, kSolid), _mm256_or_si256(is(under, kWet, 0),
+                    _mm256_cmpeq_epi32(_mm256_srli_epi32(under, kDepthShift), all(kFalling))));
+                open = _mm256_or_si256(open, _mm256_and_si256(shedding, free));
+            }
+            const auto shed = _mm256_blendv_epi8(_mm256_srl_epi32(donor, pour_shift), _mm256_min_epi32(spare, room), open);
+            units = _mm256_blendv_epi8(units, shed, loose);
+            sheds = _mm256_and_si256(_mm256_and_si256(take, open), loose);
+        }
+        units = _mm256_min_epi32(units, _mm256_srli_epi32(_mm256_sub_epi32(all(65535), other), 1));
         const auto cap = _mm256_slli_epi32(units, 12);
         flow = _mm256_max_epi32(_mm256_min_epi32(flow, cap), _mm256_sub_epi32(zero, cap));
         auto* const at = reinterpret_cast<__m256i*>(flux + k);
         _mm256_storeu_si256(at, _mm256_blendv_epi8(_mm256_loadu_si256(at), flow, take));
+        if (!_mm256_testz_si256(sheds, sheds)) {
+            const auto dither = _mm256_and_si256(_mm256_add_epi32(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(key + k)),
+                all(static_cast<int>(phase))), all(4095));
+            relief = _mm256_add_epi32(relief, _mm256_and_si256(sheds, _mm256_abs_epi32(_mm256_srai_epi32(_mm256_add_epi32(flow, dither), 12))));
+        }
         result.done |= taken << k;
         result.moving = result.moving || !_mm256_testz_si256(flow, take);
     }
+    alignas(32) std::int32_t sums[8];
+    _mm256_store_si256(reinterpret_cast<__m256i*>(sums), relief);
+    for (const auto sum : sums) result.relief += static_cast<std::uint64_t>(sum);
     return result;
 }
 
@@ -383,7 +487,9 @@ struct Kernels {
     decltype(&portable::tally) tally = portable::tally;
     decltype(&portable::pool_heads) pool_heads = portable::pool_heads;
     decltype(&portable::dry_cells) dry_cells = portable::dry_cells;
-    decltype(&portable::pool_faces) pool_faces = portable::pool_faces;
+    decltype(&portable::masses) masses = portable::masses;
+    decltype(&portable::zero_faces) zero_faces = portable::zero_faces;
+    decltype(&portable::faces) faces = portable::faces;
     decltype(&portable::transfers) transfers = portable::transfers;
     bool vector = false;
 };
@@ -407,7 +513,7 @@ struct Kernels {
 #if defined(CYBERSAND_WAVE_AVX2)
     static const bool available = processor_has_avx2();
     if (allow_vector && available)
-        kernels = {avx2::classify, avx2::tally, avx2::pool_heads, avx2::dry_cells, avx2::pool_faces, avx2::transfers, true};
+        kernels = {avx2::classify, avx2::tally, avx2::pool_heads, avx2::dry_cells, avx2::masses, avx2::zero_faces, avx2::faces, avx2::transfers, true};
 #endif
     (void)allow_vector;
     return kernels;
