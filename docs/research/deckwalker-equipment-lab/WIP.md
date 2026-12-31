@@ -50,3 +50,11 @@
 - Complementary switch links select between independently stocked out-only Water hoppers (not a common reservoir). Actual operator switch action verified target and acknowledgment; left dispenses t1 and holds two until t13, right dispenses t2–4, left completes t14. Right blockage preserves all three slots; clearing actual outlet t8 restores real discharge t8–10, no timer or reload. Destroyed switch frame before t2 causes both direct and inverted linked branches disconnected rather than inverted activation.
 - Seven matched arms and 1819/1819 native assertions, 144 actual native ticks, exact pre/post world + slot custody and separate compartment amounts. Frozen controls stay at outlet, real native Water reaches bottom in stepped controls. Initial narrow floor allowed diagonal leakage with whole-world quantity conserved; corrected authored geometry only. Native diagnostic pose, not UI/actor/production-host claim.
 - Next distinct useful proof: actual switch repair with finite Metal and retained stock, or real reusable linked installation. Avoid repeating same switch/catch basin matrix.
+
+
+## 2026-12-31 09:45 UTC – EL-008 live linked repair
+
+- Exact #1096 parent fc57a9d3505a3136d428b297864b7e7bc0b17eac; unchanged #1094 retained runtime and actual #1095 Industry scripts verified by raw Git blob. Isolated DevRig native headless.
+- Two real Metal frame holes disconnect an actual linked four-slot Water hopper at t2, leaving 3 held slots after the initial 255. Finite machine_repair restores the two holes with exactly two Metal and same registration; linked hopper resumes at t5. Occupied, unsupported, insufficient and no-repair arms remain fail-closed; removing only occupied obstruction before t8 permits recovery. Creative exact restoration, intact and duplicate refusal also pass.
+- 8×24 real native ticks and 2,415 checks pass. Whole/region Water quantities and held slot totals checked before and after each tick; actual restored frame count, same identity/generation, per-action Metal and refusal verified. Diagnostic pose not actor movement or UI. No production changes.
+- Next: distinct genuinely linked sensor-to-liquid-device experiment, measurable native gate and source/sink custody, without repeating the same repair or capacity controls.
