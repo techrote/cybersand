@@ -29,5 +29,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 | [EL-014](EL-014.md) | Native regenerated Loam versus fresh feed and finite actor-bin custody | 731 native checks; actual scrap recycle charge72, fresh240 transfer and hopper round trip, refusal retains nutrient state. CPU/headless, no production change. |
 | [EL-015](EL-015.md) | Native final completion pulse, retired vs damaged source and missed full collector | 1,159 actual assertions; 16 finite conversions, final pulse delivered once or preserved physical residue, extended connected-low control. CPU/headless, no production change. |
 
+| [EL-016](EL-016.md) | Native independent salvage of missed terminal product with full/disabled controls | 931 native checks, 146 turns; actual ordinary toggle/unload, no replay or duplication. CPU/headless, no production change. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
