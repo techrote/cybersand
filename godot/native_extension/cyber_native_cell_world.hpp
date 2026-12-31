@@ -60,7 +60,9 @@ public:
         bool gameplay_water, bool wetting, int mechanisms, bool profiles);
     ~CyberNativeCellWorld() override;
 
-    [[nodiscard]] static std::int64_t auto_worker_threads(std::int64_t logical_threads);
+    [[nodiscard]] static std::int64_t auto_worker_threads(std::int64_t logical_threads, std::int64_t physical_cores = 0);
+    // 0 where the platform does not report its cores.
+    [[nodiscard]] static std::int64_t physical_core_count();
     [[nodiscard]] static std::int64_t logical_processor_count();
     // Short owner-thread polls; does not advance or access any World.
     static void precise_delay_usec(std::int64_t usec);

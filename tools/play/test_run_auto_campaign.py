@@ -20,14 +20,14 @@ def process(name="row", timeout=None):
             "log": name + ".log"}
 
 
-def report(logical_processors=4):
+def report(logical_processors=4, physical_cores=2):
     config = {"requested_counts": campaign.COUNTS, "sizes": campaign.SIZES,
               "repetitions": 5, "warmup_ticks": 60, "ticks": 120,
               "process_timeout_seconds": campaign.case_seconds("run_play_auto_campaign"), "order": "cyclic-per-repeat"}
     rows = []
     for identity in campaign.plan(config):
         requested = identity["requested_workers"]
-        automatic = campaign.native_auto_workers(logical_processors)
+        automatic = campaign.native_auto_workers(logical_processors, physical_cores)
         capacity = automatic if requested == 0 else min(requested, logical_processors)
         # Intentionally slower multiworker rows must remain valid counterexamples.
         native_times = [2.0 if capacity == 1 else 3.0] * config["ticks"]
@@ -38,7 +38,7 @@ def report(logical_processors=4):
                  "ticks": config["ticks"], "warmup_ticks": config["warmup_ticks"],
                  "configured_worker_capacity": capacity, "actual_workers": capacity,
                  "resolved_workers": capacity, "workers": capacity,
-                 "readback_consistent": True, "logical_threads": logical_processors, "auto_workers": automatic,
+                 "readback_consistent": True, "logical_threads": logical_processors, "physical_cores": physical_cores, "auto_workers": automatic,
                  "threaded_runtime": True, "worker_capacity_readback_kind": "adapter-configured-count",
                  "workers_created_count_measured": False, "concurrent_execution_measured": False,
                  "resolution_source": "native-auto-policy" if requested == 0 else "explicit-request-clamped-to-host",
@@ -122,10 +122,11 @@ class CampaignEvidenceTests(unittest.TestCase):
         self.assertEqual(value, {"count": 4, "mean": 2.5, "p50": 2., "p95": 4., "p99": 4., "max": 4.})
 
     def test_production_auto_thresholds_include_unclamped_low_core_policy(self):
-        for logical, expected in ((1, 2), (2, 2), (3, 2), (4, 4), (11, 4), (12, 6), (64, 6)):
-            with self.subTest(logical=logical):
-                self.assertEqual(campaign.native_auto_workers(logical), expected)
-                campaign.verify_report(report(logical))
+        for logical, physical, expected in ((1, 1, 2), (2, 1, 2), (3, 3, 2), (4, 2, 4), (11, 0, 4), (12, 6, 8),
+                                            (12, 0, 8), (12, 12, 10), (24, 12, 16), (32, 16, 21), (64, 32, 24)):
+            with self.subTest(logical=logical, physical=physical):
+                self.assertEqual(campaign.native_auto_workers(logical, physical), expected)
+                campaign.verify_report(report(logical, physical))
 
     def test_invented_auto_capacity_refuses_even_when_aliases_are_consistent(self):
         data = report()
