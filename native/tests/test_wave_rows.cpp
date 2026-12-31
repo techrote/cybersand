@@ -138,7 +138,11 @@ std::vector<Rect> make_scene(Rng& rng, const Case& c) {
         else if (kind < 7) scene.push_back({x, y, w, pick(rng, 1, 14), Material::Wall});            // floors and lids
         else if (kind < 8) scene.push_back({x, y, pick(rng, 1, 8), h, Material::Wall});              // shafts
         else if (kind < 9) scene.push_back({x, y, pick(rng, 1, 12), pick(rng, 1, 20), Material::Empty}); // necks
-        else scene.push_back({x, y, w, pick(rng, 1, 12), pick(rng, 0, 1) != 0 ? Material::Oil : Material::Sand});
+        else {
+            // Things that fall, float, burn, melt or dissolve beside the Water.
+            constexpr Material others[] = {Material::Oil, Material::Sand, Material::Lava, Material::Acid, Material::Steam, Material::Wood, Material::Fire, Material::Oil};
+            scene.push_back({x, y, std::min(w, 60), pick(rng, 1, 12), others[static_cast<std::size_t>(pick(rng, 0, 7))]});
+        }
     }
     return scene;
 }

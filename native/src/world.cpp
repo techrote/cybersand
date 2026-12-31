@@ -5380,10 +5380,17 @@ void World::begin_tick(TickStats& stats) {
 #endif
     ++tick_index_;
     // Whether a cell of each material could have a rule to run, whatever its state is.
+    bool same_rules = true;
     for (std::size_t m = 0; m < may_run_.size(); ++m) {
         const auto material = static_cast<Material>(m);
-        may_run_[m] = rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U;
+        const auto runs = static_cast<std::uint8_t>(rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U);
+        same_rules = same_rules && may_run_[m] == runs;
+        may_run_[m] = runs;
     }
+    // Wave Worlds remember which rows hold nothing that could run (WaveChunk::plain_rows).
+    plain_rows_kept_ = wave_ != nullptr && !wave_->full_solve && config_.chunk_size == 128 && config_.scheduling_core_size == 64 &&
+        may_run_[static_cast<std::size_t>(Material::Water)] == 0U && may_run_[static_cast<std::size_t>(Material::Empty)] == 0U;
+    if (wave_ != nullptr && !same_rules) for (auto& entry : chunks_) entry.second->wave->plain_rows = {};
     renew_rest_tables();
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     const bool epoch_wrapped = update_epoch_ == 0;
@@ -6340,7 +6347,21 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
     if (first_address.chunk == last_address.chunk) {
         auto* chunk = find_chunk(first_address.chunk);
         if (chunk == nullptr || !chunk->active) return;
+        // One job owns the 64 rows of one half, so it owns this word. What it writes
+        // itself is published at the barrier; until then its own rows are read again.
+        auto* const plain = plain_rows_kept_ && effects != nullptr && rect.width == 64 && rect.height == 64 &&
+                first_address.local_x % 64 == 0 && first_address.local_y % 64 == 0
+            ? &chunk->wave->plain_rows[static_cast<std::size_t>(first_address.local_x / 64)][static_cast<std::size_t>(first_address.local_y / 64)] : nullptr;
         for (auto local_y = last_address.local_y + 1; local_y-- > first_address.local_y;) {
+            const auto row_bit = std::uint64_t{1} << (local_y & 63);
+#if !defined(CYBERSAND_WORLD_VERIFY_REST)
+            if (plain != nullptr && (*plain & row_bit) != 0U && effects->chunk_count == 0U) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
+#endif
+                continue;
+            }
+#endif
             const auto world_y = first_address.chunk.y * config_.chunk_size + local_y;
             const bool left_to_right =
                 ((static_cast<std::uint64_t>(world_y) + tick_index_) & 1ULL) == 0;
@@ -6348,6 +6369,10 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             const auto* const row = chunk->cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size);
             std::uint8_t any = 0;
             for (auto x = first_address.local_x; x <= last_address.local_x; ++x) any |= may_run_[static_cast<std::uint16_t>(row[x].material_value())];
+#if defined(CYBERSAND_WORLD_VERIFY_REST)
+            if (plain != nullptr && (*plain & row_bit) != 0U && effects->chunk_count == 0U && any != 0U) std::terminate();
+#endif
+            if (plain != nullptr) *plain = any == 0U ? *plain | row_bit : *plain & ~row_bit;
             if (any == 0U) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
@@ -6817,7 +6842,6 @@ TickStats World::tick_phased() {
         for (std::size_t core_index = 0; core_index < active_core_scratch_.size(); ++core_index) {
             const auto core = active_core_scratch_[core_index];
             if (scheduler_geometry_.phase(core) != phase) continue;
-            parallel_->phase_job_indices.push_back(core_index);
             prepare_write_domain(scheduler_geometry_.core_rect(core));
             auto& result = parallel_->results[core_index];
             result.stats = {};
@@ -6825,8 +6849,19 @@ TickStats World::tick_phased() {
             result.effects.reset();
             result.effects.swift.clear();
             if (swift_enabled_ && result.effects.swift.capacity() == 0U) result.effects.swift.reserve(kSwiftStepsPerJob);
-            result.effects.prepare_activity(scheduler_geometry_.core_rect(core), config_);
             ++stats.phase_jobs[phase];
+#if !defined(CYBERSAND_WORLD_VERIFY_REST)
+            // A core known to hold nothing that could run needs no worker.
+            if (plain_rows_kept_) {
+                const auto rect = scheduler_geometry_.core_rect(core);
+                const auto at = address(rect.x, rect.y);
+                const auto* chunk = find_chunk(at.chunk);
+                if (rect.width == 64 && rect.height == 64 && at.local_x % 64 == 0 && at.local_y % 64 == 0 && chunk != nullptr &&
+                    chunk->wave->plain_rows[static_cast<std::size_t>(at.local_x / 64)][static_cast<std::size_t>(at.local_y / 64)] == ~std::uint64_t{0}) continue;
+            }
+#endif
+            parallel_->phase_job_indices.push_back(core_index);
+            result.effects.prepare_activity(scheduler_geometry_.core_rect(core), config_);
         }
 
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)

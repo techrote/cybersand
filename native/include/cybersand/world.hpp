@@ -1203,6 +1203,7 @@ private:
     // These inline tick tables are indexed only by admitted cell IDs. Unassigned
     // capacity needs neither stack space in each World nor a per-tick probe.
     std::array<std::uint8_t, kMaterialDefinitions.size()> may_run_{}; // By material, renewed every tick.
+    bool plain_rows_kept_ = false; // Wave Worlds with ordinary geometry; see WaveChunk::plain_rows.
     // Most loose cells find nothing to do when they are visited. For the materials whose rule
     // is only to fall, rise, spread and answer what touches them, that can be read off the
     // cells around: see at_rest(). One table for each such material the World holds, renewed

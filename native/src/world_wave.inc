@@ -93,6 +93,11 @@ struct World::WaveChunk {
         new_min_x = std::min(new_min_x, x0); new_min_y = std::min(new_min_y, y0);
         new_max_x = std::max(new_max_x, x1); new_max_y = std::max(new_max_y, y1);
         const auto side = static_cast<std::int32_t>(dry.size());
+        if (side <= 128) for (std::size_t half = 0; half < 2U; ++half) {
+            const auto first = half == 0U ? 0 : side / 2;
+            if (x0 >= first + side / 2 || x1 < first) continue;
+            for (auto y = std::max(y0, 0); y <= std::min(y1, side - 1); ++y) put(plain_rows, half, y, false);
+        }
         border = border || x0 < kFeels || y0 < kFeels || x1 >= side - kFeels || y1 >= side - kFeels;
     }
     bool active = false;
@@ -167,7 +172,12 @@ struct World::WaveChunk {
     Rows calm_rows{};  // such a row, its cells untouched since; `rest_solid` has its solids
     Rows lazy_rows{};  // its inner heads are left in deep_base, only the edge columns are stored
     Rows still_rows{}; // every face but the last one of the half carries zero flux
-    Rows still_prior{}; // the same of the smoothing snapshot
+    Rows edge_rows{};  // and so does the last
+    Rows still_prior{}, edge_prior{}; // the same of the smoothing snapshot
+    // Rows of a half in which no cell is of a material with a rule to run: the generic
+    // scheduler has nothing to look at there. Wave itself writes only Water and Empty;
+    // whatever else is written goes through `written`.
+    Rows plain_rows{};
     std::vector<std::int32_t> deep_base;
     std::int32_t deep_rise = 0;
     [[nodiscard]] static bool has(const Rows& rows, std::size_t half, std::int32_t row) noexcept {
@@ -266,6 +276,7 @@ struct World::WaveChunk {
         woken = true;
         calm_rows = {};
         still_rows = {};
+        edge_rows = {};
         clean = {};
         empty_derived = {};
         dry_reset = {true, true};
@@ -2153,7 +2164,11 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 const auto i = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size) + static_cast<std::size_t>(first_x);
                 if (size <= 128) {
                     const bool still = WaveChunk::has(wave.still_rows, task.half, ly);
+                    const bool edge = still && WaveChunk::has(wave.edge_rows, task.half, ly);
+                    const bool edge_before = WaveChunk::has(wave.edge_prior, task.half, ly);
+                    WaveChunk::put(wave.edge_prior, task.half, ly, edge);
                     if (still && WaveChunk::has(wave.still_prior, task.half, ly)) { // zero then and now, but for the last face
+                        if (edge && edge_before) continue;
                         const auto last = i + static_cast<std::size_t>(columns - 1);
                         wave.prior_flux[last] = wave.flux[last];
                         continue;
@@ -2342,7 +2357,13 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
         // Rows the column pass proved quiet, without liquid or inside a pool, carry no
         // flux between their own cells. Only the face to the next half is live.
         const bool rowwise = whole && size <= 128 && wave.min_y == 0 && wave.max_y == size && !state.full_solve;
-        if (!rowwise) wave.still_rows[task.half] = {};
+        if (!rowwise) wave.still_rows[task.half] = wave.edge_rows[task.half] = {};
+        // The half east of the last face, if it answered for the same rows in this round.
+        const auto* const east = last_x < size ? &wave : right == nullptr ? nullptr : right->wave.get();
+        const bool east_absent = last_x == size && right == nullptr && !wave.right_paused;
+        const bool east_rowwise = east != nullptr && !wave.right_paused && !east->split_rows && east->min_x == 0 && east->max_x == size &&
+            east->min_y == 0 && east->max_y == size;
+        const auto east_half = last_x < size ? 1U : 0U;
 #endif
         for (std::int32_t ly = 0; ly < size; ++ly) {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
@@ -2355,6 +2376,21 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 if (quiet && !WaveChunk::has(wave.still_rows, task.half, ly))
                     std::fill_n(wave.flux.data() + row + static_cast<std::size_t>(first_x), last_x - first_x - 1, 0);
                 WaveChunk::put(wave.still_rows, task.half, ly, quiet);
+                // Two rows of the same kind of quiet have nothing to exchange either.
+                const bool closed = quiet && (east_absent || (east_rowwise &&
+                    (WaveChunk::has(wave.lazy_rows, task.half, ly) ? WaveChunk::has(east->lazy_rows, east_half, ly)
+                                                                  : WaveChunk::has(east->rest_rows, east_half, ly))));
+                if (closed) {
+                    if (!WaveChunk::has(wave.edge_rows, task.half, ly)) wave.flux[row + static_cast<std::size_t>(last_x) - 1U] = 0;
+                    WaveChunk::put(wave.edge_rows, task.half, ly, true);
+                    if (state.time_tasks) {
+                        auto& work = wave.half[task.half].work;
+                        work.internal_faces += static_cast<std::uint64_t>(last_x < size ? last_x - first_x : last_x - first_x - 1);
+                        if (right != nullptr && last_x == size) ++work.boundary_faces;
+                    }
+                    continue;
+                }
+                WaveChunk::put(wave.edge_rows, task.half, ly, false);
             }
             if (!quiet && pool_law && start_x == first_x) {
                 const auto at = row + static_cast<std::size_t>(first_x);
@@ -2884,9 +2920,13 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             if (begin_x >= end_x) continue;
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
             // Nothing crosses a quiet row whose two outer faces are zero as well.
-            if (WaveChunk::has(wave.still_rows, task.half, ly) && wave.flux[row + static_cast<std::size_t>(last_x) - 1U] == 0 &&
-                (first_x != 0 ? wave.flux[row + static_cast<std::size_t>(first_x) - 1U]
-                              : left != nullptr ? left->wave->flux[row + stride - 1U] : 0) == 0) continue;
+            if (WaveChunk::has(wave.still_rows, task.half, ly)) {
+                const bool east_zero = WaveChunk::has(wave.edge_rows, task.half, ly) || wave.flux[row + static_cast<std::size_t>(last_x) - 1U] == 0;
+                const auto* const west = first_x != 0 ? &wave : left == nullptr ? nullptr : left->wave.get();
+                const auto west_half = first_x != 0 ? 0U : 1U;
+                if (east_zero && (west == nullptr || (WaveChunk::has(west->still_rows, west_half, ly) && WaveChunk::has(west->edge_rows, west_half, ly)) ||
+                                  west->flux[row + static_cast<std::size_t>(first_x != 0 ? first_x : size) - 1U] == 0)) continue;
+            }
 #endif
             auto incoming = begin_x > wave.left_x(ly)
                 ? wave_transfer(wave.flux[row + static_cast<std::size_t>(begin_x) - 1U], origin_x + begin_x - 1, y, round)
@@ -3363,19 +3403,22 @@ void World::advance_wave_flow(TickStats& stats) {
         // never allocate, so the owner admits the neighbour here.
         const auto* cells = chunk->cells.data();
         bool edge[4] = {false, false, false, false}; // left, right, up, down
+        const ChunkCoord wanted[4] = {{coord.x - 1, coord.y}, {coord.x + 1, coord.y}, {coord.x, coord.y - 1}, {coord.x, coord.y + 1}};
+        bool missing[4];
+        for (std::size_t k = 0; k < 4U; ++k) missing[k] = find_chunk(wanted[k]) == nullptr;
+        if (!missing[0] && !missing[1] && !missing[2] && !missing[3]) continue;
         for (std::int32_t k = 0; k < size; ++k) {
             const auto step = static_cast<std::size_t>(k);
             const auto may_enter = [&](int dx, int dy) {
                 return !has_simulation_regions() || simulation_includes_cell(coord.x * size + dx, coord.y * size + dy);
             };
-            edge[0] = edge[0] || (wave.included(0, k) && cells[step * stride].material_value() == Material::Water && may_enter(-1, k));
-            edge[1] = edge[1] || (wave.included(size - 1, k) && cells[step * stride + stride - 1U].material_value() == Material::Water && may_enter(size, k));
-            edge[2] = edge[2] || (wave.included(k, 0) && cells[step].material_value() == Material::Water && may_enter(k, -1));
-            edge[3] = edge[3] || (wave.included(k, size - 1) && cells[(stride - 1U) * stride + step].material_value() == Material::Water && may_enter(k, size));
+            edge[0] = edge[0] || (missing[0] && wave.included(0, k) && cells[step * stride].material_value() == Material::Water && may_enter(-1, k));
+            edge[1] = edge[1] || (missing[1] && wave.included(size - 1, k) && cells[step * stride + stride - 1U].material_value() == Material::Water && may_enter(size, k));
+            edge[2] = edge[2] || (missing[2] && wave.included(k, 0) && cells[step].material_value() == Material::Water && may_enter(k, -1));
+            edge[3] = edge[3] || (missing[3] && wave.included(k, size - 1) && cells[(stride - 1U) * stride + step].material_value() == Material::Water && may_enter(k, size));
         }
-        const ChunkCoord wanted[4] = {{coord.x - 1, coord.y}, {coord.x + 1, coord.y}, {coord.x, coord.y - 1}, {coord.x, coord.y + 1}};
         for (std::size_t k = 0; k < 4U; ++k) {
-            if (!edge[k] || find_chunk(wanted[k]) != nullptr) continue;
+            if (!edge[k]) continue;
             if (!wave_chunk_coordinate_fits(wanted[k], size)) { ++diagnostics.boundary_refusals; continue; }
             // Do not allocate offscreen recipients for paused work.
             if (selected_core_region_ && !has_simulation_regions()) {
