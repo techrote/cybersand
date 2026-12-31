@@ -3,16 +3,19 @@
 #define CYBERSAND_WORKER_POOL_TEST_HOOKS
 #include "../src/persistent_worker_pool.hpp"
 
+#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cstdio>
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <system_error>
 
 namespace {
 using cybersand::detail::PersistentWorkerPool;
 using cybersand::detail::WorkerPoolTestHooks;
+using cybersand::detail::WorkerTeamTuning;
 using namespace std::chrono_literals;
 unsigned checks = 0;
 
@@ -57,7 +60,7 @@ struct DelayedWorkers {
         condition.notify_all();
     }
     ~DelayedWorkers() { release(); }
-    WorkerPoolTestHooks hooks() { return {this, before_wait}; }
+    WorkerPoolTestHooks hooks() { return {this, before_wait, nullptr, 0}; }
 };
 
 constexpr std::size_t kCapacity = 257;
@@ -90,9 +93,9 @@ bool exact(const Batch& batch) {
     return true;
 }
 
-void late_idle_worker_context_retirement() {
+void late_idle_worker_context_retirement(bool actual_tasks) {
     DelayedWorkers delayed;
-    PersistentWorkerPool pool(4, true, delayed.hooks());
+    PersistentWorkerPool pool(4, actual_tasks, delayed.hooks());
     if (!delayed.ready(3)) { delayed.release(); require(false, "idle workers did not enter the controlled pre-claim delay"); }
     Signal finished;
     bool valid = true;
@@ -137,27 +140,158 @@ void late_idle_worker_context_retirement() {
     }
 }
 
-void unchanged_control_waits_for_borrowers() {
-    DelayedWorkers delayed;
-    PersistentWorkerPool pool(4, false, delayed.hooks());
-    if (!delayed.ready(3)) { delayed.release(); require(false, "control delayed workers did not arrive"); }
-    Signal task_finished, dispatch_finished;
+// A called thread that has not joined yet is not waited for and may only join
+// a dispatch that is still open; a joined one is always waited for.
+void late_call_joins_only_an_open_dispatch() {
+    struct Held {
+        std::mutex mutex;
+        std::condition_variable condition;
+        unsigned waiting = 0;
+        bool released = false;
+        static void before_join(void* raw, std::uint32_t) noexcept {
+            auto& held = *static_cast<Held*>(raw);
+            std::unique_lock lock(held.mutex);
+            ++held.waiting;
+            held.condition.notify_all();
+            held.condition.wait(lock, [&held] { return held.released; });
+        }
+        bool arrived() {
+            std::unique_lock lock(mutex);
+            return condition.wait_for(lock, 5000ms, [this] { return waiting != 0; });
+        }
+        void release() {
+            { std::lock_guard lock(mutex); released = true; }
+            condition.notify_all();
+        }
+        ~Held() { release(); }
+    } held;
+    PersistentWorkerPool pool(4, false, {&held, nullptr, Held::before_join, 0});
+    bool valid = true;
+    for (std::uint64_t generation = 1; generation <= 64; ++generation) {
+        auto batch = std::make_unique<Batch>();
+        batch->count = 17;
+        batch->generation = generation;
+        pool.dispatch(batch->count, batch.get(), Batch::run);
+        valid = valid && exact(*batch) && pool.participating_workers() == 1;
+    }
+    const bool arrived = held.arrived();
+    held.release();
+    require(arrived && valid, "a called thread that never joined was waited for or counted");
+    // The same threads now arrive late, with every earlier context destroyed.
+    for (std::uint64_t generation = 65; generation <= 512; ++generation) {
+        auto batch = std::make_unique<Batch>();
+        batch->count = generation % 2U == 0U ? 257 : 2;
+        batch->generation = generation;
+        pool.dispatch(batch->count, batch.get(), Batch::run);
+        require(exact(*batch), "a late thread ran a retired or repeated task");
+    }
+}
+
+void joined_worker_is_waited_for(std::uint32_t caller_linger_ns) {
+    WorkerTeamTuning tuning;
+    tuning.caller_linger_ns = caller_linger_ns;
+    tuning.team_limit = 2;
+    PersistentWorkerPool pool(2, false, {}, tuning);
+    struct Context {
+        std::thread::id caller;
+        Signal entered, release;
+        std::uint64_t final_write = 0;
+        static void run(void* raw, std::size_t) noexcept {
+            auto& context = *static_cast<Context*>(raw);
+            // The caller keeps its own task until the other thread has one.
+            if (std::this_thread::get_id() == context.caller) { (void)context.entered.wait(); return; }
+            context.entered.set();
+            if (context.release.wait()) context.final_write = 0x501D1E5U;
+        }
+    } context;
+    Signal finished;
     std::jthread owner([&] {
-        pool.dispatch(1, &task_finished, [](void* context, std::size_t) noexcept {
-            static_cast<Signal*>(context)->set();
-        });
-        dispatch_finished.set();
+        context.caller = std::this_thread::get_id();
+        pool.dispatch(2, &context, Context::run);
+        finished.set();
     });
-    const bool real_task_returned = task_finished.wait();
-    const bool premature_return = dispatch_finished.wait(30ms);
-    delayed.release();
-    const bool drained = dispatch_finished.wait();
+    const bool entered = context.entered.wait();
+    const bool premature_return = finished.wait(30ms);
+    context.release.set();
+    const bool completed = finished.wait();
     owner.join();
-    require(real_task_returned, "control did not execute its actual task");
-    require(!premature_return, "frozen all-worker control lost its borrowed-context barrier");
-    require(drained && pool.completed_tasks() == 1 && pool.completed_dispatches() == 1,
-            "control did not drain after genuine worker acknowledgements");
-    require(pool.participating_workers() == 1, "control counted delayed idle workers as participants");
+    require(entered && !premature_return && completed && context.final_write == 0x501D1E5U,
+            "dispatch returned while a joined thread still held its context");
+    require(pool.participating_workers() == 2, "the calling thread and its helper are the two workers");
+}
+
+// Capacity is not participation: seats a dispatch cannot use stay asleep.
+void capacity_costs_only_the_seats_in_use() {
+    struct Calls {
+        std::array<std::atomic<std::uint32_t>,24> seats{};
+        static void before_join(void* raw, std::uint32_t worker) noexcept {
+            static_cast<Calls*>(raw)->seats[worker].fetch_add(1, std::memory_order_relaxed);
+        }
+    } calls;
+    WorkerTeamTuning tuning;
+    tuning.team_limit = 6;
+    {
+        PersistentWorkerPool pool(24, false, {&calls, nullptr, Calls::before_join, 0}, tuning);
+        std::uint32_t most = 0;
+        for (std::uint64_t generation = 1; generation <= 256; ++generation) {
+            Batch batch;
+            batch.count = 3;
+            batch.generation = generation;
+            pool.dispatch(batch.count, &batch, Batch::run);
+            require(exact(batch), "three tasks on a large pool");
+            most = std::max(most, pool.participating_workers());
+        }
+        require(most >= 1 && most <= 3, "more participants than tasks");
+        for (std::size_t seat = 3; seat < 24; ++seat)
+            require(calls.seats[seat].load(std::memory_order_relaxed) == 0, "a thread was called that no task could use");
+        for (std::uint64_t generation = 1; generation <= 256; ++generation) {
+            Batch batch;
+            batch.count = 257;
+            batch.generation = generation;
+            pool.dispatch(batch.count, &batch, Batch::run);
+            require(exact(batch) && pool.participating_workers() <= 6, "team limit exceeded");
+        }
+    }
+    for (std::size_t seat = 6; seat < 24; ++seat)
+        require(calls.seats[seat].load(std::memory_order_relaxed) == 0, "a thread beyond the team limit was called");
+}
+
+// No lingering, long lingering, every thread woken by one, and more threads
+// than this host has: a lost wake-up would hang here.
+void sleeping_and_waking_extremes() {
+    for (const std::uint32_t linger : {0U, 200'000U}) {
+        for (const std::uint32_t caller_linger : {0U, 200'000U}) {
+            for (const std::uint32_t fan : {1U, 64U}) {
+                WorkerTeamTuning tuning;
+                tuning.linger_ns = linger;
+                tuning.caller_linger_ns = caller_linger;
+                tuning.awake_share_ns = tuning.asleep_share_ns = 0;
+                tuning.wake_fan = fan;
+                tuning.team_limit = 24;
+                PersistentWorkerPool pool(24, false, {}, tuning);
+                for (std::uint64_t generation = 1; generation <= 400; ++generation) {
+                    auto batch = std::make_unique<Batch>();
+                    batch->count = std::array<std::size_t,5>{2,257,1,24,5}[generation % 5U];
+                    batch->generation = generation;
+                    pool.dispatch(batch->count, batch.get(), Batch::run);
+                    require(exact(*batch), "tasks lost or repeated while threads slept and woke");
+                    require(pool.participating_workers() >= 1 && pool.participating_workers() <= std::min<std::size_t>(24, batch->count),
+                            "participants exceed the tasks or the configured workers");
+                    if (generation % 100U == 0U) std::this_thread::sleep_for(1ms);
+                }
+            }
+        }
+    }
+}
+
+// A host that refuses a thread leaves no thread, no wait and no pool behind.
+void refused_thread_unwinds(bool actual_tasks) {
+    for (const std::uint32_t refused : {1U, 2U, 7U}) {
+        bool reported = false;
+        try { PersistentWorkerPool pool(8, actual_tasks, {nullptr, nullptr, nullptr, refused}); }
+        catch (const std::system_error&) { reported = true; }
+        require(reported, "a refused worker thread must refuse the pool");
+    }
 }
 
 void final_task_and_destructor_are_part_of_completion(bool actual_tasks) {
@@ -197,7 +331,7 @@ void final_task_and_destructor_are_part_of_completion(bool actual_tasks) {
 
 void construction_retirement_and_zero_work() {
     for (const bool actual_tasks : {false,true}) {
-        for (const std::uint32_t workers : {1U,2U,4U,8U}) {
+        for (const std::uint32_t workers : {1U,2U,4U,8U,24U}) {
             for (unsigned round = 0; round < 12; ++round) {
                 PersistentWorkerPool pool(workers, actual_tasks);
                 Batch batch;
@@ -268,8 +402,15 @@ void invalid_admission_and_overlapping_callers(bool actual_tasks) {
 
 int main() {
     try {
-        late_idle_worker_context_retirement();
-        unchanged_control_waits_for_borrowers();
+        late_idle_worker_context_retirement(false);
+        late_idle_worker_context_retirement(true);
+        late_call_joins_only_an_open_dispatch();
+        joined_worker_is_waited_for(0);
+        joined_worker_is_waited_for(100'000);
+        capacity_costs_only_the_seats_in_use();
+        sleeping_and_waking_extremes();
+        refused_thread_unwinds(false);
+        refused_thread_unwinds(true);
         final_task_and_destructor_are_part_of_completion(false);
         final_task_and_destructor_are_part_of_completion(true);
         construction_retirement_and_zero_work();
