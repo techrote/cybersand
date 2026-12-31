@@ -2005,7 +2005,11 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 		for fraction: float in [0.25,0.5,0.75]:
 			var sample := from.lerp(goal,fraction)
 			var floor_hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(sample,sample+Vector2(0,23),TERRAIN_MASK,_exclusions))
-			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-floor_y) > 5.0:
+			# Static-only local movement requires the whole sampled corridor,
+			# not just its endpoint footprint. An equal-height detached shard
+			# can otherwise impersonate the deck between static supports.
+			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-floor_y) > 5.0 \
+				or (static_only and (not _static_hit(floor_hit) or Vector2(floor_hit.normal).y > -0.6)):
 				walkable = false
 				break
 	var result := {"floor_y":floor_y,"walkable":walkable}
