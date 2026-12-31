@@ -297,6 +297,12 @@ $(BUILD_DIR)/wave_hybrid: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wav
 
 wave-hybrid-bench: $(BUILD_DIR)/wave_hybrid
 
+$(BUILD_DIR)/wave_witness: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wave_witness.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/wave_witness.cpp -o $@
+
+.PHONY: wave-witness
+wave-witness: $(BUILD_DIR)/wave_witness
+
 wave-spill-test: $(BUILD_DIR)/test_wave_spill
 	./$(BUILD_DIR)/test_wave_spill
 

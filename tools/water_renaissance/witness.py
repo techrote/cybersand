@@ -2,9 +2,9 @@
 """Does Water still feel the way it did?  Runs, compares and shows wave_witness.
 
   witness.py run DIR [--bin B] [--starts 0-9] [--scenes a,b] [--law "ws.fall=1"] [--frames N]
-  witness.py pack DIR REF.json                 the reference: values, spread, tolerances, hashes
+  witness.py pack DIR REF.json --held DIR2     the reference: values, spread, tolerances, hashes
   witness.py exact REF CAND                    every cell of every tick must match
-  witness.py character REF CAND [--all]        bounded: inside the reference's own spread
+  witness.py character REF CAND [--groups glug,fall,surface]   bounded: inside the reference's own spread
   witness.py controls DIR                      sealed, blocked and level scenes must do nothing
   witness.py sheet OUT.png DIR:SCENE@T,T,..  ...  [--crop x,y,w,h] [--scale N] [--cols N]
   witness.py clip OUT.mp4 DIR:SCENE [DIR:SCENE ...] [--crop ..] [--scale N] [--fps N]
@@ -21,8 +21,14 @@ their range again on either side, and never less than the smallest step the
 measure can show (one tick, one cell, one part in 255). Distributions are held
 to the same rule through the largest gap between their cumulative shares. No
 number here was chosen by eye. A candidate is judged by the median of its runs.
+
+HOW MANY MAY STRAY. Six further starts of the same law, held back while the
+tolerances were made, show how often the reference itself falls outside and how
+far (pack --held). A candidate fails when more checks stray than that rate
+explains in 99 of 100 cases, or when one strays half as far again as the worst
+held-back run did.
 """
-import argparse, bisect, csv, hashlib, json, os, re, statistics, subprocess, sys
+import argparse, csv, hashlib, itertools, json, os, re, statistics, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -47,7 +53,9 @@ class Run:
     def __init__(self, path):
         with open(path, newline="") as f:
             rows = list(csv.reader(f))
-        head = rows[0]
+        head = rows[0] if rows else []
+        if len(rows) < 3 or len(rows[-1]) != len(head):
+            raise ValueError(f"{path} is unfinished")
         self.col = {n: [r[i] for r in rows[1:]] for i, n in enumerate(head)}
         for n in head:
             if n not in ("cells", "phys"):
@@ -121,7 +129,7 @@ MEANING = {
     "air": ("fall", UNIT, "mean cells of Water in the air"),
     "wet_rows": ("fall", 0.003, "mean share of open-air rows that hold Water: 1 is an unbroken fall"),
     "width": ("fall", UNIT, "mean wet cells across a wet row"),
-    "curtain_run": ("fall", 1, "median longest unbroken vertical run of three-eighths-full cells in the air"),
+    "curtain_run": ("fall", 0.01, "mean longest unbroken vertical run of three-eighths-full cells in the air"),
     "reach_p50": ("fall", 1, "median distance within which 99% of the airborne Water lies"),
     "reach_p95": ("fall", 1, "its 95th percentile: the widest throw"),
     "rough": ("surface", 0.0001, "mean surface roughness: RMS of the surface minus its 9-column mean, cells"),
@@ -131,7 +139,7 @@ MEANING = {
     "cuts": ("surface", 0.01, "mean number of nearly empty cells inside full Water"),
     "seam": ("surface", 0.01, "mean number of cells under nine tenths full, three rows or more down"),
     "ripple_up": ("surface", 0.002, "share of ripples that travel away from the outlet"),
-    "ripple_speed": ("surface", 0.01, "median ripple speed, columns per tick"),
+    "ripple_speed": ("surface", 0.1, "median ripple speed, columns per tick"),
     "crest": ("wave", UNIT, "highest rise at the far probe, cells"),
     "crest_tick": ("wave", 1, "tick at which half of that rise arrives"),
     "return": ("wave", UNIT, "highest rise when the wave comes back to the near probe, cells"),
@@ -211,7 +219,7 @@ def measures(scene, r):
         m.update(packets=mean(r.after("packets")), beads=mean(r.after("beads")), bead_share=mean(r.after("bead_share")))
     if any(r["air"]) and scene not in ("splash", "plunge"):
         m.update(blobs=mean(r.after("blobs")), blobs_big=mean(r.after("blobs_big")), blob_max_p95=pct(r.after("blob_max"), .95), air=mean(r.after("air")),
-                 wet_rows=mean(r.after("wet_rows")), width=mean(r.after("width")), curtain_run=pct(r.after("curtain_run"), .5),
+                 wet_rows=mean(r.after("wet_rows")), width=mean(r.after("width")), curtain_run=mean(r.after("curtain_run")),
                  reach_p50=pct(r.after("reach"), .5), reach_p95=pct(r.after("reach"), .95))
     m.update(rough=mean(r.after("rough")), rough_p95=pct(r.after("rough"), .95), teeth=mean(r.after("teeth")), stalk_p95=pct(r.after("stalk"), .95),
              cuts=mean(r.after("cut_cells")), seam=mean(r.after("seam")), over_p95=pct(r.after("over"), .95), over_cell=pct(r.after("over_max"), .95),
@@ -266,10 +274,10 @@ def superpose(both, left, right):
     return mean([v * v for v in d]) ** .5
 
 
-def share(hist):
+def share(hist, least=200):
     """Cumulative shares of a histogram, or None when it holds too little to compare."""
     total = sum(c for _, c in hist)
-    if total < 200:
+    if total < least:
         return None
     out, run = [], 0.0
     for _, c in hist:
@@ -323,12 +331,12 @@ def pack(directory):
              "check": {str(t): [first["cells"][t], first["phys"][t]] for t in range(0, ticks + 1, 100)}}
         if scene in values:
             names = sorted({n for v in values[scene].values() for n in v}, key=list(MEANING).index)
-            e["measures"] = {n: [float("%.6g" % v[n]) for v in values[scene].values() if n in v] for n in names}
+            # Only what every start shows is a trait of the law; the rest came and went by chance.
+            e["measures"] = {n: [float("%.6g" % v[n]) for v in values[scene].values()] for n in names if all(n in v for v in values[scene].values())}
             e["hist"] = {}
             for h in HISTS:
-                shares = {k: share(r.hist[h]) for k, r in runs.items() if h in r.hist}
-                shares = {k: s for k, s in shares.items() if s}
-                if len(shares) < 3:
+                shares = {k: share(r.hist.get(h, []), 400) for k, r in runs.items()}
+                if len(shares) < 3 or not all(shares.values()):
                     continue
                 middle = [mean([s[i] for s in shares.values()]) for i in range(len(next(iter(shares.values()))))]
                 away = [gap(s, middle) for s in shares.values()]
@@ -360,7 +368,7 @@ def compare(ref, cand):
         if e is None or "measures" not in e:
             continue
         for name, was in e["measures"].items():
-            now = [v[name] for v in values[scene].values() if name in v]
+            now = [v.get(name, 0.0) if name.startswith("height") else v[name] for v in values[scene].values() if name in v or name.startswith("height")]
             group, step, _ = MEANING[name]
             low, high = band(was, step)
             if not now:
@@ -378,6 +386,33 @@ def compare(ref, cand):
             d = gap(middle, was["share"])
             out.append((scene, HISTS[h][0], h + "*", 0.0, 0.0, edge, d, d / edge))
     return out
+
+
+def calibrate(ref, held):
+    """How often, and how far, the reference law itself strays: for one run, for the median of three and of six."""
+    out = {}
+    starts = sorted({k for runs in held.values() for k in runs})
+    for size in (1, 3, 6):
+        strayed = total = 0
+        worst = 1.0
+        for group in itertools.combinations(starts, size):
+            checks = compare(ref, {s: {k: runs[k] for k in group if k in runs} for s, runs in held.items() if any(k in runs for k in group)})
+            total += len(checks)
+            strayed += sum(not c[7] <= 1 for c in checks)
+            worst = max([worst] + [c[7] for c in checks if c[7] < float("inf")])
+        out[str(size)] = {"rate": round(max(strayed, 1) / total, 6), "worst": round(worst, 3), "checks": total}
+    return out
+
+
+def allowance(checks, rate):
+    """The most checks that stray by chance in 99 of 100 cases."""
+    p = (1 - rate) ** checks
+    total, k = p, 0
+    while total < 0.99 and k < checks:
+        p *= (checks - k) / (k + 1) * rate / (1 - rate)
+        k += 1
+        total += p
+    return k
 
 
 def control_failures(data):
@@ -407,10 +442,12 @@ def cmd_run(a):
     def one(job):
         scene, k = job
         base = out / f"{scene}.p{k}"
-        cmd = prefix + [a.bin, scene, f"perturb={k}", f"csv={base}.csv", f"dist={base}.dist"] + a.law.split()
+        cmd = prefix + [a.bin, scene, f"perturb={k}", f"csv={base}.part", f"dist={base}.dist"] + a.law.split()
         if a.frames:
             cmd += [f"frames={base}", f"frameevery={a.frames}", f"spacetime={base}.st.ppm"]
         r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            os.replace(f"{base}.part", f"{base}.csv")  # an interrupted run leaves no .csv behind
         return None if r.returncode == 0 else f"{scene} start {k}: {r.stderr.strip()}"
 
     with ThreadPoolExecutor(a.jobs) as pool:
@@ -422,6 +459,9 @@ def cmd_run(a):
 def cmd_pack(a):
     ref = pack(a.dir)
     ref["law"] = a.law
+    if a.held:
+        ref["strays"] = calibrate(ref, load_set(a.held))
+        print("strays:", ref["strays"])
     with open(a.out, "w", newline="\n") as f:
         json.dump(ref, f, separators=(",", ":"))
         f.write("\n")
@@ -466,13 +506,22 @@ def cmd_exact(a):
 def cmd_character(a):
     ref, cand = reference(a.ref), load_set(a.cand)
     checks = compare(ref, cand)
+    if a.groups:
+        checks = [c for c in checks if c[1] in a.groups.split(",")]
+    if not checks:
+        raise ValueError("the two sets share no checks")
     bad = control_failures(cand)
     fails = [c for c in checks if not c[7] <= 1]
+    size = min(len(runs) for s, runs in cand.items() if s not in QUIET)
+    known = ref.get("strays") or {"1": {"rate": 0.0, "worst": 1.0}}
+    chance = known[max((k for k in known if int(k) <= size), key=int)]
+    may, far = allowance(len(checks), chance["rate"]), 1.5 * chance["worst"]
+    lost = [c for c in fails if not c[7] <= far]
     shown = checks if a.all else sorted(fails, key=lambda c: -c[7])
     if shown:
         print(f"{'scene':<10} {'group':<8} {'measure':<15} {'was':>10} {'allowed':>23} {'now':>10} {'x edge':>7}")
     for s, g, n, was, low, high, now, d in shown[:None if a.all else a.top]:
-        print(f"{s:<10} {g:<8} {n:<15} {was:>10.4g} {low:>11.4g} ..{high:>10.4g} {now:>10.4g} {d:>7.2f}{'' if d <= 1 else ' FAIL'}")
+        print(f"{s:<10} {g:<8} {n:<15} {was:>10.4g} {low:>11.4g} ..{high:>10.4g} {'gone' if now != now else format(now, '.4g'):>10} {d:>7.2f}{'' if d <= 1 else ' out' if d <= far else ' FAR'}")
     if not a.all and len(shown) > a.top:
         print(f"... and {len(shown) - a.top} more")
     print("\n".join(bad))
@@ -480,8 +529,10 @@ def cmd_character(a):
     for g in dict.fromkeys(c[1] for c in checks):
         ds = [c[7] for c in checks if c[1] == g]
         print(f"{g:<9} {sum(d <= 1 for d in ds):>6} {sum(not d <= 1 for d in ds):>8}  {statistics.median(ds):.2f}")
-    print(f"CHARACTER {'FAIL' if fails or bad else 'PASS'}: {len(checks) - len(fails)} of {len(checks)} checks inside the reference's own spread")
-    return 1 if fails or bad else 0
+    failed = bool(bad or lost or len(fails) > may)
+    print(f"{size} runs a scene: up to {may} checks may stray, none beyond {far:.2f}")
+    print(f"CHARACTER {'FAIL' if failed else 'PASS'}: {len(checks) - len(fails)} of {len(checks)} checks inside the reference's own spread, {len(fails)} outside, {len(lost)} far outside")
+    return 1 if failed else 0
 
 
 def cmd_controls(a):
@@ -552,9 +603,9 @@ def main():
     c = sub.add_parser("run"); c.add_argument("dir"); c.add_argument("--bin", default="build/wave_witness"); c.add_argument("--starts", default="0-4")
     c.add_argument("--scenes", default=""); c.add_argument("--law", default=""); c.add_argument("--jobs", type=int, default=3)
     c.add_argument("--frames", type=int, default=0); c.add_argument("--share", default="~/wf2/share", help="wrapper that yields the machine to timing runs, used when it exists"); c.set_defaults(f=cmd_run)
-    c = sub.add_parser("pack"); c.add_argument("dir"); c.add_argument("out"); c.add_argument("--law", default="game"); c.set_defaults(f=cmd_pack)
+    c = sub.add_parser("pack"); c.add_argument("dir"); c.add_argument("out"); c.add_argument("--law", default="game"); c.add_argument("--held", default=""); c.set_defaults(f=cmd_pack)
     c = sub.add_parser("exact"); c.add_argument("ref"); c.add_argument("cand"); c.set_defaults(f=cmd_exact)
-    c = sub.add_parser("character"); c.add_argument("ref"); c.add_argument("cand"); c.add_argument("--all", action="store_true"); c.add_argument("--top", type=int, default=40); c.set_defaults(f=cmd_character)
+    c = sub.add_parser("character"); c.add_argument("ref"); c.add_argument("cand"); c.add_argument("--all", action="store_true"); c.add_argument("--groups", default="", help="judge only these, for a change that is meant to alter the others"); c.add_argument("--top", type=int, default=40); c.set_defaults(f=cmd_character)
     c = sub.add_parser("controls"); c.add_argument("dir"); c.set_defaults(f=cmd_controls)
     for name, f in (("sheet", cmd_sheet), ("clip", cmd_clip)):
         c = sub.add_parser(name); c.add_argument("out"); c.add_argument("sources", nargs="+"); c.add_argument("--crop", default=""); c.set_defaults(f=f)
@@ -562,7 +613,11 @@ def main():
         if name == "sheet": c.add_argument("--cols", type=int, default=0)
         else: c.add_argument("--fps", type=int, default=30); c.add_argument("--crf", type=int, default=20)
     a = p.parse_args()
-    return a.f(a)
+    try:
+        return a.f(a)
+    except (ValueError, OSError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
