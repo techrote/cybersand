@@ -16,4 +16,6 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-008](EL-008.md) | Finite repair of a damaged switch and recovery of retained hopper stock | 2,415 actual native checks; exact two-Metal charge, fail-closed refusal, same-generation recovery. No full-host/UI claim. |
 
+| [EL-009](EL-009.md) | Material sensor to native valve, live interruption, and gate-local displacement containment | 7,671 native checks; four-cell liner versus thin-liner external displacement (255 units), exact custody and live support-loss/recovery. No full-host/UI claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
