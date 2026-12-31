@@ -20,6 +20,8 @@ const TEAL := 62 | (120 << 16)
 const RUST := 62 | (121 << 16)
 const RAIL := 62 | (7 << 16)
 const GLASS := 35
+const CHEMICAL_GLASS := 71
+const ENAMEL := 322
 const ACID := 12
 const LAVA := 8
 const SLUDGE := 32
@@ -146,7 +148,14 @@ static func _berths(s: Array) -> void:
 		# A lower refuge, bypassing the acid apron.
 		[448,558,19,65,SKIN],[440,623,35,4,TEAL],[506,642,8,18,28],
 		[505,626,34,4,BEAM],[532,630,7,30,GLASS],[514,647,18,13,16],
-		[655,560,26,58,SKIN],[679,607,32,8,BEAM],[706,637,9,23,TEAL],
+		# Seat the return in a five-cell inspection pane. These cells replace
+		# the centre of the liner, including two rows inside the bath.
+		[655,560,26,5,CHEMICAL_GLASS],[655,565,26,53,SKIN],
+		# A broken pane exposes concrete. Catch the runoff above the walk
+		# below, leaving both lift shafts and the passage under it open.
+		[637,608,74,7,BEAM],[637,604,74,4,ENAMEL],
+		[637,560,3,44,ENAMEL],[708,557,3,47,ENAMEL],[702,557,6,4,ENAMEL],
+		[706,637,9,23,TEAL],
 	])
 
 
@@ -261,7 +270,9 @@ static func _structure() -> Dictionary:
 			[1066,405,26,5],[739,315,21,4],[451,310,11,5],[1574,396,50,5],
 			[1542,577,32,33],[1240,609,37,6],[589,718,19,6],[1110,745,31,5],
 			[1118,190,18,40],[610,194,117,34],[920,196,86,30],[1588,372,36,5],[751,493,29,8],
-			[842,449,12,5],[1412,448,10,5]]:
+			[842,449,12,5],[1412,448,10,5],
+			# Independent studs at the right rim, tray and service deck.
+			[699,551,3,9],[684,609,5,5],[717,660,7,7]]:
 		doc.regions.append({"id":"rib-%d-%d" % [box[0],box[1]],"box":box,"fixed":true})
 	for lift: Array in LIFTS:
 		var x: int = lift[0]
@@ -297,4 +308,4 @@ static func dress(map: Dictionary) -> void:
 	map.equipment.nozzle = [1462,735,17.0,1.5,3]
 	map.route = []
 	map.structures = _structure()
-	Art.decorate(map,FLOORS)
+	Art.decorate(map,FLOORS,LIFTS)

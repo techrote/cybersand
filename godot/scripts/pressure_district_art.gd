@@ -299,9 +299,28 @@ static func _lintel(t: Array, x: int, y: int, span: int, color: int) -> void:
 	for at: int in range(x+10,x+span-5,10): t.append([at,y+4,1,3,STEEL])
 
 
-static func _install(t: Array, decks: Array) -> void:
+static func _install(t: Array, decks: Array, lifts: Array) -> void:
 	for deck: Array in decks: _trim(t,deck)
 	_gates(t)
+	# Short paired collar lights distinguish a climbable opening from
+	# the pipes and mullions on the same plane. Leave the rungs clear.
+	for lift: Array in lifts:
+		var width: int = lift[5] if lift.size()>5 else 6
+		for x: int in [lift[4]-3,lift[4]+width]:
+			t.append_array([[x,lift[1]-5,3,8,BLACK],[x,lift[1]-4,3,2,CYAN],[x+1,lift[1],1,3,PALE]])
+	# Wide shoes for the loaded Helix, fasteners on the sump and two
+	# recessed contact coils in the upper relay alcoves.
+	t.append_array([[832,243,52,3,SOOT],[838,243,40,1,CYAN]])
+	for x: int in [831,880]:
+		t.append_array([[x,229,5,17,STEEL],[x+1,232,3,13,STRIPE],[x,228,5,1,PALE]])
+	for x: int in [650,681]:
+		t.append_array([[x,560,5,5,PIPE],[x,561,5,2,STRIPE],[x+2,564,1,1,BONE]])
+	for x: int in [484,1514]:
+		_corner(t,x-13,213,26,22,4,BLACK)
+		_corner(t,x-11,215,22,18,4,COPPER)
+		_corner(t,x-9,217,18,14,3,SOOT)
+		for i: int in [-5,0,5]:
+			t.append_array([[x+i-1,219,3,10,TEAL],[x+i,220,1,8,CYAN]])
 	# Slewed docking booms, cast shadows and task strips.
 	for lamp: Array in [[466,256,43,PALE],[423,395,24,PALE],[546,452,31,GOLD],[615,255,24,PALE],
 			[709,560,47,PALE],[855,560,34,GOLD],[880,451,34,PALE],[953,451,28,GOLD],
@@ -350,13 +369,13 @@ static func _lights() -> Array:
 	return result
 
 
-static func decorate(map: Dictionary, decks: Array) -> void:
+static func decorate(map: Dictionary, decks: Array, lifts: Array) -> void:
 	map.planes = {"scripted":[],"effects":[],"background":[]}
 	_orbit(map.planes.background)
 	_shell(map.planes.effects)
 	_rooms(map.planes.effects)
 	_tanks(map.planes.effects)
-	_install(map.planes.scripted,decks)
+	_install(map.planes.scripted,decks,lifts)
 	map.fog = 0.18
 	map.parallax = 0.075
 	map.depths = {"effects":0.08,"background":0.35}
