@@ -394,6 +394,9 @@ struct World::WaveState {
     std::vector<std::array<std::uint32_t, 2>> beside;    // by slot, the slots west and east, or kNone
     std::unique_ptr<std::atomic<std::uint32_t>[]> pending; // by pass and slot, strips still to finish
     std::size_t pending_size = 0;
+    std::unique_ptr<std::atomic<std::uint8_t>[]> claimed;  // by job
+    std::size_t claimed_size = 0;
+    std::atomic<std::size_t> first_open{0};
     static constexpr std::uint32_t kNone = ~std::uint32_t{0};
     WaveFlowDiagnostics diagnostics{};
 };
@@ -667,7 +670,7 @@ WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
                             wave_->grow.capacity() * sizeof(ChunkCoord) +
                             wave_->tasks.capacity() * sizeof(WaveState::Task) +
                             wave_->slots.capacity() * sizeof(std::uint32_t) + wave_->beside.capacity() * sizeof(std::array<std::uint32_t, 2>) +
-                            wave_->pending_size * sizeof(std::atomic<std::uint32_t>) +
+                            wave_->pending_size * sizeof(std::atomic<std::uint32_t>) + wave_->claimed_size +
                             wave_->scratch.capacity() * sizeof(WaveState::Scratch) + sizeof(WaveState);
     result.storage_bytes += (transient_obstacles_->wave_column_first_row.capacity() +
                              transient_obstacles_->wave_column_last_row.capacity()) * sizeof(std::uint64_t);
@@ -3628,6 +3631,11 @@ void World::advance_wave_flow(TickStats& stats) {
         state.pending = std::make_unique<std::atomic<std::uint32_t>[]>(wanted);
         state.pending_size = wanted;
     }
+    if (const auto wanted = state.tasks.size() * 4U * config_.wave_flow.substeps; wanted > state.claimed_size) {
+        state.claimed = std::make_unique<std::atomic<std::uint8_t>[]>(wanted);
+        state.claimed_size = wanted;
+    }
+    state.first_open.store(0U, std::memory_order_relaxed);
     // Scratch grows only when the tallest solved column grows.
     if (state.scratch.size() < state.tasks.size()) state.scratch.resize(state.tasks.size());
     const auto rows = tallest * stride;
@@ -3742,7 +3750,7 @@ void World::advance_wave_flow(TickStats& stats) {
         World* world;
         WaveState* state;
         const Stage* stages;
-        std::size_t count, slots;
+        std::size_t count, slots, stages_used;
         void run(std::size_t job) const noexcept {
             const auto& stage = stages[job / count];
             const auto index = job % count;
@@ -3751,7 +3759,7 @@ void World::advance_wave_flow(TickStats& stats) {
             state->scratch[index].pass_ns[stage.kind] += static_cast<std::uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - begin).count());
         }
-    } const dispatch{this, &state, stages.data(), count, state.beside.size()};
+    } const dispatch{this, &state, stages.data(), count, state.beside.size(), stage_count};
     const auto solving = Clock::now();
     std::uint32_t participants = 1;
     // A drain slot can look past the strip beside a pour when strips are narrow.
@@ -3763,25 +3771,43 @@ void World::advance_wave_flow(TickStats& stats) {
             for (std::size_t slot = 0; slot < slots; ++slot) state.pending[stage * slots + slot].store(0U, std::memory_order_relaxed);
         for (std::size_t stage = 0; stage < stage_count; ++stage)
             for (const auto slot : state.slots) state.pending[stage * slots + slot].fetch_add(1U, std::memory_order_relaxed);
-        // Jobs are claimed in order and depend only on earlier ones, so whoever holds
-        // the earliest unfinished job never waits: this cannot lock up.
-        parallel_->pool->dispatch(stage_count * count, const_cast<Dispatch*>(&dispatch), +[](void* raw, std::size_t job) noexcept {
+        for (std::size_t job = 0; job < stage_count * count; ++job) state.claimed[job].store(0U, std::memory_order_relaxed);
+        // The pool hands out jobs in order. The worker given job n does not have to run
+        // job n: it runs the earliest one that is ready and that nobody has taken. A job
+        // depends only on earlier ones, so the earliest unfinished job is always either
+        // running or ready, and as many jobs are run as were handed out.
+        parallel_->pool->dispatch(stage_count * count, const_cast<Dispatch*>(&dispatch), +[](void* raw, std::size_t) noexcept {
             const auto& all = *static_cast<const Dispatch*>(raw);
-            const auto stage = job / all.count;
-            const auto slot = all.state->slots[job % all.count];
-            if (stage != 0U) {
-                const auto* const before = all.state->pending.get() + (stage - 1U) * all.slots;
+            auto& state = *all.state;
+            const auto ready = [&](std::size_t job) noexcept {
+                const auto stage = job / all.count;
+                if (stage == 0U) return true;
+                const auto slot = state.slots[job % all.count];
+                const auto* const before = state.pending.get() + (stage - 1U) * all.slots;
                 const auto done = [before](std::uint32_t at) noexcept {
-                    if (at == WaveState::kNone) return;
-                    for (std::uint32_t turns = 0; before[at].load(std::memory_order_acquire) != 0U; ++turns)
-                        if (turns < 256U) detail::pause_briefly(); else std::this_thread::yield();
+                    return at == WaveState::kNone || before[at].load(std::memory_order_acquire) == 0U;
                 };
-                done(slot);
-                done(all.state->beside[slot][0]);
-                done(all.state->beside[slot][1]);
+                return done(slot) && done(state.beside[slot][0]) && done(state.beside[slot][1]);
+            };
+            const auto jobs = all.stages_used * all.count;
+            for (std::uint32_t turns = 0;; ++turns) {
+                auto job = state.first_open.load(std::memory_order_relaxed);
+                bool leading = true;
+                // Look no further than the next pass over the same strips.
+                for (const auto end = std::min(jobs, job + 2U * all.count); job < end; ++job) {
+                    if (state.claimed[job].load(std::memory_order_relaxed) != 0U) {
+                        if (leading) state.first_open.store(job + 1U, std::memory_order_relaxed); // a hint: every job below is taken
+                        continue;
+                    }
+                    leading = false;
+                    if (!ready(job)) continue;
+                    if (state.claimed[job].exchange(1U, std::memory_order_acquire) != 0U) continue;
+                    all.run(job);
+                    state.pending[job / all.count * all.slots + state.slots[job % all.count]].fetch_sub(1U, std::memory_order_release);
+                    return;
+                }
+                if (turns < 64U) detail::pause_briefly(); else std::this_thread::yield();
             }
-            all.run(job);
-            all.state->pending[stage * all.slots + slot].fetch_sub(1U, std::memory_order_release);
         });
         participants = parallel_->pool->participating_workers();
     } else if (parallel_ != nullptr && parallel_->pool != nullptr && count >= 2U) {
