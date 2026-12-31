@@ -254,7 +254,7 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 [Industry and Improvisation](operations/industry.md) covers the Equipment Lab, finite supply, hauling and connected installations. The [engineering journal](operations/industry-journal.md) records experiments and qualification.
 
-[Pressure District](operations/pressure.md) covers the third Deckwalker start, its three jobs and the scout fleet. See [Authoring](operations/pressure.md#authoring) for mission rules and the [engineering journal](operations/pressure-journal.md) for tests and limitations.
+[Pressure District](operations/pressure.md) covers the third Deckwalker start, its three jobs and the [flight controls](operations/pressure.md#flight) for orders and independent viewing. See [Authoring](operations/pressure.md#authoring) for mission rules and the [engineering journal](operations/pressure-journal.md) for tests and limitations.
 
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 

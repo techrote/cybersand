@@ -64,7 +64,8 @@ def stage(out, engine, industry=False, pressure=False, evidence=None):
             if (evidence / "source.txt").read_text("ascii").strip() != revision:
                 raise ValueError("Evidence belongs to a different source revision")
             (out / "Views").mkdir()
-            for view in ("arrival", "mill", "ballast", "three-flights", "release", "result", "rules", "pads"):
+            for view in ("arrival", "mill", "ballast", "three-flights", "release", "result", "rules", "pads",
+                         "lined", "spill", "watch-log", "watch-fit", "watch-overview"):
                 name = "pressure-" + view + ".png"
                 shutil.copyfile(evidence / name, out / "Views" / name)
             shutil.copyfile(evidence / "SIGNOFF.md", out / "SIGNOFF.md")

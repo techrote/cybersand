@@ -224,11 +224,23 @@ The [flight roster](../../godot/scripts/pressure_fleet.gd) resolves each
 actor in the installed session. Direct control goes through `pilot_instance`.
 Each independent flight submits a three-turn policy lease from a newly
 issued observation. [Local guidance](../../godot/scripts/pressure_fleet_guidance.gd)
-uses observed clearance, speed, attitude and the model's actual actuator
-profile. Midge banks to translate. Side jets, hoverboards and thrust-axis
+uses observed speed, attitude and the model's actual actuator profile.
+On the owning thread it casts cached thin sections from the offset hull
+centre up, down and toward a lateral target, at most 32 cells beyond the
+section's radius. Two optional displaced casts look for a nearby bypass.
+These are local estimates with a banking margin. The actual rig still
+resolves collisions. An unreachable order retains its target and reports
+why the craft is waiting. Midge banks to translate. Side jets, hoverboards and thrust-axis
 aircraft receive their own inputs. There is no route planner. A wall or
 overhang can stop a flight. Switching, landing and recovery keep the
 existing Rapier body and the rest of the world in place.
+
+The Pressure **View** pin selects a presentation follow instance. Only
+a fresh matching pose can move that camera. The pin changes neither the
+inspector selection nor the pilot or policy generations. A missing pose
+holds the view. Losing the hull, leaving follow mode or resetting clears
+the pin. Only the runner or a directly piloted or guided flight can
+activate a relay. See the [flight guide](../operations/pressure.md#flight).
 
 An authored stock of zero on Midge permits unlimited recovery. Positive
 stock counts hulls including the first. A normal landing costs nothing.

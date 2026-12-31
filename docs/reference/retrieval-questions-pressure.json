@@ -103,6 +103,38 @@
         "../godot/tests/test_pressure_activity.gd",
         "../godot/scripts/workbench_mechanical_controller.gd"
       ]
+    },
+    {
+      "id": "PD-007",
+      "query": "How do I keep the Pressure District camera on Helix when Move hands control back to Runner?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "View on the flight strip pins a watched hull independently of the pilot.",
+        "Follow pilot tracks handoffs. A blocked Move may need a closer clear destination or manual control."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_game.gd",
+        "../godot/scripts/pressure_fleet_guidance.gd",
+        "../godot/tests/test_pressure_watch.gd",
+        "../godot/tests/test_pressure_clearance.gd"
+      ]
+    },
+    {
+      "id": "PD-008",
+      "query": "Why does the west green bay in Pressure District keep its Acid and what happens if I cut the liner?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "Chemical Glass separates the stock Acid from the concrete return.",
+        "A breach permits local corrosion. Enamel Steel catches the spill above the service corridor. Saved copies retain their own geometry."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_district.gd",
+        "../godot/tests/test_pressure_containment.gd"
+      ]
     }
   ]
 }

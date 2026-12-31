@@ -290,9 +290,12 @@ _PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--pano
 _MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama")
 _DECKWALKER = ("--pilot-by-instance", "--desk", "--lighting")
 WORKBENCH_LAUNCH = {
+    "test_pressure_access": ("--map=pressure", *_DECKWALKER),
     "test_pressure_activity": ("--map=pressure", *_DECKWALKER),
     "test_pressure_alternatives": ("--map=pressure", *_DECKWALKER),
+    "test_pressure_clearance": ("--map=pressure", *_DECKWALKER),
     "test_pressure_combat": _DECKWALKER,
+    "test_pressure_containment": ("--map=pressure", *_DECKWALKER),
     "test_pressure_district": _DECKWALKER,
     "test_pressure_district_release": ("--map=pressure", *_DECKWALKER),
     "test_pressure_encounters": _DECKWALKER,
@@ -308,6 +311,7 @@ WORKBENCH_LAUNCH = {
     "test_pressure_rules": ("--map=pressure", *_DECKWALKER),
     "test_pressure_threats": _DECKWALKER,
     "test_pressure_transit": ("--map=pressure", *_DECKWALKER),
+    "test_pressure_watch": ("--map=pressure", *_DECKWALKER),
     "test_industry_authoring": _DECKWALKER,
     "test_industry_breach_district": ("--map=industry", *_DECKWALKER),
     "test_industry_grip": _DECKWALKER,
