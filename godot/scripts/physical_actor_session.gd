@@ -862,6 +862,11 @@ func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
 	if slot < 0 or not goal.is_finite() or str(_definitions[slot].model) not in CableNpc.MODELS: return false
 	var control := _workbench_configuration(slot)
 	if not control.enabled or control.source != "policy" or control.policy != "external": return false
+	# Repeated submissions of the same current goal are an observation refresh,
+	# not a new movement journey. Preserve the live stage and its decision cadence.
+	var current: Dictionary = _cable_npc_goals.get(slot,{})
+	if current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id and current.get("goal",Vector2.INF)==goal:
+		return true
 	_cable_npc_goals[slot] = {"goal":goal, "epoch":epoch,"instance":instance_id}
 	_cable_npc_debug.erase(slot)
 	_workbench_decision_ticks[slot] = -1
