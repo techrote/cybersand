@@ -1268,6 +1268,7 @@ func live_control(a: Dictionary) -> Dictionary:
 
 
 func pilot_instance(id: int) -> bool:
+	if not deckwalker.pressure.fleet.allow_pilot(id): return false
 	if not _editable(): return false
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
@@ -1335,6 +1336,11 @@ func _controller_edited(id: int, control: Dictionary) -> void:
 
 
 func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> bool:
+	if deckwalker.pressure.fleet.enlisted(id) and (not control.get("enabled",false) or control.get("source")!="human"):
+		return refuse("Use flight orders or remove this pad in Rules first.")
+	if not deckwalker.pressure.config.is_empty() and deckwalker.pressure.config.threats.enabled:
+		for unit: Dictionary in deckwalker.pressure.config.threats.units:
+			if id==unit.id: return refuse("Release this encounter in Rules before changing its controller.")
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -2891,9 +2897,11 @@ func load_equipment_start(label: String, ballistic: bool = true, preset_label: S
 	return true
 
 func _cancel() -> void:
+	if is_instance_valid(deckwalker): deckwalker.pressure.cancel()
 	if host != null: host.cancel_playable_course_input()
 
 func cancel_stroke() -> void:
+	if is_instance_valid(deckwalker): deckwalker.pressure.cancel()
 	if actor_interaction != null: actor_interaction.cancel("input_cancelled")
 	if paint_editor != null: paint_editor.cancel_preview()
 	if is_instance_valid(strata): strata.cancel_gesture()
@@ -3205,6 +3213,9 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	_set_view(origin,host.current_view_size)
 
 func modal_input_blocked(except_window: Window = null) -> bool:
+	if is_instance_valid(deckwalker):
+		var rules: Window = deckwalker.pressure.panel
+		if is_instance_valid(rules) and rules!=except_window and rules.visible: return true
 	return input_policy != null and input_policy.modal_blocked(except_window)
 
 func _camera_gesture_active() -> bool:
@@ -3254,12 +3265,17 @@ func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) 
 	return true
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and not event.pressed and is_instance_valid(deckwalker):
+		deckwalker.pressure.release(event.button_index)
 	# Releases must retire a camera drag even over a toolbar. Secondary-window
 	# releases are handled by the same scoped input policy.
 	if _pan and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and not event.pressed:
 		_pan = false
 	if modal_input_blocked():
 		_pan = false
+		return
+	if is_instance_valid(deckwalker) and not deckwalker.pressure.config.is_empty() and deckwalker.pressure.fleet.pick(event):
+		get_viewport().set_input_as_handled()
 		return
 	if is_instance_valid(theatre) and theatre.key_input(event):
 		get_viewport().set_input_as_handled()
@@ -3383,6 +3399,7 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if is_instance_valid(deckwalker) and deckwalker.pressure.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and is_instance_valid(host.workbench_mechanics):
 		var lab: Window = host.workbench_mechanics._panel
 		if is_instance_valid(lab) and lab.visible and lab.world_input(event): return

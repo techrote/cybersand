@@ -534,6 +534,8 @@ func _run_turn(single: bool) -> void:
 	material._owner._cost("pump_usec", Time.get_ticks_usec() - pumping)
 	if _actors != null:
 		_actors.set_suspended(false)
+		if _actors.pressure_active:
+			host.shared_workbench.deckwalker.pressure.fleet.step()
 		host.publish_actor_keyboard_input()
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)

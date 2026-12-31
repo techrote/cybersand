@@ -223,7 +223,8 @@ func _dress() -> void:
 	if _bar == null and awake: _build()
 	if _bar == null: return
 	if _supports != null: _supports.visible = awake and _inspect.button_pressed and not _busy_elsewhere()
-	_bar.visible = awake and not _busy_elsewhere()
+	var mission: bool = wb.applied.get("deckwalker",{}).get("pressure",{}).get("mission",false)
+	_bar.visible = awake and not _busy_elsewhere() and (not mission or (wb.host.paused and not wb.deckwalker.pressure.chart.expanded))
 	if not _bar.visible: return
 	var loose: int = ctl().material._frame.get("shards",[]).filter(func(s: Dictionary) -> bool: return s.get("has_body",false)).size()
 	var now := [loose,ctl().gave,tool,radius,ctl().fault]

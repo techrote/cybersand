@@ -3184,6 +3184,8 @@ func _physics_process(_delta: float) -> void:
 		physical_actor_session.set_suspended((paused and not single_step) or simulation_worker.has_failed()
 			or not _physical_terrain_ready or _actor_reset_receipt != 0
 			or not pending_microscenario_apply.is_empty())
+	if shared_workbench!=null and physical_actor_session!=null and physical_actor_session.pressure_active:
+		shared_workbench.deckwalker.pressure.fleet.step()
 	publish_actor_keyboard_input()
 	publish_actor_usable_input()
 	var physics_snapshot: CyberSimulationSnapshot = latest_snapshot
@@ -8292,7 +8294,7 @@ func _publish_workbench_keyboard() -> void:
 	var slot: int = shared_workbench.pilot_slot
 	var industry := {}
 	if physical_actor_session.industry_actor >= 0:
-		if shared_workbench.deckwalker.industry_view.picking():
+		if shared_workbench.deckwalker.industry_view.picking() or shared_workbench.deckwalker.pressure.fleet.picking():
 			if not _actor_input_rearm: cancel_playable_course_input()
 			return
 		industry = IndustryGrip.inputs(physical_actor_session._rigs[physical_actor_session.industry_actor]._industry.config)
@@ -8374,8 +8376,8 @@ func _publish_workbench_keyboard() -> void:
 		tool = tool or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_RIGHT) > 0.3
 		alternate = alternate or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_LEFT) > 0.3
 	if deck_keys:
-		tool = DeckHandling.held(handling,"trigger",self)
-		alternate = _deck_alt_tap or DeckHandling.held(handling,"alternate",self)
+		tool = DeckHandling.held(handling,"trigger",self) or shared_workbench.deckwalker.pressure.trigger
+		alternate = _deck_alt_tap or DeckHandling.held(handling,"alternate",self) or shared_workbench.deckwalker.pressure.alternate
 		drop = DeckHandling.held(handling,"drop",self)
 		attach = DeckHandling.held(handling,"attach",self)
 	if model == "kestrel":

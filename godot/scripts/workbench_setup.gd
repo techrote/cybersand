@@ -983,6 +983,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has("deckwalker"):
 		var why := Deckwalker.problem(value.deckwalker,value.actors,size)
 		if not why.is_empty(): return why
+		if value.deckwalker.has("pressure"):
+			why = preload("res://scripts/pressure_campaign.gd").problem(value.deckwalker.pressure,value)
+			if not why.is_empty(): return why
 	# Only the enrolled runner receives installation readback. A generic
 	# "current pilot" step can still be completed after transferring back.
 	for job: Dictionary in value.get(ROUTE_EVENTS,[]):
