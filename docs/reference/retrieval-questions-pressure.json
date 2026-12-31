@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-31",
+  "purpose": "Playing and authoring Pressure District in Shared Workbench and reading the activity evidence.",
+  "questions": [
+    {
+      "id": "PD-001",
+      "query": "How can I recover the Cold Berths access component in Pressure District?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "Use 8 at hopper #1 to take the stored component.",
+        "The salvage alternative requires an accepted collection of Synaptech."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_district.gd",
+        "../godot/scripts/pressure_campaign.gd",
+        "../godot/scripts/pressure_game.gd",
+        "../godot/tests/test_pressure_play.gd"
+      ]
+    },
+    {
+      "id": "PD-002",
+      "query": "Which actions restore the Cinder Mill line in Pressure District?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "Switch #2 starts the line. The job requires actual production in the mill region.",
+        "An accepted supply to hopper #6 also qualifies. Both upper relays provide the district's other bypass."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_campaign.gd",
+        "../godot/scripts/pressure_district.gd",
+        "../godot/scripts/pressure_game.gd",
+        "../godot/scripts/workbench_work_orders.gd"
+      ]
+    },
+    {
+      "id": "PD-003",
+      "query": "How does Pressure District measure drainage in Ballast Wells if I breach the basin instead of using the pump?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "The owner samples sixteen positions in the basin and tracks the highest observed Water count.",
+        "By default the Water count must fall by at least eight. At least eight positions that held Water at the peak must now hold Air. A dry start gives no credit."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_campaign.gd",
+        "../godot/scripts/pressure_probe.gd",
+        "../godot/scripts/pressure_game.gd"
+      ]
+    },
+    {
+      "id": "PD-004",
+      "query": "Can a parked Midge activate a Pressure District relay, and how many flyers can I deploy at once?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "The runner or a craft under direct or automatic control can touch a relay. Parked craft earn no credit.",
+        "The district permits three deployed flyers, including at most two autopilots."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_game.gd",
+        "../godot/scripts/pressure_fleet.gd",
+        "../godot/tests/test_pressure_fleet_district.gd",
+        "../godot/tests/test_pressure_transit.gd"
+      ]
+    },
+    {
+      "id": "PD-005",
+      "query": "What actually releases the Pressure District gallery and finishes the Transit job?",
+      "canonical": [
+        "operations/pressure.md"
+      ],
+      "facts": [
+        "Opening the header valve removes the gallery pin's support and releases that foreground assembly into Play.",
+        "Both gate and spill need confirmed openings. The runner must survive the turn in the exit zone to finish."
+      ],
+      "sources": [
+        "../godot/scripts/pressure_game.gd",
+        "../godot/scripts/deckwalker.gd",
+        "../godot/scripts/pressure_district.gd",
+        "../godot/tests/test_pressure_district_release.gd",
+        "../godot/tests/test_pressure_transit.gd",
+        "../godot/tests/test_pressure_exit.gd"
+      ]
+    },
+    {
+      "id": "PD-006",
+      "query": "What did the paired Pressure District Vulkan test measure with passive pads and a direct Kestrel?",
+      "canonical": [
+        "operations/pressure-journal.md"
+      ],
+      "facts": [
+        "Both arms ran the mill, drained Water and released the gallery.",
+        "The test reports public turn cost and frame intervals separately. A single pair cannot establish a speedup."
+      ],
+      "sources": [
+        "../godot/tests/test_pressure_activity.gd",
+        "../godot/scripts/workbench_mechanical_controller.gd"
+      ]
+    }
+  ]
+}

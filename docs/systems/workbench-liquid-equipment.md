@@ -29,6 +29,19 @@ ordinary booked external-edit path (`emit_disc`) or the existing #406
 ballistic owner (`inject_water_parcel`), so the native quantity ledger
 remains the authority and closes by itself.
 
+## Pressure District links
+
+The optional [mission](../operations/pressure.md#authoring) can link two
+relay areas and two completion outputs to distinct installed valves.
+Each uses the regular command queue. A link checks the configured serial,
+confirmed open state and zero waiting cells in the completed turn's
+equipment receipt. The Structures owner returns that same publication
+before the display advances. A pending command or the previous display
+frame cannot unlock extraction. A separate 4 × 4 set of material readings
+measures the loss of Water coverage for Ballast. It provides no liquid
+inventory or quantity credit. Header discharge and the float sensor operate
+through the ordinary pump, independently of the objective counters.
+
 ## Devices
 
 | Device | Authored as | Operation |

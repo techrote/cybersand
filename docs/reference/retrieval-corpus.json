@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-30",
+  "reviewed": "2026-12-31",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "research/canvas-computing/README.md",
@@ -302,6 +302,7 @@
     "operations/deckwalker.md",
     "operations/industry.md",
     "operations/industry-journal.md",
+    "operations/pressure.md",
     "operations/pressure-journal.md",
     "operations/destruction-at-scale.md",
     "operations/reaction-quality.md",

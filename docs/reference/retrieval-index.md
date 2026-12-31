@@ -4,11 +4,13 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-30
+last-reviewed: 2026-12-31
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
 # Retrieval question index
+
+The [Pressure District questions](retrieval-questions-pressure.json) cover the three jobs, relay flights, Transit and the paired activity test.
 
 The [Industry questions](retrieval-questions-industry.json) cover equipment, supplies, machines and Course jobs.
 
@@ -998,6 +1000,9 @@ production-default promotion.
 | How do I tune Deckwalker, equip the runner or retry the editable Annex? | [Deckwalker](../operations/deckwalker.md) |
 | How do I play Industry, use the Equipment Lab, collect supplies and connect machines? | [Industry operating guide](../operations/industry.md) |
 | What changed during Industry and Improvisation development? | [Engineering journal](../operations/industry-journal.md) |
+| How do I launch Pressure District, use the runner's rack or pilot a scout? | [Launch](../operations/pressure.md#launch) |
+| How do I configure Pressure District jobs, relay areas and the Transit gates? | [Authoring](../operations/pressure.md#authoring) |
+| Which Pressure District checks cover flight, combat, flooding and release? | [Qualification](../operations/pressure.md#qualification) |
 | What changed during Pressure District integration? | [Pressure District journal](../operations/pressure-journal.md) |
 | How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |

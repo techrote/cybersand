@@ -188,7 +188,7 @@ shards still need hands-on evaluation.
 
 ## Pressure flight roster
 
-Pressure adds optional flight orders to existing actors. Open **Rules →
+[Pressure District](../operations/pressure.md) adds optional flight orders to existing actors. Open **Rules →
 Flyers** to enrol up to eight placed craft by instance ID. The supported
 vertical-launch family comprises the eight Workbench flyers from Midge
 through Scooper and the PixelFlyers thrust models Wisp and Helix. Each

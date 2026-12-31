@@ -186,7 +186,7 @@ is enabled, a hard contact can jam firing for up to 1.5 simulated seconds.
 
 ## Pressure District combat and encounters
 
-The [district loadout](../../godot/scripts/pressure_combat.gd) uses six
+The [Pressure District](../operations/pressure.md) [loadout](../../godot/scripts/pressure_combat.gd) uses six
 ordinary Equipment Lab heads on Afterimage. Press **comma** to cycle, **M**
 to use and **/** for the short tool pulse. These defaults follow the existing
 Deckwalker bindings. The authored battery recharges two units per second.

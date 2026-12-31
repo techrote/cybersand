@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
 from package import CONSOLE, ENGINE, PLAYER, game, git, sha
 
 
-def stage(out, engine, industry=False):
+def stage(out, engine, industry=False, pressure=False, evidence=None):
     revision = git("rev-parse", "HEAD").decode().strip()
     out.mkdir(parents=True, exist_ok=False)
     info = game(out / "Play", revision)
@@ -35,6 +35,10 @@ def stage(out, engine, industry=False):
     if industry:
         starts = [("01 Industry", "--map=industry"), ("02 Equipment Lab", "--map=equipment-lab"),
                   ("03 Workbench", "--workbench"), ("04 Original Annex", "--map=deckwalker")]
+    if pressure:
+        starts = [("01 Pressure District", "--map=pressure"), ("02 Workbench", "--workbench"),
+                  ("03 Equipment Lab", "--map=equipment-lab"), ("04 Industry", "--map=industry"),
+                  ("05 Original Annex", "--map=deckwalker")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
@@ -47,11 +51,24 @@ def stage(out, engine, industry=False):
             'if errorlevel 1 pause\n'
         )
         (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
-    guide_name = "industry" if industry else "deckwalker"
+    guide_name = "pressure" if pressure else "industry" if industry else "deckwalker"
     guide = git("show", f"{revision}:docs/operations/{guide_name}.md").decode("utf8")
     # Keep the evaluator short and self-contained. Resolve companion
     # references against the same Git revision packaged here.
-    if industry:
+    if pressure:
+        text = guide.split("# Pressure District\n", 1)[1].split("## Authoring", 1)[0]
+        text = "# Pressure District\n" + text + f"\nSource `{revision}`. See binding.json for file digests.\n"
+        author = guide.split("## Authoring", 1)[1].split("## Qualification", 1)[0]
+        (out / "AUTHORING.md").write_text("# Authoring" + author, "utf8")
+        if evidence is not None:
+            if (evidence / "source.txt").read_text("ascii").strip() != revision:
+                raise ValueError("Evidence belongs to a different source revision")
+            (out / "Views").mkdir()
+            for view in ("arrival", "mill", "ballast", "three-flights", "release", "result", "rules", "pads"):
+                name = "pressure-" + view + ".png"
+                shutil.copyfile(evidence / name, out / "Views" / name)
+            shutil.copyfile(evidence / "SIGNOFF.md", out / "SIGNOFF.md")
+    elif industry:
         text = "# Deckwalker II · Industry and Improvisation\n\n" + guide.split("## Launch", 1)[1].split("## Qualification", 1)[0]
         text += f"\nSource commit `{revision}`. See binding.json for all file digests.\n"
     else:
@@ -71,6 +88,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("engine", type=Path)
-    parser.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
+    starts = parser.add_mutually_exclusive_group()
+    starts.add_argument("--pressure", action="store_true", help="Include Pressure District, Workbench, Industry and Annex starts")
+    parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
+    starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
     options = parser.parse_args()
-    stage(options.destination.resolve(), options.engine.resolve(), options.industry)
+    if options.evidence and not options.pressure:
+        parser.error("--evidence requires --pressure")
+    stage(options.destination.resolve(), options.engine.resolve(), options.industry, options.pressure, options.evidence)
