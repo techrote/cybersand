@@ -1116,6 +1116,8 @@ per-rig limitations remain in the [catalog contract](../systems/actor-rigs.md).
 
 ## Actor usable values
 
+The [Equipment Lab](../operations/industry.md) writes optional `deckwalker.industry` v1 within Deckwalker v1 and Setup v2. Its closed fields are `version`, `tools`, `machines`, `grip` and `hits`. Without this block the retained settings below apply. With it, new starts use Creative and disable direct hit rules. [Finite settings](../systems/actor-usables.md#resource-rules) include charge, material limits and mounted wear. [Anchored machines](../systems/workbench-liquid-equipment.md) have separate service modes and share a 32-unit plan with independent ceilings of 8,192 reads and 192 writes per turn. The shelf holds up to 64 personal copies and accepts one validated definition of up to 4,096 bytes per import.
+
 [Deckwalker](../operations/deckwalker.md) adds an opt-in rack of zero to six
 distinct catalogue heads on one Afterimage mount at 10 to 100 percent power.
 The same authored start holds two handling banks, keyboard bindings, optional

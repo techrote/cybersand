@@ -26,8 +26,13 @@ func exercise() -> void:
 	check(_unit(24).stored==0 and _unit(23).cycles>0,"Water to Moist Cell to Signal Lamp to dispensing hopper")
 	check(_unit(11).stored==36 and _unit(12).cycles==0,"no feed before switch")
 	check(bench.workspace_layout.collapsed and not bench.workspace_layout.group_visible("performance"),"preserve desk across rebuild")
+	var gear: Dictionary = bench.actor_observation(1).equipment
+	print("MILL READY ",bench.goal.accepted_root(1)," ",host._actor_window_has_focus()," ",host._actor_input_rearm," ",gear.interaction)
+	check(gear.interaction.get("id")==10,"reachable local switch")
+	check(host._actor_window_has_focus() and not host._actor_input_rearm,"focused and armed pilot")
 	tap(KEY_I)
 	if not await turns(58): return
+	print("MILL REQUEST ",bench.actor_observation(1).equipment.last_receipt)
 	print("SEQUENCE ",_unit(10)," ",_unit(12)," ",_unit(13)," ",_unit(14))
 	check(_unit(10).enabled and _unit(12).cycles>0 and _unit(13).cycles>0 and _unit(14).cycles>0,"Glass through both stages and a material transfer")
 	check(world.stored_material_at(1015,747)==31,"real Concrete in salvage bay")

@@ -10,6 +10,8 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+The [Industry questions](retrieval-questions-industry.json) cover equipment, supplies, machines and Course jobs.
+
 [The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) covers editing the four instructions and running the mill.
 Use the [CPU and badge guide](../research/canvas-computing/foundry3-control.md) for branch wiring and pixel contacts.
 Trace a write through the [four-bit ALU](../research/canvas-computing/alu3-journal.md) and [shared-address RAM](../research/canvas-computing/ram3-journal.md), or diagnose a [pending press order](../research/canvas-computing/plant3-journal.md).
@@ -994,6 +996,7 @@ production-default promotion.
 | Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
 | How do I read Cableworks catch range, latch a line, tune profiles or author a district? | [Cableworks](../operations/cableworks.md) |
 | How do I tune Deckwalker, equip the runner or retry the editable Annex? | [Deckwalker](../operations/deckwalker.md) |
+| How do I play Industry, use the Equipment Lab, collect supplies and connect machines? | [Industry operating guide](../operations/industry.md) |
 | What changed during Industry and Improvisation development? | [Engineering journal](../operations/industry-journal.md) |
 | How do I compare Busy Worlds, the WaveFlow spillway, acidfall, neighboring bays and moving shutters? | [Destruction at Scale](../operations/destruction-at-scale.md) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |

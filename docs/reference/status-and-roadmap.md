@@ -10,6 +10,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+[Industry and Improvisation](../operations/industry.md) extends the Deckwalker Windows evaluation in a separate draft. Current source adds configurable physical heads, supplies, grip, anchored automation and Course work in two optional starts. The [journal](../operations/industry-journal.md) separates measured results from pending qualification. Full live inventory and machine persistence, arbitrary moving factories and NPC training are outside this draft.
+
 [Deckwalker](../operations/deckwalker.md) is a Windows evaluation of opt-in protogame starts in Shared Workbench. Authored restart, movement, physical tools and Course receipts share the existing owners. Checkpoints refill health and record progress. Full simulation rewind remains deferred.
 
 [The Logic Foundry V2.56](../research/canvas-computing/foundry3.md) is a separate Windows Workbench candidate with four editable instructions, four four-bit RAM words and two regulated presses. The [native trial](../research/canvas-computing/foundry3-journal.md) follows the default program through addresses 0 → 1 → 0 → 3 and records final words 2, 6, 0, 0.

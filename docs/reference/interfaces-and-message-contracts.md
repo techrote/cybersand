@@ -1478,6 +1478,10 @@ version-2 envelope, actor producer and issued-observation lease. The normalized
 | `power` | Optional finite number, clamped to 0–1; defaults to 1 |
 | `trigger`, `alternate`, `drop`, `attach` | Optional Booleans, default false; transitions share bounded physical button-edge admission |
 | `cycle`, `interact` | Optional Booleans, default false. An installed [Deckwalker rack](../systems/actor-usables.md#deckwalker-loadout-in-shared-workbench) enables these edges for human and policy producers. |
+| `machine_kind` | Optional Industry kind from the installation catalogue. A placement uses the selection captured on the accepted edge. |
+| `machine_use`, `machine_place`, `machine_recover`, `machine_repair`, `machine_load`, `machine_unload`, `refill`, `deposit` | Industry-only Boolean edges on the same equipment lease. Positions, quantities, stock, recipes and receipts stay owner-side. |
+
+The enrolled Acrobat also accepts a Boolean `action.grip`. It identifies no target. The [physical session](../systems/workbench-actor-composition.md) resolves valid local candidates. Industry observations include supply, machine status and contact feedback. A direct payload hit retains the latest contact per target for four native ticks, at most 64 targets. The joined owner checks body generation and the last observed tick before applying an optional impulse. Course uses fresh accepted load, repair or placement receipts. A production step needs increasing native tick and cycle count on the same pilot, equipment epoch, body and installation generation. See [Industry](../operations/industry.md) for the operating controls.
 
 Unknown fields and wrong types are refused. `make_command` can fill the three
 identity fields from its copied observation and maps local `tool`,

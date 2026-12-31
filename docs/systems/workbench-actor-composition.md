@@ -144,7 +144,7 @@ the lip. Switching off assist retains the ordinary Deckwalker mantle.
 
 A shock needs actual Rapier contact and absorbed relative speed after a
 completed step. The default threshold is 128 cells/s. A hard contact can
-jam a mounted head for up to one second. Bracing cushions it. Tool shock
+jam a mounted head for up to 1.5 seconds. Bracing cushions it. Tool shock
 can be disabled independently of the runner's health settings. The copied
 `grip` observation includes the nearby candidate, held body kind and ID,
 mass, bracing, wet state, refusal, impulses and last impact. Traversal

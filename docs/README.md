@@ -252,7 +252,7 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 [Deckwalker](operations/deckwalker.md) covers configurable movement, one-way decks, physical loadouts, Course and retry in an editable Annex.
 
-[Industry and Improvisation](operations/industry-journal.md) records the continuation and qualification of the second Deckwalker draft.
+[Industry and Improvisation](operations/industry.md) covers the Equipment Lab, finite supply, hauling and connected installations. The [engineering journal](operations/industry-journal.md) records experiments and qualification.
 
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 

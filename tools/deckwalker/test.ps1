@@ -6,13 +6,18 @@ $env:LOCALAPPDATA = (New-Item -ItemType Directory -Force "$logs/Local").FullName
 $retained = 'handling','traversal','kit','rules','input','authoring','coexistence','workbench_traversal','deck_release','equipment_play','rope','play'
 $cases = @($retained | ForEach-Object { "deckwalker_$_" })
 $cases += Get-ChildItem -Path godot/tests/test_industry*.gd | ForEach-Object { $_.BaseName.Substring(5) }
+$cases += 'industry_grip_lab'
 foreach ($case in $cases) {
     $test = $case -replace '^deckwalker_', ''
     $options = @('--pilot-by-instance','--desk','--lighting','--independent-simulation','--yard-workers=6')
     if ($test -in 'equipment_play','rope','play') { $options = @('--map=deckwalker','--pilot-by-instance','--desk','--lighting') }
     if ($test -in 'play','coexistence') { $options += '--guest' }
-    if ($test -match '^industry_(.*_district|play)$') {
+    if ($test -match '^industry_(.*_district|machine_author|play)$') {
         $options = @('--map=industry','--pilot-by-instance','--desk','--lighting')
+    }
+    if ($case -eq 'industry_grip_lab') {
+        $case = 'industry_grip_district'
+        $options = @('--map=equipment-lab','--pilot-by-instance','--desk','--lighting')
     }
     Write-Output "Testing $test"
     $log = "$logs/$test.log"
