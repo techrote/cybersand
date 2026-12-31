@@ -1996,6 +1996,37 @@ func cable_npc_local_advance(goal: Vector2, landing: Dictionary) -> bool:
 		if not state.intersect_ray(query).is_empty(): return false
 	return true
 
+
+# An observed local release column on the actual lower static deck.
+# The endpoint is a transient drop waypoint, never an NPC goal.
+func cable_npc_pure_hanger_drop(goal:Vector2,landing:Dictionary,anchor:Vector2)->Dictionary:
+	if rig_id!=&"cw_pure" or landing.is_empty() or landing.has("alternate") or not anchor.is_finite():return {}
+	var p:=centre()
+	var outward:=signf(p.x-anchor.x)
+	if outward==0.0:outward=signf(p.x-goal.x)
+	if outward==0.0:return {}
+	var floor_y:=float(landing.floor_y)
+	var stage:Dictionary={"kind":"pure_hanger","phase":"drop","waypoint":Vector2(p.x+outward*12.0,floor_y-11.0),"floor_y":floor_y,"outward":outward}
+	return stage if cable_npc_pure_hanger_clear(goal,landing,stage) else {}
+
+
+func cable_npc_pure_hanger_clear(goal:Vector2,landing:Dictionary,stage:Dictionary)->bool:
+	if rig_id!=&"cw_pure" or landing.is_empty() or landing.has("alternate") or absf(float(landing.floor_y)-float(stage.floor_y))>1.0:return false
+	var p:=centre()
+	var end:Vector2=stage.waypoint
+	if end.y<p.y-3.0 or absf(end.x-p.x)>22.0:return false
+	var state:=get_world_2d().direct_space_state
+	var local:=_cable_npc_landing_at(end,state,p,false,true)
+	if local.is_empty() or absf(float(local.floor_y)-float(stage.floor_y))>1.0:return false
+	# Center and outward shoulder must both have unobstructed descent.
+	# A touched hanger-side shoulder does not veto an outward release.
+	for offset:float in [0.0,float(stage.outward)*4.0]:
+		var q:=PhysicsRayQueryParameters2D.create(p+Vector2(offset,0),end+Vector2(offset,0),TERRAIN_MASK,_exclusions)
+		q.hit_from_inside=true
+		if not state.intersect_ray(q).is_empty():return false
+	return true
+
+
 # Local waiting place only: an actual flat static deck, not another body.
 func cable_npc_wait_landing(goal: Vector2) -> Dictionary:
 	return _cable_npc_landing_at(goal,get_world_2d().direct_space_state,centre(),false,true)

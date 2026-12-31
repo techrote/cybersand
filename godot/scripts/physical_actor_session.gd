@@ -1790,6 +1790,13 @@ func advance(delta: float) -> void:
 					view["local_advance"]=_rigs[index].cable_npc_local_advance(cable_goal.goal,view.landing)
 			if str(_definitions[index].model)=="cw_pure" and CableNpc.pure_ground_approach_due(view,cable_goal.goal):
 				view["local_advance"]=_rigs[index].cable_npc_local_advance(cable_goal.goal,view.landing)
+
+			if str(_definitions[index].model)=="cw_pure":
+				var stage:Dictionary=view.air_stage
+				if stage.get("kind","")=="pure_hanger" and stage.get("phase","")=="drop":
+					view["pure_drop_clear"]=_rigs[index].cable_npc_pure_hanger_clear(cable_goal.goal,view.landing,stage)
+				elif stage.is_empty() and CableNpc.pure_hanger_due(view,cable_goal.goal):
+					view["stage_opportunity"]=_rigs[index].cable_npc_pure_hanger_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
 			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
 				var movement: Dictionary = view.get("player_movement",{})
 				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:

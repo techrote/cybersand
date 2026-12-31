@@ -314,6 +314,7 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_mixed_peer": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer"),
     "test_cableworks_npc_peer_wait_blocked": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer"),
     "test_cableworks_npc_pure_deck_walk": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_pure"),
+    "test_cableworks_npc_pure_catch_release": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_pure"),
     "test_cableworks_npc_winchbug_stall": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug"),
     "test_cableworks_npc_winchbug_debris": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug"),
     "test_cableworks_npc_winchbug_debris_normal": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--late-cut"),

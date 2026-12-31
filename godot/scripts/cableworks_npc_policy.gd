@@ -46,8 +46,40 @@ static func _hauler_side_drop(view: Dictionary,goal: Vector2) -> Dictionary:
 static func pure_ground_approach_due(view: Dictionary,goal: Vector2) -> bool:
 	var landing: Dictionary=view.get("landing",{})
 	if landing.is_empty() or landing.has("alternate"): return false
+	if view.get("previous_reason","")=="pure walks on observed deck" and int(view.get("reason_age",0))>=48 and Vector2(view.velocity).length()<2.0:return false
 	var delta:=goal-Vector2(view.position)
 	return bool(view.get("grounded",false)) and not bool(view.get("rope_attached",false)) and absf(delta.x)>32.0 and absf(delta.y)<=14.0
+
+
+# A short static hanger can report side contact as grounding. For Pure
+# Rope, offer a bounded release above an actually observed lower deck.
+static func pure_hanger_due(view: Dictionary,goal: Vector2) -> bool:
+	var landing:Dictionary=view.get("landing",{})
+	if landing.is_empty() or landing.has("alternate"):return false
+	var p:Vector2=view.position
+	var gap:float=float(landing.floor_y)-p.y
+	return bool(view.get("rope_attached",false)) and float(view.get("cable",{}).get("payout",INF))<=10.0 and Vector2(view.velocity).length()<8.0 and int(view.get("reason_age",0))>=36 and goal.y-p.y>12.0 and goal.y-p.y<=42.0 and absf(goal.x-p.x)>32.0 and gap>22.0 and gap<=52.0
+
+
+static func _pure_hanger(view: Dictionary,goal: Vector2) -> Dictionary:
+	var stage:Dictionary=view.get("air_stage",{}).duplicate()
+	var active:bool=stage.get("kind","")=="pure_hanger" and stage.get("phase","")=="drop"
+	if not active:
+		if not stage.is_empty() or not pure_hanger_due(view,goal) or bool(view.get("moving_hook",false)):return {}
+		stage=view.get("stage_opportunity",{}).duplicate()
+		if stage.is_empty():return {}
+	else:
+		var landing:Dictionary=view.get("landing",{})
+		var p:Vector2=view.position
+		if not landing.is_empty() and not landing.has("alternate") and absf(float(landing.floor_y)-float(stage.floor_y))<=1.0 and bool(view.get("grounded",false)) and float(stage.floor_y)-p.y<=15.0:
+			stage.phase="spent"
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"pure reaches observed lower deck","target":goal,"air_stage":stage}
+		if not bool(view.get("pure_drop_clear",false)) or int(view.get("reason_age",0))>=60:
+			stage.phase="spent"
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"pure hanger release invalidated","target":goal,"air_stage":stage}
+	var drive:=clampf((Vector2(stage.waypoint).x-Vector2(view.position).x-0.25*Vector2(view.velocity).x)/10.0,-0.8,0.8)
+	return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"pure releases stalled catch on observed deck","target":goal,"air_stage":stage}
+
 
 static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array) -> Dictionary:
 	var position: Vector2 = view.position
@@ -71,6 +103,9 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		return {"action":{"move":Vector2(0,1),"primary":false},"reason":"winchbug holds before occupied goal","target":goal}
 	if profile == "cw_trihex":
 		return decide_trihex(view,goal,target,anchors)
+	if profile=="cw_pure":
+		var staged:=_pure_hanger(view,goal)
+		if not staged.is_empty():return staged
 	var sidejet := profile == "cw_sidejet"
 	if sidejet:
 		var shelf: Dictionary=view.get("sidejet_shelf",{})
