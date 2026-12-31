@@ -4,11 +4,13 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-30
+last-reviewed: 2026-12-31
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+[Pressure District](../operations/pressure.md) adds an optional Deckwalker III start in this draft. Authors can link salvage, processor work and water levels to the same district's gates. Flight orders, direct piloting and encounters use the existing physical actors. The camera can track an enrolled hull independently. Stock containment in the west bay protects the service deck during idle play and still permits local corrosion after a breach. Again rebuilds the authored start. See [qualification](../operations/pressure.md#qualification) and the [engineering journal](../operations/pressure-journal.md) for the scope of play and performance checks.
 
 [Industry and Improvisation](../operations/industry.md) extends the Deckwalker Windows evaluation in a separate draft. Current source adds configurable physical heads, supplies, grip, anchored automation and Course work in two optional starts. The [journal](../operations/industry-journal.md) separates measured results from pending qualification. Full live inventory and machine persistence, arbitrary moving factories and NPC training are outside this draft.
 

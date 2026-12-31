@@ -10,6 +10,7 @@ var camera := Handling.new()
 var wb: Control
 var panel: Window
 var lab: Window
+var pressure := preload("res://scripts/pressure_game.gd").new()
 var industry_view := preload("res://scripts/industry_overlay.gd").new()
 var _status := Label.new()
 var _tool := Label.new()
@@ -40,6 +41,7 @@ func mount(bench: Control) -> void:
 	name = "Deckwalker"
 	hide()
 	wb.add_child(self)
+	pressure.mount(self)
 	wb.actions.register_action("drive.deckwalker","Deckwalker · Start and controls",
 		"Player spawn, Arcade and Physical handling, kit, decks and course. Ctrl+Shift+D",open)
 	wb._button(self,"Deckwalker",open).tooltip_text = "Ctrl+Shift+D · Author this start and remap controls"
@@ -62,6 +64,7 @@ func mount(bench: Control) -> void:
 
 func installed() -> void:
 	_config = wb.applied.get("deckwalker",{})
+	pressure.install(_config)
 	industry_view.reset(_config.has("industry"))
 	wb.foreground.fade = _config.get("fade",false)
 	_step = -1
@@ -96,7 +99,10 @@ func installed() -> void:
 		wb.refuse("Deckwalker loadout rejected by the physical mount.")
 		return
 	Handling.apply(session,_config.handling,_config.actor)
-	session._rigs[slot].enable_traversal(wb.foreground.traversal)
+	var runner = session._rigs[slot]
+	runner.enable_traversal(wb.foreground.traversal)
+	if runner._traversal!=null:
+		runner._traversal.assisted_catch = session.pressure_active and industry.get("grip",{}).get("assist",false)
 	health = _config.health
 	refresh()
 
@@ -134,6 +140,7 @@ func transfer() -> bool:
 
 
 func changed_pilot() -> void:
+	pressure.fleet.changed_pilot()
 	if not _current(): return
 	_peer = 0
 	_last_id = 0
@@ -149,13 +156,14 @@ func _tell(text: String) -> void:
 
 # Only accepted, consecutive roots can generate an impact. Re-acquiring
 # control, editing a pose or skipping a step clears the previous velocity.
-func completed_step() -> void:
+func completed_step(liquid := {}) -> void:
 	if not _current() or wb.host.paused or not failed.is_empty(): return
 	var session: Node = wb.host.physical_actor_session
 	if session.tick <= _step: return
 	var id: int = wb.pilot_id()
 	var pos: Variant = wb.goal.accepted_root(id)
-	if session._suspended or session._manipulated_actor >= 0 or not pos is Vector2 \
+	var runner: Variant = wb.goal.accepted_root(_config.actor) if session.pressure_active else pos
+	if session._suspended or session._manipulated_actor >= 0 or not runner is Vector2 \
 			or not wb.actor_interaction.placement.is_empty():
 		_last_id = 0
 		_peer = 0
@@ -165,23 +173,28 @@ func completed_step() -> void:
 	var consecutive: bool = now == _step+1 and id == _last_id
 	_step = now
 	_last_id = id
-	_peer = _near(id,pos)
+	_peer = _near(id,pos) if pos is Vector2 else 0
+	var unsafe_descent := false
 	var damage := industry_view.step(session,consecutive,id==_config.actor)
-	if _config.health > 0 and id == _config.actor:
-		if damage>0 and _config.industry.hits and now>=_hurt:
+	if session.pressure_active: damage = pressure.step(session,id,runner,liquid)
+	if _config.health > 0 and (id == _config.actor or session.pressure_active):
+		if damage>0 and (_config.industry.hits or (session.pressure_active and pressure.cause!="Payload hit")) and now>=_hurt:
 			health = maxi(0,health-damage)
 			_hurt = now+42
 			_damage_tick = now
-			_tell("Payload hit · −%d" % damage)
+			_tell((pressure.cause if session.pressure_active else "Payload hit")+" · −%d" % damage)
 		# An articulated landing can take several solver intervals. Require
 		# actual bearing and compare descent relative to this contact point.
-		var rig: Node = session._rigs[wb.pilot_slot]
+		var rig: Node = session._rigs[session.slot_for_instance(_config.actor)]
 		var velocity: float = rig._velocities[0].y
 		if not consecutive: _descent.fill(velocity)
 		var support: Dictionary = rig._support
 		var floor_speed: float = support.get("velocity",Vector2.ZERO).y
 		var impact: float = maxf(maxf(_descent[0],_descent[1]),maxf(_descent[2],_descent[3])) - floor_speed
 		var landed: bool = support.get("normal",Vector2.ZERO).y < -0.35 and velocity - floor_speed < 25.0
+		# The runner can cross the exit one interval before the articulated
+		# feet take the impact. Wait for contact or a controlled recovery.
+		unsafe_descent = not landed and impact>_config.impact
 		if landed: _descent.fill(velocity)
 		else: _descent[now%4] = velocity
 		if consecutive and landed and impact > _config.impact and now >= _hurt:
@@ -194,9 +207,10 @@ func completed_step() -> void:
 			health += 1
 			_damage_tick = now
 			_tell("Recovered +1")
-	if _config.seconds > 0 and now-_origin >= _config.seconds*60 and \
+	if not pressure.won and _config.seconds > 0 and now-_origin >= _config.seconds*60 and \
 			(wb.route._rows.is_empty() or wb.route.progress < wb.route._rows.size()):
 		failed = "Time up"
+	if session.pressure_active and failed.is_empty() and not unsafe_descent: pressure.resolve(now)
 	if not failed.is_empty():
 		_stop.call_deferred(_session,_epoch)
 		_refresh_at = 0
@@ -211,6 +225,8 @@ func publish() -> void:
 		"nearby_pilot":_peer,"handling":_config.handling.profile,
 		"objective":wb.route._rows[wb.route.progress].action if wb.route.progress < wb.route._rows.size() else "",
 		"remaining_steps":maxi(0,_config.seconds*60 - (_step - _origin)) if _config.seconds > 0 else -1}
+
+	if session.pressure_active: session.gameplay["pressure"] = pressure.snapshot()
 
 
 func recover(label: String) -> void:
@@ -252,6 +268,8 @@ func key_input(event: InputEvent) -> bool:
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit or not wb.host._actor_window_has_focus(): return false
 	if event is InputEventKey and event.pressed and not event.echo and not (event.alt_pressed or event.meta_pressed):
+		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_Q:
+			if wb.host.paused or (_current() and wb.pilot_id()==_config.actor): return pressure.open()
 		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_D: return open()
 		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_E:
 			# Other pilots can combine pump, brace and trim in flight or at sea.
@@ -286,6 +304,7 @@ func open() -> bool:
 
 
 func refresh() -> void:
+	if wb.workspace_layout != null: pressure.refresh()
 	visible = not _config.is_empty() and (_config.hud or not failed.is_empty()) \
 		and wb.workspace_layout != null and not wb.workspace_layout.canvas_only
 	if not visible or not _current(): return
@@ -297,7 +316,7 @@ func refresh() -> void:
 	_pass.visible = _peer != 0 and not wb.host.paused
 	_swap.visible = runner
 	_swap.text = _config.handling.profile.capitalize()+"  A/B"
-	_restart.visible = wb.host.paused and not wb.breakable.awake
+	_restart.visible = wb.host.paused and (not wb.breakable.awake or pressure.config.get("mission",false))
 	var view: Dictionary = wb.actor_observation(pilot) if runner else {}
 	var state := "Paused · P" if wb.host.paused else str(view.get("player_movement",{}).get("mode","Pilot")).capitalize()
 	industry_view.update_hud(view.get("equipment",{}),runner)
@@ -322,5 +341,6 @@ func refresh() -> void:
 	elif runner and wb.host.paused and not _config.kit.items.is_empty():
 		_tool.text += "    %s use" % Handling.caption(_config.handling,"trigger")
 		if _config.kit.items.size()>1: _tool.text += "   %s cycle" % Handling.caption(_config.handling,"cycle")
+	if pressure.fleet.enlisted(pilot): _tool.text = pressure.fleet.hint(pilot)
 	_tool.tooltip_text = _tool.text + "\n" + Kit.inspect(view.get("equipment",{}),_config.handling) if runner else _tool.text
 	_status.modulate = Color("ff9b82") if not failed.is_empty() else Color("8ae5d7")

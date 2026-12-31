@@ -11,6 +11,7 @@ var field: RefCounted
 var _ignored := {}
 var _drop := ""
 var _ladder := {}
+var assisted_catch := false
 var _grip := ""
 var _ledge := 0
 var _mantle := 0
@@ -255,7 +256,8 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 		_push(rig,Vector2(move.x*53.0,-58.0),87.0)
 		return true
 	if absf(move.x) > 0.45 and absf(move.y) < 0.35: _grip = ""
-	if _grip == "" and not jump and not _ladder.is_empty() and absf(move.y) > 0.4:
+	var catching := _grip == ""
+	if catching and not jump and not _ladder.is_empty() and absf(move.y) > 0.4:
 		if move.y < 0.0 or rig._support.is_empty():
 			_grip = _ladder.id
 			_crest_steps = 0
@@ -268,7 +270,13 @@ func drive(rig, action: Dictionary, dt: float) -> bool:
 		var center: float = _ladder.box.get_center().x
 		var target := Vector2(clampf((center-rig.centre().x)*8.0,-26.0,26.0),move.y*CLIMB_SPEED)
 		target.y -= rig._gravity*dt
-		_push(rig,target,CLIMB_ACCEL*dt)
+		var velocity := Vector2(rig._velocities[0])
+		var delta := (target-velocity).limit_length(CLIMB_ACCEL*dt)
+		# One horizontal brake when a sprint meets a narrow ladder. Keep
+		# vertical acceleration limited and let a strong hit break the grip.
+		if catching and assisted_catch and rig._player_controller.profile!="original" and absf(velocity.x)>36.0:
+			delta.x = clampf(target.x-velocity.x,-76.0,76.0)
+		rig._apply_rig_impulse(delta*rig._total_mass)
 		rig._gyro(0.0,dt,1.2)
 		rig.gait_phase = fmod(rig.gait_phase+absf(move.y)*dt*9.0,TAU)
 		var reach := sin(float(rig.gait_phase))*0.48

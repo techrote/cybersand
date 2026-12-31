@@ -103,6 +103,21 @@ func maps() -> void:
 		if id in OBSERVER_STARTS:
 			check(row.actors.is_empty() and made.setup.actors.is_empty() and made.setup.selected == 0 \
 				and made.setup.get("start_pilot",0) == 0 and row.route.is_empty() and row.rides.is_empty(),id+" starts in Observer")
+		elif id == "pressure":
+			# The campaign augments the two authored machines with real flight
+			# pads and three opponents when Setup is constructed.
+			var actors: Array = made.setup.actors
+			var campaign: Dictionary = made.setup.deckwalker.get("pressure", {})
+			check(row.actors.size() == 2 and actors.size() == 10, "pressure has both authored machines and eight campaign additions")
+			var models: Array = actors.map(func(a: Dictionary) -> String: return str(a.model))
+			var ids: Array = actors.map(func(a: Dictionary) -> int: return int(a.id))
+			check(models == ["acrobat","cw_pure","midge","needle","kestrel","midge","acrobat","acrobat","acrobat","pxf_helix"] and ids == [1,2,3,4,5,6,7,8,9,10], "pressure preserves exact model and instance order")
+			for i: int in mini(2, mini(row.actors.size(), actors.size())):
+				check(str(actors[i].model) == str(row.actors[i].model) and Vector2(actors[i].spawn[0], actors[i].spawn[1]) == Vector2(row.actors[i].x, row.actors[i].y), "pressure preserves authored machine %d" % (i+1))
+			var fleet: Array = campaign.get("fleet", {}).get("units", [])
+			var threats: Array = campaign.get("threats", {}).get("units", [])
+			check(fleet.map(func(a: Dictionary) -> int: return int(a.id)) == [3,4,5,6,10] and threats.map(func(a: Dictionary) -> int: return int(a.id)) == [7,8,9], "pressure accounts for every campaign-added instance")
+			check(preload("res://scripts/pressure_campaign.gd").problem(campaign,made.setup).is_empty(), "pressure campaign additions have valid roster and equipment authorities")
 		else:
 			check(made.setup.actors.size() == row.actors.size() and not made.setup.actors.is_empty(),id+" has its machines")
 		if row.has("equipment"): check(Equipment.validate(made.setup.equipment,Vector2i(int(row.extent[0]),int(row.extent[1]))).is_empty(),id+" has valid equipment")

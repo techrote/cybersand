@@ -1268,6 +1268,7 @@ func live_control(a: Dictionary) -> Dictionary:
 
 
 func pilot_instance(id: int) -> bool:
+	if not deckwalker.pressure.fleet.allow_pilot(id): return false
 	if not _editable(): return false
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
@@ -1276,10 +1277,13 @@ func pilot_instance(id: int) -> bool:
 	var control := ActorCatalog.control_for(a)
 	control.source = "human"
 	control.enabled = true
-	if not _commit_control(id,control): return false
+	var flight: bool = deckwalker.pressure.fleet.enlisted(id)
+	if not _commit_control(id,control,false,flight): return false
 	# Remember a takeover only after acknowledgement, including a stopped
 	# controller. Re-selecting the same pilot must not overwrite the return.
-	if prior.source != "human" or not prior.enabled: _pilot_returns[id] = prior
+	# Fleet owns its own release. Neither its live policy nor direct control
+	# should replace a parked pad's authored controller in a Course or start.
+	if not flight and (prior.source != "human" or not prior.enabled): _pilot_returns[id] = prior
 	pixel_flight.cancel_experiment()
 	_cancel()
 	_pilot_instance_id = id
@@ -1296,6 +1300,8 @@ func pilot_instance(id: int) -> bool:
 # transient takeovers use pilot_instance only and cannot rewrite this ID.
 func choose_start_pilot(id: int) -> bool:
 	if not host.paused: return pilot_instance(id)
+	if deckwalker.pressure.fleet.enlisted(id):
+		return refuse("Flight pads start parked. Choose another starting pilot and deploy after loading.")
 	if not _editable_authored_world() or not pilot_instance(id): return false
 	applied.start_pilot = id
 	_legacy_start_id = 0
@@ -1334,7 +1340,13 @@ func _controller_edited(id: int, control: Dictionary) -> void:
 		applied.erase("start_pilot")
 
 
-func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> bool:
+func _commit_control(id: int, control: Dictionary, hand_back: bool = false, live_only: bool = false) -> bool:
+	if deckwalker.pressure.fleet.enlisted(id) and (not control.get("enabled",false) or control.get("source")!="human"):
+		return refuse("Use flight orders or remove this pad in Rules first.")
+	# Disabling encounters suspends decisions but retains assigned roles.
+	if not deckwalker.pressure.config.is_empty():
+		for unit: Dictionary in deckwalker.pressure.config.threats.units:
+			if id==unit.id: return refuse("Remove this encounter role in Rules before changing its controller.")
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -1343,7 +1355,7 @@ func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> b
 	if id == pilot_id(): _cancel()
 	if not host.physical_actor_session.set_workbench_control(id,control):
 		return refuse(host.physical_actor_session.last_error)
-	if not hand_back or id != applied.get("start_pilot",0):
+	if not live_only and (not hand_back or id != applied.get("start_pilot",0)):
 		a.control = control.duplicate(true)
 	if id == pilot_id() and (control.source != "human" or not control.enabled):
 		_pilot_instance_id = 0
@@ -1652,11 +1664,14 @@ func _poll_flatten() -> void:
 	message = "Flattened %s · %d bytes (2/cell). Earlier history discarded; live World unchanged. Save start when ready." % [
 		str(_material_baseline.extent),_material_baseline.cells.size()]
 
-func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
+func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot, joined_liquid: Variant = null) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
 	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
-	if applied.has("deckwalker"): deckwalker.completed_step()
+	if applied.has("deckwalker"):
+		# Structures finishes before the presentation snapshot is adopted.
+		var liquid: Dictionary = joined_liquid if joined_liquid!=null else snapshot.lab_context.get("workbench_equipment",{})
+		deckwalker.completed_step(liquid)
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS) and deckwalker.failed.is_empty(): route.completed_step()
 	if applied.has("deckwalker"): deckwalker.publish()
 	if is_instance_valid(demolition) and demolition.running(): demolition.completed_step()
@@ -2051,6 +2066,14 @@ func installed(candidate: Dictionary) -> void:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
 					break
+		# A retained selection or legacy preferred Human can be a newly
+		# enrolled pad. All pads require departure clearance after install.
+		for pad: Dictionary in applied.get("deckwalker",{}).get("pressure",{}).get("fleet",{}).get("units",[]):
+			_pilot_returns.erase(int(pad.id))
+			if _pilot_instance_id == pad.id:
+				var runner := actor(applied,int(applied.deckwalker.actor))
+				var control := ActorCatalog.control_for(runner)
+				_pilot_instance_id = int(runner.id) if control.source == "human" and control.enabled else 0
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
 	if initial_cast: _legacy_start_id = 0 if applied.has("start_pilot") else pilot_id()
 	if host.workbench_toggle_hold: _cancel()
@@ -2891,9 +2914,11 @@ func load_equipment_start(label: String, ballistic: bool = true, preset_label: S
 	return true
 
 func _cancel() -> void:
+	if is_instance_valid(deckwalker): deckwalker.pressure.cancel()
 	if host != null: host.cancel_playable_course_input()
 
 func cancel_stroke() -> void:
+	if is_instance_valid(deckwalker): deckwalker.pressure.cancel()
 	if actor_interaction != null: actor_interaction.cancel("input_cancelled")
 	if paint_editor != null: paint_editor.cancel_preview()
 	if is_instance_valid(strata): strata.cancel_gesture()
@@ -3114,30 +3139,46 @@ func _set_view(origin: Vector2, size: Vector2i) -> void:
 	# Main submits this camera to the optional simulation window each frame.
 	# Whole canvas remains independent of presentation by default.
 
+# The presentation sample may follow a different hull. Neither the
+# inspector nor the pilot lease changes when a flight is being watched.
+func follow_id() -> int:
+	if deckwalker != null and _applied_camera_mode == 1:
+		var watched: int = deckwalker.pressure.watch_id()
+		if watched > 0: return watched
+	return selected_id()
+
+func _focus_point(view_id: int, target: Vector2) -> Vector2:
+	# Only the selected PixelFlyer owns the ordinary velocity lead.
+	return pixel_flight.camera_target(target) if view_id == selected_id() else target
+
 func focus_selected(presentation: Dictionary = {}) -> void:
+	var view_id := follow_id()
 	if presentation.is_empty() and host != null:
 		presentation = host.workbench_presentation_frame
 	if presentation.is_empty() and host != null and (host.workbench_actor_authority() == "physical_owner"
 			or host._workbench_presentation_mode() == "coherent"):
-		_focus_pending = selected_id() > 0
+		_focus_pending = view_id > 0
 		return
 	if str(presentation.get("policy","")) in ["physical_owner","coherent"]:
-		if int(presentation.get("follow_instance_id",-1)) != selected_id():
-			_focus_pending = selected_id() > 0
+		if int(presentation.get("follow_instance_id",-1)) != view_id:
+			_focus_pending = view_id > 0
 			return
 		var selected: Vector2 = presentation.get("follow_target",Vector2.INF)
-		_focus_pending = not selected.is_finite() and selected_id() > 0
-		if selected.is_finite(): _set_view(pixel_flight.camera_target(selected)-Vector2(host.current_view_size)*0.5,host.current_view_size)
+		_focus_pending = not selected.is_finite() and view_id > 0
+		if selected.is_finite(): _set_view(_focus_point(view_id,selected)-Vector2(host.current_view_size)*0.5,host.current_view_size)
 		return
 	_focus_pending = false
-	var state := body_state(selected_id())
-	if not state.is_empty(): _set_view(pixel_flight.camera_target(Vector2(state.position))-Vector2(host.current_view_size)*0.5,host.current_view_size)
+	var state := body_state(view_id)
+	if not state.is_empty(): _set_view(_focus_point(view_id,Vector2(state.position))-Vector2(host.current_view_size)*0.5,host.current_view_size)
 
 func _select_camera_mode(index: int) -> void:
+	if index != 1 and deckwalker != null:
+		deckwalker.pressure.unwatch()
+		if index == 2: deckwalker.pressure.clear_chart()
 	_camera.select(index)
 	_applied_camera_mode = index
 
-func set_camera(index: int) -> void:
+func set_camera(index: int, keep_watch := false) -> void:
 	if applied.is_empty() or index < 0 or index > 2: return
 	if modal_input_blocked() or _camera_gesture_active() or _pan:
 		# OptionButton has already changed its selection before item_selected.
@@ -3147,6 +3188,7 @@ func set_camera(index: int) -> void:
 		return
 	if camera_navigation != null: camera_navigation.remember_view()
 	_focus_pending = false
+	if index == 1 and not keep_watch and deckwalker != null: deckwalker.pressure.unwatch()
 	_select_camera_mode(index)
 	if index == 2:
 		_set_view(Vector2.ZERO,Setup.extent_of(applied))
@@ -3205,6 +3247,9 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	_set_view(origin,host.current_view_size)
 
 func modal_input_blocked(except_window: Window = null) -> bool:
+	if is_instance_valid(deckwalker):
+		var rules: Window = deckwalker.pressure.panel
+		if is_instance_valid(rules) and rules!=except_window and rules.visible: return true
 	return input_policy != null and input_policy.modal_blocked(except_window)
 
 func _camera_gesture_active() -> bool:
@@ -3254,12 +3299,17 @@ func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) 
 	return true
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and not event.pressed and is_instance_valid(deckwalker):
+		deckwalker.pressure.release(event.button_index)
 	# Releases must retire a camera drag even over a toolbar. Secondary-window
 	# releases are handled by the same scoped input policy.
 	if _pan and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and not event.pressed:
 		_pan = false
 	if modal_input_blocked():
 		_pan = false
+		return
+	if is_instance_valid(deckwalker) and not deckwalker.pressure.config.is_empty() and deckwalker.pressure.fleet.pick(event):
+		get_viewport().set_input_as_handled()
 		return
 	if is_instance_valid(theatre) and theatre.key_input(event):
 		get_viewport().set_input_as_handled()
@@ -3383,6 +3433,7 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if is_instance_valid(deckwalker) and deckwalker.pressure.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and is_instance_valid(host.workbench_mechanics):
 		var lab: Window = host.workbench_mechanics._panel
 		if is_instance_valid(lab) and lab.visible and lab.world_input(event): return

@@ -10,6 +10,8 @@ related-documents: [deckwalker.md, industry-journal.md, ../systems/actor-usables
 
 # Industry and Improvisation
 
+For the infiltration mission and its own private launchers, see [Pressure District](pressure.md).
+
 ## Launch
 
 Unzip the entire private evaluator to a writable directory. On Windows x64 with Vulkan, open **01 Industry.cmd**. Wait for **Breakable · live** and press **P**. **02 Equipment Lab.cmd** starts on the maintenance deck with a salvage kit. **03 Workbench.cmd** opens the ordinary editor. **04 Original Annex.cmd** preserves the earlier [Deckwalker](deckwalker.md) playground. Keep the new folder's **Profile** directory for local saves, presets and logs.

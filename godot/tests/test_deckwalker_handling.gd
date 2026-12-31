@@ -109,11 +109,11 @@ func test_contact() -> void:
 	expect(adversarial.delta_velocity.length() <= Motor.MAX_DELTA_SPEED + 0.0001,"total impulse bounded")
 
 
-func compare_motion(name: String) -> void:
+func compare_motion(name: String, banks := Handling.stock()) -> void:
 	if not setup():
 		await close_fixture()
 		return
-	rig._player_controller.configure(name,Handling.stock().get(name,{}))
+	rig._player_controller.configure(name,banks.get(name,{}))
 	rig.enable_traversal()
 	settle()
 	var start: Vector2 = rig.centre()

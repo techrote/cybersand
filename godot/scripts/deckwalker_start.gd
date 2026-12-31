@@ -14,7 +14,7 @@ static func fresh(id: int) -> Dictionary:
 
 
 static func problem(value: Variant, actors: Array, extent := Vector2i(8192,8192)) -> String:
-	if not value is Dictionary or value.size()!=(11 if value.has("industry") else 10) or not value.has_all(fresh(0).keys()) \
+	if not value is Dictionary or value.size()!=10+int(value.has("industry"))+int(value.has("pressure")) or not value.has_all(fresh(0).keys()) \
 			or not Handling._integer(value.version,1,1) or not Handling._integer(value.actor,1,2147483646) \
 			or not value.hud is bool or not value.fade is bool:
 		return "Invalid Deckwalker start."
@@ -41,5 +41,6 @@ static func canonical(value: Dictionary) -> void:
 	for key: String in ["arcade","physical","bindings"]:
 		for field: String in value.handling[key]:
 			value.handling[key][field] = int(value.handling[key][field])
+	if value.has("pressure"): preload("res://scripts/pressure_campaign.gd").canonical(value.pressure)
 	if value.has("industry"): Industry.canonical(value.industry)
 	value.kit.power = float(value.kit.power)

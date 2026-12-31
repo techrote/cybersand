@@ -123,6 +123,8 @@ func sample(owner: RefCounted) -> Dictionary:
 		if session.deckwalker:
 			var uses: Array = packet.equipment_requests
 			packet.equipment_requests = []
+			if session.pressure_active and not packet.emitters.is_empty():
+				preload("res://scripts/pressure_fleet_emitter.gd").capture(session,packet)
 			_reject_unhandled(owner, packet)
 			packet.equipment_requests = uses
 		else:

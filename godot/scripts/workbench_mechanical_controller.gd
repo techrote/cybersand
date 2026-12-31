@@ -534,6 +534,8 @@ func _run_turn(single: bool) -> void:
 	material._owner._cost("pump_usec", Time.get_ticks_usec() - pumping)
 	if _actors != null:
 		_actors.set_suspended(false)
+		if _actors.pressure_active:
+			host.shared_workbench.deckwalker.pressure.fleet.step()
 		host.publish_actor_keyboard_input()
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)
@@ -582,6 +584,8 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 			else:
 				_actors.reject_equipment_requests([request],"cancelled")
 		sample.equipment_requests = admitted
+		if sample.has("pressure_emitters"):
+			preload("res://scripts/pressure_fleet_emitter.gd").approve(_actors,sample,bench.pilot_id(),not single and not host.paused)
 	var publishing: int = Time.get_ticks_usec()
 	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
 		sample,material._owner.shared_result if _actors!=null else {},
@@ -613,7 +617,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 			_actors.ingest_pixelflyers_payload(host.simulation_worker._pixelflyers_payloads.receipt())
 		if interval.has("unsupported_requests"):
 			bench.refuse("Structures cannot receive equipment or emitter requests. Restore the start to use them.")
-		bench.record_pixelboat_experiment_step(host.latest_snapshot)
+		bench.record_pixelboat_experiment_step(host.latest_snapshot,published.get("liquid",{}))
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true

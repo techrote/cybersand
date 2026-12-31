@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-30
+last-reviewed: 2026-12-31
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -253,6 +253,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [Deckwalker](operations/deckwalker.md) covers configurable movement, one-way decks, physical loadouts, Course and retry in an editable Annex.
 
 [Industry and Improvisation](operations/industry.md) covers the Equipment Lab, finite supply, hauling and connected installations. The [engineering journal](operations/industry-journal.md) records experiments and qualification.
+
+[Pressure District](operations/pressure.md) covers the third Deckwalker start, its three jobs and the [flight controls](operations/pressure.md#flight) for orders and independent viewing. See [Authoring](operations/pressure.md#authoring) for mission rules and the [engineering journal](operations/pressure-journal.md) for tests and limitations.
 
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 
