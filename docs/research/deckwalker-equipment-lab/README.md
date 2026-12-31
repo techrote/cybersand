@@ -20,5 +20,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-010](EL-010.md) | Native Lamp afterglow drives continuous drain versus one-shot Workbench latch | 18,382 native assertions, 100-turn afterglow, exact early/late refill control, short cut and manual one-shot closure: no GPU/UI claim. |
 
+| [EL-011](EL-011.md) | Finite native pipe and partial-mouth live unblock | 1,213 actual native assertions; exact partial-stock refusal, full pipe preserves inlet, unblock and native top-up resume. CPU/headless, not UI or full-host. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

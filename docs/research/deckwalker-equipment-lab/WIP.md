@@ -72,3 +72,11 @@
 - Actual Lamp activates level at t7, one-shot t36 after five sampled highs. Source removal t61 leaves 100 high sampled turns, threshold crossed t161; actual prior command drains through t161. The originally hypothesized post-release refill t160 unexpectedly loses 510 units. Matched t170 retains all until next signal t205. Latched device drains 4080 before manual close t190, remains closed despite next activation and preserves 2040; cut t13 yields 1530 direct, zero latched, gap/dry zero.
 - 7x260 native turns, 18,382/18,382 assertions, zero final errors and exact whole plus regional ledger for all three authored refills; source/marker material is not part of Water custody. Native state and command, not UI or a universal lamp timing claim. Next distinct question: compare actual nozzle finite internal stock and repeatable sensor with a physically blocked outlet, or virtual drain/pipe service point ownership; do not duplicate the prior lamp/valve/capacity matrices.
 
+
+
+## 2026-12-31 12:45 UTC - EL-011 finite pipe and partial mouth
+
+- Exact #1096 parent ee48a0ec04f129eca375b81c94c86da080b9ae42 and #1094 head cca90f79 verified; #1094 Ready/unmerged. Linux Cloud CPU headless Godot4.7, native LFS artifact SHA132a5d15 and four exact source dependencies verified; no DevRig use, production or Codex source changes.
+- Native finite pump drains 127 then 128 into a 255-unit pipe, blocked muzzle retains subsequent source255 without loss. Actual cut t12 frees pipe after that turn's drain refusal; t13 resumes and receiver holds510. Never-open control retains pipe255/source255. Short127 and empty refuse.
+- Partial mouth127 with pipe128 refuses even though exactly enough to top up, because full-unit threshold comes first. Add127 at t5: exact128 topup and127 remains; add128 t8 fills pipe, blocked full mouth retains it, actual roof cut t12 admits another255. Negative topup_hold remains pipe128/mouth127. Every turn exact native whole and regional custody plus transferred delta; seven x20 native turns, 1,213/1,213 clean assertions. Early parse/cache issues corrected in isolated diagnostic only.
+- Next distinct useful proof: mixed material custody in pump versus drain, or a nearby pilot service interface with blocked/stale reach and retained internal stock; no repeat lamp/valve or prior pipe proof. No UI/GPU/Windows or full-host claim.
