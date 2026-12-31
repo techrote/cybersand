@@ -46,8 +46,11 @@ static func _hauler_side_drop(view: Dictionary,goal: Vector2) -> Dictionary:
 static func pure_ground_approach_due(view: Dictionary,goal: Vector2) -> bool:
 	var landing: Dictionary=view.get("landing",{})
 	if landing.is_empty() or landing.has("alternate"): return false
-	if view.get("previous_reason","")=="pure walks on observed deck" and int(view.get("reason_age",0))>=48 and Vector2(view.velocity).length()<2.0:return false
 	var delta:=goal-Vector2(view.position)
+	# Contact slip or reverse travel is not progress toward this goal.
+	# Keep a fresh trial generous, but let the ordinary anchor planner
+	# recover once an aged walk lacks signed horizontal motion.
+	if view.get("previous_reason","")=="pure walks on observed deck" and int(view.get("reason_age",0))>=48 and Vector2(view.velocity).x*signf(delta.x)<2.0:return false
 	return bool(view.get("grounded",false)) and not bool(view.get("rope_attached",false)) and absf(delta.x)>32.0 and absf(delta.y)<=14.0
 
 
