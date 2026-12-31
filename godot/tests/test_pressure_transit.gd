@@ -69,6 +69,13 @@ func exercise() -> void:
 	print("GATE ",game.jobs," ",game.relays," ",game.wet," ",liquid.get("valves",[])," ",bench.message)
 	if not check(game.restored and game.count()==3 and not game.won,"three jobs open lock but do not finish"): return
 	check(liquid.valves[0].opened_cells>0 and liquid.valves[1].opened_cells>0,"worker opened bulkhead and header")
+	var session: Node = host.physical_actor_session
+	var pending := liquid.duplicate(true)
+	pending.valves[0].waiting = 1
+	check(not game._valve("gate",session,pending),"pending joined frame overrides open presentation")
+	pending.valves[0].waiting = 0
+	pending.serial -= 1
+	check(not game._valve("gate",session,pending),"stale configuration cannot confirm opening")
 	if not await turns(60): return
 	check(bench.foreground.state("header-gallery").phase=="physical" and bench.foreground.state("cargo-gallery").phase=="attached","only local gallery releases")
 	await capture("pressure-release")
@@ -86,6 +93,8 @@ func exercise() -> void:
 	controller.turn_finished.disconnect(_turn)
 	RenderingServer.frame_post_draw.disconnect(_frame)
 	records.append({"turn_us":_summary(cpu),"turn_interval_us":_summary(times),"frame_interval_us":_summary(frames)})
+	# Let the presentation consume the successful turn and the camera settle.
+	for frame: int in 10: await process_frame
 	await capture("pressure-result")
 	var old: int = host.get_instance_id()
 	if not check(strip.retry(),"Again"): return

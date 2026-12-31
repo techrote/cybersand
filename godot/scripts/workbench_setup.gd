@@ -980,6 +980,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			if int(a.id) != int(value.start_pilot): continue
 			var control := ActorCatalog.control_for(a)
 			if not control.enabled or control.source != "human": return "Starting pilot must have human control."
+	# Pressure rules resolve valve indices against this optional block.
+	if value.has(EQUIPMENT_KEY):
+		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
+		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
 	if value.has("deckwalker"):
 		var why := Deckwalker.problem(value.deckwalker,value.actors,size)
 		if not why.is_empty(): return why
@@ -1012,9 +1016,6 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		if not boating_error.is_empty(): return boating_error
 	if value.has(LOOKS_KEY) and not _integer(value[LOOKS_KEY],1,CyberMaterialFinish.VERSION):
 		return "This start uses a newer material look catalogue."
-	if value.has(EQUIPMENT_KEY):
-		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
-		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
 	return ""
 
 static func physical_definitions(setup: Dictionary) -> Array:

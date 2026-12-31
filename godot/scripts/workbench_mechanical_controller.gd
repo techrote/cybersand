@@ -617,7 +617,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 			_actors.ingest_pixelflyers_payload(host.simulation_worker._pixelflyers_payloads.receipt())
 		if interval.has("unsupported_requests"):
 			bench.refuse("Structures cannot receive equipment or emitter requests. Restore the start to use them.")
-		bench.record_pixelboat_experiment_step(host.latest_snapshot)
+		bench.record_pixelboat_experiment_step(host.latest_snapshot,published.get("liquid",{}))
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true

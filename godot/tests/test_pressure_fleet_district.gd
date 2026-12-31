@@ -2,17 +2,46 @@ extends "res://tests/test_deckwalker_play.gd"
 
 # -- --map=pressure --pilot-by-instance --desk --lighting. Real owner turns,
 # ordinary camera and contacts, no scripted positioning or forced outcomes.
+func run() -> void:
+	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+	var row := Maps.read("pressure")
+	row.start_breakable = true
+	var start := Maps.make(row,bridge.default_liquid_policy())
+	# Exercise Course serialization, both eligible pad controller types
+	# and retained encounters whose decisions have been switched off.
+	var setup: Dictionary = start.setup
+	setup.deckwalker.pressure.threats.enabled = false
+	setup[Setup.ROUTE_EVENTS] = [{"label":"Relay","actor":1,"region":[1620,742,24,24],"action":"mark","target":0}]
+	setup.actors[2].control = Setup.ActorCatalog.control_for(setup.actors[2])
+	setup.actors[2].control.source = "passive"
+	if not check(Setup.validate(setup)=="","Course and passive pad / "+Setup.validate(setup)):
+		finish()
+		return
+	check(Setup.validate(setup.merged({"start_pilot":4},true)).contains("parked"),"enrolled pad cannot bypass departure")
+	set_meta(Main.PLAYABLE_RECOVERY_META,{"workbench":setup,
+		"workbench_water_options":{"workbench_worker_threads":1},
+		"workbench_sources":{"material_baseline":start.baseline,
+			"carried":{"layers":start.document,"map":row}}})
+	await super.run()
+
+
 func exercise() -> void:
 	var session: Node = host.physical_actor_session
 	var roster: Control = bench.deckwalker.pressure.fleet
 	var epoch: int = session.epoch
 	var run_id: String = session.run_id
 	var hulls := {}
-	check(roster.snapshot().units.keys()==[3,4,5,6],"four real pads")
+	check(roster.snapshot().units.keys()==[3,4,5,6,10],"five real pads")
 	check(root.get_visible_rect().encloses(roster.get_global_rect()),"flight strip is visible")
+	var authored: Dictionary = bench.authored_start().duplicate(true)
+	if not check(authored.has(Setup.ROUTE_EVENTS) and not authored.deckwalker.pressure.threats.enabled,"Course and suspended encounters installed"): return
+	var human := Setup.ActorCatalog.control_for(bench.actor(authored,7))
+	human.source = "human"
+	check(not bench.pilot_instance(7) and not bench.set_actor_control(7,human),"disabled encounter role retains its controller")
+	check(not bench.choose_start_pilot(4) and bench.authored_start()==authored,"refusals preserve the starting roster")
 	if not check(bench.pilot_id()==1 and bench.toggle_pause(),"runner starts"): return
 	if not await turns(18): return
-	for id: int in [3,4,5,6]:
+	for id: int in [3,4,5,6,10]:
 		hulls[id] = session._rigs[session.slot_for_instance(id)].bodies()[0].get_rid()
 		var view: Dictionary = bench.actor_observation(id)
 		records.append({"id":id,"pos":view.position,"ceiling":view.ceiling_distance,"floor":view.ground_distance})
@@ -41,9 +70,39 @@ func exercise() -> void:
 	check(bench.pilot_id()==1 and roster.snapshot().auto==2 and roster.snapshot().units[5].mode=="coast","return to runner")
 	if not await turns(28): return
 	check(bench.actor_observation(3).position.x<1084,"follow banks toward runner")
+	for id: int in [4,3]:
+		check(bench.live_control(bench.actor(bench.applied,id)).source=="policy","active autopilot #%d" % id)
+		if not check(roster.command(id,"pilot") and bench.pilot_id()==id,"take over #%d" % id): return
+		if not await turns(3): return
+		var direct: Dictionary = bench.authored_start()
+		check(Setup.validate(direct)=="" and direct.actors==authored.actors and direct.start_pilot==1,"preserve Course while piloting #%d" % id)
+		if not check(roster.command(id,"runner") and bench.pilot_id()==1,"hand back #%d" % id): return
+		if not await turns(3): return
+		var returned: Dictionary = bench.authored_start()
+		check(Setup.validate(returned)=="" and returned.actors==authored.actors and returned.start_pilot==1,"preserve Course after returning #%d" % id)
 	check(session.run_id==run_id and session.epoch==epoch and session==host.physical_actor_session,"one physical session")
 	for id: int in hulls:
 		check(hulls[id]==session._rigs[session.slot_for_instance(id)].bodies()[0].get_rid(),"same body #%d" % id)
+	# The service-deck Helix owns its cargo independently of both the
+	# runner's finite rack and the pad's spare hull. Lift before dispensing.
+	for i: int in 15:
+		if roster.snapshot().airborne<3: break
+		if not await turns(12): return
+	if not check(roster.snapshot().units[5].mode=="parked","Kestrel landed before replacement flight"): return
+	if not check(roster.command(10,"pilot"),"launch Helix / "+bench.message): return
+	if not await turns(4): return
+	key(KEY_W,true)
+	if not await turns(21): return
+	key(KEY_W,false)
+	var before: int = bench.actor_observation(10).pixelflyers.payload.stock
+	key(KEY_V,true)
+	if not await turns(13): return
+	key(KEY_V,false)
+	if not await turns(6): return
+	var after: int = bench.actor_observation(10).pixelflyers.payload.stock
+	print("CARGO ",before," ",after," ",roster.hint(10)," ",bench.actor_observation(10).position)
+	check(before==96 and after<before and roster.hint(10).contains("Cargo "+str(after)),"visible Sand transfer")
+	check(roster.snapshot().units[10].stock==2,"cargo expenditure leaves hulls intact")
 	times.sort()
 	if not times.is_empty():
 		records.append({"samples":times.size(),"median_us":times[times.size()/2],"p95_us":times[int(times.size()*0.95)]})

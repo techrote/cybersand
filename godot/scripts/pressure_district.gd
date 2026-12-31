@@ -46,6 +46,7 @@ const FLOORS := [
 # a drop-through lip across the rest of the gap. Half-landings provide
 # additional ways to cross, throw a line, or wait for a patrol.
 const LIFTS := [
+	[584,246,619,338,595],[1298,246,1346,338,1312],
 	[431,338,462,384,438],[393,384,414,442,398,10],[610,338,654,442,642],[742,338,794,442,781],
 	[938,338,971,442,959],[1058,338,1130,442,1099],[1238,338,1286,442,1276],
 	[1428,338,1462,442,1446],[1608,338,1641,442,1631],
@@ -125,7 +126,7 @@ static func _berths(s: Array) -> void:
 		# below leads into the other side of the same occupied berth.
 		[393,265,31,32,TEAL],[424,291,11,6,BEAM],[451,310,11,5,TEAL],
 		[468,329,9,9,GLASS],[502,318,5,20,GLASS],[541,252,13,32,BEAM],
-		[562,250,14,18,SKIN],[588,328,18,10,TEAL],[595,320,8,8,27],
+		[562,250,14,18,SKIN],[571,328,18,10,TEAL],[578,320,8,8,27],
 		[657,252,22,56,SKIN],[650,303,33,5,BEAM],[712,252,30,33,SKIN],
 		[739,315,21,4,TEAL],[810,252,17,52,SKIN],[815,304,12,8,BEAM],
 		# A breach in either casing opens the spare Synaptech vein.

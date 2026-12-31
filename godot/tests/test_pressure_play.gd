@@ -5,7 +5,7 @@ extends "res://tests/test_industry_service_district.gd"
 func exercise() -> void:
 	var start: Dictionary = bench.authored_start().duplicate(true)
 	var game: Control = bench.deckwalker.pressure
-	if not check(start.deckwalker.has("pressure") and start.actors.size()==9,"complete Pressure start"): return
+	if not check(start.deckwalker.has("pressure") and start.actors.size()==10,"complete Pressure start"): return
 	var cfg: Dictionary = start.deckwalker.pressure
 	var cells: PackedByteArray = bench._material_baseline.cells
 	var layer: Dictionary = bench.strata.document()
@@ -21,6 +21,8 @@ func exercise() -> void:
 		var broken := start.duplicate(true)
 		broken.deckwalker.pressure.merge(bad,true)
 		check(Setup.validate(broken)!="","refuse "+str(bad))
+	if not await until(func() -> bool: return not bench.busy() and controller.active(),"Structures available"): return
+	for frame: int in 8: await process_frame
 	await capture("pressure-arrival")
 	if not check(game.open(),"open rules"): return
 	for frame: int in 3: await process_frame

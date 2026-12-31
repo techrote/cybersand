@@ -18,13 +18,20 @@ static func fresh() -> Dictionary:
 		"fleet":Fleet.fresh(),"threats":Threats.fresh()}
 
 
+static func tune(handling: Dictionary) -> void:
+	# Short run-outs before lift openings, more low-speed steering in
+	# rubble. These are authored banks. Original and older starts stay put.
+	handling.arcade.merge({"brake":920,"reverse":1810,"air":540,"lead":135,"buffer":175},true)
+	handling.physical.merge({"brake":250,"reverse":780,"air":215,"lead":100,"jump":84},true)
+
+
 static func build(setup: Dictionary) -> void:
 	var factory = load("res://scripts/workbench_setup.gd")
 	setup.sandbox_capacity = factory.SandboxCapacity.defaults()
 	setup.sandbox_capacity.merge({"logical_limit":12,"body_limit":96,"proxy_limit":128},true)
 	var value := fresh()
 	value.merge({"mission":true,"hopper":1,"store":6,"gate":0,"spill":1,"left":2,"right":3,"bypass":2,
-		"cache":[470,316,30,22],"mill":[1479,539,11,11],"basin":[708,784,52,30],
+		"cache":[470,316,30,22],"mill":[1485,540,4,11],"basin":[708,784,52,30],
 		"west":[459,210,50,36],"east":[1489,210,50,36],"exit":[1636,730,72,52]},true)
 	for pad: Array in [["midge",1086,547,0],["needle",760,439,3],["kestrel",1330,438,2],["midge",872,779,0]]:
 		var why := Fleet.enlist(setup,value.fleet,pad[0],Vector2(pad[1],pad[2]),pad[3])
@@ -36,12 +43,13 @@ static func build(setup: Dictionary) -> void:
 		Threats.prepare(foe,value.threats.units[i].kind)
 		setup.actors.append(foe)
 		setup.next_id += 1
+	# A loaded thrust-axis hauler has its own native material store on the
+	# service deck. Keep the established pad and encounter IDs stable.
+	var cargo := Fleet.enlist(setup,value.fleet,"pxf_helix",Vector2(858,230),2)
+	assert(cargo.is_empty(),cargo)
 	var deck: Dictionary = setup.deckwalker
 	preload("res://scripts/pressure_combat.gd").equip(deck,setup.actors[0])
-	# Short run-outs before lift openings, more low-speed steering in
-	# rubble. These are authored banks. Original and older starts stay put.
-	deck.handling.arcade.merge({"brake":920,"reverse":1810,"air":540,"lead":135,"buffer":175},true)
-	deck.handling.physical.merge({"brake":250,"reverse":780,"air":215,"lead":100,"jump":84},true)
+	tune(deck.handling)
 	deck.health = 6
 	deck.recovery = 9
 	deck.pressure = value

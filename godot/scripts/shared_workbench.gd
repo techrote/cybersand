@@ -1277,10 +1277,13 @@ func pilot_instance(id: int) -> bool:
 	var control := ActorCatalog.control_for(a)
 	control.source = "human"
 	control.enabled = true
-	if not _commit_control(id,control): return false
+	var flight: bool = deckwalker.pressure.fleet.enlisted(id)
+	if not _commit_control(id,control,false,flight): return false
 	# Remember a takeover only after acknowledgement, including a stopped
 	# controller. Re-selecting the same pilot must not overwrite the return.
-	if prior.source != "human" or not prior.enabled: _pilot_returns[id] = prior
+	# Fleet owns its own release. Neither its live policy nor direct control
+	# should replace a parked pad's authored controller in a Course or start.
+	if not flight and (prior.source != "human" or not prior.enabled): _pilot_returns[id] = prior
 	pixel_flight.cancel_experiment()
 	_cancel()
 	_pilot_instance_id = id
@@ -1297,6 +1300,8 @@ func pilot_instance(id: int) -> bool:
 # transient takeovers use pilot_instance only and cannot rewrite this ID.
 func choose_start_pilot(id: int) -> bool:
 	if not host.paused: return pilot_instance(id)
+	if deckwalker.pressure.fleet.enlisted(id):
+		return refuse("Flight pads start parked. Choose another starting pilot and deploy after loading.")
 	if not _editable_authored_world() or not pilot_instance(id): return false
 	applied.start_pilot = id
 	_legacy_start_id = 0
@@ -1335,12 +1340,13 @@ func _controller_edited(id: int, control: Dictionary) -> void:
 		applied.erase("start_pilot")
 
 
-func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> bool:
+func _commit_control(id: int, control: Dictionary, hand_back: bool = false, live_only: bool = false) -> bool:
 	if deckwalker.pressure.fleet.enlisted(id) and (not control.get("enabled",false) or control.get("source")!="human"):
 		return refuse("Use flight orders or remove this pad in Rules first.")
-	if not deckwalker.pressure.config.is_empty() and deckwalker.pressure.config.threats.enabled:
+	# Disabling encounters suspends decisions but retains assigned roles.
+	if not deckwalker.pressure.config.is_empty():
 		for unit: Dictionary in deckwalker.pressure.config.threats.units:
-			if id==unit.id: return refuse("Release this encounter in Rules before changing its controller.")
+			if id==unit.id: return refuse("Remove this encounter role in Rules before changing its controller.")
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -1349,7 +1355,7 @@ func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> b
 	if id == pilot_id(): _cancel()
 	if not host.physical_actor_session.set_workbench_control(id,control):
 		return refuse(host.physical_actor_session.last_error)
-	if not hand_back or id != applied.get("start_pilot",0):
+	if not live_only and (not hand_back or id != applied.get("start_pilot",0)):
 		a.control = control.duplicate(true)
 	if id == pilot_id() and (control.source != "human" or not control.enabled):
 		_pilot_instance_id = 0
@@ -1658,11 +1664,14 @@ func _poll_flatten() -> void:
 	message = "Flattened %s · %d bytes (2/cell). Earlier history discarded; live World unchanged. Save start when ready." % [
 		str(_material_baseline.extent),_material_baseline.cells.size()]
 
-func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
+func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot, joined_liquid: Variant = null) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
 	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
-	if applied.has("deckwalker"): deckwalker.completed_step()
+	if applied.has("deckwalker"):
+		# Structures finishes before the presentation snapshot is adopted.
+		var liquid: Dictionary = joined_liquid if joined_liquid!=null else snapshot.lab_context.get("workbench_equipment",{})
+		deckwalker.completed_step(liquid)
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS) and deckwalker.failed.is_empty(): route.completed_step()
 	if applied.has("deckwalker"): deckwalker.publish()
 	if is_instance_valid(demolition) and demolition.running(): demolition.completed_step()
@@ -2057,6 +2066,14 @@ func installed(candidate: Dictionary) -> void:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
 					break
+		# A retained selection or legacy preferred Human can be a newly
+		# enrolled pad. All pads require departure clearance after install.
+		for pad: Dictionary in applied.get("deckwalker",{}).get("pressure",{}).get("fleet",{}).get("units",[]):
+			_pilot_returns.erase(int(pad.id))
+			if _pilot_instance_id == pad.id:
+				var runner := actor(applied,int(applied.deckwalker.actor))
+				var control := ActorCatalog.control_for(runner)
+				_pilot_instance_id = int(runner.id) if control.source == "human" and control.enabled else 0
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
 	if initial_cast: _legacy_start_id = 0 if applied.has("start_pilot") else pilot_id()
 	if host.workbench_toggle_hold: _cancel()

@@ -153,7 +153,7 @@ func _tell(text: String) -> void:
 
 # Only accepted, consecutive roots can generate an impact. Re-acquiring
 # control, editing a pose or skipping a step clears the previous velocity.
-func completed_step() -> void:
+func completed_step(liquid := {}) -> void:
 	if not _current() or wb.host.paused or not failed.is_empty(): return
 	var session: Node = wb.host.physical_actor_session
 	if session.tick <= _step: return
@@ -171,8 +171,9 @@ func completed_step() -> void:
 	_step = now
 	_last_id = id
 	_peer = _near(id,pos) if pos is Vector2 else 0
+	var unsafe_descent := false
 	var damage := industry_view.step(session,consecutive,id==_config.actor)
-	if session.pressure_active: damage = pressure.step(session,id,runner)
+	if session.pressure_active: damage = pressure.step(session,id,runner,liquid)
 	if _config.health > 0 and (id == _config.actor or session.pressure_active):
 		if damage>0 and (_config.industry.hits or (session.pressure_active and pressure.cause!="Payload hit")) and now>=_hurt:
 			health = maxi(0,health-damage)
@@ -188,6 +189,9 @@ func completed_step() -> void:
 		var floor_speed: float = support.get("velocity",Vector2.ZERO).y
 		var impact: float = maxf(maxf(_descent[0],_descent[1]),maxf(_descent[2],_descent[3])) - floor_speed
 		var landed: bool = support.get("normal",Vector2.ZERO).y < -0.35 and velocity - floor_speed < 25.0
+		# The runner can cross the exit one interval before the articulated
+		# feet take the impact. Wait for contact or a controlled recovery.
+		unsafe_descent = not landed and impact>_config.impact
 		if landed: _descent.fill(velocity)
 		else: _descent[now%4] = velocity
 		if consecutive and landed and impact > _config.impact and now >= _hurt:
@@ -200,9 +204,10 @@ func completed_step() -> void:
 			health += 1
 			_damage_tick = now
 			_tell("Recovered +1")
-	if _config.seconds > 0 and now-_origin >= _config.seconds*60 and \
+	if not pressure.won and _config.seconds > 0 and now-_origin >= _config.seconds*60 and \
 			(wb.route._rows.is_empty() or wb.route.progress < wb.route._rows.size()):
 		failed = "Time up"
+	if session.pressure_active and failed.is_empty() and not unsafe_descent: pressure.resolve(now)
 	if not failed.is_empty():
 		_stop.call_deferred(_session,_epoch)
 		_refresh_at = 0

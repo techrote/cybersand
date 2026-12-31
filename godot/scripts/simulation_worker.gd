@@ -2326,6 +2326,7 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: D
 	_mechanical_status_publication_pending = false
 	return {"accepted":true,"reason":"published","native_tick":tick,"native_advanced":advanced,
 		"snapshot_serial":_snapshot_serial,"step_serial":_workbench_step_serial,"lease_id":lease_id,
+		"liquid":_published_snapshot.lab_context.get("workbench_equipment",{}) if advanced and _leased_equipment else {},
 		"equipment":_published_snapshot.physical_usables if advanced and _leased_equipment else {}}
 
 

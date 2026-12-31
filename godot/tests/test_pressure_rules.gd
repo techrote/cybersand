@@ -1,5 +1,27 @@
 extends "res://tests/test_deckwalker_play.gd"
 
+# Exercise the same untyped nested values as an imported start.
+func _check_links(setup: Dictionary) -> void:
+	var parsed: Dictionary = JSON.parse_string(JSON.stringify(setup,"",true,true))
+	check(Setup.validate(parsed)=="","valid Pressure document before canonicalization")
+	for bad: Variant in [null,[],parsed.equipment.merged({"valves":null},true),parsed.equipment.merged({"valves":[null]},true)]:
+		var candidate := parsed.duplicate()
+		candidate.equipment = bad
+		check(Setup.validate(candidate).begins_with("Liquid equipment:"),"malformed valve plan rejected before link lookup")
+	parsed.erase("equipment")
+	check(Setup.validate(parsed)!="","linked valve needs equipment")
+	var config: Dictionary = parsed.deckwalker.pressure
+	for key: String in ["gate","spill","left","right"]: config[key] = -1
+	check(Setup.validate(parsed)=="","unlinked Pressure rules allow an omitted liquid plan")
+	for key: String in ["fleet","threats"]:
+		var roster: Dictionary = config[key]
+		config[key] = null
+		check(Setup.validate(parsed)!="","null "+key+" block refused")
+		config[key] = roster.merged({"units":[null]},true)
+		check(Setup.validate(parsed)!="","null "+key+" member refused")
+		config[key] = roster
+
+
 # A full basin at the runner spawn and a remote pilot exercise unattended
 # damage, failure, restart and the optional mission boundary in one start.
 func run() -> void:
@@ -13,6 +35,7 @@ func run() -> void:
 	if not check(Setup.validate(start.setup)=="","admitted basin spawn"):
 		finish()
 		return
+	_check_links(start.setup)
 	set_meta(Main.PLAYABLE_RECOVERY_META,{"workbench":start.setup,
 		"workbench_water_options":{"workbench_worker_threads":1},
 		"workbench_sources":{"material_baseline":start.baseline,

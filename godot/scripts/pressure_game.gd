@@ -19,6 +19,8 @@ var outcome := ""
 var cause := ""
 var wet := -1
 var high := 0
+var _wettest := PackedInt32Array()
+var _exit_tick := -1
 var _production := Orders.new()
 var _supply := Orders.new()
 var _seen := ""
@@ -126,6 +128,8 @@ func install(deck: Dictionary) -> void:
 	cause = ""
 	wet = -1
 	high = 0
+	_wettest.clear()
+	_exit_tick = -1
 	_seen = ""
 	_read = -1
 	cancel()
@@ -227,11 +231,17 @@ func _sample(session: Node) -> int:
 	_read = session.industry_tick
 	var sample: Dictionary = session.pressure_sample
 	var cells: PackedInt32Array = sample.get("cells",PackedInt32Array())
-	if config.mission and cells.size()==16:
+	if config.mission and not won and cells.size()==16:
 		wet = cells.count(3)
-		high = maxi(high,wet)
-		# A dry start, a paused sensor or a covered probe is not drainage.
-		if high-wet>=config.dry and cells.count(0)>=config.dry: _award(2,"water receded")
+		if wet>high:
+			high = wet
+			_wettest = cells.duplicate()
+		# Demand actual Water -> Air transitions at the same probe sites.
+		if high-wet>=config.dry and jobs[2]=="":
+			var drained := 0
+			for i: int in cells.size():
+				if _wettest[i]==3 and cells[i]==0: drained += 1
+			if drained>=config.dry: _award(2,"water receded")
 	if not config.hazards: return 0
 	var contacts: PackedInt32Array = sample.get("around",PackedInt32Array())
 	for mat: int in [8,36,12,32]:
@@ -268,11 +278,10 @@ func _work(session: Node) -> void:
 		if result.accepted and result.target.id==config.store: _award(1,"reserve supplied")
 
 
-func _valve(key: String, session: Node) -> bool:
+func _valve(key: String, session: Node, receipt: Dictionary) -> bool:
 	var index: int = config[key]
 	if index<0: return true
-	var receipt: Dictionary = wb.host.tower_context.get("workbench_equipment",{})
-	if receipt.get("serial",-1)!=wb.equipment.serial or receipt.get("valves",[]).size()<=index: return false
+	if not receipt.get("configured",false) or receipt.get("serial",-1)!=wb.equipment.serial or receipt.get("valves",[]).size()<=index: return false
 	var valve: Dictionary = receipt.valves[index]
 	if valve.state=="open" and valve.waiting==0: return true
 	if not valve.open and not wb.busy() and session.tick>=_orders.get(key,0):
@@ -281,7 +290,7 @@ func _valve(key: String, session: Node) -> bool:
 	return false
 
 
-func _relays(session: Node, runner: Vector2) -> void:
+func _relays(session: Node, runner: Vector2, liquid: Dictionary) -> void:
 	for i: int in 2:
 		var zone := Rules.area(config.west if i==0 else config.east)
 		if not relays[i]:
@@ -294,28 +303,33 @@ func _relays(session: Node, runner: Vector2) -> void:
 			if not touched: continue
 			relays[i] = true
 			_signal("West relay" if i==0 else "East relay",1.24)
-		_valve("left" if i==0 else "right",session)
+		_valve("left" if i==0 else "right",session,liquid)
 	if relays[0] and relays[1] and config.bypass>0: _award(config.bypass-1,"relay bypass")
 
 
-func step(session: Node, pilot: int, runner: Vector2) -> int:
+func step(session: Node, pilot: int, runner: Vector2, liquid: Dictionary) -> int:
 	cause = "Payload hit"
 	var damage := threats.step(session,pilot,count())
 	if session.industry_actor<0: return damage
 	var hazard := _sample(session)
 	if config.mission and not won:
 		_work(session)
-		_relays(session,runner)
+		_relays(session,runner,liquid)
 		if count()>=config.required:
-			var unlocked := _valve("gate",session)
-			var vented := _valve("spill",session)
+			var unlocked := _valve("gate",session,liquid)
+			var vented := _valve("spill",session,liquid)
 			if unlocked and vented and not restored:
 				restored = true
 				_signal("Transit open  ·  reach the east hub",1.7)
-			if restored and unlocked and vented and Rules.area(config.exit).has_point(runner) \
-					and (strip._config.health==0 or strip.health>maxi(damage,hazard) or session.tick<strip._hurt):
-				won = true
-				outcome = "%d jobs   ·   %d relays   ·   %s" % [count(),relays.count(true),threats.summary()]
-				chart.expanded = true
-				_signal("Transit secured",1.9)
+			if unlocked and vented and Rules.area(config.exit).has_point(runner):
+				_exit_tick = session.tick
 	return maxi(damage,hazard)
+
+
+# Resolve after Deckwalker has applied impact, contact damage and the clock.
+func resolve(tick: int) -> void:
+	if won or tick!=_exit_tick: return
+	won = true
+	outcome = "%d jobs   ·   %d relays   ·   %s" % [count(),relays.count(true),threats.summary()]
+	chart.expanded = true
+	_signal("Transit secured",1.9)

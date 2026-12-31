@@ -42,6 +42,8 @@ static func problem(value: Variant, setup: Dictionary = {}) -> String:
 			return "Each flyer needs a unique instance and 1–99 hulls. Zero enables replenishable Midge."
 		seen[int(row.id)] = true
 		if setup.is_empty(): continue
+		if setup.get("start_pilot",0)==row.id:
+			return "Flight pads start parked. Choose another starting pilot and deploy after loading."
 		var found := false
 		for actor: Dictionary in setup.actors:
 			if actor.id!=row.id: continue
@@ -180,7 +182,11 @@ func hint(id: int) -> String:
 	if not enlisted(id): return ""
 	var u: Dictionary = _units[id]
 	if u.profile.pxf:
-		return ("V/C dispense or collect" if u.cargo else "W/S thrust")+"  ·  Q/E trim  ·  Ctrl pump  ·  ` runner"
+		if u.cargo:
+			var tray: Dictionary = _wb.actor_observation(id).get("pixelflyers",{}).get("payload",{})
+			var stock := str(tray.get("stock","?"))
+			return "Cargo "+stock+"  ·  V/C dispense or collect  ·  W/S thrust  ·  ` runner"
+		return "W/S thrust  ·  Q/E trim  ·  Ctrl pump  ·  ` runner"
 	var session: Node = _wb.host.physical_actor_session
 	var pad: Dictionary = session.pressure_fleet_ports.get(id,{})
 	if pad.is_empty(): return ""
