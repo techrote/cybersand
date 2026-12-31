@@ -1,0 +1,20 @@
+param([Parameter(Mandatory)][string] $Engine)
+$ErrorActionPreference = 'Stop'
+$logs = New-Item -ItemType Directory -Force 'build/deckwalker'
+$env:APPDATA = (New-Item -ItemType Directory -Force "$logs/Data").FullName
+$env:LOCALAPPDATA = (New-Item -ItemType Directory -Force "$logs/Local").FullName
+foreach ($test in 'handling','traversal','kit','rules','input','authoring','coexistence','workbench_traversal','deck_release','equipment_play','rope','play') {
+    $options = @('--pilot-by-instance','--desk','--lighting','--independent-simulation','--yard-workers=6')
+    if ($test -in 'equipment_play','rope','play') { $options = @('--map=deckwalker','--pilot-by-instance','--desk','--lighting') }
+    if ($test -in 'play','coexistence') { $options += '--guest' }
+    Write-Output "Testing $test"
+    $log = "$logs/$test.log"
+    & $Engine --headless --path godot --script "res://tests/test_deckwalker_$test.gd" -- @options *> $log
+    $code = $LASTEXITCODE
+    Get-Content $log -Tail 4 | ForEach-Object { $_.Substring(0,[Math]::Min(700,$_.Length)) }
+    if ($code -or (Select-String -Path $log -Pattern 'SCRIPT ERROR|^ERROR:|"ok":false') -or
+        !(Select-String -Path $log -Pattern '"failures":\[\]|\b0 failures$|\bfailures=0$')) {
+        Get-Content $log -Tail 40
+        throw "Failed $test ($code)"
+    }
+}

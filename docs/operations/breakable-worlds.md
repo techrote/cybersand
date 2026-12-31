@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Breakable, the Structures and Mechanics Lab, foreground assemblies, Glasshouse, demolition worlds and detached surfaces in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts, structures-lab-authoring, glasshouse-matched-drop]
-last-reviewed: 2026-12-29
+last-reviewed: 2026-12-30
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -100,10 +100,10 @@ applied construction, including the original layers. Live cuts, poses and
 
 ## How do I attach a foreground panel and release it into Play?
 
-Drag **Author → Foreground**, then choose **Front material**. A panel
-adds no intact Play collision. Use **Link / unlink** to assign a real
+Drag **Author → Foreground**, then choose **Front material**. By default
+actors pass through it. Use **Link / unlink** to assign a real
 join to the panel. Overlap alone carries nothing. Independently check
-**Release a physical body** for solid material, up to 4,096 cells with
+**Physical fallout** for solid material, up to 4,096 cells with
 one cell of clearance from the canvas edges. Apply, then choose the
 panel in **Inspect → Release** or cut its last bond.
 
@@ -120,10 +120,41 @@ for a refusal or wait. Cosmetic sheets and rear scenery cannot strike a
 floor. See `workbench_foreground.gd::_try_entry`.
 
 In the lower gallery hold **D** to walk behind `door`. Vulkan outlines
-the covered pilot through clear Play cells. **Fade near occluded pilot**
+the covered pilot through clear Play cells. **Fade near pilot**
 is a local view option. The striped east bulkhead blocks the pilot.
 Cutting the column opens a sightline. Opening a Play wall requires
 removing the actual wall material.
+
+### How do I add a one-way deck or a ladder?
+
+In **Author**, drag **Deck** across empty Play or **Ladder** along a shaft.
+Select a foreground piece to change **Contact**, then **Apply** and
+**Save start**. Play walls stay solid even behind a ladder. A strip four
+to seven cells wide shows the rungs clearly. End it just under a thin
+deck. Foreground rectangles can touch without overlapping.
+
+| Contact while attached | Behavior |
+| --- | --- |
+| Pass through | Default on older panels, railings and columns. |
+| One-way deck | Afterimage and the five Cableworks rigs can land on the top edge from above. A swing or jump can pass up through it. |
+| Deck · Down + Jump to drop | Same support. Afterimage can leave this lip with Down + Jump. A lower deck still catches the fall. |
+| Ladder | Afterimage grips with Up or Down. Release to hold, move sideways to leave or jump away. Up and toward a low lip attempts a mantle. |
+
+Cableworks keeps its own rope, grip and brake controls. A deck cannot
+serve as a rope anchor until its material enters Play. Load bonds and
+physical fallout are independent of **Contact**. With Breakable active,
+cutting the last bond retires that piece's contact immediately. A
+released physical piece becomes solid on every side upon admission.
+Afterimage senses velocity at the contact point, including rotation.
+The normal must still face upward to support a jump.
+
+Only the optional foreground field `traversal` is new in Structures v1.
+Omission preserves passthrough. Values `deck`, `drop` and `ladder` use the
+existing stable foreground ID, box and 128-piece ceiling. A local column
+index and one Rapier lip per attached walking deck belong to the actor
+session. Reapplying unchanged contact keeps the same lip. Removing the
+last role restores the old controls in a sandbox. Reload restores the
+authored arrangement.
 
 ## How do I repeat the Glasshouse matched drop?
 
@@ -778,8 +809,35 @@ opened from the menu has it, the Hydrofarm runs at 51% (was 33%), 43% in its wor
 - Living trees do not topple as pieces.
 - Overhang does not hand its World over while its pump runs.
 
+## What held the Annex after a handoff?
+
+The loaded hook arm accumulated a small radial error during sustained aim.
+Every 32 Deckwalker turns, before stepping, the Workbench bridge checks
+awake actor parts. It rebuilds the rotation from the same angle and origin
+only for exactly perpendicular, equal-length axes with positive orientation
+and squared-length error above 0.00003 inside the existing 0.0001 bound.
+Sampling stays read-only. Invalid poses still fail closed.
+
+On 2026-12-30 a Windows headless diagnostic used the local integration
+that became `471ba317fa`, Godot 4.7 `5b4e0cb0f`, Rapier 0.35.2 and native
+DLL SHA-256 `4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`.
+At 1440 × 900 with `--fixed-fps 60 --quit-after 32000` and
+`--workbench --desk --map=deckwalker --pilot-by-instance --lighting --independent-simulation`,
+the probe pinned the cursor at (893,235), tapped A + Jump, rolled right
+and transferred to the second actor at turn 90. Before the correction,
+turn 4,492 held at 0.000100136. The same probe reached 12,801 turns with
+peak observed error 0.000031233 sampled every 50 turns. This was a local
+diagnostic. The repeatable arm control below checks 6,500 solver steps.
+
 ## Which tests hold this?
 
+- `godot/tests/test_deckwalker_traversal.gd` checks the five Cableworks
+  rigs, three handling profiles, moving contact, climbing, stacked decks
+  and long-running rotation with refusal cases.
+- `godot/tests/test_deckwalker_deck_release.gd` checks reinstallation,
+  two anchors, a falling and tilting piece, and a nearby pilot handoff.
+- `godot/tests/test_deckwalker_workbench_traversal.gd` climbs and drops
+  through the west shelf on the edited Annex start, then cuts its bond.
 - `godot/tests/test_workbench_structures_lab.gd` exercises staged edits, copy
   and paste, overrides, trial and authored saves, and reopening.
 - `godot/tests/test_workbench_glasshouse.gd` covers the two hoists, matched

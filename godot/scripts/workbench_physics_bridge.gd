@@ -328,6 +328,26 @@ static func admissible_rigid_basis(pose: Transform2D) -> bool:
 		and absf(pose.x.dot(pose.y))<=RIGID_BASIS_TOLERANCE and pose.x.cross(pose.y)>0.0
 
 
+# Sustained aiming under joint load can accumulate radial float roundoff
+# across thousands of Rapier substeps. Only reproject a live proper rotation
+# that is already within the admission bound. Never repair a refused pose,
+# shear, unequal axes or reflection. Publication itself stays read-only.
+static func needs_rotation_refresh(pose: Transform2D) -> bool:
+	return absf(pose.x.length_squared() - 1.0) > RIGID_BASIS_TOLERANCE * 0.3 \
+		and pose.y == Vector2(-pose.x.y, pose.x.x) and admissible_rigid_basis(pose)
+
+
+func refresh_rotations_before_step() -> void:
+	if not _on_owner_thread() or not _initialized or _stepping or not _live_members(): return
+	for rid: RID in _body_rids:
+		var direct := PhysicsServer2D.body_get_direct_state(rid)
+		if direct == null or direct.sleeping: continue
+		var pose: Transform2D = direct.transform
+		if needs_rotation_refresh(pose):
+			PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM,
+				Transform2D(pose.get_rotation(), pose.origin))
+
+
 func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	# A Node can be reparented into another World between native boundaries.

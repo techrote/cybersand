@@ -250,6 +250,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 
 [Cableworks](operations/cableworks.md) covers first swings, catch range, Tune presets, moving loads, pilot tools, district authoring and the portable Vulkan evaluator.
 
+[Deckwalker](operations/deckwalker.md) covers configurable movement, one-way decks, physical loadouts, Course and retry in an editable Annex.
+
 [Busy Worlds and Destruction at Scale](operations/destruction-at-scale.md) covers the Windows Vulkan evaluator, spillway and Flood, six rooms, long span, Extreme, Shelter XL, acidfall and fresh draws.
 
 [Glasshouse and the Structures & Mechanics Lab](operations/breakable-worlds.md#how-do-i-build-a-suspended-deck-in-the-structures--mechanics-lab) covers hardpoints, bonds, foreground release and the matched floor drop. See [native and presentation ownership](architecture/objectshard-under-collapse.md#who-owns-a-foreground-support) for the handoff.

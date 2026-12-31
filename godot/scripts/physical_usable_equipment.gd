@@ -12,8 +12,8 @@ const SETTLE_ANGULAR_SPEED: float = 0.45
 const SETTLE_TICKS: int = 8
 const MAX_SETTLE_TICKS: int = 360
 const ACTION_KEYS: Array[String] = ["usable_index", "instance_id", "equipment_epoch", "aim",
-	"power", "trigger", "alternate", "drop", "attach"]
-const BUTTON_KEYS: Array[String] = ["trigger", "alternate", "drop", "attach"]
+	"power", "trigger", "alternate", "drop", "attach", "cycle", "interact"]
+const BUTTON_KEYS: Array[String] = ["trigger", "alternate", "drop", "attach", "cycle", "interact"]
 
 var actor_id: int = -1
 var instance_id: String = ""
@@ -50,6 +50,10 @@ var _cell_patch: Dictionary = {}
 var _projectiles: Array = []
 var salvage: RefCounted
 var _absent: bool = false
+var _rack_enabled := false
+var _heads := PackedInt32Array()
+var _power := 1.0
+var _interaction := {}
 
 
 static func definition(base: Dictionary, _loadout: Dictionary = {}) -> Dictionary:
@@ -185,12 +189,28 @@ func configure(rig, session_run: String, actor_epoch: int, slot: int, first_body
 
 
 func matches(action: Dictionary) -> bool:
+	if not _rack_enabled and (action.get("cycle", false) or action.get("interact", false)): return false
 	return action.get("instance_id") == instance_id \
 		and int(action.get("equipment_epoch", -1)) == equipment_epoch
 
 
+# Bound once per authored actor session. Re-observing a session must never
+# resurrect a dropped body, replenish a head or undo a player's selection.
+func install_rack(heads: PackedInt32Array, power: float) -> bool:
+	if _absent or salvage != null: return false
+	if _rack_enabled: return _heads == heads and is_equal_approx(_power, power)
+	if usable_index != (-1 if heads.is_empty() else heads[0]): return false
+	_heads = heads.duplicate()
+	_power = power
+	_rack_enabled = true
+	return true
+
+
 func can_select(index: int) -> bool:
-	return not _absent and (index == usable_index or state in ["held", "none"])
+	if _absent: return false
+	if index == usable_index: return true
+	if _rack_enabled and (not _heads.has(index) or not _pending.is_empty()): return false
+	return state in ["held", "none"]
 
 
 func pre_advance(action: Dictionary, fallback_aim: Vector2, allowed: bool) -> void:
@@ -202,7 +222,7 @@ func pre_advance(action: Dictionary, fallback_aim: Vector2, allowed: bool) -> vo
 		aim = fallback_aim
 	if aim.length_squared() > 0.00001:
 		_requested_aim = aim.normalized()
-	_rig.set_equipment_aim(_requested_aim, state in ["held", "none"])
+	_rig.set_equipment_aim(_requested_aim, state in ["held", "none"], _rack_enabled)
 
 
 func advance(action: Dictionary, delta: float, current_tick: int, generation: int, deadline: int, allowed: bool) -> void:
@@ -218,6 +238,25 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 		return
 	if not action.is_empty() and matches(action):
 		var requested: int = int(action.usable_index)
+		var pressed: Dictionary = {}
+		for button: String in BUTTON_KEYS:
+			pressed[button] = bool(action.get(button, false)) and not bool(_buttons.get(button, false))
+			_buttons[button] = bool(action.get(button, false))
+		if _rack_enabled:
+			if not _pending.is_empty() and (pressed.cycle or pressed.drop or pressed.attach or pressed.interact):
+				_refuse("pending")
+				return
+			if pressed.cycle:
+				if _heads.size() < 2:
+					_refuse("no_other_head")
+					return
+				requested = _heads[(_heads.find(usable_index) + 1) % _heads.size()]
+			if pressed.interact:
+				if pressed.cycle or pressed.drop or pressed.attach or pressed.trigger or pressed.alternate:
+					_refuse("ambiguous_action")
+					return
+				_request("interact", 1.0)
+				return
 		if requested != usable_index:
 			if can_select(requested):
 				usable_index = requested
@@ -225,16 +264,12 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 				_retire_pending()
 				if salvage != null: salvage.cancel()
 				_rearm = bool(action.trigger) or bool(action.alternate)
-				_buttons = {"trigger": bool(action.trigger), "alternate": bool(action.alternate), "drop": false, "attach": false}
+				processor_state = {"state":"inactive"}
 				state = "held" if usable_index >= 0 else "none"
 				last_result = "equipped_release_to_arm" if _rearm else ("equipped" if usable_index >= 0 else "unequipped")
 				return
 			_refuse("selection_requires_held_body")
 			return
-		var pressed: Dictionary = {}
-		for button: String in BUTTON_KEYS:
-			pressed[button] = bool(action[button]) and not bool(_buttons.get(button, false))
-			_buttons[button] = bool(action[button])
 		if bool(pressed.drop) and bool(pressed.attach):
 			_refuse("ambiguous_attachment_action")
 			return
@@ -251,13 +286,24 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 		if salvage != null and salvage.drone and pressed.trigger:
 			salvage.bore()
 			return
+		if _rack_enabled and usable_index < 0 and (pressed.trigger or pressed.alternate):
+			_refuse("empty_rack")
+			return
 		if usable_index >= 0:
+			var power := minf(_power, float(action.power))
 			var category: StringName = Catalog.category_for(usable_index)
 			if category == Catalog.CATEGORY_OBJECT and bool(pressed.trigger):
-				if float(action.power) <= 0.0:
+				if power <= 0.0:
 					_refuse("zero_power")
 					return
-				_deploy_power = float(action.power)
+				if _rack_enabled and state == "held":
+					if not _processor_available():
+						_refuse("exhausted_device")
+						return
+					if cooldown > 0.0 or charge < float(Catalog.entry(usable_index).cost):
+						_refuse("cooldown" if cooldown > 0.0 else "resource")
+						return
+				_deploy_power = power
 				if state == "held":
 					_drop(true)
 				elif state == "released":
@@ -265,21 +311,28 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 					_deploy_ticks = 0
 					last_result = "settling"
 				elif state == "fixed" and _pending.is_empty():
-					_request("deploy", float(action.power))
+					_request("deploy", power)
+				elif state == "deployed":
+					_refuse("already_installed")
 			elif bool(pressed.alternate):
 				if category == Catalog.CATEGORY_OBJECT:
 					_refuse("processor_pickup_requires_attach")
 				elif state == "held":
-					_request("alternate", float(action.power))
+					_request("alternate", power)
 			elif (bool(action.trigger) if category == Catalog.CATEGORY_TOOL else bool(pressed.trigger)):
 				if state == "held":
-					_request("use", float(action.power))
+					_request("use", power)
 				else:
 					_refuse("equipment_not_held")
 	elif action.is_empty():
 		_buttons.clear()
 	if _deploy_intent and state == "released":
 		_settle_deployment()
+
+
+func _processor_available() -> bool:
+	return processor_state.get("stock", 1) > 0 \
+		and processor_state.get("age", 0.0) < processor_state.get("lifetime", 45.0)
 
 
 func _drop(deploy: bool) -> void:
@@ -342,7 +395,7 @@ func _request(operation: String, power: float) -> void:
 	if not _pending.is_empty():
 		return
 	var payload_alternate: bool = operation == "alternate" and Catalog.category_for(usable_index) == Catalog.CATEGORY_PROJECTILE
-	if operation != "deploy" and not payload_alternate and cooldown > 0.0:
+	if operation not in ["deploy", "interact"] and not payload_alternate and cooldown > 0.0:
 		_refuse("cooldown")
 		return
 	if power <= 0.0 and not payload_alternate:
@@ -352,11 +405,11 @@ func _request(operation: String, power: float) -> void:
 	# U01-U32 costs are authored per accepted activation; power controls the
 	# effect, not its accounting charge. The worker owns the final decision.
 	var required: float = float(definition_value.get("cost", 0.0))
-	if charge < required and not payload_alternate:
+	if charge < required and not payload_alternate and operation != "interact":
 		_refuse("resource")
 		return
 	var pose: Dictionary = _rig.equipment_mount_state()
-	if pose.is_empty() or (operation != "deploy" and not payload_alternate and not bool(pose.clearance)):
+	if pose.is_empty() or (operation not in ["deploy", "interact"] and not payload_alternate and not bool(pose.clearance)):
 		_refuse("muzzle_blocked")
 		return
 	_request_sequence += 1
@@ -473,6 +526,10 @@ func accept_readback(row: Dictionary, feedback: Dictionary, generation: int) -> 
 	_last_readback_tick = int(feedback.tick)
 	charge = float(row.charge)
 	cooldown = float(row.cooldown)
+	if _rack_enabled:
+		_interaction = row.get("interaction", {}).duplicate(true)
+		if state == "held" and row.has("storage"):
+			processor_state = row.storage.duplicate(true)
 	if row.get("cell_patch") is Dictionary:
 		_cell_patch = row.cell_patch.duplicate(true)
 	_projectiles.clear()
@@ -500,6 +557,10 @@ func observation() -> Dictionary:
 		result["cw_tool"] = salvage.selected
 		result["cw_stock"] = salvage.stock.duplicate()
 		result["drone"] = salvage.drone
+	if _rack_enabled:
+		result["rack"] = _heads.duplicate()
+		result["power"] = _power
+		result["interaction"] = _interaction.duplicate(true)
 	var definition_value: Dictionary = Catalog.entry(usable_index)
 	result.merge({"instance_id": instance_id, "equipment_epoch": equipment_epoch, "body_id": body_id,
 		"usable_index": usable_index, "usable_id": str(definition_value.get("id", "")),
@@ -513,6 +574,11 @@ func observation() -> Dictionary:
 		"accepted_uses": accepted_uses, "refused_uses": refused_uses, "last_recoil": last_recoil,
 		"deploy_intent": _deploy_intent, "processor_state": processor_state.duplicate(true),
 		"cell_patch": _cell_patch.duplicate(true), "projectiles": _projectiles.duplicate(true)}, true)
+	if _rack_enabled and result.ready:
+		if definition_value.category == Catalog.CATEGORY_OBJECT:
+			result.ready = _processor_available()
+		else:
+			result.ready = bool(result.clearance)
 	return result.duplicate(true)
 
 
@@ -520,11 +586,13 @@ func frame(generation: int, current_tick: int, deadline: int, enabled: bool, par
 	var pose: Dictionary = _rig.equipment_mount_state()
 	if pose.is_empty():
 		return {}
-	return {"actor_id": actor_id, "generation": generation, "equipment_epoch": equipment_epoch,
+	var packet := {"actor_id": actor_id, "generation": generation, "equipment_epoch": equipment_epoch,
 		"instance_id": instance_id, "usable_index": usable_index, "state": state, "body_id": body_id,
 		"position": pose.position, "rotation": pose.rotation, "half_extents": pose.half_extents,
 		"muzzle": pose.muzzle, "direction": pose.aim_direction, "owner_origin": pose.owner_origin,
 		"active": enabled and current_tick < deadline, "lease_deadline": deadline, "parts": parts.duplicate(true)}
+	if _rack_enabled: packet["rack"] = true
+	return packet
 
 
 func device_frame() -> Dictionary:

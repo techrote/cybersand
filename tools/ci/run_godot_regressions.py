@@ -288,7 +288,17 @@ PERSISTENT_PROFILE_CASES = frozenset({
 # first check. run_workbench_interoperability.py holds the longer desktop campaign.
 _PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--panorama")
 _MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama")
+_DECKWALKER = ("--pilot-by-instance", "--desk", "--lighting")
 WORKBENCH_LAUNCH = {
+    "test_deckwalker_authoring": _DECKWALKER,
+    "test_deckwalker_coexistence": _DECKWALKER,
+    "test_deckwalker_deck_release": _DECKWALKER,
+    "test_deckwalker_equipment_play": ("--map=deckwalker", *_DECKWALKER),
+    "test_deckwalker_input": _DECKWALKER,
+    "test_deckwalker_play": ("--map=deckwalker", *_DECKWALKER),
+    "test_deckwalker_rope": ("--map=deckwalker", *_DECKWALKER),
+    "test_deckwalker_rules": _DECKWALKER,
+    "test_deckwalker_workbench_traversal": _DECKWALKER,
     # Cableworks fixtures use the ordinary Main launch, not a substitute
     # map loader. Select the documented district, ride and encounter so
     # the Breakable owner and the intended rig are actually exercised.

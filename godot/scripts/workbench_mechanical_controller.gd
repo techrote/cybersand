@@ -289,7 +289,7 @@ func enable() -> Dictionary:
 			return _refuse("Wait for the paused actor roster and terrain to settle.")
 		identity = actors.bridge.transfer_identity()
 		if identity.is_empty(): return _refuse("Actor space, roster or terrain is still changing.")
-	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected,identity)
+	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected,identity,mixed and actors.deckwalker)
 	if not acquired.get("accepted",false):
 		return _refuse("Native ownership handoff refused: " + str(acquired.get("reason","unavailable")))
 	lease_id = int(acquired.lease_id)
@@ -569,6 +569,19 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))
 		return
 	var sample: Dictionary = material._owner.shared_sample if _actors != null else {}
+	if _actors != null and _actors.deckwalker:
+		# Focus or a controller change can retire an edge while the worker
+		# finishes this turn. Keep the sampled geometry, check the new lease.
+		var pending: Array = sample.equipment_requests
+		var admitted := []
+		for request: Dictionary in pending:
+			if not single and not host.paused and not _actors._suspended \
+					and request.generation == _actors._generations[request.actor_id] \
+					and request.equipment_epoch == _actors._equipment[request.actor_id].equipment_epoch:
+				admitted.append(request)
+			else:
+				_actors.reject_equipment_requests([request],"cancelled")
+		sample.equipment_requests = admitted
 	var publishing: int = Time.get_ticks_usec()
 	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
 		sample,material._owner.shared_result if _actors!=null else {},
@@ -588,6 +601,8 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
 	completed_segments += segment_count if _shared_turn else int(last_interval.get("completed_segments",segment_count))
 	if _actors != null:
+		if _actors.deckwalker:
+			_actors.accept_equipment_feedback(published.get("equipment",{}))
 		_actors.publish_shared_bearing()
 		host._workbench_completed_step = _actors.tick
 		host._workbench_completed_step_usec = Time.get_ticks_usec()

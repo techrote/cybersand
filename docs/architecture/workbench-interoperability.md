@@ -10,6 +10,8 @@ related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mec
 
 # Workbench interoperability for vehicles and destruction
 
+[Deckwalker](../operations/deckwalker.md) adds an optional versioned start to the same Setup. The runner is an existing Acrobat instance. Its input and local traversal observations pass through the physical session. The mechanical owner accepts equipment requests at the joined material and body boundary. A nearby Cableworks pilot transfer changes the active lease and retains both poses. Course counts device work only from consecutive accepted steps. The editable start omits transient health, inventory spending and damage.
+
 ## From Maps to Test copy
 
 **Current on this Windows branch, 26 December 2026.** Start the development

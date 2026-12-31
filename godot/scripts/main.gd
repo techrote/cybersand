@@ -7728,6 +7728,7 @@ func cancel_playable_course_input() -> void:
 	if is_instance_valid(shared_workbench) and is_instance_valid(shared_workbench.helm) and shared_workbench.helm.trace.enabled:
 		shared_workbench.helm.trace.note("clear")
 	_workbench_latch.clear()
+	_deck_alt_armed = false
 	if shared_workbench != null:
 		_actor_input_rearm = true
 		shared_workbench.cancel_stroke()
@@ -8148,8 +8149,11 @@ func actor_pointer_aim_at(pointer: Vector2) -> Vector2:
 
 
 const MovementLatch := preload("res://scripts/workbench_movement_latch.gd")
+const DeckHandling := preload("res://scripts/deckwalker_handling.gd")
 var workbench_toggle_hold := false
 var _workbench_latch := MovementLatch.new()
+var _deck_alt_armed := false
+var _deck_alt_tap := false
 
 func set_workbench_toggle_hold(enabled: bool) -> void:
 	if enabled == workbench_toggle_hold: return
@@ -8283,6 +8287,17 @@ func _publish_workbench_keyboard() -> void:
 	if workbench_toggle_hold: movement_reader = _workbench_key
 	var cable: Control = shared_workbench.cableworks if observed.has("cable") else null
 	if cable != null: movement_reader = cable.held
+	var deck_keys: bool = shared_workbench.applied.has("deckwalker") and cable == null \
+		and shared_workbench.pilot_id() == int(shared_workbench.applied.deckwalker.actor)
+	var handling: Dictionary = shared_workbench.applied.deckwalker.handling if deck_keys else {}
+	if deck_keys:
+		# Shortcuts belong to the editor. Releasing the modifier first
+		# cannot turn a save or undo chord into a jump, drop or shot.
+		if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META) \
+				or (Input.is_key_pressed(KEY_ALT) and (Input.is_key_pressed(KEY_ENTER) or Input.is_key_pressed(KEY_KP_ENTER))):
+			if not _actor_input_rearm: cancel_playable_course_input()
+			return
+		if model == "acrobat": movement_reader = DeckHandling.reader(handling,self)
 	var action := CyberPlayerPlaygroundInput.sample(true,true,movement_reader)
 	if is_boat: action = PixelboatsInput.sample(action,movement_reader)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
@@ -8317,6 +8332,11 @@ func _publish_workbench_keyboard() -> void:
 		if is_fleet: action.secondary = action.secondary or Input.is_joy_button_pressed(pad,JOY_BUTTON_B)
 		tool = tool or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_RIGHT) > 0.3
 		alternate = alternate or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_LEFT) > 0.3
+	if deck_keys:
+		tool = DeckHandling.held(handling,"trigger",self)
+		alternate = _deck_alt_tap or DeckHandling.held(handling,"alternate",self)
+		drop = DeckHandling.held(handling,"drop",self)
+		attach = DeckHandling.held(handling,"attach",self)
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if preload("res://scripts/pixeltanks/workbench_tracked_profile.gd").has_model(model):
@@ -8324,11 +8344,18 @@ func _publish_workbench_keyboard() -> void:
 		if _actor_input_rearm and not action.tracks.is_empty(): return
 	if _actor_input_rearm:
 		if cable != null and cable.awaiting_release(action): return
+		if deck_keys and (_workbench_key(KEY_ALT) or DeckHandling.held(handling,"cycle",self) or DeckHandling.held(handling,"interact",self)): return
 		if preload("res://scripts/pixelflyers/input.gd").active() or PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
 			"aim":aim,"power":1.0,"trigger":tool,"alternate":alternate,"drop":drop,"attach":attach}
+	if deck_keys:
+		var stick := Vector2.ZERO
+		if not pads.is_empty():
+			stick = Vector2(Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_X), Input.get_joy_axis(pads[0], JOY_AXIS_RIGHT_Y))
+		preload("res://scripts/deckwalker_kit.gd").extend(action, DeckHandling.held(handling,"cycle",self),
+			DeckHandling.held(handling,"interact",self), stick)
 	if cable != null: cable.extend_action(action,ports,observed)
 	var accepted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
 	if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(accepted)

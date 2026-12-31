@@ -70,7 +70,13 @@ func reopen() -> bool:
 	evidence.append(receipt)
 	ui._name.text = LABEL
 	if not check(ui.load_setup(),"load dawn-post") or not await until(paused_publication,"fresh course"): return false
-	if not check(JSON.parse_string(JSON.stringify(ui.applied,"",true,true))==JSON.parse_string(FileAccess.get_file_as_string(saved_path))
+	# paint_version belongs to the file. Compare the entire transport and
+	# the complete decoded recipe at their respective boundaries.
+	var disk: Variant = JSON.parse_string(FileAccess.get_file_as_string(saved_path))
+	if not check(disk is Dictionary and disk.get("paint_version")==Setup.PAINT_VERSION
+		and JSON.parse_string(JSON.stringify(Setup.for_save(ui.applied),"",true,true))==disk,
+		"exact versioned setup on disk"): return false
+	if not check(not ui.applied.has("paint_version") and Setup.read_named(LABEL).get("setup",{})==ui.applied
 		and ui.applied.route_events==ORDERS and ui.pilot_id()==4 and ui.selected_id()==4
 		and native_tick()==0 and physical_tick()==0 and ui.route.progress==0 and ui.route.receipts.is_empty(),
 		"complete authored recipe reopened before any step, with Wisp selected and no credited progress"): return false

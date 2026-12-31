@@ -21,6 +21,8 @@ var back_walls := true     # The layers drawn behind Play go down with it, as th
 var growth_clings := true  # Plants hang on where they grew; else they fall with what bore them.
 var radius := 14
 var tool := 0
+var _kept_tool := false
+var _tool_choice: OptionButton
 var blasts := 0
 var _tries := 0
 var _next := 0
@@ -79,6 +81,13 @@ func choices() -> Dictionary:
 
 func choose(kept: Dictionary) -> void:
 	for key: String in choices(): if kept.has(key): set(key,kept[key])
+	_kept_tool = kept.has("tool")
+
+
+func editor_selected() -> void:
+	if not awake or not wb.applied.has("deckwalker"): return
+	tool = 2
+	if is_instance_valid(_tool_choice): _tool_choice.select(tool)
 
 
 # Structures as it was before it was asked, and the game as it was before it was paused for it.
@@ -147,6 +156,9 @@ func _wake() -> void:
 
 func _ready_now() -> void:
 	_waking = false
+	# Keep explicit Test copy / Again choices. Opening a fresh Deckwalker
+	# start leaves ordinary PAINT and placement gestures with the editor.
+	if not _kept_tool and wb.applied.has("deckwalker"): tool = 2
 	ctl().use_collapse()
 	var world: Object = ctl().material._world
 	if growth_clings: world.set_growth_anchor(Setup.extent_of(wb.applied),world.get_cells())
@@ -238,10 +250,14 @@ func _build() -> void:
 	row.add_theme_constant_override("separation",8)
 	_bar.add_child(row)
 	var use := OptionButton.new()
+	_tool_choice = use
+	use.tooltip_text = "Left click blasts, cuts or uses your editor tool. Actor equipment has its own bindings."
 	use.focus_mode = Control.FOCUS_NONE
 	for words: String in TOOLS: use.add_item(words)
 	use.select(tool)
-	use.item_selected.connect(func(index: int) -> void: tool = index)
+	use.item_selected.connect(func(index: int) -> void:
+		if wb.applied.has("deckwalker"): wb.paint_editor.cancel_preview()
+		tool = index)
 	row.add_child(use)
 	var size_ := SpinBox.new()
 	size_.min_value = 2

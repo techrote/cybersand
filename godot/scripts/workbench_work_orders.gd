@@ -15,6 +15,9 @@ const TOW_DISTANCE := 6.0
 const LIFT_HEIGHT := 5.0
 
 var _last := -1
+var _receipt := ""
+var _device := ""
+var _cycles := -1
 var _bearing: Array[Dictionary] = []
 var _tow := {}
 var _pin := 0
@@ -23,6 +26,9 @@ var _hook_y := 0.0
 
 
 func reset() -> void:
+	_receipt = ""
+	_device = ""
+	_cycles = -1
 	_last = -1
 	_bearing.clear()
 	_tow.clear()
@@ -67,6 +73,34 @@ func sample(wb: Control, row: Dictionary, id: int, step: int, pos: Vector2,
 			var cargo: RigidBody2D = session._rigs[cargo_slot]._parts[0]
 			return _lift(crane, cargo, target, peer, area.has_point(peer))
 	return _wait("Unknown work order")
+
+
+# The driver has already passed Course's session, physical tick and root
+# checks. Never award a receipt retained across stage entry, reset or takeover.
+func device(action: String, item: Dictionary, step: int, area: Rect2) -> Dictionary:
+	var consecutive := _last >= 0 and step == _last+1
+	_last = step
+	if action == "operate":
+		var receipt: Dictionary = item.get("last_receipt",{})
+		var prior := _receipt
+		_receipt = receipt.get("request_id","")
+		if consecutive and not _receipt.is_empty() and prior != _receipt \
+				and receipt.get("operation")=="interact" and receipt.get("accepted",false) and receipt.get("consumed",false) \
+				and receipt.get("equipment_epoch")==item.get("equipment_epoch") and receipt.get("body_id")==item.get("body_id"):
+			var target: Dictionary = receipt.get("target",{})
+			if target.get("cell") is Vector2i and area.has_point(Vector2(target.cell)):
+				return {"accepted":true,"hint":"Operated","request":_receipt,"target":target.duplicate(true)}
+		return _wait("Operate a control in the zone")
+	var machine: Dictionary = item.get("processor_state",{})
+	var at: Variant = machine.get("position")
+	var key := "%s/%s/%s" % [item.get("instance_id",""),item.get("equipment_epoch",-1),item.get("body_id",-1)]
+	var before := _cycles
+	var same := _device == key
+	_device = key
+	_cycles = int(machine.get("cycles",-1)) if item.get("state")=="deployed" else -1
+	if consecutive and same and before >= 0 and _cycles > before and at is Vector2 and area.has_point(at):
+		return {"accepted":true,"hint":"Processed","device":key,"cycles":_cycles,"position":at}
+	return _wait("Process material in the zone")
 
 
 static func _wait(hint: String) -> Dictionary:

@@ -3,6 +3,8 @@ extends RefCounted
 ## Optional Setup-v2 authoring. No worker, shard or live physics identity belongs
 ## here. Joins name two Play cells and their expected base materials. Foreground
 ## references the author's stable join key, never an index or a runtime handle.
+# Omission preserves legacy front-plane passthrough and exact old starts.
+const TRAVERSAL := ["deck","drop","ladder"]
 const TABLES := {"materials":512,"regions":512,"joins":256,"foreground":128}
 const BASE := {"strength":1.0,"bending":1.0,"transfer":1.0,"impact_threshold":9.0,
 	"impact_transfer":1.0,"mass":1.0,"inertia":1.0,"com_x":0.0,"com_y":0.0}
@@ -40,6 +42,9 @@ static func _settings(row: Dictionary, fields: Array, table := "defaults") -> bo
 	if not row.has_all(fields): return false
 	for key: Variant in row:
 		if key in fields: continue
+		if key == "traversal" and table == "foreground":
+			if not row[key] is String or row[key] not in TRAVERSAL: return false
+			continue
 		if key == "name" and "id" in fields:
 			var label: Variant = row.name
 			if not label is String or label.is_empty() or label.length() > 40 \

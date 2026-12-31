@@ -30,7 +30,7 @@ const PURPOSE := {"paint":"Draw materials and change brushes","scene":"Place, cl
 	"tools":"Return to the current tools","cast":"Inspect actors and equipment",
 	"runs":"Review playtest measurements and routes","shelf":"Show the full controls"}
 const SYSTEMS := [
-	["Play & simulation"], ["Actor configuration","tools.actors"],["Procedural behaviour","tools.ambient"],
+	["Play & simulation"], ["Deckwalker · Start and controls","drive.deckwalker"], ["Actor configuration","tools.actors"],["Procedural behaviour","tools.ambient"],
 	["Water Lab","tools.water"],["Boating","tools.boats"],["Hull physics","tools.boat_physics"],
 	["Flight & Wind","tools.pixelflyers"],["Structures & Mechanics","tools.mechanics"],
 	["Simulation area","workspace.area"],["Engine Lab","tools.engine"],

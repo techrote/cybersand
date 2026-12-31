@@ -93,6 +93,7 @@ var _air_jumps: int = 0
 var _grip_normal: Vector2 = Vector2.UP
 var _grip_local_offset: Vector2 = Vector2.ZERO
 var _support: Dictionary = {}
+var _traversal: RefCounted
 var _sensors: Dictionary = {}
 var _ray_count: int = 0
 var _tick: int = 0
@@ -109,6 +110,7 @@ var _stuck_time: float = 0.0
 var _support_age: float = 1.0
 var _equipment_aim: Vector2 = Vector2.RIGHT
 var _equipment_aim_enabled: bool = false
+var _rack_tracking := false
 var _equipment_state: Dictionary = {}
 var _fixed_equipment: Dictionary = {}
 var _player_controller: RefCounted
@@ -775,6 +777,19 @@ func placement_pose_error() -> String:
 	return ""
 
 
+func enable_traversal(field: RefCounted = null) -> void:
+	if rig_id != &"acrobat" and _cable == null: return
+	if _traversal == null:
+		_traversal = preload("res://scripts/deckwalker_traversal.gd").new()
+	if field != null: _traversal.bind(self,field)
+
+
+func disable_traversal(field: RefCounted) -> void:
+	if _traversal == null or _traversal.field != field: return
+	_traversal.unbind(self)
+	_traversal = null
+
+
 func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if not configured or not fault.is_empty():
 		return
@@ -795,6 +810,7 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if not allowed or not valid_action(action):
 		cancel()
 		refresh_observation()
+		if _traversal != null and fault.is_empty(): _traversal.prepare_contact(self)
 		return
 	_tick += 1
 	_effects.clear()
@@ -808,6 +824,7 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if not fault.is_empty():
 		return
 	_sense()
+	if _traversal != null: _traversal.prepare_contact(self)
 	_refresh_equipment_state()
 	_action = action.duplicate(true)
 	var movement: Vector2 = Vector2(action.get("move", Vector2.ZERO)).limit_length(1.0)
@@ -843,7 +860,8 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 		_player_joint_targets.clear()
 		_player_wheel_speeds.clear()
 		_player_free_joints.clear()
-		_player_controller.advance(self, action, dt, effort)
+		if _traversal == null or _cable != null or not _traversal.drive(self,action,dt):
+			_player_controller.advance(self, action, dt, effort)
 	else:
 		_apply_locomotion(family, buttons, dt, effort)
 		if _cable == null:
@@ -1305,7 +1323,7 @@ func _jump(direction: Vector2, effort: float, admitted: bool) -> void:
 	cooldown = clampf(float(_profile.get("cooldown", 0.40)), 0.1, 2.0)
 
 
-func _gyro(target_angle: float, dt: float, gain: float = 1.0) -> void:
+func _gyro(target_angle: float, dt: float, gain: float = 1.0, response: float = 1.0) -> void:
 	var stabilized: bool = str(_profile.get("secondary", "")) == "stabilize" \
 		and bool(_action.get("secondary", false))
 	if stabilized:
@@ -1316,8 +1334,10 @@ func _gyro(target_angle: float, dt: float, gain: float = 1.0) -> void:
 	var error: float = wrapf(target_angle - _transforms[0].get_rotation(), -PI, PI)
 	var play: float = clampf(float(_profile.get("play", 0.05)), 0.0, 0.3)
 	error = signf(error) * maxf(0.0, absf(error) - play)
-	var stiffness: float = float(_profile.get("gyro_kp", 12.0))
-	var damping: float = float(_profile.get("damping", 4.0))
+	# Keep the damping ratio while shortening the tuned runner's recovery
+	# from a loaded landing. The same angular and impulse ceilings apply.
+	var stiffness: float = float(_profile.get("gyro_kp", 12.0)) * response * response
+	var damping: float = float(_profile.get("damping", 4.0)) * response
 	if stabilized:
 		stiffness *= 1.2
 		damping *= 1.5
@@ -1344,6 +1364,7 @@ func _drive_joints(buttons: Vector3i, dt: float, effort: float) -> void:
 		var target: float = 0.0
 		if str(joint.type) == "rotary":
 			var pin: PinJoint2D = joint.node
+			var tracking := _rack_tracking and bool(joint.get("equipment_aim", false))
 			var drive: bool = role in ["wheel", "track", "leg", "aim", "rotor", "wing", "sail", "grip", "tool", "foot", "thruster", "tilt_thruster", "fin", "equipment"]
 			drive = drive or _player_joint_targets.has(str(joint.id))
 			if bool(joint.get("equipment_aim", false)):
@@ -1386,8 +1407,11 @@ func _drive_joints(buttons: Vector3i, dt: float, effort: float) -> void:
 				var error: float = desired - relative
 				var play: float = float(_profile.get("play", 0.05))
 				error = signf(error) * maxf(0.0, absf(error) - play)
-				target = clampf(error * 9.0 - relative_speed * 0.25,
-					-float(joint.get("motor_speed", 8.0)), float(joint.get("motor_speed", 8.0)))
+				var rate := error * 9.0 - relative_speed * 0.25
+				# A rack held by a rolling chassis follows a world-space aim.
+				# Counter the host's spin through the actual limited pin motor.
+				if tracking: rate = error * 16.0 - _angular_velocities[a] - _angular_velocities[b] * 0.18
+				target = clampf(rate, -float(joint.get("motor_speed", 8.0)), float(joint.get("motor_speed", 8.0)))
 			pin.motor_enabled = drive and not _player_free_joints.has(str(joint.id))
 			# Rate limiting applies to the requested velocity, not the body state.
 			# Reversals retain a little mechanical play without one-tick kicks.
@@ -1395,7 +1419,7 @@ func _drive_joints(buttons: Vector3i, dt: float, effort: float) -> void:
 			# locomotion effort to zero while continuing to turn its held nozzle.
 			var motor_effort: float = 1.0 if bool(joint.get("equipment_aim", false)) else minf(effort, 1.2)
 			pin.motor_target_velocity = move_toward(pin.motor_target_velocity,
-				target * motor_effort, 20.0 * dt)
+				target * motor_effort, (110.0 if tracking else 20.0) * dt)
 			joint.target = target
 		else:
 			var axis: Vector2 = Vector2(joint.axis_local).rotated(_transforms[a].get_rotation())
@@ -1761,10 +1785,14 @@ func _sense() -> void:
 				var rid: RID = direct.get_contact_collider(contact)
 				if rid in _exclusions:
 					continue
+				if _traversal != null:
+					var other := direct.get_contact_collider_object(contact)
+					if is_instance_valid(other) and other.has_meta(&"deckwalker"): continue
 				var normal: Vector2 = direct.get_contact_local_normal(contact).rotated(_transforms[index].get_rotation())
 				if normal.y < -0.35:
 					_support = {"position": direct.get_contact_collider_position(contact), "normal": normal, "rid": rid, "part": index}
 					break
+	if _traversal != null: _traversal.sense(self)
 
 
 func _ray(from: Vector2, to: Vector2) -> Dictionary:
@@ -1982,8 +2010,12 @@ func _publish_observation() -> void:
 	if _cable != null:
 		_observation["cable"] = _cable.observation(self)
 	_observation.merge(_sensors)
+	if _traversal != null: _observation["traversal"] = _traversal.observation(self)
 	if _player_controller != null:
 		_observation["player_movement"] = _player_controller.observation()
+		if _traversal != null and _observation.traversal.climbing:
+			_observation.player_movement.mode = "climb"
+			_observation.player_movement.grounded = false
 	if _flight_controller != null:
 		_observation["action_profile"] = FlightProfile.ACTION_PROFILE
 		_observation["flight"] = {"mode": _flight_mode_name, "propulsion_enabled": _power_enabled,
@@ -2184,7 +2216,8 @@ func attach_usable(index: int = 0) -> bool:
 	return true
 
 
-func set_equipment_aim(direction: Vector2, enabled: bool) -> void:
+func set_equipment_aim(direction: Vector2, enabled: bool, rack_tracking: bool = false) -> void:
+	_rack_tracking = rack_tracking
 	_equipment_aim_enabled = enabled and direction.is_finite() and direction.length_squared() > 0.00001
 	if _equipment_aim_enabled:
 		_equipment_aim = direction.normalized()
@@ -2269,6 +2302,7 @@ func _update_detached(dt: float) -> void:
 
 
 func cancel() -> void:
+	if _traversal != null: _traversal.cancel()
 	_review_boost_held = false
 	# Revocation discards future work/charge; it never performs a release action,
 	# erases momentum, resets a spring, or launches a charged leap.
@@ -2368,6 +2402,7 @@ func _draw() -> void:
 
 func close() -> void:
 	cancel()
+	_traversal = null
 	if _cable != null:
 		_cable = null
 		live_anchors = false

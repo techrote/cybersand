@@ -15,7 +15,9 @@ const TOOLS := {"Idle":"The usual canvas tools are active.",
 	"Fixed to hull":"Drag over existing Play cells. Damage can still remove a hardpoint.",
 	"Region":"Drag a load or body region. A transfer of zero isolates a bay.",
 	"Join":"Drag from fixed Play support A to load B. Two clicks work too.",
-	"Foreground":"Drag a front panel. It starts scenic. Attach joins or choose physical fallout below.",
+	"Foreground":"Drag a front panel. Assign actor contact, load bonds and fallout independently.",
+	"Deck":"Drag a walkway over empty Play. Jump up from below. Down + Jump drops through.",
+	"Ladder":"Drag a climbable strip. Up / Down grips, sideways or Jump releases.",
 	"Paste":"Click the new origin. Copies settings and bonds, leaving Play paint unchanged.",
 	"Move":"Redraw the selected box or drag between two new join endpoints."}
 
@@ -54,6 +56,7 @@ var _links: Control
 var _physical: CheckBox
 var _fixed: CheckBox
 var _front_material: OptionButton
+var _traversal: OptionButton
 var _break: Button
 var _body_source: Button
 var _pause: Button
@@ -201,7 +204,8 @@ func _build_inspection(page: Control) -> void:
 
 func _build_author(page: Control) -> void:
 	var tools: HFlowContainer = ctl._row(page)
-	for label: String in ["Fixed to hull","Region","Join","Foreground"]: _button(tools,label,arm.bind(label))
+	for label: String in ["Fixed to hull","Region","Join","Foreground","Deck","Ladder"]:
+		_button(tools,label,arm.bind(label),TOOLS[label])
 	var edit: HFlowContainer = ctl._row(page)
 	_button(edit,"Redraw",arm.bind("Move"))
 	_button(edit,"Copy",copy)
@@ -228,13 +232,23 @@ func _build_author(page: Control) -> void:
 	for i: int in wb._material.item_count:
 		if wb._material.is_item_separator(i) or wb._material.get_item_id(i) <= 0: continue
 		_front_material.add_item(wb._material.get_item_text(i),wb._material.get_item_id(i))
-	_physical = _check(_links,"Release a physical body",func(on: bool) -> void: _set_property("physical",on))
-	_check(_links,"Fade near occluded pilot · view only",func(on: bool) -> void: wb.foreground.fade = on,wb.foreground.fade)
+	var contact := HBoxContainer.new()
+	_links.add_child(contact)
+	_label(contact,"Contact")
+	_traversal = _choice(contact,func(i: int) -> void:
+		_set_property("traversal",null if i == 0 else Doc.TRAVERSAL[i-1]))
+	for caption: String in ["Pass through","One-way deck","Deck · Down + Jump to drop","Ladder · Up / Down"]:
+		_traversal.add_item(caption)
+	_traversal.tooltip_text = "Attached decks support Afterimage and Cableworks. Afterimage can drop and climb. Play cells and released pieces remain solid."
+	var options: HFlowContainer = ctl._row(_links)
+	_physical = _check(options,"Physical fallout",func(on: bool) -> void: _set_property("physical",on))
+	_physical.tooltip_text = "On release, wait for a clear Play destination and hand the whole panel to ObjectShard."
+	_check(options,"Fade near pilot",func(on: bool) -> void: wb.foreground.fade = on,wb.foreground.fade).tooltip_text = "View only. Keeps both Play material and scenery intact."
 	var row := HBoxContainer.new()
 	_links.add_child(row)
 	_bond = _choice(row,func(_i: int) -> void: pass)
 	_button(row,"Link / unlink",_link)
-	_label(_links,"Link a join to carry Play load. With no links this is scenic. Physical release is independent.")
+	_label(_links,"Bonds carry Play load. The last broken bond releases this piece. Physical fallout becomes solid when Play is clear.")
 	_label(page,"Use Idle to paint Play. Drag a join from a hardpoint to a beam. A visual overlap carries no load.")
 
 
@@ -604,7 +618,7 @@ func draw_join(a: Vector2i, b: Vector2i) -> bool:
 
 func draw_box(box: Rect2i) -> bool:
 	var next := draft.duplicate(true)
-	var group := "foreground" if tool == "Foreground" else "regions"
+	var group := "foreground" if tool in ["Foreground","Deck","Ladder"] else "regions"
 	var row: Dictionary
 	if tool == "Move":
 		group = table
@@ -613,6 +627,8 @@ func draw_box(box: Rect2i) -> bool:
 	else:
 		if group == "foreground":
 			row = {"id":_id("Front"),"material":wb.paint_editor.material_id,"physical":false,"joins":[]}
+			if tool == "Deck": row.traversal = "drop"
+			if tool == "Ladder": row.traversal = "ladder"
 		else:
 			row = {"id":_id("Area"),"fixed":tool == "Fixed to hull"}
 			if not row.fixed: row.transfer = 1.0
@@ -722,7 +738,7 @@ func _describe(group: String, row: Dictionary) -> String:
 		"defaults": return "Map defaults"
 		"materials": return "Material %d" % row.material
 		"joins": return "%s  %s → %s" % [_short(row.id),Doc.point(row.a),Doc.point(row.b)]
-		"foreground": return "%s  %s · %s" % [_short(row.id),Doc.rect(row).position,"physical" if row.physical else "visual"]
+		"foreground": return "%s  %s · %s · %s" % [_short(row.id),Doc.rect(row).position,row.get("traversal","pass"),"physical" if row.physical else "visual"]
 		_: return "%s  %s · %s" % [_short(row.id),Doc.rect(row).position,"fixed" if row.fixed else "region"]
 
 
@@ -756,6 +772,7 @@ func _refresh() -> void:
 	if _links.visible:
 		_physical.set_pressed_no_signal(row.physical)
 		_front_material.select(_front_material.get_item_index(row.material))
+		_traversal.select(1+Doc.TRAVERSAL.find(row.get("traversal","")))
 		var previous: Variant = _bond.get_item_metadata(_bond.selected) if _bond.selected >= 0 else null
 		_bond.clear()
 		for join: Dictionary in draft.joins:
@@ -840,7 +857,8 @@ func _sample() -> void:
 			lines.append("Peak stress %.2f at (%d, %d) · 8-cell blocks" % [route.limit_stress,route.x,route.y])
 	if table == "foreground":
 		var state: Dictionary = wb.foreground.state(row.id)
-		lines.append("Front %s · %s · %s" % [_short(row.id),state.get("phase","staged"),"scenic" if row.joins.is_empty() else "%d load bonds" % row.joins.size()])
+		lines.append("Front %s · %s · %s" % [_short(row.id),state.get("phase","staged"),"no load bonds" if row.joins.is_empty() else "%d load bonds" % row.joins.size()])
+		lines.append("Contact · %s applied · %s staged" % [state.get("traversal","none"),row.get("traversal","pass")])
 		if state.get("reason","") != "": lines.append(state.reason)
 	var worst := -1.0
 	var limit := ""

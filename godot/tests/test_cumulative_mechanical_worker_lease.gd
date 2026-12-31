@@ -110,6 +110,7 @@ func run_case(workers: int, segments: int) -> void:
 	check(not worker.persistent_request({"kind":"capture","operation_id":"cmr-lease"}).get("ok",false),label + ":persistent-only capture explicitly refuses")
 	check(not worker.set_rigid_body_states(PackedFloat32Array()).get("accepted",false),label + ":legacy physical publication refused")
 	check(not worker.set_workbench_sample({}).get("accepted",false),label + ":old Workbench sample refused")
+	check(not worker.queue_workbench_equipment({"command":"stop"}),label + ":ordinary lease refuses liquid commands")
 	check(worker.set_physical_usable_state({}).get("reason","") == "mechanical_owner_active",
 		label + ":old generic equipment frame refused during mechanical custody")
 
@@ -174,6 +175,7 @@ func run_case(workers: int, segments: int) -> void:
 	check(not world.simulation_tick(),label + ":retired native owner cannot continue")
 	check(worker.workbench_mechanical_release(lease).get("replacement_required",false),label + ":explicit replacement recovery required")
 	check(not worker.workbench_mechanical_pump(lease,true).get("accepted",false),label + ":retired lease stale")
+	check(not worker.queue_workbench_equipment({"command":"stop"}),label + ":retired owner refuses liquid commands")
 	check(worker.start_worker(Vector2.ZERO) != OK,label + ":retired World cannot restart original Thread")
 	worker.stop_worker()
 	view.free()

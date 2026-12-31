@@ -19,7 +19,7 @@ const DISTRICTS := {
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
@@ -29,6 +29,7 @@ const MAPS := [
 	["expedition","Cableworks · Expedition","All three districts in one world. Break the tram crossing, head back to the works and revisit the wreckage."],
 	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. Alt+1–5 inspect switchyard, assay, pour, nursery and recovery. Cut the cyan link at 1440,858 first for the sump."],
 	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
+	["deckwalker","Deckwalker · Annex shift","A breakable service gallery, lift shaft and wet bypass. P to play · Deckwalker for start and tools."],
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
 	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange sluice at 266,274 with radius 8. The header runs down four planted trays, the pond rises, and the dark case under it wakes."],
 	["instrumentwells","R&D Department · Instrument Wells","Salt Choir. Blast the orange rod at 1066,440 with radius 5. The shutter drops into its tray and a hard beam crosses the hung prototype."],
@@ -135,6 +136,11 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
+	if id=="deckwalker":
+		var map := _variant(preload("res://scripts/deckwalker_annex.gd").changes())
+		if map.has("error"): return map
+		preload("res://scripts/deckwalker_annex.gd").dress(map)
+		return map
 	if id in DISTRICTS:
 		var yard: Script = DISTRICTS[id][0]
 		var kit := Cableworks.new(yard.EXTENT)
@@ -198,6 +204,12 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
 		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
 		setup.actors.append(actor)
+	if row.has("deckwalker"):
+		setup.deckwalker = row.deckwalker.duplicate(true)
+		var runner: Dictionary = setup.actors[0]
+		runner.control = ActorCatalog.control_for(runner)
+		runner.control.usable_index = Setup.Deckwalker.Kit.first_index(setup.deckwalker.kit)
+		setup.start_pilot = runner.id
 	setup.next_id = setup.actors.size()+1
 	setup.selected = 1 if not setup.actors.is_empty() else 0
 	Setup.stamp_looks(setup,true)
@@ -358,6 +370,10 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 		if choice >= 0:
 			wb._material.select(choice)
 			wb.paint_editor.select_material(material)
+	if row.has("deckwalker"):
+		wb._select_camera_mode(1)
+		wb.workspace_layout.set_collapsed(true)
+		if wb.workspace_layout.group_visible("performance"): wb.workspace_layout.toggle_group("performance")
 	if row.id in DISTRICTS and str(row.actors[0].model) in ActorCatalog.Cableworks.NAMES:
 		wb._select_camera_mode(1)
 	if row.id in DISTRICTS and "--cable-desk" in OS.get_cmdline_user_args():

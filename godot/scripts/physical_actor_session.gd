@@ -155,6 +155,9 @@ var _ambient_world_generation := -1
 var _ambient_world_serial := -1
 var _ambient_peer_tick := -1
 var _ambient_slots: Dictionary = {}
+# Only an installed opt-in Workbench start enables the joined Structures consumer.
+var deckwalker := false
+var gameplay := {}
 var _ambient_peer_observations: Array[Dictionary] = []
 var _workbench_group_applying := false
 var _boat_towing: RefCounted
@@ -1097,7 +1100,7 @@ func accept_track_results(packet: Dictionary) -> bool:
 	return true
 
 
-func pack_workbench_sample() -> Dictionary:
+func pack_workbench_sample(defer_equipment: bool = false) -> Dictionary:
 	if not _active or not bridge is WorkbenchBridge: return {}
 	var drives: Array[bool] = []
 	for slot: int in range(_rigs.size()):
@@ -1114,7 +1117,7 @@ func pack_workbench_sample() -> Dictionary:
 		if not Aircraft.has_model(str(_definitions[slot].model)): continue
 		packet.pixelflyers.append(_rigs[slot].payload_intent(int(_definitions[slot].instance_id),epoch,not _suspended and not _commands[slot].is_empty() and tick<_deadlines[slot],not _suspended))
 	packet["emitters"] = []
-	packet["equipment_frame"] = equipment_frame()
+	if not defer_equipment: packet["equipment_frame"] = equipment_frame()
 	packet["equipment_requests"] = drain_equipment_requests()
 	_pack_track_tools(packet)
 
@@ -1280,6 +1283,7 @@ func _view(actor_id: int, issue: bool) -> Dictionary:
 		if result.get("pixelflyers") is Dictionary:
 			result.pixelflyers["hydromechanics"] = bridge.hydromechanical_observation(actor_id)
 		if not result.controller_enabled: result.suspended = true
+	if deckwalker: result["gameplay"] = gameplay.duplicate()
 	result["equipment"] = _equipment[actor_id].observation()
 	result["cell_patch"] = result.equipment.get("cell_patch", {}).duplicate(true)
 	if is_flight_actor(actor_id):
@@ -1666,6 +1670,8 @@ func advance(delta: float) -> void:
 		return
 	if _has_flight:
 		_flight_prepared = true
+	if deckwalker and bridge is WorkbenchBridge and tick > 0 and tick % 32 == 0:
+		bridge.refresh_rotations_before_step()
 	# Collect all copied views before accepting any producer output. The same
 	# main-thread owner schedules bounded local decisions; no inference blocks
 	# the native cellular owner and no UI visibility controls these producers.

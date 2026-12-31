@@ -2109,7 +2109,9 @@ func _mixed_sample_matches(identity: Dictionary, sample: Dictionary) -> bool:
 		and int(identity.get("proxies",0))>0 and identity.proxies<=4064 \
 		and sample.get("states",PackedFloat64Array()).size()==identity.proxies*CyberRigidBodyCoupling.GCR_INPUT_STRIDE
 
-func workbench_mechanical_acquire(expected_generation: int = -1, roster: Dictionary = {}) -> Dictionary:
+var _leased_equipment := false
+
+func workbench_mechanical_acquire(expected_generation: int = -1, roster: Dictionary = {}, equipment: bool = false) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		return {"accepted":false,"reason":"Mechanical custody belongs to the main thread."}
 	if not _thread.is_started():
@@ -2148,7 +2150,8 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 			reason = "The paused Workbench roster or sample changed. Wait for the last actor step."
 	if reason.is_empty() and (_water_lab_active or (_micro_active and _scenario_host.fixed_execution())):
 		reason = "Registered experiments retain their own execution owner."
-	if reason.is_empty() and (bool(_workbench_source.receipt().get("armed",false)) or _workbench_equipment.configured):
+	if reason.is_empty() and (bool(_workbench_source.receipt().get("armed",false)) \
+			or (_workbench_equipment.configured and (not equipment or roster.is_empty()))):
 		reason = "Disarm native sources and equipment before enabling coherent structures."
 	if reason.is_empty() and (not is_instance_valid(_world) or not _world.is_class("CyberNativeCellWorld") \
 			or not _world.has_method(&"mechanical_interval_status") or _world.has_failed()):
@@ -2173,6 +2176,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 	_mechanical_lease_id += 1
 	_mechanical_lease_active = true
 	_mechanical_actor_identity = roster.duplicate()
+	_leased_equipment = equipment and not roster.is_empty()
 	_mechanical_replacement_required = true
 	_mechanical_lease_generation = _world_generation
 	_mechanical_native_generation = int(_world.get_liquid_policy_session_generation())
@@ -2229,6 +2233,11 @@ func workbench_mechanical_pump(lease_id: int, paused: bool = true) -> Dictionary
 	_mutex.lock()
 	_paused = paused
 	_mechanical_lease_pause = paused
+	if _leased_equipment and not _workbench_equipment_commands.is_empty():
+		for request: Dictionary in _workbench_equipment_commands:
+			_workbench_equipment.command(_world,request,_workbench_extent)
+		_workbench_equipment_commands.clear()
+		_mechanical_status_publication_pending = true
 	var paint_was_busy: bool = _paint_busy
 	var emissions: Array[Vector4i] = _pending_emissions
 	var cells: Array[Dictionary] = _pending_cell_emissions
@@ -2316,7 +2325,8 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: D
 	_mechanical_publication_pending = false
 	_mechanical_status_publication_pending = false
 	return {"accepted":true,"reason":"published","native_tick":tick,"native_advanced":advanced,
-		"snapshot_serial":_snapshot_serial,"step_serial":_workbench_step_serial,"lease_id":lease_id}
+		"snapshot_serial":_snapshot_serial,"step_serial":_workbench_step_serial,"lease_id":lease_id,
+		"equipment":_published_snapshot.physical_usables if advanced and _leased_equipment else {}}
 
 
 func _stage_mechanical_interval(tick: int, sample: Dictionary, response: Dictionary, accept_actor: Callable) -> String:
@@ -2341,6 +2351,18 @@ func _stage_mechanical_interval(tick: int, sample: Dictionary, response: Diction
 	if _workbench_display.is_empty():
 		if _workbench_result.get("reason","") == "tracked_surface_unavailable": return "tracked_surface_unavailable"
 		return "mechanical_actor_response_missing"
+	# The joined worker is idle and the segment job has completed. Advance
+	# the ordinary device and payload owners once, before snapshot composition.
+	# A failed interval holds the entire lease, never replay this packet.
+	if _leased_equipment and not _mechanical_lease_pause:
+		var frame: Variant = sample.get("equipment_frame")
+		if not frame is Dictionary or frame.get("epoch",-1) != _mechanical_actor_identity.epoch:
+			return "mechanical_equipment_frame"
+		if not sample.get("equipment_requests") is Array: return "mechanical_equipment_requests"
+		var equipment_error := _physical_usables.advance(FIXED_TIMESTEP, _world, frame,
+			sample.equipment_requests, _workbench_extent, _workbench_equipment, true)
+		if not equipment_error.is_empty(): return "mechanical_equipment_" + equipment_error
+		if _world.has_failed(): return "mechanical_equipment_world"
 	if not sample.get("pixelflyers",[]).is_empty():
 		var transfer: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,sample,
 			not _mechanical_lease_pause,not _mechanical_lease_pause)
@@ -2367,6 +2389,8 @@ func workbench_mechanical_release(lease_id: int) -> Dictionary:
 		_mutex.unlock()
 		return {"accepted":false,"reason":"stale_mechanical_lease"}
 	_mechanical_lease_active = false
+	_leased_equipment = false
+	_workbench_equipment_commands.clear()
 	_running = false
 	_published_physics_snapshot = null
 	_mutex.unlock()
@@ -2971,7 +2995,9 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 	_mutex.lock()
 	# An extracted replacement is still in flight after _lab_request is cleared.
 	# Do not admit an old-World command that its commit would silently discard.
-	var ok := not _mechanical_lease_active and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+	var owner := (_mechanical_lease_active and _leased_equipment and _mechanical_publication_fault.is_empty()) \
+		or (not _mechanical_lease_active and not _mechanical_replacement_required)
+	var ok := owner and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
 		and _prepared_physical_publication.is_empty() \
 		and _lab_request.is_empty() and _workbench_equipment_commands.size() < 16 \
 		and str(request.get("command","")) in ["configure","valve","drain","nozzle","tune","stop","observe"]
@@ -3387,21 +3413,8 @@ func _set_physical_usable_state_locked(frame: Dictionary, requests: Array = [], 
 				reason = "lab_pending"
 			elif _published_snapshot != null and _published_snapshot.simulation_failed:
 				reason = "simulation_failed"
-			elif requests.size() > PhysicalUsables.MAX_REQUESTS:
-				reason = "batch_capacity"
 			else:
-				var owners: Dictionary = {}
-				for request: Variant in requests:
-					if not request is Dictionary:
-						reason = "request_type"
-						break
-					reason = PhysicalUsables.request_error(request, frame)
-					if not reason.is_empty():
-						break
-					if owners.has(request.actor_id) or _physical_usable_inflight.has(request.actor_id):
-						reason = "actor_inflight"
-						break
-					owners[request.actor_id] = true
+				reason = PhysicalUsables.batch_error(requests, frame, _physical_usable_inflight)
 	if not reason.is_empty():
 		result.status = "refused"
 		result.reason = reason
@@ -3474,10 +3487,10 @@ func _consume_physical_usables(requests: Array, body_epoch: int, allowed: bool, 
 					return true
 			return false)
 		if allowed and not _paused and not _reset_requested and _lab_request.is_empty():
-			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
+			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent(), _workbench_equipment)
 		else:
 			frame.suspended = true
-			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent())
+			_physical_usables.advance(FIXED_TIMESTEP, _world, frame, admitted,_physical_world_extent(), _workbench_equipment)
 	_mutex.unlock()
 
 

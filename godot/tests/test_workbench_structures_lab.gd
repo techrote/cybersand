@@ -66,11 +66,20 @@ func run() -> void:
 	drag(Vector2i(62,90),Vector2i(86,95))
 	lab._set_property("material",7)
 	lab._physical.button_pressed = true
+	check(not lab.draft.foreground[0].has("traversal"),"old foreground stays open")
+	lab._traversal.select(2)
+	lab._traversal.item_selected.emit(2)
+	check(lab.draft.foreground[0].traversal == "drop","drop-through is separate from physical release")
 	lab._bond.select(0)
 	lab._link()
 	check(lab.draft.foreground[0].physical and lab.draft.foreground[0].joins == [first],"load and release independent")
 	check(lab.copy() and lab.paste(Vector2i(180,90)) and lab.draft.foreground[1].joins == [lab.draft.joins[2].id] \
 		and lab.draft.foreground[1].joins[0] != first,"assembly paste remaps references and offsets endpoints")
+	lab.arm("Ladder")
+	drag(Vector2i(102,90),Vector2i(108,123))
+	check(lab.draft.foreground.size() == 3 and lab.draft.foreground[2].traversal == "ladder","ladder shortcut authors a climbable")
+	lab.history(false)
+	lab.select("foreground",lab.draft.foreground[1].id)
 	check(lab.apply_draft(false),"Apply while paused · "+lab._notice.text)
 	if not check(bench.applied.has("structures"),"structure document adopted"): finish();return
 	var doc: Dictionary = bench.applied.structures.duplicate(true)
@@ -83,7 +92,11 @@ func run() -> void:
 	var values := Doc.effective(doc,cell,7)
 	check(values.strength == 5.0 and values.sources.strength == "second" and values.transfer == 0.6,"last region, then material then map per field")
 	check(Doc.effective(doc,cell,7,doc.joins[0]).strength == 6.0,"join overrides region")
+	check(doc.foreground[0].traversal == "drop" and doc.foreground[1].traversal == "drop","paste and Apply preserve contact")
 	var malformed := doc.duplicate(true)
+	malformed.foreground[1].traversal = "unknown"
+	check(not Doc.problem(malformed,Vector2i(512,512),Setup._stamp_material).is_empty(),"unknown contact refused")
+	malformed = doc.duplicate(true)
 	malformed.joins[1].id = first
 	check(not Doc.problem(malformed,Vector2i(512,512),Setup._stamp_material).is_empty(),"duplicate reference refused")
 	malformed = doc.duplicate(true)

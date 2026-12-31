@@ -1116,6 +1116,11 @@ per-rig limitations remain in the [catalog contract](../systems/actor-rigs.md).
 
 ## Actor usable values
 
+[Deckwalker](../operations/deckwalker.md) adds an opt-in rack of zero to six
+distinct catalogue heads on one Afterimage mount at 10 to 100 percent power.
+The same authored start holds two handling banks, keyboard bindings, optional
+health and time limit. Old Setup v2 documents keep their original tuning.
+
 **Current experimental USABLE-001 / ACT-005:** [actor usables](../systems/actor-usables.md)
 share the same catalogue across physical and retained sampled routes. The
 retained sampled route keeps the baseline budgets below. An expanded physical

@@ -129,10 +129,12 @@ static func _rect(values: Array) -> Rect2i:
 	return Rect2i(int(values[0]),int(values[1]),int(values[2]),int(values[3]))
 
 
-static func _rect_error(values: Variant, label: String, size: int) -> String:
+static func _rect_error(values: Variant, label: String, size: int, extent: Vector2i) -> String:
 	if not values is Array or values.size() != size: return "Invalid %s geometry." % label
 	for i: int in 4:
-		if not _int(values[i],0 if i < 2 else 1,2048): return "Invalid %s geometry." % label
+		# Only the origin follows the canvas. Area and device budgets stay local.
+		var high := extent[i] - 1 if i < 2 else 2048
+		if not _int(values[i],0 if i < 2 else 1,high): return "Invalid %s geometry." % label
 	return ""
 
 
@@ -148,7 +150,7 @@ static func validate(value: Variant, extent: Vector2i) -> String:
 	if value.valves.size() > MAX_VALVES: return "At most %d valves." % MAX_VALVES
 	var placed: Array[Rect2i] = []
 	for gate_values: Variant in value.valves:
-		var error := _rect_error(gate_values,"valve",4)
+		var error := _rect_error(gate_values,"valve",4,extent)
 		if not error.is_empty(): return error
 		var gate := _rect(gate_values)
 		if not canvas.encloses(gate.grow(1)) or gate.get_area() > MAX_GATE_CELLS:
@@ -157,7 +159,7 @@ static func validate(value: Variant, extent: Vector2i) -> String:
 			if other.intersects(gate): return "Valves must not overlap."
 		placed.append(gate)
 	if not value.drain.is_empty():
-		var error := _rect_error(value.drain,"drain",5)
+		var error := _rect_error(value.drain,"drain",5,extent)
 		if not error.is_empty(): return "Drain needs [x, y, width, height, cells per tick]."
 		var sink := _rect(value.drain)
 		if not canvas.encloses(sink) or sink.get_area() > MAX_DRAIN_CELLS:
@@ -180,7 +182,7 @@ static func validate(value: Variant, extent: Vector2i) -> String:
 		if not value.links is Array or value.links.is_empty() or value.links.size() > 8: return "Links must be a list of one to eight rows."
 		for link: Variant in value.links:
 			if not link is Dictionary or link.size() != 3 or not link.has_all(["when","at","do"]) or link.when not in LINK_WHEN: return "A link needs when (lit, wet or dry), at and do."
-			var error := _rect_error(link.at,"link",4)
+			var error := _rect_error(link.at,"link",4,extent)
 			if not error.is_empty(): return error
 			if not canvas.encloses(_rect(link.at)) or _rect(link.at).get_area() > MAX_GATE_CELLS: return "A link watches at most %d cells inside the canvas." % MAX_GATE_CELLS
 			var what: Variant = link.do
@@ -330,7 +332,7 @@ func _observe(world: Object, request: Dictionary, extent: Vector2i) -> void:
 			_refuse("observe: invalid region")
 			return
 		for i: int in 4:
-			if not _int(rect[i],0 if i < 2 else 1,MAX_OBSERVATION_SIDE if i >= 2 else 2048):
+			if not _int(rect[i],0 if i < 2 else 1,MAX_OBSERVATION_SIDE if i >= 2 else extent[i] - 1):
 				_refuse("observe: invalid region")
 				return
 		var area := _rect(rect)
@@ -655,6 +657,42 @@ func _place_full(world: Object, cell: Vector2i, column: bool) -> bool:
 	_cell_emissions += 1
 	if column: _column_injections += 1
 	return true
+
+
+# The local pilot uses the same serial and controls as the Water panel.
+# Resolve from a copied rig origin on the exclusive World owner. No pointer
+# coordinate or device index from a producer is trusted.
+func nearby_device(origin: Vector2) -> Dictionary:
+	if not configured: return {}
+	var nearest := {}
+	var limit := 14.0 * 14.0
+	for index: int in range(_valves.size() + 2):
+		var area: Rect2i
+		var kind: String
+		var active: bool
+		if index < _valves.size():
+			area = _valves[index].rect
+			kind = "valve"
+			active = _valves[index].open
+		elif index == _valves.size():
+			if not _drain.has_area(): continue
+			area = _drain
+			kind = "drain"
+			active = _drain_open
+		else:
+			if _nozzle.x < 0: continue
+			area = Rect2i(_nozzle, Vector2i.ONE)
+			kind = "nozzle"
+			active = _nozzle_on
+		var cell := Vector2i(origin.floor()).clamp(area.position, area.end - Vector2i.ONE)
+		var distance := origin.distance_squared_to(Vector2(cell) + Vector2(0.5,0.5))
+		if distance > limit: continue
+		limit = distance
+		var label := ("valve %d" % (index + 1)) if kind == "valve" else kind
+		if kind == "nozzle" and _pump: label = "pump outlet"
+		nearest = {"kind":kind, "index":index if kind == "valve" else 0, "cell":cell,
+			"serial":serial, "active":active, "label":("Stop " if active else "Start ") + label}
+	return nearest
 
 
 func receipt() -> Dictionary:

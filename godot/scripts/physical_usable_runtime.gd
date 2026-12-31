@@ -5,6 +5,7 @@ extends RefCounted
 # controller or main-thread callback crosses this copied-value boundary.
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const MAX_ACTORS: int = Capacity.MAX_ACTORS
 const MAX_REQUESTS: int = Capacity.MAX_ACTORS
 const MAX_DEVICES: int = Capacity.MAX_ACTORS * 2
@@ -45,14 +46,25 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		source_diagnostic.clear()
 
 	func advance_physical(delta: float, world: Object, next_frame: Dictionary, requests: Array,
-			extent: Vector2i = Vector2i(1024,1024)) -> void:
-		if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
+			extent: Vector2i = Vector2i(1024,1024), liquid_devices = null, joined: bool = false) -> void:
+		# Keep the smaller diagnostic worlds. Longer canvases must satisfy the
+		# ordinary Setup contract. Read and write budgets scale only with actors.
+		var small := extent.x > 0 and extent.y > 0 and extent.x <= 2048 and extent.y <= 2048
+		if not small and not CanvasLimits.valid(extent):
 			last_error = "world_extent"
 			return
 		var error: String = CyberPhysicalUsableRuntime.frame_error(next_frame)
 		if not error.is_empty():
 			last_error = error
 			return
+		if joined:
+			# The ordinary worker preflights the entire batch at mailbox admission.
+			# A joined Structures turn has no such enqueue, so do it here before
+			# advancing any charge, fuses, processors or liquid machinery.
+			error = CyberPhysicalUsableRuntime.batch_error(requests, next_frame)
+			if not error.is_empty():
+				last_error = error
+				return
 		if int(next_frame.epoch) < epoch:
 			last_error = "epoch"
 			return
@@ -86,6 +98,11 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			or (world.has_method(&"has_failed") and bool(world.has_failed())):
 			last_error = "world_unavailable"
 			return
+		if joined and liquid_devices != null and liquid_devices.configured:
+			liquid_devices.before_tick(world)
+			if world.has_failed():
+				last_error = "liquid_equipment_world"
+				return
 		run_id = str(next_frame.run_id)
 		frame = next_frame.duplicate(true)
 		last_error = ""
@@ -138,16 +155,22 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 				continue
 			seen[owner] = true
 			last_sequences[owner] = int(request.sequence)
-			_execute(request, world)
-		_observe_local(world)
+			_execute(request, world, liquid_devices)
+		_observe_local(world, liquid_devices)
 		active_world = null
 
-	func _observe_local(world: Object) -> void:
+	func _observe_local(world: Object, liquid_devices) -> void:
 		# A small contiguous native patch is sufficient for choosing nearby
 		# work. Effect/recipe work has priority over optional observation reads.
 		for pose: Dictionary in frame.actors:
 			var owner: int = int(pose.actor_id)
 			_actors[owner]["cell_patch"] = {}
+			if pose.get("rack", false):
+				_actors[owner]["interaction"] = _nearby(pose, world, liquid_devices)
+				_actors[owner]["storage"] = device_history.get(_history_key(pose), {"state":"inactive"}).duplicate()
+				_actors[owner]["direction"] = pose.direction
+				_actors[owner]["muzzle"] = pose.muzzle
+				_actors[owner]["rack"] = true
 			if read_count_last + 81 > _read_limit:
 				continue
 			var center: Vector2 = Vector2(pose.muzzle) + Vector2(pose.direction).normalized() * 6.0
@@ -163,12 +186,62 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 	func _actor_frame(owner: int) -> Dictionary:
 		return CyberPhysicalUsableRuntime.actor_row(frame, owner)
 
-	func _execute(request: Dictionary, world: Object) -> void:
+	# Use actor-relative distance for hand controls even with a detached tool.
+	# A dry circuit instead needs an attached, unobstructed physical muzzle.
+	func _nearby(pose: Dictionary, world: Object, liquid_devices) -> Dictionary:
+		if liquid_devices != null:
+			var device: Dictionary = liquid_devices.nearby_device(pose.owner_origin)
+			if not device.is_empty():
+				var end := Vector2(device.cell) + Vector2(0.5, 0.5)
+				var owner: int = pose.actor_id
+				for point: Vector2i in _line_points(pose.owner_origin, end, MAX_TRACE_STEPS):
+					if point == device.cell: break
+					var body := _body_at(point)
+					if body > 0 and body_owners.get(body, -1) == owner: continue
+					var material := _read(point, world)
+					if body != 0 or (material != EMPTY and material not in LIQUIDS): return {}
+				return device
+		if pose.state not in ["none", "held"] or not _source_clear(pose, world): return {}
+		var hit := _trace_contact(pose.muzzle, pose.muzzle + pose.direction * 14.0, world)
+		# Spark 34 couples to Metal 28 in the native signal kernel. Never
+		# overwrite a terminal, an intervening obstruction or a rigid mask.
+		if hit.get("material") == 28 and hit.get("body_id") == 0 and _body_at(hit.previous) == 0:
+			return {"kind":"metal", "index":0, "cell":hit.point, "outlet":hit.previous, "label":"Pulse Metal"}
+		return {}
+
+
+	func _interact(request: Dictionary, pose: Dictionary, world: Object, liquid_devices) -> void:
+		var target := _nearby(pose, world, liquid_devices)
+		var actor: Dictionary = _actors[pose.actor_id]
+		var reason := "no_device_in_reach"
+		var written := 0
+		if target.get("kind") == "metal":
+			if actor.cooldown > 0.00001: reason = "cooldown"
+			elif actor.charge < 3.0: reason = "resource"
+			elif not _write_if_empty(target.outlet, 34, world): reason = "blocked_terminal"
+			else:
+				actor.charge -= 3.0
+				actor.cooldown = 0.25
+				reason = "pulsed"
+				written = 1
+		elif not target.is_empty():
+			liquid_devices.command(world, {"command":target.kind, "serial":target.serial,
+				"index":target.index, "open":not target.active, "on":not target.active}, world_extent)
+			reason = "operated"
+		actor.last_result = reason
+		_store_receipt(request, reason in ["operated", "pulsed"], true, reason, written)
+		receipts[pose.actor_id]["target"] = target
+
+
+	func _execute(request: Dictionary, world: Object, liquid_devices) -> void:
 		var owner: int = int(request.actor_id)
 		var actor: Dictionary = _actors[owner]
 		var pose: Dictionary = _actor_frame(owner)
-		var definition: Dictionary = Catalog.entry(int(request.usable_index))
 		var operation: String = str(request.operation)
+		if operation == "interact":
+			_interact(request, pose, world, liquid_devices)
+			return
+		var definition: Dictionary = Catalog.entry(int(request.usable_index))
 		var category: StringName = StringName(str(definition.category))
 		var writes_before: int = write_count_last
 		source_diagnostic.clear()
@@ -511,10 +584,11 @@ func step(delta: float, world: Object, frame: Dictionary, requests: Array = [],
 
 
 func advance(delta: float, world: Object, frame: Dictionary, requests: Array = [],
-		extent: Vector2i = Vector2i(1024,1024)) -> void:
+		extent: Vector2i = Vector2i(1024,1024), liquid_devices = null, joined: bool = false) -> String:
 	# The worker publishes its detached snapshot at the completed-image boundary.
 	# Advancing there must not construct a second snapshot whose return is unused.
-	_engine.advance_physical(delta, world, frame, requests, extent)
+	_engine.advance_physical(delta, world, frame, requests, extent, liquid_devices, joined)
+	return _engine.last_error
 
 
 func snapshot() -> Dictionary:
@@ -547,7 +621,7 @@ static func frame_error(frame: Dictionary) -> String:
 			return "actor_type"
 		if not _allowed_keys(row, ["actor_id", "generation", "equipment_epoch", "instance_id", "usable_index",
 			"state", "body_id", "position", "rotation", "half_extents", "muzzle", "direction", "owner_origin",
-			"active", "lease_deadline", "parts"]):
+			"active", "lease_deadline", "parts", "rack"]) or not row.get("rack", false) is bool:
 			return "actor_fields"
 		for key: String in ["actor_id", "generation", "equipment_epoch", "usable_index", "body_id", "lease_deadline"]:
 			if not row.get(key) is int:
@@ -627,6 +701,20 @@ static func frame_error(frame: Dictionary) -> String:
 	return ""
 
 
+# The frame has already passed frame_error. No request may displace an
+# outstanding use, even when it has been extracted from the worker mailbox.
+static func batch_error(requests: Array, frame: Dictionary, inflight: Dictionary = {}) -> String:
+	if requests.size() > MAX_REQUESTS: return "batch_capacity"
+	var owners := {}
+	for request: Variant in requests:
+		if not request is Dictionary: return "request_type"
+		var reason := request_error(request, frame)
+		if not reason.is_empty(): return reason
+		if owners.has(request.actor_id) or inflight.has(request.actor_id): return "actor_inflight"
+		owners[request.actor_id] = true
+	return ""
+
+
 static func request_error(request: Dictionary, frame: Dictionary) -> String:
 	if request.size() != REQUEST_KEYS.size():
 		return "request_fields"
@@ -646,11 +734,12 @@ static func request_error(request: Dictionary, frame: Dictionary) -> String:
 			return key
 	if int(request.sequence) < 0 or not request.get("request_id") is String or str(request.request_id).is_empty():
 		return "sequence"
-	if int(request.usable_index) < 0 or int(request.body_id) < 1 or not request.get("instance_id") is String or str(request.instance_id).is_empty():
+	var interaction: bool = request.operation == "interact" and row.get("rack", false)
+	if (int(request.usable_index) < 0 and not interaction) or int(request.body_id) < 1 or not request.get("instance_id") is String or str(request.instance_id).is_empty():
 		return "not_equipped"
 	if not _finite_number(request.get("power")) or float(request.power) < 0.0 or float(request.power) > 1.0:
 		return "power"
-	if not request.get("operation") is String or str(request.operation) not in ["use", "alternate", "deploy"]:
+	if not request.get("operation") is String or (str(request.operation) not in ["use", "alternate", "deploy"] and not interaction):
 		return "operation"
 	if bool(frame.get("suspended", true)) or not bool(row.active) or int(frame.tick) >= int(row.lease_deadline):
 		return "lease_or_cancel"

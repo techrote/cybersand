@@ -1274,7 +1274,7 @@
         "The catalogue contains 12 material tools, 10 swept ballistic payloads and 10 fixed processors/responders with stable U01-U32 identities. ACT-005 binds the complete catalogue to physical equipment while retaining the sampled USABLE-001 route.",
         "Physical equipment actions use the shared physical issued-observation envelope with explicit equipment identity, independent aim and power. The retained sampled session has its own actor epoch/sequence/lease stream. Only the serialized cellular owner performs material queries and writes.",
         "Committed projectiles/devices survive input release, freeze on pause and clear with their World/reset lifetime. Real processors drop, settle and fix before worker admission; complete batch preflight and blocked outputs prevent partial consumption.",
-        "Recipe accounting measures authored cell slots, not exact Water mass, heat, momentum or chemistry conservation. All 41 physical rigs have explicit default loadout policies; general inventory/economy, health/damage and complete physical replay remain outside this increment."
+        "Recipe accounting measures authored cell slots, not exact Water mass, heat, momentum or chemistry conservation. Deckwalker can fit up to six unique heads to one physical chassis and operate a nearby valve, drain or nozzle. Switching heads preserves charge, cooldown and processor history."
       ],
       "sources": [
         "../godot/scripts/usable_catalog.gd",
@@ -1282,6 +1282,8 @@
         "../godot/scripts/usable_session.gd",
         "../godot/scripts/physical_usable_runtime.gd",
         "../godot/scripts/physical_usable_loadouts.gd",
+        "../godot/scripts/deckwalker_kit.gd",
+        "../godot/scripts/workbench_liquid_equipment.gd",
         "../godot/scripts/simulation_worker.gd"
       ]
     },
@@ -1294,12 +1296,13 @@
       ],
       "facts": [
         "Physical actions share issued-observation identity and additionally carry usable_index, instance_id and equipment_epoch; copied requests and receipts are scoped to run, actor, generation, equipment/body identity and request ID.",
-        "Worker admission is atomic for at most eight requests globally and one pending request per actor, counting extracted in-flight work. Explicit refusals do not replace already admitted queued work.",
+        "Worker admission is atomic for at most one pending request per actor, counting extracted in-flight work. The default authored capacity is eight actors and the global maximum is 4096. Explicit refusals do not replace already admitted queued work.",
         "Cancellation is serialized with material consumption; old generations, expired leases, reset epochs and duplicate receipts cannot apply a new transaction or repeat recoil. Already committed projectiles and devices remain until their normal or World lifetime ends."
       ],
       "sources": [
         "../godot/scripts/physical_actor_session.gd",
         "../godot/scripts/physical_usable_equipment.gd",
+        "../godot/scripts/workbench_sandbox_capacity.gd",
         "../godot/scripts/simulation_worker.gd",
         "../godot/scripts/physical_usable_runtime.gd"
       ]

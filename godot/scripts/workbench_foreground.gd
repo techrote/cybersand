@@ -7,6 +7,7 @@ const Document = preload("res://scripts/workbench_structures_document.gd")
 const MAX_PARTS := 64
 const COSMETIC_TURNS := 90
 var fade := false
+var traversal := preload("res://scripts/deckwalker_traversal_field.gd").new()
 var _bench: Control
 var _fronts := {}
 var _serial := 0
@@ -32,7 +33,9 @@ func install(assemblies: Array, replace: bool = false) -> void:
 		clear()
 		_turn = 0
 	var next := {}
+	var has_contact := false
 	for row: Dictionary in assemblies:
+		has_contact = has_contact or row.has("traversal")
 		var prior: Dictionary = _fronts.get(row.id,{})
 		if not prior.is_empty() and (prior.phase != "attached" or prior.source == row):
 			next[row.id] = prior
@@ -51,13 +54,25 @@ func install(assemblies: Array, replace: bool = false) -> void:
 	for id: String in _fronts:
 		if not next.has(id) and _fronts[id].phase != "attached": next[id] = _fronts[id]
 	_fronts = next
+	# A prepared actor session owns a private World2D. Parenting solver
+	# geometry to the displayed canvas would leave it in the host's space.
+	var session: Node = host.physical_actor_session
+	traversal.sync(session,_fronts if is_instance_valid(session) else {})
+	if is_instance_valid(session):
+		var runner := int(_bench.applied.get("deckwalker",{}).get("actor",0))
+		var selected: int = session.slot_for_instance(runner) if runner > 0 else -1
+		for slot: int in session._rigs.size():
+			var rig: Variant = session._rigs[slot]
+			if has_contact or selected == slot: rig.enable_traversal(traversal)
+			else: rig.disable_traversal(traversal)
 	_redraw_fronts()
 
 
 func state(id: String) -> Dictionary:
 	var entry: Dictionary = _fronts.get(id,{})
 	if entry.is_empty(): return {}
-	return {"phase":entry.phase,"body_id":entry.body_id,"generation":entry.generation,
+	return {"phase":entry.phase,"traversal":entry.source.get("traversal","pass") if entry.phase == "attached" else "released",
+		"body_id":entry.body_id,"generation":entry.generation,
 		"reason":entry.reason,"release_turn":entry.start,"entry_turn":entry.get("entered",-1)}
 
 
@@ -66,6 +81,7 @@ func release(id: String, ctl: Node) -> bool:
 	if entry.is_empty() or entry.phase != "attached" or not ctl.active() or not ctl.material._boundary():
 		return false
 	_turn = ctl.completed_intervals
+	traversal.retire(id)
 	entry.start = _turn
 	entry.phase = "waiting" if entry.source.physical else "cosmetic"
 	if entry.phase == "waiting": _try_entry(entry,ctl)
@@ -159,6 +175,8 @@ func _redraw_fronts() -> void:
 		if entry.phase == "waiting": opacity = 0.22
 		elif entry.phase == "cosmetic": opacity = clampf((COSMETIC_TURNS-(_turn-entry.start))/24.0,0.0,1.0)
 		piece.mat.set_shader_parameter("front_opacity",opacity)
+		var role: String = entry.source.get("traversal","") if entry.phase == "attached" else ""
+		piece.mat.set_shader_parameter("front_role",Document.TRAVERSAL.find(role)+1)
 
 
 func _process(_delta: float) -> void:
@@ -247,12 +265,24 @@ uniform vec4 front_boxes[64];
 uniform vec4 front_axes[64];
 uniform int front_parts = 0;
 uniform float front_opacity = 1.0;
+uniform int front_role = 0;
 uniform float front_pixel = 0.5;
 uniform bool front_fade = false;
 vec4 front_face(vec4 face, vec2 p) {
 	vec2 edge = min(floor(p),vec2(piece_size)-1.0-floor(p));
 	if (min(edge.x,edge.y) < 1.0) face.rgb *= 0.66;
 	if (all(equal(edge,vec2(1.0)))) face.rgb = mix(face.rgb,vec3(0.95,0.80,0.51),0.75);
+	// The authored material remains visible. Open spaces between ladder
+	// rungs and a thin lit edge distinguish climbing, jumping and trim.
+	if (front_role == 3) {
+		float rung = mod(floor(p.y), 4.0);
+		if (edge.x >= 1.0 && rung > 0.0) face.a *= 0.18;
+		else if (rung == 0.0) face.rgb = mix(face.rgb,vec3(0.94,0.75,0.44),0.48);
+	} else if (front_role > 0 && p.y < 1.0) {
+		vec3 band = front_role == 2 && mod(floor(p.x),8.0) < 2.0 ?
+			vec3(0.36,0.95,0.83) : vec3(0.94,0.75,0.44);
+		face.rgb = mix(face.rgb,band,0.55);
+	}
 	face.a *= front_opacity;
 	if (front_parts == 0 || front_opacity < 0.4) return face;
 	vec2 cell = pose_origin + turned(p);

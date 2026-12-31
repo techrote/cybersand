@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental U01-U32 catalogue, physical equipment and deployed processors; retained sampled equipment compatibility, copied control and native material authority
 canonical-for: [actor-usables-catalogue, actor-usable-behaviour, actor-usable-control]
-last-reviewed: 2026-10-19
+last-reviewed: 2026-12-30
 related-documents: [physical-actor-rigs.md, actor-rigs.md, actor-control-prototypes.md, materials-and-rule-kernels.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md, ../operations/local-build-and-validation.md, ../reference/status-and-roadmap.md, ../audits/2026-10-19-act005-physical-usables.md]
 ---
 
@@ -38,7 +38,48 @@ placement are compatibility behavior; physical equipment does not borrow those
 spatial or ownership assumptions. Neither route exposes a Rapier RID or live body
 reference to a producer.
 
-## Desktop controls
+## Deckwalker loadout in Shared Workbench
+
+**Current Windows candidate.** Open **Deckwalker** with **Ctrl+Shift+D**.
+Under **Loadout**, choose any of U01–U32
+from the second picker and add it with **+**. The first picker lists the
+heads already in the rack. **First** chooses the initial head, **−** removes
+the selection and **Apply + restart** rebuilds the authored start. The
+[kit](../../godot/scripts/deckwalker_kit.gd) stores up to six unique catalogue
+IDs in order and a power limit of 10–100%. The first ID must agree with the
+runner's authored control. An empty rack leaves the mount bare. Existing
+setups without the optional Deckwalker extension retain their own controls.
+
+| Default | Action |
+|---|---|
+| Pointer or right stick | Aim the physical wrist. The small coloured sight shows its actual direction. Mouse painting stays separate. |
+| M or right trigger | Hold to repeat a tool, tap for one payload or release a processor for installation. |
+| Slash, tap Alt or left trigger | Pulse a tool at 35% power or activate an eligible U16, U17 or U19. |
+| Comma or D-pad left | Tap to change heads on the attached chassis. Finish any pending use first. |
+| N / U or D-pad down / up | Drop / recover the same body within eight cells of a clear grip. |
+| I or D-pad right | Operate the nearest visible valve, drain or nozzle within 14 cells, including a pumped outlet. Alternatively aim an attached, clear muzzle at Metal within 14 cells to place one native Spark beside it for three charge. |
+
+The World owner resolves the target from the accepted pose. It tests a
+short line from the host for device access. A closer occluded control
+blocks selection of a farther one. A valve request changes the device's
+commanded state. The gate can still wait on occupied cells during closure.
+The normal native signal rules decide whether a Spark powers anything.
+Use the observed target, result and receipt to distinguish these outcomes.
+
+With Breakable running, a fresh Deckwalker start defaults to **Click paints**.
+Choose **Click blasts** or **Click cuts** on the Breakable bar to use those
+editor gestures. Selecting a PAINT tool or material restores **Click paints**.
+
+The runner's mounted chassis, current charge, cooldown and installed processor
+history stay with that actor when switching pilots. Head selection changes
+the equipment epoch. A loose or installed chassis cannot be retooled. Step
+clear as the processor settles. Support loose feed material so it reaches
+the cyan ports and keep amber outlets clear. Observe stock, remaining life
+and successful cycles on a placed processor. Other actors retain their own
+equipment. Saving the editable start records the initial rack and power.
+Restart discards spent charge, payloads, processing and loose poses.
+
+## F5 and sampled compatibility controls
 
 Open **F5**, select the actor rig as usual, then choose equipment. **Equip only**
 changes the current human actor through its admitted equipment action. A physical
@@ -82,7 +123,7 @@ Changing equipment while a trigger is held requires release before rearming.
 | U11 `glass_scorer` | Glass Scorer | Thin cut restricted to supported glass IDs. |
 | U12 `acid_wash` | Acid Wash | Deposits Acid into reachable empty slots; later corrosion is native material behaviour. |
 
-Right click gives a single tool pulse at 35% selected power. It does not reduce
+The alternate action gives a single tool pulse at 35% selected power. It does not reduce
 the fixed stamp/bead pattern itself. Direct edits refuse Wall/composed body
 occupancy; the sampled route additionally protects its sampled actor hulls.
 Physical source and target checks use individual body IDs, including detached
@@ -240,6 +281,14 @@ Earlier publications do not alias mutable runtime dictionaries.
 
 ## Bounded work and capacities
 
+These are base budgets. The physical owner scales the collective counters
+by the number of admitted eight-actor groups, rounded up. A Deckwalker rack
+uses one mounted chassis, so it can run only one installed processor at a time.
+Physical equipment receives the committed [Workbench canvas](../../godot/scripts/workbench_canvas_limits.gd)
+extent, including a long side up to 8192 cells within the 8,388,608-cell
+limit. Canvas size does not increase the budgets below. The sampled
+compatibility route retains its 1024 × 1024 bounds.
+
 | Limit | Current value |
 |---|---:|
 | Actor equipment slots | 8 |
@@ -271,11 +320,9 @@ mass, heat, momentum or chemical stoichiometry. Native ID emission initializes
 the native compact state for that material; later phase/reaction behaviour remains
 owned by the material engine.
 
-CYSD1 saves do not resume committed equipment state. Learned inference, general
-inventory/economy, actor health/damage, programmable material-graph items,
-exact thermodynamics/chemistry and target-PC feel acceptance remain outside this
-increment. The physical chassis is a bounded equipment demonstration, not a
-general inventory or arbitrary object-transfer system.
+CYSD1 saves do not resume committed equipment state. Actor health belongs to
+the optional gameplay rules. General economy, arbitrary object transfer,
+learned inference and exact thermodynamics remain outside the equipment owner.
 
 ## Validation
 
@@ -285,6 +332,9 @@ Focused source tests are:
 godot --headless --path godot -s res://tests/test_usables.gd
 godot --headless --path godot -s res://tests/test_usable_session.gd
 godot --headless --path godot -s res://tests/test_actor_usables_integration.gd
+godot --headless --path godot -s res://tests/test_physical_usables_runtime.gd
+godot --headless --path godot -s res://tests/test_deckwalker_kit.gd
+godot --headless --path godot -s res://tests/test_deckwalker_equipment_play.gd -- --map=deckwalker --pilot-by-instance --desk --lighting
 ```
 
 The [build guide](../operations/local-build-and-validation.md#physical-usable-validation)
