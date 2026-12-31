@@ -23,6 +23,7 @@
 
 #include "render_snapshot_internal.hpp"
 #include "persistent_worker_pool.hpp"
+#include "wave_rows.hpp"
 
 #include <algorithm>
 #include <functional>

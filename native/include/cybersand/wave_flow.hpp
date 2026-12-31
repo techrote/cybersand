@@ -289,6 +289,8 @@ struct WaveFlowDiagnostics {
     std::uint64_t column_rows = 0, deep_rows = 0, deep_columns = 0;
     std::uint64_t internal_faces = 0, boundary_faces = 0, boundary_transfers = 0;
     std::uint64_t body_columns = 0, body_presses = 0;
+    // Pool columns settled as one packed run, and their rows (in column_rows too).
+    std::uint64_t pool_columns = 0, pool_rows = 0;
 };
 
 }  // namespace cybersand
