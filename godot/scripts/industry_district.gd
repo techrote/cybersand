@@ -37,14 +37,15 @@ static func plant() -> Dictionary:
 		# The service shaft controls the existing Water owner. A wet
 		# sensing pad at the bottom gates another supply of Seed.
 		["switch",1330,750,{"drive":"nozzle"}],
-		["sensor",1450,750,{"sensor":"material","material":3,"inlet":[-10,0]}],
+		["sensor",1450,750,{"sensor":"material","material":3,"inlet":[-10,12]}],
 		["hopper",1468,750,{"material":19,"flow":"out","outlet":[8,-3],"stored":18,"links":[16],"period":64}],
 		["hopper",1516,750,{"material":3,"flow":"out","outlet":[-10,-2],"stored":32,"period":21}],
 		["sensor",1322,658,{"sensor":"near","drive":"valve:1"}],
 		["hopper",1301,658,{"material":28,"stored":18,"flow":"in"}],
 		["firewarden",893,746,{"mode":"persistent","stored":24}],
 		["sensor",1136,824,{"sensor":"lamp","inlet":[-7,1]}],
-		["hopper",1152,824,{"links":[22],"material":3,"stored":28,"flow":"out"}],
+		["hopper",1145,824,{"outlet":[10,1],"links":[22],"material":3,"stored":28,"flow":"out","period":2}],
+		["hopper",1110,824,{"material":3,"flow":"out","outlet":[9,0],"stored":1}],
 	]:
 		var u := Plan.unit(layout.next_id,part[0],Vector2i(part[1],part[2]),part[3])
 		u.existing = true
@@ -88,16 +89,20 @@ static func changes(lab: bool) -> Dictionary:
 		[1272,582,5,25,STEEL],[1264,607,24,4,STEEL],[1349,602,1,58,58],
 		[1370,651,12,9,35],[1382,644,12,16,35],[1384,624,6,20,35],
 		[1224,734,20,18,28],[1244,742,12,10,29],[1296,737,10,15,13],
-		[905,738,6,10,STEEL],[911,742,44,6,27],[955,738,6,10,STEEL],
+		[1011,748,6,4,STEEL],[905,738,6,10,STEEL],[911,742,44,6,27],[955,738,6,10,STEEL],
 		[931,735,3,7,7],[930,732,5,3,6],[1153,738,8,10,35],[1141,727,12,21,28]])
 	# Wet undercroft and nursery. All stock and roots are in Play.
 	s.append_array([[1352,744,6,8,STEEL],[1358,752,86,14,0],[1358,766,86,7,CAST],
 		[1358,756,86,10,3],[1436,746,8,10,3],[1444,742,3,10,STEEL],
 		[1472,752,40,5,214],[1471,747,2,5,STEEL],[1511,747,2,5,STEEL],
-		[1474,750,36,2,3],[1479,748,19,2,19],[1493,751,1,1,236],
-		[1493,718,1,33,236],[1484,725,19,1,236],[1487,733,14,1,236],
+		[1474,750,36,2,3],[1479,748,6,2,19],[1493,751,1,1,236],
+		[1490,748,2,4,35],[1494,748,2,4,35],[1492,748,2,3,0],
+		[1492,751,1,1,3],[1499,751,1,1,216],[1504,751,1,1,236],
 		[1528,724,8,28,11],[1523,734,5,8,11],
-		[1111,821,15,5,28],[1126,825,3,1,28],[1129,825,1,1,231],
+		# A full drop from the small hopper wakes a Moist Cell.
+		# Its Synaptech trace terminates at a Signal Lamp watched by #22.
+		[1116,820,3,6,35],[1120,820,3,5,35],[1119,825,1,1,224],
+		[1120,825,9,1,146],[1129,825,1,1,231],[1160,824,3,2,233],
 		[1166,820,4,6,STEEL],[1169,830,4,30,STEEL],[1188,846,8,14,29],
 		[1196,837,8,23,28],[1350,848,9,12,STEEL],[1359,850,62,10,3],[1421,848,9,12,STEEL]])
 	# Bevelled pipe collars, suspension cables and inspection windows
@@ -110,6 +115,21 @@ static func changes(lab: bool) -> Dictionary:
 				trim.append_array([[x-2,y+offset,10,4,STEEL],[x-2,y+offset,10,1,LIP]])
 	for x: int in [894,1040,1142,1300,1444]:
 		trim.append_array([[x,582,36,4,STEEL],[x+4,586,28,2,LIP],[x+2,582,1,11,51],[x+32,582,1,11,51]])
+	# A wire trellis on the wall behind the live growth bed.
+	trim.append_array([[1493,701,1,51,28],[1504,701,1,51,28]])
+	for y: int in range(701,748,7):
+		trim.append_array([[1484,y,30,1,STEEL],[1491,y,5,1,LIP],[1502,y,5,1,LIP]])
+	# A bank of meters on each service line. The actual frame and
+	# accepted port indicators remain on Play in front of the housing.
+	for bank: Array in [[1056,660,25],[1212,660,34],[987,748,26],[1463,752,12],[1512,752,10],[1105,826,13]]:
+		var x: int = bank[0]
+		var y: int = bank[1]
+		var w: int = bank[2]
+		trim.append_array([[x,y-19,w,16,51],[x+1,y-18,w-2,15,STEEL],[x+1,y-17,w-2,1,LIP],
+			[x+2,y-14,w-4,9,51],[x+2,y-5,w-4,1,LIP]])
+		for a: int in range(x+3,x+w-3,6):
+			trim.append_array([[a,y-13,4,6,35],[a+1,y-13,1,6,LIP],[a,y-7,4,1,28]])
+	if lab: s.append_array([[959,642,15,7,7],[961,640,11,11,7],[963,639,7,13,7],[965,651,3,1,STEEL],[966,652,1,1,STEEL],[959,645,15,1,STEEL],[963,638,7,1,106],[963,635,7,3,3]]) # A salt collar releases the timber spool.
 	for row: Dictionary in plant().units: s.append(Plan.stamp(row))
 	return patch
 
@@ -138,7 +158,8 @@ static func dress(map: Dictionary, lab: bool) -> void:
 			[885,750],[995,750],[1128,750],[1224,754],[1330,754],[1450,754],[1520,754],
 			[977,828],[1132,828],[1212,828],[1340,832],[1497,828],[1272,582]]:
 		doc.regions.append({"id":"rib-%d-%d" % xy,"box":[xy[0],xy[1],10,5],"fixed":true})
-	doc.joins.append({"id":"crane-pin","a":[1273,603],"b":[1273,604],"ma":62,"mb":62})
+	doc.regions.append({"id":"crane-head","box":[1272,586,5,18],"fixed":true})
+	doc.joins.append({"id":"crane-pin","a":[1273,603],"b":[1273,604],"ma":62,"mb":62,"strength":25.0,"bending":25.0})
 	for part: Array in [
 		["crane-walk",1229,607,34,3,"drop"],["crane-step",1198,634,36,3,"drop"],
 		["walkway",1104,660,28,2,"drop"],["lift",1112,518,6,139,"ladder"],

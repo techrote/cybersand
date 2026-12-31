@@ -77,4 +77,26 @@ func exercise() -> void:
 	if not await replacement(previous): return
 	check(bench.applied.deckwalker.industry.tools.mode=="finite","finite restart")
 	check(bench.applied.deckwalker.kit.items.front()=="sand_scatter","preset equipped")
-	print("APPLIED ",bench.applied.deckwalker.industry.tools.mode," ",bench.route._rows)
+	if not check(bench.route._rows.size()==1 and bench.route._rows[0].action=="produce","authored contract"): return
+	check(bench.route._rows[0].region==[1220,657,5,3],"contract follows selected grinder footprint")
+	if host.paused and not check(bench.toggle_pause(),"play edited start"): return
+	if not await turns(52): return
+	check(bench.route.progress==1 and bench.route.receipts.size()==1,"new accepted mill batch completes contract")
+	var item := equipment()
+	check(item.stock.mode=="finite" and item.stock.amounts.get(2)==32 and item.name=="Scree curtain","starting supplies installed")
+	key(KEY_M,true)
+	await turns(21)
+	key(KEY_M,false)
+	await turns(5)
+	var after := equipment()
+	print("FINITE ",after.stock," ",after.last_receipt)
+	check(after.charge<item.charge and after.stock.amounts.get(2)<32,"real accepted scatter consumes Sand and charge")
+	check(bench.applied.deckwalker.industry.tools.stock.start["2"]==32,"play cannot rewrite authored bins")
+	await capture("industry-finite")
+	previous = host.get_instance_id()
+	if not check(bench.deckwalker.retry(),"restart after consumption"): return
+	if not await replacement(previous): return
+	check(bench.route.progress==0 and bench.route.receipts.is_empty(),"no completion retained")
+	if host.paused and not check(bench.toggle_pause(),"fresh play"): return
+	if not await turns(7): return
+	check(equipment().stock.amounts.get(2)==32,"retry rebuilds authored stock")

@@ -126,6 +126,7 @@ func _init() -> void:
 	_preset.custom_minimum_size.x = 200
 	_preset.size_flags_horizontal = SIZE_EXPAND_FILL
 	presets.add_child(_preset)
+	_preset.get_popup().max_size = Vector2i(0,458)
 	_preset.item_selected.connect(_load_preset)
 	button(presets,"Original",_reset,"Clear this head’s overrides. Choose Legacy in Resources for original costs and sinks.")
 	_delete = button(presets,"Delete copy",_delete_copy,"Remove the selected copy from this computer")

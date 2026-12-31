@@ -201,6 +201,86 @@ func modes_and_masks() -> void:
 	check(view(1).remaining==0 and view(2).remaining>0 and view(3).remaining==-1,"finite, extended and persistent lifetime")
 
 
+func safeguards() -> void:
+	if not reset([row(1,"switch",100,{"drive":"valve:1"}),
+		row(2,"hopper",120,{"links":[1],"stored":2,"flow":"out"}),
+		row(3,"hopper",130,{"links":[1],"when":"none","stored":2,"flow":"out"}),
+		row(4,"hopper",140,{"material":3,"flow":"in","period":1}),
+		row(5,"firewarden",160,{"period":1}),
+		row(6,"firewarden",190,{"mode":"persistent","period":1}),
+		row(7,"brine_splitter",220,{"period":1}),
+		row(8,"hopper",243,{"links":[2],"when":"none","stored":1,"flow":"out"})]): return
+	world.emit_disc(157,117,0,6)
+	world.emit_disc(187,117,0,6)
+	world.water_experiment_fill_rect(Vector2i(137,121),Vector2i.ONE,127,0)
+	world.emit_disc(217,121,0,24)
+	world.emit_disc(217,120,0,24)
+	world.emit_disc(223,120,0,13)
+	step()
+	check(view(1).state=="disconnected" and view(2).state=="disconnected" and view(3).state=="disconnected"
+		and view(2).stored==2 and view(3).stored==2,"missing drive disables both branches before sampling")
+	check(view(8).state=="disconnected" and view(8).stored==1 and act("use",100).reason=="disconnected",
+		"cascaded inverters cannot confuse a broken circuit with a low state")
+	check(view(4).state=="partial_water" and view(4).stored==0 and world.inspect_pressure_cell(Vector2i(137,121)).state_a==127,
+		"partial Water remains in the inlet")
+	check(view(5).stock==11 and world.material_at(163,121)==3 and act("load",160).reason=="no_storage",
+		"finite Firewarden only uses its sealed Water pulses")
+	check(view(6).state=="empty" and world.material_at(193,121)==0 and act("load",190).accepted,
+		"persistent Firewarden requires real Water")
+	check(view(7).state=="blocked_output" and world.material_at(223,121)==0
+		and world.material_at(217,121)==24 and world.material_at(217,120)==24,"second product blocked refuses whole recipe")
+	world.emit_disc(223,120,0,0)
+	step()
+	check(view(6).cycles==1 and view(6).stored==0 and world.material_at(193,121)==3,"persistent pulse consumes one cell")
+	check(view(7).cycles==1 and world.material_at(223,121)==3 and world.material_at(223,120)==23
+		and world.material_at(217,121)==0 and world.material_at(217,120)==0,"both feeds and both products committed")
+	world.emit_disc(190,120,0,13)
+	step()
+	check(act("repair",190).reason=="clear_damage" and stock.get_amount(0,28)==31
+		and world.material_at(190,120)==13,"repair refuses a foreign material")
+	check(act("recover",190).reason=="repair_first" and act("use",190).reason=="damaged","damaged unit refuses operation and pack")
+
+
+func living_materials() -> void:
+	var cargo := [214,216,236,233,224,231,238]
+	var units := [row(1,"hopper",100,{"flow":"in","material":236,"period":1,"inlet":[-4,0]})]
+	for i: int in cargo.size():
+		var m: int = cargo[i]
+		units.append(row(i+2,"hopper",130+18*i,{"flow":"in","material":m,"period":1}))
+	if not reset(units): return
+	for i: int in cargo.size(): world.emit_disc(127+18*i,121,0,cargo[i])
+	step()
+	for i: int in cargo.size():
+		check(view(i+2).stored==1 and act("unload",130+18*i).accepted and stock.get_amount(0,cargo[i])==1,
+			"native material to hopper to hand bin "+str(cargo[i]))
+	world.emit_disc(96,122,0,215)
+	world.emit_disc(96,121,0,236)
+	world.emit_disc(94,121,0,58)
+	world.emit_disc(95,121,0,3)
+	for i: int in 220:
+		if not world.simulation_tick(): break
+		if world.stored_material_at(96,120)==236: break
+	step()
+	check(view(1).state=="used_living_cell" and view(1).stored==0 and world.stored_material_at(96,120)==236
+		and world.inspect_pressure_cell(Vector2i(96,120)).state_a==1,"grown Trellis segment cannot be repacked as a fresh root")
+
+
+func bounded() -> void:
+	var units := []
+	for i: int in Machines.MAX_UNITS: units.append(row(i+1,"hopper",100+i*7,{"flow":"out","stored":2,"period":1}))
+	if not reset(units): return
+	for i: int in 5:
+		step()
+		var snap: Dictionary = plant.snapshot()
+		check(not snap.held and snap.reads<=Machines.MAX_READS and snap.writes<=Machines.MAX_WRITES,
+			"per-turn bound during simultaneous installation")
+	for unit: Dictionary in plant.snapshot().units:
+		if not unit.built or unit.stored!=1 or unit.cycles!=1:
+			check(false,"deferred frame installs exactly once")
+			return
+	check(true,"full-capacity plan catches up without duplicate stock")
+
+
 func authoring() -> void:
 	var plan := Machines.fresh()
 	var panel := MachinePanel.new()
@@ -213,6 +293,10 @@ func authoring() -> void:
 		await process_frame
 		await process_frame
 		var size := panel.get_combined_minimum_size()
+		if kind in ["switch","sensor"]:
+			var labels := []
+			for label: Label in panel._fields.find_children("*","Label",true,false): labels.append(label.text)
+			check("Life" not in labels and "Ticks" not in labels and "Outlet X" not in labels,"hide inactive fields for "+kind)
 		check(size.x<=870 and size.y<=400,"compact "+kind+" at "+str(size))
 	plan = panel.value()
 	var imported: Dictionary = JSON.parse_string(JSON.stringify(plan))
@@ -238,6 +322,9 @@ func run() -> void:
 	belt_and_sensor()
 	lamp_feedback()
 	modes_and_masks()
+	safeguards()
+	living_materials()
+	bounded()
 	await authoring()
 	print("INDUSTRY_MACHINES checks=%d failures=%d" % [checks,failures])
 	quit(1 if failures else 0)

@@ -13,6 +13,7 @@ var hits := CheckBox.new()
 var tabs := TabContainer.new()
 var _message := Label.new()
 var _job := OptionButton.new()
+var _job_ids: Array[int] = []
 var _actor := Label.new()
 var _active := CheckBox.new()
 var _brief := Label.new()
@@ -76,14 +77,20 @@ func mount(owner_strip: Control) -> void:
 	_live.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_live.modulate = Color("9ee1d2")
 	resources.add_child(_live)
-	_tab("Machines").add_child(machines)
+	var plant := _tab("Machines")
+	plant.add_child(machines)
+	var preview := preload("res://scripts/industry_network_view.gd").new()
+	preview.panel = machines
+	plant.add_child(preview)
+	machines.changed.connect(preview.queue_redraw)
+	visibility_changed.connect(preview.queue_redraw)
 	machines.changed.connect(_stage)
 	machines.pick_requested.connect(_pick)
 	var hand := _tab("Handling")
 	hand.add_child(grip)
 	hand.add_child(HSeparator.new())
-	hits.text = "Foreign payloads can damage the runner"
-	hits.tooltip_text = "Requires Deckwalker health above zero. One health point per 10 damage rounded up, with brief protection."
+	hits.text = "Payload knockback and runner damage"
+	hits.tooltip_text = "Direct hits shove physical rigs. Foreign shots cost one point when runner health is enabled. Brace to soften knockback."
 	hand.add_child(hits)
 	hits.toggled.connect(func(_on: bool) -> void: _stage())
 	for control: Node in grip.find_children("*","SpinBox",true,false):
@@ -96,6 +103,7 @@ func mount(owner_strip: Control) -> void:
 	var bar := Editor.row(jobs)
 	Editor.label(bar,"Course")
 	bar.add_child(_job)
+	_job.get_popup().max_size = Vector2i(0,452)
 	_job.item_selected.connect(func(i: int) -> void:
 		_job_hint(i)
 		_stage())
@@ -174,7 +182,8 @@ static func bins(stock: Dictionary) -> String:
 
 
 func _contracts(index: int) -> void:
-	var previous: Variant = _job.get_item_metadata(index) if index>=0 and index<_job.item_count else null
+	var previous := _job_ids[index] if index>=2 and index<_job_ids.size() else -1
+	_job_ids.assign([-1,-1])
 	_job.clear()
 	_job.add_item("Keep current course")
 	_job.add_item("Free exploration")
@@ -185,14 +194,14 @@ func _contracts(index: int) -> void:
 			"switch": action = "operate"
 			"hopper": action = "supply"
 			"sensor","conveyor","transfer": action = "service"
-		var at := Industry.Layout.point(unit.cell)
-		var box := Rect2i(at-Vector2i(9,9),Vector2i(19,19)).intersection(Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied)))
+		var box := Industry.Layout.box(unit)
+		_job_ids.append(unit.id)
 		var title := "%s · %s #%d" % [Setup.route_action_label(action),Industry.Layout.name_for(unit.kind),unit.id]
 		var step := {"label":title.left(40).strip_edges(),"actor":_draft.actor,"target":0,"action":action,
 			"region":[box.position.x,box.position.y,box.size.x,box.size.y]}
 		_job.add_item(title)
 		_job.set_item_metadata(_job.item_count-1,step)
-		if previous==step: selection = _job.item_count-1
+		if previous==unit.id: selection = _job.item_count-1
 	_job.select(selection)
 	_job_hint(selection)
 
@@ -223,13 +232,22 @@ func apply_start() -> bool:
 	else:
 		next.deckwalker.erase("industry")
 	if _job.selected==1: next.erase(Setup.ROUTE_EVENTS)
-	elif _job.selected>1: next[Setup.ROUTE_EVENTS] = [_job.get_item_metadata(_job.selected).duplicate(true)]
+	elif _job.selected>1:
+		_contracts(_job.selected)
+		if _job.selected<2 or not _active.button_pressed:
+			_note("Select an available machine under Contracts or choose free exploration.")
+			return false
+		next[Setup.ROUTE_EVENTS] = [_job.get_item_metadata(_job.selected).duplicate(true)]
 	var error := Setup.validate(next,false)
 	if error.is_empty(): error = wb.course_draft_block_reason()
 	if not error.is_empty() or wb.busy() or not wb.host.paused or not wb._editable_authored_world():
 		_note(error if error else "Wait for a paused, settled start.")
 		return false
 	Setup.Deckwalker.canonical(next.deckwalker)
+	error = machines.stage_frames(wb,next)
+	if not error.is_empty():
+		_note(error)
+		return false
 	var ok: bool = wb.apply(next,false,0,false,false,wb._generated_active,wb._material_baseline,false,{},{},true,{},{},true)
 	if ok: hide()
 	else: _note(wb.message)

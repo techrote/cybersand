@@ -7,12 +7,14 @@ const MAX_WRITES := 192
 const MAX_READS := 8192
 const ACTIONS := ["machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload"]
 var _units := {}
+var _consumers := {}
 var _extent := Vector2i.ZERO
 var _next_id := 1
 var _tick := 0
 var _reads := 0
 var _writes := 0
 var _water := 0
+var _absorption := false
 var _held := false
 var _mask_owners := {}
 var _solids := PackedInt32Array()
@@ -25,6 +27,7 @@ func configure(config: Dictionary, extent: Vector2i) -> String:
 	if not error.is_empty(): return error
 	_extent = extent
 	_units.clear()
+	_consumers.clear()
 	_mask_owners.clear()
 	_last = {}
 	_tick = 0
@@ -35,6 +38,9 @@ func configure(config: Dictionary, extent: Vector2i) -> String:
 	_next_id = int(plan.next_id)
 	for row: Dictionary in canonical(plan).units:
 		_units[row.id] = _create(row)
+		for source: int in row.links:
+			if not _consumers.has(source): _consumers[source] = []
+			_consumers[source].append(row.id)
 	return ""
 
 
@@ -46,7 +52,7 @@ func _create(row: Dictionary) -> Dictionary:
 	var life := int(float(recipe.get("lifetime",45.0))*60.0)*scale if limited else -1
 	var u := row.duplicate(true)
 	u.merge({"generation":1,"state":"ready","stock":stock,"remaining":life,"cycles":0,"due":0,
-		"signal":false,"active":false,"packed_by":-1,"built":bool(row.existing),"damage":0,"linked":false,
+		"signal":false,"active":false,"packed_by":-1,"built":bool(row.existing),"damage":0,
 		"catalysts":recipe.get("catalyst_any",[]) if row.catalyst==-1 else ([] if row.catalyst==0 else [row.catalyst])})
 	_locate(u,point(row.cell))
 	return u
@@ -71,11 +77,22 @@ func _at(world: Object, p: Vector2i) -> int:
 
 
 func _whole_cell(world: Object, p: Vector2i, material: int) -> bool:
-	if material != WATER: return true
+	if material != WATER and not Bins.FRESH_A.has(material) and not (_absorption and material in [2,14,26]): return true
 	if _reads >= MAX_READS: return false
 	_reads += 1
 	var info: Dictionary = world.inspect_pressure_cell(p)
+	# Share the held head's guard on nutrient charges and severed stems.
+	if Bins.FRESH_A.has(material): return info.get("state_a",-1) == Bins.FRESH_A[material]
+	# Wet Sand, Dust and Gunpowder have an active absorption state. A
+	# fresh external material edit would silently dry the transported cell.
+	if material != WATER: return (int(info.get("state_a",0)) & 255) == 0
 	return _water > 0 and int(info.get("state_a",0))+int(info.get("overfill",0)) == _water
+
+
+func _rejected_feed(material: int) -> String:
+	if _reads>=MAX_READS: return "budget"
+	if Bins.FRESH_A.has(material): return "used_living_cell"
+	return "partial_water" if material==WATER else "damp_powder"
 
 
 func _supported(world: Object, center: Vector2i) -> bool:
@@ -121,13 +138,16 @@ func _write(world: Object, p: Vector2i, next: int) -> bool:
 func _commit(world: Object, changes: Array) -> bool:
 	# One exclusive boundary. Reserve a full compensation pass. Products
 	# precede feeds, so a blocked product cannot consume even the first item.
-	if changes.is_empty() or _held or _writes+2*changes.size()>MAX_WRITES or _reads+7*changes.size()>MAX_READS:
+	if changes.is_empty() or _held or world.has_failed() or _writes+2*changes.size()>MAX_WRITES or _reads+7*changes.size()>MAX_READS:
 		return false
 	for change: Array in changes:
 		if _at(world,change[0]) != change[1] or not _whole_cell(world,change[0],change[1]): return false
 	for i: int in changes.size():
 		var change: Array = changes[i]
 		if _write(world,change[0],change[2]): continue
+		if world.has_failed():
+			_held = true
+			return false
 		for prior: int in range(i-1,-1,-1):
 			if world.has_failed() or not _write(world,changes[prior][0],changes[prior][1]):
 				_held = true
@@ -159,6 +179,21 @@ func _sensor(world: Object, u: Dictionary, actors: Array) -> bool:
 	return _at(world,at) == u.material
 
 
+func _disconnect(signals: Dictionary, missing: Array[int]) -> void:
+	# A physically missing device is not a low electrical level. Propagate
+	# loss even through cascaded inverters, visiting each affected unit once.
+	while not missing.is_empty():
+		var id: int = missing.pop_back()
+		if not _consumers.has(id): continue
+		for next: int in _consumers[id]:
+			if not signals.erase(next): continue
+			var u: Dictionary = _units[next]
+			u.state = "disconnected"
+			u.active = false
+			u.signal = false
+			missing.append(next)
+
+
 func _interlock(u: Dictionary, signals: Dictionary) -> String:
 	if u.links.is_empty(): return ""
 	var count := 0
@@ -171,30 +206,23 @@ func _interlock(u: Dictionary, signals: Dictionary) -> String:
 	return "" if count == u.links.size() else "interlocked"
 
 
-func _drive(world: Object, u: Dictionary, liquid) -> void:
-	if u.drive == "": return
-	if liquid == null or not liquid.configured:
-		u.state = "disconnected"
-		u.active = false
-		u.signal = false
-		return
+func _device(drive: String, devices: Dictionary) -> Dictionary:
+	if devices.is_empty(): return {}
+	if drive.begins_with("valve:"):
+		var index := int(drive.get_slice(":",1))
+		return devices.valves[index] if index < devices.valves.size() else {}
+	return devices[drive] if devices[drive].installed else {}
+
+
+func _drive(world: Object, u: Dictionary, liquid, device: Dictionary) -> void:
+	if device.is_empty(): return
 	var desired := bool(u.signal)
+	if device.get("open",device.get("on",false)) == desired: return
 	var request := {"serial":liquid.serial,"command":u.drive,"open":desired,"on":desired}
 	if u.drive.begins_with("valve:"):
 		request.command = "valve"
 		request.index = int(str(u.drive).get_slice(":",1))
-	var r: Dictionary = liquid.receipt()
-	var device: Dictionary
-	if request.command == "valve":
-		if request.index < r.valves.size(): device = r.valves[request.index]
-	elif r[request.command].installed: device = r[request.command]
-	if device.is_empty():
-		u.state = "disconnected"
-		u.active = false
-		u.signal = false
-		return
-	if device.get("open",device.get("on",false)) != desired:
-		liquid.command(world,request,_extent)
+	liquid.command(world,request,_extent)
 
 
 func _process_recipe(world: Object, u: Dictionary) -> String:
@@ -208,7 +236,7 @@ func _process_recipe(world: Object, u: Dictionary) -> String:
 		changes.append([u.send[i],0,u.outputs[i]])
 	for i: int in u.inputs.size():
 		if _at(world,u.feed[i])!=u.inputs[i]: return "missing_feed"
-		if not _whole_cell(world,u.feed[i],u.inputs[i]): return "partial_water"
+		if not _whole_cell(world,u.feed[i],u.inputs[i]): return _rejected_feed(u.inputs[i])
 		changes.append([u.feed[i],u.inputs[i],0])
 	if not _commit(world,changes): return "write_refused"
 	if pulse and u.mode == "persistent": u.stored -= 1
@@ -228,7 +256,7 @@ func _transfer(world: Object, u: Dictionary) -> String:
 		if u.flow == "out": return "empty"
 		if u.stored >= u.capacity: return "full"
 		if offer != u.material: return "missing_feed"
-		if not _whole_cell(world,inlet,offer): return "partial_water"
+		if not _whole_cell(world,inlet,offer): return _rejected_feed(offer)
 		if not _commit(world,[[inlet,offer,0]]): return "write_refused"
 		u.stored += 1
 		return "stored"
@@ -244,7 +272,7 @@ func _transfer(world: Object, u: Dictionary) -> String:
 			if material == u.material:
 				blocked = true
 				if _at(world,end)==0:
-					if not _whole_cell(world,prior,material): return "partial_water"
+					if not _whole_cell(world,prior,material): return _rejected_feed(material)
 					var first := prior
 					for j: int in range(i+1,9):
 						if _at(world,first+step) != material or not _whole_cell(world,first+step,material): break
@@ -254,7 +282,7 @@ func _transfer(world: Object, u: Dictionary) -> String:
 		return "blocked_output" if blocked else "missing_feed"
 	if offer != u.material: return "missing_feed"
 	if _at(world,outlet)!=0: return "blocked_output"
-	if not _whole_cell(world,inlet,offer): return "partial_water"
+	if not _whole_cell(world,inlet,offer): return _rejected_feed(offer)
 	return "transferred" if _commit(world,[[outlet,0,offer],[inlet,offer,0]]) else "write_refused"
 
 
@@ -276,18 +304,29 @@ func advance(dt: float, world: Object, stock, frame: Dictionary, liquid = null) 
 	_writes = 0
 	_mask_owners.clear()
 	if _solids.is_empty(): _solids = CyberNativeCellWorld.structural_materials()
+	_absorption = world.get_sand_wetting_enabled()
 	if _water <= 0: _water = int(stock.water_unit) if stock != null else int(world.get_water_experiment_policy().maximum)
 	for actor: Dictionary in frame.get("actors",[]):
+		if actor.get("body_id",0)>0: _mask_owners[actor.body_id] = actor.actor_id
 		for part: Dictionary in actor.get("parts",[]): _mask_owners[part.body_id] = actor.actor_id
 	var signals := {}
-	for u: Dictionary in _units.values():
+	var missing: Array[int] = []
+	var devices := {}
+	var units := _units.values()
+	for u: Dictionary in units:
+		if _held or world.has_failed(): return
 		u.active = false
 		var reason := _integrity(world,u)
+		# Detect a removed valve before publishing an interlock source.
+		# Each target has a single driver and the owner snapshot is sampled once.
+		if u.drive != "":
+			if devices.is_empty() and liquid != null and liquid.configured: devices = liquid.receipt()
+			if reason.is_empty() and _device(u.drive,devices).is_empty(): reason = "disconnected"
 		if u.built and u.remaining > 0 and u.packed_by < 0: u.remaining -= 1
 		if reason.is_empty() and u.remaining==0: reason = "expired"
 		if reason.is_empty() and u.stock==0: reason = "exhausted"
-		u.linked = reason.is_empty()
-		if not u.linked:
+		if not reason.is_empty():
+			missing.append(u.id)
 			u.state = reason
 			u.signal = false
 			continue
@@ -303,7 +342,9 @@ func advance(dt: float, world: Object, stock, frame: Dictionary, liquid = null) 
 		if u.kind == "sensor": u.signal = _sensor(world,u,frame.get("actors",[]))
 		elif u.kind == "switch": u.signal = true
 		if u.links.is_empty(): signals[u.id] = u.signal
-	for u: Dictionary in _units.values():
+	_disconnect(signals,missing)
+	for u: Dictionary in units:
+		if _held or world.has_failed(): return
 		if u.active:
 			var reason := _interlock(u,signals)
 			if not reason.is_empty():
@@ -311,8 +352,8 @@ func advance(dt: float, world: Object, stock, frame: Dictionary, liquid = null) 
 				u.signal = false
 				u.active = false
 			elif u.kind in ["switch","sensor"]: u.state = "on" if u.signal else "waiting"
-			elif not world.has_failed() and not _held: _work(world,u)
-		_drive(world,u,liquid)
+			else: _work(world,u)
+		if u.drive != "": _drive(world,u,liquid,_device(u.drive,devices))
 
 
 func _clear(world: Object, owner: int, origin: Vector2, u: Dictionary) -> bool:
@@ -375,8 +416,10 @@ func _placement(pose: Dictionary, world: Object, u: Dictionary) -> Vector2i:
 				if other.packed_by < 0 and u.box.intersects(other.box):
 					blocked = true
 					break
-			for p: Vector2i in u.feed+u.send:
-				if not _inside(p) or _at(world,p)<0: blocked = true
+			for output: bool in [false,true]:
+				if not uses_port(u,output): continue
+				for p: Vector2i in (u.send if output else u.feed):
+					if not _inside(p) or _at(world,p)<0: blocked = true
 			if not blocked and _frame_changes(world,u,0,FRAME).size()==u.box.get_area(): return cell
 	return Vector2i(-1,-1)
 
@@ -421,6 +464,7 @@ func _construct(pose: Dictionary, world: Object, stock) -> Dictionary:
 
 func operate(action: String, pose: Dictionary, world: Object, stock) -> Dictionary:
 	if _held or world==null or world.has_failed() or stock==null or not pose.has("actor_id"): return _answer("unavailable")
+	if action not in ACTIONS: return _answer("unknown_action")
 	if action == "machine_place": return _construct(pose,world,stock)
 	var u := _nearest(pose,world)
 	if u.is_empty(): return _answer("no_machine_in_reach")
@@ -448,6 +492,7 @@ func operate(action: String, pose: Dictionary, world: Object, stock) -> Dictiona
 	if not reason.is_empty(): return _answer(reason,u)
 	if action == "machine_repair": return _answer("intact",u)
 	if action == "machine_use":
+		if u.state=="disconnected": return _answer("disconnected",u)
 		if u.remaining==0 or u.stock==0: return _answer("exhausted",u)
 		u.enabled = not u.enabled
 		u.state = "enabled" if u.enabled else "disabled"
@@ -455,7 +500,8 @@ func operate(action: String, pose: Dictionary, world: Object, stock) -> Dictiona
 			u.signal = false
 			u.active = false
 		return _answer(u.state,u)
-	if u.kind not in ["hopper","firewarden"]: return _answer("no_storage",u)
+	if not storage(u): return _answer("no_storage",u)
+	if not Bins.MATERIALS.has(u.material): return _answer("no_matching_bin",u)
 	var amount: int = _water if u.material==WATER else 1
 	if action == "machine_load":
 		if u.stored >= u.capacity: return _answer("full",u)
@@ -475,7 +521,7 @@ func _view(u: Dictionary) -> Dictionary:
 		"state":u.state,"active":u.active,"enabled":u.enabled,"signal":u.signal,"built":u.built,
 		"stock":u.stock,"remaining":u.remaining,"stored":u.stored,"capacity":u.capacity,
 		"cycles":u.cycles,"damage":u.damage,"packed_by":u.packed_by,"links":u.links.duplicate(),
-		"material":u.material,"inlet":u.feed[0],"outlet":u.send[0],"mode":u.mode}
+		"material":u.material,"inlet":u.feed[0],"outlet":u.send[0],"mode":u.mode,"flow":u.flow}
 
 
 func snapshot() -> Dictionary:
@@ -504,7 +550,7 @@ static func draw(canvas: CanvasItem, snapshot_data: Dictionary, world_to_local: 
 		if not u.built or fault: continue
 		var center := box_local.get_center()
 		canvas.draw_rect(Rect2(center-Vector2.ONE*pixel*0.65,Vector2.ONE*pixel*1.3),color)
-		if u.kind in ["switch","sensor"]: continue
 		for output: bool in [false,true]:
+			if not uses_port(u,output): continue
 			var p := world_to_local*(Vector2(u.outlet if output else u.inlet)+Vector2(0.5,0.5))
 			canvas.draw_circle(p,pixel*0.45,Color("70e3af") if output else Color("9fceff"))

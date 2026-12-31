@@ -41,4 +41,13 @@ func exercise() -> bool:
 		if i>=2 and i!=4: u.cycles+=1
 		if i==6: area.position.x=70
 		check(orders.device("produce",item,i,area).accepted==(i==5),"fresh installed batch %d" % i)
+	for pair: Array in [["service","machine_repair","repaired"],["service","machine_place","placed"],["supply","machine_load","loaded"]]:
+		orders.reset()
+		for i: int in 9:
+			var receipt := {"request_id":str(mini(i,7)), "accepted":i!=1, "consumed":i!=2,
+				"equipment_epoch":item.equipment_epoch+int(i==3), "body_id":item.body_id,
+				"operation":"machine_use" if i==4 else pair[1],
+				"target":{"reason":"blocked" if i==5 else pair[2],"cell":Vector2i(8,6) if i==6 else Vector2i(72,6)}}
+			item["last_receipt"] = receipt
+			check(orders.device(pair[0],item,i,area).accepted==(i==7),"%s fresh regional receipt %d" % [pair[1],i])
 	return true

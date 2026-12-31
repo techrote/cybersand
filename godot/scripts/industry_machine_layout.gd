@@ -17,9 +17,30 @@ const WATCH := ["material","near","lamp"]
 const WHEN := ["all","any","none"]
 const FLOW := ["both","in","out"]
 const DRIVES := ["","valve:0","valve:1","valve:2","valve:3","valve:4","valve:5","valve:6","valve:7","drain","nozzle"]
-const MATERIALS := {2:"Sand",3:"Water",4:"Smoke",6:"Fire",7:"Wood",8:"Lava",9:"Ice",11:"Plant",
-	12:"Acid",13:"Stone",14:"Dust",16:"Oil",19:"Seed",22:"Steam",23:"Salt",24:"Brine",26:"Gunpowder",
-	27:"Coal",28:"Metal",29:"Rust",30:"Cement",31:"Concrete",32:"Sludge",34:"Spark",35:"Glass",36:"Molten Glass"}
+const Bins = preload("res://scripts/industry_stock.gd")
+const MATERIALS := Bins.MATERIALS
+const TRANSIENT := {4:"Smoke",6:"Fire",34:"Spark"}
+
+
+static func choices() -> Dictionary:
+	# The stock catalogue owns every possible hopper material. Native
+	# transients are also valid products, catalysts and sensing targets.
+	var options := MATERIALS.duplicate()
+	options.merge(TRANSIENT)
+	return options
+
+
+static func uses_port(row: Dictionary, output: bool) -> bool:
+	match row.kind:
+		"switch": return false
+		"sensor": return not output
+		"firewarden": return output
+		"hopper": return row.flow != ("in" if output else "out")
+	return true
+
+
+static func storage(row: Dictionary) -> bool:
+	return row.kind=="hopper" or (row.kind=="firewarden" and row.mode=="persistent")
 
 
 static func fresh() -> Dictionary:
@@ -103,6 +124,7 @@ static func problem(config: Variant, extent: Vector2i) -> String:
 			or config.units.size() > MAX_UNITS:
 		return "Machines need a version 1 plan with up to 32 units."
 	var bounds := Rect2i(Vector2i.ZERO,extent)
+	var materials := choices()
 	var expected := unit(1,"hopper",Vector2i.ZERO)
 	var frames: Array[Rect2i] = []
 	var ids := {}
@@ -122,14 +144,16 @@ static func problem(config: Variant, extent: Vector2i) -> String:
 			if area.intersects(other): return "Machine frames cannot overlap."
 		frames.append(area)
 		if not _whole(row.period,1,600) or not _whole(row.capacity,1,256) or not _whole(row.stored,0,int(row.capacity)) \
-				or not _whole(row.material,2,4095) or int(row.material) not in MATERIALS \
-				or not _whole(row.catalyst,-1,4095) or (row.catalyst>0 and int(row.catalyst) not in MATERIALS) \
-				or (row.stored>0 and row.kind not in ["hopper","firewarden"]) \
+				or not _whole(row.material,2,4095) or int(row.material) not in materials \
+				or not _whole(row.catalyst,-1,4095) or (row.catalyst>0 and int(row.catalyst) not in materials) \
+				or (storage(row) and int(row.material) not in MATERIALS) or (row.stored>0 and not storage(row)) \
 				or (row.kind=="firewarden" and row.material!=WATER):
 			return "Check machine material, catalyst, capacity, period and supply."
 		if row.mode not in MODES or row.sensor not in WATCH or row.when not in WHEN or row.flow not in FLOW \
 				or row.drive not in DRIVES or not row.links is Array or row.links.size()>2:
 			return "Unknown operating mode, control or link."
+		if row.kind in ["switch","sensor"] and row.mode!="persistent":
+			return "Switches and sensors use continuous power."
 		if row.drive != "":
 			if row.drive in drives or row.kind not in ["sensor","switch"]:
 				return "Only one switch or sensor may drive each liquid device."
@@ -137,7 +161,7 @@ static func problem(config: Variant, extent: Vector2i) -> String:
 		for list: Variant in [row.inputs,row.outputs]:
 			if not list is Array or list.size() > 2: return "Use one or two recipe ports."
 			for item: Variant in list:
-				if not _whole(item,2,4095) or int(item) not in MATERIALS: return "Unknown recipe material."
+				if not _whole(item,2,4095) or int(item) not in materials: return "Unknown recipe material."
 		if row.kind == "firewarden":
 			if not row.inputs.is_empty() or row.outputs.size()!=1 or int(row.outputs[0])!=WATER:
 				return "Firewarden dispenses Water."
@@ -150,7 +174,10 @@ static func problem(config: Variant, extent: Vector2i) -> String:
 				or (point(row.inlet)==Vector2i(4,-2) and point(row.outlet)==Vector2i(-5,-2))):
 			return "Choose either belt direction."
 		var occupied := {}
-		for port: Vector2i in _ports(row,false)+_ports(row,true):
+		var ports := []
+		for output: bool in [false,true]:
+			if uses_port(row,output): ports.append_array(_ports(row,output))
+		for port: Vector2i in ports:
 			if not bounds.has_point(port) or area.has_point(port) or occupied.has(port):
 				return "Keep ports distinct, inside Play and outside their own frame."
 			occupied[port] = true

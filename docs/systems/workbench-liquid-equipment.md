@@ -2,9 +2,9 @@
 title: Workbench liquid equipment — valves, drain, nozzle and pump
 status: Current
 document-kind: contract
-scope: IN-TOOLS #361 shared-workbench liquid equipment (accepted through #553); authored geometry, worker-owned device owner, native quantity accounting, controls, built-in liquid-lab and reservoir-lab starts, lifecycle and limits
+scope: IN-TOOLS #361 shared-workbench liquid equipment (accepted through #553); authored geometry, worker-owned device owner, native quantity accounting, controls, built-in liquid-lab and reservoir-lab starts, lifecycle, limits and Deckwalker Industry automation
 canonical-for: [workbench-liquid-equipment, liquid-lab-apparatus, reservoir-lab-apparatus]
-last-reviewed: 2026-11-12
+last-reviewed: 2026-12-31
 related-documents: [../architecture/in-tools-gameplay-admission.md, ../architecture/inertial-cellular-v1.md, ../architecture/ballistic-water-v1.md, actor-usables.md, ../audits/2026-11-09-in-tools-361-workbench-equipment.md]
 ---
 
@@ -140,6 +140,98 @@ reference** preset (any preset can be chosen in code/tests). Six valves:
 It is a manually operated starting point: valves, drain and inlet are moved,
 added or removed with the ordinary X/Y authoring controls and saved with the start.
 
+## Deckwalker Industry installations
+
+The Industry candidate adds a separate, optional list of installations to
+ordinary editable starts. In **Equipment Lab > Machines**, enter the center
+X and Y or use **From Paint** on the current selection. Picking an existing
+frame selects it. **Add** creates a new ID and **Move** keeps the selected ID.
+The panel shows the support and each active port in Play coordinates.
+[Frame edits](../../godot/scripts/industry_machine_frames.gd) move or remove
+the associated plain Metal when you apply the draft. Select **Keep old Metal**
+before moving or removing to retain those Play cells. A different material or
+finish at the old site blocks automatic erasure. Occupied destinations, missing
+support and excess paint history refuse the change before restart.
+**Apply + restart** rebuilds the World. **Save start** preserves the plan and
+its initial supplies. Live damage, operation counts, packed modules, remaining
+stock and control levels belong to the running World.
+
+[The layout](../../godot/scripts/industry_machine_layout.gd) validates
+`deckwalker.industry.machines` as `{version:1,next_id,units}`, with at most
+32 units including packed modules. A unit uses a 5 by 3 native Metal frame
+or a 9 by 3 conveyor. Put solid Play two cells below the center. **Existing
+metal** binds a prepainted frame. Otherwise the owner installs the frame only
+on clear, supported Play. Missing Metal disables the unit. A severed footing
+requires restoring physical support. Front or rear trim cannot supply it.
+
+| Installation | What advances it |
+|---|---|
+| Catalogue processors | Up to two exact feeds and products. The second item is one cell above its port. A catalyst checks the 7 by 7 square around the frame. Finite grants 16 accepted operations or 45 seconds installed. Extended multiplies both by four. Persistent removes those limits while retaining feed and clearance checks. |
+| Firewarden | Nearby Fire permits a Water pulse. Finite carries 12 sealed pulses and extended carries 48. Persistent spends actual stored Water. |
+| Hopper | Holds 1 to 256 full cells of one bin material. Choose Fill, Send or both. With both selected, pending stock has priority over a new feed. |
+| Transfer and conveyor | Transfer moves one matching cell between ports within 12 cells of center on each axis. A belt advances a contiguous packet one cell across its top. Supported actors receive the signed surface velocity. |
+| Switch and sensor | A switch follows the operator. A sensor samples the inlet for a selected material, a lit Signal Lamp (native state at least 48), or an actor origin within 18 cells. Both publish a level each accepted turn. |
+
+Use one or two source IDs with **All on**, **Any on** or **All off**. A broken
+or packed source disconnects its dependents even through inverted links.
+Direct switches and sensors are sampled before work. Cascaded signals and
+operation results reach peers on the next turn. Processing attempts use
+1 to 600 turns at 60 Hz. The Industry district connects the grinder output
+to two receivers through a selector and a transfer. The same native Sand
+cell can enter only one branch.
+
+A switch or sensor can maintain the requested level of one installed valve,
+drain or nozzle using the existing serial-checked command interface. Only one
+Industry driver is allowed per target. Manual commands or older one-shot
+links can change a device until the driver samples it again. Loss of the
+driver requests closure. Removing the target disconnects the source. Actual
+gate displacement, pumping, pipe limits and nozzle emission still belong to
+the liquid owner. **R** and **0** exchange Water with a nearby nozzle through
+the runner's bins.
+
+During runner play choose a build in the machine menu. **J** places it on
+clear support to the aim side. With limited materials a new frame costs 15
+Metal or 27 for a conveyor. Aim within 18 cells for **I** to toggle, **K** to
+pack an intact unit or **H** to repair missing cells with Metal. Foreign
+material blocks repair. **7** and **8** load or unload one full cell at a
+time. Placing a packed kind reuses its ID, recipes, links, wear and contents
+before making another unit. Packing and placing each advance its generation.
+Swapping the held tool leaves these installations running.
+
+[The owner](../../godot/scripts/industry_machines.gd) runs in the accepted
+physical equipment turn before runner commands. It checks body masks, feed
+and output before spending stock. Product writes precede feed removal with
+readback and reserved compensation. The plan shares a bound of 8,192 cell
+reads and 192 writes per turn. Receipts report actual cycles, support faults,
+remaining allowance and copied belt surfaces. Transport books native cells
+by material. It refuses partial or overfilled Water, damp absorbent powder,
+depleted Rich Loam or Thirst Moss and grown Trellis segments. A fresh output
+cell starts with native defaults for heat, motion and smart state. Mounted
+frames stay at fixed cell coordinates until packed.
+
+### Focused Industry controls
+
+Windows headless checks on 2026-12-31 used the Industry working tree based
+on `cca90f7925`, Godot 4.7 stable `5b4e0cb0f`, Rapier2D 0.35.2 and native
+SHA-256 `4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`.
+Run `godot --headless --path godot --quit-after 2100 -s res://tests/TEST.gd`
+with the test names and arguments below. These controls cover local native
+behavior and joined turns. Rendering and packaged builds require separate checks.
+
+- `test_industry_machines` uses one diagnostic worker for bounded installation,
+  recipes, cut and restored links, a real valve, Water to Moist Cell to Signal
+  Lamp feedback, living cells, stock recovery, panel sizes and JSON round trips.
+- `test_industry_machine_workbench` and `test_industry_machine_belt` use
+  `-- --pilot-by-instance --desk --lighting --independent-simulation --yard-workers=6`
+  for Course receipts, pack and reinstallation, tool swaps and a runner
+  activating the conveyor underfoot.
+- `test_industry_machine_district` uses
+  `-- --map=industry --pilot-by-instance --desk --lighting` to switch the
+  installed grinder between stores, account for goods and verify belt delivery.
+- `test_industry_machine_author` uses the same district flags for paused Lab
+  input, frame move and removal, blocked destinations, overlay and setup save
+  and reload, live switch readback and the finite 16-cycle allowance.
+
 ## Limits and known gaps
 
 - Measured leak rate through the liquid-lab's 8-cell bottom valve is about
@@ -150,9 +242,9 @@ added or removed with the ordinary X/Y authoring controls and saved with the sta
   separate native API.
 - At rate 2 the spray registers native body contacts on the barrel but pushes it
   only ~0.5–0.7 cell in 240 ticks; raise **Rate** for a visible shove.
-- Equipment is a shared-workbench feature. No physical-actor usable, generated
-  (#542) map placement or agent (#531) integration exists yet; the authored block
-  and command/receipt interface are the intended join points.
+- Shared Workbench exposes the device command and receipt interface to the
+  physical runner. Generated placement (#542) and an agent protocol (#531)
+  remain outside this equipment contract.
 - The pre-implementation #361 source-admission lock (`in_tools_current_main_admission.py`)
   pins `simulation_worker.gd`; this implementation changes that one authority
   additively, so the lock reports drift by design. It was not repinned or weakened.

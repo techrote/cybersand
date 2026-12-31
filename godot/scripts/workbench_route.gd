@@ -272,7 +272,7 @@ func completed_step() -> void:
 	var evidence := {}
 	if row.action in DEVICE:
 		if _pilot != id: _orders.reset()
-		evidence = _orders.device(row.action,session._equipment[wb.pilot_slot].observation(),session.tick,_region())
+		evidence = _orders.device(row.action,session._equipment[wb.pilot_slot].observation(row.action=="produce"),session.tick,_region())
 		_work_hint = evidence.hint
 		entered = evidence.accepted
 	if row.action in WORK:
