@@ -61,6 +61,7 @@ var _power := 1.0
 var _interaction := {}
 var _industry := {}
 var _stock := {}
+var _stowed := {}
 var _machines := {}
 var _machine_kind := "stone_grinder"
 var _wet := false
@@ -316,12 +317,13 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 				return
 		if requested != usable_index:
 			if can_select(requested):
+				_remember_processor()
 				usable_index = requested
 				equipment_epoch += 1
 				_retire_pending()
 				if salvage != null: salvage.cancel()
 				_rearm = bool(action.trigger) or bool(action.alternate)
-				processor_state = {"state":"inactive"}
+				processor_state = _stowed.get(usable_index,{"state":"inactive"}).duplicate()
 				state = "held" if usable_index >= 0 else "none"
 				last_result = "equipped_release_to_arm" if _rearm else ("equipped" if usable_index >= 0 else "unequipped")
 				return
@@ -383,14 +385,25 @@ func advance(action: Dictionary, delta: float, current_tick: int, generation: in
 					_refuse("equipment_not_held")
 	elif action.is_empty():
 		_buttons.clear()
-	if _deploy_intent and state == "released":
+	if _deploy_intent and state == "released" and _pending.is_empty():
 		_settle_deployment()
 
 
+# A rapid pickup or cycle can return to a head before the worker publishes
+# another row. Preserve only its last confirmed counters. The worker owns
+# admission and history, and a copied UI observation cannot refill either.
+func _remember_processor() -> void:
+	if _industry.is_empty() or not processor_state.has("stock") or Catalog.category_for(usable_index) != Catalog.CATEGORY_OBJECT:
+		return
+	var progress := {"state":"inactive"}
+	for key: String in ["stock","age","cycles","lifetime","cooldown"]:
+		if processor_state.has(key): progress[key] = processor_state[key]
+	_stowed[usable_index] = progress
+
+
 func _processor_available() -> bool:
-	if not _stock.get("devices",true): return true
-	return processor_state.get("stock", 1) > 0 \
-		and processor_state.get("age", 0.0) < processor_state.get("lifetime", 45.0)
+	if processor_state.get("stock",1) <= 0 and Heads.Stock.batch_limited(_stock,_head().id): return false
+	return not _stock.get("devices",true) or processor_state.get("age",0.0) < processor_state.get("lifetime",45.0)
 
 
 func _drop(deploy: bool) -> void:
@@ -420,7 +433,8 @@ func _attach() -> void:
 	state = "held" if usable_index >= 0 else "none"
 	_deploy_intent = false
 	_rearm = true
-	processor_state = {"state": "inactive"}
+	_remember_processor()
+	processor_state = _stowed.get(usable_index,{"state":"inactive"}).duplicate()
 	last_result = "reattached_release_to_arm"
 	_rig.refresh_observation()
 
@@ -612,7 +626,7 @@ func accept_readback(row: Dictionary, feedback: Dictionary, generation: int) -> 
 	return true
 
 
-func observation() -> Dictionary:
+func observation(include_network := true) -> Dictionary:
 	if _absent:
 		return {"preparation": "none", "state": "none", "usable_index": -1,
 			"body_id": 0, "available": false, "ready": false, "cell_patch": {}}
@@ -642,7 +656,9 @@ func observation() -> Dictionary:
 	if not _industry.is_empty():
 		result["industry"] = definition_value.duplicate(true)
 		result["stock"] = _stock.duplicate(true)
-		result["machines"] = _machines.duplicate(true)
+		# Copy large installation telemetry once for a full observation.
+		# Issuing a keyboard lease only needs the selected head and local control.
+		if include_network: result["machines"] = _machines
 		result["machine_kind"] = _machine_kind
 		result["wet"] = _wet
 		result["jam"] = _jam

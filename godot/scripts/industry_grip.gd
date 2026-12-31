@@ -5,7 +5,7 @@ extends RefCounted
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const FIELDS := {
 	"reach":["Reach",9,22,16,"Maximum distance to catch a visible surface, in cells."],
-	"force":["Arm force",300,9600,4200,"Maximum hand force. Bracing transfers part of the reaction to the actual supporting body."],
+	"force":["Arm force",300,9600,4200,"Free arm force. Braced hauling can use up to seven times this force horizontally through the supporting body."],
 	"lift":["Lift mass",1,96,18,"Heavier pieces can be pushed and dragged without lifting."],
 	"haul":["Haul mass",8,768,320,"Upper mass limit to grab a loose body. Larger objects keep ordinary collision."],
 	"wet":["Wet grip %",15,100,68,"Ground traction while standing in Water. 100 keeps dry acceleration."],
@@ -243,6 +243,7 @@ func _begin(rig, hit: Dictionary) -> void:
 	_local = pose.affine_inverse()*_anchor
 	_side = signf(_anchor.x-rig.centre().x) if absf(_anchor.x-rig.centre().x)>0.5 else rig._facing
 	_y = clampf(_anchor.y-rig.centre().y,-6.0,7.0)
+	if _kind=="tool" and config.assist: _y = clampf(_y,-3.0,2.0)
 	_status = ""
 
 
@@ -277,7 +278,8 @@ func _carry(rig, move: Vector2, dt: float) -> void:
 	if lifting and not light: _status = "Drag only"
 	else: _status = ""
 	if light: _y = clampf(_y+move.y*dt*34.0,-9.0,6.0)
-	var x := 6.0 if _kind=="tool" else minf(config.reach,11.0 if light else 8.5)
+	var x := minf(config.reach,11.0 if light else 8.5)
+	if _kind=="tool": x = 4.75 if config.assist else 6.0
 	if braced: x += 1.75
 	var target := start+Vector2(_side*x,_y)
 	_mode = "brace" if braced else ("carry" if light else "haul")
@@ -291,6 +293,7 @@ func _carry(rig, move: Vector2, dt: float) -> void:
 	var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity"))*_piece.gravity_scale
 	var correction := ((target-_anchor)*k+(Vector2(rig._velocities[0])-speed)*damping)*dt/(1.0+dt*damping+dt*dt*k)
 	var support_share := (0.93 if braced else 0.76) if bearing else 0.0
+	if braced and not light: support_share = 0.97
 	var inv: float = state.inverse_mass+(1.0-support_share)/rig._total_mass
 	var acceleration := correction/inv if light else Vector2(correction.x/(inv+arm.y*arm.y*state.inverse_inertia),
 		correction.y/(inv+arm.x*arm.x*state.inverse_inertia))
@@ -301,6 +304,16 @@ func _carry(rig, move: Vector2, dt: float) -> void:
 	elif not braced: limit *= 0.78
 	if wet: limit *= _traction(rig)
 	_impulse = acceleration.limit_length(minf(limit,_mass*32.0))
+	if not light and braced and absf(move.x)>0.2:
+		# A planted haul trades speed for leverage. Horizontal traction
+		# must first overcome load friction. Keep lift at the arm limit.
+		var relative := speed.x-float(rig._support.get("velocity",Vector2.ZERO).x)
+		var effort := clampf((move.x*10.0-relative)/7.0,-1.0,1.0)
+		var available := minf(7.0*limit,_mass*12.0)
+		if rig._support.get("kind") in ["loose","moving"]:
+			var floor_mass: float = PhysicsServer2D.body_get_param(rig._support.rid,PhysicsServer2D.BODY_PARAM_MASS)
+			available = minf(available,floor_mass*12.0)
+		_impulse.x = clampf(_impulse.x+_mass*gravity*dt*effort,-available,available)
 	# Keep the carrier's reaction and the load's impulse reciprocal.
 	# A moving support receives its share at the accepted contact point.
 	_bearing = -_impulse*support_share

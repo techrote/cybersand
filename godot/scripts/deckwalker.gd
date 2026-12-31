@@ -88,6 +88,7 @@ func installed() -> void:
 	_epoch = session.epoch
 	var slot: int = session.slot_for_instance(_config.actor)
 	var industry: Dictionary = _config.get("industry",{})
+	session.industry_contact = industry.get("hits",false)
 	if not Start.Industry.Grip.install(wb,industry.get("grip",{})):
 		wb.refuse("Industry grip rejected by the current rig.")
 		return

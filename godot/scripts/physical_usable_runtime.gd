@@ -39,19 +39,31 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 	var stock
 	var runner := -1
 	var _industry := {}
+	var _runner_binding := {}
 	var _heads := {}
 	var _resources := {}
 	var _meter := {}
 	var _meter_error := ""
+	# The independently paced desktop may publish past a hit between two
+	# draws. Keep at most one recent witness per struck target, for four
+	# owner turns. The original hits_last counter remains single-turn.
+	var _contacts := {}
 	var _meter_end := 0
 	var _collected := {}
 	var _spent := {}
 
 	func _install_industry(next_frame: Dictionary, extent: Vector2i, world: Object) -> String:
 		for pose: Dictionary in next_frame.actors:
-			if not pose.has("machine_kind"): continue
+			if not pose.has("machine_kind"):
+				if runner == pose.actor_id: return "industry_missing"
+				continue
 			if runner >= 0:
 				if runner != pose.actor_id or (pose.has("industry") and pose.industry != _industry): return "industry_changed"
+				# Suspension may omit actor rows. Retain the last accepted physical
+				# identity so a replacement body cannot inherit its store.
+				var issue := CyberPhysicalUsableRuntime._runner_error(_runner_binding,pose)
+				if not issue.is_empty(): return issue
+				_remember_runner(pose)
 				continue
 			if not pose.has("industry"): return "industry_missing"
 			var built = Machines.new()
@@ -61,12 +73,17 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			if not bins.install(pose.actor_id,pose.industry.tools,world): return "industry_stock"
 			_industry = pose.industry.duplicate(true)
 			runner = pose.actor_id
+			_remember_runner(pose)
 			machines = built
 			stock = bins
 			_resources = bins.snapshot(runner)
 			_actors[runner].charge = float(_resources.initial) if _resources.charge else MAX_CHARGE
 			for i: int in Catalog.count(): _heads[i] = Heads.entry(_industry.tools,i)
 		return ""
+
+	func _remember_runner(pose: Dictionary) -> void:
+		for key: String in ["generation","equipment_epoch","usable_index","instance_id","body_id"]:
+			_runner_binding[key] = pose[key]
 
 	func _definition(owner: int, index: int) -> Dictionary:
 		return _heads[index] if owner == runner and _heads.has(index) else Catalog.entry(index)
@@ -94,10 +111,12 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		receipts.clear()
 		body_owners.clear()
 		device_history.clear()
+		_contacts.clear()
 		machines = null
 		stock = null
 		runner = -1
 		_industry.clear()
+		_runner_binding.clear()
 		_resources.clear()
 		_heads.clear()
 		_meter = {}
@@ -163,7 +182,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if not error.is_empty():
 			last_error = error
 			return
-		if joined and liquid_devices != null and liquid_devices.configured:
+		if joined and not next_frame.suspended and liquid_devices != null and liquid_devices.configured:
 			liquid_devices.before_tick(world)
 			if world.has_failed():
 				last_error = "liquid_equipment_world"
@@ -187,7 +206,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 				body_owners[int(actor.body_id)] = owner
 		for device: Dictionary in frame.devices:
 			body_owners[int(device.body_id)] = int(device.actor_id)
-		_sync_devices()
+		# An inactive session can publish no actor rows while suspended.
+		# Absence in that pause packet is not a physical pickup.
+		if runner < 0 or not frame.suspended or not frame.actors.is_empty(): _sync_devices()
 		if bool(frame.suspended):
 			for request: Variant in requests:
 				if request is Dictionary:
@@ -195,6 +216,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			active_world = null
 			return
 		_tick += 1
+		if not _contacts.is_empty():
+			for target: int in _contacts.keys():
+				if _tick-_contacts[target].tick>=4: _contacts.erase(target)
 		var dt: float = minf(delta, MAX_DELTA)
 		_age_effects(dt)
 		# Committed payloads and admitted deployed objects are autonomous owner
@@ -273,7 +297,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 				var end := Vector2(device.cell) + Vector2(0.5, 0.5)
 				var owner: int = pose.actor_id
 				for point: Vector2i in _line_points(pose.owner_origin, end, MAX_TRACE_STEPS):
-					if point == device.cell: break
+					if point == device.cell and not nozzle_only: break
 					var body := _body_at(point)
 					if body > 0 and body_owners.get(body, -1) == owner: continue
 					var material := _read(point, world)
@@ -328,7 +352,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			elif nearby.get("kind") == "nozzle":
 				result = liquid_devices.transfer_water(stock,runner,action == "deposit")
 			elif action == "refill":
-				if not _resources.charge or actor.charge >= _resources.capacity:
+				if not _resources.charge or actor.charge + 0.0001 >= _resources.capacity:
 					result.reason = "battery_full"
 				elif not stock.withdraw(runner,Stock.COAL,1):
 					result.reason = "need_coal"
@@ -444,7 +468,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if not history.is_empty():
 			if int(pose.equipment_epoch) <= int(history.equipment_epoch):
 				return "retired_device"
-			if (owner != runner or _resources.devices) and (int(history.stock) <= 0 or float(history.age) >= float(history.lifetime)):
+			if (owner != runner or _resources.devices) and float(history.age) >= float(history.lifetime):
+				return "exhausted_device"
+			if (owner != runner or Stock.batch_limited(_resources,definition.id)) and int(history.stock) <= 0:
 				return "exhausted_device"
 		var published: Dictionary = {}
 		for device: Dictionary in frame.devices:
@@ -497,6 +523,17 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			obj.half_extents = pose.half_extents
 			_objects[index] = obj
 
+	# Finite recipe inputs represent a whole material slot. Reject partial
+	# or overfilled Water before consuming *any* ingredient of the batch.
+	func _input_problem(owner: int, point: Vector2i, material: int, world) -> String:
+		if owner != runner or not _resources.materials or material != Stock.WATER: return ""
+		if read_count_last >= _read_limit: return "capacity"
+		read_count_last += 1
+		var raw: Dictionary = world.inspect_pressure_cell(point)
+		if raw.get("material",-1) != material or int(raw.get("state_a",0)) + int(raw.get("overfill",0)) != stock.water_unit:
+			return "partial_water"
+		return ""
+
 	func _step_objects(dt: float, world) -> void:
 		# Keep exhausted physical objects visible and inert until the body owner
 		# picks up or retires them. This also forbids an old frame refilling stock.
@@ -504,9 +541,11 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			var obj: Dictionary = _objects[index]
 			obj.age = float(obj.age) + dt
 			obj.cooldown = maxf(0.0, float(obj.cooldown) - dt)
-			var limited: bool = obj.owner != runner or _resources.devices
-			if limited and (float(obj.age) >= float(obj.lifetime) or int(obj.stock) <= 0):
-				obj.status = "expired" if float(obj.age) >= float(obj.lifetime) else "exhausted"
+			var limited: bool = obj.owner != runner or Stock.batch_limited(_resources,Catalog.USABLE_IDS[obj.usable_index])
+			if (obj.owner != runner or _resources.devices) and float(obj.age) >= float(obj.lifetime):
+				obj.status = "expired"
+			elif limited and int(obj.stock) <= 0:
+				obj.status = "exhausted"
 			elif _body_at(Vector2i(Vector2(obj.position).floor())) != int(obj.body_id):
 				obj.status = "body_missing"
 			elif float(obj.cooldown) <= 0.0:
@@ -652,6 +691,10 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			if _hits_last.size() > count:
 				_hits_last[-1]["target_body_id"] = body
 				if projectile.owner == runner: _hits_last[-1]["damage"] = definition.get("damage",0)
+				if runner>=0 and (projectile.owner==runner or target==runner):
+					_hits_last[-1]["direction"] = Vector2(projectile.velocity).normalized()
+					_hits_last[-1]["target_generation"] = _actor_frame(target).get("generation",-1)
+					if _contacts.has(target) or _contacts.size()<MAX_HITS: _contacts[target] = _hits_last[-1]
 			_projectiles.remove_at(index)
 			return false
 		if projectile.owner == runner:
@@ -687,11 +730,20 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			if _meter.get("filter",0) > 0 and before != _meter.filter: return false
 			if material == EMPTY and _meter.get("collect",0) == 1:
 				collect = 1
-				if before == Stock.WATER:
+				if before == Stock.WATER or Stock.FRESH_A.has(before) or before in Stock.ABSORBENT:
 					if read_count_last + 2 > _read_limit: return false
 					read_count_last += 1
 					var native: Dictionary = world.inspect_pressure_cell(point)
-					collect = int(native.get("state_a",0)) + int(native.get("overfill",0))
+					if native.get("material",-1) != before: return false
+					if before == Stock.WATER:
+						collect = int(native.get("state_a",0)) + int(native.get("overfill",0))
+					elif before in Stock.ABSORBENT:
+						if (int(native.get("state_a",0)) & 255) != 0:
+							_meter_error = "damp_powder"
+							return false
+					elif native.get("state_a",-1) != Stock.FRESH_A[before]:
+						_meter_error = "used_living_cell"
+						return false
 				if collect <= 0 or stock.room(runner,before) < collect:
 					_meter_error = "bin_full" if Stock.MATERIALS.has(before) else "unsupported_material"
 					return false
@@ -741,7 +793,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		result["receipts"] = receipts.values().duplicate(true)
 		result["last_error"] = last_error
 		result["physical"] = true
-		if machines != null: result["machines"] = machines.snapshot()
+		if machines != null:
+			result["machines"] = machines.snapshot()
+			if not _contacts.is_empty(): result["contacts"] = _contacts.values().duplicate(true)
 		return result
 
 
@@ -842,6 +896,7 @@ static func frame_error(frame: Dictionary) -> String:
 			if seen_bodies.has(part.body_id) and int(seen_bodies[part.body_id]) != int(row.actor_id):
 				return "duplicate_body_owner"
 			seen_bodies[part.body_id] = row.actor_id
+		if row.has("machine_kind") and row.body_id <= 0: return "industry_mount"
 		if row.body_id > 0:
 			if not owned_parts.has(row.body_id):
 				return "mount_part"
@@ -938,6 +993,15 @@ static func request_error(request: Dictionary, frame: Dictionary) -> String:
 	return ""
 
 
+static func _runner_error(old: Dictionary, row: Dictionary) -> String:
+	if not row.has("machine_kind"): return "industry_missing"
+	if row.instance_id != old.instance_id: return "instance_id"
+	if row.body_id != old.body_id: return "industry_mount"
+	if row.generation < old.generation or row.equipment_epoch < old.equipment_epoch: return "stale_generation"
+	if row.equipment_epoch == old.equipment_epoch and row.usable_index != old.usable_index: return "stale_selection"
+	return ""
+
+
 static func frame_transition_error(previous: Dictionary, current: Dictionary) -> String:
 	if previous.get("epoch") != current.get("epoch") or previous.get("run_id") != current.get("run_id"):
 		return "epoch"
@@ -947,6 +1011,9 @@ static func frame_transition_error(previous: Dictionary, current: Dictionary) ->
 		var old: Dictionary = actor_row(previous, int(row.actor_id))
 		if old.is_empty():
 			continue
+		if old.has("machine_kind"):
+			var issue := _runner_error(old,row)
+			if not issue.is_empty(): return issue
 		if int(row.generation) < int(old.generation) or int(row.equipment_epoch) < int(old.equipment_epoch):
 			return "stale_generation"
 		if row.instance_id != old.instance_id:

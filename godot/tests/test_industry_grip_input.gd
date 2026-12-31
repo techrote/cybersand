@@ -22,6 +22,7 @@ func exercise() -> bool:
 	root.add_child(panel)
 	panel.size = Vector2(395,210)
 	panel.configure(options)
+	check(panel.value()==options,"opening and applying without a frame preserves all settings")
 	await process_frame
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(panel.value()))
 	var problem := Start.Industry.Grip.problem(saved)

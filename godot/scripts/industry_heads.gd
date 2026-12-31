@@ -4,6 +4,7 @@ extends RefCounted
 # operation, physical mount, sensor type and any recipe dependencies.
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const Stock = preload("res://scripts/industry_stock.gd")
+const Palette = preload("res://scripts/material_appearance_lut.gd")
 const NAME_LIMIT := 40
 const SHAPE := {0:"Original",1:"Cross",2:"Block",3:"Patch gaps"}
 const COLLECTION := {0:"Sink",1:"Collect"}
@@ -11,7 +12,7 @@ const RULES := {
 	"cost":["Charge",0,100,0.1,0,"One payment per successful use."],
 	"cooldown":["Cooldown",0.04,4.0,0.01,0.2,"Seconds between uses."],
 	"range":["Reach",2,90,1,20,"Cells at full power. Physical muzzle clearance always applies."],
-	"material":["Material",2,72,1,2,"Native material delivered."],
+	"material":["Material",2,238,1,2,"Native material delivered."],
 	"limit":["Cells / use",1,128,1,128,"Maximum successful changes per pulse."],
 	"shape":["Stamp",0,3,1,0,"Patch fills supported gaps beside solid material."],
 	"width":["Half width",0,5,1,2,"Number of cells either side of the centre."],
@@ -21,8 +22,8 @@ const RULES := {
 	"stride":["Interval",1,8,1,1,"Deposit every Nth sample."],
 	"radius":["Radius",1,6,1,2,"Radius of the native edit disc."],
 	"collect":["Removed cells",0,1,1,1,"Sink erases. Collect refuses an unsupported material or full bin."],
-	"filter":["Select",0,72,1,0,"Retain this material only, or use the family filter."],
-	"replacement":["Replace with",0,72,1,0,"Replace matched cells with real material, consuming stock in finite mode."],
+	"filter":["Select",0,238,1,0,"Retain this material only, or use the family filter."],
+	"replacement":["Replace with",0,238,1,0,"Replace matched cells with real material, consuming stock in finite mode."],
 	"speed":["Launch speed",12,320,1,90,"Cells per second at full power."],
 	"gravity":["Fall",0,260,1,0,"Vertical acceleration in cells per second squared."],
 	"ttl":["Flight limit",0.2,10,0.05,2.0,"Seconds before expiration."],
@@ -36,7 +37,7 @@ const RULES := {
 	"period":["Cycle time",0.05,10,0.05,0.35,"Simulation seconds after successful output."],
 	"recoil":["Recoil",0,3,0.05,1,"Scale the accepted physical impulse."],
 	"aim_speed":["Aim speed",0.3,2,0.05,1,"Multiplier on the real joint motor."],
-	"damage":["Impact damage",0,100,1,12,"Optional health damage on a direct foreign actor hit."],
+	"damage":["Impact damage",0,100,1,12,"Impact strength when payload knockback is enabled in Handling."],
 	"flash":["Flash",0,2,0.05,1,"Strength of the use cue."],
 	"volume":["Volume",0,1,0.05,0.55,"Volume of the use cue."],
 	"pitch":["Pitch",0.5,2,0.05,1,"Pitch multiplier of the use cue."],
@@ -81,12 +82,12 @@ static func _choices(item: Dictionary, key: String) -> Dictionary:
 	if key == "collect": return COLLECTION
 	if key == "material": return Stock.MATERIALS
 	if key == "replacement":
-		return {0:"Cut",7:"Wood",9:"Ice",28:"Metal",30:"Cement",31:"Concrete",35:"Glass",57:"Industrial Brick"}
+		return {0:"Cut",7:"Wood",9:"Ice",28:"Metal",30:"Cement",31:"Concrete",35:"Glass",57:"Industrial Brick",238:"Lime Mortar"}
 	if key != "filter": return {}
 	var choices := {0:"Family"}
 	var ids: Array = Stock.MATERIALS.keys()
 	match item.operation:
-		&"powder_sink": ids = [2,14,23,26,27]
+		&"powder_sink": ids = [2,14,23,26,27,233]
 		&"liquid_sink": ids = [3,8,12,16,20,21,24,32,33,36]
 		&"glass_cut": ids = [35,55,71,72]
 	for id: int in ids: choices[id] = Stock.MATERIALS[id]
@@ -106,6 +107,7 @@ static func fields(base: String) -> Array[Dictionary]:
 
 static func _base(item: Dictionary, key: String) -> float:
 	if key == "period": return float(item.cooldown)
+	if key == "sensor_radius" and item.operation == &"water_sensor": return 4.0
 	return float(item.get(key, RULES[key][4]))
 
 
@@ -119,11 +121,19 @@ static func entry(config: Dictionary, index: int) -> Dictionary:
 	var item := Catalog.entry(index)
 	if item.is_empty() or config.is_empty(): return item
 	var change: Dictionary = config.heads.get(str(item.id),{})
+	var base_material := int(item.get("material",0))
 	for key: String in _keys(item):
 		var selected: float = change.get(key,_base(item,key))
 		if RULES[key][3] == 1: item[key] = int(selected)
 		else: item[key] = selected
 	if change.has("name"): item.name = change.name
+	# Match the preview, projectile markers and accepted-use cue to a changed
+	# output or selected intake. The unedited catalogue keeps its original ink.
+	var tint := int(item.get("replacement",0))
+	if tint == 0: tint = int(item.get("filter",0))
+	if tint == 0: tint = int(item.get("material",0))
+	if tint != base_material and Stock.MATERIALS.has(tint):
+		item.color = Color.hex(Palette.BASE_RGBA8[tint])
 	if item.has("collect") and config.mode != "finite" and not change.has("collect"): item.collect = 0
 	return item
 
@@ -204,6 +214,15 @@ static func presets() -> Array[Dictionary]:
 		["liquid_drain","cleanup","Sludge cleanup","Remove Toxic Sludge from a mixed basin.",{"filter":32,"collect":0,"radius":5}],
 		["glass_scorer","glaze","Window restorer","Replace Chemical Glass with clear Glass.",{"filter":71,"replacement":35,"range":26}],
 		["foam_sprayer","foam","Foam baffle","Deliver a broad short-lived plume.",{"spread":0.85,"range":20,"steps":8}],
+		["cement_extruder","bed","Loam bed","Aim down to lay fertile soil across a ledge.",{"material":214,"width":3,"range":14,"cost":2.5}],
+		["seed_duster","bud","Trellis pin","Set one bud on Loam. Fresh Water at its side lets the stem climb.",{"material":236,"range":12,"rays":1,"stride":1,"steps":1,"spread":0.0,"limit":1}],
+		["seed_duster","moss","Bank moss","Seed a wet bank with Thirst Moss. Growth follows the surface.",{"material":216,"range":16,"rays":3,"stride":1,"steps":1,"spread":0.16}],
+		["sand_scatter","plug","Leak stopper","Pour Swell Clay over a leak. Resting wet grains expand into gaps.",{"material":233,"range":15,"rays":3,"spread":0.17,"steps":4,"limit":9}],
+		["powder_vacuum","reclaim","Clay recovery","Recover dry Swell Clay. Wet plugs stay intact.",{"filter":233,"collect":1,"radius":5}],
+		["cement_extruder","sense","Liquid trigger","Place one Moist Cell beside a wire. Liquid contact starts a pulse.",{"material":224,"width":0,"range":12}],
+		["cement_extruder","lamp","Pulse witness","Fit a Signal Lamp at the end of a Synaptech wire.",{"material":231,"width":0,"range":12}],
+		["water_lance","wire","Signal trace","Lay a short run of Synaptech between a sensor and a lamp.",{"material":146,"range":10,"cooldown":0.3}],
+		["line_cutter","mortar","Mortar graft","Replace Rust with Lime Mortar. Wet the joint and let it dry to set.",{"filter":29,"replacement":238,"range":14,"limit":4}],
 		["water_capsule","seed","Seed mortar","Plant at range over a barrier.",{"gravity":130,"material":19,"radius":4,"speed":148}],
 		["cement_blob","bridge","Brick pod","Build a Brick patch at contact.",{"material":57,"radius":2,"speed":150}],
 		["sticky_delay_charge","snap","Snap charge","A short-fused pocket excavation.",{"radius":2,"fuse":0.15,"damage":8}],

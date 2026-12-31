@@ -3,6 +3,7 @@ extends Node2D
 
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 
+signal industry_impact(hit: Dictionary)
 signal suspending
 signal input_cancelled(actor_id: int, actor_epoch: int)
 
@@ -139,6 +140,7 @@ var _fallback_reasons: Array[String] = []
 var industry_actor := -1
 var industry_tick := -1
 var industry_hits: Array = []
+var industry_contact := false
 var _button_edges: Array = []
 var _accepted_buttons: Array = []
 var _applied_buttons: Array = []
@@ -1566,7 +1568,7 @@ func workbench_input_view(actor_id: int, issue: bool = false) -> Dictionary:
 		_issued[actor_id][tick % (MAX_LEASE+1)] = tick
 	var view := {"run_id":run_id,"actor_id":actor_id,"epoch":epoch,"tick":tick,
 		"observation_id":_observation_id(actor_id,tick),"model":str(_definitions[actor_id].model),
-		"aim":rig._observation.get("aim",Vector2.RIGHT),"equipment":_equipment[actor_id].observation()}
+		"aim":rig._observation.get("aim",Vector2.RIGHT),"equipment":_equipment[actor_id].observation(false)}
 	if view.model in CableSettings.IDS:
 		view["cable"] = rig._observation.get("cable",{}).duplicate(true)
 		view["player_movement"] = rig._observation.get("player_movement",{}).duplicate(true)
@@ -1939,6 +1941,43 @@ func reject_equipment_requests(requests: Array, reason: String = "worker_admissi
 		item.reject_requests(requests, reason)
 
 
+# Only the physical owner converts a fresh native actor-mask hit into a
+# reaction. One per struck assembly per publication, bounded even for split
+# shots. Compound non-rig craft retain their own controllers and damage.
+func _industry_contacts(hits: Array, previous: int) -> void:
+	industry_hits.clear()
+	if not bridge is WorkbenchBridge: return
+	var seen := {}
+	for item: Variant in hits:
+		if not item is Dictionary or not _integer(item.get("tick"),maxi(previous+1,industry_tick-3),industry_tick) or not item.get("direction") is Vector2 \
+				or not item.direction.is_finite() or not _integer(item.get("target"),0,_rigs.size()-1) \
+				or not _integer(item.get("owner"),0,_rigs.size()-1) or item.owner==item.target \
+				or (item.owner!=industry_actor and item.target!=industry_actor): continue
+		var slot: int = item.target
+		if seen.has(slot) or item.get("target_generation")!=_generations[slot] or not str(_rigs[slot].fault).is_empty(): continue
+		var proxies: Dictionary = bridge.actor_proxy_range(slot)
+		if proxies.is_empty() or not _integer(item.get("target_body_id"),proxies.first_proxy,proxies.first_proxy+proxies.count-1): continue
+		if not _integer(item.get("damage",10),0,100): continue
+		seen[slot] = true
+		var hit: Dictionary = item.duplicate()
+		hit["impulse"] = Vector2.ZERO
+		if industry_contact and _rigs[slot] is Rig and _manipulated_actor<0:
+			var rig: Node = _rigs[slot]
+			var strength := float(hit.get("damage",10))
+			if slot==industry_actor and rig._industry.braced: strength *= 0.4
+			var index: int = bridge.actor_body_index(slot)
+			for part: int in range(bridge.actor_body_count(slot)-1,-1,-1):
+				if bridge.proxy_for_body(index+part)>hit.target_body_id: continue
+				var force: Vector2 = hit.direction.limit_length(1.0)*minf(48.0,strength*1.8)
+				# Float32 normalisation and scaling can round just over the bound.
+				if force.length()>48.0: force = force.limit_length(47.99998)
+				hit.impulse = rig._apply_part_impulse(part,force)
+				break
+			if slot==industry_actor and rig._industry.config.damage: _equipment[slot].damage(strength)
+		industry_hits.append(hit)
+		industry_impact.emit(hit.duplicate())
+
+
 func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 	if not _active or snapshot_value.get("run_id") != run_id or snapshot_value.get("epoch") != epoch:
 		return 0
@@ -1959,8 +1998,9 @@ func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 				fresh_footing = true
 	if industry_actor >= 0 and not _suspended and not snapshot_value.get("suspended",false) \
 			and _integer(snapshot_value.get("tick"),industry_tick+1,9007199254740991):
+		var previous := industry_tick
 		industry_tick = int(snapshot_value.tick)
-		industry_hits = snapshot_value.get("hits_last",[]).duplicate(true)
+		_industry_contacts(snapshot_value.get("contacts",snapshot_value.get("hits_last",[])),previous)
 		if fresh_footing and str(_rigs[industry_actor].fault).is_empty():
 			_rigs[industry_actor]._industry.feedback(snapshot_value.get("machines",{}),_equipment[industry_actor]._wet)
 	return accepted
@@ -2083,6 +2123,7 @@ func snapshot() -> Dictionary:
 func close() -> void:
 	industry_actor = -1
 	industry_tick = -1
+	industry_contact = false
 	industry_hits = []
 	_load_paths = null
 	_route_bearing = false

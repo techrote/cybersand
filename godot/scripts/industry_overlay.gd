@@ -5,7 +5,8 @@ extends Control
 const Machines = preload("res://scripts/industry_machines.gd")
 const Heads = preload("res://scripts/industry_heads.gd")
 const Lab = preload("res://scripts/industry_lab.gd")
-const ACTIONS := {"machine_place":"Place   J","machine_recover":"Pack   K","machine_use":"Toggle   I",
+const Handling = preload("res://scripts/deckwalker_handling.gd")
+const ACTIONS := {"machine_place":"Place   J","machine_recover":"Pack   K","machine_use":"Toggle",
 	"machine_repair":"Repair   H","machine_load":"Load   7","machine_unload":"Unload   8","refill":"Refill   R","deposit":"Return Water   0"}
 var wb: Control
 var menu := MenuButton.new()
@@ -27,7 +28,8 @@ func mount(bench: Control, strip: Control) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	name = "IndustryPorts"
 	wb.host.world_view.add_child(self)
-	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	clip_contents = true
+	_fit()
 	strip.add_child(supply)
 	supply.modulate = Color("f6cb88")
 	strip.add_child(menu)
@@ -38,11 +40,12 @@ func mount(bench: Control, strip: Control) -> void:
 	_select.name = "Construction"
 	popup.add_child(_select)
 	popup.add_submenu_item("Choose build",_select.name,100)
-	for kind: String in Machines.KINDS:
-		_select.add_radio_check_item(Machines.name_for(kind))
+	for i: int in Machines.KINDS.size():
+		_select.add_radio_check_item(Machines.name_for(Machines.KINDS[i]),i)
 	_select.id_pressed.connect(_choose)
 	for key: String in ACTIONS: popup.add_item(ACTIONS[key],ACTIONS.keys().find(key))
 	popup.id_pressed.connect(_command)
+	popup.about_to_popup.connect(_menu_opening)
 	_sound.stream = _click()
 	_sound.max_polyphony = 3
 	add_child(_sound)
@@ -66,7 +69,24 @@ static func _click() -> AudioStreamWAV:
 	return clip
 
 
+func picking() -> bool:
+	return menu.get_popup().visible or _select.visible
+
+
+func _interact() -> String:
+	return Handling.caption(wb.applied.deckwalker.handling,"interact")
+
+
+func _menu_opening() -> void:
+	var popup := menu.get_popup()
+	var id := ACTIONS.keys().find("machine_use")
+	popup.set_item_text(popup.get_item_index(id),"Toggle   "+_interact())
+	for i: int in range(1,popup.item_count): popup.set_item_disabled(i,wb.host.paused)
+	if not wb.host._actor_input_rearm: wb.host.cancel_playable_course_input()
+
+
 func _choose(index: int) -> void:
+	if index<0 or index>=Machines.KINDS.size(): return
 	_machine = Machines.KINDS[index]
 	wb.host.industry_kind = _machine
 	for i: int in _select.item_count: _select.set_item_checked(i,index==i)
@@ -76,10 +96,16 @@ func _choose(index: int) -> void:
 func _command(index: int) -> void:
 	if index<0 or index>=ACTIONS.size(): return
 	if not wb.host.industry_pulse(ACTIONS.keys()[index]):
-		wb.deckwalker._tell("Resume with the runner to operate")
+		wb.deckwalker._tell("Release held controls, then select again" if wb.host._actor_input_rearm else "Resume with the runner to operate")
+
+
+func _close_picker() -> void:
+	if _select.visible: _select.hide()
+	if menu.get_popup().visible: menu.get_popup().hide()
 
 
 func reset(active: bool) -> void:
+	_close_picker()
 	visible = active
 	menu.visible = active
 	supply.visible = active
@@ -94,11 +120,13 @@ func reset(active: bool) -> void:
 func update_hud(gear: Dictionary, runner: bool) -> void:
 	menu.visible = visible and runner
 	supply.visible = visible and runner
-	if not supply.visible: return
+	if not supply.visible:
+		_close_picker()
+		return
 	var stock: Dictionary = gear.get("stock",{})
 	var head: Dictionary = gear.get("industry",{})
 	supply.text = str(stock.get("mode","Syncing")).capitalize()
-	supply.tooltip_text = Lab.bins(stock)+"\nAim to select · J place · K pack · I switch · H repair · 7 / 8 transfer"
+	supply.tooltip_text = Lab.bins(stock)+"\nAim to select · J place · K pack · "+_interact()+" switch · H repair · 7 / 8 transfer"
 	if stock.get("mode")=="finite" and not head.is_empty():
 		var id := int(head.get("material",head.get("filter",0)))
 		if head.get("replacement",0)>0: id = head.replacement
@@ -140,14 +168,21 @@ func step(session: Node, consecutive: bool, is_runner: bool) -> int:
 		_last_hit = session.industry_tick
 		if is_runner and consecutive:
 			for hit: Dictionary in session.industry_hits:
-				if hit.tick!=_last_hit or hit.owner==hit.target or hit.get("target_body_id",0)<=0: continue
+				if hit.owner==hit.target or hit.get("target_body_id",0)<=0: continue
 				if hit.target==slot: damage += ceili(float(hit.get("damage",10))/10)
 				elif hit.owner==slot: wb.deckwalker._tell("Contact · "+Heads.Catalog.name_for(hit.usable_index))
 	return damage
 
 
+func _fit() -> void:
+	var viewport: Rect2 = wb.host.view_content_rect()
+	if position!=viewport.position: position = viewport.position
+	if size!=viewport.size: size = viewport.size
+
+
 func _process(_dt: float) -> void:
 	if not visible: return
+	_fit()
 	if _flash>0 or wb.host.paused:
 		if Time.get_ticks_msec()-_issued>105: _flash=0
 		queue_redraw()
@@ -156,6 +191,7 @@ func _process(_dt: float) -> void:
 func _draw() -> void:
 	if _snapshot.is_empty() or not is_instance_valid(wb): return
 	var map: Transform2D = wb.host._world_view_screen_transform().affine_inverse()*wb.host.presentation_camera_screen_transform()
+	map.origin -= position
 	Machines.draw(self,_snapshot,map)
 	# Distinguish the three common frames at gameplay zoom. The fill
 	# gauge, contact and paired rolls track the real accepted values.

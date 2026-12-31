@@ -11,15 +11,19 @@ func exercise() -> void:
 	if not check(bench.toggle_pause(),"start"): return
 	if not await turns(24): return
 	controller.turn_finished.connect(record)
+	if "--map=equipment-lab" in OS.get_cmdline_user_args():
+		await _lab()
+		return
 	check(bench.actor_observation(2).has("cable"),"ordinary cable rig alongside")
 	tap(KEY_BACKSLASH)
 	tap(KEY_N)
 	if not await turns(15): return
 	key(KEY_G,true)
-	if not await turns(7): return
+	if not await turns(12): return
 	var hand: Dictionary = bench.actor_observation(1).grip
 	records.append({"runner":bench.goal.accepted_root(1),"grip":hand,"status":bench.actor_observation(1).equipment.state})
 	check(hand.get("kind")=="tool" and hand.held,"re-grip the same tool")
+	check(rig.equipment_mount_state().reattach_ready,"assisted grip brings head within mount reach")
 	await capture("industry-pickup")
 	tap(KEY_QUOTELEFT)
 	if not await turns(5): return
@@ -44,3 +48,33 @@ func exercise() -> void:
 	times.sort()
 	if not times.is_empty():
 		records.append({"samples":times.size(),"median_us":times[times.size()/2],"p95_us":times[int(times.size()*0.95)]})
+
+
+func _lab() -> void:
+	# The native Water wash first releases the salt collar. Allow time for
+	# the bounded Solid survey and the physical landing on the deck.
+	if not await turns(26): return
+	var hand: Dictionary = bench.actor_observation(1).grip
+	if not check(hand.candidate.get("kind")=="shard" and hand.candidate.available,"reachable shard / "+str(hand)): return
+	var id: int = hand.candidate.id
+	var before: Dictionary = controller.material.body_summary(id)
+	key(KEY_G,true)
+	key(KEY_W,true)
+	if not await turns(4): return
+	key(KEY_W,false)
+	hand = bench.actor_observation(1).grip
+	check(hand.mode=="haul" and hand.refusal=="Drag only","heavy load resists lift")
+	key(KEY_SHIFT,true)
+	key(KEY_D,true)
+	if not await turns(22): return
+	hand = bench.actor_observation(1).grip
+	var after: Dictionary = controller.material.body_summary(id)
+	check(hand.held and hand.id==id and hand.mode=="push","retain the starter load / "+str(hand))
+	check(after.structural>160 and after.position_x>before.position_x+0.5,"push the real spool")
+	await capture("industry-lab-load")
+	key(KEY_G,false)
+	key(KEY_SHIFT,false)
+	key(KEY_D,false)
+	if not await turns(8): return
+	check(not bench.actor_observation(1).grip.held,"let go")
+	records.append({"body":id,"mass":hand.mass,"travel":after.position_x-before.position_x})

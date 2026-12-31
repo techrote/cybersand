@@ -1746,8 +1746,11 @@ func _sense() -> void:
 	_ray_count = 0
 	_support = {}
 	var ground_distance: float = MAX_ROPE_LENGTH
+	# A tool pointing onto a load cannot plant the carrier's feet on it.
+	# Its contacts still count for real collision response and tool shock.
+	var tool: int = _equipment_state.get("held_part",-1) if _industry != null else -1
 	for index: int in range(_parts.size()):
-		if _detached.has(index):
+		if index==tool or _detached.has(index):
 			continue
 		var pose: Transform2D = _transforms[index]
 		var half: Vector2 = _sizes[index] * 0.5
@@ -1779,7 +1782,7 @@ func _sense() -> void:
 		# Actual contact readback covers vertical/rotated feet which miss a
 		# centre ray. Contact normals are local to the reporting body.
 		for index: int in range(_parts.size()):
-			if _detached.has(index):
+			if index==tool or _detached.has(index):
 				continue
 			var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(_parts[index].get_rid())
 			if direct == null:

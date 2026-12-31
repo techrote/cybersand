@@ -319,6 +319,9 @@ func _apply_tool(owner: int, definition: Dictionary, aim: Vector2, power: float,
 			return "blocked"
 		var target: Vector2i = trace.get("point", Vector2i(target_position.floor())) if trace.get("hit", false) else Vector2i(target_position.floor())
 		var allowed: Array[int] = POWDERS if operation == &"powder_sink" else LIQUIDS
+		# Legacy powder sinks keep their original family. A selected dry
+		# Swell Clay collector leaves the swollen solid plugs alone.
+		if operation == &"powder_sink" and definition.get("filter",0) == 233: allowed = [233]
 		changed = _edit_disc(target, int(definition.get("radius", 4)), allowed, world)
 	if changed <= 0:
 		return "blocked"
@@ -561,6 +564,10 @@ func _step_objects(dt: float, world) -> void:
 		_objects[i] = obj
 		i += 1
 
+func _input_problem(_owner: int, _point: Vector2i, _material: int, _world) -> String:
+	return ""
+
+
 func _object_cycle(obj: Dictionary, definition: Dictionary, world) -> String:
 	var center := Vector2i(Vector2(obj.position).round())
 	var outputs: Array[Vector2i] = _object_ports(obj, true)
@@ -586,6 +593,8 @@ func _object_cycle(obj: Dictionary, definition: Dictionary, world) -> String:
 	for ri: int in range(required.size()):
 		if _read(inputs[ri], world) != required[ri]:
 			return "waiting-input"
+		var issue := _input_problem(obj.owner,inputs[ri],required[ri],world)
+		if not issue.is_empty(): return issue
 	var catalyst: Array = definition.get("catalyst_any", [])
 	if not catalyst.is_empty():
 		var cats: Array[int] = []

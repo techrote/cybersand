@@ -756,6 +756,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 func _carried(play_on: bool = false) -> Dictionary:
 	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
 		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
+	if applied.get("deckwalker",{}).has("industry") and is_instance_valid(workspace_layout):
+		kept["industry_desk"] = {"collapsed":workspace_layout.collapsed,"performance":workspace_layout.group_visible("performance")}
 	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
 	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
@@ -781,6 +783,10 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
 	elif carried.has("size"):
+		if carried.has("industry_desk") and is_instance_valid(workspace_layout):
+			workspace_layout.set_collapsed(carried.industry_desk.collapsed)
+			if workspace_layout.group_visible("performance")!=carried.industry_desk.performance:
+				workspace_layout.toggle_group("performance")
 		_saved_view = {"origin":carried.origin,"size":carried.size}
 		if carried.has("map_views") and not carried.map_views.is_empty():
 			camera_navigation.offer_after_install.call_deferred(carried.map_views, _pending_request_serial)

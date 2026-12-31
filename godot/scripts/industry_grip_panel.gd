@@ -42,7 +42,7 @@ func _init() -> void:
 		_fields[key] = field
 	var hint := Label.new()
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.text = "Aim and hold Grip. Walk to push or pull. Up / Down raises or lowers light loads. Slide braces your feet. Release Grip to let go."
+	hint.text = "Aim and hold Grip. Use Up / Down to lift or lower light loads. For a heavy load, hold Slide too and walk to push or pull. Release Grip to let go."
 	add_child(hint)
 	configure(Grip.stock())
 
@@ -58,6 +58,6 @@ func value() -> Dictionary:
 	var result := {"key":_key.get_selected_id()}
 	for key: String in _flags: result[key] = _flags[key].button_pressed
 	for key: String in _fields:
-		_fields[key].apply()
+		if _fields[key].get_line_edit().has_focus(): _fields[key].apply()
 		result[key] = int(_fields[key].value)
 	return result

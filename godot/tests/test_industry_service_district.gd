@@ -19,7 +19,7 @@ func _start(x: int, y: int) -> bool:
 
 
 func exercise() -> void:
-	if not await _start(960,733): return
+	if not await _start(964,733): return
 	if not await turns(35): return
 	var world: Object = controller.material._world
 	print("UNDERCROFT ",_unit(22)," ",_unit(23)," ",_unit(24))

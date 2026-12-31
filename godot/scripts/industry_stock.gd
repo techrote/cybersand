@@ -8,8 +8,14 @@ const MATERIALS := {
 	23:"Salt", 24:"Brine", 26:"Gunpowder", 27:"Coal", 28:"Metal", 29:"Rust",
 	30:"Cement", 31:"Concrete", 32:"Toxic Sludge", 33:"Mercury", 35:"Glass",
 	36:"Molten Glass", 37:"Foam", 55:"Stained Glass", 57:"Industrial Brick",
-	62:"Steel Plate", 71:"Chemical Glass", 72:"Dark Glass",
+	62:"Steel Plate", 71:"Chemical Glass", 72:"Dark Glass", 146:"Synaptech",
+	214:"Rich Loam", 215:"Spent Loam", 216:"Thirst Moss", 224:"Moist Cell",
+	231:"Signal Lamp", 233:"Swell Clay", 236:"Trellis Bud", 238:"Lime Mortar",
 }
+# A freshly emitted slot would replenish used nutrient stores or turn a stem
+# fragment into a new root. Only unspent native states are recoverable here.
+const FRESH_A := {214:240,216:28,236:0}
+const ABSORBENT := [2,14,26] # Sand, Dust and Gunpowder own native wetness.
 const WATER := 3
 const COAL := 27
 const METAL := 28
@@ -24,6 +30,12 @@ var _cargo := {}
 static func defaults() -> Dictionary:
 	return {"charge":true,"materials":true,"devices":true,"capacity":100,"initial":100,
 		"recharge":0.0,"hold":256,"start":{}}
+
+
+# An unlimited service life cannot create an endless source of Water.
+# A mounted Firewarden has a sealed pulse supply, separate from its timer.
+static func batch_limited(stock: Dictionary, id: StringName) -> bool:
+	return stock.get("devices",true) or (id == &"firewarden" and stock.get("materials",false))
 
 
 static func fields() -> Array[Dictionary]:

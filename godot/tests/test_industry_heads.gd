@@ -7,10 +7,19 @@ const Kit = preload("res://scripts/deckwalker_kit.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
 const DT := 1.0 / 60.0
 const EXTENT := Vector2i(1024,1024)
+var _world_extent := EXTENT
+
+
+# Exercise the retained physical suite with the Industry owner present.
+# All 32 base operations, ports and projectile state machines must agree.
+func _reset(index: int) -> void:
+	var config := Heads.defaults()
+	config.mode = "legacy"
+	_start(index,config)
 
 
 func _start(index: int, tools: Dictionary, machines: Dictionary = Layout.fresh()) -> void:
-	_reset(index)
+	super._reset(index)
 	var row: Dictionary = frame.actors[0]
 	row.rack = true
 	row.machine_kind = "stone_grinder"
@@ -20,7 +29,7 @@ func _start(index: int, tools: Dictionary, machines: Dictionary = Layout.fresh()
 
 func _turn(requests: Array = [], devices = null) -> Dictionary:
 	frame.tick += 1
-	var error: String = runtime.advance(DT,world,frame,requests,EXTENT,devices,true)
+	var error: String = runtime.advance(DT,world,frame,requests,_world_extent,devices,true)
 	_check(error.is_empty(),"joined turn " + error)
 	frame.actors[0].erase("industry")
 	return runtime.snapshot()
@@ -62,6 +71,8 @@ func _schema() -> void:
 func _tools() -> void:
 	var config := Heads.defaults()
 	config.heads.water_lance = {"name":"Short Oil feed","range":5,"limit":2,"material":16,"cooldown":0.5}
+	_check(Heads.entry(config,1).color == Color.hex(Heads.Palette.BASE_RGBA8[16]) and
+		Heads.entry(Heads.defaults(),1).color == Catalog.entry(1).color, "custom material cue and original identity")
 	_start(1,config)
 	var result := _turn([_request()])
 	_check(result.write_count_last == 2 and result.receipts[0].accepted and world.material_at(105,100) == 16,
@@ -112,6 +123,25 @@ func _payloads() -> void:
 	_check(result.hits_last.size() == 1 and result.hits_last[0].target == 1 \
 		and result.hits_last[0].target_body_id == 2 and result.hits_last[0].damage == 34,
 		"direct hit on a foreign native body publishes bounded damage")
+
+
+func _hit_capacity() -> void:
+	var config := Heads.defaults()
+	config.heads.impact_slug = {"damage":17}
+	_start(12,config)
+	frame.actors.append(_actor(1,1,Vector2(112.5,100.5),2))
+	frame.actors.append(_actor(12,2,Vector2(140.5,100.5),3))
+	frame.actors.append(_actor(1,3,Vector2(152.5,100.5),4))
+	_masks()
+	var result := _turn([_request(),_request("use",2)])
+	_check(result.projectiles.size() == 2, "one real shot per actor")
+	runtime._engine._hit_limit = 1
+	for i: int in 4:
+		result = _turn()
+		if not result.hits_last.is_empty(): break
+	_check(result.projectiles.is_empty() and result.hits_last.size() == 1 and result.hits_last[0].target == 1 \
+		and result.hits_last[0].target_body_id == 2 and result.hits_last[0].owner == 0 and result.hits_last[0].damage == 17,
+		"a second physical hit cannot overwrite a full receipt buffer")
 
 
 func _processors() -> void:
@@ -190,8 +220,11 @@ func _owner_protocol() -> void:
 func _run() -> void:
 	world = ClassDB.instantiate(&"CyberNativeCellWorld")
 	_schema()
+	_all_catalogue_native()
+	_payload_lifecycle()
 	_tools()
 	_payloads()
+	_hit_capacity()
 	_processors()
 	_owner_protocol()
 	print("INDUSTRY HEADS checks=",checks," failures=",failures)
