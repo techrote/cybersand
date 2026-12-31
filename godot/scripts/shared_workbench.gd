@@ -3139,30 +3139,46 @@ func _set_view(origin: Vector2, size: Vector2i) -> void:
 	# Main submits this camera to the optional simulation window each frame.
 	# Whole canvas remains independent of presentation by default.
 
+# The presentation sample may follow a different hull. Neither the
+# inspector nor the pilot lease changes when a flight is being watched.
+func follow_id() -> int:
+	if deckwalker != null and _applied_camera_mode == 1:
+		var watched: int = deckwalker.pressure.watch_id()
+		if watched > 0: return watched
+	return selected_id()
+
+func _focus_point(view_id: int, target: Vector2) -> Vector2:
+	# Only the selected PixelFlyer owns the ordinary velocity lead.
+	return pixel_flight.camera_target(target) if view_id == selected_id() else target
+
 func focus_selected(presentation: Dictionary = {}) -> void:
+	var view_id := follow_id()
 	if presentation.is_empty() and host != null:
 		presentation = host.workbench_presentation_frame
 	if presentation.is_empty() and host != null and (host.workbench_actor_authority() == "physical_owner"
 			or host._workbench_presentation_mode() == "coherent"):
-		_focus_pending = selected_id() > 0
+		_focus_pending = view_id > 0
 		return
 	if str(presentation.get("policy","")) in ["physical_owner","coherent"]:
-		if int(presentation.get("follow_instance_id",-1)) != selected_id():
-			_focus_pending = selected_id() > 0
+		if int(presentation.get("follow_instance_id",-1)) != view_id:
+			_focus_pending = view_id > 0
 			return
 		var selected: Vector2 = presentation.get("follow_target",Vector2.INF)
-		_focus_pending = not selected.is_finite() and selected_id() > 0
-		if selected.is_finite(): _set_view(pixel_flight.camera_target(selected)-Vector2(host.current_view_size)*0.5,host.current_view_size)
+		_focus_pending = not selected.is_finite() and view_id > 0
+		if selected.is_finite(): _set_view(_focus_point(view_id,selected)-Vector2(host.current_view_size)*0.5,host.current_view_size)
 		return
 	_focus_pending = false
-	var state := body_state(selected_id())
-	if not state.is_empty(): _set_view(pixel_flight.camera_target(Vector2(state.position))-Vector2(host.current_view_size)*0.5,host.current_view_size)
+	var state := body_state(view_id)
+	if not state.is_empty(): _set_view(_focus_point(view_id,Vector2(state.position))-Vector2(host.current_view_size)*0.5,host.current_view_size)
 
 func _select_camera_mode(index: int) -> void:
+	if index != 1 and deckwalker != null:
+		deckwalker.pressure.unwatch()
+		if index == 2: deckwalker.pressure.clear_chart()
 	_camera.select(index)
 	_applied_camera_mode = index
 
-func set_camera(index: int) -> void:
+func set_camera(index: int, keep_watch := false) -> void:
 	if applied.is_empty() or index < 0 or index > 2: return
 	if modal_input_blocked() or _camera_gesture_active() or _pan:
 		# OptionButton has already changed its selection before item_selected.
@@ -3172,6 +3188,7 @@ func set_camera(index: int) -> void:
 		return
 	if camera_navigation != null: camera_navigation.remember_view()
 	_focus_pending = false
+	if index == 1 and not keep_watch and deckwalker != null: deckwalker.pressure.unwatch()
 	_select_camera_mode(index)
 	if index == 2:
 		_set_view(Vector2.ZERO,Setup.extent_of(applied))

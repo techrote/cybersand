@@ -1,5 +1,7 @@
 extends HBoxContainer
 
+signal order_feedback(id: int, text: String, refused: bool)
+
 # A Pressure roster enrols actual Workbench instances. A sortie never creates,
 # hides, freezes or positions a body. The only actuator is an accepted lease.
 const Guidance = preload("res://scripts/pressure_fleet_guidance.gd")
@@ -82,6 +84,7 @@ static func enlist(setup: Dictionary, value: Dictionary, model: String, at: Vect
 var _wb: Control
 var _config := {}
 var _units := {}
+var _probes := {}
 var _runner := 0
 var _direct := 0
 var _selected := 0
@@ -130,6 +133,7 @@ func install(value: Dictionary, runner_id: int) -> void:
 	_marker.hide()
 	_config = {}
 	_units.clear()
+	_probes.clear()
 	_roster.clear()
 	_session_id = 0
 	_tick = -1
@@ -161,7 +165,8 @@ func install(value: Dictionary, runner_id: int) -> void:
 		_units[row.id] = {"id":row.id,"model":row.model,"profile":Guidance.profile(actor),"pad":pad,
 			"cargo":actor.get("pixelflyers",{}).get("payload",{}).get("capacity",0)>0,
 			"target":pad,"mode":"parked","stock":row.stock,"free":row.stock==0,"health":100.0,
-			"still":0,"blocked":false,"until":0,"speed":0.0,"accepted":0,"generation":-1}
+			"still":0,"until":0,"speed":0.0,"accepted":0,"generation":-1}
+		Guidance.reset(_units[row.id])
 		_roster.add_item(row.model,row.id)
 		if _selected==0: _selected = row.id
 	visible = not _units.is_empty()
@@ -227,13 +232,15 @@ func snapshot() -> Dictionary:
 	var rows := {}
 	for u: Dictionary in _units.values():
 		rows[u.id] = {"id":u.id,"model":u.model,"mode":u.mode,"stock":u.stock,"free":u.free,
-			"health":u.health,"pad":u.pad,"target":u.target,"blocked":u.blocked,"accepted":u.accepted}
+			"health":u.health,"pad":u.pad,"target":u.target,"blocked":u.blocked,"accepted":u.accepted,
+			"steering":u.steering,"reason":u.reason,"waypoint":u.waypoint}
 	return {"airborne":_airborne(),"auto":_automatic(),"human":int(_direct!=0),"pilot":_direct,
 		"selected":_selected,"picking":_point_id,"units":rows}
 
 
-func _feedback(text: String) -> bool:
+func _feedback(text: String, id: int = 0, refused: bool = true) -> bool:
 	_wb.message = text
+	order_feedback.emit(id if id!=0 else _selected,text,refused)
 	_refresh()
 	return false
 
@@ -243,11 +250,12 @@ func _refresh() -> void:
 	var selected: Dictionary = _units[_selected]
 	var index := 0
 	for u: Dictionary in _units.values():
-		var condition: String = u.mode if not u.blocked else "blocked"
+		var condition: String = u.mode if u.reason.is_empty() else u.reason
 		if u.mode=="repair": condition = "refit %d" % maxi(0,u.until-_tick)
 		var hulls: String = "∞" if u.free else str(u.stock)
 		_roster.set_item_text(index,"#%d %s ×%s · %s" % [u.id,str(u.model).trim_prefix("pxf_").capitalize(),hulls,condition])
-		_roster.set_item_tooltip(index,"Hull %d%% · %s · %s" % [roundi(u.health),"free Midge recovery" if u.free else "%d hulls" % u.stock,condition])
+		_roster.set_item_tooltip(index,"Hull %d%% · %s · %s" % [roundi(u.health),"free Midge recovery" if u.free else "%d hulls" % u.stock,
+			condition if u.reason.is_empty() else "%s · %s · %s" % [u.mode,u.steering,u.reason]])
 		index += 1
 	_roster.select(_roster.get_item_index(_selected))
 	if selected.profile.pxf:
@@ -267,11 +275,11 @@ func _press(op: String) -> void:
 	if op=="move":
 		if _point_id!=0:
 			cancel()
-			_feedback("Move cancelled.")
+			_feedback("Move cancelled.",_selected,false)
 			return
 		if not _ready_to_command() or not _eligible(_units[_selected],true): return
 		_point_id = _selected
-		_feedback("Pick a nearby point in the world. Right click or Escape cancels.")
+		_feedback("Pick a nearby point in the world. Right click or Escape cancels.",_selected,false)
 		return
 	cancel()
 	command(_selected,op)
@@ -311,7 +319,7 @@ func pick(event: InputEvent) -> bool:
 				if unit.model==model:
 					command(unit.id,"pilot")
 					return true
-			_feedback("No %s pad. Enrol a placed craft in the flight roster." % model.capitalize())
+			_feedback("No %s pad. Enrol a placed craft in the flight roster." % model.capitalize(),-1)
 			return true
 	if _point_id==0: return false
 	if not _active() or _wb.host.paused or _wb.modal_input_blocked() or not _wb.host._actor_window_has_focus():
@@ -319,10 +327,12 @@ func pick(event: InputEvent) -> bool:
 		return false
 	if event is InputEventKey and event.pressed and event.keycode==KEY_ESCAPE:
 		cancel()
+		_feedback("Move cancelled.",_selected,false)
 		return true
 	if not event is InputEventMouseButton or not event.pressed or event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return false
 	if event.button_index==MOUSE_BUTTON_RIGHT:
 		cancel()
+		_feedback("Move cancelled.",_selected,false)
 		return true
 	if get_global_rect().has_point(event.position): return false
 	var local: Vector2 = _wb.host.world_view.get_global_transform_with_canvas().affine_inverse()*event.position
@@ -338,41 +348,42 @@ func pick(event: InputEvent) -> bool:
 	return true
 
 
-func _ready_to_command() -> bool:
+func _ready_to_command(id: int = 0) -> bool:
 	if not _active() or _wb.busy() or _wb.host.paused or _wb.modal_input_blocked() \
 			or _wb.actor_interaction.blocks_human_input() or _wb._camera_gesture_active() \
 			or not _wb.host._actor_window_has_focus():
-		return _feedback("Resume play and finish the current edit to command the flight roster.")
+		return _feedback("Resume play and finish the current edit to command the flight roster.",id)
 	if _wb.host.workbench_mechanical_active() and not _wb.host.workbench_mechanics.settle_for_pause():
-		return _feedback("Flight command waiting for a completed physical turn.")
+		return _feedback("Flight command waiting for a completed physical turn.",id)
 	return true
 
 
 func _eligible(u: Dictionary, auto: bool) -> bool:
 	if u.mode in ["lost","empty","repair","down"]:
-		return _feedback("#%d unavailable · %s." % [u.id,u.mode])
+		return _feedback("#%d unavailable · %s." % [u.id,u.mode],u.id)
 	if auto and not u.mode in AUTO and _automatic()>=_config.auto:
-		return _feedback("Autopilot limit %d. Land a craft or take direct control." % _config.auto)
+		return _feedback("Autopilot limit %d. Land a craft or take direct control." % _config.auto,u.id)
 	if u.mode!="parked": return true
 	if _airborne()>=_config.airborne:
-		return _feedback("All %d flight slots occupied. Wait for touchdown." % _config.airborne)
+		return _feedback("All %d flight slots occupied. Wait for touchdown." % _config.airborne,u.id)
 	var view: Dictionary = _wb.actor_observation(u.id)
-	if view.is_empty() or not str(view.get("fault","")).is_empty(): return _feedback("Flyer unavailable.")
+	if view.is_empty() or not str(view.get("fault","")).is_empty(): return _feedback("Flyer unavailable.",u.id)
 	if not _clear_above(u,view):
-		return _feedback("Launch blocked. Clear at least nine cells above #%d." % u.id)
+		return _feedback("Launch blocked. Clear at least nine cells above #%d." % u.id,u.id)
 	return true
 
 
 func _clear_above(u: Dictionary, view: Dictionary) -> bool:
 	# One bounded pad check in the session's actual space catches overhangs
 	# above a wing tip which the ordinary centre-line sensor cannot see.
-	var pos: Vector2 = view.position
+	var offset: Vector2 = u.profile.offset.rotated(view.rotation)
+	var pos: Vector2 = view.position+offset
 	var half: Vector2 = u.profile.half
 	var c := absf(cos(view.rotation))
 	var s := absf(sin(view.rotation))
 	var vertical := s*half.x+c*half.y
 	var width := c*half.x+s*half.y
-	if pos.y<vertical+9.0 or float(view.get("ceiling_distance",0.0))<vertical+9.0 \
+	if pos.y<vertical+9.0 or float(view.get("ceiling_distance",0.0))+offset.y<vertical+9.0 \
 			or pos.x<width or pos.x>_extent.x-width: return false
 	var session: Node2D = _wb.host.physical_actor_session
 	var shape := RectangleShape2D.new()
@@ -406,7 +417,7 @@ func _assign(u: Dictionary, source: String) -> bool:
 func _coast(u: Dictionary) -> void:
 	u.mode = "coast"
 	u.still = 0
-	u.blocked = false
+	Guidance.reset(u)
 	_assign(u,"passive")
 
 
@@ -415,17 +426,19 @@ func _steady(view: Dictionary) -> bool:
 
 
 func _dispatch(u: Dictionary, op: String, target: Vector2 = Vector2.ZERO) -> bool:
-	if not u.mode in AUTO and not _assign(u,"policy"): return _feedback("Flight controller refused the handoff.")
+	if not u.mode in AUTO and not _assign(u,"policy"): return _feedback("Flight controller refused the handoff.",u.id)
 	if op in ["hold","park"]:
 		var view: Dictionary = _wb.actor_observation(u.id)
 		target = view.position
 		if op=="hold" and (u.mode=="parked" or _steady(view)):
-			target.y -= minf(28.0,maxf(6.0,float(view.ceiling_distance)-u.profile.half.y-3.0))
+			var vertical: float = absf(sin(view.rotation))*u.profile.half.x+absf(cos(view.rotation))*u.profile.half.y
+			var gap: float = view.ceiling_distance+u.profile.offset.rotated(view.rotation).y-vertical
+			target.y -= clampf(gap-3.0,6.0,28.0)
 	if op=="home": target = u.pad
 	u.mode = op
 	u.still = 0
 	u.target = target
-	u.blocked = false
+	Guidance.reset(u)
 	return true
 
 
@@ -440,7 +453,7 @@ func changed_pilot() -> void:
 		_selected = _direct
 		var u: Dictionary = _units[_direct]
 		u.mode = "direct"
-		u.blocked = false
+		Guidance.reset(u)
 		u.still = 0
 	if old!=0 and old!=next:
 		var prior: Dictionary = _units[old]
@@ -451,47 +464,51 @@ func changed_pilot() -> void:
 
 
 func command(id: int, op: String, at: Vector2 = Vector2.ZERO) -> bool:
-	if not _ready_to_command(): return false
+	if not _ready_to_command(id): return false
 	if op=="runner":
 		var released := _direct
 		if not _wb.pilot_instance(_runner): return false
 		if released!=0 and _units[released].mode=="coast":
-			_feedback("Runner active. #%d coasting until touchdown." % released)
+			_feedback("Runner active. #%d coasting until touchdown." % released,released,false)
+		else: _feedback("Runner active.",_runner,false)
 		return true
 	if not _units.has(id): return _feedback("Select a flight pad.")
 	var u: Dictionary = _units[id]
-	if op=="pilot": return _wb.pilot_instance(id)
+	if op=="pilot":
+		if not _wb.pilot_instance(id): return false
+		order_feedback.emit(id,_wb.message,false)
+		return true
 	if op not in AUTO: return false
 	if op=="move":
 		var origin: Vector2 = _wb.actor_observation(id).position
 		if not at.is_finite() or not Rect2(Vector2.ZERO,Vector2(_extent)).has_point(at) or at.distance_to(origin)>POINTER_RANGE:
-			return _feedback("Choose a point in the world within 192 cells of #%d." % id)
-	if op in ["home","park"] and u.mode=="parked": return _feedback("Already parked.")
+			return _feedback("Choose a point in the world within 192 cells of #%d." % id,id)
+	if op in ["home","park"] and u.mode=="parked": return _feedback("Already parked.",id)
 	var coast: bool = op=="park" and u.mode=="direct" and _automatic()>=_config.auto
 	if not coast and not _eligible(u,true): return false
 	if id==_direct:
 		var ok: bool = _wb.pilot_instance(_runner)
 		if not ok: return false
 		if coast:
-			_feedback("No free autopilot. #%d descending under gravity." % id)
+			_feedback("No free autopilot. #%d descending under gravity." % id,id,false)
 			return true
 	if not _dispatch(u,op,at): return false
 	_selected = id
-	_feedback("#%d · %s" % [id,op.capitalize()])
+	_feedback("#%d · %s" % [id,op.capitalize()],id,false)
 	return true
 
 
 func _disable(u: Dictionary, lost: bool) -> void:
 	u.mode = "lost" if lost else "down"
 	u.still = 0
-	u.blocked = false
+	Guidance.reset(u)
 	u.health = 0.0
 	if not u.free: u.stock = maxi(0,u.stock-1)
 	if _direct==u.id:
 		if not _wb.pilot_instance(_runner): _wb.release_pilot()
 	if not lost: _assign(u,"passive")
 	_feedback("#%d lost. Restore the authored start." % u.id if lost else
-		"#%d disabled. Recover on touchdown." % u.id if u.free or u.stock>0 else "#%d out of hulls." % u.id)
+		"#%d disabled. Recover on touchdown." % u.id if u.free or u.stock>0 else "#%d out of hulls." % u.id,u.id)
 
 
 # The damage producer retains responsibility for accepting each contact once.
@@ -514,12 +531,69 @@ func _landed(u: Dictionary) -> void:
 		else: u.mode = "empty"
 	else:
 		u.mode = "parked"
-	u.blocked = false
+	Guidance.reset(u)
 	u.still = 0
 	# Disable only the pilot we own. A release or another controller can
 	# revoke an order while the craft is already descending.
 	if guided and not _assign(u,"passive"): u.mode = "lost"
 	_refresh()
+
+
+# Keep Rapier objects in the main-thread owner. Only scalar gaps reach
+# guidance. Sweep a thin section from *inside* the hull so a foot touching
+# a deck does not invalidate every lateral sweep at takeoff.
+func _section(size: Vector2, body: RID) -> PhysicsShapeQueryParameters2D:
+	var shape := RectangleShape2D.new()
+	shape.size = size
+	var probe := PhysicsShapeQueryParameters2D.new()
+	probe.shape = shape
+	probe.collision_mask = 1
+	probe.exclude = [body]
+	return probe
+
+
+func _range(space: PhysicsDirectSpaceState2D, probe: PhysicsShapeQueryParameters2D,
+		at: Vector2, direction: Vector2, radius: float) -> float:
+	probe.transform = Transform2D(0.0,at)
+	probe.motion = direction*(radius+32.0)
+	var fractions := space.cast_motion(probe)
+	if fractions.is_empty() or fractions[0]>=1.0: return INF
+	return maxf(0.0,fractions[0]*(radius+32.0)-radius)
+
+
+func _room(u: Dictionary, view: Dictionary) -> Dictionary:
+	var session: Node2D = _wb.host.physical_actor_session
+	# Orders track the body origin. Clearance probes track the centre of
+	# its collision bounds, which need not coincide on an edited aircraft.
+	var pos: Vector2 = view.position+u.profile.offset.rotated(view.rotation)
+	var delta: Vector2 = u.target-view.position
+	var half: Vector2 = u.profile.half
+	if not _probes.has(u.id):
+		var body: RID = session._rigs[view.actor_id].bodies()[0].get_rid()
+		_probes[u.id] = {"vertical":_section(Vector2(half.x*2.0-0.2,0.2),body),
+			"side":_section(Vector2(0.2,half.y*2.0-0.4),body)}
+	var probe: Dictionary = _probes[u.id]
+	var space := session.get_world_2d().direct_space_state
+	var sign_x := signf(delta.x)
+	var up := minf(pos.y-half.y,_range(space,probe.vertical,pos,Vector2.UP,half.y))
+	var down := minf(_extent.y-pos.y-half.y,_range(space,probe.vertical,pos,Vector2.DOWN,half.y))
+	var side := INF
+	var bypass := 0.0
+	if absf(delta.x)>1.0 and u.mode!="park":
+		var heading := Vector2.RIGHT*sign_x
+		side = minf((pos.x if sign_x<0.0 else _extent.x-pos.x)-half.x,_range(space,probe.side,pos,heading,half.x))
+		# Probe just one hull height above/below a nearby obstruction. Never
+		# climb blindly against a wall, or continue a detour past a ceiling.
+		if side<minf(13.0,absf(delta.x)+2.0) and u.mode!="hold":
+			var step := 2.0*half.y+3.0
+			var offset := step if delta.y>0.0 else -step
+			for i: int in 2:
+				if (down if offset>0 else up)>step+3.0 \
+						and _range(space,probe.side,pos+Vector2.DOWN*offset,heading,half.x)>side+6.0:
+					bypass = offset
+					break
+				offset = -offset
+	return {"up":up,"down":down,"side":side,"bypass":bypass}
 
 
 func _guide(u: Dictionary, view: Dictionary) -> void:
@@ -537,10 +611,16 @@ func _guide(u: Dictionary, view: Dictionary) -> void:
 		else: u.target = u.pad+Vector2.UP*20.0
 	elif u.mode=="move" and pos.distance_to(u.target)<2.0 and view.velocity.length()<5.0:
 		u.mode = "hold"
-	var action := Guidance.steer(u,view,u.target)
+	var action := Guidance.steer(u,view,u.target,_room(u,view))
 	var packet: Dictionary = session.make_command(view,view.last_sequence+1,action,3)
 	if session.submit_workbench_policy(u.id,packet): u.accepted += 1
-	else: u.blocked = true
+	else:
+		u.blocked = true
+		u.reason = "Order refused"
+		u.steering = "waiting"
+	if u.steering=="waiting" and not u.notified:
+		order_feedback.emit(u.id,"#%d · %s. Choose a clear point nearby or take control." % [u.id,u.reason],true)
+		u.notified = true
 
 
 func step() -> void:
@@ -562,7 +642,7 @@ func step() -> void:
 			# A manipulation or another controller revoked this producer.
 			# Never borrow the newer lease, even if its name is still policy.
 			u.mode = "coast"
-			u.blocked = false
+			Guidance.reset(u)
 			continue
 		if view.is_empty() or not str(view.get("fault","")).is_empty() \
 				or not Rect2(Vector2.ZERO,Vector2(_extent)).grow(12.0).has_point(view.position):
@@ -574,7 +654,7 @@ func step() -> void:
 			elif _tick>=u.until:
 				u.health = 100.0
 				u.mode = "parked"
-				_feedback("#%d recovered on the ground." % u.id)
+				_feedback("#%d recovered on the ground." % u.id,u.id,false)
 			continue
 		if landed and u.speed>76.0 and u.health>0.0: hit(u.id,(u.speed-65.0)*1.65)
 		u.speed = view.velocity.y

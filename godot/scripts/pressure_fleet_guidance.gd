@@ -15,40 +15,74 @@ static func profile(actor: Dictionary) -> Dictionary:
 	var index := Flyers.index_for_id(actor.model)
 	if index >= 0:
 		var profile: Dictionary = Flyers.definition(index).profile
+		var bounds := Flyers.bounds(index)
 		return {"board":Flyers.is_hoverboard(index),"jets":profile.fleet_side_thrusters,
 			"accel":float(profile.fleet_accel),"turn":float(profile.fleet_turn_speed),
-			"half":Flyers.bounds(index).size*0.5,"pxf":false}
+			"half":bounds.size*0.5,"offset":bounds.get_center(),"pxf":false}
 	var spec: Dictionary = actor.pixelflyers.flight
 	var hull: Rect2 = Aircraft.definition(actor.model,actor.pixelflyers).bounds
-	return {"pxf":true,"half":hull.size*0.5,"thrust":float(spec.max_thrust),"torque":float(spec.torque)}
+	return {"pxf":true,"half":hull.size*0.5,"offset":hull.get_center(),
+		"thrust":float(spec.max_thrust),"torque":float(spec.torque)}
 
 
-# Stop toward the near face of an obstacle. Climb only with actual headroom.
-# This is deliberately local. It cannot promise a path around a closed wall.
-static func steer(unit: Dictionary, view: Dictionary, target: Vector2) -> Dictionary:
-	var profile: Dictionary = unit.profile
+static func reset(unit: Dictionary) -> void:
+	unit.blocked = false
+	unit.reason = ""
+	unit.steering = "direct"
+	unit.waypoint = unit.target
+	unit.notified = false
+	unit.still_at = 0
+
+
+# A capped centre ray is not a wall. At the 30-cell sensor limit the
+# 19-cell Helix half-span used to leave only 11 cells of apparent room,
+# triggering a climb even in an empty corridor. Use swept hull gaps,
+# reserving a little vertical space for banking or braking.
+static func _aim(unit: Dictionary, view: Dictionary, target: Vector2, room: Dictionary) -> Vector2:
 	var pos: Vector2 = view.position
 	var velocity: Vector2 = view.velocity
+	var half: Vector2 = unit.profile.half
 	var delta := target-pos
-	var settle: bool = unit.mode=="park"
-	var radius: Vector2 = profile.half
-	var ceiling := maxf(0.0, float(view.get("ceiling_distance",45.0))-radius.y)
-	var height: float = view.get("ground_distance",45.0)
-	var side := float(view.get("wall_right" if delta.x>0.0 else "wall_left",30.0))-radius.x
-	unit.blocked = false
-	if settle:
-		# The goal moves down with the body. Brake from the actual range,
-		# including a new rubble pile or a platform below the initial spot.
+	var height := minf(float(view.ground_distance),room.down)
+	unit.reason = ""
+	unit.steering = "direct"
+	if unit.mode=="park":
 		delta.y = clampf(height+1.8,2.0,18.0)
-	elif absf(delta.x)>6.0:
-		if height<7.0: delta.y = minf(delta.y,-8.0)
-		if side < minf(12.0,absf(delta.x)):
-			delta.x = 0.0
-			delta.y = -10.0 if ceiling>9.0 else 0.0
-			unit.blocked = true
-	if ceiling<4.0 and delta.y<0.0:
-		delta.y = 0.0
-		unit.blocked = true
+	else:
+		var moving := absf(delta.x)>2.0 or absf(velocity.x)>4.0
+		var margin := 2.0+minf(4.5,half.x*0.23) if moving else 2.0
+		margin = minf(margin,maxf(0.0,(room.up+height)*0.5))
+		var side: float = room.side
+		if side<minf(13.0,absf(delta.x)+2.0) and absf(delta.x)>1.0:
+			unit.reason = "Wall left" if delta.x<0.0 else "Wall right"
+			delta.x = signf(delta.x)*(side-3.0)
+			if room.bypass!=0.0:
+				delta.y = room.bypass
+				unit.steering = "bypass"
+		if room.up < -delta.y+margin:
+			unit.reason = "Low ceiling"
+			delta.y = margin-room.up
+		if height<delta.y+margin:
+			if delta.y>height and unit.reason.is_empty(): unit.reason = "Blocked below"
+			delta.y = minf(delta.y,height-margin)
+		if not unit.reason.is_empty() and unit.steering=="direct":
+			unit.steering = "recovering" if room.up<margin-0.5 or height<margin-0.5 else "braking"
+		# Progress and obstruction are separate. A craft can still slide
+		# toward a target while its vertical approach is clipped.
+		var stalled := pos.distance_to(target)>2.0 and velocity.length()<1.6
+		unit.still_at = unit.still_at+1 if stalled else 0
+		if unit.still_at>=24:
+			if unit.reason.is_empty(): unit.reason = "No progress"
+			unit.steering = "waiting"
+	unit.blocked = not unit.reason.is_empty()
+	unit.waypoint = pos+delta
+	return delta
+
+
+static func steer(unit: Dictionary, view: Dictionary, target: Vector2, room: Dictionary) -> Dictionary:
+	var profile: Dictionary = unit.profile
+	var velocity: Vector2 = view.velocity
+	var delta := _aim(unit,view,target,room)
 	var wanted := Vector2(clampf(delta.x*1.3,-36.0,36.0),clampf(delta.y*1.65,-39.0,24.0))
 	var thrust := (wanted-velocity)*Vector2(2.5,3.5)
 	var gravity := maxf(1.0,float(view.gravity))
@@ -57,8 +91,14 @@ static func steer(unit: Dictionary, view: Dictionary, target: Vector2) -> Dictio
 	var lift := clampf(gravity-thrust.y,0.0,gravity+128.0)
 	if profile.pxf:
 		var data: Dictionary = view.pixelflyers
-		var pitch := clampf(atan2(thrust.x,maxf(10.0,lift)),-0.46,0.46)
-		var desired := wrapf(pitch-angle,-PI,PI)*16.0-spin*6.0
+		# The thrust-axis haulers need time to reverse bank. Brake sooner
+		# than a side-jet craft and level on the last few cells of travel.
+		var horizontal := (clampf(delta.x*0.95,-28.0,28.0)-velocity.x)*2.1
+		# Bound the new bank request by available wing-tip travel. A nearer
+		# order can pull away from a roof without first rolling into it.
+		var bank := clampf((minf(room.up,room.down)-1.0)/maxf(1.0,profile.half.x),0.04,0.29)
+		var pitch := clampf(atan2(horizontal,maxf(gravity*0.65,lift)),-bank,bank)
+		var desired := wrapf(pitch-angle,-PI,PI)*32.0-spin*9.0
 		return {"pixelflyers":{"thrust":clampf(lift*data.mass/maxf(1.0,profile.thrust*maxf(0.3,cos(angle))),0.0,1.0),
 			"torque":clampf(desired*data.inertia/maxf(1.0,profile.torque),-1.0,1.0)}}
 	var accel: float = profile.accel

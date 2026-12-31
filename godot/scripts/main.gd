@@ -5614,7 +5614,7 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 		"reasons":{},"intentional_holds":{},"timeline_resets":{},"parts":[],
 		"hold_age_usec":{},"selected_observations":{},"recovery_attempts":{},"explicit_reentries":{},
 		"recovery_ceilings":{},"water_proofs":{},"water_composition":{},"contact_clips":{},"contact_cells":{},"contact_budget":{},
-		"follow_instance_id":shared_workbench.selected_id() if shared_workbench != null else -1,
+		"follow_instance_id":shared_workbench.follow_id() if shared_workbench != null else -1,
 		"follow_target":Vector2.INF,"follow_source_step":-1,"follow_held":false,
 		"session":-1,"epoch":-1,"world_generation":last_uploaded_world_generation,
 		"material_revision":last_uploaded_revision,"upload_serial":last_uploaded_render_snapshot_serial,

@@ -34,12 +34,16 @@ func _init() -> void:
 	_label(line,"Autopilots")
 	_number(line,_auto,0,Fleet.MAX_UNITS,"Maximum independent orders at once. Zero leaves only the direct pilot.")
 	_air.value_changed.connect(func(maximum: float) -> void: _auto.max_value = maximum)
-	_label(line,"One direct pilot  ·")
+	_label(line,"Direct pilot   1    ·")
 	line.add_child(_count)
-	_label(self,"Check an existing craft to enrol its pad. Set hulls including the first one. A safe landing preserves stock. Zero on Midge allows free recovery.",true)
+	_label(self,"Select pads and set hulls, including the first one. Midge at 0 recovers for free. A safe landing keeps the hull.",true)
 	_grid.columns = 4
+	_grid.add_theme_constant_override("h_separation",10)
+	_grid.add_theme_constant_override("v_separation",3)
+	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(_grid)
-	_label(self,"Add flyers through Scene → Place before enrolling. Use a clear launch pad under each craft and leave at least nine cells above it. Lift and Land use local guidance. Home needs an open route.",true)
+	_label(self,"Scene → Place adds a flyer. Leave nine cells clear above its hull. Wisp and Helix can use the same pads as the smaller craft.",true)
+	_label(self,"During play, View follows a craft without taking control. Pilot transfers control. Open Log for orders, targets and hull status.",true)
 
 
 func _update_count() -> void:
@@ -47,6 +51,8 @@ func _update_count() -> void:
 	for row: Dictionary in _rows.values():
 		row.field.editable = row.toggle.button_pressed
 		if row.toggle.button_pressed: count += 1
+	for row: Dictionary in _rows.values():
+		row.toggle.disabled = count>=Fleet.MAX_UNITS and not row.toggle.button_pressed
 	_count.text = "%d / %d enrolled" % [count,Fleet.MAX_UNITS]
 
 
@@ -73,13 +79,14 @@ func configure(config: Dictionary, setup: Dictionary) -> void:
 		var actor: Dictionary = eligible[id]
 		var toggle := CheckBox.new()
 		toggle.text = "#%d %s · %d, %d" % [id,str(actor.model).trim_prefix("pxf_").capitalize(),actor.spawn[0],actor.spawn[1]]
+		toggle.tooltip_text = "Enrol this pad at its authored spawn. Unchecking keeps the aircraft in the world."
 		toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		toggle.button_pressed = saved.has(id)
 		toggle.toggled.connect(func(_on: bool) -> void: _update_count())
 		_grid.add_child(toggle)
 		var field := SpinBox.new()
 		var low := 0 if actor.model=="midge" else 1
-		_number(_grid,field,low,99,"Available hulls. A disabled craft must land to recover.")
+		_number(_grid,field,low,99,"Hull count at start. A disabled craft must land to recover."+(" Zero allows free recovery." if low==0 else ""))
 		field.value = saved.get(id,low)
 		_rows[id] = {"model":actor.model,"toggle":toggle,"field":field}
 	_update_count()

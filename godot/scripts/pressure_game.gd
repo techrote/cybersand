@@ -30,6 +30,15 @@ var trigger := false
 var alternate := false
 var _rack := MenuButton.new()
 var _track := OptionButton.new()
+var _view := MenuButton.new()
+var _watch := 0
+var _prior_size := Vector2i.ZERO
+var _camera_choices := []
+var order_notice := {}
+const PILOT := -1
+const FREE := -2
+const FIT := -3
+const OVERVIEW := -4
 var _status := Label.new()
 var _select := -1
 var _expiry := -1
@@ -48,7 +57,8 @@ func mount(owner_strip: Control) -> void:
 	wb.add_child(self)
 	wb.actions.register_action("drive.pressure","Pressure · Mission and flight",
 		"Author goals, flight pads, encounters and free roam. Ctrl+Shift+Q",open)
-	_button = wb._button(self,"Brief",toggle)
+	_button = wb._button(self,"Log",toggle)
+	_button.focus_mode = Control.FOCUS_NONE
 	_button.tooltip_text = "Show the mission log, controls and relay map"
 	wb._button(self,"Rules",open).tooltip_text = "Edit this mission and roster · Ctrl+Shift+Q"
 	_rack.text = "Rack ▾"
@@ -59,6 +69,13 @@ func mount(owner_strip: Control) -> void:
 	add_child(_rack)
 	fleet.mount(wb,self)
 	fleet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fleet.order_feedback.connect(_order_feedback)
+	_view.focus_mode = Control.FOCUS_NONE
+	_view.text = "View ▾"
+	_view.tooltip_text = "Follow a pilot, runner or flyer without transferring control. Fit shows the whole district."
+	_view.get_popup().about_to_popup.connect(_views)
+	_view.get_popup().index_pressed.connect(_view_pressed)
+	add_child(_view)
 	_track.focus_mode = Control.FOCUS_NONE
 	_track.tooltip_text = "Focus a bearing without changing the route or ordering a flyer."
 	for label: String in ["Nearest"]+NAMES+["Transit","West relay","East relay"]: _track.add_item(label)
@@ -77,7 +94,98 @@ func mount(owner_strip: Control) -> void:
 
 
 func picking() -> bool:
-	return _rack.get_popup().visible or _track.get_popup().visible or fleet.picking()
+	return _rack.get_popup().visible or _view.get_popup().visible or _track.get_popup().visible or fleet.picking()
+
+
+# Follow is presentation state only. Never change the inspector, authored
+# start, flight order or the actor receiving the human lease.
+func watch_id() -> int:
+	if _watch==0 or config.is_empty() or wb._applied_camera_mode!=1: return 0
+	if _watch==PILOT: return wb.pilot_id()
+	if fleet.enlisted(_watch) and fleet._units[_watch].mode=="lost":
+		unwatch()
+	return _watch
+
+
+func unwatch() -> void:
+	_watch = 0
+
+
+func watch(id: int) -> bool:
+	if config.is_empty() or not strip._current() or wb.busy(): return false
+	var why: String = wb.camera_navigation.unavailable()
+	if not why.is_empty(): return wb.refuse(why)
+	if id==OVERVIEW:
+		chart._arrival = false
+		chart.expanded = true
+		chart.overview_only = true
+	elif id==FIT or id==FREE:
+		if id==FIT and wb._applied_camera_mode!=2: _prior_size = wb.host.current_view_size
+		wb.set_camera(2 if id==FIT else 0)
+	else:
+		if id==PILOT:
+			if wb.pilot_id()<=0: return wb.refuse("Choose a pilot to follow first.")
+		elif id!=strip._config.actor and not fleet.enlisted(id):
+			return wb.refuse("Choose a runner or an enrolled flyer to watch.")
+		elif fleet.enlisted(id) and fleet._units[id].mode=="lost":
+			return wb.refuse("Lost hull. Again restores the pad.")
+		var from_fit: bool = wb._applied_camera_mode==2
+		_watch = id
+		wb.set_camera(1,true)
+		if from_fit:
+			var next := _prior_size if _prior_size!=Vector2i.ZERO else Vector2i(480,270)
+			wb._set_view(wb.host.camera_origin,next)
+			wb.focus_selected()
+	if id!=OVERVIEW: clear_chart()
+	_last_refresh = -1
+	chart.queue_redraw()
+	return true
+
+
+func clear_chart() -> void:
+	if config.is_empty() or not chart.expanded: return
+	chart.expanded = false
+	chart.overview_only = false
+	chart.queue_redraw()
+
+
+func _view_choice(text: String, value: int, active: bool) -> void:
+	var menu := _view.get_popup()
+	menu.add_radio_check_item(text)
+	menu.set_item_checked(menu.item_count-1,active)
+	_camera_choices.append(value)
+
+
+func _views() -> void:
+	wb._cancel()
+	var menu := _view.get_popup()
+	menu.clear()
+	_camera_choices.clear()
+	var pilot: int = wb.pilot_id()
+	_view_choice("Follow pilot"+("  #%d" % pilot if pilot>0 else ""),PILOT,_watch==PILOT)
+	menu.set_item_disabled(0,pilot<=0)
+	var runner: int = strip._config.actor
+	_view_choice("Watch runner  #%d" % runner,runner,_watch==runner)
+	for unit: Dictionary in fleet._units.values():
+		var craft := str(unit.model).trim_prefix("pxf_").capitalize()
+		_view_choice("Watch #%d  %s  ·  %s" % [unit.id,craft,unit.mode],unit.id,_watch==unit.id)
+		menu.set_item_disabled(menu.item_count-1,unit.mode=="lost")
+	_view_choice("Free camera",FREE,wb._applied_camera_mode==0)
+	_view_choice("Fit district",FIT,wb._applied_camera_mode==2)
+	menu.add_item("Flight overview")
+	_camera_choices.append(OVERVIEW)
+
+
+func _view_pressed(index: int) -> void:
+	if index>=0 and index<_camera_choices.size(): watch(_camera_choices[index])
+
+
+func _order_feedback(id: int, text: String, refused: bool) -> void:
+	if config.is_empty(): return
+	if fleet._point_id>0: clear_chart()
+	order_notice = {"id":id,"text":text,"refused":refused,"until":Time.get_ticks_msec()+3000}
+	_last_refresh = -1
+	chart.queue_redraw()
 
 
 func _heads() -> void:
@@ -119,6 +227,11 @@ func selected(index: int) -> int:
 func install(deck: Dictionary) -> void:
 	if is_instance_valid(panel): panel.hide()
 	config = deck.get("pressure",{})
+	unwatch()
+	_prior_size = Vector2i.ZERO
+	_camera_choices.clear()
+	_view.get_popup().hide()
+	order_notice.clear()
 	visible = not config.is_empty()
 	jobs = ["","",""]
 	relays = [false,false]
@@ -187,6 +300,7 @@ func world_input(event: InputEvent) -> bool:
 
 func toggle() -> void:
 	chart.expanded = not chart.expanded
+	chart.overview_only = false
 	chart.queue_redraw()
 
 
@@ -199,8 +313,14 @@ func refresh() -> void:
 	var now := Time.get_ticks_msec()
 	if _last_refresh>now: return
 	_last_refresh = now+105
-	_status.text = threats.summary()
-	_button.text = "Transit ✓" if won else ("Log  %d/%d" % [count(),config.required] if config.mission else "Free roam")
+	var id := watch_id()
+	_view.text = "View #%d" % id if id>0 else "View ▾"
+	var pilot: int = wb.pilot_id()
+	var who := "Pilot #%d" % pilot if pilot>0 else "Observer"
+	var alert := threats.summary()
+	_status.text = who+"  ·  "+alert if not alert.is_empty() else who
+	_status.tooltip_text = _status.text
+	_button.text = "Transit ✓" if won else ("Log  %d/%d" % [count(),config.required] if config.mission else "Log")
 	_button.tooltip_text = ("Close" if chart.expanded else "Open")+" briefing and district chart  ·  "+threats.summary()
 
 
@@ -331,5 +451,6 @@ func resolve(tick: int) -> void:
 	if won or tick!=_exit_tick: return
 	won = true
 	outcome = "%d jobs   ·   %d relays   ·   %s" % [count(),relays.count(true),threats.summary()]
+	chart.overview_only = false
 	chart.expanded = true
 	_signal("Transit secured",1.9)

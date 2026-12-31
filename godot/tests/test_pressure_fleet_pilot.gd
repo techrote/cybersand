@@ -86,6 +86,7 @@ func _pilots() -> bool:
 	if not _check_count(2,1,3,"take over Midge"): return false
 	_tap(KEY_4)
 	check(ui.pilot_id()==3 and not ui.busy(),"absent model never replaces an actor in flight")
+	check(ui.deckwalker.pressure.order_notice.get("id",0)==-1,"absent model refusal has no hull")
 	check(dispatch.command(4,"pilot") and dispatch.command(3,"pilot"),"two rapid transfers")
 	if not _check_count(2,1,3,"handover returns previous flyer to hold"): return false
 	if not await advance("handover rearm",4): return false
