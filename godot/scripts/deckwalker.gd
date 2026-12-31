@@ -333,6 +333,6 @@ func refresh() -> void:
 	elif runner and wb.host.paused and not _config.kit.items.is_empty():
 		_tool.text += "    %s use" % Handling.caption(_config.handling,"trigger")
 		if _config.kit.items.size()>1: _tool.text += "   %s cycle" % Handling.caption(_config.handling,"cycle")
-	if pressure.fleet.enlisted(pilot): _tool.text = "W lift  ·  A/D steer  ·  C level  ·  Ctrl brake  ·  ` runner"
+	if pressure.fleet.enlisted(pilot): _tool.text = pressure.fleet.hint(pilot)
 	_tool.tooltip_text = _tool.text + "\n" + Kit.inspect(view.get("equipment",{}),_config.handling) if runner else _tool.text
 	_status.modulate = Color("ff9b82") if not failed.is_empty() else Color("8ae5d7")

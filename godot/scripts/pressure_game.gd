@@ -26,6 +26,13 @@ var _read := -1
 var _orders := {}
 var trigger := false
 var alternate := false
+var _rack := MenuButton.new()
+var _track := OptionButton.new()
+var _status := Label.new()
+var _select := -1
+var _expiry := -1
+var _choice := -1
+var _last_refresh := -1
 var _cue := AudioStreamPlayer.new()
 var _button: Button
 var chart: Control
@@ -42,14 +49,69 @@ func mount(owner_strip: Control) -> void:
 	_button = wb._button(self,"Brief",toggle)
 	_button.tooltip_text = "Show the mission log, controls and relay map"
 	wb._button(self,"Rules",open).tooltip_text = "Edit this mission and roster · Ctrl+Shift+Q"
+	_rack.text = "Rack ▾"
+	_rack.focus_mode = Control.FOCUS_NONE
+	_rack.tooltip_text = "Choose a held head during play. Pause and use Equipment to edit the loadout."
+	_rack.get_popup().about_to_popup.connect(_heads)
+	_rack.get_popup().id_pressed.connect(choose)
+	add_child(_rack)
 	fleet.mount(wb,self)
 	fleet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_track.focus_mode = Control.FOCUS_NONE
+	_track.tooltip_text = "Focus a bearing without changing the route or ordering a flyer."
+	for label: String in ["Nearest"]+NAMES+["Transit","West relay","East relay"]: _track.add_item(label)
+	_track.get_popup().about_to_popup.connect(wb._cancel)
+	add_child(_track)
+	_status.clip_text = true
+	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status.modulate = Color("f7c477")
+	add_child(_status)
 	threats.mount(wb)
 	threats.craft_hit.connect(fleet.hit)
 	chart = preload("res://scripts/pressure_chart.gd").new()
 	chart.mount(self)
 	add_child(_cue)
 	_cue.stream = preload("res://scripts/industry_overlay.gd")._click()
+
+
+func picking() -> bool:
+	return _rack.get_popup().visible or _track.get_popup().visible or fleet.picking()
+
+
+func _heads() -> void:
+	wb._cancel()
+	var popup := _rack.get_popup()
+	popup.clear()
+	var item: Dictionary = wb.actor_observation(strip._config.actor).equipment
+	for index: int in item.get("rack",[]):
+		var head: Dictionary = strip.Start.Industry.Heads.entry(strip._config.industry.tools,index)
+		var line := popup.item_count
+		popup.add_radio_check_item(head.name,index)
+		popup.set_item_checked(line,item.usable_index==index)
+		popup.set_item_tooltip(line,strip.Kit.hint(index,head,item.stock))
+
+
+func choose(index: int) -> void:
+	if config.is_empty() or not strip._current() or wb.pilot_id()!=strip._config.actor or wb.host.paused or wb.busy(): return
+	var session: Node = wb.host.physical_actor_session
+	var gear = session._equipment[session.industry_actor]
+	if not gear.can_select(index):
+		strip._tell("Pick up the rack or wait for pending work.")
+		return
+	_select = index
+	_choice = gear.equipment_epoch
+	_expiry = session.tick+8
+
+
+# Same input envelope as keyboard cycling. No direct writes to the mount.
+func selected(index: int) -> int:
+	if _select<0: return index
+	var session: Node = wb.host.physical_actor_session
+	var gear = session._equipment[session.industry_actor]
+	if _choice!=gear.equipment_epoch or session.tick>_expiry or not gear.can_select(_select):
+		_select = -1
+		return index
+	return _select
 
 
 func install(deck: Dictionary) -> void:
@@ -68,6 +130,8 @@ func install(deck: Dictionary) -> void:
 	_read = -1
 	cancel()
 	_orders.clear()
+	_track.select(0)
+	_last_refresh = -1
 	_production.reset()
 	_supply.reset()
 	fleet.install(config.get("fleet",{}),deck.get("actor",0))
@@ -92,6 +156,7 @@ func open() -> bool:
 
 
 func cancel() -> void:
+	_select = -1
 	trigger = false
 	alternate = false
 	fleet.cancel()
@@ -124,6 +189,13 @@ func toggle() -> void:
 func refresh() -> void:
 	visible = not config.is_empty() and not wb.workspace_layout.canvas_only
 	if not visible: return
+	_rack.visible = strip.visible and wb.pilot_id()==strip._config.actor
+	_rack.disabled = wb.host.paused or strip._config.kit.items.is_empty()
+	_track.visible = config.mission
+	var now := Time.get_ticks_msec()
+	if _last_refresh>now: return
+	_last_refresh = now+105
+	_status.text = threats.summary()
 	_button.text = "Transit ✓" if won else ("Log  %d/%d" % [count(),config.required] if config.mission else "Free roam")
 	_button.tooltip_text = ("Close" if chart.expanded else "Open")+" briefing and district chart  ·  "+threats.summary()
 

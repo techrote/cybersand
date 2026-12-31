@@ -8294,7 +8294,7 @@ func _publish_workbench_keyboard() -> void:
 	var slot: int = shared_workbench.pilot_slot
 	var industry := {}
 	if physical_actor_session.industry_actor >= 0:
-		if shared_workbench.deckwalker.industry_view.picking() or shared_workbench.deckwalker.pressure.fleet.picking():
+		if shared_workbench.deckwalker.industry_view.picking() or shared_workbench.deckwalker.pressure.picking():
 			if not _actor_input_rearm: cancel_playable_course_input()
 			return
 		industry = IndustryGrip.inputs(physical_actor_session._rigs[physical_actor_session.industry_actor]._industry.config)
@@ -8400,6 +8400,8 @@ func _publish_workbench_keyboard() -> void:
 		preload("res://scripts/deckwalker_kit.gd").extend(action, DeckHandling.held(handling,"cycle",self),
 			DeckHandling.held(handling,"interact",self), stick)
 	if deck_keys and slot == physical_actor_session.industry_actor:
+		if physical_actor_session.pressure_active and action.has("equipment"):
+			action.equipment.usable_index = shared_workbench.deckwalker.pressure.selected(action.equipment.usable_index)
 		if industry.get("grip",false): action.grip = true
 		if action.has("equipment"):
 			if not _industry_request.is_empty(): industry[_industry_request] = true

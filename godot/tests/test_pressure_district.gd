@@ -106,9 +106,10 @@ func native(row: Dictionary, policy: PackedInt32Array) -> void:
 
 
 func access(cells: PackedByteArray, lift: Array) -> bool:
-	# A six-cell ladder and four extra cells on either side for the
+	# Leave four extra cells on either side of each ladder for the
 	# shoulders, the active equipment body and a dismount above the lip.
+	var width: int = lift[5] if lift.size()>5 else 6
 	for y: int in range(lift[1]-19,lift[3]):
-		for x: int in range(lift[4]-4,lift[4]+10):
+		for x: int in range(lift[4]-4,lift[4]+width+4):
 			if cells.decode_u16((y*SIZE.x+x)*3)!=0: return false
 	return true

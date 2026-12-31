@@ -16,9 +16,10 @@ foreach ($case in $cases) {
     if ($test -match '^industry_(.*_district|machine_author|play)$') {
         $options = @('--map=industry','--pilot-by-instance','--desk','--lighting')
     }
-    if ($test -match '^pressure_(district_release|fleet_district|play|transit)$') {
+    if ($test -match '^pressure_(activity|alternatives|district_release|fleet_district|lifts|play|rules|transit)$') {
         $options = @('--map=pressure','--pilot-by-instance','--desk','--lighting')
     }
+    if ($test -eq 'pressure_play') { $options += '--guest' }
     if ($case -eq 'industry_grip_lab') {
         $case = 'industry_grip_district'
         $options = @('--map=equipment-lab','--pilot-by-instance','--desk','--lighting')

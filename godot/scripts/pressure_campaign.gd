@@ -38,6 +38,10 @@ static func build(setup: Dictionary) -> void:
 		setup.next_id += 1
 	var deck: Dictionary = setup.deckwalker
 	preload("res://scripts/pressure_combat.gd").equip(deck,setup.actors[0])
+	# Short run-outs before lift openings, more low-speed steering in
+	# rubble. These are authored banks. Original and older starts stay put.
+	deck.handling.arcade.merge({"brake":920,"reverse":1810,"air":540,"lead":135,"buffer":175},true)
+	deck.handling.physical.merge({"brake":250,"reverse":780,"air":215,"lead":100,"jump":84},true)
 	deck.health = 6
 	deck.recovery = 9
 	deck.pressure = value

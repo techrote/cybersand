@@ -46,7 +46,7 @@ const FLOORS := [
 # a drop-through lip across the rest of the gap. Half-landings provide
 # additional ways to cross, throw a line, or wait for a patrol.
 const LIFTS := [
-	[431,338,462,384,438],[393,384,414,442,398],[610,338,654,442,642],[742,338,794,442,781],
+	[431,338,462,384,438],[393,384,414,442,398,10],[610,338,654,442,642],[742,338,794,442,781],
 	[938,338,971,442,959],[1058,338,1130,442,1099],[1238,338,1286,442,1276],
 	[1428,338,1462,442,1446],[1608,338,1641,442,1631],
 	[526,442,542,550,530],[711,442,740,550,717],[825,442,864,550,829],[917,442,955,550,945],
@@ -267,9 +267,10 @@ static func _structure() -> Dictionary:
 		var y: int = lift[1]
 		var end: int = lift[2]
 		var at: int = lift[4]
+		var width: int = lift[5] if lift.size()>5 else 6
 		if at>x: _bridge(doc,[x,y,at-x,2])
-		if at+6<end: _bridge(doc,[at+6,y,end-at-6,2])
-		doc.foreground.append({"id":"lift-%d-%d" % [x,y],"box":[at,y-12,6,lift[3]-y+12],
+		if at+width<end: _bridge(doc,[at+width,y,end-at-width,2])
+		doc.foreground.append({"id":"lift-%d-%d" % [x,y],"box":[at,y-12,width,lift[3]-y+12],
 			"material":268,"physical":false,"joins":[],"traversal":"ladder"})
 	doc.joins = [
 		{"id":"gallery-pin","a":[1402,683],"b":[1403,683],"ma":62,"mb":58},

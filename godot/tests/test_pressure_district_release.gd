@@ -24,4 +24,3 @@ func exercise() -> void:
 	print("RELEASE ",state)
 	check(state.phase=="physical","loss of last pin admits gallery into Play")
 	check(bench.foreground.state("cargo-gallery").phase=="attached","unrelated crane still anchored")
-

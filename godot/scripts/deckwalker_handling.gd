@@ -229,6 +229,11 @@ func follow(wb: Control, frame: Dictionary, dt: float) -> bool:
 	# vertically on each stride. Ease into longer falls and reversals.
 	var limit := size * 0.19
 	var target := Vector2(velocity.x, maxf(0.0,velocity.y-40.0)*0.65) * lead
+	if wb.applied.deckwalker.has("pressure"):
+		# Dampen stride-scale wobble and ease the camera into a climb.
+		# Abrupt vertical speed changes during a hop stay centred.
+		if absf(velocity.x)<6.0: target.x = 0.0
+		if velocity.y < -18.0: target.y = maxf(-5.0,(velocity.y+18.0)*lead*0.62)
 	if not wb.host.paused:
 		var blend := 1.0 - exp(-11.0 * clampf(dt,0.0,0.05))
 		_offset = _offset.lerp(target.clamp(-limit,limit),blend)
