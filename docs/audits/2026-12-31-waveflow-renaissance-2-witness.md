@@ -35,7 +35,7 @@ python3 $W character $R out/cand                       # for a change that does 
 python3 $W run out/tier --starts 0-2 --law "w.coast=40"   # any profile= or w./ws. field
 ```
 
-Exit 0 is a pass, 1 a fail, 2 an unusable input. `exact` needs only the starts
+The 102 runs took about six minutes on Main while timing runs shared it. Exit 0 is a pass, 1 a fail, 2 an unusable input. `exact` needs only the starts
 that were run. `character --groups glug,fall,surface` judges a change that is
 meant to alter the other groups. Pictures: `run ... --frames 25`, then `sheet`
 and `clip` in Windows Python, which has Pillow and ffmpeg. `run` wraps each
