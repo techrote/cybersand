@@ -27,3 +27,10 @@
 - Six independent arms, 649/649 checks. Each real machine/native step reconciles stored full slots plus measured regional Water, and final full-world census confirms no escape. Initial four-arm 330/330; expanded controls qualify actual live unblock. No claim of full host ordering, partial-cell collection or unrestricted flow.
 - Next: multiple packets with wider catch basin and partial accumulation, capacity backpressure/restart; inspect exact material quantity and matched sealed/full controls. Keep source ownership and prior production branch unmodified.
 
+
+## 2026-12-31 06:45 UTC - EL-005 finite packet backpressure and recovery
+
+- Exact #1096 parent 6aaba47f, #1095 94de860 verified unchanged Ready. Reused isolated source-matched native World 4986bf6 and exact actual Industry scripts. No production changes.
+- Eight authored Water slots, two-slot real receiver, one-cell intervening gap; actual receiver full t5 and upstream blocked t6 with 3+2 stored slots and 765 Water units in World. Real operator unload into finite pack at t12, upstream resumes t13, receiver complete t17, eight finite unloads complete t19. A full one-slot pack refuses 29 times without changing state; initially empty one-slot pack accepts exactly once then 28 refusals and full backpressure returns. Matched sealed, blocked and no-step controls hold stock.
+- Seven arms, 2820/2820 checks, 240 real native ticks, exact pre/post per-cell/region, stored-slot and pack custody plus final whole-world audit, no frame damage or escaped Water. Diagnostic operator pose, not human UI or actor locomotion. No partial/overfill or lateral routing proof.
+- Next: wider catch-basin native redistribution, partial-cell accumulation and matched negative/sink-free conservation without new production IDs. Keep source and production branches untouched.
