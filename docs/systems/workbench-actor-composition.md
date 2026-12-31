@@ -215,6 +215,11 @@ the current physical space and covers the width of the rotated hull.
 | **Home / Land** | Approach the starting pad and descend, or descend here. Check the actual touchdown location when the route is obstructed. |
 | **Runner** | Return direct control to Afterimage. Grave accent or pad Y also returns from a flyer. With no free autopilot, the released craft falls under gravity until touchdown. |
 
+In play, number keys keep the original flyer order for enrolled models.
+Choose a particular instance from the flight strip if there are two of a kind.
+An absent model cannot replace a live actor through this shortcut. When
+driving the runner, 7 and 8 retain the Industry stock operations.
+
 The [flight roster](../../godot/scripts/pressure_fleet.gd) resolves each
 actor in the installed session. Direct control goes through `pilot_instance`.
 Each independent flight submits a three-turn policy lease from a newly
@@ -234,6 +239,71 @@ Material loss, fuel use and payload spending stay with their original owners.
 An unrecoverable body outside the map or an exhausted pad requires restoring
 the authored start. Save records pad identities, model, stock and limits.
 Current orders, flight damage and spending remain transient.
+
+### Dispensers on a live Structures turn
+
+Pilot **Midge** and use **Q** to dispense Acid on the left or **E** for
+Lava on the right. **Kestrel** uses Q/E for side thrust and **S** for
+Gunpowder behind its hull. Fly clear of the deck first. On the larger
+Cartographer and Observatory, Q/E dispense Water and Lava respectively.
+The pilot strip names the active controls and reports insertion or refusal.
+These are the original model ports. They draw no hull stock or runner ammo.
+
+The [Pressure adapter](../../godot/scripts/pressure_fleet_emitter.gd)
+retains only dispenser requests from an enrolled, directly piloted body in
+the final segment sample. The existing cadence is one opportunity per six
+turns, up to three nozzles. At the joined boundary, a pause, expired lease,
+generation change or handoff invalidates the request. The owner checks the
+sampled port and target against the actual rig, deduplicates nozzles and
+matches the proxy range and equipment frame. The existing
+[Workbench emitter](../../godot/scripts/workbench_emitter.gd) checks the
+native path and destination before the exclusive owner can insert anything.
+The ordinary Structures refusal still applies to unrelated emitters and
+optional thruster Fire. Autopilots cannot dispense material.
+
+### Flight checks on 31 December 2026
+
+The Windows x64 headless run used the local Pressure changes over
+`e6a943e55435cf7659248796541b3f285b1549b6`. Godot 4.7 stable
+`5b4e0cb0f` reported Rapier 0.35.2. The native DLL SHA-256 was
+`4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496`.
+The flight roster script SHA-256 was
+`ed17d8646a5c46c2cbe9cd6f01435620b9ee3bbf1158de979c94b3937a92f0f1`.
+Use a fresh profile for each script and run Godot with
+`--headless --path godot --quit-after 16000 --script res://tests/test_pressure_fleet.gd -- --pilot-by-instance --desk --lighting`.
+The 61 checks covered clearance under a partial overhang, bank and braking,
+home and local landing, resume with a stale packet, free Midge service,
+exhausted Kestrel stock and real Wisp lift. Damage cases called the fleet
+damage boundary directly. The flight tests alone cannot establish projectile
+contact.
+
+With `test_pressure_fleet_pilot.gd`, 79 checks covered the ordinary cast,
+rapid handovers, release through a popup and focus loss, a two-hull Needle
+and a restart with a single manual slot. The submitted viewport click
+targeted (383,237) with zero paint presses. The existing
+`test_industry_hud.gd` also passed 77 checks without a Pressure start.
+With `test_pressure_fleet_district.gd`, append
+`--map=pressure --independent-simulation --yard-workers=6` to the user
+arguments. All 28 checks passed in the shared district. Two independent
+pilots flew beside a manually controlled Kestrel. All four body RIDs
+survived the transfer back to the runner. Across 63 joined turn intervals,
+the median was 21.15 ms and p95 was 28.97 ms in this local run. These
+intervals include the district and host scheduling. They establish neither
+an isolated guidance cost nor sustained 60 Hz. Physical gamepad operation
+and visual quality require separate checks.
+
+On the same platform, the dispenser follow-up over
+`7867ec4809ded9baed034119a2cd9aca24e2ed37` used adapter SHA-256
+`505a66e6ffe6049bd13be904ac71a52e5226d818cc8f900b9bb51dbc7a5763ca`.
+Run `test_pressure_fleet_utility.gd` with the first command's flags and
+again appending `--independent-simulation --yard-workers=6`. Both runs
+passed 50 checks, including removal and restoration of the flight roster.
+At actor tick 24 a wall blocked Acid at (355,286)
+while Lava entered (363,286). After lift, Acid entered (355,271) at
+tick 84. Kestrel dropped Gunpowder at (482,279) at tick 132. Negative
+cases modified copies of the accepted packet before admission. No test
+inserted cells directly. The pre-existing `test_workbench_input.gd`
+also passed all 26 checks with no user arguments.
 
 ## Implementation and scope
 

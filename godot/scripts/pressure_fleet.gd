@@ -135,20 +135,29 @@ func install(value: Dictionary, runner_id: int) -> void:
 	_selected = 0
 	_direct = 0
 	cancel()
-	if value.is_empty() or not is_instance_valid(_wb.host.physical_actor_session): return
+	var session: Node = _wb.host.physical_actor_session
+	if not is_instance_valid(session): return
+	session.pressure_fleet_pilot = 0
+	session.pressure_fleet_ports = {}
+	if value.is_empty(): return
 	var issue := problem(value,_wb.applied)
 	if not issue.is_empty():
 		_wb.refuse(issue)
 		return
 	_config = canonical(value)
 	_extent = Vector2i(_wb.applied.extent[0],_wb.applied.extent[1])
-	var session: Node = _wb.host.physical_actor_session
 	_session_id = session.get_instance_id()
 	_epoch = session.epoch
 	for row: Dictionary in _config.units:
 		var actor: Dictionary = _wb.actor(_wb.applied,row.id)
+		var index := Guidance.Flyers.index_for_id(row.model)
+		if index>=0:
+			var slot: int = session.slot_for_instance(row.id)
+			session.pressure_fleet_ports[row.id] = {"slot":slot,"model":row.model,
+				"body":session.bridge.actor_body_index(slot),"caps":Guidance.Flyers.capabilities(index)}
 		var pad := Vector2(actor.spawn[0],actor.spawn[1])
 		_units[row.id] = {"id":row.id,"model":row.model,"profile":Guidance.profile(actor),"pad":pad,
+			"cargo":actor.get("pixelflyers",{}).get("payload",{}).get("capacity",0)>0,
 			"target":pad,"mode":"parked","stock":row.stock,"free":row.stock==0,"health":100.0,
 			"still":0,"blocked":false,"until":0,"speed":0.0,"accepted":0,"generation":-1}
 		_roster.add_item(row.model,row.id)
@@ -165,6 +174,33 @@ func _active() -> bool:
 
 func enlisted(id: int) -> bool:
 	return _units.has(id) and _active()
+
+
+func hint(id: int) -> String:
+	if not enlisted(id): return ""
+	var u: Dictionary = _units[id]
+	if u.profile.pxf:
+		return ("V/C dispense or collect" if u.cargo else "W/S thrust")+"  ·  Q/E trim  ·  Ctrl pump  ·  ` runner"
+	var session: Node = _wb.host.physical_actor_session
+	var pad: Dictionary = session.pressure_fleet_ports.get(id,{})
+	if pad.is_empty(): return ""
+	var results := PackedStringArray()
+	for receipt: Dictionary in _wb.host.tower_context.get("workbench_emitters",[]):
+		if receipt.get("instance_id")!=id or receipt.get("session")!=session.bridge._session \
+				or receipt.get("epoch")!=session.epoch or receipt.get("generation")!=session._generations[pad.slot] \
+				or session.tick-int(receipt.get("tick",-120))>72 or not receipt.has("changed_cells"): continue
+		var label: String = {3:"Water",8:"Lava",12:"Acid",26:"Powder"}.get(receipt.material,"")
+		if not label.is_empty():
+			results.append(label+" "+("+1" if receipt.changed_cells==1 else str(receipt.reason).replace("_"," ")))
+	if not results.is_empty(): return "  ·  ".join(results)+"  ·  ` runner"
+	var help := "W lift  ·  A/D turn  ·  C level"
+	if u.profile.board: help = "A/D strafe  ·  W/S rise or descend"
+	elif pad.caps.dispenser_q==12: help = "Q acid  ·  E lava  ·  W lift  ·  C level"
+	elif pad.caps.dispenser_s==26: help = "S powder  ·  Q/E side jets  ·  C level"
+	elif pad.caps.dispenser_q==3: help = "Q/E water  ·  W lift  ·  C level"
+	elif pad.caps.dispenser_q==8: help = "Q/E lava  ·  W lift  ·  C level"
+	elif pad.caps.side_thrusters: help = "Q/E side jets  ·  W lift  ·  C level"
+	return help+"  ·  ` runner"
 
 
 func _airborne() -> int:
@@ -209,7 +245,8 @@ func _refresh() -> void:
 		index += 1
 	_roster.select(_roster.get_item_index(_selected))
 	if selected.profile.pxf:
-		_buttons.pilot.tooltip_text = "W/S thrust · A/D rotate · Q/E trim · Ctrl pump · Shift brace · V dispense · C collect"
+		_buttons.pilot.tooltip_text = "W/S thrust · A/D rotate · Q/E trim · Ctrl pump · Shift brace"
+		if selected.cargo: _buttons.pilot.tooltip_text += " · V dispense · C collect"
 	else:
 		_buttons.pilot.tooltip_text = Guidance.Flyers.controls(Guidance.Flyers.index_for_id(selected.model))
 	_buttons.hold.text = "Lift" if selected.mode=="parked" else "Hold"
@@ -392,6 +429,7 @@ func changed_pilot() -> void:
 	var next: int = _wb.pilot_id()
 	var old := _direct
 	_direct = next if _units.has(next) else 0
+	_wb.host.physical_actor_session.pressure_fleet_pilot = _direct
 	if _direct!=0:
 		_selected = _direct
 		var u: Dictionary = _units[_direct]

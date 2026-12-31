@@ -2363,6 +2363,9 @@ func _stage_mechanical_interval(tick: int, sample: Dictionary, response: Diction
 			sample.equipment_requests, _workbench_extent, _workbench_equipment, true)
 		if not equipment_error.is_empty(): return "mechanical_equipment_" + equipment_error
 		if _world.has_failed(): return "mechanical_equipment_world"
+		if sample.has("pressure_emitters"):
+			_workbench_emitter_receipts = preload("res://scripts/pressure_fleet_emitter.gd").consume(_world,sample,_workbench_extent)
+			if _world.has_failed(): return "mechanical_pressure_emitter_world"
 	if not sample.get("pixelflyers",[]).is_empty():
 		var transfer: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,sample,
 			not _mechanical_lease_pause,not _mechanical_lease_pause)

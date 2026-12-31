@@ -584,6 +584,8 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 			else:
 				_actors.reject_equipment_requests([request],"cancelled")
 		sample.equipment_requests = admitted
+		if sample.has("pressure_emitters"):
+			preload("res://scripts/pressure_fleet_emitter.gd").approve(_actors,sample,bench.pilot_id(),not single and not host.paused)
 	var publishing: int = Time.get_ticks_usec()
 	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
 		sample,material._owner.shared_result if _actors!=null else {},

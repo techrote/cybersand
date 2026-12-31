@@ -138,6 +138,8 @@ var _fallback_reasons: Array[String] = []
 # Optional one-runner grip. These receipts are from the joined native
 # publication. Neither feedback nor the wire format contains a physics RID.
 var pressure_active := false
+var pressure_fleet_pilot := 0
+var pressure_fleet_ports := {}
 var pressure_probes := []
 var pressure_sample := {}
 var industry_actor := -1
@@ -2136,6 +2138,8 @@ func snapshot() -> Dictionary:
 
 func close() -> void:
 	pressure_active = false
+	pressure_fleet_pilot = 0
+	pressure_fleet_ports = {}
 	pressure_probes = []
 	pressure_sample = {}
 	industry_actor = -1
