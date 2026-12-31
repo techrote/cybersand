@@ -28,13 +28,17 @@ static func first_index(value: Dictionary) -> int:
 	return Catalog.index_for(StringName(value.items.front())) if not value.items.is_empty() else -1
 
 
-static func configure(session, slot: int, value: Dictionary) -> bool:
+static func configure(session, slot: int, value: Dictionary, industry: Dictionary = {}) -> bool:
 	if not valid(value) or session == null or slot < 0 or slot >= session._equipment.size():
 		return false
 	var heads := PackedInt32Array()
 	for head: String in value.items:
 		heads.append(Catalog.index_for(StringName(head)))
-	return session._equipment[slot].install_rack(heads, float(value.power))
+	var start := {}
+	if not industry.is_empty():
+		if not industry.has_all(["tools","machines"]): return false
+		start = {"tools":industry.tools,"machines":industry.machines}
+	return session._equipment[slot].install_rack(heads, float(value.power), start)
 
 
 static func extend(action: Dictionary, cycle: bool, interact: bool, stick: Vector2) -> void:
@@ -84,7 +88,9 @@ static func summary(item: Dictionary) -> String:
 	if item.rack.size() > 1:
 		label = "%d/%d %s" % [item.rack.find(item.usable_index) + 1, item.rack.size(), label]
 	var detail := str(item.last_result).replace("_"," ")
-	if item.pending:
+	if item.get("jam",0.0) > 0.0:
+		detail = "jam %.2fs" % item.jam
+	elif item.pending:
 		detail = "pending"
 	elif item.state == "deployed" and item.processor_state.has("stock"):
 		var device: Dictionary = item.processor_state

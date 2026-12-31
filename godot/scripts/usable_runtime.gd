@@ -273,7 +273,8 @@ func _apply_tool(owner: int, definition: Dictionary, aim: Vector2, power: float,
 			return "blocked"
 		var target: Vector2i = trace.get("previous", Vector2i(target_position.floor())) if trace.get("hit", false) else Vector2i(target_position.floor())
 		var normal := Vector2(-aim.y, aim.x)
-		for offset: int in [-2, -1, 0, 1, 2]:
+		var width: int = definition.get("width",2)
+		for offset: int in range(-width,width+1):
 			var point := Vector2i((Vector2(target) + normal * float(offset)).round())
 			if _read(point, world) == EMPTY and not _inside_any_actor(Vector2(point) + Vector2(0.5, 0.5)):
 				if _write(point, int(definition.material), world):
@@ -284,8 +285,13 @@ func _apply_tool(owner: int, definition: Dictionary, aim: Vector2, power: float,
 		if trace.get("budget_refused", false) or trace.get("out_of_bounds", false):
 			return "blocked"
 		var target: Vector2i = trace.get("previous", Vector2i(target_position.floor())) if trace.get("hit", false) else Vector2i(target_position.floor())
-		for offset: Vector2i in [Vector2i.ZERO, Vector2i(-1,-1), Vector2i(1,-1), Vector2i(-1,1), Vector2i(1,1)]:
+		var offsets := [Vector2i.ZERO, Vector2i(-1,-1), Vector2i(1,-1), Vector2i(-1,1), Vector2i(1,1)]
+		var shape: int = definition.get("shape",0)
+		if shape == 1: offsets = [Vector2i.ZERO]
+		if shape != 0: offsets.append_array([Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN])
+		for offset: Vector2i in offsets:
 			var point: Vector2i = target + offset
+			if shape == 3 and not _sensor_has(point,[int(definition.material)],1,world): continue
 			if _read(point, world) == EMPTY and not _inside_any_actor(Vector2(point) + Vector2(0.5, 0.5)):
 				if _write(point, int(definition.material), world):
 					changed += 1
@@ -295,8 +301,9 @@ func _apply_tool(owner: int, definition: Dictionary, aim: Vector2, power: float,
 			var material: int = _read(point, world)
 			if material == WALL:
 				break
+			if definition.get("filter",0) > 0 and material != definition.filter: continue
 			if material != EMPTY and (operation == &"line_cut" or GLASSES.has(material)):
-				if _write(point, EMPTY, world):
+				if _write(point, definition.get("replacement", EMPTY), world):
 					changed += 1
 	elif operation == &"bore":
 		var target_position: Vector2 = origin + aim * reach
@@ -386,11 +393,15 @@ func _deploy(owner: int, definition: Dictionary, aim: Vector2, power: float, wor
 	_add_effect(Vector2(center), definition.color, 3.0, "deploy")
 	return "deployed"
 
+func _projectile_definition(projectile: Dictionary) -> Dictionary:
+	return Catalog.entry(int(projectile.usable_index))
+
+
 func _step_projectiles(dt: float, world) -> void:
 	var i: int = 0
 	while i < _projectiles.size():
 		var p: Dictionary = _projectiles[i]
-		var definition: Dictionary = Catalog.entry(int(p.usable_index))
+		var definition: Dictionary = _projectile_definition(p)
 		p.age = float(p.age) + dt
 		if str(p.state) in ["stuck", "primed"]:
 			p.fuse_remaining = float(p.fuse_remaining) - dt
@@ -513,7 +524,7 @@ func _impact_projectile(index: int, p: Dictionary, definition: Dictionary, conta
 
 func _airburst(index: int, p: Dictionary, world) -> void:
 	var available: int = _projectile_limit - (_projectiles.size() - 1)
-	var children: int = mini(int(Catalog.entry(int(p.usable_index)).get("children", 5)), available)
+	var children: int = mini(int(_projectile_definition(p).get("children", 5)), available)
 	var owner: int = int(p.owner)
 	var base_angle: float = Vector2(p.velocity).angle()
 	_projectiles.remove_at(index)
@@ -554,7 +565,7 @@ func _object_cycle(obj: Dictionary, definition: Dictionary, world) -> String:
 	var center := Vector2i(Vector2(obj.position).round())
 	var outputs: Array[Vector2i] = _object_ports(obj, true)
 	if StringName(str(definition.operation)) == &"firewarden":
-		if not _sensor_has(center, [int(definition.sensor_material)], SENSOR_RADIUS, world):
+		if not _sensor_has(center, [int(definition.sensor_material)], int(definition.get("sensor_radius",SENSOR_RADIUS)), world):
 			return "waiting-condition"
 		if _read(outputs[0], world) != EMPTY:
 			return "blocked-output"
@@ -580,7 +591,7 @@ func _object_cycle(obj: Dictionary, definition: Dictionary, world) -> String:
 		var cats: Array[int] = []
 		for value in catalyst:
 			cats.append(int(value))
-		if not _sensor_has(center, cats, SENSOR_RADIUS, world):
+		if not _sensor_has(center, cats, int(definition.get("sensor_radius",SENSOR_RADIUS)), world):
 			return "waiting-condition"
 	var produced: Array[int] = []
 	for recipe in definition.get("outputs", []):

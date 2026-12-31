@@ -3,6 +3,11 @@ extends RefCounted
 
 # The only owner of physical-equipment cellular effects. No scene node, body RID,
 # controller or main-thread callback crosses this copied-value boundary.
+const Heads = preload("res://scripts/industry_heads.gd")
+const Stock = preload("res://scripts/industry_stock.gd")
+const Machines = preload("res://scripts/industry_machines.gd")
+const Layout = preload("res://scripts/industry_machine_layout.gd")
+const INDUSTRY_KEYS := ["machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload","refill","deposit"]
 const Catalog = preload("res://scripts/usable_catalog.gd")
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
@@ -30,6 +35,55 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 	var world_extent := Vector2i(1024,1024)
 	var last_error: String = ""
 	var source_diagnostic: Dictionary = {}
+	var machines
+	var stock
+	var runner := -1
+	var _industry := {}
+	var _heads := {}
+	var _resources := {}
+	var _meter := {}
+	var _meter_error := ""
+	var _meter_end := 0
+	var _collected := {}
+	var _spent := {}
+
+	func _install_industry(next_frame: Dictionary, extent: Vector2i, world: Object) -> String:
+		for pose: Dictionary in next_frame.actors:
+			if not pose.has("machine_kind"): continue
+			if runner >= 0:
+				if runner != pose.actor_id or (pose.has("industry") and pose.industry != _industry): return "industry_changed"
+				continue
+			if not pose.has("industry"): return "industry_missing"
+			var built = Machines.new()
+			var error: String = built.configure(pose.industry.machines,extent)
+			if not error.is_empty(): return error
+			var bins = Stock.new()
+			if not bins.install(pose.actor_id,pose.industry.tools,world): return "industry_stock"
+			_industry = pose.industry.duplicate(true)
+			runner = pose.actor_id
+			machines = built
+			stock = bins
+			_resources = bins.snapshot(runner)
+			_actors[runner].charge = float(_resources.initial) if _resources.charge else MAX_CHARGE
+			for i: int in Catalog.count(): _heads[i] = Heads.entry(_industry.tools,i)
+		return ""
+
+	func _definition(owner: int, index: int) -> Dictionary:
+		return _heads[index] if owner == runner and _heads.has(index) else Catalog.entry(index)
+
+	func _projectile_definition(projectile: Dictionary) -> Dictionary:
+		return _definition(projectile.owner,projectile.usable_index)
+
+	func _machine_pose(pose: Dictionary) -> Dictionary:
+		return {"position":pose.owner_origin,"aim":pose.direction,"actor_id":pose.actor_id,
+			"machine_kind":pose.machine_kind,"instance_id":pose.instance_id,"generation":pose.generation,
+			"usable_index":pose.usable_index,"muzzle":pose.muzzle,"state":pose.state}
+
+	func _wet(origin: Vector2, world) -> bool:
+		for dx: int in [-5,-3,0,3,5]:
+			for dy: int in [4,7]:
+				if _read(Vector2i(origin.floor()) + Vector2i(dx,dy),world) == 3: return true
+		return false
 
 	func reset_physical(next_epoch: int = -1, actor_slots: int = Capacity.DEFAULT_ACTORS) -> void:
 		configure(actor_slots, Capacity.MAX_ACTORS)
@@ -40,6 +94,13 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		receipts.clear()
 		body_owners.clear()
 		device_history.clear()
+		machines = null
+		stock = null
+		runner = -1
+		_industry.clear()
+		_resources.clear()
+		_heads.clear()
+		_meter = {}
 		last_sequences.resize(actor_slots)
 		last_sequences.fill(-1)
 		last_error = ""
@@ -98,6 +159,10 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			or (world.has_method(&"has_failed") and bool(world.has_failed())):
 			last_error = "world_unavailable"
 			return
+		error = _install_industry(next_frame,extent,world)
+		if not error.is_empty():
+			last_error = error
+			return
 		if joined and liquid_devices != null and liquid_devices.configured:
 			liquid_devices.before_tick(world)
 			if world.has_failed():
@@ -135,9 +200,13 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		# Committed payloads and admitted deployed objects are autonomous owner
 		# state. Releasing held input does not silently delete a launched fuse.
 		_step_projectiles(dt, world)
+		if stock != null: stock.release_missing(_projectiles)
 		_step_objects(dt, world)
+		if machines != null: machines.advance(dt,world,stock,frame,liquid_devices)
 		for index: int in range(_actors.size()):
-			_actors[index].charge = minf(MAX_CHARGE, float(_actors[index].charge) + CHARGE_PER_SECOND * dt)
+			if index == runner:
+				_actors[index].charge = minf(_resources.capacity,float(_actors[index].charge) + _resources.recharge * dt) if _resources.charge else MAX_CHARGE
+			else: _actors[index].charge = minf(MAX_CHARGE, float(_actors[index].charge) + CHARGE_PER_SECOND * dt)
 			_actors[index].cooldown = maxf(0.0, float(_actors[index].cooldown) - dt)
 		var seen: Dictionary = {}
 		for request: Variant in requests:
@@ -165,6 +234,9 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		for pose: Dictionary in frame.actors:
 			var owner: int = int(pose.actor_id)
 			_actors[owner]["cell_patch"] = {}
+			if owner == runner:
+				_actors[owner]["stock"] = stock.snapshot(owner)
+				_actors[owner]["wet"] = _wet(pose.owner_origin,world)
 			if pose.get("rack", false):
 				_actors[owner]["interaction"] = _nearby(pose, world, liquid_devices)
 				_actors[owner]["storage"] = device_history.get(_history_key(pose), {"state":"inactive"}).duplicate()
@@ -188,9 +260,15 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 
 	# Use actor-relative distance for hand controls even with a detached tool.
 	# A dry circuit instead needs an attached, unobstructed physical muzzle.
-	func _nearby(pose: Dictionary, world: Object, liquid_devices) -> Dictionary:
+	func _nearby(pose: Dictionary, world: Object, liquid_devices, nozzle_only: bool = false) -> Dictionary:
+		if pose.actor_id == runner and not nozzle_only:
+			var machine: Dictionary = machines.nearby(_machine_pose(pose),world)
+			if not machine.is_empty():
+				machine["machine"] = true
+				if not machine.has("label"): machine["label"] = "Use machine"
+				return machine
 		if liquid_devices != null:
-			var device: Dictionary = liquid_devices.nearby_device(pose.owner_origin)
+			var device: Dictionary = liquid_devices.nearby_device(pose.owner_origin,nozzle_only)
 			if not device.is_empty():
 				var end := Vector2(device.cell) + Vector2(0.5, 0.5)
 				var owner: int = pose.actor_id
@@ -199,8 +277,10 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 					var body := _body_at(point)
 					if body > 0 and body_owners.get(body, -1) == owner: continue
 					var material := _read(point, world)
-					if body != 0 or (material != EMPTY and material not in LIQUIDS): return {}
+					if body != 0 or (material != EMPTY and material not in LIQUIDS):
+						return {"kind":"blocked_nozzle"} if nozzle_only else {}
 				return device
+		if nozzle_only: return {}
 		if pose.state not in ["none", "held"] or not _source_clear(pose, world): return {}
 		var hit := _trace_contact(pose.muzzle, pose.muzzle + pose.direction * 14.0, world)
 		# Spark 34 couples to Metal 28 in the native signal kernel. Never
@@ -215,12 +295,15 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		var actor: Dictionary = _actors[pose.actor_id]
 		var reason := "no_device_in_reach"
 		var written := 0
+		if target.get("machine",false):
+			_industry_action("machine_use",request,pose,world,liquid_devices)
+			return
 		if target.get("kind") == "metal":
 			if actor.cooldown > 0.00001: reason = "cooldown"
 			elif actor.charge < 3.0: reason = "resource"
 			elif not _write_if_empty(target.outlet, 34, world): reason = "blocked_terminal"
 			else:
-				actor.charge -= 3.0
+				if pose.actor_id != runner or _resources.charge: actor.charge -= 3.0
 				actor.cooldown = 0.25
 				reason = "pulsed"
 				written = 1
@@ -233,6 +316,30 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		receipts[pose.actor_id]["target"] = target
 
 
+	func _industry_action(action: String, request: Dictionary, pose: Dictionary, world: Object, liquid_devices) -> void:
+		var result := {"accepted":false,"reason":"no_device_in_reach"}
+		var actor: Dictionary = _actors[runner]
+		if action.begins_with("machine_"):
+			result = machines.operate(action,_machine_pose(pose),world,stock)
+		else:
+			var nearby := _nearby(pose,world,liquid_devices,true)
+			if nearby.get("kind") == "blocked_nozzle":
+				result.reason = "blocked_nozzle"
+			elif nearby.get("kind") == "nozzle":
+				result = liquid_devices.transfer_water(stock,runner,action == "deposit")
+			elif action == "refill":
+				if not _resources.charge or actor.charge >= _resources.capacity:
+					result.reason = "battery_full"
+				elif not stock.withdraw(runner,Stock.COAL,1):
+					result.reason = "need_coal"
+				else:
+					actor.charge = minf(_resources.capacity,float(actor.charge) + 25.0)
+					result = {"accepted":true,"reason":"recharged","material":Stock.COAL,"amount":1}
+		actor.last_result = str(result.reason)
+		_store_receipt(request,result.accepted,true,result.reason,result.get("changed_cells",0))
+		receipts[runner]["target"] = result.duplicate(true)
+
+
 	func _execute(request: Dictionary, world: Object, liquid_devices) -> void:
 		var owner: int = int(request.actor_id)
 		var actor: Dictionary = _actors[owner]
@@ -241,7 +348,12 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if operation == "interact":
 			_interact(request, pose, world, liquid_devices)
 			return
-		var definition: Dictionary = Catalog.entry(int(request.usable_index))
+		if operation in INDUSTRY_KEYS:
+			_industry_action(operation,request,pose,world,liquid_devices)
+			return
+		var definition: Dictionary = _definition(owner,int(request.usable_index))
+		_collected = {}
+		_spent = {}
 		var category: StringName = StringName(str(definition.category))
 		var writes_before: int = write_count_last
 		source_diagnostic.clear()
@@ -275,17 +387,36 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		elif float(actor.charge) + 0.0001 < float(definition.cost):
 			reason = "no-charge"
 		elif category == Catalog.CATEGORY_TOOL:
+			if owner == runner: _begin_meter(definition)
 			reason = _apply_tool(owner, definition, Vector2(pose.direction).normalized(),
 				float(request.power) * (0.35 if operation == "alternate" else 1.0), world)
+			if owner == runner:
+				_meter = {}
+				if reason == "blocked" and not _meter_error.is_empty(): reason = _meter_error
 		else:
-			reason = _launch(owner, definition, Vector2(pose.direction).normalized(), float(request.power), world)
+			var cargo: bool = definition.operation in [&"material_payload",&"staged_igniter"]
+			var ammo := Heads.ammo(definition)
+			var finite: bool = owner == runner and _resources.materials
+			if finite and stock.get_amount(owner,ammo) < stock.units(ammo): reason = "empty_ammo"
+			else:
+				reason = _launch(owner, definition, Vector2(pose.direction).normalized(), float(request.power), world)
+				if finite and reason == "launched":
+					if cargo:
+						stock.pack(owner,ammo,_projectiles[-1].entity_id,definition.radius)
+					else:
+						stock.withdraw(owner,ammo,1)
+						_spent[ammo] = 1
 		var accepted: bool = reason in ["applied", "launched", "deployed", "activated"]
 		if reason in ["applied", "launched", "deployed"]:
-			actor.charge = maxf(0.0, float(actor.charge) - float(definition.cost))
+			if owner != runner or _resources.charge:
+				actor.charge = maxf(0.0, float(actor.charge) - float(definition.cost))
 			actor.cooldown = float(definition.cooldown)
 		actor.last_result = reason
 		_actors[owner] = actor
 		_store_receipt(request, accepted, true, reason, write_count_last - writes_before)
+		if owner == runner:
+			receipts[owner]["collected"] = _collected.duplicate()
+			receipts[owner]["spent"] = _spent.duplicate()
 
 	func _store_receipt(request: Dictionary, accepted: bool, consumed: bool, reason: String, changed: int) -> void:
 		var receipt: Dictionary = CyberPhysicalUsableRuntime.receipt(request, accepted, consumed, reason)
@@ -313,7 +444,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		if not history.is_empty():
 			if int(pose.equipment_epoch) <= int(history.equipment_epoch):
 				return "retired_device"
-			if int(history.stock) <= 0 or float(history.age) >= float(history.lifetime):
+			if (owner != runner or _resources.devices) and (int(history.stock) <= 0 or float(history.age) >= float(history.lifetime)):
 				return "exhausted_device"
 		var published: Dictionary = {}
 		for device: Dictionary in frame.devices:
@@ -373,17 +504,18 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			var obj: Dictionary = _objects[index]
 			obj.age = float(obj.age) + dt
 			obj.cooldown = maxf(0.0, float(obj.cooldown) - dt)
-			if float(obj.age) >= float(obj.lifetime) or int(obj.stock) <= 0:
+			var limited: bool = obj.owner != runner or _resources.devices
+			if limited and (float(obj.age) >= float(obj.lifetime) or int(obj.stock) <= 0):
 				obj.status = "expired" if float(obj.age) >= float(obj.lifetime) else "exhausted"
 			elif _body_at(Vector2i(Vector2(obj.position).floor())) != int(obj.body_id):
 				obj.status = "body_missing"
 			elif float(obj.cooldown) <= 0.0:
-				var definition: Dictionary = Catalog.entry(int(obj.usable_index))
+				var definition: Dictionary = _definition(obj.owner,obj.usable_index)
 				obj.status = _object_cycle(obj, definition, world)
 				if str(obj.status) == "processed":
-					obj.stock = int(obj.stock) - 1
+					if limited: obj.stock = int(obj.stock) - 1
 					obj.cycles = int(obj.cycles) + 1
-					obj.cooldown = float(definition.get("cooldown", 0.35))
+					obj.cooldown = float(definition.get("period",definition.cooldown))
 			_objects[index] = obj
 			_remember_device(obj)
 
@@ -515,12 +647,25 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		var body: int = int(contact.get("body_id", 0))
 		var target: int = int(body_owners.get(body, -1))
 		if body > 0 and target >= 0 and target != int(projectile.owner):
+			var count := _hits_last.size()
 			_record_hit(projectile, target)
-			if not _hits_last.is_empty():
+			if _hits_last.size() > count:
 				_hits_last[-1]["target_body_id"] = body
+				if projectile.owner == runner: _hits_last[-1]["damage"] = definition.get("damage",0)
 			_projectiles.remove_at(index)
 			return false
-		return super._impact_projectile(index, projectile, definition, contact, world)
+		if projectile.owner == runner:
+			_begin_meter(definition)
+			if _resources.materials and definition.operation in [&"material_payload",&"staged_igniter"]:
+				_meter_end = write_count_last + stock.unpack(projectile.entity_id)
+		var retained := super._impact_projectile(index, projectile, definition, contact, world)
+		_meter = {}
+		return retained
+
+	func _begin_meter(definition: Dictionary) -> void:
+		_meter = definition
+		_meter_error = ""
+		_meter_end = write_count_last + int(definition.get("limit",128))
 
 	func _write_read_cost() -> int:
 		return 3
@@ -535,9 +680,35 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		var before: int = _read(point, world)
 		if before == -2 or before == material or before == WALL:
 			return false
+		var collect := 0
+		var spend := 0
+		if not _meter.is_empty():
+			if write_count_last >= _meter_end: return false
+			if _meter.get("filter",0) > 0 and before != _meter.filter: return false
+			if material == EMPTY and _meter.get("collect",0) == 1:
+				collect = 1
+				if before == Stock.WATER:
+					if read_count_last + 2 > _read_limit: return false
+					read_count_last += 1
+					var native: Dictionary = world.inspect_pressure_cell(point)
+					collect = int(native.get("state_a",0)) + int(native.get("overfill",0))
+				if collect <= 0 or stock.room(runner,before) < collect:
+					_meter_error = "bin_full" if Stock.MATERIALS.has(before) else "unsupported_material"
+					return false
+			elif material != EMPTY and _resources.materials:
+				spend = stock.units(material)
+				if stock.get_amount(runner,material) < spend:
+					_meter_error = "empty_bin"
+					return false
 		world.emit_disc(point.x, point.y, 0, material)
 		if _read(point, world) != material:
 			return false
+		if collect > 0:
+			stock.deposit(runner,before,collect)
+			_collected[before] = int(_collected.get(before,0)) + collect
+		if spend > 0:
+			stock.withdraw(runner,material,spend)
+			_spent[material] = int(_spent.get(material,0)) + spend
 		write_count_last += 1
 		if before != EMPTY:
 			sink_slots_last += 1
@@ -552,9 +723,13 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 			for key: String in CyberPhysicalUsableRuntime.IDENTITY_KEYS:
 				actor[key] = frame.get(key) if key in ["run_id", "epoch"] else pose.get(key)
 			actor["state"] = pose.state
+			var definition := _definition(pose.actor_id,int(pose.usable_index))
 			actor["ready"] = not bool(frame.get("suspended", true)) and bool(pose.active) \
 				and str(pose.state) == "held" and int(pose.usable_index) >= 0 and float(actor.cooldown) <= 0.00001 \
-				and float(actor.charge) >= float(Catalog.entry(int(pose.usable_index)).get("cost", 0.0))
+				and float(actor.charge) >= float(definition.get("cost", 0.0))
+			if actor.ready and pose.actor_id == runner and _resources.materials:
+				var ammo := Heads.ammo(definition)
+				if ammo > 0: actor.ready = stock.get_amount(runner,ammo) >= stock.units(ammo)
 			actors.append(actor)
 		var result: Dictionary = super._snapshot_with_actors(actors)
 		result.actors = actors
@@ -566,6 +741,7 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 		result["receipts"] = receipts.values().duplicate(true)
 		result["last_error"] = last_error
 		result["physical"] = true
+		if machines != null: result["machines"] = machines.snapshot()
 		return result
 
 
@@ -615,14 +791,26 @@ static func frame_error(frame: Dictionary) -> String:
 		or frame.devices.size() > MAX_DEVICES:
 		return "frame_capacity"
 	var seen_actors: Dictionary = {}
+	var has_industry := false
 	var seen_bodies: Dictionary = {}
 	for row: Variant in frame.actors:
 		if not row is Dictionary:
 			return "actor_type"
 		if not _allowed_keys(row, ["actor_id", "generation", "equipment_epoch", "instance_id", "usable_index",
 			"state", "body_id", "position", "rotation", "half_extents", "muzzle", "direction", "owner_origin",
-			"active", "lease_deadline", "parts", "rack"]) or not row.get("rack", false) is bool:
+			"active", "lease_deadline", "parts", "rack", "industry", "machine_kind"]) or not row.get("rack", false) is bool:
 			return "actor_fields"
+		if row.has("machine_kind") and (not row.get("rack",false) or not row.machine_kind is String or row.machine_kind not in Layout.KINDS):
+			return "machine_kind"
+		if row.has("machine_kind"):
+			if has_industry: return "industry_owner"
+			has_industry = true
+		if row.has("industry"):
+			var start: Variant = row.industry
+			if not row.has("machine_kind") or not start is Dictionary or start.size()!=2 \
+					or not Heads.problem(start.get("tools")).is_empty() \
+					or not Layout.problem(start.get("machines"),Vector2i(8192,8192)).is_empty():
+				return "industry"
 		for key: String in ["actor_id", "generation", "equipment_epoch", "usable_index", "body_id", "lease_deadline"]:
 			if not row.get(key) is int:
 				return "actor_identity"
@@ -734,7 +922,8 @@ static func request_error(request: Dictionary, frame: Dictionary) -> String:
 			return key
 	if int(request.sequence) < 0 or not request.get("request_id") is String or str(request.request_id).is_empty():
 		return "sequence"
-	var interaction: bool = request.operation == "interact" and row.get("rack", false)
+	var interaction: bool = (request.operation == "interact" and row.get("rack", false)) \
+		or (request.operation in INDUSTRY_KEYS and row.has("machine_kind"))
 	if (int(request.usable_index) < 0 and not interaction) or int(request.body_id) < 1 or not request.get("instance_id") is String or str(request.instance_id).is_empty():
 		return "not_equipped"
 	if not _finite_number(request.get("power")) or float(request.power) < 0.0 or float(request.power) > 1.0:
