@@ -1,0 +1,8 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"same_turn_empty","charged_after_retrieve":82.4,"outlet":0,"sink":0,"slots":[],"source":0}
+{"arm":"same_turn_feed","charged_after_retrieve":82.4,"outlet":2,"sink":1,"slots":[],"source":1}
+{"a2":4,"b1":6,"ids":[1,4,6],"stage":"actual_deploy"}
+{"arm":"owner_oldest_and_fresh","charge":53.6000000000001,"fresh_cycles":16,"new_entity":[8],"old_product":2}
+{"arm":"finite_idle_expiry","charge":100.0,"elapsed_owner_steps":675,"nominal_seconds":45.0,"remaining":[]}
+EL019 checks=1438 failures=0 actual_native_turns=703
