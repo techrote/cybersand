@@ -1,0 +1,32 @@
+# 032 Scour Grit — finite dry surface-restoration feed
+
+**Status:** source-grounded fictional game-material draft, symbolic contract only; no native implementation, shaders, production ID or chemistry. Exact research parent `e754ba081acf0f54bb5152ebfb29175bb86c1460`; current main's registry independently fetched and matches `30bb93fa33b1a875a1ba3600050f703f64095dc9` (329 entries).
+
+## Authoring role
+
+A pourable, ordinary sand-like consumable that can reveal a clean stone pattern or turn a grime-covered floor into visible plain stone through finite material delivery. It is deliberately a **two-material transformation**, not a color picker, generic corrosive material, automatic cleaning brush, living-material remover, or new signal. Its one explicitly supported target is the existing inert building identity MossyCobblestone; the result is existing Cobblestone with no change to its occupied location. The one Scour Grit cell becomes existing Dust, not a reusable tool or another active grain. A map can use the remaining distinct mossy cells as a physical record of incomplete delivery and catch the spent Dust below a later opening. Do not assume the two building descriptors have identical mechanical or thermal properties.
+
+Unlike Dust Binder (#023), the target is fixed building stock, not loose Dust and neither product is Sand; unlike Siltprint Tile (#029), the feed actually spends itself; unlike Metal Etchant (#002), there is no dissolution, vacant target, rate tier or liquid. No earlier draft grants passive cosmetic material variants a finite direct physical feed. No growth, Water, acidity, thermal, power, actor or object-shard behavior is introduced.
+
+## Minimal proposal
+
+- Phase Powder; movable, ordinary downward fall behavior; provisional descriptor density 1600, no custom density displacement (None, accepts exchange false), no wet absorption or excitation state; A/B both zero; radius 1. Use ordinary empty-pocket fall as fallback where eligible. Swatch only: warm beige; no shader.
+- The sole recipe is candidate immediately above exact MossyCobblestone. Both cells must be real, local, checked Play ground; no foreground/background-only, detached body, masked, unloaded or otherwise foreign target. Fresh intact candidate, both participants dry and ordinary zero compact-state, no Water inventory or hot contact. The latter is a conservative qualification boundary, not a new thermal test or a claim of real chemistry.
+- Only an authoritative, revalidated, accepted **atomic pair** may replace the upper candidate with one Dust and lower MossyCobblestone with one Cobblestone, preserving their respective positions and valid temperature samples. Canonical fresh product A/B zero; both remain occupied; no mass/Water unit is inferred from cells. Neither changes if authority, visibility, snapshot or pair commit fails. Lower already-clean target refuses; spent Dust cannot reenter the rule. No adjacent cleaning, side/diagonal reach, spreading, stock regeneration, detached-body conversion or scheduled neighbor effects.
+- Otherwise ordinary empty-target gravity moves the unspent candidate; no transfer is reported as accepted by this proposal. A blocked unmatched cell sleeps under existing wake policy, and a real neighbor change may revisit. A stale/declined eligible pair returns unmodified rather than issuing an alternate write from the stale snapshot.
+- If target remains structural ground or its material substitution changes ObjectShard support, integration must explicitly coordinate normal invalidation/reclassification, never bypass it. Do not adopt where equivalent behavior cannot be established. This is not an anchor, support upgrade or proof of mechanical restoration.
+
+## Actual source anchors
+
+- `native/include/cybersand/material.hpp` blob `30bb93fa33b1a875a1ba3600050f703f64095dc9`, lines 446–447, 472–473, 535–538: Sand is Powder with Sand kernel, Dust is Powder with Dust kernel; MossyCobblestone and Cobblestone are immobile Solid with RuleKernel::None and zero initial states, but distinct densities (2400/2500) and colors. Thus this is not a generic tint change.
+- `native/src/world_base_kernels.inc` blob `a132c64e80ed17317bb99a877df4e9d3ac011103`, lines 6–8: stock Sand invokes update_absorption then fall_as_powder; proposal must exclude absorption rather than blindly aliasing that entire path. `native/src/world_rule_prelude.inc` blob `ae4807c14f1985007fdeded56fea4dee1c781283` at lines 80 and 179 establishes separate fall and absorption helpers. Existing movement and owner boundary integration must be retained, not bypassed.
+- `native/include/cybersand/interaction_rules.hpp` blob `8901760f80c8e57769dab8370607eb5586a9653f` contains authored sparse pair/context channels; reviewed exact names MossyCobblestone/Cobblestone have no existing listed pair there. A future directional contract would belong in a checked local pair authority, not a blanket brush/substitution. Do not infer existing pair API provides atomic two-cell acceptance: prove it against native ownership and concurrency or reject adoption.
+- Prior high-ID warning: existing PowderSieve stores identity in a compact byte B; no prospective candidate may be admitted to that transport unless full identity retention is proven. No ID is reserved here.
+
+## Executed symbolic witness
+
+`node oracle.js` PASS under Node: 55,296 matrix rows / 221,235 assertions, two accepted pair rows and two fallback permissions (the unrelated permission flag accounts for the duplicate contexts). Six of twelve floor cells restored, six retained, six spent Dust; stale, refused, competing, wrong identity and spent replay unchanged. These are abstract decisions only, not native contact or motion.
+
+## Acceptance
+
+Use actual 12-cell mossy floor with three ordinary clean, alternate stone and living/cold/wet/foreign targets as separately authored controls. Deliver six finite granules with countable direct contact, after which exactly six accepted matching pairs change only their two identities, no vacant slot, no new active feed, no water change, no collateral material. Repeat refused/competing same-snapshot, source already spent, side/diagonal wrong geometry, blocked, unsupported state, masked and unloaded controls; clean floor must not debit further stock. Verify stock thermal and ordinary Powder behavior, one/four-worker cross-chunk equality, real owner/World invalidation and save/Again, with actual native visual/cell evidence. Do not present a symbolic count as gameplay, mass conservation or measured performance.

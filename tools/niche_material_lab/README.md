@@ -44,6 +44,8 @@ One useful, behaviour-distinct new material at a time. No shader/finish pass; no
 
 | [031 Partition Gel](partition_gel/SPEC.md) | Ordinary non-fuel whole-cell liquid refuses generic density exchange as both source and target while retaining ordinary empty-pocket flow | Source-grounded descriptor variant; V8 generic-law/permission witness (141 focused assertions); no native implementation. |
 
+| [032 Scour Grit](scour_grit/SPEC.md) | Finite dry granular feed restores an exact underlying stationary MossyCobblestone cell to Cobblestone while spending one grain into Dust | Source-grounded draft and standalone symbolic pair contract (55,296 rows; 221,235 assertions); no native implementation. |
+
 **Next proposed niche (not yet started):** a distinct ordinary-family material not covered by the above examples, or qualify one requested prototype natively; no generic aesthetic variants.
 
 ## Journal
@@ -110,3 +112,5 @@ One useful, behaviour-distinct new material at a time. No shader/finish pass; no
 
 
 - 2026-12-31, 19:23 UTC wake (delayed start): exact research base `8949c2b2b374731ec40bf3a0687a84a709e8c012`, main `e05f658fb41845a35e2cb6573b4443c8fce071ca`, registry unchanged `30bb93fa33b1a875a1ba3600050f703f64095dc9` (329 slots, 16 liquid rows all Down and accept exchange). Partition Gel fills a distinct ordinary-liquid authoring niche: both source motion None and target accepts=false deny generic occupied density swaps, while World::try_move's earlier real empty-target branch admits ordinary yielding. No timer, payload, conversion, new reactions, hard support, universal pressure sealing or thermal protection. Focused Node descriptor/permission test PASS, 114 exchange probes / 141 assertions, nominal mobility 176/256; positive stock controls and one-flag-only negatives establish both flags necessary, vacancy and obstacle controls. Executor briefly reset mid-run; early spec checkpoint persisted, final executed after reconnection. Actual native motion, alternate Water/liquid policies, ownership, save, event rates, visual utility and pressure behavior unqualified. No live ID, shader, runtime or native patch.
+
+- 2026-12-31, 20:23 UTC wake: exact draft parent `e754ba081acf0f54bb5152ebfb29175bb86c1460`, tree `4d4af5becbb9aa02abee7570399607b8da513fba`; current main registry matches `30bb93fa33b1a875a1ba3600050f703f64095dc9` (329 entries). Scour Grit spends one dry powder feed into Dust while one exact directly underlying stationary MossyCobblestone becomes Cobblestone; no generic chemistry, living stock, structural or shader effect. Symbolic Node PASS 55,296 rows / 221,235 assertions, 6 clean / 6 mossy / 6 spent no replay, stale/refused/foreign contexts unchanged. Actual native pair atomicity, ownership, thermal custody, structural material consequences, wake, save and physical appearance unproved. No active ID, runtime, shader or native patch.
