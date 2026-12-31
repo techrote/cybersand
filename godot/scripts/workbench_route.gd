@@ -27,7 +27,7 @@ var radio: HBoxContainer
 var _stamped := 0
 var _origin := -1
 var _progress_visible := false
-const DEVICE := ["operate","process"]
+const DEVICE := ["operate","process","produce","supply","service"]
 const WORK := ["board","carry","tow","lift"]
 
 

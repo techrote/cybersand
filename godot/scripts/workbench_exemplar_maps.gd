@@ -19,7 +19,7 @@ const DISTRICTS := {
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
@@ -29,6 +29,8 @@ const MAPS := [
 	["expedition","Cableworks · Expedition","All three districts in one world. Break the tram crossing, head back to the works and revisit the wreckage."],
 	["livingmachine","Salt Choir · The Living Machine","Blast the orange hopper shoe at 1240,603 with radius 14. Alt+1–5 inspect switchyard, assay, pour, nursery and recovery. Cut the cyan link at 1440,858 first for the sump."],
 	["matterworks","Matterworks · Domino Run","A dead smart-material factory with one machine still loaded. Blast the orange plate at 216,219 with radius 14 and follow it right. Cut the bright link at 416,474 first and the water goes down the sump instead."],
+	["industry","Industry · Greenglass exchange","Live mills, reclaim belts, swing gear, suspended freight, wet service pits and a rising nursery."],
+	["equipment-lab","Equipment Lab · maintenance deck","Edit the rack and test salvage, construction and machines in the western workshop."],
 	["deckwalker","Deckwalker · Annex shift","A breakable service gallery, lift shaft and wet bypass. P to play · Deckwalker for start and tools."],
 	["greenglass","Greenglass Annex · Containment Decks","Salt Choir. Blast the orange hanger at 1318,357 with radius 8 and one gallery falls with its lamp. The bay beside it stands on its own legs and stays lit."],
 	["growladder","Grow Ladder · Terraces","Salt Choir. Blast the orange sluice at 266,274 with radius 8. The header runs down four planted trays, the pond rises, and the dark case under it wakes."],
@@ -136,6 +138,13 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
+	if id in ["industry","equipment-lab"]:
+		var district := preload("res://scripts/industry_district.gd")
+		var lab := id=="equipment-lab"
+		var map := _variant(district.changes(lab))
+		if map.has("error"): return map
+		district.dress(map,lab)
+		return map
 	if id=="deckwalker":
 		var map := _variant(preload("res://scripts/deckwalker_annex.gd").changes())
 		if map.has("error"): return map

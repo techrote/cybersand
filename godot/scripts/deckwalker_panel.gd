@@ -136,6 +136,7 @@ func mount(owner_strip: Control) -> void:
 	wb._button(tools,"Cast",func() -> void: _launch(wb.navigator.goto.bind("scene")))
 	for tool: String in ["Deck","Ladder","Join"]:
 		wb._button(tools,tool,_launch.bind(_structures.bind(tool)))
+	wb._button(tools,"Equipment",func() -> void: _launch(strip.open_lab))
 	wb._button(tools,"Devices",_launch.bind(_devices))
 	wb._button(tools,"Course",func() -> void: _launch(wb.route.design))
 	wb._button(tools,"Save start",func() -> void: _launch(wb.save_setup))
