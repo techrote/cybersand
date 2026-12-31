@@ -33,5 +33,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-017](EL-017.md) | Shared-inlet contention, finite custody and explicit allocation | 15,552 symbolic cases, 684,293 assertions; starvation and mutually exclusive selection witnesses. Native ordering unqualified. |
 
+| [EL-018](EL-018.md) | Ordinary Brick Stamper/Cement Extruder footprint, paid partial placement and precision/cooldown lifecycle | 103 actual native checks, 21 native turns; full and partial charges, blocked/cancelled no writes, real switch/settle. CPU/headless, no player-motion or production change. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
