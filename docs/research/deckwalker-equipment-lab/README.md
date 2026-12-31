@@ -27,6 +27,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 | [EL-013](EL-013.md) | Native damp-state transfer and paused-wetting state gap | 8,894 native checks; real drying/resume and matched retained-state control. CPU/headless, no production change. |
 
 | [EL-014](EL-014.md) | Native regenerated Loam versus fresh feed and finite actor-bin custody | 731 native checks; actual scrap recycle charge72, fresh240 transfer and hopper round trip, refusal retains nutrient state. CPU/headless, no production change. |
+| [EL-015](EL-015.md) | Native final completion pulse, retired vs damaged source and missed full collector | 1,159 actual assertions; 16 finite conversions, final pulse delivered once or preserved physical residue, extended connected-low control. CPU/headless, no production change. |
 
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
