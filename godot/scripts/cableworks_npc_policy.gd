@@ -149,6 +149,15 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		action.move = Vector2.ZERO
 		action.erase("cw_jet")
 		return {"action":action,"reason":"goal nearby"}
+	# A short line can pin the heavy shoes high under a lip: the ordinary
+	# goal corridor is too long to classify walkable, but a local static
+	# floor is independently observed. Release instead of winching forever;
+	# recheck the small corridor on every decision, never teleport/force.
+	if winchbug and bool(view.get("local_advance",false)) and absf(delta.x)>24.0:
+		var clearing: bool = view.get("previous_reason","")=="winchbug clears stalled catch on observed deck"
+		if (clearing and int(view.get("reason_age",0))<180 and (int(view.get("reason_age",0))<48 or velocity.x*side>3.0)) or (not clearing and attached and float(cable.get("payout",INF))<=10.0 and velocity.length()<5.0 and int(view.get("reason_age",0))>=36):
+			action.move=Vector2(clampf((delta.x-0.45*velocity.x)/15.0,-0.85,0.85),0)
+			return {"action":action,"reason":"winchbug clears stalled catch on observed deck","target":target}
 	var best := Vector2.INF
 	var score := -INF
 	for anchor: Vector2 in anchors:

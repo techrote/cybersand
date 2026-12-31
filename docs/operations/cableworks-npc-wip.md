@@ -914,3 +914,42 @@ support", anchor none, 137 accepted / 0 refused. This is actual UI
 play, not the native 3-tick metrics or exhaustive proof of every rope
 attachment. Closed the isolated game normally, exit 0. No material
 or engine binary changes, no player authority change.
+### 2026-12-31 00:42 UTC — short stale catch over a still-supported deck
+
+Exact source baseline dd24bc7460f642947337dca28b7c472623756bb5; DevRig
+Windows Godot 4.7 stable, Rapier2D 0.35.2, retained native SHA-256
+4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496.
+A Winchbug may release a short, slow, stale catch only when the live
+local deck probe finds clearance and same-height support in the goal
+direction. Continue the normal motor on revalidated local deck for
+48 ticks minimum, then while forward progress persists, bounded to
+180 ticks; otherwise return to ordinary live catch selection. No
+waypoints, hidden impulses, teleport, solver or authored map changes.
+
+Native matched physical test, three-tick policy, start (150,215.9472),
+goal unchanged (48,219), cut real anchor at t90 radius12, 174 cells
+removed in both runs. Stock policy/session held recaught anchor
+(105.999,207) with payout6 at t1100, actor (104.0882,212.9481),
+minimum target distance 48.21459, zero stable goal ticks. Candidate
+released stale catch at t376, 66 sampled recovery ticks; subsequently
+caught (74.53194,207), passed the throat, and settled on goal support:
+(52.67653,224.345), min distance 7.10207, 314 consecutive stable
+samples at t1100, same actor RID, no unsupported bracing, manual
+retake clears policy receipt. Focused 13/13 passes. Real lower deck,
+farther right deck and near goal negative probes reject short local
+advance after native collision cover publishes; same-deck probe passes.
+Existing parked-goal matched regression 14/14 passes, parked displacement
+0.02581, wait240, vacate t333/resume334. Initial probe sampled too early
+(before cover publication) and was corrected to t12; native exact stock
+physical trajectory was already recorded, not a claimed full stock test pass.
+
+Independent actual Vulkan Forward+ on GTX1650 SUPER through Workbench
+Controllers: set goal (48,219), three-tick interval, Send Cable NPC,
+resume. At t204 a radius12 manual shelf blast removed 219 cells
+and liberated a physical slab which fell onto the traversal deck.
+Recast visibly occurred, but the more severe distinct damage case
+remained hanging above the fallen slab around t890. This is not a
+GUI reproduction of the exact 174-cell native positive, and not a
+universal obstacle recovery claim. Isolated app closed normally exit0;
+no successful live goal receipt claimed for that harsher case.
+

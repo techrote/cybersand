@@ -1909,6 +1909,18 @@ func _cable_npc_drop_column_clear(waypoint: Vector2) -> bool:
 		if not state.intersect_ray(q).is_empty(): return false
 	return true
 
+# A short local deck advance, not a route or a replacement goal. Check
+# torso space, floor support and the next corridor on each decision.
+func cable_npc_winchbug_advance(goal: Vector2, landing: Dictionary) -> bool:
+	if rig_id != &"cw_winchbug" or landing.is_empty() or landing.has("alternate"): return false
+	var pos := centre()
+	var dx := goal.x-pos.x
+	var floor_y := float(landing.get("floor_y", INF))
+	if absf(dx)<8.0 or absf(goal.y-pos.y)>14.0 or floor_y-pos.y<3.0 or floor_y-pos.y>22.0: return false
+	var local := Vector2(pos.x+signf(dx)*minf(absf(dx),12.0),floor_y-11.0)
+	var probe := _cable_npc_landing_at(local,get_world_2d().direct_space_state,pos,false,true)
+	return not probe.is_empty() and bool(probe.walkable) and absf(float(probe.floor_y)-floor_y)<=3.0
+
 # Local waiting place only: an actual flat static deck, not another body.
 func cable_npc_wait_landing(goal: Vector2) -> Dictionary:
 	return _cable_npc_landing_at(goal,get_world_2d().direct_space_state,centre(),false,true)

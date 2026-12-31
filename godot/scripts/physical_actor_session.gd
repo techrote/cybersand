@@ -1768,6 +1768,11 @@ func advance(delta: float) -> void:
 			var wait:Dictionary=_cable_npc_peer_wait(index,view,cable_goal.goal)
 			if not wait.is_empty():view["landing"]=wait
 			view["air_stage"] = prior.get("air_stage",{})
+			if str(_definitions[index].model)=="cw_winchbug":
+				var continuing: bool = prior.get("reason","")=="winchbug clears stalled catch on observed deck"
+				var stalled: bool = bool(view.get("rope_attached",false)) and float(view.get("cable",{}).get("payout",INF))<=10.0 and Vector2(view.velocity).length()<5.0 and view.reason_age>=36
+				if stalled or continuing:
+					view["local_advance"]=_rigs[index].cable_npc_winchbug_advance(cable_goal.goal,view.landing)
 			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
 				var movement: Dictionary = view.get("player_movement",{})
 				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:
