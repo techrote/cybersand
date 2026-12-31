@@ -59,7 +59,7 @@ struct World::WaveChunk {
         : flux(count, 0), prior_flux(smooth ? count : 0U), weight(count, 0), meta(count, 0),
           vx(hybrid ? count : 0U, 0), vy(hybrid ? count : 0U, 0), fv(hybrid ? count : 0U, 0),
           scale(hybrid ? count : 0U, kScaleOne), rscale(hybrid ? count : 0U, kScaleOne),
-          dry(columns, 0), inert_columns(columns, 0), rest_solid(2U * columns, 0), dry_known(2U * columns, 0) {}
+          dry(columns, 0), inert_columns(columns, 0), rest_solid(2U * columns, 0), dry_known(2U * columns, 0), deep_base(columns, 0) {}
     static constexpr std::uint32_t kScaleOne = 65536;
     std::vector<std::int32_t> flux;   // authoritative: retained flux through the right face
     std::vector<std::int32_t> prior_flux; // derived snapshot, refilled by the column pass before every flux pass
@@ -159,6 +159,47 @@ struct World::WaveChunk {
     // already written for a cell without liquid. Cleared with `rest_rows` by any wake,
     // and wherever liquid is walked; saves writing the same zeros every round.
     std::vector<std::uint64_t> dry_known;
+    // The inside of a pool. A row of a half holding nothing but solids and exact full
+    // Water below every responding band has one head per column, base + maximum * row,
+    // and no flux between its cells. All of this is derived, none of it hashed or
+    // saved; anything that reads a stored head whole goes through head_at.
+    using Rows = std::array<std::array<std::uint64_t, 2>, 2>; // a bit for each row of each half
+    Rows calm_rows{};  // such a row, its cells untouched since; `rest_solid` has its solids
+    Rows lazy_rows{};  // its inner heads are left in deep_base, only the edge columns are stored
+    Rows still_rows{}; // every face but the last one of the half carries zero flux
+    Rows still_prior{}; // the same of the smoothing snapshot
+    std::vector<std::int32_t> deep_base;
+    std::int32_t deep_rise = 0;
+    [[nodiscard]] static bool has(const Rows& rows, std::size_t half, std::int32_t row) noexcept {
+        return row < 128 && ((rows[half][static_cast<std::size_t>(row >> 6)] >> (row & 63)) & 1U) != 0U;
+    }
+    static void put(Rows& rows, std::size_t half, std::int32_t row, bool on) noexcept {
+        auto& word = rows[half][static_cast<std::size_t>(row >> 6)];
+        const auto bit = std::uint64_t{1} << (row & 63);
+        word = on ? word | bit : word & ~bit;
+    }
+    [[nodiscard]] std::int32_t head_at(std::size_t index) const noexcept {
+        const auto size = dry.size();
+        const auto column = index % size;
+        const auto row = static_cast<std::int32_t>(index / size);
+        const auto half = column < size / 2U ? 0U : 1U;
+        const auto inner = column != 0U && column != size - 1U && column != size / 2U && column != size / 2U - 1U;
+        return inner && has(lazy_rows, half, row) && (meta[index] & kWet) != 0U ? deep_base[column] + deep_rise * row : weight[index];
+    }
+    // Store the heads of these columns of a lazy row, before the row stops being one.
+    void store_heads(std::size_t half, std::int32_t row, std::uint64_t which) noexcept {
+        const auto size = dry.size();
+        const auto first = half * (size / 2U), at = static_cast<std::size_t>(row) * size + first;
+        for (std::size_t k = 1; k + 1U < size / 2U; ++k)
+            if (((which >> k) & 1U) != 0U && (meta[at + k] & kWet) != 0U) weight[at + k] = deep_base[first + k] + deep_rise * row;
+    }
+    void end_lazy(std::size_t half) noexcept {
+        for (std::size_t word = 0; word < 2U; ++word)
+            for (auto rows = lazy_rows[half][word]; rows != 0U; rows &= rows - 1U)
+                store_heads(half, static_cast<std::int32_t>(word) * 64 + std::countr_zero(rows), ~std::uint64_t{0});
+        lazy_rows[half] = {};
+        calm_rows[half] = {};
+    }
     // Tick-local proof from the flux barrier: every outgoing face is zero.
     // Apply may skip a row only when its incoming boundary transfer is zero too.
     std::array<bool, 2> zero_flux{};
@@ -180,6 +221,12 @@ struct World::WaveChunk {
     std::array<Settled, 2> settled{};
 
     void reset(std::size_t index) noexcept {
+        const auto size = dry.size();
+        const auto half = index % size < size / 2U ? 0U : 1U;
+        if (const auto row = static_cast<std::int32_t>(index / size); has(lazy_rows, half, row)) {
+            store_heads(half, row, ~std::uint64_t{0});
+            put(lazy_rows, half, row, false);
+        }
         flux[index] = 0;
         weight[index] = 0;
         meta[index] = 0;
@@ -217,6 +264,8 @@ struct World::WaveChunk {
             dry_pending_columns.fill(std::numeric_limits<std::uint64_t>::max());
         }
         woken = true;
+        calm_rows = {};
+        still_rows = {};
         clean = {};
         empty_derived = {};
         dry_reset = {true, true};
@@ -270,6 +319,7 @@ struct World::WaveState {
         std::vector<std::uint64_t> events;   // by row, columns whose next segment begins there
         std::vector<std::uint64_t> uneven;   // by row, Water that is not exactly one full cell
         std::vector<std::uint64_t> solids;   // by row, neither Empty nor liquid
+        std::vector<std::uint8_t> lazy;      // by row, whether this pass left its heads in deep_base
         std::vector<std::uint64_t> inside; // by row, which columns of the half were walked there
         std::vector<std::int32_t> hvx, hvy; // #1015 hybrid: per-row velocity carried through the settle
         std::vector<Launch> launch;      // fixed capacity; filled only in the last round
@@ -577,7 +627,8 @@ WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
                                 (chunk->wave->weight.capacity() + chunk->wave->prior_flux.capacity()) * sizeof(std::int32_t) +
                                 chunk->wave->meta.capacity() + chunk->wave->dry.capacity() +
                                 chunk->wave->inert_columns.capacity() +
-                                (chunk->wave->rest_solid.capacity() + chunk->wave->dry_known.capacity()) * sizeof(std::uint64_t) + sizeof(WaveChunk);
+                                (chunk->wave->rest_solid.capacity() + chunk->wave->dry_known.capacity()) * sizeof(std::uint64_t) +
+                                chunk->wave->deep_base.capacity() * sizeof(std::int32_t) + sizeof(WaveChunk);
     }
     for (const auto& scratch : wave_->scratch)
         result.storage_bytes += (scratch.mass.capacity() + scratch.weight.capacity()) * sizeof(std::int32_t) +
@@ -585,7 +636,7 @@ WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
                                 scratch.clusters.capacity() * sizeof(WaveState::Cluster) +
                                 scratch.segments.capacity() * sizeof(WaveState::Segment) +
                                 (scratch.inside.capacity() + scratch.events.capacity() + scratch.uneven.capacity() +
-                                 scratch.solids.capacity()) * sizeof(std::uint64_t);
+                                 scratch.solids.capacity()) * sizeof(std::uint64_t) + scratch.lazy.capacity();
     result.storage_bytes += wave_->sorted.capacity() * sizeof(WaveState::Entry) +
                             wave_->grow.capacity() * sizeof(ChunkCoord) +
                             wave_->tasks.capacity() * sizeof(WaveState::Task) +
@@ -685,7 +736,7 @@ void World::hash_wave_state(std::uint64_t& hash) const {
         for (const auto value : wave.dry) hash_integer(hash, value);
         for (std::size_t i = 0; i < wave.flux.size(); ++i) {
             hash_integer(hash, wave.flux[i]);
-            hash_integer(hash, wave.weight[i]);
+            hash_integer(hash, wave.head_at(i));
             hash_integer(hash, wave.meta[i]);
             if (hybrid) {
                 hash_integer(hash, wave.vx[i]);
@@ -883,6 +934,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         if (!wave.dry_reset[task.half]) continue;
         reusable = 0; // owner writes, re-entry or another external wake
         wave.rest_rows[task.half] = {};
+        wave.calm_rows[task.half] = {};
         std::fill_n(wave.dry_known.data() + (task.half == 0U ? 0 : size), size, std::uint64_t{0});
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
         // Only a preceding full zero-flux proof makes the original newly-dry
@@ -938,6 +990,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     auto* const events = scratch.events.data();
     auto* const uneven = scratch.uneven.data();
     auto* const solids = scratch.solids.data();
+    auto* const lazy = scratch.lazy.data();
     std::uint64_t wet_in[kMaximumGroup], oil_in[kMaximumGroup], any_in[kMaximumGroup];
     std::int32_t pool_first = rows, pool_end = 0; // rows the row writer has to visit
     bool scanned = false;
@@ -958,6 +1011,10 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         certify = w.min_y == 0 && w.max_y == size;
     }
     if (!certify) reusable = 0;
+    // The literal law stores every head. Hybrid deep flow moves the inside of a pool,
+    // so there it is never still.
+    const bool lazy_law = certify && !(hybrid && hyb.deep_flow != 0);
+    if (!lazy_law) for (std::uint32_t c = 0; c < task.count; ++c) entries[c].chunk->wave->end_lazy(task.half);
     const bool pooling = certify && config_.wave_flow.maximum_mass > maximum;
     const auto prior_mask = entries[0].chunk->wave->settled[task.half].masked;
     std::uint64_t fixed = 0, masked = 0, skipped = 0;
@@ -970,6 +1027,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         std::fill_n(events, rows + 1, std::uint64_t{0});
         std::fill_n(uneven, rows, std::uint64_t{0});
         std::fill_n(solids, rows, std::uint64_t{0});
+        std::fill_n(lazy, rows, std::uint8_t{0});
         std::fill_n(wet_in, task.count, std::uint64_t{0});
         std::fill_n(oil_in, task.count, std::uint64_t{0});
         std::fill_n(any_in, task.count, std::uint64_t{0});
@@ -1040,6 +1098,12 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 if (size <= 128 && ((rests[ly >> 6] >> (ly & 63)) & 1U) != 0U) { // Nothing was written here.
                     solids[r] = marks[ly];
                     take_row(r, {}, marks[ly]);
+                    continue;
+                }
+                if (WaveChunk::has(w.calm_rows, task.half, ly)) { // The inside of a pool, untouched.
+                    const auto water = every & ~marks[ly];
+                    solids[r] = marks[ly];
+                    take_row(r, {water, 0, 0, water, water}, marks[ly]);
                     continue;
                 }
                 const auto masks = state.kernels.classify(row, meta, columns, static_cast<std::uint32_t>(Material::Water),
@@ -1519,7 +1583,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                                     static_cast<std::size_t>(lx);
                 const auto meta = above->wave->meta[bottom];
                 if ((meta & WaveChunk::kFull) != 0U) {
-                    carried = above->wave->weight[bottom];
+                    carried = above->wave->weight[bottom]; // the last row is always stored
                     index = config_.wave_flow.active_rows;
                 } else if ((meta & WaveChunk::kSolid) != 0U) {
                     oil_above_group = meta == WaveChunk::kOilLid;
@@ -1869,20 +1933,29 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     if (pool_first < pool_end) {
         std::int32_t base[kSweep] = {};
         std::uint8_t marks[kSweep] = {}, next[kSweep] = {};
-        std::uint64_t live = 0, whole = 0;
+        std::uint64_t live = 0, whole = 0, deep = 0;
+        // Of the chunk at hand: columns whose base is in deep_base, and those it no longer fits.
+        std::uint64_t claimed = 0, moved = 0;
+        std::int32_t chunk_row = -1;
+        const auto body_first = occupied_first_x < last_x && occupied_last_x > first_x ? occupied_first : rows;
+        const auto body_last = occupied_first_x < last_x && occupied_last_x > first_x ? occupied_last : rows;
         for (auto r = pool_first; r < pool_end; ++r) {
             if (events[r] != 0U) each(events[r], [&](std::int32_t k) {
                 const auto& segment = scratch.segments[static_cast<std::size_t>(k) * State::kSegments + next[k]++];
                 const auto own = std::uint64_t{1} << k;
+                if (segment.marks == 0U || segment.base != base[k]) moved |= own;
                 base[k] = segment.base;
                 marks[k] = segment.marks;
                 live = segment.marks != 0U ? live | own : live & ~own;
                 whole = (segment.marks & WaveChunk::kFull) != 0U ? whole | own : whole & ~own;
+                deep = segment.marks == (WaveChunk::kFull | WaveChunk::kWet) &&
+                       segment.base <= P::kMaximumHead - maximum * rows ? deep | own : deep & ~own;
             });
             if (live == 0U) continue;
             auto& chunk = *entries[r / size].chunk;
             auto& wave = *chunk.wave;
             const auto ly = r % size;
+            if (r / size != chunk_row) { chunk_row = r / size; claimed = moved = 0; }
             const auto at = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size) + static_cast<std::size_t>(first_x);
             if (const auto fill = uneven[r] & whole; fill != 0U) {
                 auto& half = wave.half[task.half];
@@ -1897,8 +1970,35 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                     half.peak = std::max(half.peak, std::abs(maximum - before));
                 });
             }
-            state.kernels.pool_heads(wave.weight.data() + at, wave.meta.data() + at, base, maximum * r, P::kMaximumHead, marks, live, columns);
             inside[r] |= live;
+            // Leave the row to deep_base when it is pool from edge to edge. The last row
+            // of a chunk stays stored: a group below may start from it.
+            const bool was = WaveChunk::has(wave.lazy_rows, task.half, ly);
+            const auto others = every & ~(live | solids[r]);
+            bool now = lazy_law && ly != size - 1 && (live & ~deep) == 0U && (others == 0U || (was && (others & ~skipped) == 0U)) &&
+                       (r < body_first || r >= body_last);
+            if (now) {
+                if (const auto fresh = live & ~claimed; fresh != 0U) {
+                    each(fresh, [&](std::int32_t k) { wave.deep_base[static_cast<std::size_t>(first_x + k)] = base[k] + maximum * (r - ly); });
+                    wave.deep_rise = maximum;
+                    claimed |= fresh;
+                    moved &= ~fresh;
+                }
+                now = (live & moved) == 0U;
+            }
+            if (now) {
+                // The marks are there already if the row was like this with the same solids.
+                auto& solid = wave.rest_solid[static_cast<std::size_t>((task.half == 0U ? 0 : size) + ly)];
+                if (!was || solid != solids[r]) state.kernels.pool_heads(wave.weight.data() + at, wave.meta.data() + at, base, maximum * r, P::kMaximumHead, marks, live, columns);
+                else for (const auto k : {0, columns - 1})
+                    if (((live >> k) & 1U) != 0U) wave.weight[at + static_cast<std::size_t>(k)] = base[k] + maximum * r;
+                lazy[r] = 1;
+                WaveChunk::put(wave.lazy_rows, task.half, ly, true);
+                WaveChunk::put(wave.calm_rows, task.half, ly, true);
+                solid = solids[r];
+                continue;
+            }
+            state.kernels.pool_heads(wave.weight.data() + at, wave.meta.data() + at, base, maximum * r, P::kMaximumHead, marks, live, columns);
         }
         fixed &= ~altered;
     }
@@ -1931,6 +2031,15 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             for (std::int32_t ly = wave.min_y; ly < wave.max_y && !proven; ++ly) {
                 const auto r = base + ly;
                 const auto row_bit = std::uint64_t{1} << (ly & 63);
+                if (size <= 128 && lazy[r] == 0U) {
+                    // No longer one deep row: this pass stored the heads of the columns it
+                    // visited, and the others still have theirs in deep_base.
+                    if (WaveChunk::has(wave.lazy_rows, task.half, ly)) {
+                        wave.store_heads(task.half, ly, ~visited);
+                        WaveChunk::put(wave.lazy_rows, task.half, ly, false);
+                    }
+                    WaveChunk::put(wave.calm_rows, task.half, ly, false);
+                }
                 const auto held = known[ly] & ~inside[r];
                 const auto outside = visited & ~inside[r];
                 // Every visited column scattered this row. Nothing outside
@@ -2042,6 +2151,15 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             auto& wave = *entries[c].chunk->wave;
             for (auto ly = wave.min_y; ly < wave.max_y; ++ly) {
                 const auto i = static_cast<std::size_t>(ly) * static_cast<std::size_t>(size) + static_cast<std::size_t>(first_x);
+                if (size <= 128) {
+                    const bool still = WaveChunk::has(wave.still_rows, task.half, ly);
+                    if (still && WaveChunk::has(wave.still_prior, task.half, ly)) { // zero then and now, but for the last face
+                        const auto last = i + static_cast<std::size_t>(columns - 1);
+                        wave.prior_flux[last] = wave.flux[last];
+                        continue;
+                    }
+                    WaveChunk::put(wave.still_prior, task.half, ly, still);
+                }
                 std::copy_n(wave.flux.data() + i, last_x - first_x, wave.prior_flux.data() + i);
             }
         }
@@ -2085,6 +2203,10 @@ void World::wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, s
     if (after == 0) {
         cell = Chunk::Cell::for_material(Material::Empty);
         cell.set_epoch(update_epoch_);
+        if (config_.chunk_size <= 128) {
+            const auto size = static_cast<std::size_t>(config_.chunk_size);
+            WaveChunk::put(chunk.wave->calm_rows, at % size < size / 2U ? 0U : 1U, static_cast<std::int32_t>(at / size), false);
+        }
         // Bulk pressure (B1): a cell Water left is vacuum, as in PressureFlow.
         if (config_.bulk_pressure_pockets && chunk.pressure != nullptr) {
             chunk.pressure->cells[at] = {};
@@ -2098,6 +2220,8 @@ void World::wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, s
     }
     const auto column = at % static_cast<std::size_t>(config_.chunk_size);
     const auto half_index = column < static_cast<std::size_t>(config_.chunk_size / 2) ? 0U : 1U;
+    if (config_.chunk_size <= 128)
+        WaveChunk::put(chunk.wave->calm_rows, half_index, static_cast<std::int32_t>(at / static_cast<std::size_t>(config_.chunk_size)), false);
     chunk.wave->clean[half_index] = false;
     // Wet halves normally already have no certificate. Avoid another shared
     // header store for every positive cell update, but invalidate a retained
@@ -2215,13 +2339,24 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
         law.drawing = spill.enabled;
         // Smoothing looks one face further on each side.
         const auto pool_from = first_x == 0 ? 1 : 0, pool_to = last_x == size ? last_x - first_x - 2 : last_x - first_x;
+        // Rows the column pass proved quiet, without liquid or inside a pool, carry no
+        // flux between their own cells. Only the face to the next half is live.
+        const bool rowwise = whole && size <= 128 && wave.min_y == 0 && wave.max_y == size && !state.full_solve;
+        if (!rowwise) wave.still_rows[task.half] = {};
 #endif
         for (std::int32_t ly = 0; ly < size; ++ly) {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
             std::uint64_t solved = 0;
-            if (pool_law && start_x == first_x) {
+            bool quiet = false;
+            if (rowwise) {
+                quiet = WaveChunk::has(wave.rest_rows, task.half, ly) || WaveChunk::has(wave.lazy_rows, task.half, ly);
+                if (quiet && !WaveChunk::has(wave.still_rows, task.half, ly))
+                    std::fill_n(wave.flux.data() + row + static_cast<std::size_t>(first_x), last_x - first_x - 1, 0);
+                WaveChunk::put(wave.still_rows, task.half, ly, quiet);
+            }
+            if (!quiet && pool_law && start_x == first_x) {
                 const auto at = row + static_cast<std::size_t>(first_x);
                 const auto faces = state.kernels.pool_faces(wave.flux.data() + at, tune.flux_smoothing != 0 ? wave.prior_flux.data() + at : nullptr,
                     wave.weight.data() + at, wave.meta.data() + at, chunk.cells.data() + at, pool_from, pool_to, law);
@@ -2229,7 +2364,11 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 wave.half[task.half].pending_flux = wave.half[task.half].pending_flux || faces.moving;
             }
 #endif
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+            const auto row_begin = quiet ? last_x - 1 : std::max(start_x, wave.left_x(ly));
+#else
             const auto row_begin = std::max(start_x, wave.left_x(ly));
+#endif
             const auto row_end = std::min(last_x, wave.right_x(ly));
             if (state.time_tasks && row_begin < row_end) {
                 auto& work = wave.half[task.half].work;
@@ -2743,6 +2882,12 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             const auto begin_x = std::max(first_x, wave.left_x(ly));
             const auto end_x = std::min(last_x, wave.right_x(ly));
             if (begin_x >= end_x) continue;
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+            // Nothing crosses a quiet row whose two outer faces are zero as well.
+            if (WaveChunk::has(wave.still_rows, task.half, ly) && wave.flux[row + static_cast<std::size_t>(last_x) - 1U] == 0 &&
+                (first_x != 0 ? wave.flux[row + static_cast<std::size_t>(first_x) - 1U]
+                              : left != nullptr ? left->wave->flux[row + stride - 1U] : 0) == 0) continue;
+#endif
             auto incoming = begin_x > wave.left_x(ly)
                 ? wave_transfer(wave.flux[row + static_cast<std::size_t>(begin_x) - 1U], origin_x + begin_x - 1, y, round)
                 : begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)
@@ -2763,6 +2908,7 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
                     static_cast<std::uint32_t>(y) * 3093U + round * 2333U, WaveFlowParameters::kFluxShift, incoming, out, delta, columns);
                 if (state.time_tasks && end_x == size) half.work.boundary_transfers += static_cast<std::uint64_t>(std::abs(out[columns - 1]));
                 if (changed == 0U) continue;
+                if (size <= 128) WaveChunk::put(wave.calm_rows, task.half, ly, false);
                 wave.settled[task.half].fixed &= ~changed;
                 half.touch(first_x + std::countr_zero(changed), ly);
                 half.touch(first_x + 63 - std::countl_zero(changed), ly);
@@ -2868,6 +3014,9 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
             if (begin_x > wave.left_x(ly)) boundary = wave.flux[row + static_cast<std::size_t>(begin_x) - 1U];
             else if (begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)) boundary = left->wave->flux[row + stride - 1U];
             if (wave.zero_flux[task.half] && boundary == 0) continue;
+#if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
+            if (WaveChunk::has(wave.still_rows, task.half, ly) && boundary == 0 && wave.flux[row + static_cast<std::size_t>(last_x) - 1U] == 0) continue;
+#endif
             for (auto lx = begin_x; lx < end_x; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
                 std::int32_t left_flux = 0;
@@ -3362,6 +3511,7 @@ void World::advance_wave_flow(TickStats& stats) {
             scratch.events.resize(rows + 1U);
             scratch.uneven.resize(rows);
             scratch.solids.resize(rows);
+            scratch.lazy.resize(rows);
             scratch.clusters.resize(WaveState::kSweepColumns * WaveState::kClusters);
             scratch.segments.resize(WaveState::kSweepColumns * WaveState::kSegments);
             if (config_.wave_flow.hybrid.enabled != 0) {

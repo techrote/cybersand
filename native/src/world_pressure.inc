@@ -2443,13 +2443,13 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
             for (std::size_t i = 0; i < wave.flux.size(); ++i) {
                 if constexpr (kZeroRuns) {
                     // Exact: an all-zero Wave cell writes 4 + 4 + 1 zero bytes.
-                    if (!bind_slot && wave.flux[i] == 0 && wave.weight[i] == 0 && wave.meta[i] == 0U) {
+                    if (!bind_slot && wave.flux[i] == 0 && wave.meta[i] == 0U && wave.weight[i] == 0) {
                         hash.zeros(sizeof(wave.flux[i]) + sizeof(wave.weight[i]) + sizeof(wave.meta[i]));
                         continue;
                     }
                 }
                 hash_integer(hash, wave.flux[i]);
-                hash_integer(hash, wave.weight[i]);
+                hash_integer(hash, wave.head_at(i));
                 hash_integer(hash, wave.meta[i]);
                 if (bind_slot) {
                     hash_integer(hash, wave.vx[i]);
@@ -2847,7 +2847,7 @@ std::vector<std::uint8_t> World::save_physical_state() const {
             for (const auto v : wave.dry_reset) out.put(static_cast<std::uint8_t>(v));
             for (const auto v : wave.dry) out.put(v);
             for (const auto v : wave.flux) out.put(v);
-            for (const auto v : wave.weight) out.put(v);
+            for (std::size_t i = 0; i < wave.weight.size(); ++i) out.put(wave.head_at(i));
             for (const auto v : wave.meta) out.put(v);
         }
         if (wave_ != nullptr && chunk.granular_arrivals != nullptr) {
