@@ -67,7 +67,23 @@ func _arm(flying: bool) -> bool:
 	if flying and not check(_fleet.command(3,"hold") and _fleet.command(4,"hold"),"two autos"): return false
 	tap(KEY_I)
 	if not await turns(8): return false
-	if not check(bench.deckwalker.pressure.jobs[1]=="line running","interaction started mill"): return false
+	# Check switch admission at the original boundary. The reclaimer and
+	# finisher run every 11 and 6 turns, independently of that input edge.
+	var gear: Dictionary = bench.actor_observation(1).equipment
+	var request: Dictionary = gear.last_receipt
+	print("MILL INPUT ",request," batches ",gear.machines.units[4].cycles)
+	if not check(request.get("accepted",false) and request.get("consumed",false)
+			and request.operation=="interact" and request.target.id==2 and gear.machines.units[1].enabled,
+			"switch #2 accepted and enabled"): return false
+	if gear.machines.units[4].cycles==0 and not check(bench.deckwalker.pressure.jobs[1]=="",
+			"switch alone cannot earn production"): return false
+	for i: int in 6:
+		if bench.deckwalker.pressure.jobs[1]!="": break
+		if not await turns(3): return false
+	var line: Array = bench.actor_observation(1).equipment.machines.units
+	print("MILL RECEIPT ",line[3].cycles," into ",line[4].cycles," at ",host.physical_actor_session.tick)
+	if not check(bench.deckwalker.pressure.jobs[1]=="line running" and line[3].cycles>0 and line[4].cycles>0,
+			"interaction started mill and both processors produced"): return false
 	if flying and not check(_fleet.command(5,"pilot"),"direct Kestrel"): return false
 	if not await turns(4): return false
 	bench.set_camera(0)

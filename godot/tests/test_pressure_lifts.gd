@@ -26,6 +26,7 @@ func exercise() -> void:
 	key(KEY_D,false)
 	if not check(traversal().climbing and traversal().ladder=="lift-1107-442","walk to lift"): return
 	var grip := point()
+	print("PRESSURE GRIP ",grip," ",traversal().relative_velocity)
 	for i: int in 22:
 		if not await turns(10): return
 		if point().y<428.0: break

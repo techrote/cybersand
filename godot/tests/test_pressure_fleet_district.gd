@@ -103,6 +103,20 @@ func exercise() -> void:
 	print("CARGO ",before," ",after," ",roster.hint(10)," ",bench.actor_observation(10).position)
 	check(before==96 and after<before and roster.hint(10).contains("Cargo "+str(after)),"visible Sand transfer")
 	check(roster.snapshot().units[10].stock==2,"cargo expenditure leaves hulls intact")
+	# Once the runner is back, wait for an ordinary landing, then order a
+	# loaded PixelFlyer to lift with a free controller on this same map.
+	if not check(roster.command(10,"runner"),"hand back loaded Helix"): return
+	if not check(roster.command(4,"park"),"land Needle"): return
+	for i: int in 28:
+		if roster.snapshot().auto<2 and roster.snapshot().units[10].mode=="parked": break
+		if not await turns(15): return
+	if not check(roster.snapshot().auto<2 and roster.snapshot().units[10].mode=="parked","free slot and grounded hauler"): return
+	var pad: Vector2 = bench.actor_observation(10).position
+	if not check(roster.command(10,"hold"),"lift hauler · "+bench.message): return
+	if not await turns(135): return
+	var raised: Vector2 = bench.actor_observation(10).position
+	print("HAULER ",pad," ",raised," ",roster.snapshot().units[10])
+	check(raised.y<pad.y-12 and bench.actor_observation(10).pixelflyers.payload.stock==after,"Helix rises off camera with remaining cargo")
 	times.sort()
 	if not times.is_empty():
 		records.append({"samples":times.size(),"median_us":times[times.size()/2],"p95_us":times[int(times.size()*0.95)]})

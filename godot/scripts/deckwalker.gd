@@ -99,7 +99,10 @@ func installed() -> void:
 		wb.refuse("Deckwalker loadout rejected by the physical mount.")
 		return
 	Handling.apply(session,_config.handling,_config.actor)
-	session._rigs[slot].enable_traversal(wb.foreground.traversal)
+	var runner = session._rigs[slot]
+	runner.enable_traversal(wb.foreground.traversal)
+	if runner._traversal!=null:
+		runner._traversal.assisted_catch = session.pressure_active and industry.get("grip",{}).get("assist",false)
 	health = _config.health
 	refresh()
 
