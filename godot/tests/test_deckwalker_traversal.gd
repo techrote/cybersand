@@ -44,6 +44,7 @@ func test_stack(profile: String) -> void:
 	var result := step({"primary":true,"move":Vector2.DOWN})
 	expect(result.velocity.y > 0.0 and result.traversal.dropping == "upper",profile+" · drop preempts burst")
 	for i: int in 72: step({"primary":true,"move":Vector2.DOWN})
+	expect(rig.observation().player_movement.stance == "standing",profile+" · drop chord stays consumed through landing")
 	view = step()
 	expect(view.traversal.surface == "lower" and not view.traversal.drop and view.position.y < 215,profile+" · lower lip still collides under held drop")
 	var stable: int = field.surfaces.upper.body.get_instance_id()
