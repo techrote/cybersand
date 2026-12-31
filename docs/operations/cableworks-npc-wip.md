@@ -953,3 +953,68 @@ GUI reproduction of the exact 174-cell native positive, and not a
 universal obstacle recovery claim. Isolated app closed normally exit0;
 no successful live goal receipt claimed for that harsher case.
 
+
+### 2026-12-31 01:42 UTC — falling-debris anchor escape (Winchbug)
+
+Exact starting source fa92d46104ffb8f9940f254e1fde4e4bb523dbfe;
+all three changed policy/rig/session base blobs checked against that commit.
+DevRig Godot 4.7 official, Rapier2D 0.35.2, retained Windows native SHA-256
+4986bf6b1e39ce3829abd5a332409b93e9ead01b908b827555cda9bce8dc6496.
+This is distinct from the previous short-line stationary floor escape: a
+detached live material body can be a legitimate hook, then fall to hull
+height, become the route obstruction, and keep the machine winching
+against the same body. The motor and ordinary manual use of dynamic anchors
+remain unchanged. The Winchbug external policy only authorizes the new
+recovery after the held CoherentMaterial body is a first-hit forward
+obstacle, its hook is within 6 cells above the hull or lower, velocity is
+under 5, the condition has persisted at sampled decisions for at least
+12 turns, a real nonalternate goal floor is within the bounded height
+band, the goal is still more than 24 horizontally distant, and a static
+overhead catch is visible. The usual probe remains occlusion-aware.
+Release via primary edge, cast normally at live static support, reel and
+drive through ordinary commands. The one-shot stage is bounded by 180
+ticks, local forward progress, invalidated landing or goal proximity;
+later dynamic anchor selection is ordinary again. Any actual dynamic
+recatch during the stage is released; peer release continues to take
+precedence. No forces or waypoint scripts, authored map or native changes.
+
+Matched native physical fixture with original (48,219), start
+(150,215.9472), three-tick policy, actual radius12 blast at (108,200) t204:
+302 cells removed in both. The stock hook latched CoherentMaterial_1,
+fell below the hull and stayed on the obstacle to t1100. Stock 12/14:
+expected release/recast and settled-goal checks fail, final
+(105.433,219.6116), closest 55.14632, zero stable ticks. The candidate
+passes 14/14 on the final exact source: releases at t310, stale body
+anchor (97.35012,224.3956), actual static recast (18,168.0363);
+final (46.26103,220.3405), closest 2.195666, 648 consecutive physically
+grounded, detached, slow goal ticks. Same body RID, original goal, no
+unsupported brace, and manual retake clears receipt. The unchanged
+prior stationary catch 13/13 and active mixed-peer 15/15 pass on the
+intermediate candidate (same 314 stable stationary ticks; zero peer
+holds, both independent endpoints). A later cut t330 (109,200) removed
+310 cells but did not produce a held material obstacle; this is a
+registered non-trigger control, not a second debris escape. Both stock
+and candidate 13/13, identical final (54.18014,223.4049), 77 stable
+ticks and zero recovery.
+
+Actual Vulkan Forward+ / GTX1650 SUPER computer-use trials via ordinary
+Workbench Controllers and click-blast, three-tick external policy:
+with initial 3-cell near-horizontal margin, a 289-cell cut at t330
+released a shelf, but at t1135 the actor still held the obstructing body
+at (106.7,221.5), anchor (101.0624,218.446), with 379 accepted / 0 refused.
+With the wider 6-cell margin, independent 289-cell cut at t191 (same
+goal, not identical manual timing), visible fallen slab and static
+recatch by t252, visible swing across it at t452, opposite side by t822,
+and t1044 (52.7,224.3), 0.9 cell/s, receipt "settled on goal support",
+original (48,219), anchor none, 349 accepted / 0 refused. Actor remained
+rotated on its side, so goal settlement is not a guarantee of auto-upright
+recovery. Manual Pilot inspected returned Human/Pilot and cleared the
+receipt. Both isolated windows closed. These play trials do not establish
+every dynamic debris shape or that the final branch transition itself
+was observed in UI; native matched proof establishes that transition.
+The last safety tightening prevents speculative static-only filtering
+outside the one-shot valid recovery envelope; final exact early native
+trajectory remains identical. No Main use, release, merge or broad
+navigation claim.
+Manual native Winchbug haul 17/17 also passed: actual 303-mass billet,
+ordinary cast/blast/break t28/44/45; no changed human motor.

@@ -312,6 +312,8 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_peer": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-peer"),
     "test_cableworks_npc_mixed_peer": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer"),
     "test_cableworks_npc_winchbug_stall": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug"),
+    "test_cableworks_npc_winchbug_debris": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug"),
+    "test_cableworks_npc_winchbug_debris_normal": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--late-cut"),
     "test_cableworks_npc_mixed_peer_active": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_winchbug", "--cable-npc-mixed-peer", "--mixed-active"),
     "test_cableworks_npc_trihex_original_stage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage"),
     "test_cableworks_npc_trihex_original_default": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--six-ticks"),

@@ -62,6 +62,33 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		var staged:=_hauler_side_drop(view,goal)
 		if not staged.is_empty(): return staged
 	var winchbug := profile == "cw_winchbug"
+	if winchbug:
+		var debris_stage: Dictionary = view.get("air_stage",{}).duplicate()
+		var active_debris: bool = debris_stage.get("kind","")=="winchbug_debris" and debris_stage.get("phase","")!="spent"
+		var stall_debris: bool = bool(view.get("debris_stall",false)) and not landing.is_empty() and not landing.has("alternate") and float(landing.floor_y)-position.y>=3.0 and float(landing.floor_y)-position.y<=30.0
+		var overhead := false
+		for a: Vector2 in anchors:
+			if a.y<position.y-12.0: overhead=true; break
+		if stall_debris and debris_stage.is_empty() and overhead and absf(delta.x)>24.0:
+			debris_stage={"kind":"winchbug_debris","phase":"recast","origin":position,"side":side,"started":int(view.get("cable_policy_tick",0))}
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"winchbug releases fallen debris","target":goal,"air_stage":debris_stage}
+		if active_debris:
+			if landing.is_empty() or landing.has("alternate") or absf(delta.x)<12.0 or (position.x-Vector2(debris_stage.origin).x)*float(debris_stage.side)>26.0 or int(view.get("cable_policy_tick",0))-int(debris_stage.started)>=180:
+				debris_stage.phase="spent"
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"winchbug exits debris recovery","target":goal,"air_stage":debris_stage}
+			if attached and bool(view.get("moving_hook",false)):
+				return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"winchbug rejects debris recatch","target":goal,"air_stage":debris_stage}
+			var catch_point := Vector2.INF
+			var catch_score := -INF
+			for point: Vector2 in anchors:
+				var off := point-position
+				if off.y>-12.0: continue
+				var weight:=off.x*side*1.3-off.length()*0.18
+				if weight>catch_score: catch_score=weight; catch_point=point
+			if attached: catch_point=view.get("anchor",Vector2.INF)
+			if catch_point.is_finite():
+				return {"action":{"move":Vector2(side,0),"primary":true,"aim":position.direction_to(catch_point),"reel":0.9},"reason":"winchbug climbs on static catch over debris","target":goal,"anchor":catch_point,"air_stage":debris_stage}
+			return {"action":{"move":Vector2.ZERO,"primary":false},"reason":"winchbug observes static clearance","target":goal,"air_stage":debris_stage}
 	var movement := clampf((delta.x - 0.20 * velocity.x) / 18.0, -1.0, 1.0)
 	var action := {"move":Vector2(movement,0.0), "primary":false}
 	if not landing.is_empty():

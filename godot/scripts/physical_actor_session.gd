@@ -1803,8 +1803,25 @@ func advance(delta: float) -> void:
 					if is_instance_valid(body): peer_bodies.append(body.get_rid())
 			var held: RigidBody2D = _rigs[index].held_body()
 			view["peer_hook"] = bool(view.get("rope_attached",false)) and is_instance_valid(held) and held.get_rid() in peer_bodies
-			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors(peer_bodies))
+			var debris: bool = str(_definitions[index].model)=="cw_winchbug" and is_instance_valid(held) and str(held.name).begins_with("CoherentMaterial_") and not view.peer_hook
+			view["debris_hook"]=debris
+			view["moving_hook"]=bool(view.get("rope_attached",false)) and is_instance_valid(held)
+			view["cable_policy_tick"]=tick
+			var recovering: bool = view.air_stage.get("kind","")=="winchbug_debris" and view.air_stage.get("phase","")!="spent"
+			var dynamic_stall: bool = debris and Vector2(view.get("anchor",Vector2.INF)).y>Vector2(view.position).y-6.0 and Vector2(view.velocity).length()<5.0 and view.reason_age>=36 and not view.landing.is_empty() and not view.landing.has("alternate")
+			if dynamic_stall:
+				var p: Vector2=view.position
+				var floor_gap: float=float(view.landing.floor_y)-p.y
+				dynamic_stall=view.air_stage.is_empty() and absf(cable_goal.goal.x-p.x)>24.0 and floor_gap>=3.0 and floor_gap<=30.0
+			var blocked_stall: bool = dynamic_stall and _rigs[index].cable_npc_debris_blocks(cable_goal.goal,held)
+			dynamic_stall = blocked_stall
+			var debris_since: int = int(prior.get("debris_stall_since",tick)) if dynamic_stall else tick
+			dynamic_stall = dynamic_stall and tick-debris_since>=12
+			view["debris_stall"]=dynamic_stall
+			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors(peer_bodies,recovering or dynamic_stall))
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
+			if blocked_stall:
+				_cable_npc_debug[index]["debris_stall_since"]=debris_since
 			if wait.has("peer_wait_instance"):_cable_npc_debug[index]["peer_wait_instance"]=wait.peer_wait_instance
 			var air_stage: Dictionary = result.get("air_stage",view.air_stage)
 			if not air_stage.is_empty(): _cable_npc_debug[index]["air_stage"] = air_stage

@@ -1778,7 +1778,7 @@ func _ray(from: Vector2, to: Vector2) -> Dictionary:
 
 
 # Read-only, complete before command processing; separate from motor budget.
-func cable_npc_anchors(peer_bodies: Array[RID] = []) -> PackedVector2Array:
+func cable_npc_anchors(peer_bodies: Array[RID] = [], static_only: bool = false) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	if not configured or not fault.is_empty() or _parts.is_empty(): return points
 	var origin := centre()
@@ -1790,9 +1790,23 @@ func cable_npc_anchors(peer_bodies: Array[RID] = []) -> PackedVector2Array:
 		var query := PhysicsRayQueryParameters2D.create(origin, origin + direction * (reach - 1.0), TERRAIN_MASK, _exclusions)
 		var hit := state.intersect_ray(query)
 		# A peer remains a real occluder; never raycast through it to a remote catch.
-		if _holds(hit) and not hit.rid in peer_bodies: points.append(hit.position)
+		if _holds(hit) and not hit.rid in peer_bodies and (not static_only or _static_hit(hit)): points.append(hit.position)
 	return points
 
+
+# Read-only local forward obstruction. The held detached body must be
+# the actual first obstacle, not an arbitrary moving anchor elsewhere.
+func cable_npc_debris_blocks(goal: Vector2, body: RigidBody2D) -> bool:
+	if not is_instance_valid(body) or rig_id != &"cw_winchbug": return false
+	var from := centre()
+	var side := signf(goal.x-from.x)
+	if side == 0.0: return false
+	var state := get_world_2d().direct_space_state
+	for y: float in [0.0,-4.0,4.0]:
+		var origin := from + Vector2(0,y)
+		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin,origin + Vector2(22.0*side,0),TERRAIN_MASK,_exclusions))
+		if hit.get("collider") == body: return true
+	return false
 
 # Only copied live terrain facts, not a route. Sample the requested landing
 # pocket and a short adjacent floor corridor. Never spend motor cast rays.
