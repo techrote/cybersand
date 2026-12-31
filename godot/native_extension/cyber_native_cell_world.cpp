@@ -1,5 +1,6 @@
 #include "cyber_native_cell_world.hpp"
 #include "../../native/experiments/terramechanics/fleet.hpp"
+#include "worker_policy.hpp"
 #include "worker_poll_wait.hpp"
 #include "presentation_particle_bounds.hpp"
 #include "presentation_material_domain.hpp"
@@ -285,8 +286,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_liquid_run_receipt", "setup"), &CyberNativeCellWorld::get_liquid_run_receipt);
     ClassDB::bind_method(D_METHOD("get_applied_liquid_construction_receipt"), &CyberNativeCellWorld::get_applied_liquid_construction_receipt);
     ClassDB::bind_method(D_METHOD("get_liquid_construction_attempt"), &CyberNativeCellWorld::get_liquid_construction_attempt);
-    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads"), &CyberNativeCellWorld::auto_worker_threads);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads", "physical_cores"), &CyberNativeCellWorld::auto_worker_threads, DEFVAL(0));
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("logical_processor_count"), &CyberNativeCellWorld::logical_processor_count);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("physical_core_count"), &CyberNativeCellWorld::physical_core_count);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("precise_delay_usec", "usec"),
                                 &CyberNativeCellWorld::precise_delay_usec);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("create_gameplay_world"),
@@ -576,9 +578,18 @@ void CyberNativeCellWorld::_bind_methods() {
                  "get_simulation_time_ms");
 }
 
-std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_threads) {
-    return logical_threads < 4 ? 2 : logical_threads < 12 ? 4 : 6;
+std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_threads, std::int64_t physical_cores) {
+    const auto count = [](std::int64_t value) { return static_cast<std::uint32_t>(std::clamp<std::int64_t>(value, 0, 4096)); };
+    const auto workers = cybersand::host::auto_worker_threads(count(logical_threads), count(physical_cores));
+#if defined(__EMSCRIPTEN__)
+    // The threaded Web export prewarms 32 threads for every World alive at once.
+    return std::min<std::int64_t>(workers, 6);
+#else
+    return workers;
+#endif
 }
+
+std::int64_t CyberNativeCellWorld::physical_core_count() { return cybersand::host::physical_core_count(); }
 
 std::int64_t CyberNativeCellWorld::logical_processor_count() {
     return std::max(1U, std::thread::hardware_concurrency());
@@ -610,7 +621,8 @@ void CyberNativeCellWorld::create_world() {
             throw std::invalid_argument("PUBPRES task completion barrier setting must be boolean");
         pubpres_task_completion_barrier_ = static_cast<bool>(task_completion);
         const auto processors = std::max(1U, std::thread::hardware_concurrency());
-        const auto automatic_threads = static_cast<std::uint32_t>(auto_worker_threads(processors));
+        const auto automatic_threads = static_cast<std::uint32_t>(
+            auto_worker_threads(processors, physical_core_count()));
         const auto requested_threads = static_cast<std::int64_t>(
             ProjectSettings::get_singleton()->get_setting(
                 "cybersand/native_worker_threads", 0));
@@ -5220,6 +5232,9 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     Dictionary completion;
     completion["schema"] = "PUBPRES-TASK-COMPLETION-V1";
     completion["mode"] = pool.task_completion_barrier ? "actual_tasks" : "all_workers";
+    // "all_workers" is the setting's old name. Since 31 December 2026 the
+    // default calls only the workers a dispatch is worth; this names what runs.
+    completion["dispatch"] = pool.task_completion_barrier ? "claimed_tasks" : "called_workers";
     completion["completed_dispatches"] = static_cast<std::int64_t>(pool.completed_dispatches);
     completion["completed_tasks"] = static_cast<std::int64_t>(pool.completed_tasks);
     out["task_completion"] = completion;

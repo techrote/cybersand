@@ -94,10 +94,14 @@ def stats(values: list[float]) -> dict:
             "p99": ordered[math.ceil(len(values) * .99) - 1], "max": ordered[-1]}
 
 
-def native_auto_workers(logical_processors: int) -> int:
-    # CyberNativeCellWorld::auto_worker_threads, cyber_native_cell_world.cpp.
-    # Auto deliberately has no logical-count clamp; explicit requests do.
-    return 2 if logical_processors < 4 else 4 if logical_processors < 12 else 6
+def native_auto_workers(logical_processors: int, physical_cores: int = 0) -> int:
+    # cybersand::host::auto_worker_threads, godot/native_extension/worker_policy.hpp.
+    # Small hosts have no logical-count clamp in Auto; explicit requests do.
+    if logical_processors < 12:
+        return 2 if logical_processors < 4 else 4
+    half = logical_processors // 2
+    cores = min(max(physical_cores, half), logical_processors) if physical_cores else half
+    return min(cores + cores // 3, logical_processors - 2, 24)
 
 
 def plan(config: dict) -> list[dict]:
@@ -172,6 +176,7 @@ def verify_row(row: dict, expected: dict, config: dict) -> None:
                     for k in ("actual_workers", "resolved_workers", "workers"))
             and value.get("readback_consistent") is True
             and value.get("logical_threads") == row["logical_processors"]
+            and integer(value.get("physical_cores"), 0)
             and integer(value.get("auto_workers"), 1)
             and value.get("threaded_runtime") is True
             and value.get("worker_capacity_readback_kind") == "adapter-configured-count"
@@ -179,7 +184,8 @@ def verify_row(row: dict, expected: dict, config: dict) -> None:
             and value.get("concurrent_execution_measured") is False,
             "Invalid configured worker-capacity readback")
     requested = expected["requested_workers"]
-    require(value["auto_workers"] == native_auto_workers(row["logical_processors"]),
+    require(value["auto_workers"] == native_auto_workers(
+                row["logical_processors"], value["physical_cores"]),
             "Auto readback disagrees with production native policy")
     require(capacity == (value["auto_workers"] if requested == 0
                          else min(requested, row["logical_processors"], 32)),
