@@ -50,4 +50,53 @@ func exercise() -> bool:
 				"target":{"reason":"blocked" if i==5 else pair[2],"cell":Vector2i(8,6) if i==6 else Vector2i(72,6)}}
 			item["last_receipt"] = receipt
 			check(orders.device(pair[0],item,i,area).accepted==(i==7),"%s fresh regional receipt %d" % [pair[1],i])
-	return true
+	return await _retained_world()
+
+
+func _retained_world() -> bool:
+	var config := _fixture()
+	config.deckwalker.industry = Start.Industry.fresh()
+	config.deckwalker.kit.items = ["sand_scatter"]
+	config.actors[0].control.usable_index = 0
+	var profile: Dictionary = config.deckwalker.industry.tools
+	profile.mode = "finite"
+	profile.stock.start = {"2":12}
+	var job := {"label":"Install","actor":1,"target":0,"region":[200,220,8,8],"action":"service"}
+	config[Setup.ROUTE_EVENTS] = [job]
+	for op: String in ["produce","supply","service"]:
+		job.action = op
+		job.actor = 1
+		check(Setup.validate(config).is_empty(),op+" accepts runner")
+		job.actor = 2
+		check("Industry runner" in Setup.validate(config),op+" rejects a different driver")
+		job.actor = 0
+		check(Setup.validate(config).is_empty(),op+" accepts current pilot")
+		var disabled := config.duplicate(true)
+		disabled.deckwalker.erase("industry")
+		check("Enable Industry" in Setup.validate(disabled),op+" protects a required start")
+	config.erase(Setup.ROUTE_EVENTS)
+	if not check(ui.apply(config),"ordinary Industry start"): return false
+	if not await until(paused_publication,"enrolled"): return false
+	if not check(ui.toggle_pause(),"play"): return false
+	ui._set_view(Vector2(120,180),Vector2i(320,180))
+	ui.set_camera(1)
+	if not await advance("settled wrist",58): return false
+	_press(KEY_Y,true)
+	if not await advance("spend",9): return false
+	_press(KEY_Y,false)
+	if not await advance("release",4): return false
+	print("SPENT ",_item().last_receipt)
+	if not check(ui.toggle_pause(),"pause after spending"): return false
+	if not await until(paused_publication,"settled on pause"): return false
+	var remaining: int = _item().stock.amounts[2]
+	var before := identity()
+	check(remaining<12,"stock spent")
+	check(not ui.apply(config,true) and "Use Again" in ui.message,"live stock blocks retained owner change")
+	check(before==identity() and _item().stock.amounts[2]==remaining,"no new owner or refill")
+	if not check(ui.restore_start(),"restore both cells and stock"): return false
+	if not await until(paused_publication,"fresh"): return false
+	config.actors.append(Setup.instance("acrobat",3,Vector2(710,266)))
+	config.next_id = 4
+	if not check(ui.apply(config,true),"cast edits before play / "+ui.message): return false
+	if not await until(paused_publication,"new cast"): return false
+	return check(ui.applied.actors.size()==3,"ordinary editing still available")

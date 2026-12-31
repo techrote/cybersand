@@ -265,6 +265,89 @@ func living_materials() -> void:
 		and world.inspect_pressure_cell(Vector2i(96,120)).state_a==1,"grown Trellis segment cannot be repacked as a fresh root")
 
 
+func terminal_signal() -> void:
+	if not reset([row(1,"stone_grinder",100,{"period":1}),
+		row(2,"hopper",106,{"flow":"in","links":[1],"period":1})]): return
+	# Leave exactly one operation. The idle turn between deliveries means
+	# the last receiver cannot rely on a still-high earlier signal.
+	for i: int in 15:
+		world.emit_disc(97,121,0,13)
+		step(2)
+	check(view(2).stored==15 and view(1).stock==1,"fifteen isolated deliveries")
+	world.emit_disc(97,121,0,13)
+	step()
+	check(view(1).stock==0 and view(1).signal and view(2).stored==15
+		and world.stored_material_at(103,121)==2,"final batch awaits next sample")
+	world.emit_disc(97,121,0,13)
+	step()
+	check(view(1).state=="exhausted" and not view(1).active and view(2).stored==16
+		and world.stored_material_at(103,121)==0,"last accepted operation reaches its receiver")
+	world.emit_disc(103,121,0,2)
+	step(2)
+	check(view(1).cycles==16 and view(2).stored==16 and view(2).state=="disconnected"
+		and world.stored_material_at(97,121)==13 and world.stored_material_at(103,121)==2,
+		"no replay or extra spend after final delivery")
+	# The timer can expire on the same boundary as the signal. A physical
+	# cut still wins over an otherwise valid pending delivery.
+	if not reset([row(1,"stone_grinder",100,{"period":1}),
+		row(2,"hopper",106,{"flow":"in","links":[1],"period":1}),
+		row(3,"stone_grinder",130,{"period":1}),
+		row(4,"hopper",136,{"flow":"in","links":[3],"period":1})]): return
+	step(2698)
+	world.emit_disc(97,121,0,13)
+	world.emit_disc(127,121,0,13)
+	step()
+	world.emit_disc(130,120,0,0)
+	step()
+	check(view(1).state=="expired" and view(2).stored==1,"last installation turn publishes its result")
+	check(view(3).state=="damaged" and view(4).state=="disconnected" and view(4).stored==0
+		and world.stored_material_at(133,121)==2,"fresh damage overrides the pending signal")
+
+
+func protect_frames() -> void:
+	if not reset([row(1,"hopper",100,{"flow":"in","material":28,"inlet":[4,0],"period":1}),
+		row(2,"switch",106),
+		row(3,"hopper",112,{"flow":"out","material":3,"stored":1,"links":[2],"period":1}),
+		row(4,"transfer",130,{"material":28,"inlet":[6,2],"period":1}),
+		row(5,"switch",136),
+		row(6,"metal_reclaimer",155,{"inputs":[28,28],"outputs":[13],"inlet":[5,0],"period":1}),
+		row(7,"switch",162)]): return
+	world.emit_disc(136,122,0,28)
+	step()
+	check(view(1).state=="protected_frame" and view(1).stored==0 and world.stored_material_at(104,120)==28
+		and view(3).cycles==1,"hopper cannot eat a live switch during its signal")
+	check(view(4).state=="protected_support" and view(4).cycles==0 and world.stored_material_at(136,122)==28
+		and world.stored_material_at(133,121)==0,"transfer leaves another unit's footing in Play")
+	check(view(6).state=="protected_frame" and view(6).stock==16 and world.stored_material_at(160,120)==28
+		and world.stored_material_at(158,121)==0,"processor cannot reclaim a frame")
+	check(act("recover",103).accepted and view(2).packed_by==0,"operator can still pack a protected frame")
+	world.emit_disc(104,120,0,28)
+	step()
+	check(view(1).stored==1 and world.stored_material_at(104,120)==0 and view(3).state=="disconnected",
+		"packing releases old addresses for ordinary material")
+	check(act("place",95,"switch").accepted and view(2).cell==[106,120],"put the original switch back")
+	step()
+	check(view(1).stored==1 and view(1).state=="protected_frame" and view(2).damage==0,
+		"reinstalled frame immediately protected")
+	world.emit_disc(104,120,0,0)
+	step()
+	check(view(2).state=="damaged" and view(3).state=="disconnected" and act("repair",103).accepted,
+		"external cutting and paid repair still act on real Metal")
+
+
+func protect_belt_footing() -> void:
+	if not reset([row(1,"conveyor",120,{"period":1,"material":28}),
+		Machines.unit(2,"switch",Vector2i(122,116))]): return
+	# The first Metal cell doubles as the footing of an overhead switch.
+	for x: int in range(122,125): world.emit_disc(x,118,0,28)
+	step()
+	check(view(2).active and world.stored_material_at(122,118)==28 and world.stored_material_at(123,118)==0
+		and world.stored_material_at(125,118)==28,"belt packet ends before a protected support")
+	step()
+	check(view(1).cycles==1 and view(1).state=="protected_support" and view(2).active,
+		"belt cannot take the support as the leading cargo cell")
+
+
 func bounded() -> void:
 	var units := []
 	for i: int in Machines.MAX_UNITS: units.append(row(i+1,"hopper",100+i*7,{"flow":"out","stored":2,"period":1}))
@@ -324,6 +407,9 @@ func run() -> void:
 	modes_and_masks()
 	safeguards()
 	living_materials()
+	terminal_signal()
+	protect_frames()
+	protect_belt_footing()
 	bounded()
 	await authoring()
 	print("INDUSTRY_MACHINES checks=%d failures=%d" % [checks,failures])

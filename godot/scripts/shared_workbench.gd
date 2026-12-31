@@ -1712,6 +1712,13 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water,"",_carried() if retain_layers else {})
 	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
 		return refuse("Wait for the current aircraft transaction.")
+	# Retaining live cells while rebuilding actor ownership would orphan
+	# placed frames and mint a second copy of spent starting stock. Cast edits
+	# remain available on a freshly restored, unplayed ordinary start.
+	if preserve and applied.get("deckwalker",{}).has("industry"):
+		var session: Node = host.physical_actor_session
+		if not host.paused or session==null or session.tick>0 or session.industry_tick>0:
+			return refuse("Use Again before changing the cast or settings. Live Industry stock and machines share the current World.")
 	if preserve and not pixel_flight.applying and pixel_flight.has_aircraft(applied):
 		return pixel_flight.queue_apply([candidate,preserve,reset_id,convert_liquid_inventory,resume_play,
 			generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers,

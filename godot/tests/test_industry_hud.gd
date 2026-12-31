@@ -10,6 +10,18 @@ func release_keys() -> void:
 	for code: Key in [KEY_I,KEY_KP_4,KEY_QUOTELEFT,KEY_J,KEY_K,KEY_G,KEY_D]: _press(code,false)
 
 
+func _lab_shortcut() -> void:
+	for pressed: bool in [true,false]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_E
+		event.physical_keycode = KEY_E
+		event.ctrl_pressed = true
+		event.shift_pressed = true
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+
+
 func _row() -> Dictionary:
 	var units: Array = _item().get("machines",{}).get("units",[])
 	return units.front() if not units.is_empty() else {}
@@ -137,13 +149,27 @@ func exercise() -> bool:
 	_tap(KEY_KP_4)
 	if not await _turns(4): return false
 	check(ui.cableworks.tool!=tool,"fresh alias reaches Cableworks only")
+	_lab_shortcut()
+	await process_frame
+	if not check(not host.paused and not ui.modal_input_blocked() and ui.pilot_id()==2,
+			"guest keeps its controls on Ctrl+Shift+E"): return false
+	if not check(ui.toggle_pause(),"pause as guest"): return false
+	_lab_shortcut()
+	await process_frame
+	if not check(is_instance_valid(ui.deckwalker.lab) and ui.deckwalker.lab.visible,
+			"paused guest can open Equipment Lab"): return false
+	ui.deckwalker.lab.hide()
+	await process_frame
+	if not check(ui.toggle_pause(),"resume as guest"): return false
+	if not await _turns(4): return false
 	_tap(KEY_QUOTELEFT)
 	if not await _turns(4): return false
 	check(ui.pilot_id()==1 and not _row().enabled,"return preserves state")
-	if not check(ui.deckwalker.open_lab(),"Equipment Lab"): return false
+	_lab_shortcut()
 	await process_frame
 	await process_frame
 	var lab: Window = ui.deckwalker.lab
+	if not check(is_instance_valid(lab) and lab.visible,"returned runner opens Equipment Lab on Ctrl+Shift+E"): return false
 	check(ui.modal_input_blocked() and host.paused and not host.industry_pulse("machine_use"),"modal blocks actuation")
 	_press(KEY_K,true)
 	lab.hide()

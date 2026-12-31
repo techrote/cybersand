@@ -43,8 +43,8 @@ func mount(bench: Control) -> void:
 	wb.actions.register_action("drive.deckwalker","Deckwalker · Start and controls",
 		"Player spawn, Arcade and Physical handling, kit, decks and course. Ctrl+Shift+D",open)
 	wb._button(self,"Deckwalker",open).tooltip_text = "Ctrl+Shift+D · Author this start and remap controls"
-	wb.actions.register_action("drive.equipment_lab","Equipment Lab","Edit heads, resources, installations, grip and contracts. Ctrl+Shift+E",open_lab)
-	wb._button(self,"Equipment",open_lab).tooltip_text = "Ctrl+Shift+E · Tools, stock, machines and contracts"
+	wb.actions.register_action("drive.equipment_lab","Equipment Lab","Edit heads, resources, installations, grip and contracts. Ctrl+Shift+E while paused or piloting the runner",open_lab)
+	wb._button(self,"Equipment",open_lab).tooltip_text = "Tools, stock, machines and contracts · Ctrl+Shift+E while paused or piloting the runner"
 	_swap = wb._button(self,"A/B",compare)
 	_swap.tooltip_text = "Backslash swaps Arcade and Physical without restarting or changing equipment"
 	for label: Label in [_status,_tool]:
@@ -253,7 +253,10 @@ func key_input(event: InputEvent) -> bool:
 	if focus is LineEdit or focus is TextEdit or not wb.host._actor_window_has_focus(): return false
 	if event is InputEventKey and event.pressed and not event.echo and not (event.alt_pressed or event.meta_pressed):
 		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_D: return open()
-		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_E: return open_lab()
+		if event.ctrl_pressed and event.shift_pressed and event.keycode == KEY_E:
+			# Other pilots can combine pump, brace and trim in flight or at sea.
+			if wb.host.paused or (_current() and wb.pilot_id() == _config.actor): return open_lab()
+			return false
 		if not _config.is_empty() and not event.ctrl_pressed:
 			if event.keycode == KEY_BACKSLASH: return compare()
 			if event.keycode == KEY_QUOTELEFT and not wb.host._actor_input_rearm: return transfer()

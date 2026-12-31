@@ -983,6 +983,14 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has("deckwalker"):
 		var why := Deckwalker.problem(value.deckwalker,value.actors,size)
 		if not why.is_empty(): return why
+	# Only the enrolled runner receives installation readback. A generic
+	# "current pilot" step can still be completed after transferring back.
+	for job: Dictionary in value.get(ROUTE_EVENTS,[]):
+		if job.action not in ["produce","supply","service"]: continue
+		if not value.get("deckwalker",{}).has("industry"):
+			return "Enable Industry or remove the installation steps in Course first."
+		if job.actor!=0 and job.actor!=value.deckwalker.actor:
+			return "Assign installation steps to the Industry runner or Current pilot in Course."
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."

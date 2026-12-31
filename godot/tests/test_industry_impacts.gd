@@ -26,11 +26,16 @@ func _compare(enabled: bool) -> bool:
 	session.industry_impact.connect(collect)
 	if not check(ui.toggle_pause(),"resume"): return false
 	if not await advance("settle",54): return false
-	_tap(KEY_Y)
+	if not check(host._actor_window_has_focus() and not host._actor_input_rearm,"armed shooter"): return false
+	print("SIGHT ",_item().aim_direction," ",_item().muzzle)
+	_press(KEY_Y,true)
+	if not await advance("press",3): return false
+	_press(KEY_Y,false)
 	var first := physical_tick()
 	if not await until(func() -> bool:
 		return physical_tick()>=first+44,"flight"): return false
 	print("IMPACT ",enabled," ",contacts," ",_item().last_receipt)
+	check(_item().accepted_uses==1 and _item().last_receipt.get("reason")=="launched","one accepted launch")
 	if not check(contacts.size()==1,"one body contact"): return false
 	var hit: Dictionary = contacts[0]
 	check(hit.damage==30 and hit.target==1 and hit.owner==0,"foreign actor only")

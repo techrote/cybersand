@@ -8,6 +8,7 @@ const MAX_READS := 8192
 const ACTIONS := ["machine_use","machine_place","machine_recover","machine_repair","machine_load","machine_unload"]
 var _units := {}
 var _consumers := {}
+var _reserved := {}
 var _extent := Vector2i.ZERO
 var _next_id := 1
 var _tick := 0
@@ -41,7 +42,21 @@ func configure(config: Dictionary, extent: Vector2i) -> String:
 		for source: int in row.links:
 			if not _consumers.has(source): _consumers[source] = []
 			_consumers[source].append(row.id)
+	_reserve_frames()
 	return ""
+
+
+func _reserve_frames() -> void:
+	# All interlocks sample before work. An earlier automatic intake must
+	# not cut another unit's registered plate or support under that sample.
+	# Only configuration and a successful pack or placement change addresses.
+	_reserved.clear()
+	for u: Dictionary in _units.values():
+		if u.packed_by>=0: continue
+		_reserved[point(u.cell)+Vector2i(0,2)] = "protected_support"
+		for y: int in range(u.box.position.y,u.box.end.y):
+			for x: int in range(u.box.position.x,u.box.end.x):
+				_reserved[Vector2i(x,y)] = "protected_frame"
 
 
 func _create(row: Dictionary) -> Dictionary:
@@ -52,7 +67,7 @@ func _create(row: Dictionary) -> Dictionary:
 	var life := int(float(recipe.get("lifetime",45.0))*60.0)*scale if limited else -1
 	var u := row.duplicate(true)
 	u.merge({"generation":1,"state":"ready","stock":stock,"remaining":life,"cycles":0,"due":0,
-		"signal":false,"active":false,"packed_by":-1,"built":bool(row.existing),"damage":0,
+		"signal":false,"active":false,"packed_by":-1,"built":bool(row.existing),"damage":0,"completed":-1,
 		"catalysts":recipe.get("catalyst_any",[]) if row.catalyst==-1 else ([] if row.catalyst==0 else [row.catalyst])})
 	_locate(u,point(row.cell))
 	return u
@@ -89,7 +104,9 @@ func _whole_cell(world: Object, p: Vector2i, material: int) -> bool:
 	return _water > 0 and int(info.get("state_a",0))+int(info.get("overfill",0)) == _water
 
 
-func _rejected_feed(material: int) -> String:
+func _feed_error(world: Object, p: Vector2i, material: int) -> String:
+	if _reserved.has(p): return _reserved[p]
+	if _whole_cell(world,p,material): return ""
 	if _reads>=MAX_READS: return "budget"
 	if Bins.FRESH_A.has(material): return "used_living_cell"
 	return "partial_water" if material==WATER else "damp_powder"
@@ -236,7 +253,8 @@ func _process_recipe(world: Object, u: Dictionary) -> String:
 		changes.append([u.send[i],0,u.outputs[i]])
 	for i: int in u.inputs.size():
 		if _at(world,u.feed[i])!=u.inputs[i]: return "missing_feed"
-		if not _whole_cell(world,u.feed[i],u.inputs[i]): return _rejected_feed(u.inputs[i])
+		var reason := _feed_error(world,u.feed[i],u.inputs[i])
+		if not reason.is_empty(): return reason
 		changes.append([u.feed[i],u.inputs[i],0])
 	if not _commit(world,changes): return "write_refused"
 	if pulse and u.mode == "persistent": u.stored -= 1
@@ -256,7 +274,8 @@ func _transfer(world: Object, u: Dictionary) -> String:
 		if u.flow == "out": return "empty"
 		if u.stored >= u.capacity: return "full"
 		if offer != u.material: return "missing_feed"
-		if not _whole_cell(world,inlet,offer): return _rejected_feed(offer)
+		var reason := _feed_error(world,inlet,offer)
+		if not reason.is_empty(): return reason
 		if not _commit(world,[[inlet,offer,0]]): return "write_refused"
 		u.stored += 1
 		return "stored"
@@ -272,17 +291,19 @@ func _transfer(world: Object, u: Dictionary) -> String:
 			if material == u.material:
 				blocked = true
 				if _at(world,end)==0:
-					if not _whole_cell(world,prior,material): return _rejected_feed(material)
+					var reason := _feed_error(world,prior,material)
+					if not reason.is_empty(): return reason
 					var first := prior
 					for j: int in range(i+1,9):
-						if _at(world,first+step) != material or not _whole_cell(world,first+step,material): break
+						if _at(world,first+step) != material or not _feed_error(world,first+step,material).is_empty(): break
 						first += step
 					return "transferred" if _commit(world,[[end,0,material],[first,material,0]]) else "write_refused"
 			end = prior
 		return "blocked_output" if blocked else "missing_feed"
 	if offer != u.material: return "missing_feed"
 	if _at(world,outlet)!=0: return "blocked_output"
-	if not _whole_cell(world,inlet,offer): return _rejected_feed(offer)
+	var refusal := _feed_error(world,inlet,offer)
+	if not refusal.is_empty(): return refusal
 	return "transferred" if _commit(world,[[outlet,0,offer],[inlet,offer,0]]) else "write_refused"
 
 
@@ -293,6 +314,7 @@ func _work(world: Object, u: Dictionary) -> void:
 	u.signal = u.state in ["stored","dispensed","transferred","processed"]
 	if u.signal:
 		u.cycles += 1
+		u.completed = _tick
 		if u.stock > 0: u.stock -= 1
 		_last = {"id":u.id,"generation":u.generation,"kind":u.kind,"cycles":u.cycles,"state":u.state,"step":_tick}
 
@@ -326,7 +348,11 @@ func advance(dt: float, world: Object, stock, frame: Dictionary, liquid = null) 
 		if reason.is_empty() and u.remaining==0: reason = "expired"
 		if reason.is_empty() and u.stock==0: reason = "exhausted"
 		if not reason.is_empty():
-			missing.append(u.id)
+			# Deliver a successful final batch to the next sample before
+			# retiring the source. Damage, packing or a lost link still win.
+			if reason in ["expired","exhausted"] and u.signal and u.completed==_tick-1:
+				signals[u.id] = true
+			else: missing.append(u.id)
 			u.state = reason
 			u.signal = false
 			continue
@@ -459,6 +485,7 @@ func _construct(pose: Dictionary, world: Object, stock) -> Dictionary:
 	u.built = true
 	u.state = "placed"
 	_units[u.id] = u
+	_reserve_frames()
 	return _answer("placed",u,changes.size())
 
 
@@ -479,6 +506,7 @@ func operate(action: String, pose: Dictionary, world: Object, stock) -> Dictiona
 		u.signal = false
 		u.active = false
 		u.state = "packed"
+		_reserve_frames()
 		return _answer("packed",u,changes.size())
 	if action == "machine_repair" and reason=="damaged":
 		var changes := _frame_changes(world,u,0,FRAME)

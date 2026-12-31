@@ -175,7 +175,10 @@ requires restoring physical support. Front or rear trim cannot supply it.
 Use one or two source IDs with **All on**, **Any on** or **All off**. A broken
 or packed source disconnects its dependents even through inverted links.
 Direct switches and sensors are sampled before work. Cascaded signals and
-operation results reach peers on the next turn. Processing attempts use
+operation results reach peers on the next turn. The last successful cycle
+of a finite installation supplies one final sample even if its allowance
+or timer runs out. A physical cut or a missing link cancels that sample.
+Processing attempts use
 1 to 600 turns at 60 Hz. The Industry district connects the grinder output
 to two receivers through a selector and a transfer. The same native Sand
 cell can enter only one branch.
@@ -209,6 +212,12 @@ depleted Rich Loam or Thirst Moss and grown Trellis segments. A fresh output
 cell starts with native defaults for heat, motion and smart state. Mounted
 frames stay at fixed cell coordinates until packed.
 
+Automatic intakes leave registered frame cells and each center footing
+in place. A hopper, transfer, processor or belt reports `protected_frame`
+or `protected_support` when it would take one as feed. Packing releases
+those addresses. Placing the module reserves its new footprint. Cutting
+tools and native destruction can still remove the real cells.
+
 ### Focused Industry controls
 
 Windows headless checks on 2026-12-31 used the Industry working tree based
@@ -220,7 +229,8 @@ behavior and joined turns. Rendering and packaged builds require separate checks
 
 - `test_industry_machines` uses one diagnostic worker for bounded installation,
   recipes, cut and restored links, a real valve, Water to Moist Cell to Signal
-  Lamp feedback, living cells, stock recovery, panel sizes and JSON round trips.
+  Lamp feedback, living cells, stock recovery, final-cycle delivery, protected
+  intakes, panel sizes and JSON round trips.
 - `test_industry_machine_workbench` and `test_industry_machine_belt` use
   `-- --pilot-by-instance --desk --lighting --independent-simulation --yard-workers=6`
   for Course receipts, pack and reinstallation, tool swaps and a runner

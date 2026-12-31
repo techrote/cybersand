@@ -291,6 +291,7 @@ _MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panoram
 _DECKWALKER = ("--pilot-by-instance", "--desk", "--lighting")
 WORKBENCH_LAUNCH = {
     "test_industry_authoring": _DECKWALKER,
+    "test_industry_breach_district": ("--map=industry", *_DECKWALKER),
     "test_industry_grip": _DECKWALKER,
     "test_industry_grip_belt": _DECKWALKER,
     "test_industry_grip_contact": _DECKWALKER,
