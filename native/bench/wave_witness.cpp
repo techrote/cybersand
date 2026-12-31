@@ -11,6 +11,8 @@
 //   perturb=N  0 none; 1-9 and 11-16 are small changes of the start (see perturb())
 //   csv=PATH   one row per tick          dist=PATH   histograms over the run
 //   frames=PREFIX  frameevery=N  crop=x,y,w,h        PPM pictures
+//   look=engine    draw cells with World::copy_rgba, whose stable speckle turns a
+//                  part-full cell into a hole; the default shades them instead
 //   spacetime=PATH  the first surface span over time, one picture row per tick
 //   phys=N     physical_state_hash every N ticks (0 never)      default 25
 //   settling=N  let undisturbed Water lose its waves after N ticks (0, as shipped)
@@ -188,6 +190,7 @@ Scene make_scene(const std::string& name) {
         s = vessel(5, 8, false);
         s.rects.push_back({40, 150, 74, 6, W}); s.rects.push_back({120, 150, 80, 6, W});
         s.rects.push_back({40, 176, 90, 6, W}); s.rects.push_back({136, 176, 64, 6, W});
+        s.spans = {{40, 112, 150, 0, 1}, {122, 200, 150, 0, -1}};
         for (const int y : {156, 182}) s.rects.push_back({40, y, 160, y == 156 ? 20 : 18, Material::Empty});
         return s;
     }
@@ -474,7 +477,8 @@ struct Grid { // one tick, copied out of the World
     [[nodiscard]] int mass(int x, int y) const { const auto i = at(x, y); return cell[i].material == Wt && body[i] == 0 ? cell[i].state_a : 0; }
     [[nodiscard]] bool water(int x, int y) const { const auto i = at(x, y); return cell[i].material == Wt && body[i] == 0; }
     [[nodiscard]] bool solid(int x, int y) const { const auto i = at(x, y); return body[i] != 0 || (cell[i].material != Wt && cell[i].material != Material::Empty); }
-    [[nodiscard]] int wet(int x, int y) const { return mass(x, y) + flying[at(x, y)]; }
+    std::vector<int> units;             // Water to be seen over the cell: resting, falling and flying
+    [[nodiscard]] int wet(int x, int y) const { return units[at(x, y)]; }
 };
 
 // The visible surface of one column: rows of Water standing on the bed without a
@@ -505,13 +509,19 @@ void write_ppm(const std::string& path, int w, int h, const std::vector<std::uin
     out.write(reinterpret_cast<const char*>(rgb.data()), static_cast<std::streamsize>(rgb.size()));
 }
 
-void write_frame(const Grid& v, Box crop, const std::string& prefix, long long t) {
+void write_frame(const World& w, int ox, int oy, const Grid& v, Box crop, const std::string& prefix, long long t) {
+    std::vector<std::uint8_t> drawn;
+    if (str("look", "") == "engine") {
+        drawn.resize(static_cast<std::size_t>(crop.w) * static_cast<std::size_t>(crop.h) * 4U);
+        w.copy_rgba({ox + crop.x, oy + crop.y, crop.w, crop.h}, drawn, static_cast<std::size_t>(crop.w) * 4U);
+    }
     std::vector<std::uint8_t> rgb;
     rgb.reserve(static_cast<std::size_t>(crop.w) * static_cast<std::size_t>(crop.h) * 3U);
     for (int y = crop.y; y < crop.y + crop.h; ++y) for (int x = crop.x; x < crop.x + crop.w; ++x) {
         const auto i = v.at(x, y);
         std::array<int, 3> c{14, 16, 24};
         if (v.body[i] != 0) c = {196, 120, 60};
+        else if (!drawn.empty()) { const auto* p = &drawn[(static_cast<std::size_t>(y - crop.y) * static_cast<std::size_t>(crop.w) + static_cast<std::size_t>(x - crop.x)) * 4U]; c = {p[0], p[1], p[2]}; }
         else if (v.cell[i].material == Wt) { const int q = std::min<int>(255, v.cell[i].state_a); c = {16 + q / 12, 44 + q / 2, 84 + q * 160 / 255}; }
         else if (v.cell[i].material != Material::Empty) c = {112, 108, 104};
         if (v.flying[i] != 0 && v.body[i] == 0 && v.cell[i].material == Material::Empty) { // as in the game, parcels show only in open air
@@ -596,10 +606,11 @@ int main(int argc, char** argv) {
         std::vector<BallisticParcel> parcels;
         Grid v; v.w = s.width; v.h = s.height;
         v.cell.resize(static_cast<std::size_t>(s.width) * static_cast<std::size_t>(s.height));
-        v.body.assign(v.cell.size(), 0); v.flying.assign(v.cell.size(), 0);
+        v.body.assign(v.cell.size(), 0); v.flying.assign(v.cell.size(), 0); v.units.assign(v.cell.size(), 0);
         struct Piece { int x0, y0, x1, y1, n; };
         std::vector<Piece> pieces;
-        std::vector<int> label(v.cell.size(), 0), stack;
+        std::vector<std::uint8_t> seen(v.cell.size(), 0);
+        std::vector<int> stack;
         std::vector<double> h, residual;
         std::deque<std::vector<double>> past;
         std::vector<std::uint8_t> spacetime;
@@ -657,6 +668,7 @@ int main(int argc, char** argv) {
                 if (v.cell[i].material == Wt) src += v.cell[i].state_a;
                 src += v.flying[i];
             }
+            for (std::size_t i = 0; i < v.units.size(); ++i) v.units[i] = (v.cell[i].material == Wt && v.body[i] == 0 ? v.cell[i].state_a : 0) + v.flying[i];
             const double source = static_cast<double>(src) / 255.0, out = before_source < 0 ? 0 : before_source - source;
             before_source = source;
 
@@ -695,13 +707,13 @@ int main(int argc, char** argv) {
                 // Detached pieces, then dense packets inside the stream. Both are
                 // 8-connected and touch neither the outlet's row nor the bottom of the open air.
                 const auto collect = [&](int least) {
-                    std::fill(label.begin(), label.end(), 0);
+                    std::fill(seen.begin() + static_cast<std::ptrdiff_t>(v.at(0, a.y)), seen.begin() + static_cast<std::ptrdiff_t>(v.at(0, a.y + a.h - 1)) + s.width, std::uint8_t{0});
                     pieces.clear();
                     const auto is_wet = [&](int x, int y) { return v.wet(x, y) >= least; };
                     for (int y = a.y; y < a.y + a.h; ++y) for (int x = a.x; x < a.x + a.w; ++x) {
-                        if (label[v.at(x, y)] != 0 || !is_wet(x, y)) continue;
+                        if (!is_wet(x, y) || seen[v.at(x, y)] != 0) continue;
                         Piece p{x, y, x, y, 0}; bool attached = false;
-                        stack.assign(1, static_cast<int>(v.at(x, y))); label[v.at(x, y)] = 1;
+                        stack.assign(1, static_cast<int>(v.at(x, y))); seen[v.at(x, y)] = 1;
                         while (!stack.empty()) {
                             const int i = stack.back(); stack.pop_back();
                             const int cx = i % s.width, cy = i / s.width;
@@ -711,7 +723,7 @@ int main(int argc, char** argv) {
                                 if (nx < 0 || ny < 0 || nx >= s.width || ny >= s.height) continue;
                                 if (nx < a.x || nx >= a.x + a.w || ny < a.y || ny >= a.y + a.h) { attached = attached || is_wet(nx, ny); continue; }
                                 const auto j = v.at(nx, ny);
-                                if (label[j] == 0 && is_wet(nx, ny)) { label[j] = 1; stack.push_back(static_cast<int>(j)); }
+                                if (seen[j] == 0 && is_wet(nx, ny)) { seen[j] = 1; stack.push_back(static_cast<int>(j)); }
                             }
                         }
                         if (!attached) pieces.push_back(p);
@@ -721,8 +733,9 @@ int main(int argc, char** argv) {
                     if (opened) for (const auto& p : pieces) {
                         sizes.add(p.n); // cells in one piece
                         if (p.n >= 3) aspect.add(static_cast<double>(p.y1 - p.y0 + 1) / (p.x1 - p.x0 + 1)); // its height over its width, from 3 cells up
-                        int gap = 1 << 20; // rows down to the next piece below that overlaps it in x
-                        for (const auto& q : pieces) if (q.y0 > p.y1 && q.x0 <= p.x1 && q.x1 >= p.x0) gap = std::min(gap, q.y0 - p.y1 - 1);
+                        int gap = 1 << 20; // pieces are in order of their top row: rows down to the next piece below that overlaps it in x
+                        auto q = std::upper_bound(pieces.begin(), pieces.end(), p.y1, [](int y, const Piece& other) { return y < other.y0; });
+                        for (; q != pieces.end(); ++q) if (q->x0 <= p.x1 && q->x1 >= p.x0) { gap = q->y0 - p.y1 - 1; break; }
                         if (gap < 1 << 20 && gap > 0) gaps.add(gap);
                     }
                 };
@@ -744,7 +757,10 @@ int main(int argc, char** argv) {
                 h.assign(static_cast<std::size_t>(sp.x1 - sp.x0), 0.0);
                 for (int x = sp.x0; x < sp.x1; ++x) {
                     int bed = 0, top = 0;
-                    h[static_cast<std::size_t>(x - sp.x0)] = surface_height(v, x, sp, &bed, &top);
+                    auto& here = h[static_cast<std::size_t>(x - sp.x0)];
+                    here = surface_height(v, x, sp, &bed, &top);
+                    // Under a body there is no surface to see: carry the last one across.
+                    if (x > sp.x0 && top > 0 && v.body[v.at(x, top - 1)] != 0) here = h[static_cast<std::size_t>(x - sp.x0 - 1)];
                     if (k == 0 && top < bed) front = x - sp.x0 + 1;
                     if (k == 0 && bed - top >= 4) bore = x - sp.x0 + 1;
                     int run = 0;
@@ -825,7 +841,7 @@ int main(int argc, char** argv) {
                 gate_mass / 255.0, blobs, big, blob_max, beads, bead_share, curtain_run, reach, over / 255.0, over_max, rough, teeth, stalk, cut_cells, cut_run, seam, front, bore, uneven,
                 probe[0], probe[1], probe[2], probe[3], under / 255.0, caught, sunk, static_cast<unsigned long long>(cells.h),
                 static_cast<unsigned long long>(hash_now ? w.physical_state_hash() : 0));
-            if (g.count("frames") && t % frame_every == 0) write_frame(v, crop, str("frames", ""), t);
+            if (g.count("frames") && t % frame_every == 0) write_frame(w, start.ox, start.oy, v, crop, str("frames", ""), t);
             if (g.count("dump") && t == num("dumptick", 300)) {
                 Box d; require(std::sscanf(str("dump", "").c_str(), "%d,%d,%d,%d", &d.x, &d.y, &d.w, &d.h) == 4, "dump=x,y,w,h");
                 for (int y = d.y; y < d.y + d.h; ++y) {
