@@ -34,3 +34,11 @@
 - Eight authored Water slots, two-slot real receiver, one-cell intervening gap; actual receiver full t5 and upstream blocked t6 with 3+2 stored slots and 765 Water units in World. Real operator unload into finite pack at t12, upstream resumes t13, receiver complete t17, eight finite unloads complete t19. A full one-slot pack refuses 29 times without changing state; initially empty one-slot pack accepts exactly once then 28 refusals and full backpressure returns. Matched sealed, blocked and no-step controls hold stock.
 - Seven arms, 2820/2820 checks, 240 real native ticks, exact pre/post per-cell/region, stored-slot and pack custody plus final whole-world audit, no frame damage or escaped Water. Diagnostic operator pose, not human UI or actor locomotion. No partial/overfill or lateral routing proof.
 - Next: wider catch-basin native redistribution, partial-cell accumulation and matched negative/sink-free conservation without new production IDs. Keep source and production branches untouched.
+
+
+## 2026-12-31 07:45 UTC - EL-006 catch basin and actual Wave overfill
+
+- Exact dedicated #1096 parent d429a05f verified, retained #1094 native DLL/actual Industry scripts reverified; isolated DevRig headless copy. No production or Codex edits.
+- Real two partial 220-unit seeds converge from opposite basin shoulders into one 255-unit inlet cell; hopper accepts at t6, remaining 185 conserved and partial refusal starts t7. Exact 127+128 total is insufficient in this geometry (peak inlet 191); 63+64 peaks 95. Sealed throat, frozen and empty controls collect none; two direct whole cells fill two slots. One early fixture overlapped frame; corrected authoring only.
+- Separate existing native Wave passage reaches an actual 292-unit inlet on first tick; both native inspections read 292. Built real hopper rejects as partial_water, zero cycles/storage, per-cell and full native ledger unchanged at 292/2,020,110. Direct authoring of 384 refused; small full column did not create overfill. Final 2519/2519 checks, exit 0 and no errors. Exploratory string/int mismatch corrected before final.
+- Next: controlled partial-feed addition to retained basin residue or live geometry clearing, and a read-only distinction between low and overfull inlet quantities. Do not modify production or claim untested UI/host ordering.

@@ -10,4 +10,6 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 | [EL-004](EL-004.md) | Real gravity-linked Water hoppers, one-cell gap, sealed/blocked and live recovery | 649 native checks; full-slot custody over 100 native steps, no production host claim. |
 | [EL-005](EL-005.md) | Finite eight-packet hopper backpressure and actual player-stock recovery | 2,820 native checks; exact capacity, finite pack, sealed/frozen controls; no full-host or UI claim. |
 
+| [EL-006](EL-006.md) | Wider native catch basin and actual Wave overfill rejection | 2,519 native checks; actual partial accumulation, exact-total refusal, and 292-unit overfill held. No full-host/UI claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
