@@ -16,11 +16,12 @@ func _schema() -> void:
 	var actors := []
 	for u: Dictionary in district.units:
 		var actor := Setup.instance("acrobat",u.id,Vector2(280,266))
+		if actors.is_empty(): actor.erase("control")
 		Threats.prepare(actor,u.kind)
 		actors.append(actor)
 	check(Threats.problem(district,actors,1).is_empty(),"three assigned policy rigs")
 	check(Threats.canonical(JSON.parse_string(JSON.stringify(district)))==district,"opponents reopen exactly")
-	for bad: Dictionary in [{"health":0},{"health":1.1},{"shots":33},{"notice":385},{"jobs":-1},
+	for bad: Dictionary in [{"health":0},{"health":1.1},{"shots":33},{"notice":385},{"jobs":-1},{"jobs":4},
 			{"id":1},{"id":9},{"kind":"unknown"},{"extra":true}]:
 		var copy := district.duplicate(true)
 		copy.units[0].merge(bad,true)
@@ -30,7 +31,10 @@ func _schema() -> void:
 	var editor := Author.new()
 	root.add_child(editor)
 	editor.configure(Threats.fresh(),actors,1)
+	editor._actor.select(1)
+	editor._kind.select(1)
 	editor._arm()
+	check(editor._actor.get_selected_id()==8 and editor._kind.selected==1,"show selected role after arming")
 	check(Threats.problem(editor.value,actors,1).is_empty() and editor.value.units.size()==1,"arm policy explicitly")
 	editor._remove(editor.value.units[0])
 	check(editor.value.units.is_empty() and actors.size()==3,"disarm without deleting a body")

@@ -46,7 +46,7 @@ const FLOORS := [
 # a drop-through lip across the rest of the gap. Half-landings provide
 # additional ways to cross, throw a line, or wait for a patrol.
 const LIFTS := [
-	[431,338,462,384,438],[393,384,414,442,400],[610,338,654,442,642],[742,338,794,442,781],
+	[431,338,462,384,438],[393,384,414,442,398],[610,338,654,442,642],[742,338,794,442,781],
 	[938,338,971,442,959],[1058,338,1130,442,1099],[1238,338,1286,442,1276],
 	[1428,338,1462,442,1446],[1608,338,1641,442,1631],
 	[526,442,542,550,530],[711,442,740,550,717],[825,442,864,550,829],[917,442,955,550,945],
@@ -296,4 +296,3 @@ static func dress(map: Dictionary) -> void:
 	map.route = []
 	map.structures = _structure()
 	Art.decorate(map,FLOORS)
-

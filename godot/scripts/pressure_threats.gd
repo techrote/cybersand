@@ -6,6 +6,7 @@ const Catalog = preload("res://scripts/usable_catalog.gd")
 const Stock = preload("res://scripts/industry_stock.gd")
 const View = preload("res://scripts/pressure_threat_view.gd")
 const LIMIT := 6
+const MAX_JOBS := 3
 const KINDS := ["warden","skipper","seeker"]
 const WEAPONS := {"warden":"water_capsule","skipper":"cement_blob","seeker":"impact_slug"}
 const PERIOD := {"warden":72,"skipper":93,"seeker":108}
@@ -46,6 +47,9 @@ static func district() -> Dictionary:
 
 static func prepare(actor: Dictionary, kind: String) -> void:
 	if actor.get("model")!="acrobat" or kind not in KINDS: return
+	# Older Workbench records may inherit control from the catalogue.
+	if not actor.has("control"):
+		actor.control = load("res://scripts/workbench_actor_catalog.gd").default_control(actor.model)
 	var control: Dictionary = actor.control
 	control.erase("ambient")
 	control.source = "policy"
@@ -66,8 +70,8 @@ static func problem(value: Variant, actors: Array = [], runner: int = 0) -> Stri
 				or not row.kind is String or row.kind not in KINDS:
 			return "Assign one role per opponent, separate from the runner."
 		if not Stock.number(row.health,1,200) or not Stock.number(row.shots,1,32) \
-				or not Stock.number(row.notice,24,384) or not Stock.number(row.jobs,0,16):
-			return "Choose 1–200 health, 1–32 shots, 24–384 cells and 0–16 jobs."
+				or not Stock.number(row.notice,24,384) or not Stock.number(row.jobs,0,MAX_JOBS):
+			return "Choose 1–200 health, 1–32 shots, 24–384 cells and 0–3 jobs."
 		seen[int(row.id)] = true
 		if actors.is_empty() and runner==0: continue
 		var found := false

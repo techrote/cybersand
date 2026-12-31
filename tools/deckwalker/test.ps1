@@ -7,6 +7,7 @@ $retained = 'handling','traversal','kit','rules','input','authoring','coexistenc
 $cases = @($retained | ForEach-Object { "deckwalker_$_" })
 $cases += Get-ChildItem -Path godot/tests/test_industry*.gd | ForEach-Object { $_.BaseName.Substring(5) }
 $cases += 'industry_grip_lab'
+$cases += Get-ChildItem -Path godot/tests/test_pressure*.gd | ForEach-Object { $_.BaseName.Substring(5) }
 foreach ($case in $cases) {
     $test = $case -replace '^deckwalker_', ''
     $options = @('--pilot-by-instance','--desk','--lighting','--independent-simulation','--yard-workers=6')
@@ -14,6 +15,9 @@ foreach ($case in $cases) {
     if ($test -in 'play','coexistence') { $options += '--guest' }
     if ($test -match '^industry_(.*_district|machine_author|play)$') {
         $options = @('--map=industry','--pilot-by-instance','--desk','--lighting')
+    }
+    if ($test -match '^pressure_(district_release|fleet_district|play|transit)$') {
+        $options = @('--map=pressure','--pilot-by-instance','--desk','--lighting')
     }
     if ($case -eq 'industry_grip_lab') {
         $case = 'industry_grip_district'

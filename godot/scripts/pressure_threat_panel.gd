@@ -18,7 +18,7 @@ func configure(threats: Dictionary, actors: Array, runner: int) -> void:
 	_rebuild()
 
 
-func _rebuild() -> void:
+func _rebuild(selected_id := 0) -> void:
 	for node: Node in get_children():
 		remove_child(node)
 		node.queue_free()
@@ -41,6 +41,8 @@ func _rebuild() -> void:
 	for actor: Dictionary in _actors:
 		if actor.model=="acrobat" and actor.id!=_runner:
 			_actor.add_item("#%d  Afterimage" % actor.id,actor.id)
+			if actor.id==selected_id: _actor.select(_actor.item_count-1)
+	_actor.item_selected.connect(_role)
 	_kind = OptionButton.new()
 	for kind: String in Threats.KINDS: _kind.add_item(kind.capitalize())
 	bind_bar.add_child(_kind)
@@ -54,7 +56,7 @@ func _rebuild() -> void:
 	_info = Label.new()
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_info)
-	_describe(0)
+	_role(_actor.selected)
 	var grid := GridContainer.new()
 	grid.columns = 6
 	grid.add_theme_constant_override("h_separation",4)
@@ -72,7 +74,7 @@ func _rebuild() -> void:
 		for i: int in keys.size():
 			var spin := SpinBox.new()
 			spin.min_value = [1,1,24,0][i]
-			spin.max_value = [200,32,384,16][i]
+			spin.max_value = [200,32,384,Threats.MAX_JOBS][i]
 			spin.value = u[keys[i]]
 			spin.custom_minimum_size.x = 50
 			spin.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -102,6 +104,14 @@ func _set_limit(n: float, u: Dictionary, key: String) -> void:
 	changed.emit()
 
 
+func _role(_index: int) -> void:
+	for row: Dictionary in value.units:
+		if row.id==_actor.get_selected_id():
+			_kind.select(Threats.KINDS.find(row.kind))
+			break
+	_describe(_kind.selected)
+
+
 func _describe(index: int) -> void:
 	if _actor.item_count==0:
 		_info.text = "Place another Afterimage in Scene to arm a role."
@@ -128,12 +138,12 @@ func _arm() -> void:
 				return
 			value.units.append(Threats.unit(id,kind))
 		Threats.prepare(actor,kind)
-		_rebuild()
+		_rebuild(id)
 		changed.emit()
 		return
 
 
 func _remove(row: Dictionary) -> void:
 	value.units.erase(row)
-	_rebuild()
+	_rebuild(row.id)
 	changed.emit()

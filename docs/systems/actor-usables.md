@@ -215,7 +215,7 @@ Place an Afterimage in Scene, choose that instance and a role, then use **Arm**
 to set External Policy and its physical equipment on the draft. Removing a
 role leaves the rig in the cast. The runner cannot be assigned a hostile role.
 Each of up to six opponents has 1–200 health, 1–32 successful launches,
-24–384 cells of arrival range and an optional requirement of up to 16 completed
+24–384 cells of arrival range and an optional requirement of up to three completed
 jobs. Jobs above the available count leave the role waiting. Arrival uses
 distance to the runner or the currently piloted rig. Sight lines and passage
 through walls are never guaranteed. Projectiles still meet native obstacles.
