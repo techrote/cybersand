@@ -31,5 +31,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-016](EL-016.md) | Native independent salvage of missed terminal product with full/disabled controls | 931 native checks, 146 turns; actual ordinary toggle/unload, no replay or duplication. CPU/headless, no production change. |
 
+| [EL-017](EL-017.md) | Shared-inlet contention, finite custody and explicit allocation | 15,552 symbolic cases, 684,293 assertions; starvation and mutually exclusive selection witnesses. Native ordering unqualified. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
