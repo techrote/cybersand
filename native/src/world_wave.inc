@@ -15,6 +15,7 @@
 struct World::WaveHalf {
     std::int32_t min_x = 0, min_y = 0, max_x = -1, max_y = -1;
     std::int32_t peak = 0;
+    std::int64_t flow = 0; // most units through one column of faces in one round, with rest_ripple
     std::int32_t non_empty_delta = 0;
     std::uint64_t moved = 0;
     struct Work {
@@ -90,6 +91,10 @@ struct World::WaveChunk {
     bool liquid = true, dry_settled = false, border = true, stirs = false;
     // The tick a body last moved here: until a while after it, waves keep all their life.
     std::uint64_t stirred = 0;
+    // The last tick a face here moved more than rest_ripple; kept, hashed and saved only
+    // while that option is on. `hushed` is this tick's verdict over the neighbourhood.
+    std::uint64_t lively = 0;
+    bool hushed = false;
     static constexpr std::int32_t kFeels = 2;
     std::int32_t new_min_x = 0, new_min_y = 0, new_max_x = 1 << 20, new_max_y = 1 << 20;
     void written(std::int32_t x0, std::int32_t y0, std::int32_t x1, std::int32_t y1) noexcept {
@@ -407,6 +412,21 @@ struct World::WaveState {
 
 namespace {
 
+// Every option newer than the CYPS6 configuration layout has a tag of its own. Only
+// those that differ from their default are hashed and saved, so a World that uses none
+// keeps the bytes and the identity it always had.
+struct WaveOption { std::uint16_t tag; std::int32_t WaveFlowConfig::* field; std::int32_t standard; };
+constexpr std::array kWaveOptions{
+    WaveOption{1, &WaveFlowConfig::rest_ripple, 0},
+    WaveOption{2, &WaveFlowConfig::rest_ripple_ticks, 120},
+};
+[[nodiscard]] std::vector<std::pair<std::uint16_t, std::int32_t>> wave_options_in_use(const WaveFlowConfig& config) {
+    std::vector<std::pair<std::uint16_t, std::int32_t>> used;
+    for (const auto& option : kWaveOptions)
+        if (config.*option.field != option.standard) used.emplace_back(option.tag, config.*option.field);
+    return used;
+}
+
 [[nodiscard]] bool wave_chunk_coordinate_fits(ChunkCoord coord, std::int32_t size) noexcept {
     // Keep a whole chunk of arithmetic headroom for neighbour/core halos.
     // Explicitly refuse the extreme int64 fringe instead of wrapping it into
@@ -551,6 +571,8 @@ void World::validate_wave_flow_config() const {
             h.slot < 0 || h.slot > 32)
             throw std::invalid_argument("wave_flow hybrid tuning outside native bounds");
     }
+    if (tune.rest_ripple < 0 || tune.rest_ripple > 1024 || tune.rest_ripple_ticks < 1 || tune.rest_ripple_ticks > 3600)
+        throw std::invalid_argument("wave_flow rest_ripple outside 0..1024 or its ticks outside 1..3600");
     if (config_.backend != SimulationBackend::PhasedInPlace)
         throw std::invalid_argument("wave_flow requires the phased in-place backend");
     if (config_.water_experiment_policy.mass_bits() != 8U)
@@ -717,6 +739,7 @@ void World::hash_wave_state(std::uint64_t& hash) const {
         for (const char c : std::string_view{"wave-floor-gain"}) hash_byte(hash, static_cast<std::uint8_t>(c));
         hash_integer(hash, tune.floor_gain);
     }
+    hash_wave_options(hash);
     if (tune.deep_gain != 0) {
         for (const char c : std::string_view{"wave-deep-gain"}) hash_byte(hash, static_cast<std::uint8_t>(c));
         hash_integer(hash, tune.deep_gain);
@@ -781,6 +804,56 @@ void World::hash_wave_state(std::uint64_t& hash) const {
             }
         }
     }
+}
+
+// Options newer than the CYPS6 layout, in both Wave hashes only while one is in use.
+template <class Sink>
+void World::hash_wave_options(Sink& hash) const {
+    const auto options = wave_options_in_use(config_.wave_flow);
+    if (options.empty()) return;
+    for (const char c : std::string_view{"wave-options-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
+    for (const auto& [tag, value] : options) { hash_integer(hash, tag); hash_integer(hash, value); }
+    if (config_.wave_flow.rest_ripple == 0) return;
+    std::vector<ChunkCoord> order;
+    order.reserve(chunks_.size());
+    for (const auto& entry : chunks_) order.push_back(entry.first);
+    std::sort(order.begin(), order.end());
+    for (const auto coord : order) {
+        hash_integer(hash, coord.x); hash_integer(hash, coord.y);
+        hash_integer(hash, find_chunk(coord)->wave->lively);
+    }
+}
+
+bool World::retune_wave(const WaveFlowConfig& next, std::string* refusal) {
+    const auto refuse = [&](const char* why) {
+        if (refusal != nullptr) *refusal = why;
+        return false;
+    };
+    if (tick_failed_) return refuse("the World has failed and takes no further changes");
+    if (tick_in_progress_) return refuse("a tick is in progress");
+    if (wave_ == nullptr || !next.enabled) return refuse("turning Wave Flow on or off needs a rebuilt World");
+    if ((next.hybrid.enabled != 0) != (config_.wave_flow.hybrid.enabled != 0))
+        return refuse("turning Hybrid transport on or off needs a rebuilt World");
+    const auto previous = config_.wave_flow;
+    if (next == previous) return true;
+    config_.wave_flow = next;
+    try { validate_wave_flow_config(); }
+    catch (const std::exception& error) {
+        config_.wave_flow = previous;
+        return refuse(error.what());
+    }
+    const auto size = static_cast<std::size_t>(config_.chunk_size);
+    for (auto& entry : chunks_) {
+        auto& wave = *entry.second->wave;
+        if (next.flux_smoothing != 0 && wave.rim.empty()) wave.rim.assign(4U * size, 0);
+        wave.rim_zero = {};
+        wave.still = 0;
+        if (previous.rest_ripple == 0) wave.lively = tick_index_;
+        wake_wave_chunk(*entry.second);
+    }
+    for (auto& parcel : ballistic_parcels_)
+        parcel.coyote_left = std::min(parcel.coyote_left, static_cast<std::uint8_t>(next.spill.enabled ? next.spill.coyote_ticks : 0));
+    return true;
 }
 
 void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
@@ -1810,7 +1883,10 @@ void World::wave_column_task_impl(std::size_t task_index, const WaveStep& step) 
                 if ((pooled & (1U << n)) == 0U && pack[w].full != 0) {
                     const auto& packed = pack[w];
                     const auto first = span[w++].to;
-                    if (first < packed.run) put(first, packed.run - 1, first, first - 1, 0); // the surface rose into the gap
+                    // The surface may have risen into the gap. In Hybrid the run's top cell can
+                    // also have arrived sideways, with a speed that resting Water loses.
+                    const auto last = hybrid ? packed.run : packed.run - 1;
+                    if (first <= last) put(first, last, first, first - 1, 0);
                     if ((packed.marks & State::kLoose) != 0U || (first <= packed.run && (packed.marks & State::kTopFull) == 0U)) stable = false;
                     const auto base = packed.head - maximum * (first - 1);
                     const auto band_end = packed.start + config_.wave_flow.active_rows;
@@ -2303,7 +2379,7 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
         const auto* right = wave.right;
         // Lively Water loses next to nothing and would slosh for ever. Where nothing has
         // moved through it for a while, waves lose a little more, and so end.
-        const bool rested = wave_settle_after_ != 0U && tick_index_ > wave.stirred + wave_settle_after_;
+        const bool rested = (wave_settle_after_ != 0U && tick_index_ > wave.stirred + wave_settle_after_) || wave.hushed;
         const auto damp_shift = rested ? std::min(config_.wave_flow.damp_shift, kSettleDampShift) : config_.wave_flow.damp_shift;
         const auto calm_damp_shift = rested ? std::min(config_.wave_flow.calm_damp_shift, P::kCalmDampShift) : config_.wave_flow.calm_damp_shift;
         const auto calm = rested ? std::max(config_.wave_flow.calm, P::kCalm) : config_.wave_flow.calm;
@@ -2985,6 +3061,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
     const auto round = step.round;
     const bool hybrid = config_.wave_flow.hybrid.enabled != 0;
     const auto columns = last_x - first_x;
+    const bool measured = config_.wave_flow.rest_ripple != 0;
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
     // Every face of a row at once; only cells that change are then visited.
     const bool by_row = state.kernels.vector && !state.full_solve && !hybrid && columns <= 64 && columns % 8 == 0 && task.count != 0;
@@ -3000,6 +3077,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
         const auto* left = wave.left;
         const auto origin_x = entry.coord.x * size;
         const auto origin_y = entry.coord.y * size;
+        std::int64_t through[64] = {}; // by column, for rest_ripple
         for (std::int32_t ly = 0; ly < size; ++ly) {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
@@ -3035,6 +3113,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
                 std::int32_t out[64], delta[64];
                 auto changed = state.kernels.transfers(wave.flux.data() + row + static_cast<std::size_t>(first_x), key,
                     static_cast<std::uint32_t>(y) * 3093U + round * 2333U, WaveFlowParameters::kFluxShift, incoming, out, delta, columns);
+                if (measured) for (std::int32_t k = 0; k < columns; ++k) through[k] += std::abs(out[k]);
                 if (state.time_tasks && end_x == size) half.work.boundary_transfers += static_cast<std::uint64_t>(std::abs(out[columns - 1]));
                 if (changed == 0U) continue;
                 if (size <= 128) WaveChunk::put(wave.calm_rows, task.half, ly, false);
@@ -3067,7 +3146,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
             }
 #endif
             if (hybrid) {
-                wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y, round);
+                wave_apply_hybrid_row(chunk, task.half, ly, begin_x, end_x, origin_x, y, round, measured ? through : nullptr);
                 continue;
             }
             for (auto lx = begin_x; lx < end_x; ++lx) {
@@ -3089,6 +3168,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
                 const auto outgoing = face_open ? wave_transfer(wave.flux[i], origin_x + lx, y, round) : 0;
                 const auto delta = incoming - outgoing;
                 const auto magnitude = std::max(std::abs(incoming), std::abs(outgoing));
+                if (measured) through[(lx - first_x) & 63] += std::abs(outgoing);
                 incoming = outgoing;
                 if (delta == 0) continue;
 #if defined(CYBERSAND_WAVE_VERIFY_NOWET)
@@ -3106,6 +3186,7 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
             if (state.time_tasks && end_x == size)
                 half.work.boundary_transfers += static_cast<std::uint64_t>(std::abs(incoming));
         }
+        if (measured) half.flow = std::max(half.flow, *std::max_element(std::begin(through), std::end(through)));
     }
 }
 
@@ -3255,7 +3336,7 @@ bool World::wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std
 // of unsupported Water as the mass-weighted mean of what stays and arrives.
 void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly,
                                   std::int32_t begin_x, std::int32_t end_x, std::int64_t origin_x, std::int64_t y,
-                                  std::uint32_t round) noexcept {
+                                  std::uint32_t round, std::int64_t* through) noexcept {
     auto& state = *wave_;
     auto& wave = *chunk.wave;
     auto& half = wave.half[half_index];
@@ -3289,6 +3370,7 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
             const auto factor = f > 0 ? std::min(wave.scale[i], far.rscale[k]) : std::min(far.scale[k], wave.rscale[i]);
             outgoing = wave_transfer(wave_scaled(f, factor), origin_x + lx, y, round);
         }
+        if (through != nullptr) through[(lx - (half_index == 0U ? 0 : size / 2)) & 63] += std::abs(outgoing);
         const auto outgoing_v = static_cast<std::int32_t>(wave.fv[i]);
         const auto delta = incoming - outgoing;
         if (incoming != 0 || outgoing != 0) {
@@ -3611,6 +3693,7 @@ void World::advance_wave_flow(TickStats& stats) {
         tallest = std::max(tallest, count);
         first += count;
     }
+    std::uint32_t hushed = 0;
     for (const auto& entry : state.sorted) {
         auto& wave = *entry.chunk->wave;
         const auto solved = [this](ChunkCoord coord) -> Chunk* {
@@ -3629,7 +3712,18 @@ void World::advance_wave_flow(TickStats& stats) {
             wave.right_paused = right_core.x > selected_core_region_->max_x;
         }
         wave.half = {};
+        wave.hushed = false;
+        if (config_.wave_flow.rest_ripple != 0) {
+            std::uint64_t latest = 0;
+            for (std::int64_t dy = -1; dy <= 1; ++dy)
+                for (std::int64_t dx = -1; dx <= 1; ++dx)
+                    if (const auto* other = find_chunk({entry.coord.x + dx, entry.coord.y + dy}); other != nullptr)
+                        latest = std::max(latest, other->wave->lively);
+            wave.hushed = tick_index_ > latest + static_cast<std::uint64_t>(config_.wave_flow.rest_ripple_ticks);
+        }
+        hushed += wave.hushed ? 1U : 0U;
     }
+    diagnostics.last_hushed_chunks = hushed;
     // Slots in order of x; a task's neighbours are the slots one half to either side.
     state.slots.clear();
     state.beside.clear();
@@ -3883,6 +3977,7 @@ void World::advance_wave_flow(TickStats& stats) {
         bool pending_flux = false, still = true;
         WaveHalf bounds;
         for (const auto& half : wave.half) {
+            if (config_.wave_flow.rest_ripple != 0 && half.flow > config_.wave_flow.rest_ripple) wave.lively = tick_index_;
             peak = std::max(peak, half.peak);
             delta += half.non_empty_delta;
             diagnostics.moved_units += half.moved;

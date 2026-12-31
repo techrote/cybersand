@@ -149,3 +149,21 @@ records. Two findings steer the rest of this work. Glugging is made by thrown
 parcels caught in the falling stream, so launch order, budget and catching are
 part of the character. And a disturbed pool under the shipped damping never comes
 to rest: level to a tenth of a cell, and solved for ever.
+
+## Entry 4 · pause point, 31 December, 22:30
+
+- The exact-mode witness passed on the rewritten solver before the pool's last
+  merge was measured: 102 of 102 runs, 34 scenes, every cell and parcel.
+- The fuzz had stopped at 40 ticks. At 60, seed 127 differed at tick 44: a Hybrid
+  cell that arrived sideways and became the top of a packed run kept its speed.
+  Fixed; seeds 1 to 130 pass at 60 ticks, and that is now the default range.
+- `World::retune_wave` changes the law of a running World and keeps Water and
+  motion. It compiles and is **not tested yet**, and neither is saving with the
+  new options (extension bit 128 of CYPS6).
+- `rest_ripple` (default 0, off) lets waves too small to see end. The first gate,
+  the largest transfer through any single face, did not work: surface cells
+  jitter by more than that. With it a splashed 2,048-wide pool slept at 6,000
+  ticks for a value of 64 and not at all for 32 or less. The gate now measures the
+  flow through a whole column of faces. That version is **not measured yet**, nor
+  is its effect on visible waves.
+- Distance tiers are designed and not written.

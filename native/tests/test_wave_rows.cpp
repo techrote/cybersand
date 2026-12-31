@@ -225,7 +225,7 @@ void run_seed(std::uint64_t seed, int ticks) {
 } // namespace
 
 int main(int argc, char** argv) {
-    long long seeds = 60, first = 1, ticks = 60;
+    long long seeds = 130, first = 1, ticks = 60; // seed 127 once kept a landed cell's speed
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         if (a.rfind("seeds=", 0) == 0) seeds = std::stoll(a.substr(6));
