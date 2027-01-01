@@ -1,0 +1,72 @@
+#version 450
+// Light from every glowing surface at once, in the plane of play. RenderingDevice only; read by radiance_field.gd as plain text.
+// A radiance cascade: near light is sampled in many places and few directions, far light in few places and many directions, so
+// the cost is that of the picture and not of the number of lamps. Long lamps light a room as long lamps, a body throws one
+// shadow that widens with distance, and coloured glass colours what goes through it.
+// Everything lies on the World's own grid, so a pan cannot make light crawl.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D glow;       // rgb light given off by a cell of this medium, a: share that is solid body
+layout(set = 0, binding = 1) uniform sampler2D veil;       // rgb light lost in a cell of it
+layout(set = 0, binding = 2) uniform sampler2D farther;    // the next cascade: one tile of probes for each direction
+layout(set = 0, binding = 3, rgba16f) uniform image2D cascade;
+layout(set = 0, binding = 4, rgba16f) uniform image2D way; // last step: where it comes from, weighted by openness
+layout(set = 0, binding = 5) uniform sampler2D before;     // last step: this field one frame ago
+layout(set = 0, binding = 6) uniform sampler2D way_before;
+layout(push_constant, std430) uniform Push {
+	ivec2 origin; ivec2 size;              // the window, in World cells
+	int level; int last; int probe; int medium;     // probe: cells between probes of cascade 0; medium: cells a texel of glow and veil
+	ivec2 moved; float reach; float keep;  // probes the window moved since the last frame, light lost to clear air a cell, share of the last frame kept
+	float near; float far; float stride; int tall;  // this cascade's stretch of each ray and its step, in cells; rows of probes in the next cascade
+} push;
+const float TURN = 6.2831853;
+int side(int level) { return 2 << level; }                     // directions of a cascade are laid out in a square this wide
+ivec2 first(int level) { int s = push.probe << level; return ivec2(floor(vec2(push.origin) / float(s))); }
+ivec2 count(int level) { int s = push.probe << level; return (push.size + s - 1) / s + 2; }
+// Light arriving along this stretch of a ray, and what share of anything farther still gets through.
+vec3 walk(vec2 from, vec2 dir, float near, float far, float stride, out vec3 through) {
+	vec3 sum = vec3(0.0); through = vec3(1.0); vec2 size = vec2(textureSize(glow, 0)); float scale = 1.0 / float(push.medium);
+	for (float t = near + stride * 0.5; t < far; t += stride) {
+		vec2 at = (from + dir * t - vec2(push.origin)) * scale; if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, vec2(push.size) * scale))) break;
+		vec3 lost = texelFetch(veil, ivec2(at), 0).rgb * stride, kept = exp(-lost), given = texelFetch(glow, ivec2(at), 0).rgb * stride;
+		// Light given off inside a step is partly lost in that same step.
+		sum += through * given * mix(vec3(1.0), (vec3(1.0) - kept) / max(lost, vec3(1e-4)), step(vec3(1e-3), lost));
+		through *= kept; if (max(through.r, max(through.g, through.b)) < 0.012) { through = vec3(0.0); break; }
+	}
+	through *= exp(-push.reach * (far - near)); return sum * exp(-push.reach * (near + far) * 0.25);
+}
+vec3 beyond(vec2 from, int dir) {
+	if (push.level == push.last) return vec3(0.0);
+	int level = push.level + 1, wide = side(level), s = push.probe << level; ivec2 n = count(level), tile = ivec2(dir % wide, dir / wide);
+	vec2 at = clamp(from / float(s) - vec2(first(level)), vec2(0.5), vec2(n) - 0.5);
+	return textureLod(farther, (vec2(tile * n) + at) / vec2(textureSize(farther, 0)), 0.0).rgb;
+}
+void main() {
+	ivec2 here = ivec2(gl_GlobalInvocationID.xy); int s = push.probe << push.level, wide = side(push.level); ivec2 n = count(push.level);
+	if (push.level > 0) {
+		ivec2 tile = here / n, probe = here - tile * n; if (tile.x >= wide || tile.y >= wide) return;
+		int dir = tile.x + tile.y * wide, all = wide * wide * 4; vec2 from = (vec2(first(push.level) + probe) + 0.5) * float(s); vec3 sum = vec3(0.0);
+		for (int k = 0; k < 4; ++k) {
+			float angle = (float(dir * 4 + k) + 0.5) / float(all) * TURN; vec2 to = vec2(cos(angle), sin(angle)); vec3 through, light = walk(from, to, push.near, push.far, push.stride, through);
+			sum += light + (through.r + through.g + through.b > 0.0 ? through * beyond(from, dir * 4 + k) : vec3(0.0));
+		}
+		imageStore(cascade, here, vec4(sum * 0.25, 1.0)); return;
+	}
+	if (any(greaterThanEqual(here, n))) return;
+	vec2 from = (vec2(first(0) + here) + 0.5) * float(s); vec3 sum = vec3(0.0); vec2 lean = vec2(0.0); float weight = 0.0;
+	for (int dir = 0; dir < 16; ++dir) {
+		float angle = (float(dir) + 0.5) / 16.0 * TURN; vec2 to = vec2(cos(angle), sin(angle)); vec3 through, light = walk(from, to, push.near, push.far, push.stride, through);
+		light += through * beyond(from, dir); sum += light; float w = max(light.r, max(light.g, light.b)); lean += to * w; weight += w;
+	}
+	sum /= 16.0; lean = weight > 1e-5 ? lean / weight : vec2(0.0);
+	// How much of this probe's own place is open air. Light is stored multiplied by it, so a plain filtered read of the field
+	// divided by this share never mixes in what a probe buried in a wall made of it.
+	vec2 at = (from - vec2(push.origin)) / float(push.medium); float body = 0.0; int r = max(s / push.medium, 1);
+	for (int y = 0; y < r; ++y) for (int x = 0; x < r; ++x) body += texelFetch(glow, clamp(ivec2(floor(at - float(r) * 0.5 + vec2(x, y) + 0.5)), ivec2(0), textureSize(glow, 0) - 1), 0).a;
+	float open = clamp(1.0 - body / float(r * r), 0.0, 1.0); open *= open;
+	vec4 now = vec4(sum * open, open), turn = vec4(lean * open, open, 1.0); ivec2 was = here + push.moved;
+	if (push.keep > 0.0 && all(greaterThanEqual(was, ivec2(0))) && all(lessThan(was, n))) {
+		// A cell that opened or closed starts afresh.
+		vec4 old = texelFetch(before, was, 0); if (abs(old.a - open) < 0.3) { now = mix(now, old, push.keep); turn = mix(turn, texelFetch(way_before, was, 0), push.keep); }
+	}
+	imageStore(cascade, here, now); imageStore(way, here, turn);
+}

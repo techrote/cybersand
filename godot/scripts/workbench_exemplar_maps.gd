@@ -19,10 +19,11 @@ const DISTRICTS := {
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["depth-lab","pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["depth-lab","Depth Laboratory","Five bays of things that look alike and are not. Picture… has the air. Blast the orange hanger at 612,118 with radius 8."],
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
 	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
@@ -134,11 +135,12 @@ static func _variant(row: Dictionary) -> Dictionary:
 	map.baseline.cells = cells
 	map.baseline.sha256 = preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)
 	map.cells = cells
-	for key: String in ["id","title","about","lights","backdrops","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
+	for key: String in ["id","title","about","lights","backdrops","air","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
 	return map
 
 
 static func read(id: String) -> Dictionary:
+	if id == "depth-lab": return preload("res://scripts/depth_laboratory.gd").map()
 	if id == "pressure":
 		var district := preload("res://scripts/pressure_district.gd")
 		var map := _variant(district.changes())
@@ -236,7 +238,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.enabled = true
 	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
-	for key: String in ["lights","backdrops"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
+	for key: String in ["lights","backdrops","air"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
 	document.presentation.fog_strength = float(row.fog)
 	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.

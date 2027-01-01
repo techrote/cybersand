@@ -1,0 +1,156 @@
+extends SceneTree
+## Matched stills and timings of authored maps in the ordinary Workbench, one map a process. Driven by depth.py.
+## DEPTH = {"views":[[x,y,w,h,name],...],"arms":{name:{setting:value}},"steps":[["blast",x,y,r]|["run",turns]|["still",tag]|["time",seconds,tag]]}
+## "still" photographs every view under every arm while paused. "time" holds the first view and measures each arm in
+## turn while the simulation runs, twice round, so that a slow drift lands on every arm alike.
+class FocusHost extends "res://scripts/main.gd":
+	func _actor_window_has_focus() -> bool: return true
+var host: Control
+var wb: Control
+var job: Dictionary = JSON.parse_string(OS.get_environment("DEPTH"))
+var out := OS.get_environment("OUT")
+var info := {"times":{}}
+
+func _initialize() -> void: run.call_deferred()
+
+func fail(why: String) -> void:
+	print("DEPTH FAIL ",why," ",wb.message if is_instance_valid(wb) else "")
+	quit(1)
+
+func until(condition: Callable, seconds: float = 150.0) -> bool:
+	var limit := Time.get_ticks_msec()+int(seconds*1000)
+	while not condition.call():
+		if Time.get_ticks_msec() > limit: return false
+		await process_frame
+	return true
+
+func wait(n: int) -> void:
+	for i: int in n: await process_frame
+
+func pause(on: bool) -> bool:
+	return await until(func() -> bool:
+		if host.paused == on: return true
+		wb.toggle_pause()
+		return host.paused == on,20.0)
+
+func percentiles(rows: PackedFloat64Array) -> Dictionary:
+	if rows.is_empty(): return {}
+	var s := rows.duplicate()
+	s.sort()
+	var n := s.size()
+	return {"n":n,"p50":snappedf(s[n/2],0.001),"p95":snappedf(s[n*95/100],0.001),"p99":snappedf(s[n*99/100],0.001),"worst":snappedf(s[n-1],0.001)}
+
+func relief() -> Control: return host.material_relief
+
+# The tools and the score would hide half of the picture. Nothing above or inside the World view is touched.
+func clear_desk(node: Node) -> void:
+	for child: Node in host.world_view.get_children():
+		var code: String = child.get_script().resource_path if child.get_script() != null else ""
+		if not code.is_empty() and not ["overlay","presentation","foreground","relief","piece"].any(func(word: String) -> bool: return word in code): child.modulate.a = 0.0
+	for child: Node in node.get_children():
+		if child == host.world_view: continue
+		if child.is_ancestor_of(host.world_view): clear_desk(child)
+		elif child is CanvasItem: child.modulate.a = 0.0
+		elif child is CanvasLayer: child.visible = false
+
+func set_arm(name_: String) -> void:
+	# A setting an older build does not know is carried and ignored, so one job runs on both.
+	if relief().has_method("take"): relief().take(job.arms[name_].merged({"follow":false}),true)
+	else: relief().settings.merge(job.arms[name_],true)
+
+func look(view: Array) -> void:
+	wb.set_camera(0)
+	wb._set_view(Vector2(view[0],view[1]),Vector2i(int(view[2]),int(view[3])))
+
+func still(tag: String) -> bool:
+	if not await pause(true): return false
+	for view: Array in job.views:
+		look(view)
+		for arm: String in job.arms:
+			set_arm(arm)
+			await wait(26)                       # eased lamps settle, and every block of the lit window has had its turn
+			await RenderingServer.frame_post_draw
+			var c: Rect2 = host.view_content_rect()
+			var t: Transform2D = host._world_view_screen_transform()
+			var name_ := "%s-%s%s.png" % [view[4],arm,"-"+tag if not tag.is_empty() else ""]
+			root.get_texture().get_image().get_region(Rect2i(Rect2(t*c.position,c.size*t.get_scale()))).save_png(out.path_join(name_))
+			print("STILL ",name_)
+	return true
+
+func timed(seconds: float, tag: String) -> bool:
+	look(job.views[0])
+	if not await pause(false): return false
+	var view := root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(view,true)
+	var all := {}
+	for round_: int in 2:
+		for arm: String in job.arms:
+			set_arm(arm)
+			await wait(30)
+			var rows: Dictionary = all.get_or_add(arm,{})
+			var last := Time.get_ticks_usec()
+			var end := last+int(seconds*5e5)
+			while last < end:
+				await process_frame
+				var now := Time.get_ticks_usec()
+				var sample := {"frame":(now-last)/1000.0,"draw_gpu":RenderingServer.viewport_get_measured_render_time_gpu(view),
+					"draw_cpu":RenderingServer.viewport_get_measured_render_time_cpu(view),"light_pass":relief().pass_ms,
+					"native_step":float(host.latest_snapshot.render_worker_step_time_ms)}
+				for key: String in relief().pass_breakdown: if key != "gpu_frame": sample["pass_"+key] = relief().pass_breakdown[key]
+				for key: String in sample: rows.get_or_add(key,PackedFloat64Array()).append(sample[key])
+				last = now
+	for arm: String in all:
+		var table := {}
+		for key: String in all[arm]: table[key] = percentiles(all[arm][key])
+		var gpu := PackedFloat64Array()
+		for i: int in all[arm].draw_gpu.size(): gpu.append(all[arm].draw_gpu[i]+all[arm].light_pass[i])
+		table.total_gpu = percentiles(gpu)
+		info.times[arm+("-"+tag if not tag.is_empty() else "")] = table
+	return await pause(true)
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	set_meta("cybersand_feature","shared_workbench")
+	root.unfocusable = true
+	root.mouse_passthrough = true
+	host = load("res://main.tscn").instantiate()
+	host.set_script(FocusHost)
+	root.add_child(host)
+	current_scene = host
+	if not await until(func() -> bool:
+		wb = host.shared_workbench
+		return wb != null and host.latest_snapshot != null and not wb.applied.is_empty() and not wb.busy(true) and not wb.presenting):
+		fail("the map did not open"); return
+	if job.get("breakable",false) and not await until(func() -> bool: return wb.breakable.awake): fail("Breakable did not wake"); return
+	if not await pause(true): fail("no pause"); return
+	wb.workspace_layout.set_collapsed(true)
+	clear_desk(host)
+	await wait(20)
+	if not is_instance_valid(relief()) or not relief().error.is_empty(): fail("no lit renderer"); return
+	relief().settings.still = float(job.get("still",1.0))
+	info.merge({"map":args,"device":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),
+		"window":[root.size.x,root.size.y],"extent":[host.world_extent.x,host.world_extent.y],"lights":relief()._placed_lights().size()})
+	for step: Array in job.steps:
+		match step[0]:
+			"still":
+				if not await still(str(step[1])): fail("still"); return
+			"time":
+				relief().settings.still = 0.0
+				if not await timed(float(step[1]),str(step[2])): fail("time"); return
+				relief().settings.still = float(job.get("still",1.0))
+			"blast":
+				wb.breakable.radius = int(step[3])
+				if not wb.breakable.blast(Vector2i(int(step[1]),int(step[2]))): fail("blast"); return
+			"run":
+				var ctl: Node = host.workbench_mechanics
+				var from: int = ctl.completed_intervals if is_instance_valid(ctl) else int(host.latest_snapshot.tick_index)
+				if not await pause(false): fail("run"); return
+				if not await until(func() -> bool: return (ctl.completed_intervals if is_instance_valid(ctl) else int(host.latest_snapshot.tick_index)) >= from+int(step[1])): fail("turns"); return
+				if not await pause(true): fail("stop"); return
+	info["view_cells"] = [host.current_view_size.x,host.current_view_size.y]
+	info["points_in_range"] = relief().shadow_slots
+	info["vram_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.0,0.1)
+	info["healthy"] = not host.simulation_worker.has_failed()
+	print("DEPTH ",JSON.stringify(info))
+	quit(0)

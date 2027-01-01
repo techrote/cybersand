@@ -16,11 +16,36 @@ const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built
 	["shafts","Beams in air",1.6,"Dust, smoke and steam show a beam passing"],["haze","Distance haze",1.0,"Mist over what lies behind the play layer"],
 	["bloom","Bloom",1.6,"Light spilling from the brightest parts"],["exposure","Exposure",1.6,"Never changes by itself"],
 	["contrast","Contrast",1.6,"1 leaves the picture as painted"],["colour","Colour",1.6,"0 is grey, 1 as painted"]]
+# The air between the layers, and help in telling what blocks a player. 0 switches a row off.
+const AIR_ROWS := [["area","Glowing surfaces","Every lit panel, tube and fire lights the room as the shape it is. 0 goes back to separate round lamps"],
+	["carry","Light carries","How far light goes before clear air has taken most of it"],
+	["soft","Shadow softness","Widens or sharpens the edge of every placed light's shadow. 1 is as authored"],
+	["aim","Beams or glow","Right: narrow beams stand out in the air. Left: light spreads through the room"],
+	["air","Air density","Dust, steam and damp between the layers, lit by the lamps around it"],
+	["drift","Drifting banks","How uneven the air is"],["settle","Lies on floors","Air gathers over solid ground"],
+	["depth","Distance haze","A layer further back loses colour and contrast"],
+	["ground","Shade behind","What stands in front darkens what hangs behind it"],
+	["rim","Edge light","Light behind a body catches its outline"]]
+const SWITCHED := ["area","air","depth","ground","rim"]
+const MODES := ["Off","Mark what blocks","Show the way through","Distance alone","Show the facts"]
+const MODE_TIPS := ["The air follows distance and light only","Haze lies on everything that stops a walker","Haze stands in recesses and scenery. Floors and ladders stay clear",
+	"Even air, thicker with every layer","Orange blocks. Green is a one-way deck or ladder. Yellow is loose or liquid. Blue hangs behind"]
+const DEPTH := {"mode":0.0,"select":0.7,"volume":1.0,"far":1.0,"steady":0.6}
+const MOST := {"mode":4.0,"quality":2.0,"volume":2.0,"far":2.0,"soft":2.0,"select":1.5,"steady":1.0}
 const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
 const PREVIEW := "WebGL preview · No shadows, mount damage, material relief or automatic lights."
 const PREVIEW_KEYS := ["ambient", "placed", "torch"]
 var wb: Control
-var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0})
+var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0,"follow":true}).merged(DEPTH).merged(CyberAirPresets.values("industrial"))
+var _air_page: VBoxContainer
+var _air_rows := {}                        # value -> [slider, figure, switch or null]
+var _before := {}                          # what a row was at before it was switched off
+var _preset := OptionButton.new()
+var _mode := OptionButton.new()
+var _volume := OptionButton.new()
+var _far := OptionButton.new()
+var _tint := ColorPickerButton.new()
+var _air_note := Label.new()
 var _on := CheckButton.new()
 var _state := Label.new()
 var _painted := CheckButton.new()
@@ -40,6 +65,7 @@ func mount(bench: Control) -> void:
 	if saved is Dictionary: take(saved)
 	for argument: String in OS.get_cmdline_user_args():           # --picture=performance, balanced or high
 		if argument.begins_with("--picture="): values.quality = float(maxi(0,["performance","balanced","high"].find(argument.trim_prefix("--picture="))))
+		if argument.begins_with("--picture="): values.volume = values.quality
 	var box := VBoxContainer.new()
 	add_child(box)
 	var top := HBoxContainer.new()
@@ -57,7 +83,9 @@ func mount(bench: Control) -> void:
 	top.add_child(reset)
 	for text: String in LEVELS: _level.add_item(text)
 	_level.tooltip_text = "Performance shortens local light and halves the rays of placed lights. The materials and the lights themselves stay."
-	_level.item_selected.connect(func(i: int) -> void: change("quality",float(i)))
+	_level.item_selected.connect(func(i: int) -> void:
+		values.volume = float(i)
+		change("quality",float(i)))
 	top.add_child(_level)
 	_level.visible = not OS.has_feature("web")
 	var bare := Button.new()
@@ -97,6 +125,7 @@ func mount(bench: Control) -> void:
 		line.add_child(figure)
 		_sliders[row[0]] = [slider,figure]
 		grid.add_child(line)
+	if not OS.has_feature("web"): _build_air(box)
 	var machines := HFlowContainer.new()
 	box.add_child(machines)
 	for row: Array in [[_painted,"Painted machines","Off shows the bare collider shapes","painted"],[_contact,"Contact shadows","Dark where a machine meets the ground, and a landing mark below it","contact"],[_names,"Names in play","Name tags always show while paused. This keeps them on while playing","names"]]:
@@ -133,8 +162,9 @@ func _fallback_notice(text: String) -> void:
 
 # From a file: what is not a known switch or a strength within reach is left as it was.
 func take(look: Dictionary) -> void:
-	for key: String in ["on"]+MACHINES.keys(): if look.get(key) is bool: values[key] = look[key]
-	for key: String in NIGHT.keys()+["quality"]: if key != "on" and look.get(key) is float and is_finite(look[key]): values[key] = clampf(look[key],0.0,2.0 if key == "quality" else 1.6)
+	for key: String in ["on","follow"]+MACHINES.keys(): if look.get(key) is bool: values[key] = look[key]
+	for key: String in NIGHT.keys()+["quality"]+DEPTH.keys()+CyberAirPresets.RANGES.keys():
+		if key != "on" and look.get(key) is float and is_finite(look[key]): values[key] = clampf(look[key],0.0,CyberAirPresets.RANGES[key][1] if CyberAirPresets.RANGES.has(key) else MOST.get(key,1.6))
 
 func change(key: String, value: Variant) -> void:
 	if values.get(key) == value: return
@@ -145,6 +175,8 @@ func change(key: String, value: Variant) -> void:
 func suggest(look: Dictionary) -> void:
 	for key: String in NIGHT:
 		if key != "on" and look.has(key): values[key] = float(look[key])
+	for key: String in DEPTH.keys()+CyberAirPresets.RANGES.keys(): if look.has(key): values[key] = float(look[key])
+	if look.has("follow"): values.follow = bool(look.follow)
 	apply(false)
 
 func apply(keep: bool = true) -> void:
@@ -161,6 +193,7 @@ func apply(keep: bool = true) -> void:
 	for key: String in _sliders:
 		_sliders[key][0].set_value_no_signal(values[key])
 		_sliders[key][1].text = "%.2f" % values[key]
+	_show_air()
 	_state.text = reason if not reason.is_empty() else "Running on %s." % RenderingServer.get_video_adapter_name() if values.on else "Off. The ordinary picture is unchanged."
 	if not values.on and not CyberMaterialRelief.available().is_empty(): _state.text = CyberMaterialRelief.available()
 	if OS.has_feature("web") and reason.is_empty():
@@ -170,12 +203,160 @@ func apply(keep: bool = true) -> void:
 	var file := FileAccess.open(FILE,FileAccess.WRITE)
 	if file != null: file.store_string(JSON.stringify(values))
 
+func _build_air(box: VBoxContainer) -> void:
+	_air_page = VBoxContainer.new()
+	_air_page.name = "DepthAndAir"
+	box.add_child(HSeparator.new())
+	box.add_child(_air_page)
+	var line := HFlowContainer.new()
+	_air_page.add_child(line)
+	var title := Label.new()
+	title.text = "Depth and air"
+	line.add_child(title)
+	for id: String in CyberAirPresets.NAMES: _preset.add_item(CyberAirPresets.NAMES[id])
+	_preset.add_item("Your own")
+	_preset.add_item("The map's own")
+	_preset.tooltip_text = "A starting point. The picture fades to it, and every slider below stays yours to move"
+	_preset.item_selected.connect(_pick_preset)
+	line.add_child(_preset)
+	var keep := Button.new()
+	keep.text = "Keep with map"
+	keep.tooltip_text = "Save these values in the scene beside its lights. Save start writes the file. Zones of the map stay"
+	keep.pressed.connect(keep_with_map)
+	line.add_child(keep)
+	_tint.custom_minimum_size = Vector2(44,0)
+	_tint.edit_alpha = false
+	_tint.tooltip_text = "Colour of unlit air"
+	_tint.color_changed.connect(func(c: Color) -> void:
+		values.follow = false
+		values.merge({"tint_r":c.r,"tint_g":c.g,"tint_b":c.b},true)
+		apply())
+	line.add_child(_tint)
+	var help := HFlowContainer.new()
+	_air_page.add_child(help)
+	for row: Array in [[_mode,MODES,"mode","What blocks a player, from the published colliders and never from how a thing looks"],
+			[_volume,["Coarse air","Balanced air","Fine air"],"volume","How finely light and air are worked out. Coarse works the light out every other frame"],
+			[_far,["Less detail everywhere","Less detail far out","Full detail everywhere"],"far","What is given up when a cell is hardly a pixel"]]:
+		for text: String in row[1]: row[0].add_item(text)
+		row[0].tooltip_text = row[3]
+		row[0].item_selected.connect(func(i: int) -> void: change(row[2],float(i)))
+		help.add_child(row[0])
+	for i: int in MODES.size(): _mode.set_item_tooltip(i,MODE_TIPS[i])
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",18)
+	_air_page.add_child(grid)
+	for row: Array in AIR_ROWS+[["select","Strength of marking","How strongly the choice above shows"],["steady","Steady air","Smooths light and air over a few frames. 0 follows every frame"]]:
+		var key: String = row[0]
+		var cells := HBoxContainer.new()
+		var box_: CheckBox = null
+		var label := Label.new()
+		label.text = row[1]
+		label.custom_minimum_size.x = 120
+		if key in SWITCHED:
+			box_ = CheckBox.new()
+			box_.text = row[1]
+			box_.custom_minimum_size.x = 120
+			box_.tooltip_text = "Off, or back to where it was"
+			box_.toggled.connect(_switch.bind(key))
+			cells.add_child(box_)
+			label.free()
+		else: cells.add_child(label)
+		var slider := HSlider.new()
+		slider.max_value = CyberAirPresets.RANGES[key][1] if CyberAirPresets.RANGES.has(key) else MOST[key]
+		slider.step = 0.05
+		slider.custom_minimum_size = Vector2(190,20)
+		slider.tooltip_text = row[2]
+		slider.value_changed.connect(func(v: float) -> void:
+			if CyberAirPresets.RANGES.has(key): _own()
+			change(key,v))
+		cells.add_child(slider)
+		var figure := Label.new()
+		figure.custom_minimum_size.x = 36
+		cells.add_child(figure)
+		_air_rows[key] = [slider,figure,box_]
+		grid.add_child(cells)
+	_air_note.add_theme_font_size_override("font_size",12)
+	_air_page.add_child(_air_note)
+
+
+# A hand on a slider takes over from the map, starting where the picture stands.
+func _own() -> void:
+	if not values.follow or _map_air().is_empty(): return
+	values.follow = false
+	var relief: Variant = wb.host.material_relief
+	if is_instance_valid(relief): for key: String in CyberAirPresets.RANGES: values[key] = float(relief.settings[key])
+
+
+func _map_air() -> Dictionary:
+	return wb.strata.air() if is_instance_valid(wb.strata) else {}
+
+
+func _pick_preset(i: int) -> void:
+	var ids := CyberAirPresets.NAMES.keys()
+	values.follow = i == ids.size()+1
+	if i < ids.size(): values.merge(CyberAirPresets.values(ids[i]),true)
+	apply()
+
+
+func _switch(on: bool, key: String) -> void:
+	_own()
+	if on: values[key] = float(_before.get(key,CyberAirPresets.RANGES[key][2]))
+	else:
+		if float(values[key]) > 0.0: _before[key] = values[key]
+		values[key] = 0.0
+	apply()
+
+
+## The player's present air becomes the map's. Any zones the map has stay as they are.
+func keep_with_map() -> bool:
+	var air := _map_air().duplicate(true)
+	if air.is_empty(): air = CyberAirPresets.fresh()
+	var relief: Variant = wb.host.material_relief
+	var now := {}
+	for key: String in CyberAirPresets.RANGES: now[key] = snappedf(float(values[key]) if not values.follow or not is_instance_valid(relief) else float(relief.settings[key]),0.001)
+	air.preset = _preset_of(now,"industrial")
+	air["values"] = {}
+	var base := CyberAirPresets.values(air.preset)
+	for key: String in now: if not is_equal_approx(now[key],base[key]): air["values"][key] = now[key]
+	var done: bool = wb.ensure_strata().set_scenery({"air":air})
+	if done: values.follow = true
+	apply()
+	return done
+
+
+func _preset_of(now: Dictionary, otherwise: String) -> String:
+	for id: String in CyberAirPresets.NAMES:
+		var all := CyberAirPresets.values(id)
+		if all.keys().all(func(key: String) -> bool: return absf(float(now[key])-float(all[key])) < 0.011): return id
+	return otherwise
+
+
+func _show_air() -> void:
+	if _air_page == null: return
+	var own := _map_air()
+	var ids := CyberAirPresets.NAMES.keys()
+	var id := _preset_of(values,"")
+	_preset.set_item_disabled(ids.size()+1,own.is_empty())
+	_preset.select(ids.size()+1 if values.follow and not own.is_empty() else ids.find(id) if not id.is_empty() else ids.size())
+	_mode.select(int(values.mode))
+	_volume.select(int(values.volume))
+	_far.select(int(values.far))
+	_tint.color = Color(values.tint_r,values.tint_g,values.tint_b)
+	for key: String in _air_rows:
+		_air_rows[key][0].set_value_no_signal(values[key])
+		_air_rows[key][1].text = "%.2f" % values[key]
+		if _air_rows[key][2] != null: _air_rows[key][2].set_pressed_no_signal(float(values[key]) > 0.0)
+	_air_note.text = MODE_TIPS[int(values.mode)]
+
+
 func _process(_delta: float) -> void:
 	if not visible or not values.on or wb.host.material_relief == null: return
 	if OS.has_feature("web"):
 		_state.text = "%d visible light points · %s" % [wb.host.material_relief.preview_points, PREVIEW]
 		return
 	_state.text = "%s · light and shadow %.2f ms of GPU time a frame, before the drawing itself" % [RenderingServer.get_video_adapter_name(),wb.host.material_relief.pass_ms]
+	if _air_page != null and int(values.mode) > 0 and wb.host.material_relief.depth.source == "none": _air_note.text = "Nothing has published colliders yet. Add an actor or turn Breakable on, and this fills in."
 
 func open() -> bool:
 	if OS.has_feature("web"): popup_centered_clamped(Vector2i(760,190))

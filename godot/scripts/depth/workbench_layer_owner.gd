@@ -279,7 +279,11 @@ func set_scenery(patch: Dictionary) -> bool:
 	if _document.is_empty(): last_error = "Strata has not been initialized."
 	elif patch.has("lights") and not Document.Lights.valid(patch.lights,Document.extent_of(_document)): last_error = "Those lights cannot be placed here."
 	elif patch.has("backdrops") and not Document.Backdrops.valid(patch.backdrops): last_error = "Those backdrop sheets are not valid."
+	elif patch.has("air") and not patch.air.is_empty() and not CyberAirPresets.valid(patch.air,Document.extent_of(_document)): last_error = "Those air settings are not valid."
 	if not last_error.is_empty(): return false
+	if patch.has("air"):
+		if patch.air.is_empty(): _document.presentation.erase("air")
+		else: _document.presentation.air = CyberAirPresets.canonical(patch.air)
 	for key: String in ["lights","backdrops"]:
 		if not patch.has(key): continue
 		if patch[key].is_empty(): _document.presentation.erase(key)

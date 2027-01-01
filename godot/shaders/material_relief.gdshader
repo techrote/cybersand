@@ -36,6 +36,24 @@ uniform float mirror = 0.0;
 uniform float foliage = 0.0;
 uniform float clock = 0.0;
 uniform float flame = 1.0;
+uniform bool fine = true;                    // false when a cell is too small on screen for its grain to be seen
+// The air between the layers. See depth_air.compute.txt and depth_field.gd.
+uniform bool air_on = false;
+uniform sampler2D air_map : filter_linear, repeat_disable;      // light hanging in the air, a: how thick it is
+uniform sampler2D sight_map : filter_linear, repeat_disable;    // solid ground: here, near, wide; a: one-way lip or ladder
+uniform sampler2D ground_map : filter_nearest, repeat_disable;  // World cells, 1 where a published collider stands
+uniform sampler2D passage_map : filter_nearest, repeat_disable; // World cells, one-way lips and ladders
+uniform bool ground_known = false;            // false while nobody has published colliders: then nothing is called solid
+uniform float air_grain = 2.0;
+uniform vec3 layer_back = vec3(0.22, 0.5, 1.0);  // how far back the dressing, the wall and the vista hang
+uniform vec3 air_tint = vec3(0.10, 0.15, 0.20);
+uniform float how_air = 0.0;                  // density
+uniform float how_depth = 0.0;                // how much a layer's distance takes its colour and contrast
+uniform float how_ground = 0.0;               // shade that solid ground throws on what hangs behind it
+uniform float how_rim = 0.0;
+uniform int how_mode = 0;                     // 1 haze gathers on what blocks, 2 on what does not, 3 by distance alone, 4 shows the facts as colours
+uniform float how_select = 0.0;
+uniform vec4 pilot = vec4(0.0);
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float smooth_noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(noise(i), noise(i + vec2(1.0, 0.0)), f.x), mix(noise(i + vec2(0.0, 1.0)), noise(i + vec2(1.0)), f.x), f.y); }
 // Tongues of flame at this cell. rgb the flame, a how much of what lies behind it still shows through is 1 - a.
@@ -103,7 +121,7 @@ void fragment() {
 		bool solid = kind > 0.955, leaf = kind > 0.9 && !solid, grain = kind > 0.6 && kind < 0.8, liquid = kind > 0.4 && kind < 0.6, gas = kind > 0.25 && kind < 0.4;
 		vec4 coat = vec4(1.0, 0.0, 0.0, 0.0);
 		if (surface > 0.0 && id != 0) { coat = back ? texelFetch(wall_skin, at, 0) : texelFetch(skin, at, 0); coat.x = mix(1.0, coat.x, surface); coat.yzw *= min(surface, 1.0); }
-		if (coat.z > 0.0) {
+		if (coat.z > 0.0 && fine) {
 			// Smooth away the palette's speckle, inside this material only, and let the surface below speak.
 			vec2 middle = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; vec3 all_ = texture(picture, middle).rgb; float n = 1.0;
 			for (int k = 0; k < 8; k++) {
@@ -206,6 +224,58 @@ void fragment() {
 				float a = 1.0 - exp(-air.z * mix(4.6 * (0.35 + 1.3 * roll), 3.4 * (0.75 + 0.5 * roll), share)); result = mix(result, mix(smoke, steam, smoothstep(0.15, 0.85, share)), a * mix(0.93, 0.86, share) * min(flame, 1.0));
 			}
 			vec4 f = tongues(over, q, clamp(air.z * 1.6, 0.0, 1.0)); result = mix(result, f.rgb, f.a * min(flame, 1.0));
+		}
+		if (air_on) {
+			// Everything here is a picture over facts the solver published. A rear layer may hide what is behind it; it is never solid.
+			vec2 grid = floor(point) + vec2(0.5), on_air = (grid - window_origin) / air_grain / vec2(textureSize(air_map, 0));
+			vec4 hung = texture(air_map, on_air), near = texture(sight_map, on_air); ivec2 home = ivec2(floor(point));
+			bool block = ground_known && texelFetch(ground_map, home, 0).r > 0.5, sign_ = !back && from.a < 0.0, play = !back && !sign_;
+			float away = back ? (id != 0 ? layer_back.y : layer_back.z) : sign_ ? layer_back.x : 0.0, shines = back ? 0.0 : clamp(self, 0.0, 1.0);
+			vec3 lit_air = hung.rgb; float thick = how_mode == 3 ? how_air : hung.a * how_air;        // by distance alone: no drifting banks
+			// The pilot's own surroundings stay clear enough to read a body against.
+			if (pilot.w > 0.0) thick *= 1.0 - 0.45 * exp(-dot(grid - pilot.xy, grid - pilot.xy) / max(pilot.z * pilot.z * 7.0, 1.0));
+			if (away > 0.0) {
+				float shade = smoothstep(0.02, 0.80, near.g) * 0.80 + near.b * 0.20;
+				result *= 1.0 - clamp(how_ground * shade * (0.45 + 0.5 * min(away, 1.0)), 0.0, 0.88) * (1.0 - 0.7 * shines);
+				float grade = clamp(how_depth * away, 0.0, 1.0) * (1.0 - 0.55 * shines);
+				result = mix(result, vec3(tone(result)) * (air_tint / max(tone(air_tint), 0.02)), grade * 0.50) * (1.0 - 0.14 * grade);
+			}
+			// What one can stand on keeps its full tone while everything behind it gives some up.
+			if (play && solid) result *= 1.0 + 0.16 * min(how_depth, 1.0);
+			if (play && solid && how_rim > 0.0) {
+				// Light from behind and beside catches the outline of a body, from the side it comes from.
+				vec2 texel = vec2(1.0) / vec2(textureSize(sight_map, 0)), out_ = -vec2(texture(sight_map, on_air + vec2(texel.x, 0.0)).g - texture(sight_map, on_air - vec2(texel.x, 0.0)).g, texture(sight_map, on_air + vec2(0.0, texel.y)).g - texture(sight_map, on_air - vec2(0.0, texel.y)).g);
+				float steep = length(out_); if (steep > 0.01) {
+					out_ /= steep; float edge = 0.0; for (int k = 1; k <= 2; k++) { ivec2 q = home + ivec2(round(out_ * float(k))); if (texelFetch(cue, clamp(q - ivec2(window_origin), ivec2(0), ivec2(window_size) - 1), 0).w < 0.45 || texelFetch(way, clamp(q - ivec2(window_origin), ivec2(0), ivec2(window_size) - 1), 0).a < 0.0) { edge = k == 1 ? 1.0 : 0.42; break; } }
+					if (edge > 0.0) { vec3 behind = texture(air_map, on_air + out_ * 5.0 / air_grain * texel).rgb; result += (behind * (0.35 + base * 1.3) + air_tint * 0.35 * max(-out_.y, 0.0)) * edge * how_rim * (1.0 - 0.6 * clamp(tone(result), 0.0, 1.0)); }
+				}
+			}
+			float extra = 0.0; vec3 extra_light = vec3(0.0);
+			if (how_select > 0.0 && how_mode == 1 && ground_known) {
+				// Haze lies on whatever would stop a walker, thickest along its face, and leaves the rest of the picture alone.
+				float curl = smooth_noise(grid / vec2(11.0, 7.0) + vec2(clock * 0.34, -clock * 0.12)) * 0.6 + smooth_noise(grid / vec2(4.3, 3.1) - vec2(clock * 0.5, clock * 0.21)) * 0.4;
+				if (block) { float face = 1.0 - smoothstep(0.45, 0.98, near.g); extra = how_select * (0.13 + 0.50 * face * (0.55 + 0.9 * curl)) * (1.0 - 0.8 * shines); extra_light = (vec3(0.26, 0.42, 0.50) + lit_air * 0.8) * (0.5 + 0.5 * face); }
+				else if (away > 0.0) result *= 1.0 - 0.16 * min(how_select, 1.0) * (1.0 - shines);
+				else if (away == 0.0 && !block) result *= 1.0 - 0.06 * min(how_select, 1.0);
+			} else if (how_select > 0.0 && how_mode == 2 && ground_known) {
+				// Haze stands in the recesses and drains away from the ground one can use. Play matter that blocks nobody is thinly veiled.
+				float clear_ = clamp(near.b * 1.25 + near.a * 0.8, 0.0, 1.0);
+				if (away > 0.0) { extra = how_select * (0.30 + 0.42 * min(away, 1.0)) * (1.0 - 0.62 * clear_) * (1.0 - 0.6 * shines); extra_light = air_tint * 1.5 + lit_air * 0.55; }
+				else if (!block && solid) { extra = how_select * 0.30 * (1.0 - shines); extra_light = air_tint * 1.5 + lit_air * 0.4; }
+				if (block) { float top_ = float(texelFetch(ground_map, home - ivec2(0, 1), 0).r < 0.5) + 0.45 * float(texelFetch(ground_map, home - ivec2(0, 2), 0).r < 0.5); result += (vec3(0.10, 0.13, 0.13) + lit_air * 0.35 + base * 0.25) * min(top_, 1.0) * min(how_select, 1.2); }
+			}
+			if (away > 0.0) {
+				float veil = (1.0 - exp(-thick * away * 1.15)) * (1.0 - 0.5 * shines);
+				// The lamps light the room's own air. Past an opening there is only distance, so a view out is hazed and not flooded.
+				float room = back && id == 0 ? 0.45 : 1.0; veil *= mix(0.72, 1.0, room);
+				result = result * (1.0 - veil) + (air_tint * (0.45 + 0.75 * ambient) + lit_air * 1.25 * room) * veil * (vec3(1.0) - 0.35 * clamp(result, 0.0, 1.0));
+			} else if (!solid && thick > 0.0) result += lit_air * (1.0 - exp(-thick * 0.14));
+			result = mix(result, extra_light, clamp(extra, 0.0, 0.85));
+			if (how_mode == 4) {
+				vec3 fact = block ? vec3(0.95, 0.34, 0.16) : play && id != 0 ? vec3(0.95, 0.85, 0.25) : sign_ ? vec3(0.20, 0.62, 0.80) : back && id != 0 ? vec3(0.16, 0.30, 0.62) : vec3(0.05, 0.07, 0.16);
+				float pass_ = texelFetch(passage_map, home, 0).r; if (pass_ > 0.2 && !block) fact = pass_ > 0.7 ? vec3(0.30, 0.95, 0.45) : vec3(0.65, 0.95, 0.45);
+				result = mix(vec3(tone(result)), fact, 0.72) * (0.45 + 0.75 * tone(result) + 0.25);
+			}
 		}
 		// Keep hue when a cell runs out of range.
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));

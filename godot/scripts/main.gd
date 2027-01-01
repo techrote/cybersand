@@ -10407,7 +10407,7 @@ func set_material_relief(values: Dictionary) -> String:
 			material_relief = null
 			return reason
 		order_world_layers()
-	material_relief.settings.merge(values,true)
+	material_relief.take(values)
 	return ""
 
 

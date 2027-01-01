@@ -30,6 +30,8 @@ uniform float clarity_strength = 0.0;
 // presentation shadows/clarity. These never request a native capture or ACK.
 uniform sampler2D play_cells : filter_nearest, repeat_disable;
 uniform bool play_mask_available = false;
+// One texel a material, from the catalogue. See material_optics.gd.
+uniform sampler2D optics : filter_nearest, repeat_disable;
 uniform vec2 play_offset = vec2(0.0);
 uniform float shadow_strength = 0.0;
 uniform vec2 shadow_offset = vec2(5.0, 8.0);
@@ -85,14 +87,12 @@ float occupied(vec2 point) {
 }
 
 float architectural_occluder(vec2 point) {
-    float id = play_material(point);
-    // Complete admitted Solid set in native/include/cybersand/material.hpp.
-    // Reserved10 is excluded. Gases/free liquids/powders do not become opaque
-    // architectural casters merely because nonempty. This is a stylised mask,
-    // not physical transmission: native glass remains an optional solid caster.
-    if (id == 1.0 || id == 5.0 || id == 7.0 || id == 9.0 || id == 11.0 || id == 18.0 || id == 28.0 || id == 31.0 || id == 35.0) return 1.0;
-    if (id >= 38.0 && id <= 131.0) return 1.0;
-    return 0.0;
+    // Every valid Solid in the catalogue, whatever its number, with named
+    // exceptions for panes, open work and thin growth. Gases, free liquids and
+    // powders do not become architectural casters merely because nonempty.
+    // This says what stops light. It never says what stops a player.
+    int id = int(play_material(point));
+    return id < textureSize(optics, 0).x ? texelFetch(optics, ivec2(id, 0), 0).r : 0.0;
 }
 
 float architectural_shadow(vec2 point) {

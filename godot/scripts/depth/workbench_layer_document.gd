@@ -37,7 +37,7 @@ const GROWTH_RULES := ["falls", "scripted", "effects", "background"]
 # "near", or absent: all but the farthest, which is mostly sky. "keep_walls" are areas that never do: x, y, width, height.
 const BACK_WALLS := ["near", "scripted", "all", "stay"]
 const MAX_KEPT := 64
-const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls", "far_bitmap", "lights", "backdrops"]
+const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls", "far_bitmap", "lights", "backdrops", "air"]
 const PLANE_KEYS := ["id", "revision", "bounds", "visible", "locked", "opacity", "depth", "clock", "rectangles"]
 const CLOCK_KEYS := ["mode", "rate_hz", "paused"]
 const MANIFEST_KEYS := ["format", "version", "starting_setup", "scene", "play_source"]
@@ -150,6 +150,7 @@ static func validate(document: Variant) -> String:
 	if presentation.has("far_bitmap") and not FarBitmap.valid(presentation.far_bitmap):
 		return "Invalid distant sky or damaged embedded PNG."
 	if presentation.has("lights") and not Lights.valid(presentation.lights,extent): return "Invalid placed lights."
+	if presentation.has("air") and not CyberAirPresets.valid(presentation.air,extent): return "Invalid air settings."
 	if presentation.has("backdrops") and not Backdrops.valid(presentation.backdrops): return "Invalid backdrop sheets."
 	if not document.planes is Array or document.planes.size() != IDS.size():
 		return "A Strata scene must declare exactly four planes."
@@ -208,6 +209,7 @@ static func canonical(document: Dictionary) -> Dictionary:
 	result.extent = Array(PackedInt32Array(result.extent))
 	if result.presentation.has("lights"): result.presentation.lights = Lights.canonical(result.presentation.lights)
 	if result.presentation.has("backdrops"): result.presentation.backdrops = Backdrops.canonical(result.presentation.backdrops)
+	if result.presentation.has("air"): result.presentation.air = CyberAirPresets.canonical(result.presentation.air)
 	for row: Dictionary in result.planes:
 		row.revision = int(row.revision)
 		row.bounds = Array(PackedInt32Array(row.bounds))

@@ -19,6 +19,7 @@ const AT := """{
 const TAIL := """
 uniform sampler2D start_cells : filter_nearest, repeat_disable;    // RGBA8, same layout as the authored World
 uniform sampler2D shading : filter_nearest, repeat_disable;        // CyberMaterialShading, seven texels a material
+uniform sampler2D optics : filter_nearest, repeat_disable;         // CyberMaterialOptics, one texel a material
 uniform sampler2D piece_lit : filter_nearest, repeat_disable;
 uniform sampler2D piece_way : filter_nearest, repeat_disable;
 uniform bool piece_placed = false;          // false: the origin is not known. No looks and no fresh faces
@@ -175,7 +176,8 @@ void fragment() {
 			coverage = 0.30;
 		}
 		if (caster == 0) discard;
-		if (caster == 35 || caster == 55 || caster == 71 || caster == 72 || caster == 260) coverage *= 0.44;
+		float stops = caster < textureSize(optics, 0).x ? texelFetch(optics, ivec2(caster, 0), 0).r : 1.0;
+		if (stops > 0.05) coverage *= stops;
 		COLOR = vec4(0.01, 0.022, 0.032, coverage * min(1.0,piece_shadow));
 	}
 }

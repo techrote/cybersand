@@ -455,7 +455,7 @@ func relief_planes() -> Dictionary:
 		if not effective_visible(id) or not _surfaces.has(id): continue
 		var painted: ShaderMaterial = _surfaces[id]._material
 		var proof := id == _proof_plane and is_instance_valid(_proof_texture) and _proof_texture.has_meta(&"workbench_art_preview")
-		result[id] = {"cells":_proof_texture if proof else _surfaces[id].displayed_cells(),"shift":_shift(id),
+		result[id] = {"cells":_proof_texture if proof else _surfaces[id].displayed_cells(),"shift":_shift(id),"depth":float(_plane(id).get("depth",0.0)),
 			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
 	return result
 
@@ -675,7 +675,7 @@ func _apply_visibility() -> void:
 
 
 func apply_scenery(shown: Dictionary) -> void:
-	for key: String in ["lights","backdrops"]:
+	for key: String in ["lights","backdrops","air"]:
 		if shown.has(key): _document.presentation[key] = shown[key].duplicate(true)
 		else: _document.presentation.erase(key)
 	_place_sheets()
