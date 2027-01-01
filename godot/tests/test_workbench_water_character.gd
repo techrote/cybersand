@@ -238,10 +238,10 @@ func distance_detail() -> void:
 	for at: int in range(0,list.size(),3): counted[list[at+2]] += 1
 	check(list.size()%3 == 0 and counted[0] > 0 and counted[2] > 0,"chunks are listed by tier %s" % [counted])
 	for i: int in 3: await process_frame
-	check(is_instance_valid(page._tiers) and page._tiers.visible,"the canvas is coloured")
+	check(is_instance_valid(page._tiers) and page._tiers.visible and page._tiers.map_rect().has_area(),"the map of tiers is drawn")
 	page.show_tiers.button_pressed = false
 	for i: int in 2: await process_frame
-	check(not page._tiers.visible,"and plain again")
+	check(not page._tiers.visible,"and gone again")
 	var lossy := detailed.duplicate()
 	lossy.merge({"workbench_wave_lod_crumb":8,"workbench_wave_lod_crumb_limit":1000},true)
 	check((await ask(lossy,0)).get("accepted",false),"drops may be lost")

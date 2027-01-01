@@ -124,8 +124,8 @@ func build(owner: Control, workbench: Control, row_factory: Callable, body: Cont
 	row.add_child(lossy)
 	_spin(row,limit,0.01,10.0,0.01,0.1,"%")
 	limit.tooltip_text = "The most that may ever be lost, as a share of all the Water in this World."
-	show_tiers.text = "Show"
-	show_tiers.tooltip_text = "Colour the canvas by law: green near, amber coarse, violet far. Water asleep has no colour."
+	show_tiers.text = "Map"
+	show_tiers.tooltip_text = "A small map of the whole World by law: green near, amber coarse, violet far, white the view. Water asleep has no colour."
 	row.add_child(show_tiers)
 	for toggle: CheckButton in [detail,lossy,show_tiers]: toggle.focus_mode = Control.FOCUS_NONE
 	for line: Label in [detail_line,state_line,notice]:
@@ -330,7 +330,7 @@ func _overlay(state: Dictionary) -> void:
 	if not is_instance_valid(_tiers):
 		_tiers = Tiers.new()
 		host.get_node("Layout/World").add_child(_tiers)
-	_tiers.present(state.tiers,int(state.wave.get("detail",{}).get("chunk_size",0)),host.camera_origin,host.current_view_size,host.view_content_rect())
+	_tiers.present(state.tiers,int(state.wave.get("detail",{}).get("chunk_size",0)),host.world_extent,host.camera_origin,host.current_view_size,host.view_content_rect())
 
 func _describe() -> void:
 	if not Laws.available(): return
