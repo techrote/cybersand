@@ -2,8 +2,8 @@
 title: WaveFlow Renaissance II journal
 status: Current
 document-kind: audit
-scope: Chronological WIP journal of the December 2026 Wave performance, fidelity-tier and Water character work; draft branch only, no owner acceptance implied
-last-reviewed: 2026-12-31
+scope: Chronological qualification journal of the December 2026 Wave performance, fidelity-tier and Water character work; draft branch only, no owner acceptance implied
+last-reviewed: 2027-01-01
 related-documents: [../architecture/wave-flow-v1.md, 2026-12-13-waveflow-hybrid-004.md, 2026-12-29-active-water-source-transition.md, ../operations/destruction-at-scale.md]
 ---
 
@@ -256,10 +256,19 @@ Default slab destination work fell from 362 to 65 ms in that run. The
 [early levelling trial](waveflow-renaissance-2/hft.txt) slowed mixed.
 The [later trial](waveflow-renaissance-2/head-donor.txt) reduced the same
 window within that comparison from 21–22 to 14–15 ms with matching hashes.
-It also retained the failure to sleep at 24,000 ticks. Strong motion had
-promoted distant Water to coarse cadence and removed settling at the same
-time. The integrated law keeps far damping during that promotion. The test
-again requires sleep after 9,000 ticks and checks quantity.
+The same receipt records a failure to sleep at 24,000 ticks. Keeping far
+settling during coarse promotion alone did not fix it. When no stretch was
+due, the phase itself could stop advancing. A far-only pool then froze
+with work outstanding. The phase now advances on those skipped rounds.
+In the [instrumented WSL probe](waveflow-renaissance-2/integrated-far.txt)
+the pool was moving at 9,000 ticks and asleep by the 17,000 sample. Changing
+damping alone did not bring sleep by 9,000. The higher-gain law behind
+that earlier expectation is rejected. The test keeps the pending lead's
+24,000-tick deadline for the slower law, checks phase progress after
+9,000 and requires exact quantity. The second failure came from retaining
+a dry skip across a live retune that a restored World had to recompute.
+Both paths now invalidate that proof. Turning detail off and saving also
+preserves any spent loss allowance.
 
 The [gallery failures](waveflow-renaissance-2/gallery-donor.txt) prompted
 explicit checks of all 23 entries, including the original owner's slot and
@@ -268,3 +277,81 @@ the six appended starts. Earlier [Windows timings](waveflow-renaissance-2/measur
 [retuning](waveflow-renaissance-2/measure-live.txt) and
 [native ticks](waveflow-renaissance-2/native.txt) describe the donor builds.
 See the [protected source transition](2027-01-01-waveflow-ii-source-transition.md).
+
+
+## Entry 8 · Integrated Windows checks on 1 January 2027
+
+The tested source is `b1eb57909e45550e97be18f17d2c373c95c7031f`.
+The baseline is admitted main `e05f658fb41845a35e2cb6573b4443c8fce071ca`.
+Local donor snapshots remain at `refs/recovery/wf2/` under the five
+original worktree names. The [paced replay](waveflow-renaissance-2/decide.sh)
+passes arguments directly. The failed invocation remains in the pool record.
+
+### How much faster was Gameplay?
+
+The [raw Windows rows](waveflow-renaissance-2/integrated-native.txt) use
+the retained admitted bench and fresh `native/bench/wave_renaissance.cpp`,
+llvm-mingw 20260826, C++20, -O3 -DNDEBUG -DWINDOWS_ENABLED -pthread,
+static link. Each process had a 120 s limit. Six workers, 40 warm ticks,
+160 timed ticks, one repeat per process in main, candidate, candidate,
+main order. Means below average the two samples. Each scene gave one
+final hash across those four samples and the additional candidate runs
+requesting one and 24 workers.
+
+| Scene | Main ms/tick | Candidate ms/tick | Ratio |
+| --- | ---: | ---: | ---: |
+| Flood | 3.463 | 0.963 | 3.60× |
+| Glug | 4.062 | 1.529 | 2.66× |
+| Deep connected shafts | 6.083 | 1.311 | 4.64× |
+| Water Silly | 2.033 | 1.056 | 1.93× |
+| Water Silly Advanced | 1.794 | 0.774 | 2.32× |
+| Water Silly Advanced 2 | 2.532 | 0.998 | 2.54× |
+
+These are short native windows on one Ryzen 5 5600X. With 24 requested,
+the solver used six to eight in these scenes. Glug slowed to 1.715 ms.
+The desktop Auto policy chooses six here. No large-host scaling claim.
+
+[Godot Flood results](waveflow-renaissance-2/integrated-flood.jsonl) compare
+the two projects with their own DLLs. The [forward main](waveflow-renaissance-2/flood-074709-fwd-w6-Main.json)
+and [forward candidate](waveflow-renaissance-2/flood-074709-fwd-w6-Cand.json)
+runs delivered 34.8 and 59.6 fresh pictures/s. Turn interval p95 fell from
+22.0 to 17.3 ms. In [reverse candidate](waveflow-renaissance-2/flood-074808-rev-w6-Cand.json)
+and [reverse main](waveflow-renaissance-2/flood-074808-rev-w6-Main.json)
+order those pairs were 59.6 versus 35.7 and 17.3 versus 23.5 ms.
+All four finished at tick 361 with hash `465d97c8e9849e18`, matching
+turn and release comparisons and 354,984,480 units, including 272,589
+airborne. These runs used `tools/water_renaissance/game/run.py ROOT ENGINE OUT flood --workers 6`
+with and without `--reverse`, 600 s per process, Godot 4.7 stable
+5b4e0cb0f, 1920×1080 Forward+ Vulkan on TITAN RTX. The candidate still
+misses some 16.67 ms intervals. Earlier play negatives remain in the
+[Windows journal](2026-12-31-waveflow-renaissance-2-windows.md).
+
+### What stayed exact?
+
+The [test record](waveflow-renaissance-2/integrated-tests.txt) includes
+the two initial failures, fresh executable hashes and final results.
+The supported Windows build used the pinned godot-cpp and llvm-mingw
+through `tools/build_native_extension_windows.sh`, two jobs and a
+1,200 s limit. This local DLL is
+`add39079a4ac06d3f5200e66d066007850b6c0a654a8e9b1a17dd494fecf2674`.
+Hosted builds have separate provenance.
+
+- Run `test_wave_options.exe` and `test_wave_rows.exe` with defaults.
+  Eleven options, 40,000 kernel rows and 130 seeds of 60 ticks passed.
+  Under WSL GCC 13 the room differential with seed 1, 400 cases and
+  300 s limit passed 69,866 checks. Worker policy and pool tests passed.
+- Run `tools/water_renaissance/witness.py run OUT --bin EXE --starts 0 --scenes glug3,glug5,glug9,ledge,vessels,silly,adv2 --jobs 3 --law workers=6`,
+  then `exact` against the [saved reference](waveflow-renaissance-2/witness-reference-game.json).
+  All seven matched. The separate `vessels ticks=1900 headflow=16 settling=180 workers=6`
+  probe retained 5,752,800 units, last moved at 579 and refused no chunks.
+  It does not change the default.
+- Headless Godot with isolated profile and `-- --desk --pilot-by-instance`
+  passed Auto boundaries, picture beat, gallery, original access (16),
+  Character (209) and breakable lifetime (22). Focused standalone tests
+  had no separate watchdog unless noted above. No fresh Web, second
+  machine, long-route replay or owner visual acceptance is claimed.
+
+For the portable evaluator run `python tools/water_renaissance/package_windows.py OUT ENGINE`
+against the published pair, or append a locally built DLL and its
+compilation JSON. Extract the zip to a short writable folder and run
+`Open WaveFlow II.cmd`. It uses an isolated Profile and requires Vulkan.

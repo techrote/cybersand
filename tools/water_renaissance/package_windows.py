@@ -24,16 +24,32 @@ def build(out, engine, dll, compilation):
         shutil.copyfile(engine / exe.name, exe)
         if sha(exe) != digest:
             raise ValueError("Expected official Godot 4.7 stable for Windows x86-64")
-    record = json.loads(compilation.read_text(encoding="utf8"))
-    if (record["status"] != "passed" or not record["complete"] or record["returncode"]
-            or sha(dll) != record["output_sha256"]):
-        raise ValueError("DLL does not match successful compilation")
-    for path, expected in record["source_sha256"].items():
-        name = next((k + path.split("/" + k, 1)[1] for k in ("native/", "godot/") if "/" + k in path), None)
-        if not name or hashlib.sha256(git("show", rev + ":" + name)).hexdigest() != expected:
-            raise ValueError("Source mismatch: " + path)
-    binding = game(out / "player", rev, dll)
-    binding.update(engine=PLAYER, console=CONSOLE, compilation=sha(compilation))
+    if dll is None and compilation is None:
+        sys.path.insert(0, str(ROOT / "tools/rapier_production"))
+        from runtime_publication import verify_native_provenance, verify_backend_provenance
+        addons = ROOT / "godot/addons"
+        native = addons / "cybersand_native/runtime-provenance.json"
+        backend = addons / "godot-rapier2d/runtime-provenance.windows.json"
+        verify_native_provenance(ROOT, native, "windows")
+        verify_backend_provenance(ROOT, backend, "windows")
+        binding = game(out / "player", rev)
+        for key, path in (("native", native), ("rapier", backend)):
+            if binding[key] != json.loads(path.read_text(encoding="utf8"))["sha256"]:
+                raise ValueError("Committed library differs from provenance: " + key)
+    elif dll is None or compilation is None:
+        raise ValueError("Supply both the local DLL and compilation record, or neither for verified LFS builds")
+    else:
+        record = json.loads(compilation.read_text(encoding="utf8"))
+        if (record["status"] != "passed" or not record["complete"] or record["returncode"]
+                or sha(dll) != record["output_sha256"]):
+            raise ValueError("DLL does not match successful compilation")
+        for path, expected in record["source_sha256"].items():
+            name = next((k + path.split("/" + k, 1)[1] for k in ("native/", "godot/") if "/" + k in path), None)
+            if not name or hashlib.sha256(git("show", rev + ":" + name)).hexdigest() != expected:
+                raise ValueError("Source mismatch: " + path)
+        binding = game(out / "player", rev, dll)
+        binding.update(compilation=sha(compilation))
+    binding.update(engine=PLAYER, console=CONSOLE)
     project = out / "player/godot"
     prepare(binaries / (ENGINE + ".exe"), project, out, rev)
     launcher = r"""@echo off
@@ -67,6 +83,8 @@ start "" /D "%~dp0player\godot" "%~dp0Engine\@ENGINE@.exe" --path "%~dp0player\g
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("out", "engine", "dll", "compilation"):
+    for field in ("out", "engine"):
         parser.add_argument(field, type=Path)
-    build(**{k: v.resolve() for k, v in vars(parser.parse_args()).items()})
+    parser.add_argument("dll", nargs="?", type=Path)
+    parser.add_argument("compilation", nargs="?", type=Path)
+    build(**{k: v.resolve() if v else None for k, v in vars(parser.parse_args()).items()})

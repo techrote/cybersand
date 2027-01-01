@@ -1,0 +1,138 @@
+9c34c1f62060913a26cb4407d66739663dc3f6b46847992ffea506e6135e76cb  wave_witness.exe
+61986ab09762c4ad35225dbea2bb62aef87d45471830a2c4f2eea5df874f3bfd  test_wave_rows.exe
+36be68181efbdd4aa3bf9e857874a5f046a772e07e8491e55a05f48bdcb70d9f  test_wave_options.exe
+add39079a4ac06d3f5200e66d066007850b6c0a654a8e9b1a17dd494fecf2674  cybersand_native.windows.x86_64.dll
+
+options.txt
+ok   retuning keeps Water and motion
+ok   a ramp is the same for any worker count
+ok   retuning refuses cleanly
+ok   quiet rest ends small waves only
+ok   all near is the exact law
+ok   tiers follow distance and reason
+FAIL strong flow stays coarse: far Water is still solved long after the breach
+FAIL crumbs are booked and bounded: lossy continuation diverged
+ok   saves carry the options
+ok   unsupported pairs are refused
+ok   character directions are valid laws
+WAVE_OPTIONS: 11 tests; 2 failures
+
+options-final.txt
+ok   retuning keeps Water and motion
+ok   a ramp is the same for any worker count
+ok   retuning refuses cleanly
+ok   quiet rest ends small waves only
+ok   all near is the exact law
+ok   tiers follow distance and reason
+ok   strong flow stays coarse
+ok   crumbs are booked and bounded
+ok   saves carry the options
+ok   unsupported pairs are refused
+ok   character directions are valid laws
+WAVE_OPTIONS: 11 tests; 0 failures
+
+rows-final.txt
+kernels: 40000 random rows agree
+WAVE_ROWS: seeds 1..130 of 60 ticks; 0 failures; 0 stopped alike
+
+room-test.txt
+moves 2122 relocations 103184 (sided 16906 crowded 31453 vacated 25432 relief 66949) vented 36555 constrained 169 stopped 0 actors 409 claims 514 largest search 44761
+  refused claim_already_penetrated 1
+  refused contact_owner_probe_budget 92
+  refused contact_sweep_budget 24
+  refused live_native_motion_claim 50
+  refused no_destination_within_radius 7
+  refused outside_resident_region 53
+  refused relocation_probe_budget 221
+  refused translation_limit 10
+ObjectShard room: 69866 checks, 0 failures
+
+pool-tests.txt
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread native/tests/test_worker_policy.cpp -o build/test_worker_policy
+./build/test_worker_policy
+WORKER_POLICY logical=12 physical=6 auto=6 failures=0
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Inative/include -O2 -g -pthread native/tests/test_persistent_worker_pool.cpp -o build/test_persistent_worker_pool
+./build/test_persistent_worker_pool
+PUBPRES_POOL_LIFETIME_RESULT {"checks":409183,"failures":[]}
+
+wit2.txt
+EXACT PASS: 7 runs identical, 0 differ
+
+head-final.txt
+vessels   game perturb=0 ticks=1900 water=5752800 last_moved=579 refused_chunks=0 cells=078d64da545b61c9 phys=52fe848caa00e8d4
+
+game-results.txt
+Main   flood      24.4 s
+Cand   flood      23.3 s
+  Main  w6    57.6 turns/s  p95  22.0  p99  26.3  worst s  45.0   58.5 fps   34.8 pictures/s  tick 361  465d97c8e9849e18
+  Cand  w6    59.9 turns/s  p95  17.3  p99  17.6  worst s  57.8   60.4 fps   59.6 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 074709-fwd-w6
+
+game-reverse.txt
+Cand   flood      19.4 s
+Main   flood      19.7 s
+  Cand  w6    59.8 turns/s  p95  17.3  p99  17.6  worst s  58.1   60.4 fps   59.6 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    56.3 turns/s  p95  23.5  p99  29.5  worst s  42.3   57.4 fps   35.7 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 074808-rev-w6
+
+auto_worker_policy-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+Auto boundaries passed; logical=12 physical=6 actual=6
+
+render_picture_beat-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+ 30 turns/s, +-   0 us: 30.0 pictures/s (30.0 measured from arrival)
+ 30 turns/s, +- 300 us: 30.0 pictures/s (30.0 measured from arrival)
+ 30 turns/s, +-2000 us: 30.0 pictures/s (30.0 measured from arrival)
+ 60 turns/s, +-   0 us: 60.0 pictures/s (40.0 measured from arrival)
+ 60 turns/s, +- 300 us: 60.0 pictures/s (37.8 measured from arrival)
+ 60 turns/s, +-2000 us: 60.0 pictures/s (37.7 measured from arrival)
+ 90 turns/s, +-   0 us: 60.0 pictures/s (45.0 measured from arrival)
+ 90 turns/s, +- 300 us: 60.0 pictures/s (45.0 measured from arrival)
+ 90 turns/s, +-2000 us: 60.0 pictures/s (45.0 measured from arrival)
+240 turns/s, +-   0 us: 60.0 pictures/s (53.4 measured from arrival)
+240 turns/s, +- 300 us: 60.0 pictures/s (52.5 measured from arrival)
+240 turns/s, +-2000 us: 60.0 pictures/s (52.5 measured from arrival)
+RENDER_PICTURE_BEAT 0 failures
+
+water_dynamics_gallery-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+Water dynamics gallery errors=0
+
+water_original_access-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[1280,720],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+WATER_ORIGINAL_ACCESS {"checks":16,"failures":[],"source":"27d41d8b8512bab6220be3e6ae707499a44ba84c","source_sha256":"10124fe9a7fac8e483554e2b7d1afc35e0466a10d121ca0014c08948a723f276"}
+
+workbench_water_character-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+CYBERSAND_WINDOW_PLACEMENT {"client_size":[1280,720],"display":"headless","disposition":"host_preserved","moved":false,"physical_display_qualified":false,"viewport_size":[1920.0,1080.0]}
+a_running_world_changes: 155 checks so far, 1.7 s
+the_page_previews_and_keeps: 172 checks so far, 1.7 s
+an_authored_start_stays_as_it_was: 182 checks so far, 0.2 s
+distance_detail: 197 checks so far, 4.0 s
+lab_scenes: 209 checks so far, 5.3 s
+WATER_CHARACTER_RESULT {"checks":209,"failures":[]}
+
+workbench_water_character_breakable-2.log
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+PIXELBOATS_SCENE_READY {"boat":1,"height":512,"model":"pixelboat_motor","paused":true,"scene":"inlet","width":768,"world_generation":1}
+WB_LIFETIME {"checks":22,"failures":[],"godot":"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88","native":"add39079a4ac06d3f5200e66d066007850b6c0a654a8e9b1a17dd494fecf2674","receipts":[],"revision":""}
