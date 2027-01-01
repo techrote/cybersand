@@ -863,6 +863,11 @@ func _send_cable_goal() -> void:
 	var session: Variant = wb.host.physical_actor_session
 	var live: Dictionary = session.workbench_control(id)
 	if live.is_empty(): return
+	var goal := Vector2(_cable_goal_x.value,_cable_goal_y.value)
+	var goal_error: String = session.cable_npc_goal_error(id,goal)
+	if not goal_error.is_empty():
+		wb.refuse(goal_error)
+		return
 	var config := Catalog.control_for(actor)
 	var already_external: bool = config.source == "policy" and config.policy == "external" and config.enabled \
 		and live.source == "policy" and live.policy == "external" and live.enabled and live.producer == "policy"
@@ -871,7 +876,6 @@ func _send_cable_goal() -> void:
 		config.policy = "external"
 		config.enabled = true
 		if not wb.set_actor_control(id,config): return
-	var goal := Vector2(_cable_goal_x.value,_cable_goal_y.value)
 	if session != wb.host.physical_actor_session or not session.set_cable_npc_goal(id,goal):
 		wb.refuse("Cable NPC goal was refused.")
 	refresh(true)

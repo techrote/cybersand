@@ -857,9 +857,23 @@ func _ambient_environment(slot: int, view: Dictionary, profile: Dictionary) -> D
 	return environment
 
 
-func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
+# Non-mutating admission is shared by the actual panel before controller
+# handoff and the session setter itself. The live native canvas is authoritative.
+func cable_npc_goal_error(instance_id: int, goal: Vector2) -> String:
 	var slot := slot_for_instance(instance_id)
-	if slot < 0 or not goal.is_finite() or str(_definitions[slot].model) not in CableNpc.MODELS: return false
+	if slot < 0 or str(_definitions[slot].model) not in CableNpc.MODELS:
+		return "Cable NPC goal requires a live Cableworks actor."
+	if not goal.is_finite():
+		return "Cable NPC goal must be finite."
+	var extent: Vector2 = Vector2(_definitions[slot].canvas_extent)
+	if not Rect2(Vector2.ZERO,extent).has_point(goal):
+		return "Cable NPC goal must be inside the current canvas."
+	return ""
+
+
+func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
+	if not cable_npc_goal_error(instance_id,goal).is_empty(): return false
+	var slot := slot_for_instance(instance_id)
 	var control := _workbench_configuration(slot)
 	if not control.enabled or control.source != "policy" or control.policy != "external": return false
 	# Repeated submissions of the same current goal are an observation refresh,
