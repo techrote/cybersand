@@ -57,6 +57,7 @@ Water surfaces move every frame, and only their cells are done then. At Coarse a
 - **Each lamp makes its own highlight**, from its own direction. Two lamps never add up to a false one between them.
 - **Each colour keeps its own direction**, so a red and a blue lamp light the two sides of a groove in their own colours. Actors, loose pieces and objects read the same.
 - A highlight is never brighter than its lamp. A rough face spreads it, a brushed one stretches it, a metal colours it.
+- On a face that is bright already it takes only the room that is left, so paint stays in sight. The roughest dry faces show none.
 - Glowing surfaces give a sheen. Light from all round gives a broad one.
 - A loose piece keeps its finish and turns with it. A raw break is rough and has none.
 

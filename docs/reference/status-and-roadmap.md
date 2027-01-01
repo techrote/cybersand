@@ -100,6 +100,9 @@ One Workbench, including the Wideworld correction at `9d5657f308`.
 [GEN and PAINT](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline)
 and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
 Current on this branch, the desktop default is lit Vulkan Forward+.
+Its light comes from lamps and glowing surfaces in their real shape. See
+[depth, light and air](../architecture/depth-and-air.md) and
+[lamps and surfaces](../architecture/lamps-and-surfaces.md), on hold for the owner.
 Compatibility remains selectable. Stockworks adds 64 gameplay materials
 and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
 keeps existing IDs. Kiln Annex adds eight thermal and repair materials,
