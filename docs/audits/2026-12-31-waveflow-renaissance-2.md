@@ -355,3 +355,48 @@ For the portable evaluator run `python tools/water_renaissance/package_windows.p
 against the published pair, or append a locally built DLL and its
 compilation JSON. Extract the zip to a short writable folder and run
 `Open WaveFlow II.cmd`. It uses an isolated Profile and requires Vulkan.
+
+## Entry 9 · Linux compatibility and final Windows comparison
+
+The [first hosted producer](https://github.com/techrote/cybersand/actions/runs/53108486255)
+reproduced the local Windows DLL byte for byte. The Linux library
+`b957c4b21eaa08838d979f4ecb586d797e5c6bc178118cf436deb6db9898802d`
+failed `bash tools/check_linux_runtime_floor.sh` with GLIBCXX 3.4.31.
+Disassembly located calls to `_M_replace_cold` in processor topology
+path construction and retune refusal text. A fixed buffer for the bounded
+Linux path and direct string construction for refusal keep the older ABI.
+This changes no Water coefficients or worker policy.
+
+The [replacement producer](https://github.com/techrote/cybersand/actions/runs/53110256459)
+uses `24564d6064ce4efef2da4f64fa2a381c4293cccb`.
+Both native producer workflows are intentionally stopped after the build
+jobs to avoid running downstream cases against an uncommitted selection.
+The application run uses the committed pair. The updated Windows DLL is
+`deaf977550268c9d35a4181aefd8dfd16b9efccc4940ea6f195d7334353dcf0c`.
+
+[Repeated checks](waveflow-renaissance-2/qualified-tests.txt) used the
+same commands as Entry 8. All eleven options and seven exact traces passed
+again, including refusal and resume. The room reference and worker policy
+also passed. The [final Windows rows](waveflow-renaissance-2/qualified-native.txt)
+use the same main executable and paired order. Both arms ran more slowly
+in several scenes. Compare within a window. A request for 24 workers used
+six to twelve and gave no consistent advantage on the tight openings.
+
+| Scene | Main ms/tick | Candidate ms/tick | Ratio |
+| --- | ---: | ---: | ---: |
+| Flood | 4.247 | 1.468 | 2.89× |
+| Glug | 5.363 | 1.919 | 2.79× |
+| Deep connected shafts | 7.464 | 1.610 | 4.64× |
+| Water Silly | 2.433 | 1.130 | 2.15× |
+| Water Silly Advanced | 2.372 | 0.943 | 2.52× |
+| Water Silly Advanced 2 | 3.142 | 1.160 | 2.71× |
+
+The [final Vulkan summary](waveflow-renaissance-2/qualified-flood.jsonl)
+again matches all four states at tick 361 and the same Water total.
+Fresh pictures/s rose from 38.1 to 59.6 in the
+[first main](waveflow-renaissance-2/flood-080342-fwd-w6-Main.json)
+and [candidate](waveflow-renaissance-2/flood-080342-fwd-w6-Cand.json)
+comparison. Turn interval p95 fell from 24.3 to 17.4 ms.
+In [candidate](waveflow-renaissance-2/flood-080432-rev-w6-Cand.json)
+then [main](waveflow-renaissance-2/flood-080432-rev-w6-Main.json)
+order, fresh pictures/s were 59.6 and 35.8, p95 17.3 and 25.5 ms.
