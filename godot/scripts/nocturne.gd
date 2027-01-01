@@ -61,7 +61,10 @@ static func map(garden: bool) -> Dictionary:
 	kit.play(20,FLOOR,984,5,STEEL,44)
 	# The roof light: panes in the slab, and a way up to the sky.
 	kit.play(570,0,120,28,0)
-	kit.play(570,16,120,5,35)
+	# Three panes, three colours: what falls through each is the colour of its glass.
+	kit.play(572,16,36,5,55)
+	kit.play(612,16,36,5,35)
+	kit.play(652,16,36,5,71)
 	for x: int in [568,608,648,688]: kit.play(x,0,4,28,STEEL,45)
 	# Corridor below, store above.
 	kit.play(20,318,411,12,STEEL,44)
@@ -139,6 +142,8 @@ static func map(garden: bool) -> Dictionary:
 	out.fog = 0.0
 	out.depths = {"effects":0.14,"background":0.7}
 	out.rides = []
+	# Something else lives here. In the dark it is a shape before a light, and its shadow comes first.
+	out.actors.append({"model":"scrabbler","x":524.0,"y":float(FLOOR-12)})
 	out.deckwalker = Start.fresh(1)
 	out.deckwalker.health = 0
 	out.deckwalker.hud = false
@@ -158,7 +163,7 @@ static func _lights(garden: bool) -> Array:
 		["Shaft","projector",846,34,"9cc8ff",92.0,34.0,460.0,2.4,0.08,0.6,"none"],
 		["Bench","spot",921,388,"ffb867",98.0,96.0,90.0,1.9,0.3,0.9,"none"]]
 	if garden: rows = [
-		["Moon","key",630,20,"a9c4ff",76.0,50.0,360.0,0.55,0.35,0.0,"none"],
+		["Moon","key",630,20,"b4ccff",80.0,50.0,360.0,1.1,0.22,0.0,"none"],
 		["Lantern west","spot",500,212,"ffbd78",90.0,150.0,170.0,0.9,0.8,0.8,"none"],
 		["Lantern east","spot",754,312,"ff9fd0",92.0,140.0,140.0,0.8,0.8,0.8,"none"],
 		["Pond","strip",630,404,"6ff0e0",270.0,160.0,200.0,0.75,0.9,0.7,"caustic"],
