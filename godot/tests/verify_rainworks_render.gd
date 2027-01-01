@@ -30,6 +30,7 @@ func run() -> void:
 		wb._set_view(Vector2(400,232),Vector2i(400,225))
 	see.call()
 	relief().take(CyberAirPresets.values("night").merged(BARE,true).merged({"shape":1.0,"gloss":1.0,"wet":1.0,"reflect":1.0,"flash":false,"cast":1.0,"area":0.001},true),true)      # next to none from glowing things, and none of the older lamps that stand in for them
+	await waterline(see)
 	var panel := [lamp("Substation")]
 	var shut := await with({},panel)
 	await turns(90)
@@ -69,6 +70,26 @@ func run() -> void:
 	print("LEE of the pilot %.3f, without casting %.3f" % [mean(cast,lee),mean(free,lee)])
 	check(mean(free,lee) > 0.05 and mean(cast,lee) < mean(free,lee)*0.6,"and throws a shadow on the wall behind: %.3f of %.3f" % [mean(cast,lee),mean(free,lee)])
 	finish()
+
+
+# The pilot stands in a puddle. Where the water climbs the body it is water: black without light, and lit by a lamp above it.
+func waterline(see: Callable) -> void:
+	await walk_to(94.0)
+	wb.set_camera(0)
+	wb._set_view(Vector2(40,392),Vector2i(112,63))
+	await frames(10)
+	var body := pilot_box()
+	var line := Rect2(body.get_center().x-5.0,440.0,10.0,2.0)
+	check(line.get_center().x > 76.0 and line.get_center().x < 112.0 and body.end.y > 441.0,"the pilot stands in the first puddle: %s" % body)
+	var dark := await with({},[])
+	relief().settings.show = 2.0
+	var own := await shoot()
+	relief().settings.show = 0.0
+	var lit := await with({},[lamp("Gantry strip",{"at":[int(line.get_center().x),404],"length":20.0,"strength":2.0,"colour":"ffffff"})])
+	print("WATERLINE in the dark %.3f, by itself %.3f, under a lamp %.3f" % [mean(dark,line),mean(own,line),mean(lit,line)])
+	check(mean(dark,line) < 0.03 and mean(own,line) < 0.03,"the waterline has no light of its own: %.3f, %.3f" % [mean(dark,line),mean(own,line)])
+	check(mean(lit,line) > mean(dark,line)+0.06,"and takes a lamp's: %.3f" % mean(lit,line))
+	see.call()
 
 
 func pilot_box() -> Rect2:

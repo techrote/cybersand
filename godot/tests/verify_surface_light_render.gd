@@ -6,6 +6,14 @@ const BARE := {"follow":false,"ambient":0.0,"actor":0.0,"sky":0.0,"bloom":0.0,"h
 var lamps: Array = []
 
 
+# Placed lamps are worked out afresh every frame, and nothing that is eased over time is on in these pictures. A software
+# renderer takes seconds for each frame, so no more of them than it takes to change one setting.
+func shoot() -> Image:
+	await frames(9)
+	await RenderingServer.frame_post_draw
+	return root.get_texture().get_image()
+
+
 func press(code: Key, down: bool) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
@@ -90,7 +98,7 @@ func shapes() -> void:
 	wb._set_view(Vector2(20,28),Vector2i(546,307))
 	relief().take(CyberAirPresets.values("clear").merged(BARE,true),true)
 	relief().settings.show = 1.0                  # arriving light alone, on plain grey
-	await frames(20)
+	await frames(8)
 	var at := {"Point":74.0,"Cone":182.0,"Tube":290.0,"Panel":398.0}
 	var now := await with({"shape":1.0},[lamp("Panel")])
 	var old := await with({"shape":0.0})
@@ -144,7 +152,7 @@ func most(a: Image, b: Image) -> float:
 func surfaces() -> void:
 	wb._set_view(Vector2(566,28),Vector2i(438,246))
 	relief().take(CyberAirPresets.values("clear").merged(BARE,true).merged({"shape":1.0,"gloss":1.0,"wet":1.0},true),true)
-	await frames(20)
+	await frames(8)
 	var warm := await with({},[lamp("Warm tube")])
 	var cold := await with({},[lamp("Cold tube")])
 	var both := await with({},[lamp("Warm tube"),lamp("Cold tube")])
@@ -202,7 +210,7 @@ func water() -> void:
 	wb.set_camera(0)
 	wb._set_view(Vector2(566,262),Vector2i(372,209))
 	relief().settings.still = 1.0
-	await frames(20)
+	await frames(8)
 	var wet := await texel("sheen",Vector2i(604,372))
 	var dry := await texel("sheen",Vector2i(650,372))
 	check(wet.r > 0.5 and dry.r < 0.05,"water that ran down the wall is remembered there and nowhere else: %.2f, %.2f" % [wet.r,dry.r])

@@ -40,10 +40,10 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
                   ("03 Equipment Lab", "--map=equipment-lab"), ("04 Industry", "--map=industry"),
                   ("05 Original Annex", "--map=deckwalker")]
     if depth:
-        starts = [("01 Night Works", "--map=night-works"), ("02 Night Garden", "--map=night-garden"),
-                  ("03 Depth Laboratory", "--map=depth-lab"), ("04 Pressure District", "--map=pressure"),
-                  ("05 Night Works Coarse", "--map=night-works --picture=performance"), ("06 Workbench", "--workbench"),
-                  ("07 Plain picture", "--map=depth-lab --plain")]
+        starts = [("01 Rainworks", "--map=rainworks"), ("02 Lumen Hollow", "--map=lumen-hollow"), ("03 Light Bench", "--map=light-bench"),
+                  ("04 Night Works", "--map=night-works"), ("05 Night Garden", "--map=night-garden"), ("06 Pressure District", "--map=pressure"),
+                  ("07 Depth Laboratory", "--map=depth-lab"), ("08 Rainworks Coarse", "--map=rainworks --picture=performance"),
+                  ("09 Workbench", "--workbench"), ("10 Plain picture", "--map=depth-lab --plain")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
@@ -106,7 +106,7 @@ if __name__ == "__main__":
     starts.add_argument("--pressure", action="store_true", help="Include Pressure District, Workbench, Industry and Annex starts")
     parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
     starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
-    starts.add_argument("--depth", action="store_true", help="Include the two nights, the Depth Laboratory and Pressure District")
+    starts.add_argument("--depth", action="store_true", help="Include the lighting maps, the two nights, the Depth Laboratory and Pressure District")
     options = parser.parse_args()
     if options.evidence and not (options.pressure or options.depth):
         parser.error("--evidence requires --pressure or --depth")

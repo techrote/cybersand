@@ -45,7 +45,7 @@ var _placed: RID                           # storage buffer: the placed lights
 var _more: RID                             # storage buffer: what the push constant has no room for
 var _surfaces: RID                         # how rough, bright and metallic each stock and finish is
 var emitters: CyberLightEmitters           # this frame's lamps, for tests and the panel
-var pilot_light := CyberPilotLight.new()
+var pilot_light: CyberPilotLight           # none in the web preview
 var _bins := 0
 # Render-thread cache of the rows actually submitted to this atlas. Stats are
 # counts of scheduled work and never require reading back a GPU texture.
@@ -100,7 +100,7 @@ func take(values: Dictionary, at_once: bool = false) -> void:
 		elif key == "flash_key": pass
 		elif key == "ambient" or CyberAirPresets.RANGES.has(key): _goal[key] = float(values[key])
 		else: settings[key] = values[key]
-	pilot_light.take(values)
+	if pilot_light != null: pilot_light.take(values)
 	_snap = _snap or at_once or frames < 2 or float(settings.still) > 0.0
 
 
@@ -154,6 +154,7 @@ func mount(owner_host: Node) -> bool:
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
 	for name_: String in PICTURES: _views[name_] = Texture2DRD.new()
 	material.set_shader_parameter("surfaces",ImageTexture.create_from_image(CyberMaterialSurface.create_image()))
+	pilot_light = CyberPilotLight.new()
 	pilot_light.host = host
 	pilot_light.name = "PilotLight"
 	add_child(pilot_light)

@@ -5,7 +5,7 @@ document-kind: contract
 scope: How the opt-in Vulkan lighting tells solid ground from scenery, lights a scene from its glowing surfaces, hangs light in the air, and stays dark where nothing shines
 canonical-for: [depth-field, collision-legibility, area-light, lit-air, air-presets, darkness-qualification]
 last-reviewed: 2027-01-01
-related-documents: [material-light-and-texture.md, machine-art-and-light.md, ../systems/strata-workbench.md, ../audits/2027-01-01-depth-atmosphere-journal.md]
+related-documents: [lamps-and-surfaces.md, material-light-and-texture.md, machine-art-and-light.md, ../systems/strata-workbench.md, ../audits/2027-01-01-depth-atmosphere-journal.md]
 ---
 
 # Depth, light and air
@@ -33,7 +33,7 @@ Five facts can look alike on screen. They are kept apart.
 | Light | How |
 | --- | --- |
 | Glowing surfaces | A radiance cascade over the lit window. A long tube lights as a long tube, and the cost does not rise with the number of lamps |
-| Placed lights | As before, one ray map each. Softness has a scene-wide scale, and blocks outside a cone are skipped |
+| Placed lights | By their real size, with ray maps of their own. See [Lamps and surfaces](lamps-and-surfaces.md) |
 | Lamps of rear layers | A second, coarser field. It lights its own layer past what stands in front, where the map has a wall running on behind. Play takes an edge of it. **Light keeps its depth** mixes between this and one plane |
 | From off screen | A coarse ring of 256 cells about the lit window feeds the far rays, so a lamp just out of view does not go out |
 | Colour bounce | What arrived last time goes on in the colour of what it fell on. Each round returns less than two thirds of the last at any setting, so it dies out and can never make light |
@@ -68,9 +68,9 @@ This is a picture, not fog of war. Nothing about what actors perceive has change
 
 ## What does the panel offer?
 
-**View → Full controls → Tools & settings → Display → Lighting**, then **Light and atmosphere**. Find also opens it: type Lighting. A row at 0 is off.
+**View → Full controls → Tools & settings → Display → Lighting**. Find also opens it: type Lighting. A row at 0 is off.
 
-**Light** is how lamps, glowing surfaces and shade work, and is always there. **Atmosphere** is haze, dust and fading with distance. Its switch takes that away and leaves every light, shadow and bounce. The saved document still calls the whole look `air`.
+The **Look** at the top sets values on all four pages: Sources, Surfaces, Atmosphere and Picture. **Atmosphere** is everything that hangs in the air. Its switch takes that away, the older screen mist and beams included, and leaves every light, shadow and bounce. The saved document still calls the whole look `air`.
 
 While a map's own look is followed the sliders read what the picture has, zone by zone. Looking takes nothing over. A hand on a slider does, from where the picture stands.
 
@@ -97,7 +97,7 @@ Compatibility keeps its plain picture and gets none of this.
 
 - Depth is two planes of light, Play and the rear layers together. Dressing and wall do not shade each other.
 - Glowing surfaces further than about 336 cells outside the view are missing. Placed lamps have no such limit.
-- Lamps carried by machines, and the cursor torch, are not stopped by actors.
+- The light at the cursor is not stopped by actors.
 - A shadow is as fine as half a cell. Gaps along one ray inside a body are closed.
 - The sampled Barrel player of the old sandbox does not cast.
 - The shadow of an actor from a glowing surface is soft and follows within a few frames.

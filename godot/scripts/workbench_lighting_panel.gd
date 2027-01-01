@@ -362,7 +362,7 @@ func apply(keep: bool = true) -> void:
 	_level.select(int(values.quality))
 	var reason: String = wb.host.set_material_relief(wanted)
 	# The key may put the torch out as well as this page.
-	if is_instance_valid(wb.host.material_relief): wb.host.material_relief.pilot_light.changed = func(on: bool) -> void:
+	if is_instance_valid(wb.host.material_relief) and wb.host.material_relief.pilot_light != null: wb.host.material_relief.pilot_light.changed = func(on: bool) -> void:
 		values.flash = on
 		_show_torch()
 		_write()
