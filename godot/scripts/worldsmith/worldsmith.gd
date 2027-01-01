@@ -1,0 +1,1085 @@
+extends VBoxContainer
+
+## Studio's building rail. Select a working part of the map, look at what it is made of, keep it,
+## and put it somewhere else. Nothing here writes to the map except Place, Clear and their Undo,
+## and those go through PAINT as one action.
+const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
+const Selection = preload("res://scripts/worldsmith/selection.gd")
+const Capture = preload("res://scripts/worldsmith/capture.gd")
+const Placement = preload("res://scripts/worldsmith/placement.gd")
+const Transaction = preload("res://scripts/worldsmith/transaction.gd")
+const Library = preload("res://scripts/worldsmith/library.gd")
+const Overlay = preload("res://scripts/worldsmith/overlay.gd")
+const Variants = preload("res://scripts/worldsmith/variants.gd")
+const NOWHERE := Vector2i(-99999,-99999)
+const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","try":"Try"}
+const TOOLS := {"box":"Drag a box. Shift adds, Ctrl takes away.","lasso":"Draw round it. Shift adds, Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too."}
+const MARKS := {"socket":"Click where another piece can join. Click it again to turn it, right-click to remove it.","protect":"Drag over cells the piece must never draw on.","clear":"Drag over space that must stay open.",
+	"module":"Drag over the part that may repeat.","origin":"Click the point the piece is held by."}
+const SNAPS := [1,4,8,16]
+const SETTLE := 0.16                # seconds the pointer rests before the finished picture is drawn
+
+var wb: Control
+var studio: Control
+var planes: Planes
+var placement: Placement
+var library := Library.new()
+var selection := Selection.new()
+var variants: RefCounted
+var overlay: Overlay
+var opened := false
+var page := "select"
+var tool := "box"
+var mark := ""
+var drag := {}
+# What was selected, as a piece that may be kept.
+var draft := {}
+var relations: Array = []
+var blocked: Array = []
+var skip: Array = []
+# The piece in hand.
+var source := {}                    # as it came from the shelf
+var piece := {}                     # as it would go in
+var turns := 0
+var mirror := false
+var modules := 1
+var left_out: Array = []
+var policy: Dictionary = Placement.POLICY.duplicate()
+var corner := NOWHERE
+var nudge := Vector2i.ZERO
+var snap := 1
+var again := false
+var found := {}                     # the last survey
+var meeting := {}
+var sockets: Array = []             # of pieces placed since this map was opened
+var last := {}                      # the last placed piece and where
+var _serial := 7001
+var _waiting := {}
+var _seen := 0                      # selection edition the draft was made from
+var _rest := 0.0
+var _clip := {}
+var _world := -1
+var _rows := {}
+var _tabs := {}
+var _ui := {}
+var _pages := {}
+var _note: Label
+var _tool_before := ""
+var _dialog: ConfirmationDialog
+var _files: FileDialog
+
+
+func _button(parent: Control, text: String, fn: Callable, tip := "", toggle := false) -> Button:
+	var button: Button = studio._button(parent,text,fn)
+	button.tooltip_text = tip
+	button.toggle_mode = toggle
+	return button
+
+
+func _row(parent: Control) -> HBoxContainer:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation",3)
+	parent.add_child(line)
+	return line
+
+
+func _text(parent: Control, lines := 2) -> Label:
+	var label: Label = studio._label(parent)
+	label.clip_text = false
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.y = lines*18
+	label.add_theme_color_override("font_color",Color("b8cddb"))
+	return label
+
+
+func _choice(parent: Control, names: Array, fn: Callable, tip := "") -> OptionButton:
+	var pick := OptionButton.new()
+	pick.fit_to_longest_item = false
+	pick.clip_text = true
+	pick.focus_mode = FOCUS_NONE
+	pick.size_flags_horizontal = SIZE_EXPAND_FILL
+	for name_: String in names: pick.add_item(name_)
+	pick.tooltip_text = tip
+	pick.item_selected.connect(fn)
+	parent.add_child(pick)
+	return pick
+
+
+func _field(parent: Control, hint: String, most: int) -> LineEdit:
+	var field := LineEdit.new()
+	field.placeholder_text = hint
+	field.max_length = most
+	field.size_flags_horizontal = SIZE_EXPAND_FILL
+	parent.add_child(field)
+	return field
+
+
+func mount(s: Control, bench: Control) -> void:
+	studio = s
+	wb = bench
+	name = "Worldsmith"
+	hide()
+	set_process(false)
+	add_theme_constant_override("separation",3)
+	planes = Planes.new(wb)
+	placement = Placement.new(wb,planes)
+	variants = Variants.new(self)
+	overlay = Overlay.new()
+	overlay.smith = self
+	wb.host.world_view.add_child(overlay)
+	overlay.hide()
+	var head := _row(self)
+	studio._title(head,"Worldsmith").size_flags_horizontal = SIZE_EXPAND_FILL
+	_button(head,"← Draw",close,"Back to the drawing tools. The selection is kept.")
+	var bar := GridContainer.new()
+	bar.columns = 5
+	add_child(bar)
+	for id: String in PAGES:
+		_tabs[id] = _button(bar,PAGES[id],show_page.bind(id),{"select":"Choose a part of the map","piece":"What it is made of, and how it joins","shelf":"Pieces you can place","place":"Put the piece in hand on the map","try":"Keep two versions and try them in play"}[id],true)
+		_tabs[id].add_theme_font_size_override("font_size",11)
+		_pages[id] = VBoxContainer.new()
+		_pages[id].add_theme_constant_override("separation",3)
+		_pages[id].size_flags_vertical = SIZE_EXPAND_FILL
+	_note = _text(self,3)
+	for id: String in PAGES: add_child(_pages[id])
+	_build_select(_pages.select)
+	_build_piece(_pages.piece)
+	_build_shelf(_pages.shelf)
+	_build_place(_pages.place)
+	variants.build(_pages.try)
+	wb.paint_editor.cells_operation_finished.connect(_answered)
+
+
+func active() -> bool: return opened and is_visible_in_tree() and not studio.scene_mode
+
+
+func open() -> bool:
+	if is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.close()
+	wb.paint_editor.cancel_preview()
+	if not opened:
+		_tool_before = wb.paint_editor.tool_name()
+		wb.paint_editor.select_tool("Select")
+	opened = true
+	set_process(true)
+	overlay.show()
+	for control: Control in studio.paint_controls: control.hide()
+	studio.show_palette(false)
+	studio.reflow()
+	_follow_world()
+	if not selection.area.has_area() and wb.paint_editor.selection.has_area(): selection.box(wb.paint_editor.selection)
+	show_page(page if page != "place" or not piece.is_empty() else "select")
+	return true
+
+
+func close() -> void:
+	if not opened: return
+	opened = false
+	set_process(false)
+	drag = {}
+	overlay.hide()
+	corner = NOWHERE
+	if selection.area.has_area(): wb.paint_editor.selection = selection.area
+	if not _tool_before.is_empty() and wb.paint_editor.tool_name() == "Select": wb.paint_editor.select_tool(_tool_before)
+	if not studio.is_queued_for_deletion():
+		for control: Control in studio.paint_controls: control.visible = not studio.scene_mode
+		studio._sync_tabs()
+		studio.left.get_parent().scroll_vertical = 0
+
+
+func cancel() -> void:
+	drag = {}
+	mark = ""
+	if page == "place": show_page("shelf" if not source.is_empty() else "select")
+	_sync()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(overlay) and not overlay.is_queued_for_deletion(): overlay.queue_free()
+
+
+func say(text: String, bad := false) -> bool:
+	_note.text = text
+	_note.add_theme_color_override("font_color",Overlay.CORAL if bad else Color("b8cddb"))
+	return not bad
+
+
+# Another map: nothing that pointed into the old one means anything here.
+func _follow_world() -> void:
+	if wb.applied.is_empty() or wb.busy(): return
+	var now: int = wb.host.last_uploaded_world_generation
+	if now == _world: return
+	var was := _world
+	_world = now
+	planes.forget()
+	if was < 0: return
+	selection.clear()
+	draft = {}
+	sockets.clear()
+	last = {}
+	corner = NOWHERE
+
+
+func _process(delta: float) -> void:
+	if studio.scene_mode: close(); return
+	_follow_world()
+	if page == "place" and corner != NOWHERE:
+		_rest += delta
+		if found.get("corner",NOWHERE) != corner or found.get("fence",{}) != placement.fence(): _look()
+	if page == "try": variants.refresh()
+
+
+func show_page(id: String) -> void:
+	if id == "piece" and not pick_up(): id = "select"
+	if id == "place" and piece.is_empty():
+		say("Pick a piece from the shelf first.",true)
+		id = "shelf"
+	page = id
+	mark = ""
+	drag = {}
+	_rest = 0.0
+	if id == "shelf": fill_shelf()
+	if id == "place" and wb.strata_play_edit_reason() != "" and is_instance_valid(wb.strata) and wb.strata.active_layer() != "play": wb.strata.select_layer("play")
+	_sync()
+
+
+func _sync() -> void:
+	for id: String in PAGES:
+		_tabs[id].set_pressed_no_signal(id == page)
+		_pages[id].visible = id == page
+	match page:
+		"select": _sync_select()
+		"piece": _sync_piece()
+		"place": _sync_place()
+		"try": variants.sync()
+	overlay.queue_redraw()
+
+
+# ---- select ----------------------------------------------------------------------------------
+
+func _build_select(box: VBoxContainer) -> void:
+	var line := _row(box)
+	for id: String in TOOLS: _ui[id] = _button(line,id.capitalize(),func() -> void:
+		tool = id
+		_sync(),TOOLS[id],true)
+	_ui.sum = _text(box,4)
+	line = _row(box)
+	_ui.take = _button(line,"Look inside",show_page.bind("piece"),"See what it is made of and how it joins. Enter")
+	_ui.hand = _button(line,"Place a copy",copy_in_hand,"Take a copy in hand without keeping it. Ctrl+D")
+	line = _row(box)
+	_ui.wipe = _button(line,"Clear it",clear_selected,"Take this part out of the map, its lamps and ties too. Delete")
+	_ui.move = _button(line,"Move it",move_selected,"Clear it here and take it in hand. Two steps in Undo.")
+	line = _row(box)
+	_button(line,"Last placed",select_last,"Select the piece you placed last, to change it or keep a version")
+	_button(line,"None",func() -> void:
+		selection.clear()
+		_sync(),"Drop the selection. Esc")
+	line = _row(box)
+	_button(line,"Undo",func() -> void: wb.paint_editor.undo(),"Ctrl+Z")
+	_button(line,"Redo",func() -> void: wb.paint_editor.redo(),"Ctrl+Y")
+
+
+func _sync_select() -> void:
+	for id: String in TOOLS: _ui[id].set_pressed_no_signal(id == tool)
+	var on := selection.area.has_area()
+	for id: String in ["take","hand","wipe","move"]: _ui[id].disabled = not on
+	if not on:
+		_ui.sum.text = "Nothing selected."
+		say(TOOLS[tool])
+		return
+	if not pick_up():
+		_ui.sum.text = "%d × %d" % [selection.area.size.x,selection.area.size.y]
+		return
+	_ui.sum.text = "%d × %d · %s" % [selection.area.size.x,selection.area.size.y,_contents(draft)]
+
+
+func _contents(asset: Dictionary) -> String: return "\n".join(Assembly.owners(asset).map(func(o: String) -> String: return "%s · %s" % [Assembly.OWNER_NAMES[o],Assembly.part_line(asset,o)]))
+
+
+## Reads the selection again when it or the map has changed. What the author said about the piece stays.
+func pick_up() -> bool:
+	if not selection.area.has_area(): return say("Select a part of the map first.",true)
+	var key := hash([selection.edition,skip,placement.fence()])
+	if not draft.is_empty() and key == _seen: return true
+	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear)
+	if got.has("error"):
+		draft = {}
+		return say(got.error,true)
+	var had := draft
+	draft = got.asset
+	relations = got.relations
+	blocked = got.blocked
+	_seen = key
+	if had.is_empty() or had.size != draft.size: had = last.piece if not last.is_empty() and last.area == selection.area else {}
+	if not had.is_empty(): _carry(had)
+	return true
+
+
+# The same area read again keeps its title, sockets and rules. Support sockets come from the ties.
+func _carry(had: Dictionary) -> void:
+	for key: String in ["title","note","category","tags","origin","protect","clearance","fixed"]: if had.has(key): draft[key] = had[key]
+	draft.sockets.append_array(had.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join")))
+	if had.has("fit"):
+		draft.fit = had.fit
+		if not Assembly.fit_problem(draft).is_empty(): draft.erase("fit")
+
+
+func select_last() -> void:
+	if last.is_empty(): say("Nothing has been placed on this map yet.",true); return
+	selection.box(last.area)
+	# What the piece brought, and not what stood there before it.
+	var held := PackedByteArray()
+	held.resize(last.area.get_area())
+	var cells := Assembly.raster(last.piece.play,last.area.size)
+	for i: int in held.size(): held[i] = 1 if cells[i] > 0 else 0
+	selection.mask = held
+	selection.edition += 1
+	draft = {}
+	show_page("select")
+
+
+func copy_in_hand() -> void:
+	if not pick_up(): return
+	if not blocked.is_empty(): say("%s %s" % [blocked[0].id,blocked[0].why],true); return
+	take_in_hand(draft)
+
+
+func _clear() -> bool:
+	if not pick_up(): return false
+	if not blocked.is_empty(): return say("%s %s" % [blocked[0].id,blocked[0].why],true)
+	var area := selection.area
+	var plan := placement.removal(draft,area)
+	if not plan.ok: return say(plan.conflicts[0].why,true)
+	_waiting = {"what":"clear"}
+	_serial += 1
+	return wb.paint_editor.commit_assembly(Transaction.clearing(wb,plan,area,draft,placement.fence),plan.play.cells,plan.play.expected,plan.title,_serial)
+
+
+func clear_selected() -> void: _clear()
+
+
+func move_selected() -> void:
+	if not pick_up(): return
+	var held := draft.duplicate(true)
+	if _clear(): _waiting.hand = held
+
+
+# ---- piece -----------------------------------------------------------------------------------
+
+func _build_piece(box: VBoxContainer) -> void:
+	_ui.parts = VBoxContainer.new()
+	box.add_child(_ui.parts)
+	_ui.story = _text(box,2)
+	studio._title(box,"How it joins")
+	var bar := GridContainer.new()
+	bar.columns = 3
+	box.add_child(bar)
+	for id: String in MARKS: _ui["mark_"+id] = _button(bar,{"socket":"Socket","protect":"Protect","clear":"Keep open","module":"Repeat","origin":"Handle"}[id],func() -> void:
+		mark = "" if mark == id else id
+		_sync(),MARKS[id],true)
+	_ui.kind = _choice(bar,["Edge","Pipe","Decor"],func(_i: int) -> void: pass,"What kind of socket to add. Only the same kind joins.")
+	_ui.rules = _text(box,2)
+	studio._title(box,"Keep it")
+	_ui.title = _field(box,"Name",64)
+	_ui.title.text_submitted.connect(func(_t: String) -> void: keep())
+	var line := _row(box)
+	_ui.category = _field(line,"Category",32)
+	_ui.tags = _field(line,"tags, comma",120)
+	line = _row(box)
+	_ui.keep = _button(line,"Keep on shelf",keep,"Save it as a piece you can place on any map")
+	_ui.keep.modulate = Overlay.MINT
+	_button(line,"Place a copy",copy_in_hand,"Take a copy in hand without keeping it")
+
+
+func _sync_piece() -> void:
+	for child: Node in _ui.parts.get_children():
+		_ui.parts.remove_child(child)
+		child.queue_free()
+	var shown: Array = Assembly.owners(draft)
+	for id: String in ["play"]+Assembly.REAR+["lights","structures","surfaces","cast"]:
+		if id not in shown and id not in skip: continue
+		var line := CheckBox.new()
+		line.focus_mode = FOCUS_NONE
+		line.clip_text = true
+		line.text = "%s · %s" % [Assembly.OWNER_NAMES[id],Assembly.part_line(draft,id) if id in shown else "left out"]
+		line.button_pressed = id in shown
+		line.tooltip_text = line.text
+		line.toggled.connect(func(on: bool) -> void:
+			if on: skip.erase(id)
+			else: skip.append(id)
+			if not pick_up(): skip.erase(id)
+			_sync.call_deferred())
+		_ui.parts.add_child(line)
+	var told := PackedStringArray()
+	for row: Dictionary in blocked: told.append("✕ %s: %s" % [row.id,row.why])
+	for row: Dictionary in relations:
+		if row.kind == Capture.Kind.SOCKET: told.append("↗ %s: %s" % [row.id,row.why])
+		elif row.kind == Capture.Kind.LEFT_OUT and row.why != "Left out by you.": told.append("– %s: %s" % [row.id,row.why])
+	_ui.story.text = "\n".join(told.slice(0,5)) if not told.is_empty() else "Complete in itself."
+	_ui.story.tooltip_text = "\n".join(told)
+	for id: String in MARKS: _ui["mark_"+id].set_pressed_no_signal(mark == id)
+	var open: int = draft.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join")).size()
+	_ui.rules.text = "%d sockets · %d supports\n%s" % [open,draft.sockets.size()-open,"Repeats 1–%d times" % int(draft.fit.most) if draft.has("fit") else "One size"]
+	if not _ui.title.has_focus(): _ui.title.text = "" if draft.title == "Untitled piece" else draft.title
+	if not _ui.category.has_focus(): _ui.category.text = "" if draft.category == "Unsorted" else draft.category
+	if not _ui.tags.has_focus(): _ui.tags.text = ", ".join(draft.tags)
+	_ui.keep.disabled = not blocked.is_empty()
+	say("%s cannot come along yet. See below." % blocked[0].id if not blocked.is_empty() else MARKS[mark] if not mark.is_empty() else "Untick what should stay behind.",not blocked.is_empty())
+
+
+func _describe() -> void:
+	var title: String = _ui.title.text.strip_edges()
+	draft.title = title if not title.is_empty() else "Untitled piece"
+	draft.category = _ui.category.text.strip_edges() if not _ui.category.text.strip_edges().is_empty() else "Unsorted"
+	draft.tags = []
+	for tag: String in _ui.tags.text.split(",",false):
+		if not tag.strip_edges().is_empty() and draft.tags.size() < 16: draft.tags.append(tag.strip_edges().left(24))
+
+
+func keep(replace := false) -> bool:
+	if not pick_up() or not blocked.is_empty(): return false
+	_describe()
+	if draft.title == "Untitled piece":
+		_ui.title.grab_focus()
+		return say("Give it a name.",true)
+	# A version of something on the shelf says which one it came from.
+	if not last.is_empty() and last.area == selection.area: draft.provenance.parent = last.digest
+	var kept := draft.duplicate(true)
+	if not replace and FileAccess.file_exists(library.path_of(kept.title)):
+		_ask("Replace the piece “%s” on the shelf?\nCopies already placed on maps stay as they are." % kept.title,func() -> void: keep(true))
+		return false
+	var done := library.save(kept,await _photograph(selection.area),replace)
+	if done.has("error"): return say(done.error,true)
+	say("Kept “%s”. Find it on the shelf, on any map." % kept.title)
+	return true
+
+
+## The lit picture of the area itself, when it is all in view. Otherwise the shelf draws it flat.
+func _photograph(area: Rect2i) -> Image:
+	if DisplayServer.get_name() == "headless": return null
+	var box := Rect2(overlay.to_screen(Vector2(area.position)),Vector2.ZERO)
+	box.end = overlay.to_screen(Vector2(area.end))
+	if not wb.host.view_content_rect().encloses(box) or box.size.x < 24 or box.size.y < 24: return null
+	overlay.hide()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	overlay.visible = opened
+	var at: Transform2D = wb.host.world_view.get_global_transform_with_canvas()
+	var cut := Rect2i(Rect2(at*box.position,at.basis_xform(box.size))).intersection(Rect2i(Vector2i.ZERO,image.get_size()))
+	if not cut.has_area(): return null
+	image = image.get_region(cut)
+	image.convert(Image.FORMAT_RGB8)
+	var factor := minf(1.0,384.0/maxi(cut.size.x,cut.size.y))
+	if factor < 1.0: image.resize(maxi(1,roundi(cut.size.x*factor)),maxi(1,roundi(cut.size.y*factor)),Image.INTERPOLATE_LANCZOS)
+	return image
+
+
+func _ask(text: String, yes: Callable) -> void:
+	if not is_instance_valid(_dialog):
+		_dialog = ConfirmationDialog.new()
+		_dialog.title = "Worldsmith"
+		add_child(_dialog)
+	for c: Dictionary in _dialog.confirmed.get_connections(): _dialog.confirmed.disconnect(c.callable)
+	_dialog.confirmed.connect(yes,CONNECT_ONE_SHOT)
+	_dialog.dialog_text = text
+	_dialog.popup_centered()
+
+
+func _mark_at(cell: Vector2i, button: int) -> void:
+	var local := cell-selection.area.position
+	if not Rect2i(Vector2i.ZERO,selection.area.size).has_point(local): say("Mark inside the piece.",true); return
+	if mark == "origin": draft.origin = [local.x,local.y]
+	elif button == MOUSE_BUTTON_RIGHT:
+		draft.sockets = draft.sockets.filter(func(s: Dictionary) -> bool: return s.has("join") or Vector2(s.at[0]-local.x,s.at[1]-local.y).length() > 6.0)
+	else:
+		for socket: Dictionary in draft.sockets:
+			if socket.has("join") or Vector2(socket.at[0]-local.x,socket.at[1]-local.y).length() > 3.0: continue
+			socket.facing = Assembly.FACINGS[(Assembly.FACINGS.find(socket.facing)+1)%4]
+			_sync()
+			return
+		# It faces out of the nearest side, for the shape of the piece. Another click turns it.
+		var spot := (Vector2(local)+Vector2(0.5,0.5))/Vector2(selection.area.size)
+		var gaps := [1.0-spot.x,1.0-spot.y,spot.x,spot.y]
+		var side := gaps.find(gaps.min())
+		var n := 1
+		while draft.sockets.any(func(s: Dictionary) -> bool: return s.id == "%s %d" % [Assembly.FACINGS[side],n]): n += 1
+		if draft.sockets.size() >= Assembly.MOST_SOCKETS: say("That is as many sockets as a piece can have.",true); return
+		draft.sockets.append({"id":"%s %d" % [Assembly.FACINGS[side],n],"at":[local.x,local.y],"facing":Assembly.FACINGS[side],"kind":["edge","pipe","decor"][_ui.kind.selected]})
+	_sync()
+
+
+func _mark_box(box: Rect2i) -> void:
+	box = box.intersection(selection.area)
+	if not box.has_area(): return
+	box.position -= selection.area.position
+	match mark:
+		"protect": draft.protect.append([box.position.x,box.position.y,box.size.x,box.size.y])
+		"clear": draft.clearance.append([box.position.x,box.position.y,box.size.x,box.size.y])
+		"module":
+			var across := box.size.x < box.size.y if selection.area.size.x >= box.size.x*2 else selection.area.size.x >= selection.area.size.y
+			var from := box.position.x if across else box.position.y
+			var wide := box.size.x if across else box.size.y
+			var long := selection.area.size.x if across else selection.area.size.y
+			draft.fit = {"axis":"x" if across else "y","from":from,"to":from+wide,"least":1,"most":clampi((Assembly.SIDE-long)/wide+1,2,16)}
+			var why := Assembly.fit_problem(draft)
+			if not why.is_empty():
+				draft.erase("fit")
+				_sync()
+				say(why,true)
+				return
+	_sync()
+
+
+# ---- shelf -----------------------------------------------------------------------------------
+
+func _build_shelf(box: VBoxContainer) -> void:
+	_ui.find = _field(box,"Name, tag, socket or part",48)
+	_ui.find.clear_button_enabled = true
+	_ui.find.text_changed.connect(func(_t: String) -> void: _list())
+	_ui.group = _choice(box,["Everything"],func(_i: int) -> void: _list())
+	_ui.items = ItemList.new()
+	_ui.items.name = "Pieces"
+	_ui.items.custom_minimum_size.y = 250
+	_ui.items.size_flags_vertical = SIZE_EXPAND_FILL
+	_ui.items.fixed_icon_size = Vector2i(72,48)
+	_ui.items.allow_reselect = true
+	_ui.items.item_selected.connect(func(_i: int) -> void: _describe_entry())
+	_ui.items.item_activated.connect(func(_i: int) -> void: place_entry())
+	box.add_child(_ui.items)
+	_ui.about = _text(box,4)
+	var line := _row(box)
+	_ui.use = _button(line,"Place",place_entry,"Take it in hand. Double-click does the same")
+	_ui.use.modulate = Overlay.MINT
+	_ui.star = _button(line,"★",func() -> void:
+		var entry := entry_now()
+		if not entry.is_empty():
+			library.mark(entry,not entry.favourite)
+			fill_shelf(),"Keep it at the top",true)
+	var more := MenuButton.new()
+	more.text = "More ▾"
+	more.size_flags_horizontal = SIZE_EXPAND_FILL
+	line.add_child(more)
+	for text: String in ["Duplicate","Rename…","Export to a file…","Import a file…","Move to trash"]: more.get_popup().add_item(text)
+	more.get_popup().index_pressed.connect(_more)
+
+
+func entry_now() -> Dictionary:
+	var at: PackedInt32Array = _ui.items.get_selected_items()
+	return _ui.items.get_item_metadata(at[0]) if not at.is_empty() else {}
+
+
+func fill_shelf() -> void:
+	library.refresh()
+	var was: String = _ui.group.get_item_text(_ui.group.selected) if _ui.group.selected >= 0 else ""
+	_ui.group.clear()
+	_ui.group.add_item("Everything")
+	_ui.group.add_item("★ Favourites")
+	var groups := {}
+	for entry: Dictionary in library.entries: groups[entry.category] = true
+	var names := groups.keys()
+	names.sort()
+	for name_: String in names: _ui.group.add_item(name_)
+	for i: int in _ui.group.item_count: if _ui.group.get_item_text(i) == was: _ui.group.select(i)
+	_list()
+
+
+func _list() -> void:
+	var held := entry_now()
+	var items: ItemList = _ui.items
+	items.clear()
+	var group: String = ["","★"][_ui.group.selected] if _ui.group.selected < 2 else _ui.group.get_item_text(_ui.group.selected)
+	for entry: Dictionary in library.entries:
+		if not Library.matches(entry,_ui.find.text,group): continue
+		var i := items.add_item(("★ " if entry.favourite else "")+entry.title,_icon(entry))
+		items.set_item_metadata(i,entry)
+		items.set_item_tooltip(i,entry.line if entry.error.is_empty() else entry.error)
+		if not entry.error.is_empty(): items.set_item_custom_fg_color(i,Overlay.CORAL)
+		if held.get("key","") == entry.key: items.select(i)
+	_describe_entry()
+
+
+func _icon(entry: Dictionary) -> Texture2D:
+	if not entry.has("icon"):
+		var image := Library.picture(entry)
+		if image != null:
+			var factor := minf(144.0/image.get_width(),96.0/image.get_height())
+			image.resize(maxi(1,roundi(image.get_width()*factor)),maxi(1,roundi(image.get_height()*factor)),Image.INTERPOLATE_LANCZOS)
+			image.convert(Image.FORMAT_RGBA8)
+			var card := Image.create_empty(144,96,false,Image.FORMAT_RGBA8)
+			card.fill(Color("0b141c"))
+			card.blit_rect(image,Rect2i(Vector2i.ZERO,image.get_size()),(Vector2i(144,96)-image.get_size())/2)
+			entry.icon = ImageTexture.create_from_image(card)
+		else: entry.icon = null
+	return entry.icon
+
+
+func _describe_entry() -> void:
+	var entry := entry_now()
+	_ui.use.disabled = entry.is_empty() or not entry.error.is_empty()
+	_ui.star.disabled = entry.is_empty()
+	_ui.star.set_pressed_no_signal(entry.get("favourite",false))
+	if entry.is_empty():
+		_ui.about.text = "%d on the shelf." % library.entries.size()
+		say("Select a part of a map and keep it, or pick a piece here.")
+		return
+	_ui.about.text = entry.line if entry.error.is_empty() else entry.error
+	_ui.use.text = {"piece":"Place","cast":"Open Kits","art":"Open Parts"}[entry.kind]
+	if entry.kind != "piece" or not entry.error.is_empty():
+		say("Kept in its own format. This opens the panel it belongs to." if entry.error.is_empty() else "This piece cannot be used as it is.",not entry.error.is_empty())
+		return
+	var got := Library.read(entry.path)
+	if got.has("error"): say(got.error,true); return
+	var asset: Dictionary = got.asset
+	var joins := {}
+	for socket: Dictionary in asset.sockets: joins[socket.kind] = joins.get(socket.kind,0)+1
+	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k])) if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("map") else ""]
+	if not asset.note.is_empty(): _ui.about.text += "\n"+asset.note
+	say("Came with the program. Placing it makes your own copy." if entry.bundled else "Yours. Placed copies stand on their own.")
+
+
+func place_entry() -> void:
+	var entry := entry_now()
+	if entry.is_empty() or not entry.error.is_empty(): return
+	match entry.kind:
+		"cast": wb.actions.invoke("nav.kits")
+		"art": wb.paint_editor.review.open()
+		_:
+			var got := Library.read(entry.path)
+			if got.has("error"): say(got.error,true); return
+			take_in_hand(got.asset)
+
+
+func _more(i: int) -> void:
+	var entry := entry_now()
+	if i == 3: _pick_file(false); return
+	if entry.is_empty() or entry.kind != "piece": say("Pick a piece first.",true); return
+	match i:
+		0,1:
+			_name_dialog(entry.title+(" copy" if i == 0 else ""),func(title: String) -> void:
+				var done := {}
+				if i == 1: done = library.rename(entry,title)
+				else:
+					var got := Library.read(entry.path)
+					if got.has("asset"):
+						got.asset.provenance.parent = Assembly.digest(got.asset)
+						got.asset.title = title
+						done = library.save(got.asset,Library.picture(entry))
+					else: done = got
+				fill_shelf()
+				if done.has("error"): say(done.error,true))
+		2: _pick_file(true)
+		4: _ask("Move “%s” to the trash?\nCopies placed on maps stay." % entry.title,func() -> void:
+			var why := library.remove(entry)
+			fill_shelf()
+			if not why.is_empty(): say(why,true))
+
+
+func _name_dialog(title: String, done: Callable) -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Name"
+	var field := LineEdit.new()
+	field.text = title
+	field.max_length = 64
+	field.custom_minimum_size.x = 280
+	dialog.add_child(field)
+	dialog.register_text_enter(field)
+	dialog.confirmed.connect(func() -> void:
+		done.call(field.text.strip_edges())
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
+	field.grab_focus()
+
+
+func _pick_file(out: bool) -> void:
+	if not is_instance_valid(_files):
+		_files = FileDialog.new()
+		_files.access = FileDialog.ACCESS_FILESYSTEM
+		_files.add_filter("*.assembly.json","Worldsmith piece")
+		_files.add_filter("*.json","JSON")
+		add_child(_files)
+		_files.file_selected.connect(func(path: String) -> void:
+			if _files.file_mode == FileDialog.FILE_MODE_SAVE_FILE: export_piece(path)
+			else: import_piece(path))
+	_files.file_mode = FileDialog.FILE_MODE_SAVE_FILE if out else FileDialog.FILE_MODE_OPEN_FILE
+	_files.title = "Export piece" if out else "Import piece"
+	if out: _files.current_file = Library.slug(entry_now().title)+Library.EXTENSION
+	_files.popup_centered_clamped(Vector2i(760,520),0.9)
+
+
+func export_piece(path: String) -> bool:
+	var got := Library.read(entry_now().path)
+	var why: String = str(got.get("error","")) if got.has("error") else Library.export_to(got.asset,path)
+	return say(why,true) if not why.is_empty() else say("Exported to "+path.get_file())
+
+
+func import_piece(path: String) -> bool:
+	var got := Library.read(path)
+	if got.has("error"): return say(got.error,true)
+	var done := library.save(got.asset,null)
+	fill_shelf()
+	return say(done.error,true) if done.has("error") else say("“%s” is on the shelf." % got.asset.title)
+
+
+# ---- place -----------------------------------------------------------------------------------
+
+func _build_place(box: VBoxContainer) -> void:
+	_ui.hand_name = studio._title(box,"Piece")
+	var line := _row(box)
+	_button(line,"⟲",turn.bind(-1),"Turn left. Shift+R")
+	_button(line,"⟳",turn.bind(1),"Turn right. R")
+	_ui.flip = _button(line,"Mirror",func() -> void:
+		mirror = not mirror
+		_make(),"Left becomes right. M",true)
+	_button(line,"Drop",drop,"Down until it stands on something. End")
+	_ui.fit_row = _row(box)
+	studio._label(_ui.fit_row).text = "Modules"
+	_button(_ui.fit_row,"−",fit.bind(-1),"One fewer. [")
+	_ui.fit_count = studio._label(_ui.fit_row)
+	_button(_ui.fit_row,"+",fit.bind(1),"One more. ]")
+	_ui.hold = VBoxContainer.new()
+	box.add_child(_ui.hold)
+	_ui.overlap = _choice(box,Placement.OVERLAPS.map(func(k: String) -> String: return "Play: "+Placement.OVERLAP_NAMES[k].to_lower()),func(i: int) -> void:
+		policy.overlap = Placement.OVERLAPS[i]
+		_stale(),"What happens where Play already has something else")
+	_ui.rear = _choice(box,["refuse","keep","replace"].map(func(k: String) -> String: return "Rear: "+Placement.OVERLAP_NAMES[k].to_lower()),func(i: int) -> void:
+		policy.rear = Placement.OVERLAPS[i]
+		_stale(),"The same for the layers behind")
+	line = _row(box)
+	_ui.openings = _button(line,"Cut openings",func() -> void:
+		policy.openings = _ui.openings.button_pressed
+		_stale(),"Openings the piece carries clear what is there. Empty space in a piece never does.",true)
+	_ui.any = _button(line,"Any support",func() -> void:
+		policy.any_support = _ui.any.button_pressed
+		_stale(),"Let a hanging tie hold on to a different solid than it was made for",true)
+	line = _row(box)
+	_ui.snap = _choice(line,SNAPS.map(func(n: int) -> String: return "Free" if n == 1 else "Grid %d" % n),func(i: int) -> void: snap = SNAPS[i],"Where its corner may stand")
+	_ui.again = _button(line,"Keep placing",func() -> void: again = _ui.again.button_pressed,"Stay in hand after each one",true)
+	_ui.layers = _button(box,"Turn layers on",func() -> void:
+		if wb.ensure_strata().set_enabled(true): _stale(),"This map has no rear layers yet")
+	_ui.counts = _text(box,2)
+	_ui.trouble = _text(box,4)
+	line = _row(box)
+	_ui.go = _button(line,"Place",place_now,"Click on the map, or Enter")
+	_ui.go.modulate = Overlay.MINT
+	_button(line,"Let go",cancel,"Esc")
+
+
+func take_in_hand(asset: Dictionary) -> void:
+	source = asset.duplicate(true)
+	turns = 0
+	mirror = false
+	modules = 1
+	left_out = []
+	nudge = Vector2i.ZERO
+	# Machines are placed from Kits. Say so on the page, and do not stop the rest for it.
+	if source.has("cast"): left_out.append("cast")
+	if _make(): show_page("place")
+
+
+## Source, less what is left out, at its length, turned. In that order, so each step can refuse.
+func _make() -> bool:
+	var was := piece
+	var made := Assembly.modules(Assembly.without(source,left_out),modules)
+	if made.has("asset"): made = Assembly.turned(made.asset,turns,mirror)
+	if made.has("error"):
+		say(made.error,true)
+		return false
+	piece = made.asset
+	placement.use(piece)
+	if not was.is_empty() and corner != NOWHERE: corner += Assembly.origin_of(was)-Assembly.origin_of(piece)
+	_stale()
+	if page == "place": _sync()
+	return true
+
+
+func _stale() -> void:
+	found = {}
+	_clip = {}
+	_rest = 0.0
+
+
+func turn(by: int) -> void:
+	var was := turns
+	turns = posmod(turns+by,4)
+	if not _make(): turns = was
+
+
+func fit(by: int) -> void:
+	var was := modules
+	modules = maxi(1,modules+by)
+	if not _make(): modules = was
+
+
+func drop() -> void:
+	if corner == NOWHERE: return
+	var far := placement.fall(corner)
+	if far < 0: say("Nothing below to stand on.",true); return
+	nudge += Vector2i(0,far)
+	corner += Vector2i(0,far)
+	_stale()
+
+
+func _sync_place() -> void:
+	_ui.hand_name.text = str(source.title).to_upper()
+	_ui.flip.set_pressed_no_signal(mirror)
+	_ui.fit_row.visible = source.has("fit")
+	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
+	for child: Node in _ui.hold.get_children():
+		_ui.hold.remove_child(child)
+		child.queue_free()
+	var can := {}
+	for row: Dictionary in Assembly.abilities(source): can[row.owner] = row
+	for id: String in Assembly.owners(source):
+		var line := CheckBox.new()
+		line.focus_mode = FOCUS_NONE
+		line.clip_text = true
+		line.text = "%s · %s" % [Assembly.OWNER_NAMES[id],Assembly.part_line(source,id)]
+		line.button_pressed = id not in left_out
+		line.disabled = id == "cast"
+		var limits := PackedStringArray()
+		for move: String in Assembly.MOVES: if not can[id][move].is_empty(): limits.append("No %s: %s" % [move,can[id][move]])
+		line.tooltip_text = "Machines are placed from Kits." if id == "cast" else "Moves, mirrors and turns." if limits.is_empty() else "\n".join(limits)
+		line.toggled.connect(func(on: bool) -> void:
+			if on: left_out.erase(id)
+			else: left_out.append(id)
+			_make())
+		_ui.hold.add_child(line)
+	_ui.overlap.select(Placement.OVERLAPS.find(policy.overlap))
+	_ui.rear.select(Placement.OVERLAPS.find(policy.rear))
+	_ui.openings.set_pressed_no_signal(policy.openings)
+	_ui.openings.visible = not source.play.carve.is_empty() or source.rear.values().any(func(r: Dictionary) -> bool: return not r.carve.is_empty())
+	_ui.any.set_pressed_no_signal(policy.any_support)
+	_ui.any.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join"))
+	_ui.again.set_pressed_no_signal(again)
+	_ui.layers.visible = (not source.rear.is_empty() or not source.lights.is_empty()) and not (is_instance_valid(wb.strata) and wb.strata.enabled())
+	_report()
+
+
+func _look() -> void:
+	found = placement.survey(corner,policy)
+	found.fence = placement.fence()
+	var stop := placement.obstacle()
+	if not stop.is_empty(): found.conflicts.push_front({"owner":"","why":stop,"box":Rect2i()})
+	_report()
+
+
+func _report() -> void:
+	if found.is_empty():
+		_ui.counts.text = ""
+		_ui.trouble.text = ""
+		_ui.go.disabled = true
+		say("Move over the map. Click places it. Arrows nudge.")
+		return
+	var sums := {"added":0,"replaced":0,"kept":0,"cleared":0}
+	for id: String in found.counts: for key: String in sums: sums[key] += found.counts[id][key]
+	_ui.counts.text = "%d new · %d replaced\n%d kept · %d opened" % [sums.added,sums.replaced,sums.kept,sums.cleared]
+	var told := PackedStringArray()
+	for row: Dictionary in found.conflicts.slice(0,4): told.append("✕ "+(Assembly.OWNER_NAMES[row.owner]+": " if row.owner in Assembly.OWNER_NAMES else "")+row.why)
+	for line: String in found.notes.slice(0,3): told.append("· "+line)
+	_ui.trouble.text = "\n".join(told)
+	_ui.go.disabled = not found.conflicts.is_empty() or wb.busy()
+	say("Ready. Click places it." if found.conflicts.is_empty() else "It cannot go here yet.",not found.conflicts.is_empty())
+
+
+func place_now() -> bool:
+	if corner == NOWHERE: return say("Move over the map first.",true)
+	if is_instance_valid(wb.light_rig) and not wb.light_rig._commit.is_stopped(): wb.light_rig.commit()
+	var plan := placement.prepare(corner,policy)
+	if not plan.ok:
+		found = plan
+		_report()
+		return false
+	_serial += 1
+	_waiting = {"what":"place","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
+	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence)
+	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
+		_waiting = {}
+		return say(str(wb.paint_editor._message),true)
+	return true
+
+
+func _answered(token: int, receipt: Dictionary) -> void:
+	if token != _serial or _waiting.is_empty(): return
+	var job := _waiting
+	_waiting = {}
+	_stale()
+	if receipt.get("status") != "completed" or not receipt.get("recorded",true):
+		say(str(receipt.get("reason","The map refused it.")),true)
+		return
+	if job.what == "clear":
+		draft = {}
+		if job.has("hand"): take_in_hand(job.hand)
+		else:
+			selection.clear()
+			if page != "select": show_page("select")
+			else: _sync()
+			say("Cleared. Ctrl+Z brings all of it back.")
+		return
+	last = {"area":Rect2i(job.corner,Assembly.size_of(job.piece)),"piece":job.piece,"digest":job.digest}
+	for socket: Dictionary in job.piece.sockets:
+		if not socket.has("join"): sockets.append({"id":socket.id,"kind":socket.kind,"facing":socket.facing,"cell":job.corner+Vector2i(socket.at[0],socket.at[1]),"edition":wb.paint_editor.completed_actions})
+	nudge = Vector2i.ZERO
+	if not again: select_last()
+	else: _sync()
+	say("Placed “%s”. Ctrl+Z takes all of it back." % job.piece.title)
+
+
+## The finished picture stands in for the drawn ghost once the pointer rests and nothing is wrong.
+func shown_truly() -> bool: return _rest >= SETTLE and not _clip.is_empty() and wb.paint_editor._overlay.true_preview.active()
+
+
+func clip() -> Dictionary:
+	if page != "place" or corner == NOWHERE or _rest < SETTLE or found.is_empty() or not found.conflicts.is_empty() or piece.play.cells.is_empty() \
+			or Assembly.size_of(piece).x*Assembly.size_of(piece).y > wb.paint_editor._overlay.MAX_TRUE_CELLS: return {}
+	if _clip.is_empty():
+		var cells := placement.grid("play").duplicate()
+		if not policy.openings: for i: int in cells.size(): if cells[i] == 0: cells[i] = -1
+		_clip = {"size":Assembly.size_of(piece),"materials":cells}
+	_clip.at = corner
+	return _clip
+
+
+# ---- hands -----------------------------------------------------------------------------------
+
+func drag_box() -> Rect2i:
+	var a: Vector2i = drag.from
+	var b: Vector2i = drag.to
+	return Rect2i(a.min(b),(a-b).abs()+Vector2i.ONE)
+
+
+func _aim(cell: Vector2i) -> void:
+	var to := cell-Assembly.origin_of(piece)+nudge
+	if snap > 1: to = Vector2i((Vector2(to)/snap).round())*snap
+	meeting = {}
+	if nudge == Vector2i.ZERO:
+		meeting = placement.meet(to,sockets)
+		if not meeting.is_empty(): to = meeting.corner
+	if to == corner: return
+	corner = to
+	_rest = 0.0
+
+
+func world_input(event: InputEvent) -> bool:
+	if not event is InputEventMouse: return false
+	if event is InputEventMouseButton and event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return false
+	var cell: Vector2i = wb.host.world_cell_from_pointer_position(event.position,true)
+	if event is InputEventMouseMotion:
+		if page == "place" and cell.x >= 0: _aim(cell)
+		elif not drag.is_empty() and cell.x >= 0:
+			drag.to = cell
+			if drag.has("points") and Vector2i(drag.points[-1]) != cell: drag.points.append(Vector2(cell))
+		return true
+	if not event.pressed:
+		if drag.is_empty(): return true
+		var done := drag
+		var box := drag_box()
+		drag = {}
+		if page == "piece": _mark_box(box)
+		else: _finish_drag(done,box)
+		return true
+	if cell.x < 0: return true
+	match page:
+		"place":
+			if event.button_index == MOUSE_BUTTON_RIGHT: cancel()
+			else:
+				_aim(cell)
+				place_now()
+		"piece":
+			if mark in ["socket","origin"]: _mark_at(cell,event.button_index)
+			elif not mark.is_empty() and event.button_index == MOUSE_BUTTON_RIGHT:
+				if mark == "module": draft.erase("fit")
+				else: draft["protect" if mark == "protect" else "clearance"].clear()
+				_sync()
+			elif not mark.is_empty(): drag = {"from":cell,"to":cell}
+			else: _begin(cell,event)
+		_:
+			if event.button_index == MOUSE_BUTTON_RIGHT:
+				selection.clear()
+				_sync()
+			else: _begin(cell,event)
+	return true
+
+
+func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
+	if page != "select": show_page("select")
+	var how := -1 if event.ctrl_pressed or event.meta_pressed else 1 if event.shift_pressed else 0
+	if tool == "touch":
+		_chosen(selection.touch(planes,cell,wb.applied.get("structures",{}),how))
+		return
+	drag = {"from":cell,"to":cell,"how":how}
+	if tool == "lasso": drag.points = PackedVector2Array([Vector2(cell)])
+
+
+func _finish_drag(done: Dictionary, box: Rect2i) -> void:
+	_chosen(selection.lasso(done.points,done.how) if done.has("points") else selection.box(box,done.how))
+
+
+func _chosen(why: String) -> void:
+	draft = {}
+	skip = []
+	_sync()
+	if not why.is_empty(): say(why,true)
+
+
+func key_input(event: InputEvent) -> bool:
+	if not event is InputEventKey or not event.pressed: return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if event.ctrl_pressed or event.meta_pressed:
+		if event.keycode == KEY_D and not event.echo and page in ["select","piece"]:
+			copy_in_hand()
+			return true
+		return false
+	var step := 8 if event.shift_pressed else 1
+	var ways := {KEY_LEFT:Vector2i.LEFT,KEY_RIGHT:Vector2i.RIGHT,KEY_UP:Vector2i.UP,KEY_DOWN:Vector2i.DOWN}
+	if ways.has(event.keycode):
+		if page == "place" and corner != NOWHERE:
+			nudge += ways[event.keycode]*step
+			corner += ways[event.keycode]*step
+			meeting = {}
+			_stale()
+			return true
+		if page == "select" and selection.area.has_area():
+			var moved: Rect2i = selection.area
+			moved.position += ways[event.keycode]*step
+			if Rect2i(Vector2i.ZERO,Placement.Setup.extent_of(wb.applied)).encloses(moved):
+				selection.area = moved
+				selection.edition += 1
+				_sync()
+			return true
+		return false
+	if event.echo: return false
+	match event.keycode:
+		KEY_ESCAPE:
+			if not drag.is_empty() or not mark.is_empty() or page in ["place","piece"]:
+				drag = {}
+				if mark.is_empty() and page != "select": show_page("select")
+				mark = ""
+				_sync()
+			elif selection.area.has_area(): selection.clear(); _sync()
+			else: close()
+		KEY_ENTER,KEY_KP_ENTER:
+			if page == "place": place_now()
+			elif page == "select" and selection.area.has_area(): show_page("piece")
+			else: return false
+		KEY_DELETE:
+			if page not in ["select","piece"] or not selection.area.has_area(): return false
+			clear_selected()
+		KEY_R:
+			if page != "place": return false
+			turn(-1 if event.shift_pressed else 1)
+		KEY_M:
+			if page != "place": return false
+			mirror = not mirror
+			if not _make(): mirror = not mirror
+		KEY_END:
+			if page != "place": return false
+			drop()
+		KEY_BRACKETLEFT,KEY_BRACKETRIGHT:
+			if page != "place" or not source.has("fit"): return false
+			fit(1 if event.keycode == KEY_BRACKETRIGHT else -1)
+		_: return false
+	return true

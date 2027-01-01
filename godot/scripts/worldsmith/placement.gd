@@ -342,3 +342,71 @@ func _cells(id: String, corner: Vector2i, size: Vector2i, policy: Dictionary) ->
 	cells.resize(n*3)
 	expected.resize(n)
 	return {"cells":cells,"expected":expected}
+
+
+## The plan that takes a captured part of this map out of it: cells opened, its lamps, ties and
+## hung pieces gone. `relations` of the capture decide; nothing outside the selection is touched.
+func removal(taken: Dictionary, area: Rect2i) -> Dictionary:
+	use(taken)
+	var plan := {"title":"Clear "+str(taken.title),"conflicts":[],"notes":[],"surfaces":{},"rear":{},"play":{"cells":PackedInt32Array(),"expected":PackedInt32Array()},"structures":{},"lights":[]}
+	var stop := obstacle()
+	if not stop.is_empty(): plan.conflicts.append({"owner":"","why":stop,"box":Rect2i()})
+	var size := Assembly.size_of(taken)
+	for id: String in layers():
+		if id != "play":
+			var why: String = wb.strata.layer_owner.edit_error(id)
+			if not why.is_empty(): plan.conflicts.append({"owner":id,"why":why,"box":Rect2i()}); continue
+		for guard: Rect2i in _locks(id): if guard.intersects(area): plan.conflicts.append({"owner":id,"why":"Would clear a protected area.","box":guard}); break
+		var made := _cells(id,area.position,size,POLICY.merged({"overlap":"replace","rear":"replace"},true))
+		made.expected = PackedInt32Array()
+		for i: int in range(0,made.cells.size(),3):
+			made.expected.append(made.cells[i+2])
+			made.cells[i+2] = 0
+		if id == "play": plan.play = made
+		elif not made.cells.is_empty(): plan.rear[id] = made
+	plan.fence = fence()
+	plan.ok = plan.conflicts.is_empty()
+	return plan
+
+
+## How far down the piece can go before something solid on Play stops it. -1: nothing does.
+func fall(corner: Vector2i) -> int:
+	var size := Assembly.size_of(_asset)
+	var extent := Setup.extent_of(wb.applied)
+	var low := PackedInt32Array()
+	low.resize(size.x)
+	low.fill(-1)
+	for run: Array in _runs("play") if "play" in layers() else []:
+		if run[3] == 0: continue
+		for x: int in range(run[1],run[1]+run[2]): low[x] = maxi(low[x],run[0])
+	var depth := extent.y-corner.y
+	if depth <= 0 or corner.x < 0 or corner.x+size.x > extent.x or corner.y < 0: return -1
+	var raw := planes.bytes("play",Rect2i(corner,Vector2i(size.x,depth)))
+	var best := depth-size.y
+	var met := false
+	for x: int in size.x:
+		if low[x] < 0: continue
+		for y: int in range(low[x]+1,mini(depth,low[x]+best+2)):
+			var at := (y*size.x+x)*3
+			if raw[at] == 0 and raw[at+1] == 0: continue
+			best = mini(best,y-low[x]-1)
+			met = true
+			break
+	return best if met and best >= 0 else -1
+
+
+## The nearest place where one of the piece's sockets meets one that faces it. {} when none does.
+func meet(corner: Vector2i, others: Array, reach := 14) -> Dictionary:
+	var best := {}
+	var nearest := reach*reach+1
+	for socket: Dictionary in _asset.sockets:
+		if socket.has("join"): continue
+		for other: Dictionary in others:
+			if other.kind != socket.kind or Assembly.FACINGS.find(other.facing) != (Assembly.FACINGS.find(socket.facing)+2)%4: continue
+			var step: Vector2i = [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP][Assembly.FACINGS.find(other.facing)]
+			var to: Vector2i = other.cell+step-Structures.point(socket.at)
+			var far: int = (to-corner).length_squared()
+			if far < nearest:
+				nearest = far
+				best = {"corner":to,"socket":socket.id,"other":other.id,"cell":other.cell}
+	return best

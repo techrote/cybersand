@@ -161,6 +161,7 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	_operations.add_child(wb.paint_editor.review)
 	wb.paint_editor.review.mount(wb.paint_editor)
 	_button(assets,"Parts + art",wb.paint_editor.review.open).tooltip_text = "Build a lining, truss, kiln or repair station. Compare art proposals and adopt checked parts."
+	_button(assets,"Worldsmith…",_action.bind("studio.worldsmith")).tooltip_text = "Keep a working part of a map as a piece and build with it anywhere"
 	_button(assets,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
 
 	for group: Array in GROUPS:
@@ -362,6 +363,7 @@ func activate(value: bool) -> void:
 
 func set_scene_mode(value: bool, kits: bool = false, driving: bool = false, design: bool = false) -> void:
 	if is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.close()
+	if is_instance_valid(wb.worldsmith): wb.worldsmith.close()
 
 	if value and composer == null:
 		composer = preload("res://scripts/workbench_scene_composer.gd").new()
@@ -397,6 +399,7 @@ func set_scene_mode(value: bool, kits: bool = false, driving: bool = false, desi
 
 func show_tools(value: bool) -> void:
 	if not value and is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.close()
+	if not value and is_instance_valid(wb.worldsmith): wb.worldsmith.close()
 
 	if not is_instance_valid(frame): return
 	_release_focus()
@@ -445,9 +448,14 @@ func _sync_tabs() -> void:
 	tools_tab.text = ("Course" if composer.designing else "Drive" if composer.driving else "Kits" if composer.packing else "Library") if scene_mode else "Tools"
 	palette_tab.text = "Cast" if scene_mode else "Palette"
 	var arranging: bool = is_instance_valid(wb.patterns) and wb.patterns.opened
+	if is_instance_valid(wb.worldsmith):
+		var building: bool = wb.worldsmith.opened
+		wb.worldsmith.visible = building and not scene_mode and (not _single or not _palette_first)
+		if building: tools_tab.text = "Worldsmith"
+		arranging = arranging or building
 	if is_instance_valid(wb.patterns):
-		wb.patterns.visible = arranging and not scene_mode and (not _single or not _palette_first)
-		if arranging: tools_tab.text = "Patterns"
+		wb.patterns.visible = wb.patterns.opened and not scene_mode and (not _single or not _palette_first)
+		if wb.patterns.opened: tools_tab.text = "Patterns"
 	_operations.visible = not arranging and not scene_mode and (not _single or not _palette_first)
 	dock.visible = not scene_mode and (not _single or _palette_first)
 	if composer != null:

@@ -1,0 +1,277 @@
+extends RefCounted
+
+## Two versions of the same start, kept beside the map while it is being worked on. Each can be
+## tried in the ordinary disposable Test Play; what came of it is written beside the version.
+## Taking a version over takes what its author drew. Nothing a test did is ever part of that.
+const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
+const Transaction = preload("res://scripts/worldsmith/transaction.gd")
+const Structures = preload("res://scripts/workbench_structures_document.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const OWNERS := ["play","background","scripted","effects","lights","structures"]
+
+var smith: Control
+var slots := {"A":{},"B":{}}
+var wanted := {}                 # owners to take over
+var _ui := {}
+var _trying := ""
+var _serial := -1
+var _shown: Window
+
+
+func _init(owner: Control) -> void:
+	smith = owner
+	for id: String in OWNERS: wanted[id] = true
+
+
+func build(box: VBoxContainer) -> void:
+	for slot: String in slots:
+		smith.studio._title(box,"Version "+slot)
+		_ui[slot+"text"] = smith._text(box,3)
+		var line: HBoxContainer = smith._row(box)
+		smith._button(line,"Keep now",pin.bind(slot),"Keep the start as it is drawn now")
+		_ui[slot+"try"] = smith._button(line,"Try",attempt.bind(slot),"Play this version in a disposable copy. Your map stays as it is.")
+		_ui[slot+"take"] = smith._button(line,"Take over",adopt.bind(slot),"Make the ticked parts of this version the map's. One step in Undo.")
+	smith.studio._title(box,"Differences")
+	_ui.parts = VBoxContainer.new()
+	box.add_child(_ui.parts)
+	_ui.seen = smith._text(box,3)
+	smith._button(box,"Side by side…",show_both,"Both versions of the part that differs")
+
+
+## The authored start, detached. Baselines are never edited in place, so that one is shared.
+func snapshot() -> Dictionary:
+	var wb: Control = smith.wb
+	return {"setup":wb.authored_start().duplicate(true),"generated":wb._generated_active.duplicate(true),"baseline":wb._material_baseline.duplicate(false),
+		"document":wb.strata.layer_owner.document() if is_instance_valid(wb.strata) and wb.strata.has_document() else {},"map":str(wb._name.text),"seen":{},"time":Time.get_time_string_from_system().left(5)}
+
+
+func pin(slot: String) -> void:
+	var stop: String = smith.wb._save_block_reason()
+	if not stop.is_empty(): smith.say(stop,true); return
+	slots[slot] = snapshot()
+	sync()
+	smith.say("Version %s kept. Change the map and keep the other one." % slot)
+
+
+static func plane(record: Dictionary, id: String) -> Image:
+	var extent := Setup.extent_of(record.setup)
+	if id != "play": return Planes.compose(extent,PackedByteArray(),Document.plane(record.document,id).get("rectangles",[]))
+	var base := PackedByteArray()
+	if not record.baseline.is_empty(): base = record.baseline.cells
+	elif not record.generated.is_empty():
+		base.resize(extent.x*extent.y*3)
+		for i: int in record.generated.cells.size(): base[i*3] = record.generated.cells[i]
+	return Planes.compose(extent,base,record.setup.edits)
+
+
+## Cells that differ, as the edit that would turn `a` into `b`.
+static func cells(a: Image, b: Image) -> Dictionary:
+	var from := a.get_data()
+	var to := b.get_data()
+	var out := {"cells":PackedInt32Array(),"expected":PackedInt32Array(),"area":Rect2i()}
+	if from == to: return out
+	var width := a.get_width()
+	var low := Vector2i(1 << 20,1 << 20)
+	var high := Vector2i(-1,-1)
+	for y: int in a.get_height():
+		var at := y*width*3
+		if from.slice(at,at+width*3) == to.slice(at,at+width*3): continue
+		for x: int in width:
+			var i := at+x*3
+			if from[i] == to[i] and from[i+1] == to[i+1] and from[i+2] == to[i+2]: continue
+			out.cells.append_array([x,y,to[i] | to[i+1] << 8 | to[i+2] << 16])
+			out.expected.append(from[i] | from[i+1] << 8 | from[i+2] << 16)
+			low = low.min(Vector2i(x,y))
+			high = high.max(Vector2i(x,y))
+	out.area = Rect2i(low,high-low+Vector2i.ONE)
+	return out
+
+
+static func _lamps(record: Dictionary) -> Array: return record.document.get("presentation",{}).get("lights",[])
+static func _ties(record: Dictionary) -> Dictionary: return record.setup.get("structures",Structures.fresh())
+
+
+static func _rows(a: Array, b: Array, name: Callable) -> String:
+	var more := b.filter(func(row: Variant) -> bool: return row not in a).map(name)
+	var less := a.filter(func(row: Variant) -> bool: return row not in b).map(name)
+	var both := more.filter(func(n: String) -> bool: return n in less)
+	var told := PackedStringArray()
+	for part: Array in [["+",more.filter(func(n: String) -> bool: return n not in both)],["−",less.filter(func(n: String) -> bool: return n not in both)],["changed",both]]:
+		if not part[1].is_empty(): told.append("%s %s%s" % [part[0],", ".join(part[1].slice(0,3)),"…" if part[1].size() > 3 else ""])
+	return " · ".join(told)
+
+
+## owner -> a line in words, for what differs.
+static func differences(a: Dictionary, b: Dictionary) -> Dictionary:
+	if Setup.extent_of(a.setup) != Setup.extent_of(b.setup): return {"error":"These are different maps."}
+	var out := {"area":Rect2i()}
+	for id: String in ["play"]+(Assembly.REAR if not a.document.is_empty() and not b.document.is_empty() else []):
+		var change := cells(plane(a,id),plane(b,id))
+		if change.expected.is_empty(): continue
+		out[id] = "%d cells" % change.expected.size()
+		out.area = change.area if not out.area.has_area() else out.area.merge(change.area)
+	var lamps := _rows(_lamps(a),_lamps(b),func(l: Dictionary) -> String: return l.name)
+	if not lamps.is_empty(): out.lights = lamps
+	var told := PackedStringArray()
+	for table: Array in [["joins","ties"],["foreground","hung"],["regions","zones"],["materials","rules"]]:
+		var line := _rows(_ties(a)[table[0]],_ties(b)[table[0]],func(r: Dictionary) -> String: return str(r.get("name",str(r.get("id",r.get("material",""))).get_slice("~",0))))
+		if not line.is_empty(): told.append(table[1]+" "+line)
+	for front: Dictionary in _ties(a).foreground+_ties(b).foreground:
+		var box := Structures.rect(front)
+		if (front in _ties(a).foreground) != (front in _ties(b).foreground): out.area = box if not out.area.has_area() else out.area.merge(box)
+	if not told.is_empty(): out.structures = "; ".join(told)
+	return out
+
+
+func _line(slot: String) -> String:
+	var record: Dictionary = slots[slot]
+	if record.is_empty(): return "Nothing kept yet."
+	return "%s · %s\n%s" % [record.map,record.time,told(record.seen)]
+
+
+static func told(seen: Dictionary) -> String:
+	if seen.is_empty(): return "Not tried yet."
+	if not seen.get("ok",false): return "The last try gave no result."
+	var ran := "%d steps" % int(seen.tick)
+	if not seen.breaks: return ran+", nothing could break."
+	return "%s · %d of %d ties hold · %d of %d hang · %d loose" % [ran,int(seen.held),int(seen.ties),int(seen.hanging),int(seen.hung),int(seen.loose)]
+
+
+func sync() -> void:
+	for slot: String in slots:
+		_ui[slot+"text"].text = _line(slot)
+		_ui[slot+"try"].disabled = slots[slot].is_empty()
+		_ui[slot+"take"].disabled = slots[slot].is_empty()
+	for child: Node in _ui.parts.get_children():
+		_ui.parts.remove_child(child)
+		child.queue_free()
+	var found := {}
+	if not slots.A.is_empty() and not slots.B.is_empty(): found = differences(slots.A,slots.B)
+	for id: String in OWNERS:
+		if not found.has(id): continue
+		var line := CheckBox.new()
+		line.focus_mode = Control.FOCUS_NONE
+		line.clip_text = true
+		line.text = "%s · %s" % [Assembly.OWNER_NAMES[id],found[id]]
+		line.tooltip_text = line.text
+		line.button_pressed = wanted[id]
+		line.toggled.connect(func(on: bool) -> void: wanted[id] = on)
+		_ui.parts.add_child(line)
+	_ui.seen.text = str(found.error) if found.has("error") else "Keep two versions to see what differs." if found.is_empty() else "No drawn difference." if found.size() == 1 else "From A to B. Ticked parts are taken over."
+
+
+func attempt(slot: String) -> void:
+	var record: Dictionary = slots[slot]
+	if record.is_empty(): return
+	var test: Node = smith.wb.test_play
+	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty()):
+		smith.say(str(smith.wb.message),true)
+		return
+	_trying = slot
+	_serial = test.result_serial
+	smith.say("Trying version %s. Close the copy to come back." % slot)
+
+
+func refresh() -> void:
+	if _trying.is_empty() or smith.wb.test_play.result_serial == _serial: return
+	var result: Dictionary = smith.wb.test_play.last_result
+	var seen: Dictionary = result.get("seen",{}).duplicate()
+	seen.ok = bool(result.get("ok",false)) and not result.get("seen",{}).is_empty()
+	slots[_trying].seen = seen
+	smith.say("Version %s: %s" % [_trying,told(seen)])
+	_trying = ""
+	sync()
+
+
+## The plan that makes the ticked parts of a version the map's own.
+func adoption(slot: String) -> Dictionary:
+	var now := snapshot()
+	var record: Dictionary = slots[slot]
+	if Setup.extent_of(now.setup) != Setup.extent_of(record.setup): return {"error":"That version belongs to another map."}
+	var stop: String = smith.placement.obstacle()
+	if not stop.is_empty(): return {"error":stop}
+	var out := {"play":{"cells":PackedInt32Array(),"expected":PackedInt32Array()},"rear":{},"lights":{},"structures":{}}
+	for id: String in ["play"]+Assembly.REAR:
+		if not wanted[id] or (id != "play" and (now.document.is_empty() or record.document.is_empty())): continue
+		var change := cells(plane(now,id),plane(record,id))
+		if change.expected.is_empty(): continue
+		if change.expected.size() > Assembly.CELLS: return {"error":"%s differs in %d cells. Up to %d can be taken over at once." % [Assembly.OWNER_NAMES[id],change.expected.size(),Assembly.CELLS]}
+		if id == "play": out.play = change
+		else: out.rear[id] = change
+	if wanted.lights and not now.document.is_empty() and _lamps(now) != _lamps(record): out.lights = {"before":_lamps(now),"after":_lamps(record).duplicate(true)}
+	if wanted.structures and _ties(now) != _ties(record): out.structures = {"before":_ties(now),"after":_ties(record).duplicate(true)}
+	return out
+
+
+func adopt(slot: String) -> void:
+	if slots[slot].is_empty(): return
+	var plan := adoption(slot)
+	if plan.has("error"): smith.say(plan.error,true); return
+	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty(): smith.say("The map already has this."); return
+	var parts := Transaction.new()
+	parts.wb = smith.wb
+	parts.token = Crypto.new().generate_random_bytes(12).hex_encode()
+	parts.label = "Version "+slot
+	parts.rear = plan.rear
+	parts.lights = plan.lights
+	parts.structures = plan.structures
+	parts.fence = smith.placement.fence()
+	parts.check = smith.placement.fence
+	if smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,parts.label): smith.say("Taking over version %s…" % slot)
+	else: smith.say(str(smith.wb.paint_editor._message),true)
+
+
+func show_both() -> void:
+	if slots.A.is_empty() or slots.B.is_empty(): smith.say("Keep two versions first.",true); return
+	var found := differences(slots.A,slots.B)
+	if found.has("error"): smith.say(found.error,true); return
+	if not is_instance_valid(_shown):
+		_shown = AcceptDialog.new()
+		_shown.title = "Two versions"
+		smith.add_child(_shown)
+	for child: Node in _shown.get_children(): if child is HBoxContainer: child.free()
+	var line := HBoxContainer.new()
+	_shown.add_child(line)
+	var extent := Setup.extent_of(slots.A.setup)
+	var area: Rect2i = found.area.grow(24).intersection(Rect2i(Vector2i.ZERO,extent)) if found.area.has_area() else Rect2i(Vector2i.ZERO,extent)
+	for slot: String in slots:
+		var column := VBoxContainer.new()
+		line.add_child(column)
+		var view := TextureRect.new()
+		view.texture = ImageTexture.create_from_image(picture(slots[slot],area))
+		view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		view.custom_minimum_size = Vector2(440,300)
+		column.add_child(view)
+		var label := Label.new()
+		label.text = "%s · %s" % [slot,told(slots[slot].seen)]
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = 440
+		column.add_child(label)
+	_shown.popup_centered(Vector2i(910,390))
+
+
+## The drawn colours of an area, layers behind Play and ties on top. Not the lit picture.
+static func picture(record: Dictionary, area: Rect2i) -> Image:
+	var out := Image.create_empty(area.size.x,area.size.y,false,Image.FORMAT_RGBA8)
+	out.fill(Color("0b141c"))
+	var inks := {}
+	for id: String in (Assembly.REAR if not record.document.is_empty() else [])+["play"]:
+		var raw := plane(record,id).get_region(area).get_data()
+		var shade: float = {"background":0.62,"scripted":0.34,"effects":0.15,"play":0.0}[id]
+		for i: int in area.get_area():
+			var value := raw[i*3] | raw[i*3+1] << 8 | raw[i*3+2] << 16
+			if value == 0: continue
+			if not inks.has(value): inks[value] = Assembly.ink(value)
+			out.set_pixel(i%area.size.x,i/area.size.x,inks[value].darkened(shade))
+	for front: Dictionary in _ties(record).foreground: out.fill_rect(Rect2i(Structures.rect(front).position-area.position,Structures.rect(front).size),Assembly.ink(int(front.material)).lightened(0.1))
+	for join: Dictionary in _ties(record).joins:
+		var a := Vector2(Structures.point(join.a)-area.position)
+		var b := Vector2(Structures.point(join.b)-area.position)
+		for i: int in int(a.distance_to(b))+1:
+			var p := Vector2i(a.move_toward(b,i).round())
+			if Rect2i(Vector2i.ZERO,area.size).has_point(p): out.set_pixelv(p,Color("ffbe54"))
+	return out

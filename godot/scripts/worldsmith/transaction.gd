@@ -63,6 +63,30 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> 
 	return out
 
 
+## Takes a captured part of this map away. `names` are the map's own structure names inside it.
+static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dictionary, fence_now: Callable) -> RefCounted:
+	var out: RefCounted = from_plan(bench,plan,fence_now)
+	var held: Dictionary = bench.applied.get("structures",{})
+	var gone := {}
+	for table: String in ["joins","foreground"]: for row: Dictionary in taken.structures[table]: gone[row.id] = true
+	if not held.is_empty():
+		var after := held.duplicate(true)
+		for table: String in ["joins","foreground"]: after[table] = after[table].filter(func(row: Dictionary) -> bool: return not gone.has(row.id))
+		# A support zone goes only when all of it was in hand. Part of a larger one still holds the rest.
+		after.regions = after.regions.filter(func(row: Dictionary) -> bool: return not taken.structures.regions.any(func(r: Dictionary) -> bool: return r.id == row.id) or not area.encloses(Structures.rect(row)))
+		if after != held: out.structures = {"before":held.duplicate(true),"after":after}
+	if not taken.lights.is_empty():
+		var before: Array = bench.strata.placed_lights().duplicate(true)
+		var left := before.duplicate(true)
+		for light: Dictionary in taken.lights:
+			var there := light.duplicate(true)
+			there.at = [light.at[0]+area.position.x,light.at[1]+area.position.y]
+			for i: int in left.size():
+				if CyberLightFixtures.canonical([left[i]]) == CyberLightFixtures.canonical([there]): left.remove_at(i); break
+		if left.size() != before.size(): out.lights = {"before":before,"after":left}
+	return out
+
+
 ## An edit another panel has already made and its owner has accepted.
 static func done(bench: Control, name: String, what: String, before: Variant, after: Variant) -> RefCounted:
 	var out: RefCounted = load("res://scripts/worldsmith/transaction.gd").new()

@@ -49,6 +49,9 @@ var _breaks := false
 var _map := {}
 var _eligible := true
 var _requested_pilot := 0
+# A kept version of the start to copy instead of the one on the canvas, and whose machines to expect back.
+var _version := {}
+var _sent := {}
 
 
 # Explicit replacement invalidates the entire attempt, even for another map
@@ -139,25 +142,27 @@ static func _write_start(root: String, start: Dictionary, generated: Dictionary,
 
 
 func _stage() -> bool:
-	var start: Dictionary = wb.authored_start().duplicate(true)
+	var start: Dictionary = (_version.setup if not _version.is_empty() else wb.authored_start()).duplicate(true)
+	_sent = start
 	_requested_pilot = int(start.get("start_pilot",0))
-	if _requested_pilot == 0 and not start.has(Setup.ROUTE_EVENTS) and wb.pilot_id() > 0:
+	if _requested_pilot == 0 and not start.has(Setup.ROUTE_EVENTS) and wb.pilot_id() > 0 and not wb.actor(start,wb.pilot_id()).is_empty():
 		_requested_pilot = wb.pilot_id()
 		start.start_pilot = _requested_pilot
 	_stages = start.get(Setup.ROUTE_EVENTS,[])
 	var document: Dictionary = wb.strata.layer_owner.document() if is_instance_valid(wb.strata) and wb.strata.has_document() else {}
+	if not _version.is_empty(): document = _version.document
 	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
 	if look == null: return false
 	var settings := {"driver":RenderingServer.get_current_rendering_driver_name(),
-		"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking(),
+		"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":_version.get("breaks",breaking()),
 		"water":Marshalls.variant_to_base64(wb.host.accepted_water_settings()),"tools":wb.breakable.choices()}
 	if not _probe: settings.window = _window_plan(get_window())
 	var stored := look.store_string(JSON.stringify(settings,"",true,true))
 	look.close()
 	if not stored: return false
 	_writer = Thread.new()
-	return _writer.start(_write_start.bind(_root,start,wb._generated_active.duplicate(true),
-		wb._material_baseline.duplicate(true),document)) == OK
+	return _writer.start(_write_start.bind(_root,start,_version.get("generated",wb._generated_active).duplicate(true),
+		_version.get("baseline",wb._material_baseline).duplicate(true),document)) == OK
 
 
 func _spawn(staged: Dictionary) -> bool:
@@ -171,10 +176,46 @@ func _spawn(staged: Dictionary) -> bool:
 
 
 func request() -> bool:
+	_version = {}
 	return _launch(-1,0)
 
 
+## The same disposable copy, made from a kept version instead of the canvas. What happened to its
+## ties and hung pieces comes back as `last_result.seen`: numbers to read, never a changed start.
+func try_version(record: Dictionary, breaks: bool) -> bool:
+	_version = {"setup":record.setup,"generated":record.generated,"baseline":record.baseline,"document":record.document,"breaks":breaks}
+	if _launch(-1,0): return true
+	_version = {}
+	return false
+
+
+static func seen_ok(value: Variant) -> bool:
+	if not value is Dictionary or not Setup._keys(value,["tick","breaks","ties","held","hung","hanging","loose","cut","fell"]) or not value.breaks is bool: return false
+	for key: String in ["tick","ties","held","hung","hanging","loose"]: if not Setup._integer(value[key],0,2147483647): return false
+	return value.held <= value.ties and value.hanging <= value.hung and [value.cut,value.fell].all(func(rows: Variant) -> bool:
+		return rows is Array and rows.size() <= 8 and rows.all(func(id: Variant) -> bool: return id is String and id.length() <= 64))
+
+
+func _seen() -> Dictionary:
+	var doc: Dictionary = wb.applied.get("structures",{"joins":[],"foreground":[]})
+	var ctl: Node = wb.host.workbench_mechanics
+	var live: bool = is_instance_valid(ctl) and ctl.active()
+	var out := {"tick":wb.host.latest_snapshot.tick_index,"breaks":live,"ties":doc.joins.size(),"held":doc.joins.size(),"hung":doc.foreground.size(),"hanging":doc.foreground.size(),"loose":0,"cut":[],"fell":[]}
+	if not live: return out
+	for join: Dictionary in doc.joins:
+		if ctl.structures._attached.get(join.id,false): continue
+		out.held -= 1
+		if out.cut.size() < 8: out.cut.append(join.id)
+	for front: Dictionary in doc.foreground:
+		if wb.foreground.state(front.id).get("phase","attached") == "attached": continue
+		out.hanging -= 1
+		if out.fell.size() < 8: out.fell.append(front.id)
+	out.loose = ctl.material._frame.get("shards",[]).filter(func(shard: Dictionary) -> bool: return shard.get("has_body",false)).size()
+	return out
+
+
 func try_survey(index: int, ticks: int) -> bool:
+	_version = {}
 	if index<0 or index>=wb.applied.get(Setup.SURVEYS,[]).size() or ticks not in [60,180,360,720]:
 		return wb.refuse("Pick a survey and a fixed interval.")
 	return _launch(index,ticks)
@@ -297,7 +338,7 @@ func _returned(ack: Dictionary) -> Dictionary:
 			or not data.splits is Array or data.splits.size() > _stages.size() \
 			or not data.reason is String or data.reason.length() > 160: return {}
 	for id: Variant in [data.start_pilot,data.pilot]:
-		if not Setup._integer(id,0,2147483646) or (id != 0 and wb.actor(wb.applied,int(id)).is_empty()): return {}
+		if not Setup._integer(id,0,2147483646) or (id != 0 and wb.actor(_sent,int(id)).is_empty()): return {}
 	if _requested_pilot > 0:
 		if data.start_pilot != _requested_pilot: return {}
 	elif not _stages.is_empty() and _stages[0].actor != 0 and data.start_pilot != _stages[0].actor: return {}
@@ -318,7 +359,7 @@ func _returned(ack: Dictionary) -> Dictionary:
 		if not row is Dictionary or not row.has_all(["actor","action","target","tick","steps"]) \
 				or row.action != stage.action or row.target != stage.target \
 				or (row.action=="survey" and row.actor!=0) \
-				or (row.action!="survey" and (not Setup._integer(row.actor,1,2147483646) or wb.actor(wb.applied,int(row.actor)).is_empty())) \
+				or (row.action!="survey" and (not Setup._integer(row.actor,1,2147483646) or wb.actor(_sent,int(row.actor)).is_empty())) \
 				or (stage.actor != 0 and row.actor != stage.actor) \
 				or not Setup._integer(row.tick,previous+1,ticks) or row.steps != row.tick-previous: return {}
 		previous = int(row.tick)
@@ -335,7 +376,7 @@ func _returned(ack: Dictionary) -> Dictionary:
 			"reason":data.reason, "steps":steps, "seconds":steps*delta, "splits":splits}
 	return {"setup_sha256":_identity.get_slice(".",1), "pid":int(data.pid), "generation":int(data.generation),
 		"start_pilot":int(data.start_pilot), "pilot":int(data.pilot), "ticks":ticks,
-		"seconds":float(data.seconds), "course":course}
+		"seconds":float(data.seconds), "course":course, "seen":data.seen if seen_ok(data.get("seen")) else {}}
 
 
 func _progress(now: int) -> void:
@@ -757,7 +798,7 @@ func _handback() -> bool:
 			elif wb.pilot_id() == 0: reason += " · no pilot"
 			reason = reason.left(160)
 	return _publish(RESULT,{"pilot":wb.pilot_id(),"ticks":ticks,"seconds":seconds,
-		"origin":origin,"splits":splits,"reason":reason})
+		"origin":origin,"splits":splits,"reason":reason,"seen":_seen()})
 
 
 func return_to_editor() -> void:

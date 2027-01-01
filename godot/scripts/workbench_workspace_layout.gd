@@ -489,6 +489,7 @@ func _blueprint_changed(value: bool) -> void:
 
 func stop_current_tools() -> void:
 	if is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.cancel()
+	if is_instance_valid(wb.worldsmith) and wb.worldsmith.opened: wb.worldsmith.cancel()
 
 	if wb.scene_composer != null: wb.scene_composer.cancel()
 

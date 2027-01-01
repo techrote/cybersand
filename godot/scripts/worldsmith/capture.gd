@@ -20,26 +20,29 @@ static func _facing(from: Vector2i, area: Rect2i) -> String:
 	return "left" if from.x < area.position.x else "right"
 
 
-## `mask` is one byte a cell of `area`, zero where the author left a cell out; empty takes all.
+## `mask` is one byte a cell of `area`, zero where the author left a Play cell out; empty takes all.
+## `rear_mask` says the same for everything behind and around Play: layers, lamps and hung pieces.
 ## `skip` names whole owners to leave out. Returns {"asset","relations","blocked"} or {"error"}.
-static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String) -> Dictionary:
+static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String, rear_mask := PackedByteArray()) -> Dictionary:
 	if wb.applied.is_empty(): return {"error":"Open a map first."}
 	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
 	if not area.has_area() or not canvas.encloses(area): return {"error":"Draw a selection on the map first."}
 	if area.size.x > Assembly.SIDE or area.size.y > Assembly.SIDE or area.get_area() > Assembly.AREA: return {"error":"Select up to %d cells in all." % Assembly.AREA}
-	if not mask.is_empty() and mask.size() != area.get_area(): return {"error":"The selection changed. Draw it again."}
+	for held: PackedByteArray in [mask,rear_mask]: if not held.is_empty() and held.size() != area.get_area(): return {"error":"The selection changed. Draw it again."}
 	var asset := Assembly.fresh(title,area.size)
 	var relations: Array[Dictionary] = []
 	var say := func(kind: Kind, owner: String, id: String, why: String) -> void: relations.append({"kind":kind,"owner":owner,"id":id.left(200),"why":why.left(200)})
 	var taken := func(cell: Vector2i) -> bool:
-		return area.has_point(cell) and (mask.is_empty() or mask[(cell.y-area.position.y)*area.size.x+cell.x-area.position.x] != 0)
+		if not area.has_point(cell): return false
+		var i := (cell.y-area.position.y)*area.size.x+cell.x-area.position.x
+		return mask.is_empty() or mask[i] != 0 or rear_mask.is_empty() or rear_mask[i] != 0
 	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),mask,area.size)
 	else: say.call(Kind.LEFT_OUT,"play","Play material","Left out by you.")
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
 		var document: Dictionary = wb.strata._document
 		for id: String in Assembly.REAR:
 			if id in skip: say.call(Kind.LEFT_OUT,id,Assembly.OWNER_NAMES[id],"Left out by you."); continue
-			var rows := _cells(planes.bytes(id,area),mask,area.size)
+			var rows := _cells(planes.bytes(id,area),rear_mask,area.size)
 			if rows.is_empty(): continue
 			var plane := Document.plane(document,id)
 			asset.rear[id] = {"cells":rows,"carve":[],"depth":float(plane.depth),"opacity":float(plane.opacity)}

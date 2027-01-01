@@ -1,0 +1,180 @@
+extends Control
+
+## What the Worldsmith draws over the picture: the selection, the piece in hand in its own colours
+## and depths, and a plain mark for everything that would change, stay or stand in the way.
+const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Structures = preload("res://scripts/workbench_structures_document.gd")
+const MINT := Color("70e5cf")
+const GOLD := Color("ffcb80")
+const CORAL := Color("ff8a70")
+const SKY := Color("8fc8ff")
+const SHADE := Color(0.03,0.05,0.07,0.85)
+const SOCKET_INKS := {"support":GOLD,"edge":MINT,"pipe":SKY,"decor":Color("d6a5ff")}
+
+var smith: Control
+var _sheets := {}              # layer -> ImageTexture of the piece in hand
+var _sheet_key: Variant
+var _lines := PackedVector2Array()
+var _lines_key := -1
+
+
+func _ready() -> void:
+	name = "WorldsmithOverlay"
+	set_meta("strata_independent_overlay",true)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	clip_contents = true
+	z_index = 86
+
+
+func _process(_delta: float) -> void: if visible: queue_redraw()
+
+
+func to_screen(cell: Vector2, plane := "play") -> Vector2:
+	var wb: Control = smith.wb
+	if is_instance_valid(wb.strata) and wb.strata.enabled(): return wb.strata.presenter.layer_to_screen(cell,plane)
+	var area: Rect2 = wb.host.view_content_rect()
+	return area.position+(cell-wb.host.presentation_camera_origin())/Vector2(wb.host.current_view_size)*area.size
+
+
+func _box(box: Rect2i, plane := "play") -> Rect2:
+	var a := to_screen(Vector2(box.position),plane)
+	return Rect2(a,to_screen(Vector2(box.end),plane)-a)
+
+
+static func sheet(layer: Dictionary, size: Vector2i) -> ImageTexture:
+	var image := Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
+	for box: Array in layer.cells: image.fill_rect(Assembly.rect(box),Assembly.ink(int(box[4])))
+	return ImageTexture.create_from_image(image)
+
+
+func _frame(box: Rect2, ink: Color, width := 1.0) -> void:
+	draw_rect(box,SHADE,false,width+2.0)
+	draw_rect(box,ink,false,width)
+
+
+func _hatch(box: Rect2, ink: Color) -> void:
+	_frame(box,ink)
+	var step := 9.0
+	var x := box.position.x-box.size.y
+	while x < box.end.x:
+		var a := Vector2(maxf(x,box.position.x),box.end.y-maxf(0.0,box.position.x-x))
+		var b := Vector2(minf(x+box.size.y,box.end.x),box.end.y-minf(box.size.y,box.end.x-x))
+		if b.x > a.x: draw_line(a,b,Color(ink,0.4),1.0)
+		x += step
+
+
+func _label(at: Vector2, text: String, ink: Color) -> void:
+	var font := get_theme_default_font()
+	var width := font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+	at = at.clamp(Vector2(4,16),size-Vector2(width+10,6))
+	draw_rect(Rect2(at-Vector2(4,13),Vector2(width+8,17)),SHADE)
+	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,ink)
+
+
+func _draw() -> void:
+	if smith == null or smith.wb.applied.is_empty(): return
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+	_selection()
+	match smith.page:
+		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
+		"place": _ghost()
+
+
+func _selection() -> void:
+	var held: RefCounted = smith.selection
+	if held.area.has_area() and smith.page != "place":
+		if _lines_key != held.edition:
+			_lines_key = held.edition
+			_lines = held.outline()
+		var shown := PackedVector2Array()
+		shown.resize(_lines.size())
+		var from := to_screen(Vector2.ZERO)
+		var unit := to_screen(Vector2.ONE)-from
+		for i: int in _lines.size(): shown[i] = from+_lines[i]*unit
+		if not shown.is_empty():
+			draw_multiline(shown,SHADE,3.0)
+			draw_multiline(shown,GOLD,1.0)
+	var drag: Dictionary = smith.drag
+	if drag.is_empty(): return
+	if drag.has("points"):
+		var line := PackedVector2Array()
+		for p: Vector2 in drag.points: line.append(to_screen(p+Vector2(0.5,0.5)))
+		if line.size() > 1:
+			draw_polyline(line,SHADE,3.0)
+			draw_polyline(line,GOLD,1.0)
+			draw_dashed_line(line[-1],line[0],Color(GOLD,0.6))
+	else:
+		var box: Rect2i = smith.drag_box()
+		_frame(_box(box),GOLD)
+		_label(_box(box).position-Vector2(0,5),"%d × %d" % [box.size.x,box.size.y],GOLD)
+
+
+func _ghost() -> void:
+	var asset: Dictionary = smith.piece
+	if asset.is_empty() or smith.corner == smith.NOWHERE: return
+	var size_ := Assembly.size_of(asset)
+	if not is_same(_sheet_key,asset):
+		_sheet_key = asset
+		_sheets.clear()
+		for id: String in asset.rear: _sheets[id] = sheet(asset.rear[id],size_)
+		if not asset.play.cells.is_empty(): _sheets.play = sheet(asset.play,size_)
+	var area := Rect2i(smith.corner,size_)
+	var wb: Control = smith.wb
+	var layered: bool = is_instance_valid(wb.strata) and wb.strata.enabled()
+	for id: String in Assembly.REAR+["play"]:
+		if not _sheets.has(id) or (id == "play" and smith.shown_truly()): continue
+		draw_texture_rect(_sheets[id],_box(area,id if layered else "play"),false,Color(1,1,1,{"background":0.5,"scripted":0.62,"effects":0.5,"play":0.94}[id]))
+	var found: Dictionary = smith.found
+	if not found.is_empty() and found.corner == smith.corner:
+		for kind: Array in [["cleared",SKY,0.35],["kept",GOLD,0.4],["replaced",GOLD,0.0],["blocked",CORAL,0.6]]:
+			var rows: Array = found.marks[kind[0]]
+			for i: int in mini(rows.size(),3000):
+				if kind[2] > 0.0: draw_rect(_box(rows[i]),Color(kind[1],kind[2]))
+				else: draw_rect(_box(rows[i]).grow(0.5),Color(kind[1],0.7),false,1.0)
+		for clash: Dictionary in found.conflicts: if clash.box.has_area(): _frame(_box(clash.box).grow(2),CORAL,2.0)
+	var fits: bool = not found.is_empty() and found.conflicts.is_empty()
+	_frame(_box(area),MINT if fits else CORAL)
+	_marks(asset,smith.corner,false)
+	var line := "%s · %d, %d" % [asset.title,smith.corner.x,smith.corner.y]
+	if not smith.meeting.is_empty(): line += " · joins "+str(smith.meeting.other)
+	_label(_box(area).position-Vector2(0,5),line,MINT if fits else CORAL)
+
+
+func _marks(asset: Dictionary, corner: Vector2i, all: bool) -> void:
+	if asset.is_empty(): return
+	var at := func(cell: Array) -> Vector2: return to_screen(Vector2(corner)+Vector2(cell[0],cell[1])+Vector2(0.5,0.5))
+	for front: Dictionary in asset.structures.foreground:
+		var box := _box(Rect2i(Structures.rect(front).position+corner,Structures.rect(front).size))
+		draw_rect(box,Color(Assembly.ink(int(front.material)),0.55))
+		_frame(box,Color("b6c8ff"))
+	for join: Dictionary in asset.structures.joins:
+		draw_line(at.call(join.a),at.call(join.b),SHADE,4.0)
+		draw_line(at.call(join.a),at.call(join.b),GOLD,2.0)
+		for end: String in ["a","b"]: draw_rect(Rect2(at.call(join[end])-Vector2(3,3),Vector2(6,6)),GOLD)
+	for light: Dictionary in asset.lights:
+		var p: Vector2 = at.call(light.at)
+		var ink := Color.html(light.colour)
+		draw_circle(p,6.0,SHADE)
+		draw_circle(p,4.0,ink)
+		for side: float in [-0.5,0.5]: draw_line(p,p+Vector2.from_angle(deg_to_rad(float(light.aim)+side*minf(float(light.spread),170.0)))*26.0,Color(ink,0.8),1.0)
+	for socket: Dictionary in asset.sockets:
+		var p: Vector2 = at.call(socket.at)
+		var ink: Color = SOCKET_INKS[socket.kind]
+		var way := Vector2.from_angle(Assembly.FACINGS.find(socket.facing)*PI/2.0)
+		var side := Vector2(-way.y,way.x)
+		draw_colored_polygon(PackedVector2Array([p+way*11.0,p+side*6.0,p-side*6.0]),SHADE)
+		draw_colored_polygon(PackedVector2Array([p+way*9.0,p+side*4.0,p-side*4.0]),ink)
+	for box: Array in asset.protect: _hatch(_box(Rect2i(Assembly.rect(box).position+corner,Assembly.rect(box).size)),CORAL)
+	for box: Array in asset.clearance: _hatch(_box(Rect2i(Assembly.rect(box).position+corner,Assembly.rect(box).size)),SKY)
+	if all and asset.has("fit"):
+		var across: bool = asset.fit.axis == "x"
+		var from := int(asset.fit.from)
+		var wide := int(asset.fit.to)-from
+		var box := Rect2i(corner+(Vector2i(from,0) if across else Vector2i(0,from)),Vector2i(wide,int(asset.size[1])) if across else Vector2i(int(asset.size[0]),wide))
+		_frame(_box(box),Color("d6a5ff"),2.0)
+		_label(_box(box).position+Vector2(4,16),"repeats 1–%d" % int(asset.fit.most),Color("d6a5ff"))
+	if all:
+		var o: Vector2 = at.call(asset.origin)
+		draw_line(o-Vector2(7,0),o+Vector2(7,0),MINT,1.0)
+		draw_line(o-Vector2(0,7),o+Vector2(0,7),MINT,1.0)
