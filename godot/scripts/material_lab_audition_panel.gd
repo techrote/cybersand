@@ -495,7 +495,10 @@ func save_profile(path: String) -> Dictionary:
 	if not _commit_fields(): return {"ok":false,"error":_status.text}
 	var result := Profiles.save(path,draft_profile,active_state,_name.text,_description.text)
 	_set_status("Named draft profile saved. Saving does not activate it or save simulation state." if result.get("ok",false) else str(result.error))
-	if result.get("ok",false): preload("res://scripts/export_path_actions.gd").show_for(_status,path)
+	# The Web caller deletes its temporary file after requesting a download.
+	# Only the desktop picker supplies a location the user can open again.
+	if result.get("ok",false) and not OS.has_feature("web"):
+		preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 	return result
 
 func load_profile(path: String) -> Dictionary:
@@ -523,7 +526,7 @@ func _open_file(saving: bool) -> void:
 			var saved: Dictionary = save_profile(staged.path)
 			if saved.get("ok", false):
 				var error: Error = transfer.download_file(self,staged.path,"material-audition-profile.json","application/json")
-				_set_status("Material audition profile download requested. This does not activate it or save simulation state." if error == OK else "Could not download material profile: " + error_string(error))
+				_set_status("Download requested: material-audition-profile.json. This does not activate the draft or save simulation state." if error == OK else "Could not download material profile: " + error_string(error))
 			DirAccess.remove_absolute(staged.path)
 		else:
 			var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",Profiles.MAX_BYTES,_browser_profile_selected,_set_status)

@@ -470,3 +470,66 @@ Retry only. Chromium and Firefox storage_probe.mjs with this change passed
 1027 and 1011 ms. Verify real overlap with CYBERSAND_WEB_OVERLAP_RETRY=1.
 New tools/web/pair_windows.py reproduced the same 62 profile files and
 launcher from the verified packages, adding receipts. Six tests passed.
+
+## 05:17–05:28 UTC · Windows pair and deterministic lock overlap
+
+5a99760caef19af8977d99f91b429f9a98f67f92 tree
+746b696bc5edd1dd0ddf2a9daad9c7dd2af1feff. [Paired build](https://github.com/techrote/cybersand/actions/runs/53093444460).
+Both preceding c9672a13 hosted jobs passed. Clean Linux exports at 5a99760c
+changed three profile scripts plus provenance. The WSL and hosted build
+distinction in the f705af85 entry still applies.
+
+| Local artifact | SHA-256 |
+|---|---|
+| Compatibility inputs | 26e0d84c9d23f5fedf405934730bd510369884988dfbfcc8ee5cdf7a18e8368f |
+| Threaded inputs | 1e26a72dc0601ef7649067a287558fdd8cabe48a447418bbbfcc03c9ced82abd |
+| Windows pair, 65153524 B | e7be1c35ca4f05f2d043359b1437e1905abd38dba21b83caec9073458f05687b |
+| Static Compatibility | d1036aa14735711972b1c256de3a27fcee658d07dfe9456159fe8d9acc08e536 |
+| Static Threaded | 4acbbb83b162164a8f7e65faf5860536e421869fad1ac3b7a7f77d0a5ff2743f |
+
+From two sealed individual archives, run
+`python tools/web/pair_windows.py --directory INPUT --output OUTPUT.zip --source-commit FULL_SHA`.
+All five ZIPs reproduced. Corrected a literal backslash-n in the external
+static inventory JSON and checked every member again. No change to ZIP bytes.
+The paired Windows console launched both profiles from a spaced path.
+24/24 staged Linux tests, 25 Python and six browser shell unit tests passed.
+Repository, docs and both CI policies passed. Retrieval 21/33 rank one,
+31/33 top k. The M11 checker is retired. See the pinned replay above.
+
+Windows on Ryzen 5 5600X, TITAN RTX, same Playwright versions. Compatibility
+Chromium at localhost:8792 forced an actual queued retry behind a live owner,
+then closed that owner. All 27 checks passed in 76.145 s. Exact saved tick 33,
+all three hashes, corrupt refusal, independent import and bookmark.
+Firefox reached 23/27 including overlap, exact tick 20, reload, refusal and
+import before the full 360 s timeout at final bookmark activation. Retain
+this failure. Repeat without parallel load at the same limit.
+
+Chromium Threaded at localhost:8791 and Compatibility matched the full
+desktop growth specimens in 20.582 and 24.792 s. Firefox Threaded and
+Chromium Compatibility matched the native spot series in 35.265 and 10.419 s.
+STRATA Chromium Fast 28.984 s and Firefox Balanced 63.659 s, and manual
+light restoration passed. Handover, memory, loss, focus and three retirements
+passed. Active pthread count 11→4, linear capacity 723320832 B, reload
+173670400 B. These are capacities, not process memory measurements.
+
+All five Chromium gameplay checks passed at 1280×800 Balanced, zero browser
+errors. Whole-host CPU includes concurrent work. Ready times include browser
+launch, selection and captures. FPS samples are instantaneous.
+
+| Start | Profile | Ready s | Host CPU | FPS | Witness |
+|---|---|---:|---:|---:|---|
+| Cableworks | Threaded | 37.128 | 94.7% | 53 | Rope length 48.45, release and movement |
+| Deckwalker | Threaded | 40.693 | 74.0% | 47 | Six Water Lance uses |
+| Industry | Threaded | 41.383 | 73.8% | 37 | Cement extruder |
+| Pressure | Threaded | 39.238 | 71.2% | 26 | Midge y548.50→544.37 and return |
+| Matterworks | Compatibility | 26.316 | 55.7% | 42 | One loose, five broken at tick 152 |
+
+18/18 Chromium emulated touch checks at 1366×768, x149.66→164.58 without
+painting. Materials Lab completed a 120-tick lava–Water reaction, reference
+comparison and reopen. Lava density changed from 2600 to 2666, then reverted.
+Loading the downloaded profile kept 2600 active until Apply. The first two
+automated reports failed on the 512-control observation cap and stale labels.
+The visible last-location row also exposed a deleted MEMFS staging filename.
+Suppress that desktop shortcut for Web downloads. Keep the validated file
+envelope and show the actual suggested download name. Add a regression
+covering the native reaction, replay, named settings and all four revisions.
