@@ -8,7 +8,7 @@ scripts, one library each. CASE is a Busy Worlds case of tools/destruction
 (flood, shutter, shelter, spillway, water, ...) or an owner canvas (silly, adv,
 adv2). One fresh process per sample. OUT gets the raw record of every run.
 --hold names a command that prints `held` once it owns the machine and lets go
-when its input closes; every pair of runs is measured inside it.
+when its input closes; the whole command is measured inside it.
 """
 import argparse
 import hashlib
@@ -111,20 +111,15 @@ def main():
     binding = {side: {"native": sha(args.root / side / "godot" / DLL), "rapier": sha(args.root / side / "godot" / RAPIER)}
                for side in sides}
     failed = False
+    holder = None
+    if args.hold:
+        holder = subprocess.Popen(args.hold, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        while (line := holder.stdout.readline()) and b"held" not in line:
+            pass
     for case in args.cases:
         label = time.strftime("%H%M%S") + "-" + ("rev" if args.reverse else "fwd") + ("-ledger" if args.ledger else "") + \
             ("-uncapped" if args.uncapped else "") + (f"-w{args.workers}" if args.workers else "") + (f"-hz{args.hz}" if case in CANVAS else "")
-        holder = None
-        if args.hold:
-            holder = subprocess.Popen(args.hold, stdin=subprocess.PIPE, stdout=subprocess.PIPE, shell=False)
-            while (line := holder.stdout.readline()) and b"held" not in line:
-                pass
-        try:
-            rows = {side: play(args, side, case, f"{label}/{side}") for side in sides}
-        finally:
-            if holder:
-                holder.stdin.close()
-                holder.wait(20)
+        rows = {side: play(args, side, case, f"{label}/{side}") for side in sides}
         summary = {side: canvas_summary(row) if case in CANVAS else row["summary"] for side, row in rows.items()}
         census = [[[r[0], *r[2:]] for r in row["turns"]] + row["releases"] if case not in CANVAS else 0 for row in rows.values()]
         same = len({s["state"]["hash"] for s in summary.values()}) == 1 and all(c == census[0] for c in census)
@@ -136,6 +131,9 @@ def main():
         print("  SAME" if same else "  DIFFERENT", case, label, flush=True)
         with (args.out / "summary.jsonl").open("a", encoding="utf8") as log:
             log.write(json.dumps({"case": case, "label": label, "same": same, "binding": binding, "summary": summary}) + "\n")
+    if holder:
+        holder.stdin.close()
+        holder.wait(20)
     sys.exit(1 if failed else 0)
 
 
