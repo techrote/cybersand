@@ -51,5 +51,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-026](EL-026.md) | Native virtual U25 dual-port preflight, live feed/obstruction recovery and retained product backpressure | 956 checks, 72 actual native turns; two independently accepted batches per arm; no general late-refusal atomicity. |
 
+| [EL-027](EL-027.md) | Physical Stone Grinder cancellation after admitted deployment, delayed receipt and fresh readback | 768 symbolic cases, 7,888 assertions; finite charge/stock and blocked refusal, no native timing or production claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

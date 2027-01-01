@@ -172,3 +172,8 @@
 - Exact current-main legacy runtime blob abaa993d and retained native World verified in isolated DevRig. Four arms with absent/wrong input and separately obstructed products, exact same paid virtual U25 identity.
 - Missing input takes priority; fixing only it leaves both inputs retained and blocked-output. Clear the obstruction for one accepted cycle, then deliberately leave one product from it while feeding both new input slots. Cooldown expiry still leaves both inputs and previous product untouched until clearing the remaining output; second native cycle accepted, stock 14 and two cycles.
 - 956/956 actual checks, 72 World turns, exit0 and empty stderr. Explicit discrete authored feed and removed products, no inventory or exact liquid-mass claim; no broad late-refusal atomicity, no production changes or full host/UI qualification. Next distinct equipment investigation, not repeat of paired port or shared stock.
+
+## 2027-01-01 06:45 UTC - EL-027 delayed deployment receipt
+
+- Source-grounded bounded model of physical U23 cancellation linearized before/after deployment admission. Fresh readback can recover authoritative charge and object stock without retroactively accepting the stale receipt or promoting local fixed state. Duplicate same-identity deployment refuses without a second charge.
+- 768 symbolic cases, 7,888 assertions, Node v24.24.0 exit0. No native worker-timing, material execution, foreground or production changes. Native before/after admission instrumentation is the next falsifiable qualification if needed.
