@@ -986,7 +986,12 @@ func refresh(force: bool = false) -> void:
 			_cable_goal_y.set_value_no_signal(float(a.spawn[1]))
 		var cable_session: Variant = wb.host.physical_actor_session
 		var decision: Dictionary = cable_session.get_cable_npc_decision(inspected) if cable_session != null else {}
-		_cable_goal_note.text = "Active run only. Pilot inspected takes over." if decision.is_empty() else "%s | target: %s | anchor: %s" % [decision.reason, str(decision.target), str(decision.anchor) if decision.anchor.is_finite() else "none"]
+		if decision.is_empty():
+			_cable_goal_note.text = "Active run only. Pilot inspected takes over."
+		else:
+			var requested: Vector2 = decision.get("requested_goal",decision.target)
+			var target_note := str(decision.target) if requested==decision.target else "%s | goal: %s" % [str(decision.target),str(requested)]
+			_cable_goal_note.text = "%s | target: %s | anchor: %s" % [decision.reason,target_note,str(decision.anchor) if decision.anchor.is_finite() else "none"]
 	if not a.is_empty() and wb.host.physical_actor_session != null:
 		var control: Dictionary = wb.host.physical_actor_session.workbench_control(inspected)
 		status.text = "#%d %s · %s · decisions %d ticks · lease %d ticks\nAccepted %d / refused %d · %s\n%s" % [inspected,a.model,

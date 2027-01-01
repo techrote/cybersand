@@ -263,7 +263,7 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	if grounded and delta.length_squared() < GOAL_RADIUS * GOAL_RADIUS and not landing.is_empty():
 		action.move = Vector2.ZERO
 		action.erase("cw_jet")
-		return {"action":action,"reason":"goal nearby"}
+		return {"action":action,"reason":"goal nearby","target":target}
 	# A short line can pin the heavy shoes high under a lip: the ordinary
 	# goal corridor is too long to classify walkable, but a local static
 	# floor is independently observed. Release instead of winching forever;
@@ -306,7 +306,7 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		var clear_runout := absf(delta.x) < maxf(18.0, absf(velocity.x) * 0.46) and delta.y >= -4.0
 		if near_bottom and enough_speed and (transfer or clear_runout):
 			action.erase("cw_jet")
-			return {"action":action,"reason":"release on forward momentum","anchor":hook}
+			return {"action":action,"reason":"release on forward momentum","anchor":hook,"target":target}
 		action.primary = true
 		action.aim = position.direction_to(hook)
 		action.reel = 0.85 if delta.y < -6.0 or velocity.y > 24.0 else 0.18
@@ -319,12 +319,12 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 	# A new press must follow any rejected/broken hold. The normal motor
 	# owns the actual catch, cooldown, force, and release.
 	if str(cable.get("event","")) in ["miss","broken"] and view.get("primary_held", false):
-		return {"action":action,"reason":"reset cast after loss"}
+		return {"action":action,"reason":"reset cast after loss","target":target}
 	if best.is_finite():
 		action.aim = position.direction_to(best)
 		action.primary = true
 		action.reel = 0.45 if winchbug else 0.70
-	return {"action":action,"reason":"cast at live support" if best.is_finite() else "approach / recover", "anchor":best}
+	return {"action":action,"reason":"cast at live support" if best.is_finite() else "approach / recover", "anchor":best,"target":target}
 
 
 # A second dose is only considered at the actual freshly observed airborne

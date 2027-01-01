@@ -1858,7 +1858,7 @@ func advance(delta: float) -> void:
 			dynamic_stall = dynamic_stall and tick-debris_since>=12
 			view["debris_stall"]=dynamic_stall
 			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors(peer_bodies,recovering or dynamic_stall))
-			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"target":result.get("target",cable_goal.goal)}
+			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"requested_goal":cable_goal.goal,"target":result.get("target",cable_goal.goal)}
 			if blocked_stall:
 				_cable_npc_debug[index]["debris_stall_since"]=debris_since
 			if wait.has("peer_wait_instance"):_cable_npc_debug[index]["peer_wait_instance"]=wait.peer_wait_instance
