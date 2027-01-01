@@ -20,13 +20,25 @@ func check(ok: bool, message: String) -> void:
 		push_error(message)
 
 
+# FileAccess sees the Windows checkout's CRLF bytes; shader resources may
+# normalize them while loading. Compare the exact function body, not EOLs.
+func fixture_pattern_matches(compute: String, preview: String, signature: String) -> bool:
+	compute = compute.replace("\r\n", "\n")
+	preview = preview.replace("\r\n", "\n")
+	var start := compute.find(signature)
+	var finish := compute.find("\n}", start)
+	return start >= 0 and finish > start and preview.contains(compute.substr(start,finish+2-start))
+
+
 func run() -> void:
 	var compute := FileAccess.get_file_as_string(Relief.SOURCE)
 	for signature: String in ["float cheap_hash(", "float value_noise(", "float pattern_of("]:
-		var start := compute.find(signature)
-		var finish := compute.find("\n}", start)
-		check(start >= 0 and finish > start and Preview.code.contains(compute.substr(start,finish+2-start)),
+		check(fixture_pattern_matches(compute, Preview.code, signature),
 			"fixture pattern matches Vulkan source " + signature)
+		check(fixture_pattern_matches(compute.replace("\r\n","\n").replace("\n","\r\n"), Preview.code, signature),
+			"fixture comparison also accepts CRLF source " + signature)
+	check(not fixture_pattern_matches(compute, Preview.code.replace("float cheap_hash(", "float changed_hash("), "float cheap_hash("),
+		"fixture comparison rejects a changed function")
 	var window := Rect2(0,0,128,64)
 	var spot := Fixtures.fresh("spot",Vector2(32,32))
 	spot.aim = 0.0
