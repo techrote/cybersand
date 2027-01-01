@@ -29,7 +29,7 @@ func run() -> void:
 	await put("Settling basin",Vector2i(133,180),{"policy":{"rear":"replace"}})
 	await put("Slung platform",Vector2i(440,18),{"policy":{"overlap":"keep"}})
 	# One deck, as long as each floor needs.
-	for floor_: Array in [[12,390,796],[12,548,490],[468,300,346],[516,556,304]]:
+	for floor_: Array in [[12,394,796],[12,552,496],[468,304,346],[516,560,298]]:
 		var length := piece("Railed deck")
 		var period := int(length.fit.to)-int(length.fit.from)
 		await put("Railed deck",Vector2i(floor_[0],floor_[1]),{"modules":1+maxi(0,(floor_[2]-int(length.size[0]))/period),"policy":{"overlap":"keep","rear":"keep"}})

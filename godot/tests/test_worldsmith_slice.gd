@@ -184,6 +184,17 @@ func refusals(piece: Dictionary, corner: Vector2i) -> bool:
 	var plan := placement.prepare(Vector2i(corner.x,Setup_.extent_of(ui.applied).y-100),Placement.POLICY)
 	check(not plan.ok and plan.conflicts.any(func(c: Dictionary) -> bool: return c.owner == "play"),"occupied ground is refused / %s" % [plan.conflicts.slice(0,2)])
 	var spot := corner+Vector2i(0,Assembly.size_of(piece).y+6)
+	# Room for the frame, but the carrier itself would sit in a deck that runs behind it.
+	planes_now()
+	placement.use(piece)
+	var wall := corner+Vector2i(0,Assembly.size_of(piece).y+40)
+	if not check(ui.paint_editor.commit_cells(PackedInt32Array([wall.x+60,wall.y+50,62]),"Paint"),"a cell where it would hang"): return false
+	if not await until(func() -> bool: return not ui.paint_editor.busy(),"cell"): return false
+	plan = placement.prepare(wall,Placement.POLICY.merged({"overlap":"keep"},true))
+	check(plan.conflicts.any(func(c: Dictionary) -> bool: return "solid material" in c.why),"a hung piece needs its own room / %s" % [plan.conflicts])
+	if not await step("undo",before): return false
+	ui.paint_editor._redo_stack.clear()
+	deep.assign([ui.strata.layer_owner.document(),ui.strata.layer_owner._undo.duplicate(true),ui.paint_editor._undo_stack.size(),ui.paint_editor._redo_stack.size()])
 	# The map moves on between the look and the click.
 	var free := Placement.POLICY.merged({"overlap":"replace"},true)
 	var moved := Assembly.without(piece,["structures"])

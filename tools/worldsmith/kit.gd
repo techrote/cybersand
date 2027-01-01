@@ -104,7 +104,7 @@ static func seam(asset: Dictionary, least: int, most: int) -> Array:
 		for sheet: PackedInt32Array in sheets: for y: int in size.y: column.append(sheet[y*size.x+x])
 		columns.append(hash(column))
 	for period: int in range(least,most+1):
-		for from: int in range(8,size.x-2*period-8):
+		for from: int in range(1,size.x-2*period):
 			if range(from,from+period).all(func(x: int) -> bool: return columns[x] == columns[x+period]): return [from,period]
 	return []
 

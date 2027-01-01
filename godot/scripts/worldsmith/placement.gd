@@ -266,6 +266,10 @@ func _ties(out: Dictionary, corner: Vector2i, policy: Dictionary, refuse: Callab
 		box.position += corner
 		for other: Dictionary in held.foreground:
 			if Structures.rect(other).intersects(box): refuse.call("structures","%s would hang where %s hangs." % [front.id,other.id],box)
+		# A piece that can come loose needs its own room. What only looks hung may lie over Play.
+		if not front.physical or not canvas.encloses(box): continue
+		var raw := planes.bytes("play",box)
+		if raw.count(0) != raw.size(): refuse.call("structures","%s would hang inside solid material." % front.id,box)
 	for table: String in ["regions","joins","foreground"]:
 		if held[table].size()+s[table].size() > Structures.TABLES[table]: refuse.call("structures","The map has no room for more %s." % table)
 	for rule: Dictionary in s.materials:

@@ -38,7 +38,7 @@ var draft := {}
 var relations: Array = []
 var blocked: Array = []
 var skip: Array = []
-var drop := {}                      # stock left behind, "layer:value"
+var behind := {}                      # stock left behind, "layer:value"
 # The piece in hand.
 var source := {}                    # as it came from the shelf
 var piece := {}                     # as it would go in
@@ -124,6 +124,7 @@ func mount(s: Control, bench: Control) -> void:
 	hide()
 	set_process(false)
 	add_theme_constant_override("separation",3)
+	size_flags_vertical = SIZE_EXPAND_FILL
 	planes = Planes.new(wb)
 	placement = Placement.new(wb,planes)
 	variants = Variants.new(self)
@@ -185,7 +186,7 @@ func close() -> void:
 	if not _tool_before.is_empty() and wb.paint_editor.tool_name() == "Select": wb.paint_editor.select_tool(_tool_before)
 	if not studio.is_queued_for_deletion():
 		for control: Control in studio.paint_controls: control.visible = not studio.scene_mode
-		studio._sync_tabs()
+		studio.reflow()
 		studio.left.get_parent().scroll_vertical = 0
 
 
@@ -301,9 +302,9 @@ func _contents(asset: Dictionary) -> String: return "\n".join(Assembly.owners(as
 ## Reads the selection again when it or the map has changed. What the author said about the piece stays.
 func pick_up() -> bool:
 	if not selection.area.has_area(): return say("Select a part of the map first.",true)
-	var key := hash([selection.edition,skip,drop,placement.fence()])
+	var key := hash([selection.edition,skip,behind,placement.fence()])
 	if not draft.is_empty() and key == _seen: return true
-	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear,drop)
+	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear,behind)
 	if got.has("error"):
 		draft = {}
 		return say(got.error,true)
@@ -374,9 +375,9 @@ func _build_piece(box: VBoxContainer) -> void:
 	_ui.stock = _choice(box,["What it is made of"],func(i: int) -> void:
 		var key: String = _ui.stock.get_item_metadata(i) if i > 0 else ""
 		if key.is_empty(): return
-		if drop.has(key): drop.erase(key)
-		else: drop[key] = true
-		if not pick_up(): drop.erase(key)
+		if behind.has(key): behind.erase(key)
+		else: behind[key] = true
+		if not pick_up(): behind.erase(key)
 		_sync.call_deferred(),"Pick a stock to leave it behind, or to take it along again")
 	_ui.story = _text(box,2)
 	studio._title(box,"How it joins")
@@ -419,7 +420,7 @@ func _sync_piece() -> void:
 			if not pick_up(): skip.erase(id)
 			_sync.call_deferred())
 		_ui.parts.add_child(line)
-	_fill_stock(_ui.stock,"What it is made of",Assembly.stocks(draft),drop,"left behind")
+	_fill_stock(_ui.stock,"What it is made of",Assembly.stocks(draft),behind,"left behind")
 	var told := PackedStringArray()
 	for row: Dictionary in blocked: told.append("✕ %s: %s" % [row.id,row.why])
 	for row: Dictionary in relations:
@@ -1054,7 +1055,7 @@ func _finish_drag(done: Dictionary, box: Rect2i) -> void:
 func _chosen(why: String) -> void:
 	draft = {}
 	skip = []
-	drop = {}
+	behind = {}
 	_sync()
 	if not why.is_empty(): say(why,true)
 

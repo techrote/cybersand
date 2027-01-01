@@ -29,6 +29,9 @@ func exercise() -> bool:
 			await spend(50)
 			var went := carriers.map(func(f: Dictionary) -> String: return ui.foreground.state(f.id).phase)
 			print("WS carriers ",carriers.map(func(f: Dictionary) -> int: return f.joins.size())," ties -> ",went)
+			var seen: Dictionary = ui.test_play._seen()
+			print("WS seen ",seen)
+			check(ui.test_play.seen_ok(JSON.parse_string(JSON.stringify(seen))) and seen.ties == 11 and seen.held == 9 and seen.hung == 6 and seen.hanging == 5 and carriers[0].id in seen.fell,"a try would report just that / %s" % seen)
 			check(went[0] != "attached" and went[1] == "attached","the one on a single tie falls, the one with its spare linked stays / %s" % [went])
 		"slabs":
 			var slabs: Array = doc.regions.filter(func(r: Dictionary) -> bool: return str(r.id).begins_with("screen-drop-catch"))

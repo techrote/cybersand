@@ -31,7 +31,7 @@ func build(box: VBoxContainer) -> void:
 		_ui[slot+"text"] = smith._text(box,3)
 		var line: HBoxContainer = smith._row(box)
 		smith._button(line,"Keep now",pin.bind(slot),"Keep the start as it is drawn now")
-		_ui[slot+"try"] = smith._button(line,"Try",attempt.bind(slot),"Play this version in a disposable copy. Your map stays as it is.")
+		_ui[slot+"try"] = smith._button(line,"Try",attempt.bind(slot),"Play this version in a disposable copy. What is drawn stands until something beside it goes, so cut or blast something there, then come back. Your map stays as it is.")
 		_ui[slot+"take"] = smith._button(line,"Take over",adopt.bind(slot),"Make the ticked parts of this version the map's. One step in Undo.")
 	smith.studio._title(box,"Differences")
 	_ui.parts = VBoxContainer.new()

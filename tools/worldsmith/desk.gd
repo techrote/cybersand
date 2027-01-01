@@ -54,6 +54,8 @@ func run() -> void:
 	smith.place_entry()
 	smith.corner = Vector2i(560,430)
 	await frames(30)
+	var seen: Control = wb.paint_editor._overlay
+	print("LOOK rest %.2f clip %d wanted %s active %s on %s play %s busy %s visible %s" % [smith._rest,smith.clip().size(),seen._true_wanted,seen.true_preview.active(),seen.true_preview.on,seen._on_play(),wb.paint_editor.busy(),seen.is_visible_in_tree()])
 	await shot(args[1]+"/4-place.png")
 	smith.corner = Vector2i(620,372)
 	smith._stale()

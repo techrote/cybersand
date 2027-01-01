@@ -41,8 +41,8 @@ func exercise() -> bool:
 	await frames(3)
 	check(not smith.selection.area.has_area() and smith.draft.is_empty(),"nothing points into the old map")
 	smith._tabs.shelf.pressed.emit()
-	smith._ui.find.text = "hoist edge"
-	smith._ui.find.text_changed.emit("hoist edge")
+	smith._ui.find.text = "hoist edge carrier bay"
+	smith._ui.find.text_changed.emit("hoist edge carrier bay")
 	if not check(smith._ui.items.item_count == 1,"found / %d" % smith._ui.items.item_count): return false
 	smith._ui.items.select(0)
 	smith._describe_entry()

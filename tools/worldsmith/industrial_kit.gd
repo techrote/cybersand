@@ -16,8 +16,8 @@ func run() -> void:
 		keep(take("Quench furnace",[660,518,146,82],["lights"]),"Industry",["lava","water","reaction"],{"note":"Water on a plate above Lava. Take the plate away.",
 			"lights":[Lights.fresh("panel",Vector2(72,66)).merged({"name":"Furnace glow","aim":270.0,"spread":170.0,"reach":130.0,"strength":1.1,"length":60.0,"colour":"ff8a3c"},true)]})
 		keep(take("Algae tank",[262,334,136,118]),"Industry",["water","plant"])
-		var deck := take("Railed deck",[1118,890,200,40],["lights","background"])
-		var run_ := seam(deck,10,60)
+		var deck := take("Railed deck",[884,606,86,33],["lights","background"])
+		var run_ := seam(deck,16,64)
 		print("KIT seam ",run_)
 		if not run_.is_empty(): deck.fit = {"axis":"x","from":run_[0],"to":run_[0]+run_[1],"least":1,"most":mini(64,(Assembly.SIDE-int(deck.size[0]))/int(run_[1]))}
 		keep(deck,"Industry",["floor","rail","span","fits"],{"note":"A floor with a rail. Ends stay as they are; the run between posts repeats.",

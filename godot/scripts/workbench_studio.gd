@@ -504,7 +504,7 @@ func reflow() -> void:
 	_style(scale_factor)
 	rulers.configure(ruler_button.button_pressed,scale_factor)
 	var gutter: int = rulers.gutter + 2 if rulers.visible else 0
-	var l := roundf((250 if scene_mode else 210) * scale_factor)
+	var l := roundf((250 if scene_mode else 276 if is_instance_valid(wb.worldsmith) and wb.worldsmith.opened else 210) * scale_factor)
 	var r := roundf((258 if scene_mode else 234) * scale_factor)
 	_single = size.x < (640 if scene_mode else 740) + l + r + gutter
 	if _single: l = maxf(l,r)

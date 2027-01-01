@@ -42,9 +42,11 @@ func _box(box: Rect2i, plane := "play") -> Rect2:
 	return Rect2(a,to_screen(Vector2(box.end),plane)-a)
 
 
-static func sheet(layer: Dictionary, size: Vector2i) -> ImageTexture:
+## A layer as a picture, open where the piece's own Play parts stand in front of it.
+static func sheet(layer: Dictionary, size: Vector2i, front: Array = []) -> ImageTexture:
 	var image := Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
 	for box: Array in layer.cells: image.fill_rect(Assembly.rect(box),Assembly.ink(int(box[4])))
+	for box: Array in front: image.fill_rect(Assembly.rect(box),Color.TRANSPARENT)
 	return ImageTexture.create_from_image(image)
 
 
@@ -117,7 +119,7 @@ func _ghost() -> void:
 	if not is_same(_sheet_key,asset):
 		_sheet_key = asset
 		_sheets.clear()
-		for id: String in asset.rear: _sheets[id] = sheet(asset.rear[id],size_)
+		for id: String in asset.rear: _sheets[id] = sheet(asset.rear[id],size_,asset.play.cells)
 		if not asset.play.cells.is_empty(): _sheets.play = sheet(asset.play,size_)
 	var area := Rect2i(smith.corner,size_)
 	var wb: Control = smith.wb
