@@ -43,5 +43,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-022](EL-022.md) | Physical Stone Grinder: continuous settling, blocked-port retry and ordinary drop | 2,726 symbolic cases, 19,913 assertions; no native/production qualification. |
 
+| [EL-023](EL-023.md) | Incubation garden: independent machine batches versus native growth observation | 3,888 symbolic cases, 38,943 assertions; no native growth/production qualification. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

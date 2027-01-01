@@ -149,3 +149,8 @@
 - Exact parent `3527a51135a7ddedc45f0b40634e88602c3222a9`; source owner and worker blobs verified. Cloud read-only shell ran a small Node oracle without building or taking foreground. No native runtime, production files or IDs changed.
 - 2,726 symbolic cases, 19,913 assertions, exit 0: interrupted support/speed/spin resets the streak, ordinary release does not install, 360-turn timeout retains body, blocked port preserves charge, retry admits and pays once, recovery depends on proximity/clearance. Native mount geometry, actual Stone/Sand and asynchronous worker receipt races remain unqualified.
 - Authoring takeaway: supported settle pocket and clear ports are independent requirements. Include an explicit obstructed-pocket teaching control and recover/reposition the same U23 body rather than adding a replacement.
+
+## 2027-01-01 02:45 UTC — EL-023 incubation garden attribution
+- Exact parent `540bab5763c4c925b68f19698818b3809e4694db`; reviewed U05/U31 catalogue and shared/physical worker cycle sources. No native build, foreground, GPU, production code or IDs.
+- Node v24.24.0, 3,888 symbolic cases, 38,943 assertions, exit 0. Scope is receipt-derived finite throughput versus separately observed Plant abundance, not another generic port trial. Growth and actual native recipe admission remain unqualified.
+- Author paired garden bays, one direct Seed and one U31, then compare native counters and local census independently; do not infer individual Plant provenance from a scene census. Ideal model commit is not proof of native transaction rollback.
