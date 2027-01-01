@@ -322,6 +322,21 @@ public:
     [[nodiscard]] Dictionary set_water_driver(const Dictionary& settings);
     [[nodiscard]] Dictionary get_water_driver() const;
     void water_driver_before_tick();
+    // The Wave law of the running World, changed between ticks by its owner. Water,
+    // motion and parcels stay. `options` name a whole law, read exactly as a prepared
+    // World reads them. "" when done, else why not, with nothing changed.
+    String retune_wave(const Dictionary& options);
+    // The same, reached over `ticks` ticks of the World: one step before each tick, so a
+    // paused World waits and a single step moves one. A later change replaces a ramp.
+    String ramp_wave(const Dictionary& options, std::int64_t ticks);
+    // What distance detail measures from: x, y, width, height of up to 32 rectangles.
+    bool set_wave_view(const PackedInt64Array& rects);
+    [[nodiscard]] bool wave_detail() const;
+    // x, y, tier of every chunk of awake Water: 0 near, 1 coarse, 2 far.
+    [[nodiscard]] PackedInt32Array get_wave_tiers() const;
+    // Pure functions over the same options. What they do not name they leave alone.
+    [[nodiscard]] static Dictionary shape_wave_options(const Dictionary& base, const Dictionary& character);
+    [[nodiscard]] static Dictionary blend_wave_options(const Dictionary& from, const Dictionary& to, std::int64_t thousandths);
     [[nodiscard]] Dictionary capture_pixelboats_checkpoint() const;
     // Applied LCB-001 liquid solver policy receipt of the live World. The
     // generation counts committed World replacements; refusals never advance it.
@@ -674,6 +689,16 @@ private:
         std::int32_t last_delta_flux = 0;
     };
     WaterDriverState water_driver_{};
+    struct WaveRamp {
+        cybersand::WaveFlowConfig from{}, to{};
+        std::uint64_t generation = UINT64_MAX;
+        std::int32_t left = 0, total = 0;
+        std::uint64_t changes = 0; // accepted changes of the running law
+        std::string refusal;       // why the last step of a ramp was refused
+    };
+    WaveRamp wave_ramp_{};
+    void wave_law_before_tick();
+    void wave_law_status(Dictionary& out) const;
     struct WaterWakeState {
         std::uint64_t generation = UINT64_MAX, samples = 0, changed_faces = 0, skipped_faces = 0;
         std::uint64_t last_changed_faces = 0, last_sample_points = 0, capacity_hits = 0;

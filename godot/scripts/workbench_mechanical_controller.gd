@@ -9,6 +9,7 @@ const Overlay = preload("res://scripts/workbench_mechanical_overlay.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
+const WaveLaw = preload("res://scripts/workbench_wave_law.gd")
 const WORKERS: Array[int] = [1,2,4,6]
 const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
 const BLOW := 9.0         # Cells a second lost in one turn before it counts as a blow,
@@ -70,6 +71,10 @@ var _retirement: RefCounted
 var _enable_pending: bool = false
 var _enable_generation: int = -1
 var span: Span
+# A change of the running Wave law waits here while a turn is under way.
+var wave_law_receipt: Dictionary = {}
+var _wave_law: Dictionary = {}
+var _wave_law_serial: int = 0
 var _span_toggle: Button
 var structures: Control
 
@@ -89,6 +94,32 @@ func owns_world() -> bool:
 
 func active() -> bool:
 	return owns_world() and material != null and fault.is_empty() and not _closing
+
+func change_wave_law(request: Dictionary) -> int:
+	if not active() or not WaveLaw.valid(request): return 0
+	_wave_law_serial += 1
+	_wave_law = request.duplicate(true)
+	if not material.pending(): _before_turn()
+	return _wave_law_serial
+
+
+# The World is Main's between turns: change its law, and tell it what is looked at.
+func _before_turn() -> void:
+	if not _wave_law.is_empty():
+		wave_law_receipt = WaveLaw.apply(material._world,_wave_law)
+		wave_law_receipt["request_id"] = _wave_law_serial
+		_wave_law = {}
+	WaveLaw.look(material._world,Rect2i(Vector2i(host.camera_origin.floor()),host.current_view_size),
+		material._owner.shared_sample.get("states",PackedFloat64Array()) if _actors != null else PackedFloat64Array(),
+		CyberRigidBodyCoupling.GCR_INPUT_STRIDE)
+
+
+func wave_law_state() -> Dictionary:
+	var state := {"wave":host.tower_context.get("wave_flow",{}),"receipt":wave_law_receipt,"tiers":host.tower_context.get("wave_tiers",PackedInt32Array())}
+	# Nothing is published while play is paused, so a change is read from the World itself.
+	if host.paused and active() and not material.pending(): state.wave = material._world.get_wave_flow_status()
+	return state
+
 
 func open_panel() -> void:
 	_prepare_panel()
@@ -544,6 +575,7 @@ func _run_turn(single: bool) -> void:
 	var shared: bool = updates_a_turn() == 1 and segment_count > 1 and commands.is_empty()
 	material._owner.solver_steps = segment_count if shared else 1
 	_shared_turn = shared
+	_before_turn()
 	if trace_turns: turn_trace = {"start":started}
 	var interval: Dictionary = material.advance(1 if shared else segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return

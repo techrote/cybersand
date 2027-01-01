@@ -216,9 +216,9 @@ func _water_options() -> Dictionary:
 	var host: Control = owner.wb.host
 	var keys: Array = ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow","workbench_worker_threads"]
 	keys.append_array(host.FACE_TUNING)
-	keys.append_array(host.WAVE_TUNING)
+	keys.append_array(host.WAVE_TUNING+host.WAVE_SPOKEN)
 	keys.append_array(host.WAVE_SPILL_SWITCHES)
-	keys.append_array(host.WAVE_SPILL_TUNING)
+	keys.append_array(host.WAVE_SPILL_TUNING+host.WAVE_SPILL_SPOKEN)
 	var result: Dictionary = {}
 	for key: String in keys:
 		if host.microscenario_liquid_setup.has(key): result[key] = host.microscenario_liquid_setup[key]
