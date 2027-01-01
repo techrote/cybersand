@@ -199,7 +199,7 @@ func _button(parent: Control, title: String, fn: Callable, tip: String, ink: Col
 
 func _menu(node: MenuButton, title: String, hint: String, build: Callable) -> void:
 	bar.add_child(node)
-	node.text = title
+	node.text = CyberWebCapabilities.menu_label(title)
 	node.flat = false
 	node.focus_mode = FOCUS_NONE
 	node.tooltip_text = hint
@@ -212,7 +212,7 @@ func _build() -> void:
 	bar.add_theme_constant_override("h_separation",3)
 	bar.add_theme_constant_override("v_separation",2)
 	add_child(bar)
-	_menu(home,"Desk ▾","Current layout, presets and saved layouts",_desk)
+	_menu(home,"Desk","Current layout, presets and saved layouts",_desk)
 	home.add_theme_color_override("font_color",MINT)
 	maps = _button(bar,"Maps",_invoke.bind("yard.playbook"),"Playbook · Browse maps and replay challenges.",MINT)
 	_drive = _button(bar,"Play  P",_invoke.bind("simulation.pause"),"Play or pause [P]",AMBER)
@@ -220,13 +220,13 @@ func _build() -> void:
 	restore_button = _button(bar,"Restore start",_restore_authored,
 		"Discard the live run and return to the paused authored start.",AMBER)
 	_cancel = _button(bar,"Stop",_invoke.bind("tools.stop"),"Cancel the active tool",WARN)
-	_menu(route_menu,"Build ▾","Switch editor or show the controls",_build_menu)
+	_menu(route_menu,"Build","Switch editor or show the controls",_build_menu)
 	for id: String in ["paint","scene","kits","drive","course","layers"]:
 		var b := _button(bar,MODES[id],goto.bind(id),PURPOSE[id])
 		b.toggle_mode = true
 		navigation[id] = b
-	_menu(labs,"Labs ▾","Open a system or inspect the active vessel",_systems)
-	_menu(_more,"View ▾","Camera, panels and instruments",_views)
+	_menu(labs,"Labs","Open a system or inspect the active vessel",_systems)
+	_menu(_more,"View","Camera, panels and instruments",_views)
 	_playtest = _button(bar,"Test",_test,"Try the current start in a fresh disposable Workbench.",BLUE)
 	_break = _button(bar,"Breakable",_invoke.bind("world.breakable"),"Switch on live destruction. Off restores the authored start.",WARN)
 	_break.toggle_mode = true
@@ -536,7 +536,7 @@ func drive_actions(mode: String) -> void:
 		var b: Button = navigation[id]
 		if id=="runs": continue
 		b.set_pressed_no_signal(mode==id)
-	route_menu.text = mode.capitalize()+" ▾" if not mode.is_empty() else "Build ▾"
+	route_menu.text = CyberWebCapabilities.menu_label(mode.capitalize() if not mode.is_empty() else "Build")
 	var running: bool = wb.test_play.running()
 	_break.text = wb.breakable.caption()
 	_break.set_pressed_no_signal(wb.breakable.wanted)

@@ -92,7 +92,7 @@ func mount(workbench: Control) -> void:
 	quick_actions = _flow(wb)
 	quick_actions.name = "WorkbenchQuickActions"
 	wb.move_child(quick_actions, 0)
-	collapse_button = _button(quick_actions, "▾ Controls", toggle_collapsed,
+	collapse_button = _button(quick_actions, "- Controls" if OS.has_feature("web") else "▾ Controls", toggle_collapsed,
 		"Hide or restore the control shelf · Ctrl+F1. Status and Stop/Cancel remain available.")
 	_move_button("Play / Pause [P]", quick_actions)
 	_move_button("Step [.]", quick_actions)
@@ -114,7 +114,7 @@ func mount(workbench: Control) -> void:
 		"Cancel the current gesture and request existing tool owners to Stop. An admitted native slice still finishes safely.")
 	workspace_menu = MenuButton.new()
 	workspace_menu.name = "WorkspaceMenu"
-	workspace_menu.text = "Workspace ▾"
+	workspace_menu.text = CyberWebCapabilities.menu_label("Workspace")
 	workspace_menu.focus_mode = Control.FOCUS_ALL
 	workspace_menu.tooltip_text = "Workspace presets, interface preferences and deliberate exit. NetGraph is not included; stored mode remains inactive."
 	quick_actions.add_child(workspace_menu)
@@ -401,6 +401,7 @@ func set_collapsed(value: bool) -> void:
 	collapsed = value
 	shelf.visible = not value
 	collapse_button.text = "▸ Controls" if value else "▾ Controls"
+	if OS.has_feature("web"): collapse_button.text = "+ Controls" if value else "- Controls"
 	# Details sampling follows actual visibility; no hidden sampling owner is
 	# retained merely because an expanded Details page was collapsed.
 	wb._details_visibility_changed()
@@ -635,7 +636,7 @@ func _sync_preference_menu() -> void:
 		var values: Dictionary = navigation.preferences()
 		_checked(_menus.Navigation, MENU_FINE_ZOOM, values.fine_zoom)
 		for index: int in 3: _checked(_menus.Navigation, MENU_PAN + index, is_equal_approx(values.pan_sensitivity, [0.5, 1.0, 2.0][index]))
-	workspace_menu.text = ("Workspace" if preset == "Classic" else preset) + (" !" if _preferences_problem else "") + " ▾"
+	workspace_menu.text = CyberWebCapabilities.menu_label(("Workspace" if preset == "Classic" else preset) + (" !" if _preferences_problem else ""))
 
 
 func show_instruments() -> bool:

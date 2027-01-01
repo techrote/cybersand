@@ -60,6 +60,8 @@ func run() -> void:
 	pad.mount(bench,bar)
 	pad.set_open(true)
 	for frame in 4: await process_frame
+	expect(Pad.CABLE[KEY_X] == "Reel in" and Pad.CABLE[KEY_Z] == "Out", "Cable direction labels follow the pilot sampler")
+	expect(pad._buttons.has(KEY_N) and pad._buttons.has(KEY_U),"Runner can drop and recover equipment")
 	var left: Button = pad._buttons[KEY_A]
 	var jump: Button = pad._buttons[KEY_SPACE]
 	touch(1,left.get_global_rect().get_center(),true)

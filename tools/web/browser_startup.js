@@ -64,7 +64,7 @@
         firefox,firefox_threaded_origin_admission:guarded},
       admitted,userfs,engine_invoked:invoked,engine_start_promise_resolved:engineResolved,progress,
       observation_error:observedError,wasm_linear_capacity_bytes:linearBytes,pthread_metadata:pool,
-      assets,events:events.map(e=>({...e})),
+      frame_queue:win.CyberSandFrames?.snapshot() ?? null,assets,events:events.map(e=>({...e})),
       scope:'Resource timings and exposed linear capacity, not process RSS, peak allocations or worker participation.'};
   }
   Object.defineProperty(win,'CyberSandStartup',{value:Object.freeze({schema:'cybersand-startup-v1',snapshot}),writable:false,configurable:false});

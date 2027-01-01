@@ -103,14 +103,16 @@ static func uses_bounded_crossfade(driver_name: String = "") -> bool:
 
 
 static func for_current_renderer(palette: Shader) -> Shader:
+	# Standalone desktop art tools package this selector without any
+	# browser adapters. Resolve those scripts only on the selected path.
 	if OS.has_feature("web"):
-		return palette_for_driver(palette, preload("res://scripts/web_presentation_policy.gd").capture().effective_driver)
+		return palette_for_driver(palette, load("res://scripts/web_presentation_policy.gd").capture().effective_driver)
 	return palette_for_driver(palette, RenderingServer.get_current_rendering_driver_name())
 
 
 static func palette_for_driver(palette: Shader, driver_name: String) -> Shader:
 	if driver_name == "web-balanced":
-		return preload("res://scripts/web_palette.gd").select(source_shader(palette))
+		return load("res://scripts/web_palette.gd").select(source_shader(palette))
 	return _variant_for_driver(palette, driver_name, false)
 
 

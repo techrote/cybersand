@@ -326,7 +326,7 @@ func refresh() -> void:
 		elif hand.wet: state += " · wet"
 		if hand.get("refusal","") not in ["","ready","idle","released","cancelled"] and not hand.held:
 			state += " · "+str(hand.refusal).replace("_"," ")
-	if _config.health > 0: state += "   ♥ %d/%d" % [health,_config.health]
+	if _config.health > 0: state += ("   HP %d/%d" if OS.has_feature("web") else "   ♥ %d/%d") % [health,_config.health]
 	if _config.seconds > 0: state += "   %ds" % maxi(0,_config.seconds-int((_step-_origin)/60.0))
 	if now < _notice_until: state = _notice
 	if not failed.is_empty(): state = failed+" · retry from start"

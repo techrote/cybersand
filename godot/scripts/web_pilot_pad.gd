@@ -3,9 +3,9 @@ extends HFlowContainer
 # An optional input surface for the existing pilot sampler. Fingers are
 # independent, and no synthetic keys enter the editor, browser or OS.
 const COMMON := {KEY_A:"Left", KEY_D:"Right", KEY_W:"Up", KEY_S:"Down"}
-const RUNNER := {KEY_SPACE:"Jump", KEY_SHIFT:"Slide", KEY_M:"Tool", KEY_SLASH:"Alt", KEY_COMMA:"Next", KEY_I:"Use"}
-const CABLE := {KEY_SPACE:"Cast", KEY_C:"Release", KEY_Z:"Reel in", KEY_X:"Out", KEY_M:"Tool"}
-const FLIGHT := {KEY_F:"Boost", KEY_SHIFT:"Brace", KEY_R:"Brake", KEY_SPACE:"Lift"}
+const RUNNER := {KEY_SPACE:"Jump", KEY_SHIFT:"Slide", KEY_M:"Tool", KEY_SLASH:"Alt", KEY_COMMA:"Next", KEY_I:"Use", KEY_N:"Drop", KEY_U:"Recover"}
+const CABLE := {KEY_SPACE:"Cast", KEY_C:"Release", KEY_X:"Reel in", KEY_Z:"Out", KEY_M:"Tool"}
+const FLIGHT := {KEY_F:"Boost", KEY_SHIFT:"Brace", KEY_R:"Brake", KEY_SPACE:"Unweight"}
 const OTHER := {KEY_SPACE:"Space", KEY_SHIFT:"Shift", KEY_M:"Tool"}
 var wb: Control
 var _buttons := {}
@@ -23,7 +23,7 @@ func mount(bench: Control, parent: Control) -> void:
 	_toggler = Button.new()
 	_toggler.name = "TouchControls"
 	_toggler.text = "Pad"
-	_toggler.tooltip_text = "Show controls for the current pilot. Hold more than one button with touch. Aim in the world."
+	_toggler.tooltip_text = "Show controls for the current pilot. Hold more than one button with touch. Aim in the world. Start play with P or Play."
 	_toggler.focus_mode = FOCUS_NONE
 	_toggler.toggle_mode = true
 	_toggler.toggled.connect(set_open)

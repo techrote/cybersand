@@ -8323,8 +8323,8 @@ func _web_pilot_held(key: Key) -> bool:
 		and is_instance_valid(shared_workbench.navigator.touch_pad) and shared_workbench.navigator.touch_pad.held(key)
 
 
-func _workbench_key(key: Key) -> bool:
-	if OS.has_feature("web") and _web_pilot_held(key): return true
+func _workbench_key(key: Key, include_pad := true) -> bool:
+	if include_pad and OS.has_feature("web") and _web_pilot_held(key): return true
 	if workbench_toggle_hold and not _actor_input_rearm and _workbench_latch_key(key):
 		return _workbench_latch.held(key)
 	return Input.is_key_pressed(key) or Input.is_physical_key_pressed(key)

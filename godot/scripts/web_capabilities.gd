@@ -6,6 +6,11 @@ const REQUIRED: Array[StringName] = [
 	&"space_step", &"space_get_active_bodies", &"space_get_bodies_transform", &"space_flush_queries"
 ]
 
+# The exported font has no system fallback for geometric-symbol glyphs.
+static func menu_label(title: String) -> String:
+	return title + ("…" if OS.has_feature("web") else " ▾")
+
+
 static func native_available() -> bool:
 	return ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_exists(&"CyberDemoBridge")
 

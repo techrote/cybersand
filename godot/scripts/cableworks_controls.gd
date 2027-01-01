@@ -115,7 +115,7 @@ func _build() -> void:
 	_title.tooltip_text = "Toggle quick profiles. Off restores Workbench fleet selection. Swapping profiles keeps rope, reserve and motion."
 	_tools = wb._button(self,"",_next_tool)
 	_tools.focus_mode = FOCUS_NONE
-	_pick = wb._button(self,"▾",_toggle_picker)
+	_pick = wb._button(self,"…" if OS.has_feature("web") else "▾",_toggle_picker)
 	_pick.focus_mode = FOCUS_NONE
 	_pick.custom_minimum_size.x = 24
 	_pick.tooltip_text = "Choose a tool, check stock or hide the aim guide."
@@ -261,7 +261,9 @@ func rebind(key: Key, to: Key) -> bool:
 
 func held(key: Key) -> bool:
 	if OS.has_feature("web") and wb.host._web_pilot_held(key): return true
-	var pressed: bool = wb.host._workbench_key(bindings.get(key,key))
+	# Pad labels represent actions. A rebound key must not also fire the
+	# action now bound to that physical key.
+	var pressed: bool = wb.host._workbench_key(bindings.get(key,key),false)
 	if key not in KEYS: return pressed
 	if not pressed:
 		_down.erase(key)
@@ -369,7 +371,7 @@ func refresh() -> void:
 	_pick.disabled = _tools.disabled
 	if _tools.disabled: _picker.hide()
 	elif _picker.visible: _refresh_picker(view.equipment)
-	_tools.text = "%s ▸ %s [%s]" % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
+	_tools.text = ("%s > %s [%s]" if OS.has_feature("web") else "%s ▸ %s [%s]") % [legend(KEY_T),Tools.TOOLS[tool],legend(KEY_M)]
 	_tools.tooltip_text = "Right-click for tools and aim guide. %s cycles, %s uses the tool." % [legend(KEY_T),legend(KEY_M)]
 	_shape.visible = equipped and tool == Tools.BEAM
 	if _shape.visible: _shape.text = "%s [%s]" % [Tools.BRACES[brace],legend(KEY_O)]

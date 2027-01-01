@@ -22,7 +22,7 @@ const browser = await ({chromium,firefox})[engine].launch({
     : {firefoxUserPrefs:{'webgl.force-enabled':true}})
 });
 report.version = browser.version();
-const page = await browser.newPage({viewport:{width:1366,height:768}});
+const page = await browser.newPage({viewport:{width:1280,height:800}});
 const log = (...args) => console.log(Date.now()-started,...args);
 page.on('pageerror',error => {if(report.errors.length < 32) report.errors.push(String(error));});
 page.on('console',line => {
@@ -36,7 +36,7 @@ const watchdog = setTimeout(() => {
   save();
   process.exitCode = 2;
   void browser.close();
-},150000);
+},100000);
 const read = () => page.evaluate(() => window.cybersand);
 const wait = (predicate, arg, timeout=15000) => page.waitForFunction(predicate,arg,{timeout,polling:100});
 const pilot = s => s.actors?.workbench_bodies?.find(b => b.instance_id === s.gameplay?.pilot);

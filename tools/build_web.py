@@ -97,24 +97,25 @@ def batch_undefined_symbol_wrappers(loader: str) -> str:
     return loader.replace(_UNDEFINED_SYMBOLS_ORIGINAL, _UNDEFINED_SYMBOLS_BATCHED)
 
 
-FRAME_COMMIT_SCISSOR_TRANSFORM = "offscreen-scissor-command-query-preserved-v1"
+FRAME_COMMIT_SCISSOR_TRANSFORM = "offscreen-fenced-raf-v2"
 _FRAME_COMMIT_SCISSOR_ORIGINAL = (
     "blitOffscreenFramebuffer:context=>{var gl=context.GLctx;"
     "var prevScissorTest=gl.getParameter(3089);"
 )
-_FRAME_COMMIT_SCISSOR_ENABLED = _FRAME_COMMIT_SCISSOR_ORIGINAL.replace(
-    "gl.getParameter(3089)", "gl.isEnabled(3089)"
-)
+_FRAME_BLIT = "GL.blitOffscreenFramebuffer(GL.currentContext);return 0"
+_FRAME_RAF = "MainLoop.requestAnimationFrame(MainLoop.runner)"
+_FRAME_CHANGES = {
+    _FRAME_COMMIT_SCISSOR_ORIGINAL: _FRAME_COMMIT_SCISSOR_ORIGINAL.replace(
+        "gl.getParameter(3089)", "globalThis.CyberSandFrames?.scissor(gl)??gl.getParameter(3089)"),
+    _FRAME_BLIT: ("GL.blitOffscreenFramebuffer(GL.currentContext);"
+                  "globalThis.CyberSandFrames?.commit(GL.currentContext.GLctx);return 0"),
+    _FRAME_RAF: ("if(globalThis.CyberSandFrames){globalThis.CyberSandFrames.schedule("
+                 "cb=>MainLoop.requestAnimationFrame(cb),MainLoop.runner)}else{" + _FRAME_RAF + "}"),
+}
 
 
 def transform_web_loader(loader: str, profile: str) -> tuple[str, dict]:
-    """Bind wrapper batching and the original frame-commit synchronization.
-
-    The cached isEnabled query preserves pixels but regressed another context's
-    startup under concurrent software rendering. Keep the pinned command query;
-    its wait is command consumption, not a GPU-completion fence. The policy
-    stage deliberately preserves bytes and still refuses unexpected source.
-    """
+    """Bind Firefox wrapper batching and bounded WebGL2 submission to exact pinned loader sites."""
     if profile not in ("compat", "threaded"):
         raise ValueError("Unknown Web loader profile")
     digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
@@ -125,11 +126,14 @@ def transform_web_loader(loader: str, profile: str) -> tuple[str, dict]:
         loader = batch_undefined_symbol_wrappers(loader)
         stages.append({"name": THREADED_LOADER_TRANSFORM,
                        "input_sha256": before, "output_sha256": digest(loader)})
-    if loader.count(_FRAME_COMMIT_SCISSOR_ORIGINAL) != 1:
-        raise RuntimeError("Pinned offscreen frame-commit scissor query not found exactly once; "
-                           "refusing to emit an unidentified loader")
     before = digest(loader)
-    stages.append({"name": FRAME_COMMIT_SCISSOR_TRANSFORM,
+    for site, replacement in _FRAME_CHANGES.items():
+        if loader.count(site) != 1 or replacement in loader:
+            raise RuntimeError("Pinned offscreen frame-commit site missing, ambiguous or already transformed")
+        loader = loader.replace(site, replacement)
+    queue = (ROOT / "tools/web/frame_queue.js").read_text(encoding="utf-8")
+    loader = queue + "\n" + loader
+    stages.append({"name": FRAME_COMMIT_SCISSOR_TRANSFORM, "queue_sha256": digest(queue),
                    "input_sha256": before, "output_sha256": digest(loader)})
     return loader, {"name": "cybersand-pinned-loader-chain-v1",
                     "index_js_exported_sha256": exported,
@@ -245,7 +249,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
                              "--untracked-files=all", "--", "godot", "examples/worldgen",
                              "tools/build_web.py", "tools/web/build_profile.json",
                              "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
-                             "tools/web/browser_shell.css", "tools/web/browser_startup.js",
+                             "tools/web/browser_shell.css", "tools/web/browser_startup.js", "tools/web/frame_queue.js",
                              "tools/web/payload_integrity.py", "tools/serve_web.py",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
