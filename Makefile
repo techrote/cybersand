@@ -821,6 +821,7 @@ clean:
 		test_wave_rows test_wave_rows_sanitized test_wave_rows_tsan wave_renaissance \
 		test_wave_options test_wave_options_sanitized test_wave_options_tsan \
 		test_wave_body_boundary test_wave_body_boundary_sanitized test_wave_body_boundary_tsan \
+		wave_witness displaced_room test_object_shard_room test_object_shard_room_sanitized \
 		test_persistent_area_continuation test_persistent_area_continuation_sanitized \
 		test_persistent_area_residency_lifetime test_persistent_area_residency_lifetime_sanitized \
 		test_material_audition test_material_audition_sanitized test_material_audition_tsan \

@@ -2568,6 +2568,11 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
         const auto columns = last_x - first_x;
         const bool by_row = state.kernels.vector && !state.full_solve && whole && !hybrid && columns <= 64 && columns % 16 == 0 &&
             tune.gain <= 128 && tune.deep_gain <= 128;
+        // Clip once per row-kernel chunk. The mask and this chunk may be
+        // farther apart than INT64_MAX, even though both origins are legal.
+        const auto pressed_rows = state.mask_present && by_row
+            ? wave_clip_mask_axis(origin_y, size, state.occupied_mask_bounds.y, state.occupied_mask_bounds.height)
+            : std::array<std::int32_t, 2>{};
         detail::wave_rows::FaceLaw law;
         if (by_row) {
             law.smoothing = tune.flux_smoothing; law.calm = own_rule.calm; law.calm_shift = own_rule.calm_damp_shift; law.damp_shift = own_rule.damp_shift;
@@ -2655,8 +2660,7 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
                 line.meta[n + 2U] = has_east && east_chunk->wave->included(east_x + 1, ly) ? east_chunk->wave->meta[beyond + 1U] : std::uint8_t{0};
                 const auto every = columns == 64 ? ~std::uint64_t{0} : (std::uint64_t{1} << columns) - 1U;
                 const auto todo = has_east && !seam ? every : every >> 1U;
-                const bool pressed = state.mask_present && origin_y + ly >= state.occupied_mask_bounds.y &&
-                                     origin_y + ly - state.occupied_mask_bounds.y < state.occupied_mask_bounds.height;
+                const bool pressed = ly >= pressed_rows[0] && ly < pressed_rows[1];
                 solved = state.kernels.zero_faces(wave.flux.data() + at, line.meta, todo, pressed, columns);
                 if (solved != todo) {
                     // Only the groups of eight that hold a live face, and what they touch.
