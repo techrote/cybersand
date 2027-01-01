@@ -5706,6 +5706,14 @@ func _worker_loop() -> void:
 			next_tick_usec = now_usec - retained_overrun_usec(-wait_usec, local_pixel_interval_usec, running_canvas)
 
 
+# When the picture just published was due, rather than when it came. World turns arrive a
+# little early or late around the same 60 Hz. Measured from its arrival, every early turn
+# would leave the picture a turn old. At most one interval is owed, so pictures still
+# average no more than the chosen rate.
+static func render_beat(last_usec: int, now_usec: int, interval_usec: int) -> int:
+	return clampi(last_usec+interval_usec,now_usec-interval_usec,now_usec)
+
+
 # Preserve the usual three-tick catch-up bound across short scheduler stalls.
 # Each catch-up turn still samples commands and earns its own tick normally.
 static func retained_overrun_usec(late_usec: int, interval_usec: int, running_canvas: bool) -> int:
@@ -6074,7 +6082,7 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 			_pending_render_patch_cells = _snapshot_cells
 			_pending_render_payload_generation += 1
 		_last_attempted_render_revision = _world.revision
-		_last_render_snapshot_usec = now_usec
+		_last_render_snapshot_usec = render_beat(_last_render_snapshot_usec,now_usec,render_snapshot_interval_usec)
 		if _pending_render_snapshot_serial > render_serial_before:
 			_snapshot_world_revision = _world.revision
 			_pending_render_world_generation = _world_generation
