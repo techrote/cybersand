@@ -140,3 +140,7 @@
 - Exact parent 2a6f7a04978219ddf8871f01417234e3a7bdb1bb; admitted main e05f658fb41845a35e2cb6573b4443c8fce071ca. Reused exact owner source blobs and isolated native DLL, CPU/headless only.
 - U09/U10 mixed native patch deletes only respective Sand or Water, two sinks zero source. First contacted Stone and Wall/support remain; outside-radius Sand remains. Actor staged local bound excludes one Sand while pulse cost remains full. Opposite-material negatives block with no charge/cooldown or readback change.
 - 42/42 native assertions, five actual native World turns, exit0 empty stderr, first run. Distinguish destructive cell sink from conserved collection; contact disc can reach eligible cells beyond a single Wall cell within radius. No UI, traversal, persistence, physical-owner or production change.
+
+## 2027-01-01 00:45 UTC — EL-021 sighted finite depot
+- Verified exact parent f7dbc402 and physical runtime ff4e6f04. Source distinguishes optional 81-cell reads after effects, suspended early return, and copied frame/runtime tick metadata. Proposed display-only survey and separate finite delivery receipt; no new production ID or engine change.
+- 1,296 symbolic cases, 9,077 V8 assertions, zero failures; stale/omitted/suspended, live blocker, cancel, replay and capacity controls, plus explicit recovery. Native patch behavior and actual reuse of finite stock owner remain unqualified.
