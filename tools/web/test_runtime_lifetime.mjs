@@ -1,4 +1,4 @@
-// Usage: node tools/web/test_runtime_lifetime.mjs chromium URL DIR memory|play|shell|unsupported
+// Usage: node tools/web/test_runtime_lifetime.mjs chromium URL DIR memory|play|shell|unsupported|loss
 import {chromium, firefox} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const [family,base,dir,task='play'] = process.argv.slice(2);
 const url=new URL(base);
 assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
-assert(['memory','play','shell','unsupported'].includes(task));
+assert(['memory','play','shell','unsupported','loss'].includes(task));
 if (['memory','play'].includes(task)) url.searchParams.set('web_test','1');
 if (task==='memory') url.searchParams.set('web_memory_test','1');
 mkdirSync(dir,{recursive:true});
@@ -61,7 +61,18 @@ try {
   } else {
     assert.equal(initial.phase,'ready');
     assert.equal(initial.userfs,'exclusive');
-    if(task==='memory') {
+    if(task==='loss') {
+      await page.evaluate(()=>document.querySelector('#canvas').getContext('webgl2')
+        .getExtension('WEBGL_lose_context').loseContext());
+      await wait(()=>window.CyberSandStartup.snapshot().phase==='lost');
+      await sample('lost');
+      assert(await page.getByRole('button',{name:'Reload this evaluator'}).isVisible());
+      await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Reload this evaluator'}).click()]);
+      await wait(()=>window.CyberSandStartup?.snapshot().terminal,null,70000);
+      const recovered=await sample('recovered');
+      assert.equal(recovered.phase,'ready');
+      assert.equal(recovered.userfs,'exclusive');
+    } else if(task==='memory') {
       await wait(()=>window.cybersandMemoryProbe?.terminal,null,90000);
       const probe=report.probe=await page.evaluate(()=>window.cybersandMemoryProbe);
       await sample('retired');

@@ -1,6 +1,6 @@
 // Real tabs share the browser context and origin. Measure actual submissions,
 // native steps, visible pixels and ownership. No mutation of application state.
-// node tools/web/test_frame_contention.mjs chromium URL DIR bounded [swiftshader|d3d11] [map prefix] [width]
+// node tools/web/test_frame_contention.mjs chromium URL DIR bounded [swiftshader|d3d11] [map prefix] [width] [balanced|fast]
 import assert from 'node:assert/strict';
 import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
 
-const [family,base,dir,mode='bounded',angle='',map='Stockworks',width='1366']=process.argv.slice(2);
+const [family,base,dir,mode='bounded',angle='',map='Stockworks',width='1366',route='balanced']=process.argv.slice(2);
 const url = new URL(base);
 assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && dir);
 assert(['stock','bounded'].includes(mode) && ['chromium','firefox'].includes(family));
@@ -18,7 +18,7 @@ const viewport={width:Number(width),height:Math.round(Number(width)*9/16)};
 mkdirSync(dir,{recursive:true});
 const sha = b => createHash('sha256').update(b).digest('hex');
 const epoch=Date.now();
-const report={family,angle,mode,map,viewport,url:url.href,host:process.platform,
+const report={family,angle,mode,map,route,viewport,url:url.href,host:process.platform,
   started:new Date(epoch),harness_sha256:sha(readFileSync(new URL(import.meta.url))),
   steps:[],errors:[],passed:false};
 const save=()=>writeFileSync(join(dir,'contention.json'),JSON.stringify(report,null,2)+'\n');
@@ -88,6 +88,15 @@ try {
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
     return debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : 'unavailable';
   });
+  assert(['balanced','fast'].includes(route));
+  if (route==='fast') {
+    const windows=await page.evaluate(()=>cybersand.input_focus.embedded_window_count);
+    await click(page,'BrowserPresentationRoute');
+    await page.waitForFunction(n=>cybersand.input_focus.embedded_window_count>n,windows);
+    for(let i=0;i<4;i++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>cybersand.controls.find(r=>r.path.endsWith('/BrowserPresentationRoute'))?.selected===3);
+  }
   const row=await page.evaluate(()=>cybersand.controls.find(r=>r.path.endsWith('/BrowserMap')));
   const index=row.options.findIndex(o=>o.startsWith(map));
   assert(index>=0,'Unavailable map');
@@ -103,6 +112,7 @@ try {
   assert.equal(await selected(),index,'Map selection failed');
   await click(page,'Open map');
   await page.waitForFunction(()=>cybersand?.workbench?.ready,null,{timeout:60000});
+  assert.equal(await page.evaluate(()=>cybersand.presentation_route.selected_contract),'web-'+route);
   await sample(page,'map',true);
   await page.waitForTimeout(800);
   await page.keyboard.press('p');

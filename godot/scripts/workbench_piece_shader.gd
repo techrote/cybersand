@@ -193,16 +193,37 @@ static func _swap(code: String, signature: String, body: String) -> String:
 		i += 1
 	return ""
 
+const FAST_TAIL := """
+vec4 dressed_face(ivec2 local, vec4 own, int id) {
+	return material_colour(id, own.g, vec2(piece_origin + local), false);
+}
+void fragment() {
+	vec2 p = UV * vec2(piece_size);
+	ivec2 local = ivec2(floor(p));
+	vec4 own = texelFetch(piece_cells, local, 0);
+	int id = piece_material_id(own);
+	if (id == 0) discard;
+	COLOR = dressed_face(local, own, id);
+}
+"""
+
 static func code() -> String:
-	var source: Shader = load(PALETTE)
+	var route := str(ProjectSettings.get_setting("cybersand/web_presentation_route","web-balanced")) if OS.has_feature("web") else ""
+	return code_for_route(load(PALETTE),route)
+
+static func code_for_route(source: Shader, route: String) -> String:
 	var text: String = source.get_meta(&"cyber_palette_source",source).code
-	if OS.has_feature("web") and ProjectSettings.get_setting("cybersand/web_presentation_route","web-balanced") == "web-balanced":
-		text = preload("res://scripts/web_palette.gd").program(text)
+	var fast := route == "web-fast"
+	if fast or route == "web-balanced":
+		text = load("res://scripts/web_palette.gd").program(text,fast)
 	# Breakable can detach the building families too. Only the cell sampler changes.
-	text = _swap(text,"int sampled_material_id(vec2 pixel, bool previous_snapshot)",AT)
+	if not fast: text = _swap(text,"int sampled_material_id(vec2 pixel, bool previous_snapshot)",AT)
 	if text.is_empty(): return ""
 	var cut := text.find("void fragment() {")
 	if cut < 0: return ""
-	text = text.substr(0,cut)+TAIL
+	# Foreground inserts its opacity and actor cues at the same dressed_face
+	# call in both paths. Fast needs the pose uniforms but no adjacent samples.
+	var tail := TAIL.get_slice("float fresh_face(",0)+FAST_TAIL if fast else TAIL
+	text = text.substr(0,cut)+tail
 	var first := text.find("uniform ")
 	return text.substr(0,first)+HEAD+text.substr(first)

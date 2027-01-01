@@ -10,7 +10,7 @@ assert.ok(['chromium','firefox'].includes(engine));
 const url = new URL(target);
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
 url.searchParams.set('web_test','1');
-assert.ok(['launcher','cableworks','deckwalker','industry','pressure','stockworks'].includes(map));
+assert.ok(['launcher','cableworks','deckwalker','industry','pressure','stockworks','matterworks'].includes(map));
 mkdirSync(directory,{recursive:true});
 const started = Date.now();
 const report = {engine,url:String(url),map,started:new Date(started).toISOString(),steps:[],errors:[],ok:false};
@@ -41,16 +41,24 @@ const watchdog = setTimeout(() => {
 const read = () => page.evaluate(() => window.cybersand);
 const wait = (predicate, arg, timeout=15000) => page.waitForFunction(predicate,arg,{timeout,polling:100});
 const pilot = s => s.actors?.workbench_bodies?.find(b => b.instance_id === s.gameplay?.pilot);
+// The ordinary Breakable HUD counts has_body on the Structures publication.
+// Reading it avoids asking the native owner for a new snapshot during a step.
+function structures(s) {
+  const status = s.controls.find(c=>c.type==='Label' && c.path.includes('/BreakableWorld/') && c.text.includes(' loose'));
+  if (!status) return undefined;
+  const counts = /^(\d+) loose\s+(\d+) broken/.exec(status.text);
+  return counts ? {loose:Number(counts[1]),broken:Number(counts[2])} : undefined;
+}
 const frame = async (label, screenshot=true) => {
   const s = await read();
   const observed = {label,ms:Date.now()-started,frames:s.process_frames,fps:s.fps,feature:s.feature,
-    native:s.native,extent:s.extent,gameplay:s.gameplay,mechanicalTick:s.actors?.physical_tick,pilot:pilot(s),
+    native:s.native,extent:s.extent,structures:structures(s),gameplay:s.gameplay,mechanicalTick:s.actors?.physical_tick,pilot:pilot(s),
     accepted:s.actors?.accepted_commands,actorError:s.actors?.last_error,workbench:s.workbench,input:s.input_focus,
     capacity:await page.evaluate(() => window.CyberSandStartup?.snapshot().wasm_linear_capacity_bytes)};
   report.steps.push(observed);
   save();
   log(label,observed.frames,observed.fps,observed.native?.tick,observed.mechanicalTick,
-      observed.pilot?.position,observed.gameplay?.cable ?? observed.gameplay?.equipment,observed.workbench?.message);
+      observed.pilot?.position,observed.structures && !observed.pilot ? observed.structures : observed.gameplay?.cable ?? observed.gameplay?.equipment,observed.workbench?.message);
   if (screenshot) await page.screenshot({path:join(directory,label+'.png'),timeout:10000});
   return s;
 };
@@ -83,6 +91,48 @@ async function aim(x,y) {
   assert.ok(u>=0 && u<1 && v>=0 && v<1, 'Target outside camera');
   await page.mouse.move(...await point(s,left+u*w,top+v*h));
 }
+async function matterworks() {
+  await wait(()=>window.cybersand?.gameplay?.breakable && window.cybersand.gameplay.mechanical
+    && window.cybersand.native.paused && window.cybersand.main_paused,undefined,60000);
+  const ready = await frame('ready');
+  assert.deepEqual(ready.extent,[2048,1024]);
+  assert.deepEqual(structures(ready),{loose:0,broken:0});
+  assert.ok(ready.capabilities.mechanical_structures);
+  await page.keyboard.press('p');
+  await wait(t=>window.cybersand.native.tick>t+8 || !window.cybersand.gameplay.breakable,ready.native.tick);
+  const before = await frame('intact');
+  assert.ok(before.gameplay.breakable && !before.native.failed && !before.main_paused,before.workbench.message);
+  assert.deepEqual(structures(before),structures(ready),'Undisturbed supports should hold');
+  const blast = async (x,y)=>{
+    await aim(x,y);
+    await page.mouse.down();
+    await page.mouse.up();
+  };
+  // The orange hopper plate releases grains alone. The foundry flue is a
+  // separate vertical support which releases a real body when severed.
+  await blast(216,219);
+  await wait(()=>window.cybersand.workbench.message.startsWith('Blast · '));
+  const plate = await frame('hopper');
+  assert.match(plate.workbench.message,/^Blast · [1-9]\d* cells/);
+  assert.deepEqual(structures(plate),structures(ready),'Released grain is not a rigid body');
+  await blast(1397,244);
+  await wait(()=>window.cybersand.controls.some(c=>/^[1-9]\d* loose/.test(c.text)));
+  const loose = await frame('flue');
+  assert.ok(structures(loose)?.loose>0);
+  await wait(()=>window.cybersand.controls.some(c=>/loose\s+[1-9]\d* broken/.test(c.text)));
+  const broken = await frame('broken');
+  assert.ok(structures(broken)?.broken>0 && broken.native.tick>plate.native.tick);
+  assert.equal(broken.workbench.paint_actions,ready.workbench.paint_actions);
+  await page.keyboard.press('p');
+  await wait(()=>window.cybersand.main_paused && window.cybersand.native.paused);
+  const paused = await frame('paused',false);
+  await wait(n=>window.cybersand.process_frames>n+5,paused.process_frames);
+  const frozen = await frame('frozen',false);
+  assert.equal(frozen.native.tick,paused.native.tick);
+  assert.equal(frozen.native.generation,ready.native.generation);
+  assert.deepEqual(structures(frozen),structures(paused));
+  assert.ok(!frozen.native.failed && frozen.gameplay.breakable);
+}
 async function play(launcher) {
   const picker = control(launcher,'BrowserMap');
   const index = picker.options.findIndex(o=>o.toLowerCase().startsWith(map));
@@ -102,6 +152,7 @@ async function play(launcher) {
   assert.equal(confirmed.selected,index,'Failed to select '+map+', got '+report.selected);
   log('Selected',report.selected);
   await click('Open map');
+  if (map==='matterworks') return matterworks();
   if (map==='stockworks') {
     await wait(()=>{
       const s = window.cybersand;

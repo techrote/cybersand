@@ -483,12 +483,13 @@ func _build_browser_presentation_control(parent: HFlowContainer) -> void:
 	var choice := OptionButton.new()
 	choice.name = "BrowserPresentationRoute"
 	Menu.skin(choice)
-	var contracts := [Presentation.BALANCED,Presentation.DESKTOP_ANGLE,Presentation.REFERENCE]
+	var contracts := [Presentation.BALANCED,Presentation.DESKTOP_ANGLE,Presentation.REFERENCE,Presentation.FAST]
 	choice.add_item("Balanced · lighter finishes",0)
 	choice.add_item("Desktop ANGLE · slow compile",1)
 	choice.add_item("Reference · slow compile",2)
+	choice.add_item("Fast · flat finishes",3)
 	choice.select(maxi(0,contracts.find(selected.selected_contract)))
-	choice.tooltip_text = "Balanced uses lighter finishes for faster startup. The comparison shaders can take several minutes to compile. Native materials and simulation stay the same."
+	choice.tooltip_text = "Balanced keeps surface detail. Fast uses flat finishes, fixed Water coverage patterns and no ambient particles or piece shadows. Try it for large maps or software graphics. ANGLE and Reference can take minutes to compile. Simulation stays the same."
 	choice.item_selected.connect(func(index: int) -> void:
 		if _launch_pending or _web_launch_pending: return
 		ProjectSettings.set_setting(Presentation.SETTING,contracts[index])

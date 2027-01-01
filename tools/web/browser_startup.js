@@ -16,6 +16,7 @@
     preparing:'Preparing native simulation', ready:'Application ready',
     unsupported:'Unsupported browser capability', busy:'Another active Firefox Threaded instance',
     exhausted:'Resource exhaustion reported', timeout:'Initialization timed out',
+    lost:'Graphics context lost', stopped:'WebAssembly execution stopped',
     failed:'Recoverable initialization failure'
   };
   let stopReject;
@@ -118,6 +119,31 @@
     if (isOOM(message)) fail(message);
     else observedError=message;
   }
+  // A successful start does not imply that later allocations or GPU work
+  // will succeed. Keep the document lease until the actual VM is destroyed.
+  // Ignore unrelated script errors. Never mark a pending save successful.
+  function runtimeStop(next, message) {
+    if (phase !== 'ready') return;
+    observedError = message;
+    phase = next;
+    detail = message + ' Unacknowledged changes may be lost. Reload to reopen a saved start.';
+    events.push({phase:next,elapsed_ms:Date.now()-begun});
+    render();
+  }
+  function trap(event) {
+    const cause = event.error || event.reason;
+    if (!cause) return;
+    const message = errorMessage(cause);
+    if ((win.WebAssembly && cause instanceof win.WebAssembly.RuntimeError) || (isOOM(message) && /wasm|abort/i.test(message)))
+      runtimeStop(isOOM(message) ? 'exhausted' : 'stopped',message);
+  }
+  win.addEventListener('error',trap);
+  win.addEventListener('unhandledrejection',trap);
+  doc.querySelector('#canvas')?.addEventListener('webglcontextlost',() => {
+    const message = 'The browser lost the WebGL drawing context.';
+    if (!terminal) fail(new Error(message));
+    else runtimeStop('lost',message);
+  });
   function poll() {
     if (terminal) return;
     if (Date.now()-begun>=deadline) {

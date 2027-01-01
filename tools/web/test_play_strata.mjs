@@ -8,8 +8,8 @@ import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
 
 const [family, base, directory, route = 'balanced'] = process.argv.slice(2);
-assert(['chromium', 'firefox'].includes(family) && ['balanced','reference','angle'].includes(route) && directory,
-  'Expected browser, evaluator URL, new result directory, optional balanced, angle or reference');
+assert(['chromium', 'firefox'].includes(family) && ['balanced','fast','reference','angle'].includes(route) && directory,
+  'Expected browser, evaluator URL, new result directory, optional balanced, fast, angle or reference');
 const url = new URL(base);
 assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname),'Use a local evaluator');
 url.searchParams.set('web_test', '1');
@@ -111,8 +111,8 @@ function boundPalettes(s) {
   assert.deepEqual(Object.keys(contract.planes).sort(), ['background','effects','scripted']);
   for (const [id, plane] of Object.entries(contract.planes)) {
     assert(plane.bound_now && plane.palette.source_bound, 'Unbound palette on '+id);
-    if (route === 'balanced') {
-      assert.equal(plane.palette.variant, 'web-balanced');
+    if (route === 'balanced' || route === 'fast') {
+      assert.equal(plane.palette.variant, 'web-'+route);
       // Enabling STRATA adds opacity to Play alone. Rear layers should use
       // the original shader that rendered the initial empty Workbench.
       assert.equal(plane.palette.variant_sha256, report.palette.variant_sha256);
@@ -143,14 +143,14 @@ try {
   await wait(() => window.CyberSandStartup?.snapshot().terminal && window.cybersand?.controls?.length, null, 70000);
   const launcher = await snapshot('launcher');
   assert.equal(launcher.feature,'launcher');
-  await option(({balanced:/^Balanced/i, angle:/desktop ANGLE/i, reference:/^Reference/i})[route]);
+  await option(({balanced:/^Balanced/i, fast:/^Fast · flat/i, angle:/desktop ANGLE/i, reference:/^Reference/i})[route]);
   await control(/^New Workbench$/);
   await wait(() => window.cybersand?.workbench?.ready && window.cybersand.native?.paused, null, 60000);
   await advance();
   const edit = await snapshot('workbench');
-  assert.equal(edit.presentation_route.selected_contract, ({balanced:'web-balanced',angle:'desktop-angle-experimental',reference:'reference'})[route]);
+  assert.equal(edit.presentation_route.selected_contract, ({balanced:'web-balanced',fast:'web-fast',angle:'desktop-angle-experimental',reference:'reference'})[route]);
   assert(edit.presentation_route.request_accepted && edit.palette_shader.source_bound);
-  if (route === 'balanced') assert.equal(edit.palette_shader.variant,'web-balanced');
+  if (route === 'balanced' || route === 'fast') assert.equal(edit.palette_shader.variant,'web-'+route);
   report.graphics = edit.presentation_route.actual_graphics;
   report.palette = edit.palette_shader;
   if (!edit.controls.some(c => c.text === 'Tools & settings')) {

@@ -36,9 +36,14 @@ PLAY
 The launch card gives map controls. A/D moves the pilot. In Cableworks aim at
 a gantry and hold Space to cast. X/Z adjusts length and C lets go. Deckwalker
 uses Space to jump and M for the active tool. Play view hides editing tools.
-Use P to pause and Workbench to edit the same world. F2 returns to the launcher.
+In Pressure, 1 selects the Midge. W lifts it and the backtick returns to the
+runner. In Matterworks, use Click blasts on the right chimney to release it.
+Use P to pause and Workbench to edit the same world. F2 returns to the launcher
+after confirmation. Save or export any changes you want to keep before leaving.
 Browser tools provides fullscreen, focus, storage and diagnostics. Escape exits
 browser fullscreen. Balanced simplifies procedural material finishes.
+Fast uses flatter finishes, fixed Water coverage and no vapour trails or piece
+shadows. Use it to reduce shader work. Neither choice changes native physics.
 Desktop ANGLE and Reference can stall the graphics driver for several minutes.
 
 CREATE AND BACK UP

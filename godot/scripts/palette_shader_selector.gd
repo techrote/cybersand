@@ -111,8 +111,8 @@ static func for_current_renderer(palette: Shader) -> Shader:
 
 
 static func palette_for_driver(palette: Shader, driver_name: String) -> Shader:
-	if driver_name == "web-balanced":
-		return load("res://scripts/web_palette.gd").select(source_shader(palette))
+	if driver_name in ["web-balanced","web-fast"]:
+		return load("res://scripts/web_palette.gd").select(source_shader(palette),driver_name == "web-fast")
 	return _variant_for_driver(palette, driver_name, false)
 
 
@@ -177,7 +177,9 @@ static func provenance(palette: Shader) -> Dictionary:
 	var expected: String = code_for_driver(source, ANGLE_DRIVER_NAME, transport) if bounded else source.code
 	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
 	var balanced := palette.has_meta(&"cyber_web_balanced")
+	var fast := palette.has_meta(&"cyber_web_fast")
 	if balanced: expected = palette.get_meta(&"cyber_web_balanced")
+	if fast: expected = palette.get_meta(&"cyber_web_fast")
 	var result := {
 		"source_path":source.resource_path,
 		"source_sha256":source.code.sha256_text(),
@@ -186,7 +188,7 @@ static func provenance(palette: Shader) -> Dictionary:
 		"variant_sha256":palette.code.sha256_text(),
 		# variant is the rendering contract retained by the original Main oracle.
 		# Program construction is independently identified, including its hash.
-		"variant":"web-balanced" if balanced else "angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
+		"variant":"web-fast" if fast else "web-balanced" if balanced else "angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
 		"program_specialization":"material_domain" if not domain.is_empty() else "none",
 		"absent_material_families":domain.get("absent_families", 0),
 		"full_history_transport":transport and palette.code == expected,

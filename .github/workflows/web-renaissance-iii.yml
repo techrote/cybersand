@@ -45,6 +45,7 @@ jobs:
           node-version: '22'
       - name: Prepare pinned editor, Web templates, Emscripten and godot-cpp
         run: |
+          node --test tools/web/test_browser_shell.mjs
           python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/web-toolchain"
           python3 -m venv "$RUNNER_TEMP/web-python"
           "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
@@ -89,7 +90,7 @@ jobs:
         run: |
           set -o pipefail
           out="$PWD/build/qualification"
-          for case in test_web_synchronous_owner test_web_strata_presentation_contract test_web_native_probe; do
+          for case in test_web_synchronous_owner test_web_strata_presentation_contract test_web_presentation_policy test_web_native_probe; do
             timeout 120s "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script "res://tests/$case.gd" \
               -- "$out/desktop.json" 2>&1 | tee "$out/$case.log"
           done

@@ -156,3 +156,87 @@ Two 05b12 rollback archives in C:\web3-results\previous were each sealed
 twice with identical bytes and served by PowerShell 5.1 from spaced paths.
 Compatibility 73895b36270401313bd879ffb03e5e9382343fb1272934835635ff46b0f58245,
 Threaded 25f2d56d95c10e15d0dfeb84708e405c573a4d171147bafeb757b463ff391958.
+
+## 04:30–04:35 UTC · contention, cold GL and the current material registry
+
+Windows Playwright 1.56.1 on clean c92c7a67cf59fbc7471b3ae53ef0385035d1a5d1.
+Application manifests 45bc54772514dcd057b73baa740ba06be7675efec58dfe6fc3146e4da6a1f1c5
+and 59b7b4e112b0ad63106d5074ea38179cb330a0f2065586752c2ac913ad3e26f8,
+Compatibility then Threaded. WASM side modules respectively
+e89f828c11cec45043de4efa81db86175c05262ae621ecd0b83af1881e5a2aa5
+and 943f7b1eb102ea63c7da4da8fc6b430c36a2a0e8e81f60de9453ce09242f164b.
+
+`node tools/web/test_play_native.mjs BROWSER URL DESKTOP.json OUT` compared
+the exact one-worker private probe d27e72e1f8b39df7343719471ff3c4827cc2faf284841d95f7a11bbad89e119d
+with the twice repeated Windows baseline from test_web_native_probe.gd.
+Chromium Compatibility 5.961 s and Firefox Threaded 22.946 s, 120 s watchdog.
+Ticks 0, 8, 16 matched, including RGBA8 and physical hashes. Sorted compact
+sample JSON SHA-256 96143936ea6cf21d5ec063ac2e57ef25af702bf8f19c893d80d2f9d80f445d40.
+Chromium Threaded Balanced STRATA passed in 28.140 s with the earlier
+stroke, pixels, upload savings and identical reopened backup.
+
+`node tools/web/test_frame_contention.mjs chromium URL OUT MODE DRIVER Stockworks WIDTH`
+with stock and bounded, d3d11 1366×768 Threaded Auto or swiftshader
+1280×720 Compatibility one worker. Balanced, 240 s watchdog, 15 s captures.
+Same-context second launcher while the first was advancing. Verify a transient
+mount, nonuniform pixels, positive concurrent frame and tick deltas, then
+close first and reload second into exclusive ownership. All four passed.
+
+| GPU · mode | Solo submissions/s | Native ticks/s | Second launcher ms | Shared capture ms | Shared submissions/s |
+|---|---:|---:|---:|---:|---:|
+| TITAN RTX · stock | 52.05 | 58.50 | 5880 | 186 | 4.48 |
+| TITAN RTX · bounded | 60.04 | 55.71 | 5599 | 923 | 5.37 |
+| SwiftShader · stock | 2.54 | 5.09 | 7764 | 1583 | 1.33 |
+| SwiftShader · bounded | 2.61 | 5.22 | 5662 | 1670 | 1.31 |
+
+Single samples, six-second solo window, 500 ms native observer and other
+activity on this host. Capture regressed on the bounded hardware sample.
+Submissions count offscreen blits, not displayed frames. Retain `?gpu=stock`
+for comparison. Two in-flight frames and zero-timeout fence polls allow the
+event loop to schedule other contexts. A lost fence, context change or
+non-rAF scheduler reverts to command queries. No readiness waiver or timeout
+extension. Software rendering remains slow on this scene.
+
+## 04:35–04:40 UTC · lifetime, storage and a mechanical failure
+
+Clean 1efce195a4a562b220c801da0f1d12524a097111 exported with the preceding
+source-verified side modules. Application inputs
+2295b596baa8f3882ed19421573903b0ca8790e615d413dade13046e0905e013 (Compatibility)
+and 8cffb12f63dd583bb86606634b18185a14dd8eb091f9b801084c68ecc3d1f3be
+(Threaded). Added commit-only browser storage. Before this change Firefox
+spent 32.31 s in two first host frame gaps, then completed five transactions
+covering 88217572 bytes before its seed timeout. A staged first manifest
+could have stranded a partial profile. Keep prepare operations private and
+only publish after the existing owner fence and manifest CAS. Reject a dirty
+flush containing temporary files or lacking current.cypm. Windows controller
+test went from six failures to 71 checks passing, storage primitive 93 passed.
+
+`node tools/web/test_runtime_lifetime.mjs chromium URL OUT TASK` on Windows,
+1280×800, 210 s watchdog. Threaded memory passed three ticks each for
+FreeMass and WaveFlow on 512², 1024² and 2048×1024, six workers. Full wide
+packet sizes 1048576, 4194304, 8388608. Linear capacity reached 360185856 B.
+Threaded play opened Cableworks three times, ran to ticks 28/30/30, paused,
+F2 and confirmed return. Every cycle retired 11 active pthreads to 4,
+capacity plateaued at 723386368 and reloading reset to 173670400 bytes.
+No claim about RSS. Without isolation Threaded refused before invoking
+the engine. Compatibility shell with no test flag passed browser fullscreen
+entry/exit, 1024×640 resize, panel bounds, Escape and canvas focus.
+
+Staged Linux editor cases caught a missing --workbench argument and a test
+recipe path outside the export. Updated runner and independent command
+reconstruction together. A further nine failures were caused by a suspended
+fixture assuming immediate admission. Drive the real admission callback.
+Windows inline generation now passes 193 assertions, ordinary desktop 166.
+Python staging, loader and packaging 19 passed, Linux shard verifier tests
+18 passed, browser shell six passed. Docs, repository, provider and scheduling
+passed. Retrieval 31/33 top-k, 20 first.
+
+Threaded Matterworks intact tick 18, hopper 272 cells, flue 250 cells,
+one loose body at 75, five broken at 136 and paused 155. Compatibility
+Matterworks and Cableworks instead held at tick 3 with material_interval_readback.
+A diagnostic build exposed thread construction failure on tick 4 in
+ObjectShard's Beside executor. 931f9e44dd656d05165b17c22490fcd0fed9785e
+selects an inline implementation only in the non-pthread compiler include path.
+It runs the same strain job. Existing publish order remains owner-controlled.
+The header is bound to the Web compiler receipt. Desktop and Threaded retain
+the admitted executor. Next repeat real releases, including Compatibility.
