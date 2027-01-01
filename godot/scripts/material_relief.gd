@@ -69,6 +69,7 @@ var _air_view := Texture2DRD.new()
 var _sight_view := Texture2DRD.new()
 var _look_key := []                        # render thread: what the picture of solid ground was last worked out for
 var _look_moved := false
+var _rear: SubViewport                     # outlines of loose parts of the rear layers, made when the first one falls
 
 # Air fades to what was asked for instead of jumping. The map may keep its own, with zones; the player may prefer theirs.
 const FADE := 0.55                         # seconds to go two thirds of the way
@@ -327,6 +328,16 @@ func _process(delta: float) -> void:
 	depth.sync(host)
 	depth.send()
 	_show_depth(planes)
+	var torn: Array[Node2D] = []
+	if is_instance_valid(loose_pieces): torn = loose_pieces.rear_sections
+	var falling := false
+	if not torn.is_empty():
+		if _rear == null:
+			_rear = preload("res://scripts/depth/rear_outlines.gd").new()
+			add_child(_rear)
+			material.set_shader_parameter("rear_map",_rear.get_texture())
+		falling = _rear.follow(torn,origin,size_)
+	material.set_shader_parameter("rear_on",falling)
 	_post.show_frame(self,cells,placed[0] > 0)
 	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level,changes,motion,play_preview,depth.passage_texture().get_rid(),depth.serial))
 	frames += 1

@@ -11,6 +11,7 @@ var _members: Dictionary = {}
 var _shift := Vector2.ZERO
 var _haze := 0.0
 var _strength := 0.0
+var rear := false                    # the wall, behind the dressing
 
 
 static func fixture_lamps(whole: CyberDepthLayerSurface) -> SubViewport:
@@ -49,6 +50,7 @@ func light(strength: float) -> void:
 
 func mount(whole: CyberDepthLayerSurface, shadow: Texture2D, owners: Texture2D) -> void:
 	_sheet = whole.get_texture()
+	rear = whole.layer_id != "scripted"
 	_stock.shader = OWNED
 	_stock.set_shader_parameter("owners",owners)
 	_stock.set_shader_parameter("unbroken",whole.cell_texture)

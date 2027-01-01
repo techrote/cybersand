@@ -54,6 +54,8 @@ uniform float how_rim = 0.0;
 uniform int how_mode = 0;                     // 1 haze gathers on what blocks, 2 on what does not, 3 by distance alone, 4 shows the facts as colours
 uniform float how_select = 0.0;
 uniform vec4 pilot = vec4(0.0);
+uniform sampler2D rear_map : filter_nearest, repeat_disable;    // window cells: loose parts of the dressing (half) and the wall (full)
+uniform bool rear_on = false;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float smooth_noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(noise(i), noise(i + vec2(1.0, 0.0)), f.x), mix(noise(i + vec2(0.0, 1.0)), noise(i + vec2(1.0)), f.x), f.y); }
 // Tongues of flame at this cell. rgb the flame, a how much of what lies behind it still shows through is 1 - a.
@@ -113,6 +115,16 @@ void fragment() {
 					arriving.a = abs(shone / 200.0 - 0.5) < 0.004 ? 0.51 : shone / 200.0;
 				}
 			}
+		}
+		// A part of a rear layer that has come loose is itself, wherever it passes: a flat plate at its own depth, in the light that
+		// falls there, with a worn edge. The wall behind it gives it neither grain nor colour.
+		float torn = rear_on && of_dress(ivec2(floor(point) - window_origin)) ? 0.0 : rear_on && back ? texelFetch(rear_map, ivec2(floor(point) - window_origin), 0).r : 0.0;
+		if (torn > 0.2) {
+			ivec2 q = ivec2(floor(point) - window_origin); vec2 tilt = vec2(0.0);
+			for (int k = 1; k <= 2; k++) { float w = k == 1 ? 0.7 : 0.3;
+				tilt.x += w * (float(texelFetch(rear_map, q - ivec2(k, 0), 0).r < 0.2) - float(texelFetch(rear_map, q + ivec2(k, 0), 0).r < 0.2));
+				tilt.y += w * (float(texelFetch(rear_map, q - ivec2(0, k), 0).r < 0.2) - float(texelFetch(rear_map, q + ivec2(0, k), 0).r < 0.2)); }
+			c = vec4(tilt, 1.0, 0.999); id = 0; covered *= 0.5; arriving = vec4(texelFetch(lit, q, 0).rgb, 0.0); from = vec4(texelFetch(way, q, 0).xyz, 0.0);
 		}
 		float kind = c.w; ivec2 over = ivec2(floor(point) - window_origin);
 		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
@@ -230,10 +242,15 @@ void fragment() {
 			vec2 grid = floor(point) + vec2(0.5), on_air = (grid - window_origin) / air_grain / vec2(textureSize(air_map, 0));
 			vec4 hung = texture(air_map, on_air), near = texture(sight_map, on_air); ivec2 home = ivec2(floor(point));
 			bool block = ground_known && texelFetch(ground_map, home, 0).r > 0.5, sign_ = !back && from.a < 0.0, play = !back && !sign_;
-			float away = back ? (id != 0 ? layer_back.y : layer_back.z) : sign_ ? layer_back.x : 0.0, shines = back ? 0.0 : clamp(self, 0.0, 1.0);
+			float away = torn > 0.2 ? (torn > 0.75 ? layer_back.y : layer_back.x) * 0.9 : back ? (id != 0 ? layer_back.y : layer_back.z) : sign_ ? layer_back.x : 0.0, shines = back ? 0.0 : clamp(self, 0.0, 1.0);
 			vec3 lit_air = hung.rgb; float thick = how_mode == 3 ? how_air : hung.a * how_air;        // by distance alone: no drifting banks
 			// The pilot's own surroundings stay clear enough to read a body against.
 			if (pilot.w > 0.0) thick *= 1.0 - 0.45 * exp(-dot(grid - pilot.xy, grid - pilot.xy) / max(pilot.z * pilot.z * 7.0, 1.0));
+			if (rear_on && back && torn < 0.2) {
+				// A loose plate throws its own shade on what it falls past, down and to the right like every other.
+				float hides = 0.0; for (int k = 1; k <= 3; k++) hides += step(0.2, texelFetch(rear_map, clamp(home - ivec2(window_origin) - ivec2(k, k * 2), ivec2(0), ivec2(window_size) - 1), 0).r) / 3.0;
+				result *= 1.0 - 0.5 * hides;
+			}
 			if (away > 0.0) {
 				float shade = smoothstep(0.02, 0.80, near.g) * 0.80 + near.b * 0.20;
 				result *= 1.0 - clamp(how_ground * shade * (0.45 + 0.5 * min(away, 1.0)), 0.0, 0.88) * (1.0 - 0.7 * shines);

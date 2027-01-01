@@ -34,6 +34,9 @@ uniform float piece_shadow = 0.0;
 uniform float piece_light = 0.0;
 uniform float piece_ambient = 1.0;
 uniform float piece_fresh_strength = 1.0;
+uniform float piece_rim = 0.0;                    // edge light, as on the World it broke from
+uniform int piece_mark = 0;                       // the lighting panel's marking: 1 and 4 say that this body blocks, 5 that it is a deck or ladder
+uniform float piece_select = 0.0;
 vec2 turned(vec2 v) { return v.x * pose_axis + v.y * vec2(-pose_axis.y, pose_axis.x); }
 // Only a break through a continuous substrate strips the finish. A gap in
 // the drawing, a painted outer edge or a support of another material is a seam.
@@ -143,6 +146,14 @@ vec4 dressed_face(ivec2 local, vec4 own, int id) {
 			add += arriving * mix(vec3(1.0), tint.rgb, body.w) * glint * body.y * 0.75;
 			if (tint.a > 0.0) add += arriving * tint.rgb * tint.a * 0.22;
 			result += add * piece_light * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
+		}
+		if (piece_rim > 0.0 || piece_mark > 0) {
+			// Loose matter in Play is as solid as the wall it left, so it keeps that wall's tone and outline. Rear debris has neither.
+			float face = 0.0; for (int k = 1; k <= 3; k++) for (int d = 0; d < 4; d++) { vec2 q = d == 0 ? vec2(1.0, 0.0) : d == 1 ? vec2(-1.0, 0.0) : d == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0); if (sampled_material_id(cell + q * float(k), false) == 0) face = max(face, k == 1 ? 1.0 : k == 2 ? 0.45 : 0.2); }
+			vec3 near_light = piece_lamps ? texelFetch(piece_lit, ivec2(clamp(pose_origin + turned(vec2(local) + vec2(0.5)) - piece_window_origin, vec2(1.0), piece_window_size - vec2(2.0))), 0).rgb : vec3(0.0);
+			result += (near_light * (0.30 + base) + vec3(0.035, 0.045, 0.05)) * face * piece_rim * (1.0 - 0.6 * clamp(result, 0.0, 1.0));
+			if (piece_mark == 1) result = mix(result, (vec3(0.26, 0.42, 0.50) + near_light * 0.8) * (0.5 + 0.5 * face), clamp(piece_select * (0.13 + 0.45 * face), 0.0, 0.85));
+			if (piece_mark >= 4) { float grey = dot(result, vec3(0.30, 0.59, 0.11)); result = mix(vec3(grey), piece_mark == 5 ? vec3(0.30, 0.95, 0.45) : vec3(1.0, 0.52, 0.22), 0.72) * (0.70 + 0.75 * grey); }
 		}
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
 		base = result;

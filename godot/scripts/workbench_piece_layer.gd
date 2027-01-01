@@ -252,6 +252,10 @@ func frame(mapping: Transform2D, running: bool) -> void:
 	var lighting := {"piece_lamps":not arriving.is_empty()}
 	for key: String in ["relief","surface","light","ambient","shadow"]:
 		lighting["piece_"+key] = float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0)
+	var marks: int = int(relief.settings.mode) if shown else 0
+	lighting["piece_rim"] = float(relief.settings.rim) if shown else 0.0
+	lighting["piece_mark"] = (5 if marks == 4 else 0) if front_plane else marks if marks in [1,4] else 0
+	lighting["piece_select"] = float(relief.settings.select) if shown else 0.0
 	for key: String in ["lit","way","window_origin","window_size"]:
 		if arriving.has(key): lighting["piece_"+key] = arriving[key]
 	if lighting != _lighting:
