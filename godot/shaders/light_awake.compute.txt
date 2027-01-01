@@ -75,7 +75,7 @@ void main() {
 	// Where a lamp shone a moment ago it has to go out.
 	bool left_ = false; for (uint left = push.stir.x & ~reach; left != 0u && !left_ && push.how.y != 1; left &= left - 1u) left_ = reaches(true, uint(findLSB(left)), mid);
 	vec4 was = imageLoad(kept, g); vec3 now = glow(area_light, push.tune.z, here) + glow(rear_light, push.tune.w, here), off = abs(now - was.rgb);
-	bool moved = (own & STIR) != 0u, pool = (own & POOL) != 0u, coarse = push.how.z == 0, rests = coarse && push.how.y != 1 && (lot(g) & 1u) != 0u, due = push.how.y == 1 || (lot(g) & (coarse ? 7u : 3u)) == 0u;
+	bool moved = (own & STIR) != 0u, pool = (own & POOL) != 0u, coarse = push.how.z == 0, rests = coarse && push.how.y != 1 && (lot(g) & 1u) != 0u, due = push.how.y == 1 || (lot(g) & 3u) == 0u;
 	bool stirred = moved || left_ || (reach & push.stir.x) != 0u || push.how.y == 2 || max(off.r, max(off.g, off.b)) > 0.03 * max(was.r, max(was.g, was.b)) + 0.002;
 	if (!stirred && !(due && was.a != 1.0)) for (int s = 0; s < int(lights.head.y) && !stirred; ++s) stirred = shifts(s, reach, mid);
 	bool go = due || (!rests && (stirred || was.a != 1.0)), ripples = !go && pool && !rests;      // ripples never rest

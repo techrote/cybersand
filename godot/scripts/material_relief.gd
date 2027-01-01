@@ -20,7 +20,7 @@ var _preview_rows := PackedVector4Array()
 # Extra GPU timestamps need separate compute lists. Keep normal captures on one list.
 var _profile_pass := OS.get_environment("LEDGER") == "1"
 # A large GPU waits for the longest thread of a small dispatch, and its time then hides how much there was to do. The same dispatch
-# so many times over, side by side, shows the work itself. For measuring only: depth.py work.
+# so many times over, side by side, shows the work itself: LEDGER_REPEAT=9 with depth.py times, less what one of them takes.
 var _again := maxi(int(OS.get_environment("LEDGER_REPEAT")),1) if _profile_pass else 1
 var pass_breakdown := {}
 var frames := 0
@@ -511,7 +511,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		_targets.kept = _texture(need/8+Vector2i.ONE,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 		_device.texture_clear(_targets.kept,Color(0,0,0,0),0,1,0,1)
 		if _list.is_valid(): _device.free_rid(_list)
-		_list = _device.storage_buffer_create(16+need.x/8*(need.y/8)*8)
+		_list = _device.storage_buffer_create(16+(need.x+7)/8*((need.y+7)/8)*8)
 		_window = need
 	if not _tiles_ready:
 		for key: String in ["tile_colour","tile_place"]:
@@ -742,7 +742,7 @@ func _who_is_awake(list: int, origin: Vector2i, size_: Vector2i, fresh: bool, le
 	var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,frames,1 if fresh else 2 if restless else 0,level,_bins,stirred,moving,shadow_mask & 0xFFFFFFFF,(shadow_mask >> 32) & 0xFFFFFFFF]).to_byte_array()
 	push.append_array(PackedFloat32Array([float(how.soft),float(how.cast),float(_field.probe) if area_on else 0.0,float(_rear_field.probe) if layered else 0.0]).to_byte_array())
 	_device.compute_list_set_push_constant(list,push,push.size())
-	var across := size_/8
+	var across := (size_+Vector2i.ONE*7)/8             # the last block of a row may be cut off by the window
 	_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 	_device.compute_list_add_barrier(list)
 

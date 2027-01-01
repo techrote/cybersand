@@ -7,7 +7,7 @@ Contracts: [Material light, texture and display sizing](../../docs/architecture/
 - `optics.py [--check]` which material is a surface and which is a medium; generates `godot/scripts/material_optics.gd`.
 - `surfaces.py [--check|--list]` how each stock and finish answers a lamp; generates `godot/scripts/material_surface.gd`.
 - `gate.py OUT [0,1,...]` every native Vulkan test, as CI runs them, or those jobs alone.
-- `depth.py OUT stills|times [scenes] [--project DIR] [--arms FILE]` matched pictures or timings of fixed views, also of another checkout. `:play` scenes time a running pilot.
+- `depth.py OUT stills|times [scenes] [--project DIR] [--arms FILE]` matched pictures or timings of fixed views, also of another checkout. `:play` scenes time a running pilot. `LEDGER_REPEAT=9` repeats the light stages side by side, which shows their work where a large GPU only waits.
 - `dark.py OUT` whether anything is left when every light is off.
 - `review.py OUT` photographs all materials and looks under mixed lamps. `tour.py OUT MAP x,y,w,h ...` photographs a map lit.
 - `bench.py OUT compare|relief`, `cost.py OUT` frame times. `steady.py`, `layers.py` stability while the camera moves.

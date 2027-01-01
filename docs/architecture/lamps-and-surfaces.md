@@ -46,9 +46,9 @@ For shade a lamp is cut into sections of about 16 cells at Balanced, at most 64 
 - a ray that leads to it was traced again and came out different,
 - an actor moved between it and a lamp,
 - the glow around it differs by 3 % from when it was last worked out,
-- it is its turn: one block in four, one in eight at Coarse.
+- it is its turn: one block in four.
 
-Water surfaces move every frame, and only their cells are done then. A move of the window does every block. `verify_rainworks_render.gd` freezes a moving scene and compares what was kept with the same picture worked out afresh.
+Water surfaces move every frame, and only their cells are done then. At Coarse a block is done in every other frame at most. A move of the window does every block. `verify_rainworks_render.gd` freezes a moving scene and compares what was kept with the same picture worked out afresh.
 
 ## How does a surface answer?
 

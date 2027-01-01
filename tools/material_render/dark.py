@@ -16,7 +16,7 @@ def air(preset):
 def arms(preset):
     a = dict(air(preset), **BARE, follow=False); zero = dict(a, ambient=0., sky=0., actor=0.)
     return {'zero': zero, 'low': dict(a, ambient=.1), 'ordinary': dict(a, ambient=.6), 'arriving': dict(zero, show=1.), 'shining': dict(zero, show=2.), 'air': dict(zero, show=3.), 'left': dict(zero, show=4.)}
-SCENES = {'night-works': 'night', 'night-garden': 'garden', 'depth-lab': 'industrial', 'pressure': 'industrial', 'industry': 'industrial'}
+SCENES = {'night-works': 'night', 'night-garden': 'garden', 'depth-lab': 'industrial', 'pressure': 'industrial', 'industry': 'industrial', 'rainworks': 'night', 'lumen-hollow': 'garden'}
 def measure(p):
     im = np.asarray(Image.open(p).convert('RGB')).astype(float); top = im.max(axis=2); return dict(black=round(float((top <= 2).mean()), 4), dark=round(float((top <= 12).mean()), 4), median=float(np.median(top)), p99=float(np.percentile(top, 99)), most=float(top.max()), mean=round(float(im.mean()), 2))
 if __name__ == '__main__':
