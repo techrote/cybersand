@@ -128,7 +128,7 @@ public:
     [[nodiscard]] std::uint32_t expected_ns() const noexcept { return expected_; }
 
 private:
-    static constexpr std::uint32_t kFirstTeam = 8, kFewestPairs = 4, kMostPairs = 16, kShortRest = 32, kLongRest = 1024;
+    static constexpr std::uint32_t kFirstTeam = 8, kFewestPairs = 6, kMostPairs = 32, kShortRest = 32, kLongRest = 1024;
     // More workers must save this share of the time, fewer may cost this much.
     static constexpr double kGain = 0.03, kLoss = 0.01, kSure = 1.5;
 
