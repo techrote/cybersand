@@ -389,7 +389,7 @@ void gameplay(WaveFlowConfig& wave) {
 #define WAVE_FIELDS(X) X(active_rows) X(gain) X(gain_confined) X(stiffness) X(damp_shift) X(coast) \
     X(level_shift) X(sleep_after) X(wake_peak) X(rest_head) X(stick) X(calm) X(calm_damp_shift) \
     X(maximum_mass) X(empty_pour_shift) X(flow_share_shift) X(adhesion_shift) X(deep_gain) \
-    X(flux_smoothing) X(floor_gain)
+    X(flux_smoothing) X(floor_gain) X(rest_ripple) X(rest_ripple_ticks)
 #define SPILL_FIELDS(X) X(fall) X(share_shift) X(draw) X(deep_draw) X(draw_head) X(stream) X(launch_min) \
     X(launch_budget) X(launch_speed) X(stream_share) X(catch_falling) X(stream_draw) X(sheet_rate) \
     X(coyote_ticks) X(full_face)

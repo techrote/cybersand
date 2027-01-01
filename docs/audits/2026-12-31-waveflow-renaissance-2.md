@@ -149,3 +149,59 @@ records. Two findings steer the rest of this work. Glugging is made by thrown
 parcels caught in the falling stream, so launch order, budget and catching are
 part of the character. And a disturbed pool under the shipped damping never comes
 to rest: level to a tenth of a cell, and solved for ever.
+
+## Entry 4 · pause point, 31 December, 22:30
+
+- The exact-mode witness passed on the rewritten solver before the pool's last
+  merge was measured: 102 of 102 runs, 34 scenes, every cell and parcel.
+- The fuzz had stopped at 40 ticks. At 60, seed 127 differed at tick 44: a Hybrid
+  cell that arrived sideways and became the top of a packed run kept its speed.
+  Fixed; seeds 1 to 130 pass at 60 ticks, and that is now the default range.
+- `World::retune_wave` changes the law of a running World and keeps Water and
+  motion. It compiles and is **not tested yet**, and neither is saving with the
+  new options (extension bit 128 of CYPS6).
+- `rest_ripple` (default 0, off) lets waves too small to see end. The first gate,
+  the largest transfer through any single face, did not work: surface cells
+  jitter by more than that. With it a splashed 2,048-wide pool slept at 6,000
+  ticks for a value of 64 and not at all for 32 or less. The gate now measures the
+  flow through a whole column of faces. That version is **not measured yet**, nor
+  is its effect on visible waves.
+- Distance tiers are designed and not written.
+
+## Entry 5 · the long run, 1 January 2027
+
+2,000 random Worlds of 90 ticks: no difference. One (seed 2238) stops with a mass
+its carrier cannot hold; main stops on the same tick, and the fuzz now requires
+both Worlds to stop alike. ThreadSanitizer found that the two halves of a chunk
+both stored the same constant; the owner stores it now, and 36 fuzzed Worlds run
+clean.
+
+Main against the candidate, 240 ticks after 60, both orders, mean ms per tick
+(p99 in brackets). Every scene has one final state hash over both builds and all
+worker counts.
+
+| Scene | 1 worker | 6 workers | 12 workers |
+|---|---|---|---|
+| flood | 13.60 to 3.03 | 4.14 to 1.09 (5.8 to 1.7) | 4.04 to 1.16 |
+| slosh | 3.95 to 0.70 | 1.73 to 0.28 (2.9 to 0.5) | 1.97 to 0.30 |
+| deep | 20.60 to 5.59 | 6.17 to 1.59 (8.5 to 3.3) | 6.01 to 1.31 |
+| rooms | 71.52 to 23.27 | 18.97 to 5.53 (24.6 to 12.1) | 16.34 to 4.65 |
+| glug | 12.74 to 4.63 | 4.79 to 1.63 (9.8 to 2.7) | 4.68 to 1.83 |
+| curtain | 16.22 to 3.57 | 5.30 to 1.39 (11.0 to 2.4) | 4.94 to 1.49 |
+| light | 2.77 to 0.51 | 1.39 to 0.24 (2.1 to 0.4) | 1.62 to 0.28 |
+| bodies | 20.78 to 5.94 | 5.74 to 1.98 (7.6 to 3.8) | 5.41 to 1.76 |
+| mixed | 102.95 to 25.02 | 26.19 to 8.24 (43.3 to 15.5) | 28.09 to 17.95 |
+| water-silly | 5.46 to 2.19 | 2.63 to 1.30 (4.6 to 3.3) | 2.77 to 1.20 |
+| water-silly-adv2 | 11.09 to 3.89 | 3.80 to 1.09 (8.4 to 2.0) | 3.07 to 1.10 |
+
+Quiet rest compares the flow through columns of faces, averaged over sixteen
+neighbours, with a limit. Solved chunks every 2,000 ticks to 20,000:
+
+| Scene | Off | Limit 96 | Limit 192 |
+|---|---|---|---|
+| slosh | 64 throughout | 64, then 52 and 36 | asleep by 12,000 |
+| glug | 40, then 24 throughout | asleep by 20,000 | asleep by 12,000 |
+| light | 58 to 99, 96 at the end | 30 at the end | 18 at the end |
+
+The waves left at 4,000 ticks are one to three cells high, so they ought to
+continue: quiet rest saves minutes-old pools, not fresh ones.

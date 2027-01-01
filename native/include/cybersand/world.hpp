@@ -547,6 +547,12 @@ public:
     // Water at exact rest is left out of the solve. True solves it all the same, which
     // costs time and changes nothing: it is what the tests hold the ordinary way against.
     bool set_wave_full_solve(bool on);
+    // Change the Wave law of a running World between ticks and keep everything else:
+    // Water, retained motion, parcels, clock. Refused, with nothing changed and the
+    // reason in `refusal`, when the new law is invalid or needs storage this World was
+    // built without (turning Wave or Hybrid on or off). Every chunk is solved again.
+    // Deterministic: the same change before the same tick gives the same future.
+    [[nodiscard]] bool retune_wave(const WaveFlowConfig& next, std::string* refusal = nullptr);
     // Owner-only, before dispatch. Per-strip clocks are off in ordinary play.
     void set_wave_task_timings(bool enabled) noexcept;
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
@@ -1035,13 +1041,15 @@ private:
     [[nodiscard]] bool wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std::int32_t ly,
                                                  bool rightward) const noexcept;
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
-                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y, std::uint32_t round) noexcept;
+                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y, std::uint32_t round,
+                               std::int64_t* through) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
     void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
+    template <class Sink> void hash_wave_options(Sink& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;
     bool inertial_enabled_ = false;
