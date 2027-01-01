@@ -856,13 +856,23 @@ func _send_cable_goal() -> void:
 	var id: int = wb.selected_id()
 	var actor: Dictionary = wb.actor(wb.applied,id)
 	if str(actor.get("model","")) not in CableNpc.MODELS: return
+	# Repeated goal clicks (including a deliberate new destination) are not
+	# ownership edits when this exact actor already has the live goal source.
+	# A redundant controller handoff cancels input and invalidates generations.
+	if not wb._editable(): return
+	var session: Variant = wb.host.physical_actor_session
+	var live: Dictionary = session.workbench_control(id)
+	if live.is_empty(): return
 	var config := Catalog.control_for(actor)
-	config.source = "policy"
-	config.policy = "external"
-	config.enabled = true
-	if not wb.set_actor_control(id,config): return
+	var already_external: bool = config.source == "policy" and config.policy == "external" and config.enabled \
+		and live.source == "policy" and live.policy == "external" and live.enabled and live.producer == "policy"
+	if not already_external:
+		config.source = "policy"
+		config.policy = "external"
+		config.enabled = true
+		if not wb.set_actor_control(id,config): return
 	var goal := Vector2(_cable_goal_x.value,_cable_goal_y.value)
-	if not wb.host.physical_actor_session.set_cable_npc_goal(id,goal):
+	if session != wb.host.physical_actor_session or not session.set_cable_npc_goal(id,goal):
 		wb.refuse("Cable NPC goal was refused.")
 	refresh(true)
 
