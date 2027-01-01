@@ -887,6 +887,29 @@ func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
 	return true
 
 
+# Cancel the authored destination without changing controller configuration
+# or taking another actor's pilot. This is a live game-only input retirement,
+# not an instantaneous physical stop or pose change.
+func has_cable_npc_goal(instance_id: int) -> bool:
+	var slot:=slot_for_instance(instance_id)
+	if slot<0 or str(_definitions[slot].model) not in CableNpc.MODELS:return false
+	var control:=_workbench_configuration(slot)
+	var current:Dictionary=_cable_npc_goals.get(slot,{})
+	return control.enabled and control.source=="policy" and control.policy=="external" and current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id
+
+
+func clear_cable_npc_goal(instance_id: int) -> bool:
+	if _workbench_group_applying or not has_cable_npc_goal(instance_id):return false
+	var slot:=slot_for_instance(instance_id)
+	if slot==_manipulated_actor:return false
+	# Fence the input before observers can see the retired goal; publish the
+	# existing cancellation notification only when both changes are visible.
+	if not cancel_input(slot,epoch,&"policy",false,false):return false
+	_retire_cable_npc_goal(slot)
+	input_cancelled.emit(slot,epoch)
+	return true
+
+
 # A Winchbug meeting another heavy Cableworks rig on a local deck should not cast onto a
 # parked peer. Observe actual occupancy, never reserve or move the peer.
 # One bounded alternate static pocket on the approach side, revalidated at
