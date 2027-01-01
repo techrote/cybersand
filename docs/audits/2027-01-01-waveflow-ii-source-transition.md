@@ -31,3 +31,21 @@ hashes. Default saves omit the extension. No stock ID, generated descriptor,
 reaction pair, palette entry or capability reader changes. The catalogue
 guard still verifies every other protected input against the previous chain.
 Solver timing, physical equivalence and playability require separate evidence.
+
+## WAVEFLOW-RENAISSANCE-II-CI-CORRECTION
+
+The reviewed WaveFlow source checkpoint `4d5a328d37b0eb4cff44d0e429c2fec233ed45e0`
+and immediate correction predecessor `4a6d3c045e570b9972474db670b111896aa04aec`
+retain the same protected inventory. The correction is
+`2be1e9ea5caf904c08cad388a2452a66e3ace871`.
+
+| Protected input | Previous LF SHA-256 | Corrected LF SHA-256 |
+|---|---|---|
+| `native/src/world_wave.inc` | `62c6424130273896a30fb0699e184461bd90e7cea94d8af42d40894998f5c68d` | `7f2afff94f57d69dceee5aed09701aa97fdd0923c80787c851363eb43b3da88d` |
+
+The horizontal SIMD row clip uses the existing bounded axis helper to avoid
+signed overflow at extreme coordinates. No stock schema, coefficient,
+reaction, reader or other protected-input change is authorized. Native Wave
+qualification run [53143796600](https://github.com/techrote/cybersand/actions/runs/53143796600)
+passed on the corrected source. Compiled runtime delivery and provenance
+remain separate gates; this record neither updates nor authenticates a binary.
