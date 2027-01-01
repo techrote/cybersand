@@ -406,6 +406,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     entry_material_.reserve(shard_occupancy_.capacity());
     mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);accepted_words_.assign(mask_words_.size(),0);
     damaged_words_.resize(mask_words_.size());damaged_slots_.reserve(body_rasters_.size());
+    free_.assign(((static_cast<std::size_t>(region.width)+63U)/64U)*static_cast<std::size_t>(region.height),{});
     room_.assign(((static_cast<std::size_t>(region.width)+15U)/16U)*((static_cast<std::size_t>(region.height)+15U)/16U),{});
     tile_rows_.assign(terrain_.size(),{});terrain_since_.assign(terrain_.size(),0);
     terrain_pending_.assign((terrain_.size()+63U)/64U,UINT64_MAX);
@@ -3309,11 +3310,10 @@ bool Coordinator::room_near(std::int64_t x,std::int64_t y,int radius) {
         auto& room=room_[static_cast<std::size_t>(ty)*columns+static_cast<std::size_t>(tx)];
         if (room.plan!=room_plan_) {
             room={room_plan_,false};
-            for (auto cy=ty*16;cy<std::min<std::int64_t>(ty*16+16,wb.height) && !room.any;++cy) for (auto cx=tx*16;cx<std::min<std::int64_t>(tx*16+16,wb.width) && !room.any;++cx) {
-                const auto at=static_cast<std::size_t>(cy)*wb.width+static_cast<std::size_t>(cx);
-                room.any=!proposed_mask_[at] && !reserved_destinations_[at] && !ingress_exclusion_[at] &&
-                    world_->stored_material(wb.x+cx,wb.y+cy)==Material::Empty && !immutable_occupied(wb.x+cx,wb.y+cy);
-            }
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+            if (plain_room_search_) {room.any=room_in_plain_sight(tx*16,ty*16);if (room.any) return true;continue;}
+#endif
+            for (auto cy=ty*16;cy<std::min<std::int64_t>(ty*16+16,wb.height) && !room.any;++cy) room.any=free_bits(tx*16,cy,16U)!=0;
         }
         if (room.any) return true;
     }
@@ -6009,6 +6009,11 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     std::size_t frame_owner=SIZE_MAX;
     contact::Frame here{},before{};
     auto stored=material_reader();
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+    const bool plain=plain_room_search_;
+#else
+    constexpr bool plain=false;
+#endif
     const auto displace=[&]() -> Outcome {
     ScopedTime destination_time{metrics_.destination_ns};
     const auto entries=everywhere ? crowded_.size() : materials_read ? index_scratch_.size() : mask_entries;
@@ -6044,10 +6049,12 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         // A search that has cost all it may ends there. Where cells may be lost for want of
         // room, the rest are; anywhere else the whole motion is refused.
         const bool may_lose=vent_ && attached_ && vented_.size()<vented_.capacity();
-        const auto payload=inspect_world(x,y);
         if (relocations_.size()==relocations_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
         bool found=false;
+        const auto take=[&](std::int64_t tx,std::int64_t ty,std::size_t dest) {
+            reserve_destination(static_cast<std::uint32_t>(dest));relocations_.push_back({x,y,tx,ty,inspect_world(x,y)});found=true;
+        };
         if (keep_sides_ && attached_ && !everywhere) {
             // Loose material goes with the face that reached it: to where the body's
             // own motion would have carried the cell. That is on the side of the wall
@@ -6062,9 +6069,12 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             const auto cx=static_cast<std::int64_t>(std::floor(carried.x)),cy=static_cast<std::int64_t>(std::floor(carried.y));
             // Nothing of the body lies between two points of its own frame.
             const auto clear=[&](contact::Vec from,contact::Vec to) {
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+                if (plain) return clear_in_plain_sight(*shard,from.x,from.y,to.x,to.y);
+#endif
                 const auto steps=std::max(1,static_cast<int>(std::ceil(std::max(std::abs(to.x-from.x),std::abs(to.y-from.y))*2.)));
-                for (int i=1;i<=steps;++i) {
-                    const auto px=std::floor(from.x+(to.x-from.x)*i/steps),py=std::floor(from.y+(to.y-from.y)*i/steps);
+                for (int i=1;i<=steps;++i) { // Where neither is negative, to drop the fraction is to round down.
+                    const auto px=from.x+(to.x-from.x)*i/steps,py=from.y+(to.y-from.y)*i/steps;
                     if (px>=0 && py>=0 && px<shard->bounds().width && py<shard->bounds().height &&
                         shard->occupied(static_cast<std::size_t>(py)*shard->bounds().width+static_cast<std::size_t>(px))) return false;
                 }
@@ -6102,6 +6112,33 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             // eligible seed while testing vacancies in their original order.
             // Reservations forbid placement but are valid relief surfaces.
             auto& deep=material_definition(material).lateral_flow!=LateralFlowMode::None ? relief_sources_ : grain_sources_;
+            if (!plain && config_.relocation_probe_budget-probes>=around.size()) {
+                // Deep in a liquid nothing around is free. The plan has marked what is, so only
+                // those cells are tried, and every cell passed over still costs its look.
+                std::uint64_t near=0;
+                for (int dy=-3;dy<=3;++dy) near|=free_bits(cx-3-wb.x,cy+dy-wb.y,7U)<<(7*(dy+3));
+                std::size_t looked=0;
+                for (;looked<around.size() && !found;++looked) {
+                    if (near==0) {looked=around.size();break;}
+                    const auto [dx,dy]=around[looked];
+                    if (!((near>>(7*(dy+3)+dx+3))&1U) || !same_side(cx+dx,cy+dy)) continue;
+                    take(cx+dx,cy+dy,cell_of(cx+dx,cy+dy));++metrics_.sided_relocations;
+                }
+                probes+=static_cast<std::uint32_t>(looked);metrics_.relocation_probes+=looked;
+                for (std::size_t n=0;n<around.size() && !found && deep.size()<deep.capacity();++n) {
+                    const auto tx=cx+around[n][0],ty=cy+around[n][1];
+                    if (!resident(tx,ty)) continue;
+                    const auto dest=cell_of(tx,ty);
+                    if (proposed_mask_[dest]) continue;
+                    const auto target=stored(tx,ty);
+                    if (MaterialRules::is_hard_surface(target) || (target==Material::Empty && !reserved_destinations_[dest] && !ingress_exclusion_[dest]) ||
+                        immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
+                    ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=static_cast<std::uint32_t>(dest);
+                    deep.push_back(source);found=true;
+                }
+                if (!found) crowded_.push_back(static_cast<std::uint32_t>(at));
+                continue;
+            }
             std::uint32_t seed=UINT32_MAX;
             for (const auto& [dx,dy]:around) {
                 if (probes==config_.relocation_probe_budget) {
@@ -6119,8 +6156,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 if (!free && (seed!=UINT32_MAX || deep.size()==deep.capacity() || MaterialRules::is_hard_surface(target))) continue;
                 if (immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
                 if (!free) {seed=static_cast<std::uint32_t>(dest);continue;}
-                mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
-                relocations_.push_back({x,y,tx,ty,payload});found=true;++metrics_.sided_relocations;
+                take(tx,ty,dest);++metrics_.sided_relocations;
                 break;
             }
             if (!found && seed!=UINT32_MAX) {
@@ -6176,8 +6212,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             if (std::abs(tx-x)>maximum_radius || std::abs(ty-y)>maximum_radius ||
                 proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||
                 immutable_occupied(tx,ty) || stored(tx,ty)!=Material::Empty) continue;
-            mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
-            relocations_.push_back({x,y,tx,ty,payload});found=true;
+            take(tx,ty,dest);
             ++pooled_relocations;
         }
         const int near_radius=attached_ ? std::min(maximum_radius,kNearRelocationRadius) : maximum_radius;
@@ -6200,8 +6235,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                     if (ingress_exclusion_[dest]) {++motion_diagnostic_.destination_ingress;continue;}
                     if (attached_ && immutable_occupied(x+dx,y+dy)) {++motion_diagnostic_.destination_immutable;continue;}
                     if (stored(x+dx,y+dy)!=Material::Empty) {++motion_diagnostic_.destination_occupied;continue;}
-                    mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
-                    relocations_.push_back({x,y,x+dx,y+dy,payload});found=true;
+                    take(x+dx,y+dy,dest);
                 }
         if (found) continue;
         if (may_lose && probes==config_.relocation_probe_budget) {vented_.push_back(static_cast<std::uint32_t>(at));continue;}
@@ -6426,11 +6460,72 @@ void Coordinator::clear_relief() noexcept {
 
 void Coordinator::reserve_destination(std::uint32_t at) {
     if (reserved_destinations_[at]) return;
-    if (!reserved_destinations_dense_) {
+    // Register before writing, so even an early refused plan cannot leave
+    // an unrecorded mark. Capacity fallback changes reset cost only.
+    if (attached_ && !reserved_destinations_dense_) {
         if (reserved_destination_indices_.size()<reserved_destination_indices_.capacity()) reserved_destination_indices_.push_back(at);
         else reserved_destinations_dense_=true;
     }
     reserved_destinations_[at]=1;
+    if (free_.empty()) return;
+    const auto width=static_cast<std::uint32_t>(config_.world_bounds.width),x=at%width;
+    auto& word=free_[static_cast<std::size_t>(at/width)*((width+63U)/64U)+x/64U];
+    if (word.plan==room_plan_) word.bits&=~(std::uint64_t{1}<<(x&63U));
+}
+
+// The bodies over the 64 cells from `at` on, in the order of the rows.
+std::uint64_t Coordinator::covered_bits(std::size_t at) const noexcept {
+    const auto word=at>>6,bit=at&63U;
+    auto bits=mask_words_[word]>>bit;
+    if (bit!=0 && word+1U<mask_words_.size()) bits|=mask_words_[word+1U]<<(64U-bit);
+    return bits;
+}
+
+std::uint64_t Coordinator::read_free_word(std::uint32_t column,std::uint32_t y) {
+    const auto wb=config_.world_bounds;
+    const auto width=static_cast<std::uint32_t>(wb.width),left=column*64U,cells=std::min(64U,width-left);
+    const auto first_x=wb.x+left,wy=wb.y+y;
+    std::uint64_t bits=0;
+    for (std::uint32_t x=0;x<cells;) {
+        const auto block=world_->stored_block(first_x+x,wy);
+        const auto bx=static_cast<std::uint32_t>(first_x+x-block.x),wide=std::min(cells-x,block.side-bx);
+        if (!block.cells) bits|=(wide==64U ? ~std::uint64_t{0} : (std::uint64_t{1}<<wide)-1U)<<x;
+        else {
+            const auto* const from=block.cells+static_cast<std::size_t>(wy-block.y)*block.side+bx;
+            for (std::uint32_t i=0;i<wide;++i) bits|=static_cast<std::uint64_t>(from[i].material_value()==Material::Empty)<<(x+i);
+        }
+        x+=wide;
+    }
+    const auto row=static_cast<std::size_t>(y)*width+left;
+    bits&=~covered_bits(row);
+    if (bits!=0 && std::memchr(reserved_destinations_.data()+row,1,cells))
+        for (auto rest=bits;rest;rest&=rest-1U) if (reserved_destinations_[row+static_cast<std::size_t>(std::countr_zero(rest))]) bits&=~(rest&(0U-rest));
+    if (bits!=0 && (ingress_exclusion_dense_ || !ingress_exclusion_indices_.empty()))
+        for (auto rest=bits;rest;rest&=rest-1U) if (ingress_exclusion_[row+static_cast<std::size_t>(std::countr_zero(rest))]) bits&=~(rest&(0U-rest));
+    const auto actors=effective_immutable_occupancy();
+    if (bits!=0 && !actors.empty() && wy>=actors.front().y && wy<=actors.back().y)
+        for (auto cell=std::lower_bound(actors.begin(),actors.end(),std::pair{wy,first_x},
+                [](const auto& a,const auto& key) {return std::pair{a.y,a.x}<key;});
+            cell!=actors.end() && cell->y==wy && cell->x<first_x+cells;++cell) bits&=~(std::uint64_t{1}<<(cell->x-first_x));
+    free_[static_cast<std::size_t>(y)*((width+63U)/64U)+column]={room_plan_,bits};
+    return bits;
+}
+
+// Up to 57 cells along a row of the region, from x on. Nothing outside it is free.
+std::uint64_t Coordinator::free_bits(std::int64_t x,std::int64_t y,unsigned count) {
+    const auto width=static_cast<std::int64_t>(config_.world_bounds.width);
+    if (y<0 || y>=config_.world_bounds.height || x>=width || x+count<=0) return 0;
+    const auto words=static_cast<std::size_t>(width+63)/64U;
+    const auto read=[&](std::uint32_t column) {
+        const auto& word=free_[static_cast<std::size_t>(y)*words+column];
+        return word.plan==room_plan_ ? word.bits : read_free_word(column,static_cast<std::uint32_t>(y));
+    };
+    const auto keep=(std::uint64_t{1}<<count)-1U;
+    if (x<0) return (read(0)<<static_cast<unsigned>(-x))&keep;
+    const auto column=static_cast<std::uint32_t>(x>>6);const auto bit=static_cast<unsigned>(x&63);
+    auto bits=read(column)>>bit;
+    if (bit+count>64U && column+1U<words) bits|=read(column+1U)<<(64U-bit);
+    return bits&keep;
 }
 
 // Everything a relief search asks about a cell, for the whole tile it is in: whether it is
@@ -6495,9 +6590,7 @@ void Coordinator::read_relief_tile(ReliefReading& reading,std::uint32_t at) {
         const auto row=static_cast<std::size_t>(top+y)*width+left;
         // A masked cell is passable only as another displaced cell of this plan.
         for (std::uint32_t x=0;x<columns;x+=64U) {
-            const auto word=(row+x)>>6,bit=(row+x)&63U;
-            auto covered=mask_words_[word]>>bit;
-            if (bit!=0 && word+1U<mask_words_.size()) covered|=mask_words_[word+1U]<<(64U-bit);
+            auto covered=covered_bits(row+x);
             if (columns-x<64U) covered&=(std::uint64_t{1}<<(columns-x))-1U;
             for (;covered;covered&=covered-1U) {
                 auto& kind=cells[y][x+static_cast<std::size_t>(std::countr_zero(covered))];
@@ -8671,7 +8764,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         (terrain_claim_heads_.capacity()+terrain_claim_next_.capacity())*sizeof(std::uint16_t)+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
-        entry_material_.capacity()*sizeof(std::uint16_t)+(mask_words_.capacity()+accepted_words_.capacity())*sizeof(std::uint64_t)+room_.capacity()*sizeof(Room)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
+        entry_material_.capacity()*sizeof(std::uint16_t)+(mask_words_.capacity()+accepted_words_.capacity())*sizeof(std::uint64_t)+room_.capacity()*sizeof(Room)+free_.capacity()*sizeof(FreeWord)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
         facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*(4U+2U*sizeof(BodyFacts::Run)))+
         relief_step_.capacity()+relief_root_.capacity()*sizeof(std::uint16_t)+relief_sources_.capacity()*sizeof(ReliefSource)+
         (relief_seen_.capacity()+relief_level_.capacity()+relief_exits_.capacity()+relief_tiles_.capacity())*sizeof(std::uint32_t)+

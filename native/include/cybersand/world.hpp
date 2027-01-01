@@ -1038,9 +1038,9 @@ private:
     [[nodiscard]] bool rest_wave_columns();
     void choose_wave_tiers();
     void list_body_columns();
+    [[nodiscard]] std::uint64_t wave_crumb_limit() const noexcept;
     void drop_wave_crumbs();
     void mark_water_moved(Chunk& chunk, std::int32_t local_x, std::int32_t local_y);
-    void scale_wave_motion(Chunk& chunk, bool wide, bool wide_edge) noexcept;
     void advance_floating_oil();
     void wave_column_task(std::size_t task_index, const WaveStep& step) noexcept;
     template <bool WithEmptyDerived>
@@ -1055,6 +1055,7 @@ private:
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
                                std::int32_t end_x, std::int64_t origin_x, std::int64_t y, std::uint32_t round,
                                std::int64_t* through) noexcept;
+    void wake_wave_cell(Chunk& chunk, std::int32_t local_x, std::int32_t local_y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
@@ -1212,12 +1213,17 @@ private:
     std::array<std::uint8_t, kMaterialCapacity> head_flow_{};
     std::vector<HeadScan> head_scans_;
     std::vector<HeadRun> head_runs_;
-    std::vector<HeadEnd> head_sources_, head_outlets_;
+    std::vector<HeadEnd> head_sources_, head_outlets_, head_sorted_;
+    std::vector<std::size_t> head_counts_;
     std::vector<std::size_t> head_cursor_;
     std::uint64_t head_moves_ = 0, head_scan_tick_ = 0;
     bool head_flow_enabled_ = false;
     void advance_head_flow();
     void scan_head_runs(HeadScan& scan) const;
+    void scan_head_rows(HeadScan& scan) const;
+    void fetch_cell(std::int64_t x, std::int64_t y) const noexcept;
+    void fetch_head_end(const HeadEnd& end) const noexcept;
+    bool head_water_rows_ = false; // this tick Water is the only liquid to level, and has row facts
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
     std::vector<RectI64> wave_interests_;

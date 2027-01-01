@@ -251,12 +251,11 @@ struct WaveFlowConfig {
     std::int32_t rest_ripple = 0;         // 0..1024 mass units per column and round
     std::int32_t rest_ripple_ticks = 120; // 1..3600
     // Distance detail (0: off, every drop under the full law). Water far from every
-    // interest given to World::set_wave_interests is solved by one of two cheaper laws:
+    // interest given to World::set_wave_interests takes fewer rounds of the same law:
     //   near    the full law, every round;
-    //   coarse  one round of twice the length in every two: half the work, the same
-    //           speed of flow, waves a little slower, no thrown spray;
+    //   coarse  every second round, slower flow and no thrown spray;
     //   far     the coarse round only once in `lod_far_period`, with the settling
-    //           damping: slow, and soon asleep.
+    //           damping even when strong flow promotes it to coarse cadence.
     // A stretch of Water is near whatever its distance while something other than Water
     // changes it (an edit, a breach, a reaction; not its own spray) or a body touches its
     // columns, and for `lod_hold` ticks after. Strong flow keeps it at least coarse.
@@ -328,7 +327,7 @@ struct WaveFlowDiagnostics {
     // ever changed law, and what was given up.
     std::array<std::uint32_t, 3> last_tier_chunks{};
     std::uint64_t tier_promotions = 0, tier_demotions = 0;
-    std::uint64_t crumbs = 0, crumb_units = 0;
+    std::uint64_t crumbs = 0, crumb_units = 0, crumb_limit = 0;
 };
 
 }  // namespace cybersand

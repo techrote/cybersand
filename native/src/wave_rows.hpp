@@ -17,6 +17,16 @@
 #define CYBERSAND_WAVE_AVX2_TARGET __attribute__((target("avx2")))
 #endif
 
+// Ask for a cache line that will be read soon. A hint: any address will do.
+#if defined(__GNUC__) || defined(__clang__)
+#define CYBERSAND_PREFETCH(at) __builtin_prefetch(at)
+#elif defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+#include <intrin.h>
+#define CYBERSAND_PREFETCH(at) _mm_prefetch(reinterpret_cast<const char*>(at), _MM_HINT_T0)
+#else
+#define CYBERSAND_PREFETCH(at) static_cast<void>(at)
+#endif
+
 namespace cybersand::detail {
 // One short breath while another worker finishes a neighbouring strip.
 inline void pause_briefly() noexcept {
@@ -89,6 +99,28 @@ inline Masks classify(const void* row, const std::uint8_t* meta, std::int32_t co
         f[k] = (meta[k] & full) != 0U;
     }
     return {pack(w, columns), pack(o, columns), pack(e, columns), pack(x, columns), pack(f, columns)};
+}
+
+struct Contents { std::uint64_t water = 0, empty = 0; };
+
+// Which of 64 cells hold Water and which hold nothing.
+inline Contents contents(const void* row, std::uint32_t water) noexcept {
+    std::uint8_t w[64], e[64];
+    const auto* bytes = static_cast<const unsigned char*>(row);
+    for (std::int32_t k = 0; k < 64; ++k) {
+        std::uint16_t material;
+        std::memcpy(&material, bytes + static_cast<std::size_t>(k) * 8U, sizeof(material));
+        w[k] = material == water;
+        e[k] = material == 0U;
+    }
+    return {pack(w, 64), pack(e, 64)};
+}
+
+// Which of 64 cells a body covers.
+inline std::uint64_t covered(const std::uint16_t* bodies) noexcept {
+    std::uint8_t c[64];
+    for (std::int32_t k = 0; k < 64; ++k) c[k] = bodies[k] != 0U;
+    return pack(c, 64);
 }
 
 struct Extremes { std::uint64_t over = 0, hollow = 0; };
@@ -225,6 +257,30 @@ CYBERSAND_WAVE_AVX2_TARGET inline Masks classify(const void* row, const std::uin
         const auto marks = _mm_loadu_si128(reinterpret_cast<const __m128i*>(meta + k));
         const auto set = _mm_cmpeq_epi8(_mm_and_si128(marks, bit), bit);
         result.full |= static_cast<std::uint64_t>(static_cast<std::uint32_t>(_mm_movemask_epi8(set))) << k;
+    }
+    return result;
+}
+
+CYBERSAND_WAVE_AVX2_TARGET inline portable::Contents contents(const void* row, std::uint32_t water) noexcept {
+    portable::Contents result;
+    const auto* bytes = static_cast<const unsigned char*>(row);
+    const auto materials = _mm256_set1_epi32(65535), is_water = _mm256_set1_epi32(static_cast<int>(water)), zero = _mm256_setzero_si256();
+    for (std::int32_t k = 0; k < 64; k += 8) {
+        const auto material = _mm256_and_si256(low_words(bytes + static_cast<std::size_t>(k) * 8U), materials);
+        result.water |= lanes(_mm256_cmpeq_epi32(material, is_water)) << k;
+        result.empty |= lanes(_mm256_cmpeq_epi32(material, zero)) << k;
+    }
+    return result;
+}
+
+CYBERSAND_WAVE_AVX2_TARGET inline std::uint64_t covered(const std::uint16_t* bodies) noexcept {
+    std::uint64_t result = 0;
+    const auto zero = _mm256_setzero_si256();
+    for (std::int32_t k = 0; k < 64; k += 32) {
+        const auto a = _mm256_cmpeq_epi16(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(bodies + k)), zero);
+        const auto b = _mm256_cmpeq_epi16(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(bodies + k + 16)), zero);
+        const auto free = _mm256_permute4x64_epi64(_mm256_packs_epi16(a, b), 0xD8);
+        result |= static_cast<std::uint64_t>(~static_cast<std::uint32_t>(_mm256_movemask_epi8(free))) << k;
     }
     return result;
 }
@@ -500,6 +556,8 @@ struct Kernels {
     decltype(&portable::zero_faces) zero_faces = portable::zero_faces;
     decltype(&portable::faces) faces = portable::faces;
     decltype(&portable::transfers) transfers = portable::transfers;
+    decltype(&portable::contents) contents = portable::contents;
+    decltype(&portable::covered) covered = portable::covered;
     bool vector = false;
 };
 
@@ -522,7 +580,8 @@ struct Kernels {
 #if defined(CYBERSAND_WAVE_AVX2)
     static const bool available = processor_has_avx2();
     if (allow_vector && available)
-        kernels = {avx2::classify, avx2::tally, avx2::pool_heads, avx2::dry_cells, avx2::masses, avx2::zero_faces, avx2::faces, avx2::transfers, true};
+        kernels = {avx2::classify, avx2::tally, avx2::pool_heads, avx2::dry_cells, avx2::masses, avx2::zero_faces, avx2::faces, avx2::transfers,
+                   avx2::contents, avx2::covered, true};
 #endif
     (void)allow_vector;
     return kernels;

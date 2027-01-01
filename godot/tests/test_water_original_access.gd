@@ -54,7 +54,7 @@ func _run() -> void:
 	for i in range(Gallery.SCENES.size()):
 		if Gallery.SCENES[i].id == Original.ID: index = i
 	require(bench.water_lab.window.visible and picker.is_visible_in_tree(),"ordinary Water Lab exposes scene selector")
-	require(picker.item_count == 17 and index >= 0 and picker.get_item_text(index) == Gallery.description(Original.ID).label,"appended original scene is selectable")
+	require(picker.item_count == 23 and index == 15 and picker.get_item_text(index) == Gallery.description(Original.ID).label,"appended original scene is selectable")
 	picker.select(index)
 	var before := generation()
 	require(controls.stage_water_profile(6),"stage complete Fast Lip profile")

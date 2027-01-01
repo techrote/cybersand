@@ -15,6 +15,7 @@
 //   csv=PATH one row per measured tick      full=1 reference solve
 //   detail=1 job balance and work counts (adds clock reads)
 //   w.FIELD / ws.FIELD override Wave and spill fields
+//   head=16  level Water as Busy Worlds does (counted under "other"); settling=180 likewise
 //   trace=N  print solved chunks, movement and time every N ticks
 //   view=X,Y,W,H the camera for w.lod=1 (distance detail); default: the left end of the scene
 //   hashes=N also print the hash every N ticks (identity comparison of builds)
@@ -208,6 +209,8 @@ void run_once(const Scene& s, const std::string& profile, int workers, long long
         for (int y = r.y; y < r.y + r.h; ++y) for (int x = r.x; x < r.x + r.w; ++x) w.set(x, y, r.m);
     if (num("settling", 0) != 0) w.set_wave_settling(static_cast<std::uint32_t>(num("settling", 0)));
     if (num("full", 0) != 0) w.set_wave_full_solve(true);
+    if (num("head", 0) != 0) w.set_simulation_region(RectI64{0, 0, s.width, s.height}); // head flow works inside one
+    if (num("head", 0) != 0) require(num("head", 0) > 0 && num("head", 0) <= 255 && w.set_head_flow(Material::Water, static_cast<std::uint8_t>(num("head", 0))), "head flow refused");
     const bool detail = num("detail", 0) != 0;
     w.set_wave_task_timings(detail);
     if (!s.hulls.empty()) w.configure_transient_obstacles({0, 0, s.width, s.height});

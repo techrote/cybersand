@@ -15,11 +15,13 @@
 //                  part-full cell into a hole; the default shades them instead
 //   spacetime=PATH  the first surface span over time, one picture row per tick
 //   phys=N     physical_state_hash every N ticks (0 never)      default 25
+//   headflow=N  level connected Water inside the fixture (Busy Worlds uses 16)
 //   settling=N  let undisturbed Water lose its waves after N ticks (0, as shipped)
 //   w.FIELD / ws.FIELD override Wave and spill fields
 //   dump=x,y,w,h dumptick=N   print stored mass around a place
 //
 // Every column of the CSV is explained once, in COLUMNS below.
+#include "cybersand/wave_character.hpp"
 #include "cybersand/world.hpp"
 
 #include <algorithm>
@@ -389,7 +391,8 @@ void gameplay(WaveFlowConfig& wave) {
 #define WAVE_FIELDS(X) X(active_rows) X(gain) X(gain_confined) X(stiffness) X(damp_shift) X(coast) \
     X(level_shift) X(sleep_after) X(wake_peak) X(rest_head) X(stick) X(calm) X(calm_damp_shift) \
     X(maximum_mass) X(empty_pour_shift) X(flow_share_shift) X(adhesion_shift) X(deep_gain) \
-    X(flux_smoothing) X(floor_gain) X(rest_ripple) X(rest_ripple_ticks)
+    X(flux_smoothing) X(floor_gain) X(rest_ripple) X(rest_ripple_ticks) \
+    X(lod) X(lod_near) X(lod_far) X(lod_band) X(lod_hold) X(lod_lively) X(lod_far_period) X(lod_crumb) X(lod_crumb_limit)
 #define SPILL_FIELDS(X) X(fall) X(share_shift) X(draw) X(deep_draw) X(draw_head) X(stream) X(launch_min) \
     X(launch_budget) X(launch_speed) X(stream_share) X(catch_falling) X(stream_draw) X(sheet_rate) \
     X(coyote_ticks) X(full_face)
@@ -425,6 +428,10 @@ WorldConfig make_config(const std::string& profile, int width, int height, int w
     WAVE_FIELDS(SET_WAVE)
     SPILL_FIELDS(SET_SPILL)
     if (g.count("w.substeps")) wave.substeps = static_cast<std::uint8_t>(num("w.substeps", 1));
+    // c.life, c.flow, c.spray, c.glug, c.rest: the understandable directions, -100 to 100.
+    wave = shape_wave(wave, {static_cast<std::int32_t>(num("c.life", 0)), static_cast<std::int32_t>(num("c.flow", 0)),
+                             static_cast<std::int32_t>(num("c.spray", 0)), static_cast<std::int32_t>(num("c.glug", 0)),
+                             static_cast<std::int32_t>(num("c.rest", 0))});
     return cfg;
 }
 
@@ -585,7 +592,17 @@ int main(int argc, char** argv) {
                 put(s.source.x + s.source.w * at / 1000, s.source.y + s.source.h / 2, Material::Empty);
             }
         }
+        if (const auto head = num("headflow", 0); head != 0) {
+            w.set_simulation_region(RectI64{0, 0, s.width + start.ox, s.height + start.oy});
+            require(head > 0 && head <= 255 && w.set_head_flow(Wt, static_cast<std::uint8_t>(head)), "headflow refused");
+        }
         if (num("settling", 0) != 0) (void)w.set_wave_settling(static_cast<std::uint32_t>(num("settling", 0)));
+        if (g.count("view")) { // distance detail (w.lod=1): what someone looks at
+            long long x = 0, y = 0, width = 1, height = 1;
+            require(std::sscanf(str("view", "").c_str(), "%lld,%lld,%lld,%lld", &x, &y, &width, &height) == 4, "view=x,y,w,h");
+            const RectI64 view{x, y, width, height};
+            require(w.set_wave_interests(std::span<const RectI64>(&view, 1)), "view refused");
+        }
         if (!s.hulls.empty()) w.configure_transient_obstacles({0, 0, s.width + start.ox, s.height + start.oy});
 
         std::FILE* csv = g.count("csv") ? std::fopen(str("csv", "").c_str(), "w") : nullptr;

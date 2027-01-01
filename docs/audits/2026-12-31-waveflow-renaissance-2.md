@@ -205,3 +205,35 @@ neighbours, with a limit. Solved chunks every 2,000 ticks to 20,000:
 
 The waves left at 4,000 ticks are one to three cells high, so they ought to
 continue: quiet rest saves minutes-old pools, not fresh ones.
+
+## Entry 6 · spikes, and what was thrown away, 1 January 2027
+
+Pictures of `vast-007` showed disturbed pools standing up as tall columns with
+gaps down to the floor. The owner asked which law made them before any more work
+on columns.
+
+| Panels | Solver and settings | Shipped? |
+|---|---|---|
+| `vast-007`, distant half torn | Gameplay with `lod` 1: a doubled round with gain 96 instead of 32 | no, this branch only |
+| `water-silly`, torn columns | Gameplay with a prototype slope push below 32 rows | no, never committed |
+| `vast-007`, detail off | Gameplay as shipped | yes, and calm |
+
+Both tears were made by experiments. The witness finds no jets or stalks under
+shipped Gameplay, so there is no stock spike defect to repair, and neither the
+[anti-spike trial](../operations/wave-hybrid-anti-spike-trial.md) (#1066, which
+acts only inside Hybrid) nor PressureFlow's B2 discharge (`7c961abb5f`) was needed
+or copied. The record already said that a raised gain is unstable; this was that
+failure again.
+
+Discarded:
+
+- **The doubled-round law for distant Water.** All tiers now use the one Gameplay
+  law, and distant Water takes fewer rounds of it. It moves more slowly there.
+- **Smoothing bulk flow** (`bulk_smoothing`): fewer teeth, but 13 to 21% fewer dense
+  packets at a narrow neck and a funnel. It costs glugging.
+- **Rejoining buried parcels** (`parcel_rejoin`): no visible gain.
+- **Filling holes inside pools** (`firm_pools`): a faint seam went, and ripples
+  appeared behind a moving hull.
+
+Kept from that work: joined vessels do level under shipped Gameplay, by about tick
+1,800. The witness stopped at 1,500, so its "never level" was wrong.

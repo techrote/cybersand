@@ -166,7 +166,7 @@ The pulse and packet measures are there to catch that.
 | Submerged dark cuts | **Barely** | 2 to 6 nearly empty cells beside a narrow drain, runs up to 22 rows; none on ledges |
 | Thin seam inside the Water | **Yes, everywhere Water slopes** | a one-cell line exactly 32 rows under the surface holding 191 of 255 units; `water-silly` holds about 340 part-full cells under its surface. Faint: the engine's own copy shows it as a sparse row of holes |
 | Shallow sheet into a deep pool | **No fault found** | the surface steps by about one cell at the join, no teeth, no jet |
-| Joined vessels that never level | **Yes** | started 160 cells apart, still 32 to 62 apart after 1,500 ticks |
+| Joined vessels that level slowly | **Yes** | started 160 cells apart, 32 to 62 apart after 1,500 ticks; a longer run crossed level near tick 1,800 and then stayed mostly within 3 cells (corrected 1 January 2027) |
 | Outlet that fails to restart | **No** | the neck passes nothing while covered and its full 30 cells on the first tick after |
 | Overflow or lost Water | **No** | total exact in every run, no refused chunk |
 

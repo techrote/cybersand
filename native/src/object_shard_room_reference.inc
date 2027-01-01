@@ -227,3 +227,23 @@ Outcome Coordinator::relieve_displacement_plainly(std::uint32_t& probes,std::uin
     }
     return Outcome::Accepted;
 }
+
+bool Coordinator::room_in_plain_sight(std::int64_t left,std::int64_t top) const {
+    const auto wb=config_.world_bounds;
+    for (auto cy=top;cy<std::min<std::int64_t>(top+16,wb.height);++cy) for (auto cx=left;cx<std::min<std::int64_t>(left+16,wb.width);++cx) {
+        const auto at=static_cast<std::size_t>(cy)*wb.width+static_cast<std::size_t>(cx);
+        if (!proposed_mask_[at] && !reserved_destinations_[at] && !ingress_exclusion_[at] &&
+            world_->stored_material(wb.x+cx,wb.y+cy)==Material::Empty && !immutable_occupied(wb.x+cx,wb.y+cy)) return true;
+    }
+    return false;
+}
+
+bool Coordinator::clear_in_plain_sight(const Shard& shard,double from_x,double from_y,double to_x,double to_y) {
+    const auto steps=std::max(1,static_cast<int>(std::ceil(std::max(std::abs(to_x-from_x),std::abs(to_y-from_y))*2.)));
+    for (int i=1;i<=steps;++i) {
+        const auto px=std::floor(from_x+(to_x-from_x)*i/steps),py=std::floor(from_y+(to_y-from_y)*i/steps);
+        if (px>=0 && py>=0 && px<shard.bounds().width && py<shard.bounds().height &&
+            shard.occupied(static_cast<std::size_t>(py)*shard.bounds().width+static_cast<std::size_t>(px))) return false;
+    }
+    return true;
+}

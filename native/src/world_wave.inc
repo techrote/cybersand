@@ -95,13 +95,13 @@ struct World::WaveChunk {
     // while that option is on. `hushed` is this tick's verdict over the neighbourhood.
     std::uint64_t lively = 0;
     bool hushed = false;
-    // Distance detail; hashed and saved only while it is on. `tier` is the law of the
-    // stretch this chunk belongs to. A coarse round is two near ones long, so the flux
-    // it retains counts double: `wide` for the faces inside, `wide_edge` for the last
-    // column, whose law is the coarser of its two sides. `reason`: something other than
-    // Water wrote here since the last tick. `held`: near until this tick.
+    bool beyond_far = false; // derived each tick before strong flow promotes the cadence
+    // Distance detail; hashed and saved only while it is on. `tier` says which
+    // rounds the stretch this chunk belongs to takes. The law is the same in all of them.
+    // `reason`: something other than Water wrote here since the last tick. `held`: near
+    // until this tick.
     std::uint8_t tier = 0;
-    bool wide = false, wide_edge = false, reason = false;
+    bool reason = false;
     std::uint64_t held = 0;
     std::int64_t flow = 0; // of the last tick solved, in units of a near round
     static constexpr std::int32_t kFeels = 2;
@@ -236,6 +236,10 @@ struct World::WaveChunk {
     // Larger chunks and every unknown owner/mask/region wake keep that path.
     std::array<std::uint64_t, 2> dry_pending_columns{
         std::numeric_limits<std::uint64_t>::max(), std::numeric_limits<std::uint64_t>::max()};
+    // No wake since the half was last passed over, so what it says of this row holds.
+    [[nodiscard]] bool row_rests(std::size_t half, std::int32_t row) const noexcept {
+        return has(rest_rows, half, row) && !dry_reset[half];
+    }
     std::array<WaveHalf, 2> half{};
 
     // Consecutive complete column passes only. Each member of the vertical
@@ -298,6 +302,23 @@ struct World::WaveChunk {
         clean = {};
         empty_derived = {};
         dry_reset = {true, true};
+    }
+
+    // The same for writes inside one box of cells. Until the next pass the other rows are
+    // still known to be pool, which spares the levelling scan their cells. The pass itself
+    // starts afresh: keeping more than that across a wake differed from the original on
+    // stress-canvas at tick 9. `columns` narrows dry_pending_columns as well.
+    void wake_cells(std::int32_t x0, std::int32_t y0, std::int32_t x1, std::int32_t y1, bool columns) noexcept {
+        const auto calm = calm_rows;
+        if (columns) wake(x0, x1); else wake();
+        const auto side = static_cast<std::int32_t>(dry.size());
+        if (side > 128 || x0 < 0 || y0 < 0 || x1 >= side || y1 >= side) return;
+        calm_rows = calm;
+        for (std::size_t half = 0; half < 2U; ++half) {
+            const auto first = half == 0U ? 0 : side / 2;
+            if (x0 >= first + side / 2 || x1 < first) continue;
+            for (auto y = y0; y <= y1; ++y) put(calm_rows, half, y, false);
+        }
     }
 };
 
@@ -395,7 +416,6 @@ struct World::WaveState {
     std::vector<Scratch> scratch;
     std::vector<std::int64_t> body_columns; // chunk columns holding occupied body cells
     std::array<std::uint64_t, 3> column_pass{}; // by tier
-    std::array<WaveFlowConfig, 2> laws{};       // the near law, and the same over a double round
     std::uint64_t crumb_units = 0;              // given up so far; hashed and saved with distance detail
     detail::wave_rows::Kernels kernels = detail::wave_rows::select(true);
     bool time_tasks = false;
@@ -453,33 +473,6 @@ constexpr std::array kWaveOptions{
     for (const auto& option : kWaveOptions)
         if (config.*option.field != option.standard) used.emplace_back(option.tag, config.*option.field);
     return used;
-}
-
-// The same law over a round twice as long. Flux counts units per round, so it doubles,
-// and a head accelerates it four times as much; three keeps the fastest wave under one
-// cell a round, where the scheme stays stable, and makes it an eighth slower.
-[[nodiscard]] WaveFlowConfig wave_double_round(const WaveFlowConfig& near) {
-    using P = WaveFlowParameters;
-    auto wide = near;
-    const auto times = [](std::int32_t value, std::int32_t factor, std::int32_t most) { return std::min(value * factor, std::max(most, value)); };
-    const auto lower = [](std::int32_t shift, std::int32_t least) { return std::max(shift - 1, std::min(shift, least)); };
-    wide.gain = times(near.gain, 3, 128);
-    wide.deep_gain = times(near.deep_gain, 3, 128);
-    wide.gain_confined = times(near.gain_confined, 3, 128);
-    wide.floor_gain = times(near.floor_gain, 3, P::kMaximumFloorGain);
-    wide.damp_shift = lower(near.damp_shift, 1);
-    wide.calm_damp_shift = lower(near.calm_damp_shift, 1);
-    wide.calm = times(near.calm, 2, P::kMaximumCalm);
-    wide.stick = times(near.stick, 2, P::kMaximumStick);
-    wide.coast = times(near.coast, 2, P::kMaximumCoast);
-    wide.level_shift = lower(near.level_shift, 1);
-    wide.empty_pour_shift = lower(near.empty_pour_shift, 1);
-    wide.flux_smoothing = times(near.flux_smoothing, 2, 64);
-    wide.spill.fall = times(near.spill.fall, 2, WaveSpillConfig::kMaximumFall);
-    wide.spill.draw = times(near.spill.draw, 2, WaveSpillConfig::kMaximumDraw);
-    wide.spill.deep_draw = times(near.spill.deep_draw, 2, WaveSpillConfig::kMaximumDraw);
-    wide.spill.sheet_rate = times(near.spill.sheet_rate, 2, 127);
-    return wide;
 }
 
 [[nodiscard]] bool wave_chunk_coordinate_fits(ChunkCoord coord, std::int32_t size) noexcept {
@@ -737,6 +730,8 @@ WaveFlowImpulseResult World::impart_wave_flow(RectI64 faces, std::int32_t delta_
 WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
     if (wave_ == nullptr) return {};
     auto result = wave_->diagnostics;
+    result.crumb_units = wave_->crumb_units;
+    result.crumb_limit = wave_crumb_limit();
     for (const auto& [coord, chunk] : chunks_) {
         (void)coord;
         if (chunk->wave == nullptr) continue;
@@ -873,6 +868,10 @@ void World::hash_wave_state(std::uint64_t& hash) const {
 template <class Sink>
 void World::hash_wave_options(Sink& hash) const {
     const auto options = wave_options_in_use(config_.wave_flow);
+    if (config_.wave_flow.lod == 0 && wave_->crumb_units != 0U) {
+        for (const char c : std::string_view{"wave-loss-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
+        hash_integer(hash, wave_->crumb_units);
+    }
     if (options.empty()) return;
     for (const char c : std::string_view{"wave-options-v1"}) hash_byte(hash, static_cast<std::uint8_t>(c));
     for (const auto& [tag, value] : options) { hash_integer(hash, tag); hash_integer(hash, value); }
@@ -892,7 +891,7 @@ void World::hash_wave_options(Sink& hash) const {
         const auto& wave = *find_chunk(coord)->wave;
         if (rests) hash_integer(hash, wave.lively);
         if (!tiers) continue;
-        hash_integer(hash, static_cast<std::uint8_t>(wave.tier | (wave.wide ? 4U : 0U) | (wave.wide_edge ? 8U : 0U) | (wave.reason ? 16U : 0U)));
+        hash_integer(hash, static_cast<std::uint8_t>(wave.tier | (wave.reason ? 4U : 0U)));
         hash_integer(hash, wave.held);
         hash_integer(hash, wave.flow);
     }
@@ -923,9 +922,10 @@ bool World::retune_wave(const WaveFlowConfig& next, std::string* refusal) {
         wave.rim_zero = {};
         wave.still = 0;
         if (previous.rest_ripple == 0) wave.lively = tick_index_;
-        if (next.lod == 0) {
-            scale_wave_motion(*entry.second, false, false);
+        if (previous.lod == 0 || next.lod == 0) {
             wave.tier = 0;
+            wave.held = 0;
+            wave.flow = 0;
         }
         wake_wave_chunk(*entry.second);
     }
@@ -947,14 +947,20 @@ void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
     const auto at = address(x, y);
     if (auto* chunk = find_chunk(at.chunk); chunk != nullptr) {
         chunk->wave->reset(at.index);
-        wake_wave_chunk(*chunk);
+        wake_wave_cell(*chunk, at.local_x, at.local_y);
     }
     if (x == std::numeric_limits<std::int64_t>::min()) return;
     const auto left = address(x - 1, y);
     if (auto* chunk = find_chunk(left.chunk); chunk != nullptr) {
         chunk->wave->flux[left.index] = 0;
-        wake_wave_chunk(*chunk);
+        wake_wave_cell(*chunk, left.local_x, left.local_y);
     }
+}
+
+void World::wake_wave_cell(Chunk& chunk, std::int32_t local_x, std::int32_t local_y) noexcept {
+    chunk.wave->wake_cells(local_x, local_y, local_x, local_y, false);
+    chunk.wave->written(local_x, local_y, local_x, local_y);
+    chunk.wave->border = true;
 }
 
 void World::wake_wave_chunk(Chunk& chunk) noexcept {
@@ -1029,7 +1035,7 @@ void World::wave_column_task_impl(std::size_t task_index, const WaveStep& step) 
     auto& state = *wave_;
     const auto& task = state.tasks[task_index];
     const auto tier = state.sorted[task.first].chunk->wave->tier;
-    const auto& tune = state.laws[tier != 0U ? 1U : 0U];
+    const auto& tune = config_.wave_flow;
     auto& scratch = state.scratch[task_index];
     const auto size = config_.chunk_size;
     const auto rows = static_cast<std::int32_t>(task.count) * size;
@@ -2457,8 +2463,7 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
     const auto& task = state.tasks[task_index];
     const auto tier = state.sorted[task.first].chunk->wave->tier;
     if (!step.runs[tier]) return;
-    const auto& law_of = state.laws;
-    const auto& own = law_of[tier != 0U ? 1U : 0U];
+    const auto& own = config_.wave_flow;
     const auto size = config_.chunk_size;
     const auto stride = static_cast<std::size_t>(size);
     const auto first_x = task.half == 0U ? 0 : size / 2;
@@ -2482,7 +2487,7 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
         const Chunk* const left = wave.left != nullptr && step.runs[wave.left->wave->tier] ? wave.left : nullptr;
         const Chunk* const right = east_waits ? nullptr : wave.right;
         const bool right_paused = wave.right_paused || east_waits;
-        // Two laws meet in the last face: it follows the coarser.
+        // The last face of near Water beside distant Water throws nothing, as on the other side.
         const bool seam = last_x == size && tier == 0U && right != nullptr && right->wave->tier != 0U;
         // Lively Water loses next to nothing and would slosh for ever. Where nothing has
         // moved through it for a while, waves lose a little more, and so end.
@@ -2499,7 +2504,7 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
             return {law, std::min(law.damp_shift, kSettleDampShift), std::min(law.calm_damp_shift, P::kCalmDampShift),
                     std::max(law.calm, P::kCalm), std::max(law.stick, kSettleStick), std::max(law.rest_head, kSettleHead), launch};
         };
-        const auto own_rule = resolve(own, state.launch && tier == 0U), seam_rule = resolve(law_of[1], false);
+        const auto own_rule = resolve(own, state.launch && tier == 0U), seam_rule = resolve(own, false);
         const bool tuning_smooths = own.flux_smoothing != 0;
         // Interior faces of a clean half are Empty|Empty with zero flux.
         const auto start_x = wave.clean[task.half] ? last_x - 1 : first_x;
@@ -3527,7 +3532,10 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
 
 bool World::set_wave_interests(std::span<const RectI64> interests) {
     if (wave_ == nullptr || tick_in_progress_ || interests.size() > kMaximumWaveInterests) return false;
-    for (const auto& r : interests) if (r.width < 0 || r.height < 0) return false;
+    for (const auto& r : interests)
+        if (r.width < 0 || r.height < 0 ||
+            r.x > std::numeric_limits<std::int64_t>::max() - r.width ||
+            r.y > std::numeric_limits<std::int64_t>::max() - r.height) return false;
     wave_interests_.assign(interests.begin(), interests.end());
     return true;
 }
@@ -3537,24 +3545,6 @@ int World::wave_tier(std::int64_t x, std::int64_t y) const noexcept {
     const auto* chunk = find_chunk(address(x, y).chunk);
     if (chunk == nullptr || !chunk->wave->wanted || !chunk->wave->liquid) return -1;
     return chunk->wave->tier;
-}
-
-// Retained flux counts units per round, and a coarse round is two near ones long.
-void World::scale_wave_motion(Chunk& chunk, bool wide, bool wide_edge) noexcept {
-    auto& wave = *chunk.wave;
-    if (wave.wide == wide && wave.wide_edge == wide_edge) return;
-    const auto size = static_cast<std::size_t>(config_.chunk_size);
-    const auto scale = [](std::int32_t flux, bool doubled) { return doubled ? flux * 2 : flux / 2; };
-    for (std::size_t row = 0; row < size; ++row) {
-        auto* const flux = wave.flux.data() + row * size;
-        if (wave.wide != wide) for (std::size_t x = 0; x + 1U < size; ++x) flux[x] = scale(flux[x], wide);
-        if (wave.wide_edge != wide_edge) flux[size - 1U] = scale(flux[size - 1U], wide_edge);
-    }
-    wave.wide = wide;
-    wave.wide_edge = wide_edge;
-    wave.rim_zero = {};
-    wave.settled = {};
-    wave.still = 0;
 }
 
 // The chunk columns that hold a body cell, in order.
@@ -3611,7 +3601,13 @@ void World::choose_wave_tiers() {
         if (reason) held = tick_index_ + static_cast<std::uint64_t>(tune.lod_hold);
         auto gap = wave_interests_.empty() ? std::int64_t{0} : std::numeric_limits<std::int64_t>::max();
         for (const auto& r : wave_interests_) {
-            const auto apart = [](std::int64_t a0, std::int64_t a1, std::int64_t b0, std::int64_t b1) { return std::max<std::int64_t>({0, b0 - a1, a0 - b1}); };
+            const auto apart = [](std::int64_t a0, std::int64_t a1, std::int64_t b0, std::int64_t b1) -> std::int64_t {
+                // A distant camera may be across the entire signed coordinate range.
+                const auto start = std::max(a0, b0), end = std::min(a1, b1);
+                if (start <= end) return 0;
+                const auto distance = static_cast<std::uint64_t>(start) - static_cast<std::uint64_t>(end);
+                return static_cast<std::int64_t>(std::min<std::uint64_t>(distance, 65536U + 8192U + 1U));
+            };
             gap = std::min(gap, std::max(apart(x0, x1, r.x, r.x + r.width), apart(y0, y1, r.y, r.y + r.height)));
         }
         const auto near = static_cast<std::int64_t>(tune.lod_near) + (before == 0U ? tune.lod_band : 0);
@@ -3621,6 +3617,9 @@ void World::choose_wave_tiers() {
         if (reason || held > tick_index_) tier = 0;
         for (auto at = first; at < last; ++at) {
             auto& wave = *live[at].chunk->wave;
+            // A strong distant wave still takes the coarse cadence. Keep far
+            // damping so its own motion cannot prevent settling indefinitely.
+            wave.beyond_far = gap > far;
             wave.held = held;
             wave.reason = false;
         }
@@ -3651,11 +3650,6 @@ void World::choose_wave_tiers() {
             if (wave.tier != stretch.tier) { wave.settled = {}; wave.still = 0; }
             wave.tier = stretch.tier;
         }
-    }
-    for (const auto& entry : live) {
-        const auto* right = find_chunk({entry.coord.x + 1, entry.coord.y});
-        const bool wide = entry.chunk->wave->tier != 0U;
-        scale_wave_motion(*entry.chunk, wide, wide || (right != nullptr && right->wave->wanted && right->wave->tier != 0U));
     }
 }
 
@@ -3869,8 +3863,6 @@ void World::advance_wave_flow(TickStats& stats) {
         wave.solve = wave.wanted = solve;
         if (!solve) wave.still = 0;
     }
-    state.laws[0] = config_.wave_flow;
-    state.laws[1] = config_.wave_flow.lod != 0 ? wave_double_round(config_.wave_flow) : config_.wave_flow;
     if (config_.wave_flow.lod != 0) choose_wave_tiers();
     // Coarse Water takes every second round of the World's count, far Water fewer still.
     const auto takes = [&](std::uint32_t tier, std::uint32_t round) {
@@ -3979,7 +3971,7 @@ void World::advance_wave_flow(TickStats& stats) {
                         latest = std::max(latest, other->wave->lively);
             wave.hushed = tick_index_ > latest + static_cast<std::uint64_t>(config_.wave_flow.rest_ripple_ticks);
         }
-        wave.hushed = wave.hushed || wave.tier == 2U;
+        wave.hushed = wave.hushed || (wave.tier != 0U && wave.beyond_far);
         hushed += wave.hushed ? 1U : 0U;
     }
     diagnostics.last_hushed_chunks = hushed;
@@ -4248,7 +4240,7 @@ void World::advance_wave_flow(TickStats& stats) {
         bool pending_flux = false, still = true;
         WaveHalf bounds;
         for (const auto& half : wave.half) {
-            flow = std::max(flow, wave.tier != 0U ? half.flow / 2 : half.flow);
+            flow = std::max(flow, half.flow);
             peak = std::max(peak, half.peak);
             delta += half.non_empty_delta;
             diagnostics.moved_units += half.moved;
@@ -4416,12 +4408,18 @@ void World::advance_wave_flow(TickStats& stats) {
 
 // The one place where Wave loses Water, and only because the author allowed it: far
 // stretches give up loose drops and films, each booked as consumed, until the limit.
+std::uint64_t World::wave_crumb_limit() const noexcept {
+    const auto& state = *wave_;
+    const auto& tune = config_.wave_flow;
+    const auto held = quantity_.water_visible + quantity_.water_overfill + quantity_.water_ballistic + state.crumb_units;
+    return held / 1'000'000U * static_cast<std::uint64_t>(tune.lod_crumb_limit) +
+                       held % 1'000'000U * static_cast<std::uint64_t>(tune.lod_crumb_limit) / 1'000'000U;
+}
+
 void World::drop_wave_crumbs() {
     auto& state = *wave_;
     const auto& tune = config_.wave_flow;
-    const auto held = quantity_.water_visible + quantity_.water_overfill + quantity_.water_ballistic + state.crumb_units;
-    const auto limit = held / 1'000'000U * static_cast<std::uint64_t>(tune.lod_crumb_limit) +
-                       held % 1'000'000U * static_cast<std::uint64_t>(tune.lod_crumb_limit) / 1'000'000U;
+    const auto limit = wave_crumb_limit();
     for (std::size_t index = 0; index < state.tasks.size(); ++index)
         for (const auto& [x, y] : state.scratch[index].crumbs) {
             const auto at = address(x, y);
@@ -4438,7 +4436,6 @@ void World::drop_wave_crumbs() {
             --chunk->non_empty_cell_count;
             state.crumb_units += units;
             ++state.diagnostics.crumbs;
-            state.diagnostics.crumb_units += units;
             // This is no reason to bring the stretch near.
             auto* const west = find_chunk(address(x - 1, y).chunk);
             const bool reason = chunk->wave->reason, west_reason = west != nullptr && west->wave->reason;

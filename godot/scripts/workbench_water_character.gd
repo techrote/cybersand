@@ -372,8 +372,8 @@ func _describe() -> void:
 	if int(law.get("workbench_wave_rest_ripple",0)) > 0: state_line.text += " · %d chunks hushed" % int(wave.get("hushed_chunks",0))
 	var tiers: Dictionary = wave.get("detail",{})
 	detail_line.visible = bool(tiers.get("enabled",false))
-	if detail_line.visible: detail_line.text = "Distant Water runs slower: %d chunks near, %d coarse, %d far · Water lost %s of at most %s units (255 = one cell)" % [
-		int(tiers.near),int(tiers.coarse),int(tiers.far),_grouped(int(tiers.lost_units)),_grouped(_allowance(wave))]
+	if detail_line.visible: detail_line.text = "Distant Water runs slower: %d chunks near, %d coarse, %d far · Lost %s units · %s (255 = one cell)" % [
+		int(tiers.near),int(tiers.coarse),int(tiers.far),_grouped(int(tiers.lost_units)),("limit "+_grouped(int(tiers.limit_units))) if int(wave.parameters.get("lod_crumb",0)) != 0 else "loss off"]
 	var ramp_refusal := str(wave.get("ramp",{}).get("refusal",""))
 	notice.text = ("Refused: "+_refusal) if not _refusal.is_empty() else ("The change stopped: "+ramp_refusal if not ramp_refusal.is_empty() else "")
 	notice.visible = not notice.text.is_empty()
@@ -382,11 +382,6 @@ func _describe() -> void:
 func _value(law: Dictionary, key: String) -> String:
 	var value: Variant = law.get(key,Laws.UNSAID.get(key))
 	return "–" if value == null else ("on" if value else "off") if value is bool else str(value)
-
-# What the limit comes to in units, out of all the Water this World has.
-func _allowance(wave: Dictionary) -> int:
-	if int(wave.get("parameters",{}).get("lod_crumb",0)) == 0: return 0
-	return int(float(str(wave.get("water_quantity","0")))*int(wave.parameters.lod_crumb_limit)/1000000.0)
 
 func _grouped(value: int) -> String:
 	var text := str(value)

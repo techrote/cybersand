@@ -2660,16 +2660,19 @@ void write_wave_configuration(StateWriter& out, const WaveFlowConfig& config) {
     for (const auto member : kWaveSpillCheckpointFields) out.put(config.spill.*member);
 }
 // Behind extension bit 128, absent while every option holds its default.
-void write_wave_options(StateWriter& out, const WaveFlowConfig& config) {
+void write_wave_options(StateWriter& out, const WaveFlowConfig& config, std::uint64_t loss) {
     const auto used = wave_options_in_use(config);
-    if (used.empty()) return;
+    if (used.empty() && loss == 0U) return;
+    // Loss is a lifetime budget, even when live retuning turns detail off.
+    out.put(loss);
     out.put(static_cast<std::uint16_t>(used.size()));
     for (const auto& [tag, value] : used) { out.put(tag); out.put(value); }
 }
-void read_wave_options(StateReader& in, WaveFlowConfig& config) {
+std::uint64_t read_wave_options(StateReader& in, WaveFlowConfig& config) {
+    const auto loss = in.get<std::uint64_t>();
     const auto count = in.get<std::uint16_t>();
     std::uint16_t last = 0;
-    if (count == 0U || count > kWaveOptions.size()) throw std::invalid_argument("Invalid count of Wave options");
+    if ((count == 0U && loss == 0U) || count > kWaveOptions.size()) throw std::invalid_argument("Invalid count of Wave options");
     for (std::uint16_t n = 0; n < count; ++n) {
         const auto tag = in.get<std::uint16_t>();
         const auto value = in.get<std::int32_t>();
@@ -2679,6 +2682,7 @@ void read_wave_options(StateReader& in, WaveFlowConfig& config) {
         config.*option->field = value;
         last = tag;
     }
+    return loss;
 }
 WaveFlowConfig read_wave_configuration(StateReader& in) {
     if (in.get<std::uint16_t>() != kWaveCheckpointVersion ||
@@ -2753,14 +2757,14 @@ std::vector<std::uint8_t> World::save_physical_state() const {
                                           (wave_ != nullptr ? 16U : 0U) |
                                           (wave_ != nullptr && granular_arrival_enabled_ ? 32U : 0U) |
                                           (wave_ != nullptr && transient_obstacles_->granular_wrenches ? 64U : 0U) |
-                                          (wave_ != nullptr && !wave_options_in_use(config_.wave_flow).empty() ? 128U : 0U)));
+                                          (wave_ != nullptr && (wave_->crumb_units != 0U || !wave_options_in_use(config_.wave_flow).empty()) ? 128U : 0U)));
         if (physical_state_format_version() == 5U) {
             out.put(PressureFlowParameters::kCapacityContractVersion);
             out.put(config_.pressure_gas_compartment_capacity);
         }
     }
     if (wave_ != nullptr) write_wave_configuration(out, config_.wave_flow);
-    if (wave_ != nullptr) write_wave_options(out, config_.wave_flow);
+    if (wave_ != nullptr) write_wave_options(out, config_.wave_flow, wave_->crumb_units);
     if (config_.ballistic_water.enabled) {
         const auto& c = config_.ballistic_water;
         out.put(BallisticWaterConfig::kVersion);
@@ -2875,7 +2879,7 @@ std::vector<std::uint8_t> World::save_physical_state() const {
             for (const auto v : wave.meta) out.put(v);
             if (config_.wave_flow.rest_ripple != 0) out.put(wave.lively);
             if (config_.wave_flow.lod != 0) {
-                out.put(static_cast<std::uint8_t>(wave.tier | (wave.wide ? 4U : 0U) | (wave.wide_edge ? 8U : 0U) | (wave.reason ? 16U : 0U)));
+                out.put(static_cast<std::uint8_t>(wave.tier | (wave.reason ? 4U : 0U)));
                 out.put(wave.held); out.put(wave.flow);
             }
         }
@@ -2964,7 +2968,6 @@ std::vector<std::uint8_t> World::save_physical_state() const {
     if (wave_ != nullptr) {
         out.put(wave_->round); out.put(static_cast<std::uint8_t>(wave_->launch_backoff));
         if (config_.wave_flow.lod != 0) {
-            out.put(wave_->crumb_units);
             out.put(static_cast<std::uint32_t>(wave_interests_.size()));
             for (const auto& r : wave_interests_) { out.put(r.x); out.put(r.y); out.put(r.width); out.put(r.height); }
         }
@@ -3063,7 +3066,8 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     }
     if (has_inertial != ((extensions & 1U) != 0U)) refuse_state("IN requires its explicit CYPS3/CYPS4 format");
     config.wave_flow = (extensions & 16U) != 0U ? read_wave_configuration(in) : WaveFlowConfig{};
-    if ((extensions & 128U) != 0U) read_wave_options(in, config.wave_flow);
+    if ((extensions & 128U) != 0U && !config.wave_flow.enabled) refuse_state("Wave options without Wave");
+    const auto loss = (extensions & 128U) != 0U ? read_wave_options(in, config.wave_flow) : 0U;
     config.ballistic_water = {};
     config.inertial_signed_vertical = (extensions & 4U) != 0U;
     if ((extensions & 2U) != 0U) {
@@ -3311,9 +3315,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             }
             if (config.wave_flow.lod != 0) {
                 const auto packed=in.get<std::uint8_t>();
-                if ((packed & 3U)==3U || (packed & ~31U)!=0U) refuse_state("invalid Wave detail tier");
+                if ((packed & 3U)==3U || (packed & ~7U)!=0U) refuse_state("invalid Wave detail tier");
                 wave.tier=static_cast<std::uint8_t>(packed & 3U);
-                wave.wide=(packed & 4U)!=0U; wave.wide_edge=(packed & 8U)!=0U; wave.reason=(packed & 16U)!=0U;
+                wave.reason=(packed & 4U)!=0U;
                 wave.held=in.get<std::uint64_t>(); wave.flow=in.get<std::int64_t>();
                 if (wave.flow<0) refuse_state("negative Wave flow");
             }
@@ -3490,14 +3494,16 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         const auto backoff=in.get<std::uint8_t>();
         if (backoff>1U) refuse_state("invalid Wave launch backoff");
         w.wave_->launch_backoff=backoff!=0U;
+        w.wave_->crumb_units = loss;
         if (config.wave_flow.lod != 0) {
-            w.wave_->crumb_units=in.get<std::uint64_t>();
             const auto count=in.get<std::uint32_t>();
             if (count>kMaximumWaveInterests) refuse_state("too many Wave interests");
             for (std::uint32_t n=0; n<count; ++n) {
                 RectI64 r{};
                 r.x=in.get<std::int64_t>(); r.y=in.get<std::int64_t>(); r.width=in.get<std::int64_t>(); r.height=in.get<std::int64_t>();
-                if (r.width<0 || r.height<0) refuse_state("invalid Wave interest");
+                if (r.width < 0 || r.height < 0 ||
+                    r.x > std::numeric_limits<std::int64_t>::max() - r.width ||
+                    r.y > std::numeric_limits<std::int64_t>::max() - r.height) refuse_state("invalid Wave interest");
                 w.wave_interests_.push_back(r);
             }
         }

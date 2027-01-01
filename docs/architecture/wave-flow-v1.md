@@ -951,26 +951,29 @@ passes about 127 units. Off by default.
 
 ## Distance detail (optional)
 
-With `lod` at 1, Water is solved under one of three laws, by distance from the
-rectangles given to `World::set_wave_interests`. Without any, all Water is near.
+With `lod` at 1, distant Water takes fewer rounds of the **same** law, so it moves
+more slowly. Distance is measured from the rectangles given to
+`World::set_wave_interests`. Without any, all Water is near.
 
-| Law | Rounds | What differs |
+| Tier | Rounds | What differs |
 |---|---|---|
 | Near | every round | nothing: the exact law |
-| Coarse | every second round of the World's count | a round counts double: flux doubles, heads accelerate it three times as much, falls drop twice as far, caps double. Waves run about an eighth slower. Nothing is thrown |
+| Coarse | every second round of the World's count | half speed; nothing is thrown |
 | Far | one coarse round in `lod_far_period` | slower still, with the settling damping, so it falls asleep |
 
-- **Stretches.** An unbroken vertical run of live chunks has one law, so falling
+A doubled round with a raised gain, meant to keep distant Water at full speed, tore
+disturbed pools into tall columns and was removed (1 January 2027).
+
+- **Stretches.** An unbroken vertical run of live chunks has one tier, so falling
   Water never meets a seam. Near and far stretches never touch.
 - **What keeps Water near:** distance; anything but Water changing one of its
   cells (an edit, a breach, a reaction, not its own spray); a body in its columns;
   and `lod_hold` ticks after the last of these. Flow above `lod_lively` forbids
-  the far law. A stretch gives up detail only `lod_band` cells further out.
+  the far cadence. Beyond the far boundary the settling damping still applies
+  when flow promotes a stretch to coarse cadence. A stretch gives up detail only `lod_band` cells further out.
 - **Seams.** In a round that one side does not take, the face between two
-  stretches keeps its motion and carries nothing, as at the edge of a pause. In a
-  shared round it follows the coarser law. Retained flux is doubled or halved when
-  a stretch changes between near and the others.
-- **Quantity is exact** in every law and every change, unless `lod_crumb` is set.
+  stretches keeps its motion and carries nothing, as at the edge of a pause.
+- **Quantity is exact** in every tier and every change, unless `lod_crumb` is set.
   Then far stretches may give up falling drops and last films of at most that many
   units, each booked as consumed, up to `lod_crumb_limit` millionths of the World's
   Water over its lifetime. `crumb_units` reports the loss.

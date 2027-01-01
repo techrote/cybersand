@@ -161,6 +161,7 @@ void CyberNativeCellWorld::wave_law_status(Dictionary& out) const {
     detail["promotions"] = static_cast<std::int64_t>(wave.tier_promotions);
     detail["demotions"] = static_cast<std::int64_t>(wave.tier_demotions);
     detail["lost_cells"] = static_cast<std::int64_t>(wave.crumbs);
+    detail["limit_units"] = static_cast<std::int64_t>(wave.crumb_limit);
     detail["lost_units"] = static_cast<std::int64_t>(wave.crumb_units);
     detail["chunk_size"] = static_cast<std::int64_t>(world_->config().chunk_size);
     out["detail"] = detail;

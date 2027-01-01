@@ -73,6 +73,12 @@ void kernels_agree() {
         require(fast.transfers(flux.data(), key.data(), phase, 12, incoming, out1.data(), d1.data(), columns) ==
                     plain.transfers(flux.data(), key.data(), phase, 12, incoming, out2.data(), d2.data(), columns) && out1 == out2 && d1 == d2,
                 "transfers disagrees");
+
+        const auto held = fast.contents(cells.data(), 3), same = plain.contents(cells.data(), 3);
+        require(held.water == same.water && held.empty == same.empty, "contents disagrees");
+        std::array<std::uint16_t, 64> bodies{};
+        for (auto& body : bodies) body = pick(rng, 0, 1) != 0 ? 0U : static_cast<std::uint16_t>(rng());
+        require(fast.covered(bodies.data()) == plain.covered(bodies.data()), "covered disagrees");
     }
     std::printf("kernels: 40000 random rows agree\n");
 }
@@ -171,6 +177,18 @@ void run_seed(std::uint64_t seed, int ticks) {
         if (c.bodies != 0) w.configure_transient_obstacles({0, 0, c.width, c.height});
         (void)w.set_wave_settling(settling);
     });
+    Rng own(seed ^ 0x5bd1e9955bd1e995ULL); // drawn apart, so that older seeds keep their Worlds
+    const bool levels = pick(own, 0, 2) == 0;
+    if (levels) { // Busy Worlds level Water, and other liquids beside it, inside a chosen region
+        const auto readiness = static_cast<std::uint8_t>(pick(own, 1, 32));
+        const bool oil = pick(own, 0, 3) == 0, acid = pick(own, 0, 3) == 0;
+        both([&](World& w) {
+            w.set_simulation_region(RectI64{0, 0, c.width, c.height});
+            require(w.set_head_flow(Material::Water, readiness), "head flow refused");
+            if (oil) require(w.set_head_flow(Material::Oil, readiness), "head flow refused");
+            if (acid) require(w.set_head_flow(Material::Acid, readiness), "head flow refused");
+        });
+    }
     std::vector<std::array<int, 6>> bodies;
     for (int n = 0; n < c.bodies; ++n)
         bodies.push_back({pick(rng, 4, c.width - 40), pick(rng, 2, c.height - 30), pick(rng, 2, 60), pick(rng, 1, 40), pick(rng, -2, 2), pick(rng, -2, 2)});
@@ -223,7 +241,7 @@ void run_seed(std::uint64_t seed, int ticks) {
             pushes = pushes && quick.transient_contact_impulse_x(id) == full.transient_contact_impulse_x(id) &&
                      quick.transient_contact_impulse_y(id) == full.transient_contact_impulse_y(id);
         const auto x1 = quick.wave_flow_diagnostics(), x2 = full.wave_flow_diagnostics();
-        const bool counted = x1.moved_units == x2.moved_units && x1.spill_units == x2.spill_units && x1.relief_units == x2.relief_units &&
+        const bool counted = quick.head_flow_moves() == full.head_flow_moves() && x1.moved_units == x2.moved_units && x1.spill_units == x2.spill_units && x1.relief_units == x2.relief_units &&
             x1.spill_faces == x2.spill_faces && x1.last_falling_units == x2.last_falling_units && x1.last_falling_cells == x2.last_falling_cells &&
             x1.launched_units == x2.launched_units && x1.launch_deferrals == x2.launch_deferrals;
         if (quick.physical_state_hash() == full.physical_state_hash() && pushes && counted) continue;

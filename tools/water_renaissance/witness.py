@@ -606,7 +606,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("run"); c.add_argument("dir"); c.add_argument("--bin", default="build/wave_witness"); c.add_argument("--starts", default="0-4")
     c.add_argument("--scenes", default=""); c.add_argument("--law", default=""); c.add_argument("--jobs", type=int, default=3)
-    c.add_argument("--frames", type=int, default=0); c.add_argument("--share", default="~/wf2/share", help="wrapper that yields the machine to timing runs, used when it exists"); c.set_defaults(f=cmd_run)
+    c.add_argument("--frames", type=int, default=0); c.add_argument("--share", default="", help="wrapper that yields the machine to timing runs, used when it exists"); c.set_defaults(f=cmd_run)
     c = sub.add_parser("pack"); c.add_argument("dir"); c.add_argument("out"); c.add_argument("--law", default="game"); c.add_argument("--held", default=""); c.set_defaults(f=cmd_pack)
     c = sub.add_parser("exact"); c.add_argument("ref"); c.add_argument("cand"); c.set_defaults(f=cmd_exact)
     c = sub.add_parser("character"); c.add_argument("ref"); c.add_argument("cand"); c.add_argument("--all", action="store_true"); c.add_argument("--groups", default="", help="judge only these, for a change that is meant to alter the others"); c.add_argument("--top", type=int, default=40); c.set_defaults(f=cmd_character)

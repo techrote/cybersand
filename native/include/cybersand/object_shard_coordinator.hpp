@@ -1226,6 +1226,14 @@ private:
     // The accepted list as bits, so what a motion vacates is old and not new, by the word.
     std::vector<std::uint64_t> accepted_words_;
     std::uint32_t accepted_low_{UINT32_MAX},accepted_high_{};
+    // Which cells a plan may still take, a bit each along the rows: empty, under no body or actor,
+    // in no pocket's way in, not promised. Read the first time a plan asks about a word, for the
+    // World and the masks stand still while it is made, and kept up as it promises cells.
+    struct FreeWord {std::uint64_t plan{},bits{};};
+    std::vector<FreeWord> free_;
+    [[nodiscard]] std::uint64_t covered_bits(std::size_t at) const noexcept;
+    std::uint64_t read_free_word(std::uint32_t column,std::uint32_t y);
+    [[nodiscard]] std::uint64_t free_bits(std::int64_t x,std::int64_t y,unsigned count);
     // Whether a square of 16 cells had any cell free to take, read once a plan. Plans only
     // use room up, so a square without any never needs a second look.
     struct Room {std::uint64_t plan{};bool any{};};
@@ -1343,6 +1351,8 @@ private:
     void clear_relief() noexcept;
 #if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
     static bool plain_room_search_; // Tests only: plan as before the search read whole tiles.
+    [[nodiscard]] bool room_in_plain_sight(std::int64_t left,std::int64_t top) const;
+    [[nodiscard]] static bool clear_in_plain_sight(const Shard& shard,double from_x,double from_y,double to_x,double to_y);
     Outcome relieve_displacement_plainly(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach);
 #endif
     std::vector<std::uint8_t> reserved_destinations_;

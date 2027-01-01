@@ -197,12 +197,19 @@ void strong_flow_stays_coarse() {
     World w(config(2, [](auto& l) { l.lod = 1; l.lod_near = 100; l.lod_far = 200; l.lod_hold = 5; l.lod_lively = 300; }));
     fill(w, 0, 300, 2048, 8, Material::Wall); fill(w, 1000, 60, 8, 240, Material::Wall); fill(w, 2040, 60, 8, 240, Material::Wall);
     fill(w, 1008, 60, 500, 240, Material::Water); fill(w, 1508, 60, 8, 240, Material::Wall);
+    const RectI64 overflowing{INT64_MAX, 0, 1, 1};
+    require(!w.set_wave_interests({&overflowing, 1}), "overflowing interest accepted");
+    const RectI64 remote{INT64_MIN, 0, 1, 1};
+    require(w.set_wave_interests({&remote, 1}), "remote interest refused");
+    (void)w.tick();
     view(w, -4000);
     run(w, 20);
     fill(w, 1508, 60, 8, 240, Material::Empty); // the dam goes, far from everything
     run(w, 40);
     require(w.wave_tier(1480, 280) == 1, "a dam breach far away is under law " + std::to_string(w.wave_tier(1480, 280)));
+    const auto water = total(w);
     run(w, 9000);
+    require(total(w) == water, "distant breach changed Water quantity");
     require(w.wave_flow_diagnostics().last_solved_chunks == 0, "far Water is still solved long after the breach");
 }
 void crumbs_are_booked_and_bounded() {
@@ -222,6 +229,20 @@ void crumbs_are_booked_and_bounded() {
     auto other = make(1, 1000);
     run(*other, 600);
     require(other->physical_state_hash() == w->physical_state_hash(), "what is given up depends on the workers");
+    require(d.crumb_limit == water / 1000, "displayed allowance differs from the enforced budget");
+    const auto law = w->config().wave_flow;
+    require(w->retune_wave(config(3).wave_flow), "could not disable detail after loss");
+    auto back = World::restore_physical_state(config(2), w->save_physical_state());
+    require(back->physical_state_hash() == w->physical_state_hash() && back->wave_flow_diagnostics().crumb_units == d.crumb_units,
+            "turning detail off and saving erased loss");
+    for (auto* world : {w.get(), back.get()}) {
+        require(world->retune_wave(law), "could not resume detail");
+        view(*world, -6000);
+        run(*world, 120);
+        require(total(*world) + world->wave_flow_diagnostics().crumb_units == water && water - total(*world) <= water / 1000,
+                "resuming detail reopened the budget");
+    }
+    require(back->physical_state_hash() == w->physical_state_hash(), "lossy continuation diverged");
     auto none = make(3, 0);
     run(*none, 300);
     require(total(*none) == water, "a limit of zero lost Water");
