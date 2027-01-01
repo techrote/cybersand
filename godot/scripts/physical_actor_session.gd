@@ -892,6 +892,7 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 		var mixed:bool=str(_definitions[peer].model)=="cw_hauler"
 		var peer_id:int=int(_definitions[peer].instance_id)
 		var retained:bool=int(_cable_npc_debug.get(index,{}).get("peer_wait_instance",-1))==peer_id
+		var parked:bool=retained or (not _cable_npc_goals.has(peer) and not bool(other.get("rope_attached",false)) and Vector2(other.velocity).length()<=4.0)
 		if mixed and not retained:
 			if _cable_npc_goals.has(peer) or bool(other.get("rope_attached",false)) or Vector2(other.velocity).length()>4.0:continue
 		var side:=signf(p.x-goal.x)
@@ -906,12 +907,12 @@ func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictio
 			# Preserve one observation only until the next live decision.
 			# Do not add a permanent hold between two simultaneously
 			# competing same-model policies; preserve their existing route.
-			if mixed and blocked.is_empty():
+			if (mixed or parked) and blocked.is_empty():
 				blocked={"peer_wait_blocked":true,"peer_wait_instance":peer_id}
 			continue
 		local["alternate"]=waiting
 		local["peer_wait"]=true
-		if mixed:local["peer_wait_instance"]=peer_id
+		if mixed or parked:local["peer_wait_instance"]=peer_id
 		return local
 	return blocked
 
