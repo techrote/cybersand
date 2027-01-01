@@ -1,0 +1,10 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"diagonal_sealed","condition":[103,103,3],"cycles":1,"inlet":0,"outlet":31,"stage":"first","status":"processed","stock":15,"writes":2}
+{"arm":"axis_outside","condition":[104,100,3],"cycles":0,"inlet":30,"outlet":0,"stage":"first","status":"waiting-condition","stock":16,"writes":0}
+{"arm":"wrong_condition","condition":[103,103,58],"cycles":0,"inlet":30,"outlet":0,"stage":"first","status":"waiting-condition","stock":16,"writes":0}
+{"arm":"blocked_then_condition_cut","condition":[103,103,3],"cycles":0,"inlet":30,"outlet":58,"stage":"jam","status":"blocked-output","stock":16,"writes":0}
+{"arm":"blocked_then_condition_cut","condition":[103,103,0],"cycles":0,"inlet":30,"outlet":0,"stage":"no_condition_after_unblock","status":"waiting-condition","stock":16,"writes":0}
+{"arm":"blocked_then_condition_cut","condition":[103,103,3],"cycles":1,"inlet":0,"outlet":31,"stage":"restore_same_condition","status":"processed","stock":15,"writes":2}
+{"arm":"blocked_then_condition_cut","condition":[103,103,3],"cycles":2,"inlet":0,"outlet":31,"stage":"second_batch_same_condition","status":"processed","stock":14,"writes":2}
+EL024 checks=93 failures=0 actual_native_turns=16

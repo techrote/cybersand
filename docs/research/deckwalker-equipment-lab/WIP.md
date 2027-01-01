@@ -154,3 +154,9 @@
 - Exact parent `540bab5763c4c925b68f19698818b3809e4694db`; reviewed U05/U31 catalogue and shared/physical worker cycle sources. No native build, foreground, GPU, production code or IDs.
 - Node v24.24.0, 3,888 symbolic cases, 38,943 assertions, exit 0. Scope is receipt-derived finite throughput versus separately observed Plant abundance, not another generic port trial. Growth and actual native recipe admission remain unqualified.
 - Author paired garden bays, one direct Seed and one U31, then compare native counters and local census independently; do not infer individual Plant provenance from a scene census. Ideal model commit is not proof of native transaction rollback.
+
+## 2027-01-01 03:45 UTC — EL-024 sealed virtual condition pocket
+
+- Exact parent `444248f4264d668620a9143ad6649afa3830bc6a`; three exact production script Git blobs and unchanged native DLL verified in isolated DevRig headless copy, no new production IDs or engine changes.
+- Ordinary U28 square sensor sees Water at (+3,+3) through support enclosure; (+4,0) and wrong-ID negatives retain original feed. Condition cell is retained rather than consumed. Actual independent jam and condition removal, restore, same-station second batch after five cooldown turns. Two genuine slot conversions at stock16→15→14, native retained identities and explicit accounting.
+- 93/93 actual native checks, 16 World turns, exit0, empty stderr. This is material identity only, not exact liquid quantity, physical mount/Industry or GUI qualification. Next distinct actual mask or owner-adapter condition interaction rather than duplicate square test.

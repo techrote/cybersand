@@ -45,5 +45,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-023](EL-023.md) | Incubation garden: independent machine batches versus native growth observation | 3,888 symbolic cases, 38,943 assertions; no native growth/production qualification. |
 
+| [EL-024](EL-024.md) | Native virtual finishing station: sealed condition pocket, square sampling and live jam/condition recovery | 93 actual native checks, 16 World turns; two paid-allowance batches, no production changes or exact liquid-quantity claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
