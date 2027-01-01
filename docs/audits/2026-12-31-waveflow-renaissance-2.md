@@ -356,7 +356,7 @@ against the published pair, or append a locally built DLL and its
 compilation JSON. Extract the zip to a short writable folder and run
 `Open WaveFlow II.cmd`. It uses an isolated Profile and requires Vulkan.
 
-## Entry 9 · Linux compatibility and final Windows comparison
+## Entry 9 · Linux compatibility and second Windows comparison
 
 The [first hosted producer](https://github.com/techrote/cybersand/actions/runs/53108486255)
 reproduced the local Windows DLL byte for byte. The Linux library
@@ -377,7 +377,7 @@ The application run uses the committed pair. The updated Windows DLL is
 [Repeated checks](waveflow-renaissance-2/qualified-tests.txt) used the
 same commands as Entry 8. All eleven options and seven exact traces passed
 again, including refusal and resume. The room reference and worker policy
-also passed. The [final Windows rows](waveflow-renaissance-2/qualified-native.txt)
+also passed. The [second Windows rows](waveflow-renaissance-2/qualified-native.txt)
 use the same main executable and paired order. Both arms ran more slowly
 in several scenes. Compare within a window. A request for 24 workers used
 six to twelve and gave no consistent advantage on the tight openings.
@@ -391,7 +391,7 @@ six to twelve and gave no consistent advantage on the tight openings.
 | Water Silly Advanced | 2.372 | 0.943 | 2.52× |
 | Water Silly Advanced 2 | 3.142 | 1.160 | 2.71× |
 
-The [final Vulkan summary](waveflow-renaissance-2/qualified-flood.jsonl)
+The [second Vulkan summary](waveflow-renaissance-2/qualified-flood.jsonl)
 again matches all four states at tick 361 and the same Water total.
 Fresh pictures/s rose from 38.1 to 59.6 in the
 [first main](waveflow-renaissance-2/flood-080342-fwd-w6-Main.json)
@@ -407,3 +407,49 @@ passed the same floor check with GLIBC 2.33, GLIBCXX 3.4.30 and CXXABI 1.3.9.
 The combined floor is GLIBC 2.34 with the unchanged Rapier library.
 Both archive IDs and ZIP digests are pinned in the
 [runtime selection](../../tools/cumulative_mechanical/runtime-selection.json).
+
+## Entry 10 · Scalar fallback and selected candidate
+
+[Hosted UBSan](https://github.com/techrote/cybersand/actions/runs/53110263478/job/164462669477)
+caught a shift by 64 when a 256-wide chunk bypassed the vector row
+kernels. A zero mask still cannot be shifted by its width. The scalar
+path now skips the mask test for halves wider than 64. The existing
+`make CXX=g++-13 wave-rows-sanitize` passed in WSL with the original
+60 seeds, 40 ticks and 40,000 kernel comparisons. No assertion changed.
+The superseded application run was stopped. Before it stopped, the
+[Windows retained Water fault probe](https://github.com/techrote/cybersand/actions/runs/53112149230/job/164468276957)
+failed initial Barrel presentation and both draw probes. The
+[previous Structures selection](https://github.com/techrote/cybersand/actions/runs/52630084922/job/162865920130)
+failed the same two checks. Retain this gap separately from the passing
+Water Lab coverage.
+
+The [candidate producer](https://github.com/techrote/cybersand/actions/runs/53113069984)
+uses `86e0901856c5a90be4b69332e2bca0d78bac956f`. The supported Windows
+build produced `f5f9ad5aa255851f0e84c0aaa3ee3cb87f21fe50fda94ccc832e3d7547c4af83`.
+[Tests](waveflow-renaissance-2/candidate-tests.txt) repeat the options and
+seven exact witnesses. [Native rows](waveflow-renaissance-2/candidate-native.txt)
+use Entry 8's protocol. State agreed for both arms and one and 24 requested
+workers. At 24 requested, six to twelve were used, with Glug at 1.823 ms.
+
+| Scene | Main ms/tick | Candidate ms/tick | Ratio |
+| --- | ---: | ---: | ---: |
+| Flood | 3.982 | 1.125 | 3.54× |
+| Glug | 4.784 | 1.744 | 2.74× |
+| Deep connected shafts | 7.366 | 1.637 | 4.50× |
+| Water Silly | 2.212 | 1.043 | 2.12× |
+| Water Silly Advanced | 2.082 | 0.890 | 2.34× |
+| Water Silly Advanced 2 | 2.916 | 1.161 | 2.51× |
+
+The [Vulkan Flood repeat](waveflow-renaissance-2/candidate-flood.jsonl)
+matched the previous tick 361 state and total across all four processes.
+[Main](waveflow-renaissance-2/flood-083439-fwd-w6-Main.json) and
+[candidate](waveflow-renaissance-2/flood-083439-fwd-w6-Cand.json) delivered
+35.7 and 59.6 fresh pictures/s, turn interval p95 25.5 and 17.2 ms.
+In [candidate](waveflow-renaissance-2/flood-083518-rev-w6-Cand.json)
+then [main](waveflow-renaissance-2/flood-083518-rev-w6-Main.json) order,
+fresh pictures/s were 59.6 and 36.8, p95 17.3 and 25.2 ms.
+
+The hosted Windows DLL matched byte for byte. The Linux build
+`d204cc302bcf4ca5b312d783bdb7560dcafab0c6a3a541cb97ff1f5c362142fa`
+passed the same floor check. Both build jobs succeeded before cancellation
+of downstream work in favour of the selected application workflow.
