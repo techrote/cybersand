@@ -13,7 +13,7 @@ var persistence_note: Label
 # The Character page is for watching Water while it changes, so the window gives up its
 # general text there and lies along the lower edge of the canvas.
 const FULL := Vector2i(1120,730)
-const SLIM := Vector2i(1180,262)
+const SLIM := Vector2i(1180,282)
 var _general: Array[Control] = []
 var _slim := false
 

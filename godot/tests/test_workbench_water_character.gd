@@ -163,6 +163,7 @@ func the_page_previews_and_keeps() -> void:
 	page.preview.button_pressed = false
 	if not await until(func() -> bool: return page._asked == 0 and law() == shipped,"preview is put back"): return
 	check(page._before.is_empty() and host.workbench_water_options == options,"exactly, and nothing was kept")
+	check(int(page.sliders.spray.value) == 80,"the page remembers what it asked for, to compare again")
 	# Apply keeps it, over a ramp, for panels and Restore start alike.
 	page.ramp.value = 20
 	page._touch()

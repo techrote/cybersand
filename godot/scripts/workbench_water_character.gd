@@ -106,7 +106,7 @@ func build(owner: Control, workbench: Control, row_factory: Callable, body: Cont
 		_numbers[d[0]].custom_minimum_size.x = 34
 	changed.bbcode_enabled = true
 	changed.fit_content = true
-	changed.custom_minimum_size.y = 46
+	changed.custom_minimum_size.y = 22
 	changed.tooltip_text = "What this page moves, from the first law to the one asked for. Amber is not running yet."
 	body.add_child(changed)
 	row = row_factory.call(body)
@@ -128,8 +128,7 @@ func build(owner: Control, workbench: Control, row_factory: Callable, body: Cont
 	show_tiers.tooltip_text = "Colour the canvas by law: green near, amber coarse, violet far. Water asleep has no colour."
 	row.add_child(show_tiers)
 	for toggle: CheckButton in [detail,lossy,show_tiers]: toggle.focus_mode = Control.FOCUS_NONE
-	row.add_child(detail_line)
-	for line: Label in [state_line,notice]:
+	for line: Label in [detail_line,state_line,notice]:
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(line)
 	if not Laws.available(): _block("This runtime has no live Water laws. Rebuild the source-matched library.")
@@ -314,8 +313,7 @@ func poll() -> void:
 			_due = false
 			_touched = false
 		elif _asked_why == "put back":
-			_before = {}
-			_touched = false
+			_before = {} # The page keeps what it asked for, so Preview can be tried again.
 	elif _due and _asked == 0 and preview.button_pressed:
 		_due = false
 		if Laws.rebuild_reason(wanted(),_running).is_empty(): _ask(wanted(),int(ramp.value),"preview")
@@ -373,7 +371,8 @@ func _describe() -> void:
 		float(wave.get("native_tick_ms",0.0)),int(wave.get("workers_requested",0)),int(wave.get("workers_observed",0))]
 	if int(law.get("workbench_wave_rest_ripple",0)) > 0: state_line.text += " · %d chunks hushed" % int(wave.get("hushed_chunks",0))
 	var tiers: Dictionary = wave.get("detail",{})
-	detail_line.text = "off: full law everywhere" if not tiers.get("enabled",false) else "chunks %d near, %d coarse, %d far · lost %s of %s units" % [
+	detail_line.visible = bool(tiers.get("enabled",false))
+	if detail_line.visible: detail_line.text = "Distance detail: %d chunks near, %d coarse, %d far · Water lost %s of at most %s units (255 = one cell)" % [
 		int(tiers.near),int(tiers.coarse),int(tiers.far),_grouped(int(tiers.lost_units)),_grouped(_allowance(wave))]
 	var ramp_refusal := str(wave.get("ramp",{}).get("refusal",""))
 	notice.text = ("Refused: "+_refusal) if not _refusal.is_empty() else ("The change stopped: "+ramp_refusal if not ramp_refusal.is_empty() else "")
