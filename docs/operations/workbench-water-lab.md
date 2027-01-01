@@ -119,7 +119,7 @@ the lower edge, so the canvas stays in view.
 | Apply | Keeps the law for this session. The other tabs then stage it, and Restore start returns to it. Where the law cannot change in place the button reads **Rebuild**, and the tooltip says why |
 | Waves, Flow, Spray, Glug | -100 to 100, 0 is the chosen law. Spray and Glug act on thrown Water and need ballistic release |
 | Rest | 0 to 100. Ripples too small to see may end, so old pools stop costing time |
-| Distance detail | Cheaper laws for Water far from the view, from actors and from anything that happens. Off is the full law everywhere |
+| Distance detail | Distant Water runs slower: away from the view, from actors and from anything that happens, it takes fewer rounds. Off, the default, is full speed everywhere |
 | May lose drops | Far Water only. Loose drops of up to 8 of a cell's 255 units may vanish, never more in all than the limit, 0.1% of the World's Water unless you change it |
 | Map | The whole World drawn small: green near, amber coarse, violet far, white the view. Water asleep has no colour |
 

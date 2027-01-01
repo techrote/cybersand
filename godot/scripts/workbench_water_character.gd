@@ -111,12 +111,12 @@ func build(owner: Control, workbench: Control, row_factory: Callable, body: Cont
 	body.add_child(changed)
 	row = row_factory.call(body)
 	detail.text = "Distance detail"
-	detail.tooltip_text = "Solve far Water by cheaper laws. Near the view, near actors and where anything happens, the full law stays. Off is the full law everywhere."
+	detail.tooltip_text = "Distant Water runs slower. Near the view, near actors and where anything happens it keeps full speed. Off is full speed everywhere."
 	detail.toggled.connect(func(_on: bool) -> void: _touch())
 	row.add_child(detail)
-	_say(row,"full to")
+	_say(row,"full speed to")
 	_spin(row,near,0,65536,64,768,"cells")
-	_say(row,"far from")
+	_say(row,"slowest from")
 	_spin(row,far,0,65536,64,2048,"cells")
 	lossy.text = "May lose drops"
 	lossy.tooltip_text = "Far Water only: a loose drop or film of up to %d of a cell's 255 units may vanish, never more in all than the limit. Off loses nothing." % LOSS
@@ -372,7 +372,7 @@ func _describe() -> void:
 	if int(law.get("workbench_wave_rest_ripple",0)) > 0: state_line.text += " · %d chunks hushed" % int(wave.get("hushed_chunks",0))
 	var tiers: Dictionary = wave.get("detail",{})
 	detail_line.visible = bool(tiers.get("enabled",false))
-	if detail_line.visible: detail_line.text = "Distance detail: %d chunks near, %d coarse, %d far · Water lost %s of at most %s units (255 = one cell)" % [
+	if detail_line.visible: detail_line.text = "Distant Water runs slower: %d chunks near, %d coarse, %d far · Water lost %s of at most %s units (255 = one cell)" % [
 		int(tiers.near),int(tiers.coarse),int(tiers.far),_grouped(int(tiers.lost_units)),_grouped(_allowance(wave))]
 	var ramp_refusal := str(wave.get("ramp",{}).get("refusal",""))
 	notice.text = ("Refused: "+_refusal) if not _refusal.is_empty() else ("The change stopped: "+ramp_refusal if not ramp_refusal.is_empty() else "")

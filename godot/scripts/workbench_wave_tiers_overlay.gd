@@ -1,7 +1,7 @@
 extends Control
-## Which law every chunk of awake Water is under. What is in view is near by definition,
+## How far every chunk of awake Water is slowed by distance detail. What is in view is near by definition,
 ## so the whole World is drawn small in a corner with the view marked on it. In the canvas
-## itself only Water still under a cheaper law is tinted, as just after zooming out. Asleep
+## itself only Water that still runs slower is tinted, as just after zooming out. Asleep
 ## and dry chunks have no colour. It reads the last copied list and nothing else.
 const COLOURS := [Color("42d6a4"),Color("ffc145"),Color("c77dff")]
 const MOST := Vector2(300,170)
