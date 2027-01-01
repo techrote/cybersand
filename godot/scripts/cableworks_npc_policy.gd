@@ -175,6 +175,12 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		# another hook. Countersteer through the ordinary contact motor.
 		var landing_height := float(landing.get("floor_y",INF))-position.y
 		var settled_alternate := hauler and target != goal and bool(landing.walkable) and absf(delta.x) <= 3.0 and absf(delta.y) <= 16.0 and landing_height >= 3.0 and landing_height <= 12.0
+		# A quiet Pure Rope contact can creep sideways along the authored deck.
+		# Recenter only a grounded, released actor at the rim of its original,
+		# still-observed goal; ordinary steering avoids passive edge chatter.
+		if profile=="cw_pure" and grounded and not attached and target==goal and bool(landing.walkable) and velocity.length()<=4.0 and delta.length()>=7.5 and delta.length()<=GOAL_RADIUS and absf(delta.x)>3.0:
+			action.move=Vector2(clampf((delta.x-0.30*velocity.x)/14.0,-0.4,0.4),0)
+			return {"action":action,"reason":"pure recenters on observed goal support","target":goal}
 		if grounded and velocity.length() <= 4.0 and (settled_alternate or (delta.length() <= GOAL_RADIUS and (not hauler or target == goal or absf(delta.x) <= 3.0))):
 			action.move = Vector2(0,1) if hauler or winchbug else Vector2.ZERO
 			return {"action":action,"reason":"winchbug waits for occupied goal" if bool(landing.get("peer_wait",false)) else ("settled on alternate support" if target != goal else "settled on goal support"),"target":target}
