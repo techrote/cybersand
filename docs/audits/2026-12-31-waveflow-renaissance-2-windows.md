@@ -183,6 +183,24 @@ The two `play_life` cases want inputs that only their qualification runner suppl
 with the official library too; its cause was not looked for. The suites that need a
 display were not run.
 
+## What does changing the law of a running World cost?
+
+Flood in the game with the live law of the
+[Character page](../operations/workbench-water-lab.md#character-change-water-while-it-runs),
+library `8a10d72bc7509327cbb4f81ae9032ae5327b2215ea236ce31bbaa6b0e38afc41`, 8 workers.
+At turn 90, with both slabs falling, the law moves to Waves -40, Flow 40, Spray 40.
+At turn 200 it goes back. Six runs, forward and then reverse; each cell holds both.
+
+| Change | Turns/s, 90-150 | p95 ms, 90-150 | Longest frame ms, 90-150 | Turns/s, 200-260 | Final state |
+|---|---|---|---|---|---|
+| none | 52.9, 53.8 | 24.6, 23.9 | 29.9, 25.3 | 59.9, 59.9 | `465d97c8e9849e18`, as main |
+| at once | 53.5, 54.5 | 24.8, 22.8 | 26.1, 25.3 | 60.0, 60.0 | `56fd5b7a4825141d` twice |
+| over 60 ticks | 50.8, 50.8 | 27.7, 26.8 | 34.0, 27.9 | 60.2, 60.3 | `e18f1ccaabeaf892` twice |
+
+A change at once cost nothing measurable. A ramp cost about 5% of the turns while it
+ran: each of its steps wakes all Water. The same request on the same turn gave the
+same World both times. Repeat with `run.py ... flood --sides SIDE --live ramp`.
+
 ## Design choices
 
 **Pictures are measured from when they were due.** Chosen: commit `76ced0c29d`, for
