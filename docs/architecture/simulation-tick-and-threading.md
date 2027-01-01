@@ -382,8 +382,9 @@ more worker is worth. `TeamTrial` compares the wall time of whole dispatches: no
 and then it runs pairs, one with the current team and one with a team a quarter
 larger or smaller, in the order ABBA BAAB. It starts from eight workers, or half
 of a larger capacity. A trial ends after 6 to 32 pairs, as soon as they agree
-well enough; an unclear one changes nothing. More workers must save 3%, fewer may
-cost 1%. After two refusals it rests, for 32 dispatches at first and up to 1,024,
+well enough; an unclear one changes nothing, and a team that loses its first two
+pairs by more than a tenth is dropped at once. More workers must save 3%, fewer
+may cost 1%. It never tries a single worker where two are allowed. After two refusals it rests, for 32 dispatches at first and up to 1,024,
 and it starts afresh when the load changes by half. Tasks are claimed in index
 order in every case.
 

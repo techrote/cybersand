@@ -376,7 +376,8 @@ void team_trial_settles_on_the_fastest_team() {
         {"few long strips", 12, 5, 7, [](double n) { return 7500.0 / std::min(n, 6.0) * (n > 6.0 ? 1.0 + (n - 6.0) / 6.0 : 1.0); }},
         {"many strips", 12, 7, 9, [](double n) { return 9000.0 / std::min(n, 8.0) * (n > 8.0 ? 1.0 + (n - 8.0) / 8.0 : 1.0); }},
         {"scales without end", 24, 20, 24, [](double n) { return 40000.0 / n; }},
-        {"never scales", 24, 1, 1, [](double) { return 500.0; }},
+        {"never scales", 24, 2, 2, [](double) { return 500.0; }},
+        {"two workers allowed", 2, 2, 2, [](double n) { return 1000.0 / n; }},
         {"one worker allowed", 1, 1, 1, [](double n) { return 1000.0 / n; }},
     };
     for (const auto& shape : shapes) {
@@ -386,6 +387,7 @@ void team_trial_settles_on_the_fastest_team() {
         for (unsigned tick = 0; tick < 2000; ++tick) {
             const auto team = trial.next(shape.most);
             require(team >= 1 && team <= shape.most, "a trial left its bounds");
+            require(team >= std::min(shape.most, 2U), "a trial gave up the second worker");
             noise ^= noise << 13U; noise ^= noise >> 7U; noise ^= noise << 17U;
             // One percent of jitter, a slow drift of the load and a rare long stall.
             const double jitter = 1.0 + static_cast<double>(noise % 200U) / 10000.0;
@@ -410,6 +412,10 @@ void team_trial_settles_on_the_fastest_team() {
     require(run(400, 200.0, 2.0) <= 3, "a small load kept a large team");
     require(run(120, 9000.0, 8.0) >= 7, "a burst did not find more workers within two seconds");
     require(run(400, 200.0, 2.0) <= 3, "a calm pool kept its burst team");
+    // The limit follows the work at hand. Once it rises the team is a fresh guess.
+    TeamTrial limited;
+    for (unsigned tick = 0; tick < 100; ++tick) { require(limited.next(2) <= 2, "the limit holds"); limited.took(50'000); }
+    require(limited.next(24) >= 8, "a pool that burst had to climb from two workers");
 }
 
 // A host that refuses a thread leaves no thread, no wait and no pool behind.
