@@ -49,6 +49,7 @@ are additive; the original frozen population remains unchanged.
 | --- | --- |
 | Which mainline is admitted, and how was composite qualification established? | [Completed admission](../operations/final-repository-admission-013.md#completed-composite-admission--13-december-2026) |
 | Where do I start the current desktop evaluator or an ordinary Workbench? | [Getting started](../operations/getting-started-and-advanced-features.md#start-the-desktop-application) |
+| How do I change, ramp, preview or blend Water while it runs, or use distance detail? | [Water Lab · Character](../operations/workbench-water-lab.md#character-change-water-while-it-runs), [Wave law](../architecture/wave-flow-v1.md) |
 | Where are the actual Water solver, profile and tuning controls? | [Water Lab](../operations/workbench-water-lab.md), [operator route](../operations/getting-started-and-advanced-features.md#water-and-liquid-experimentation) |
 | Can I reach destruction from the ordinary launcher, and are vehicles physically accepted? | [Mechanics and vehicles](../operations/getting-started-and-advanced-features.md#mechanics-vehicles-and-destructible-matter), [owner backlog](https://github.com/techrote/cybersand/issues/983) |
 | Does Save start capture evolved simulation or full replay? | [Save and restore](../operations/getting-started-and-advanced-features.md#save-restore-and-leave-a-world), [persistence contracts](level-saves-and-replay.md) |
