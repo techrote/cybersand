@@ -116,9 +116,17 @@ static func classify(plane: Image, wide_families: bool = false) -> PackedByteArr
 	if not valid_plane(plane, wide_families) or not ClassDB.class_exists("CyberNativeCellWorld") \
 			or not ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
 		return PackedByteArray()
-	var channels := 4 if plane.get_format() == Image.FORMAT_RGBA8 else 1 if plane.get_format() == Image.FORMAT_R8 else 2
+	var size := plane.get_size()
+	if plane.get_format() == Image.FORMAT_RGBA8:
+		# An RG8 scan of the same bytes visits R and B, skipping G and A.
+		# Every real member of a shader family (81..197) necessarily has
+		# that value in R. Wide aliases can retain extra code, never prove
+		# false absence. This mask must not be used as an ID inventory.
+		if size.x * size.y > MAX_PIXELS / 2: return PackedByteArray()
+		size.x *= 2
+	var channels := 1 if plane.get_format() == Image.FORMAT_R8 else 2
 	var result: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
-		plane.get_data(), plane.get_size(), channels)
+		plane.get_data(), size, channels)
 	return result if result is PackedByteArray and result.size() == VariantSource.MASK_BYTES else PackedByteArray()
 
 

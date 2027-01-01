@@ -220,13 +220,22 @@ static func _landscape(tree: SceneTree,width: int,height: int,workers: int,targe
 
 static func run(tree: SceneTree,progress: Callable,cancelled: Callable) -> Dictionary:
 	var report: Dictionary = {"schema":"cybersand-web-material-corpus-v1","terminal":false,"ok":false,
-		"scope":"Private native paint/readback and bounded mixed-habitat growth/damage; native copied appearance packets, not GPU performance or mature-rest proof",
+		"scope":"Private native paint, wide Sentry reactions, Water, and bounded mixed-habitat growth/damage. Copied appearance packets do not measure GPU performance.",
 		"before":Memory._memory(),"landscapes":[],"failures":[]}
 	var resolution: Dictionary = Benchmark.worker_resolution(0)
 	report.worker_resolution = resolution
 	if not resolution.get("ok",false):
 		report.failures.append("Worker resolution refused")
-	else:
+	elif not cancelled.call():
+		# Keep the narrow 132..197 growth series comparable. Exercise modern
+		# two-byte identities separately, before admitting the larger habitats.
+		report.spot = await Probe.spot(tree)
+		progress.call({"spot":report.spot})
+		if not report.spot.ok:
+			report.failures.append_array(report.spot.failures)
+	if cancelled.call():
+		report.failures.append("Launcher no longer owns qualification")
+	if report.failures.is_empty():
 		report.paint = await _paint_sample(tree,cancelled)
 		if not report.paint.get("ok",false): report.failures.append(str(report.paint.get("error","Paint corpus failed")))
 		for size: Vector2i in [Vector2i(512,512),Vector2i(1024,512),Vector2i(1024,1024),Vector2i(2048,1024)]:

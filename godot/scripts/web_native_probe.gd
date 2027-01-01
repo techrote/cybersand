@@ -5,6 +5,9 @@ extends RefCounted
 # never borrowed. This is correctness evidence, not normal-play performance.
 const Benchmark = preload("res://scripts/worker_benchmark.gd")
 const Capabilities = preload("res://scripts/web_capabilities.gd")
+const Cell = preload("res://scripts/cell_world.gd")
+const RESERVED_ID := 10
+const SPOT_TICKS := 16
 const TICKS: int = 24
 const TIMEOUT_MSEC: int = 120000
 const MATERIAL_TICKS: int = 768
@@ -123,7 +126,8 @@ static func _sample(tree: SceneTree, requested: int, wave: bool, trace: Dictiona
 		result["empty_import_error"] = str(bridge.get_last_error())
 		result["empty_import_retains_payload"] = bridge.export_level(world) == retained
 		var invalid: PackedByteArray = retained.duplicate()
-		invalid[0] = 255
+		# Sand Cast (255) is valid. The unassigned sink slot is still reserved.
+		invalid[0] = RESERVED_ID
 		result["material_import_refused"] = not bridge.import_level(world, invalid)
 		result["material_import_retains_payload"] = bridge.export_level(world) == retained
 	else:
@@ -229,7 +233,121 @@ static func _material_sample(tree: SceneTree, trace: Dictionary, batch: int) -> 
 	return result
 
 
+# The compact specimen uses the same gameplay Water selection and render
+# publication as an ordinary World. Hash the owned RGBA packet including
+# condition and the high material byte. get_cells() alone has a page marker.
+static func _spot_frame(world: Variant) -> Dictionary:
+	var packet: Dictionary = world.take_render_snapshot(true)
+	var pixels: PackedByteArray = packet.get("cells", PackedByteArray())
+	if packet.get("failed",false) or not packet.get("full_refresh",false) or packet.get("channels",0) != 4 \
+			or pixels.size() != 1024*1024*4:
+		return {"error":"Missing automatic wide render publication"}
+	var observed: Array[int] = []
+	for x: int in [64,68,72,80]:
+		var offset := (30*1024+x)*4
+		var id := int(pixels[offset]) + (int(pixels[offset+2]) << 8)
+		if id != int(world.stored_material_at(x,30)) or pixels[offset+3] != 255:
+			return {"error":"High-page render identity mismatch at x="+str(x)}
+		observed.append(id)
+	var water: Dictionary = world.get_wave_flow_status()
+	var physical := str(world.get_physical_state_hash())
+	var counts: PackedInt64Array = world.get_material_counts(PackedInt32Array([Cell.BRINE]))
+	if not water.get("healthy",false) or physical.length() != 16 or counts.size() != 1:
+		return {"error":"Native Water ledger or physical hash unavailable"}
+	return {"tick":int(world.get_tick_index()),"ids":observed,"render_sha256":_digest(pixels),
+		"physical_hash":physical,"water_quantity":str(water.water_quantity),"wave":bool(water.enabled),
+		"drop_origin":int(world.stored_material_at(24,14)),"brine":int(counts[0])}
+
+
+static func _spot_sample(tree: SceneTree, wave: bool) -> Dictionary:
+	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
+	if world == null or bridge == null or not world.diagnostic_reset({"workers":1,"telemetry":false}):
+		return {"error":"Private native World unavailable"}
+	# A sealed Water drop, a hot Sentry and a separate unheated control.
+	# FreeMass also has a closed Salt/Water pair. Keep Wave's ledger isolated.
+	var rectangles := PackedInt32Array([8,8,44,1,1,8,88,44,1,1,8,9,1,79,1,51,9,1,79,1,
+		20,14,12,6,Cell.WATER,64,30,1,1,Cell.SAND_CAST,64,31,18,1,1,
+		71,28,3,1,1,71,29,1,1,1,73,29,1,1,1,72,29,1,1,Cell.FIRE])
+	if not wave:
+		rectangles.append_array(PackedInt32Array([72,68,4,3,1,73,69,1,1,Cell.WATER,74,69,1,1,Cell.SALT]))
+	if not bridge.build_world(world,rectangles,wave) or world.get_worker_threads() != 1:
+		return {"error":"Gameplay World construction refused: "+str(bridge.get_last_error())}
+	var result := {"wave":wave,"workers":1,"frames":[],"moves":0}
+	if not wave:
+		var level: PackedByteArray = bridge.export_level(world)
+		if level.size() != 1024*1024*5 or not bridge.import_level(world,level) \
+				or world.stored_material_at(64,30) != Cell.SAND_CAST:
+			return {"error":"Sand Cast did not survive CYSD1"}
+		var invalid := level.duplicate()
+		invalid[0] = RESERVED_ID
+		var generation: int = world.get_liquid_policy_session_generation()
+		if bridge.import_level(world,invalid) or world.get_liquid_policy_session_generation() != generation \
+				or bridge.export_level(world) != level:
+			return {"error":"Reserved CYSD1 material accepted or rejection mutated level"}
+		result.sand_cast_level_sha256 = _digest(level)
+		result.reserved_refused = true
+	world.set_simulation_window_enabled(true)
+	world.set_simulation_window(Vector2i.ZERO,Vector2i(128,128),0,0)
+	world.paint_disc(68,30,0,Cell.BOILER_SCALE)
+	world.paint_disc(72,30,0,Cell.SENTRY_PLATE)
+	world.paint_disc(80,30,0,Cell.SENTRY_PLATE)
+	var initial: Dictionary = _spot_frame(world)
+	if initial.has("error"): return initial
+	if initial.ids != [255,256,327,327] or initial.wave != wave or initial.brine != 0 or initial.tick != 0 \
+			or initial.drop_origin != Cell.WATER:
+		return {"error":"Unexpected initial material identities or Water law","initial":initial}
+	if not bridge.export_level(world).is_empty() or str(world.get_physical_state_hash()) != initial.physical_hash:
+		return {"error":"Incompatible CYSD1 capture succeeded or changed physical state"}
+	result.legacy_capture_refused = true
+	result.frames.append(initial)
+	for index: int in range(SPOT_TICKS):
+		if index%4 == 0: await tree.process_frame
+		if not world.simulation_tick(): return {"error":"Native tick failed: "+str(world.get_last_tick_error())}
+		result.moves += int(world.get_moves_last_tick())
+		if (index+1)%8 == 0:
+			var frame := _spot_frame(world)
+			if frame.has("error"): return frame
+			result.frames.append(frame)
+	var last: Dictionary = result.frames[-1]
+	if last.tick != SPOT_TICKS or last.ids != [255,256,328,327] or last.wave != wave \
+			or result.moves <= 0 or last.drop_origin != Cell.EMPTY:
+		return {"error":"Triggered and control Sentries or falling Water failed","sample":result}
+	if wave:
+		if int(initial.water_quantity) <= 0 or initial.water_quantity != last.water_quantity:
+			return {"error":"Closed WaveFlow quantity changed","sample":result}
+	elif last.brine != 2 or int(initial.water_quantity)-int(last.water_quantity) != 255 \
+			or world.stored_material_at(73,69) != Cell.BRINE or world.stored_material_at(74,69) != Cell.BRINE:
+		return {"error":"Salt/Water did not produce two stored Brine cells","sample":result}
+	return result
+
+
+static func spot(tree: SceneTree) -> Dictionary:
+	var trace := {"sequence":0,"start_usec":Time.get_ticks_usec()}
+	var report := {"schema":"cybersand-web-native-spot-v1","web":OS.has_feature("web"),
+		"threaded":OS.has_feature("threads"),"terminal":false,"ok":false,"checks":[],"failures":[],"samples":[]}
+	var setting: Variant = ProjectSettings.get_setting("cybersand/native_worker_threads",0)
+	for wave: bool in [false,true]:
+		var name := "WaveFlow" if wave else "FreeMass"
+		_phase(trace,name,"spot-enter")
+		var sample := await _spot_sample(tree,wave)
+		report.samples.append(sample)
+		await tree.process_frame
+		if not _check(report,not sample.has("error"),name+" "+str(sample.get("error","materials and Water"))):
+			break
+	_check(report,ProjectSettings.get_setting("cybersand/native_worker_threads",0)==setting,"Worker preference unchanged")
+	report.ok = report.failures.is_empty()
+	report.terminal = true
+	_phase(trace,"spot","terminal",report.samples.size(),{"ok":report.ok})
+	report.phase_trace = trace
+	return report
+
+
 static func run(tree: SceneTree, material_batch: int = MATERIAL_BATCH) -> Dictionary:
+	# Only the explicitly selected spot route skips the long donor campaign.
+	if OS.has_feature("web") and bool(JavaScriptBridge.eval(
+			"new URL(location.href).searchParams.get('web_native_scope') === 'spot'",true)):
+		return await spot(tree)
 	var trace := {"sequence":0,"start_usec":Time.get_ticks_usec()}
 	material_batch = clampi(material_batch, 1, MATERIAL_BATCH)
 	_phase(trace, "probe", "start", 0, {"material_batch":material_batch})

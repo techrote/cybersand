@@ -86,6 +86,14 @@ func _check_exact_static_transport() -> void:
 
 
 func _check_wide_and_finish() -> void:
+	var certificate = preload("res://scripts/palette_material_domain_certificate.gd")
+	var plane := Image.create_from_data(2, 1, false, Image.FORMAT_RGBA8,
+		PackedByteArray([81, 150, 0, 197, 132, 161, 1, 0]))
+	var mask: PackedByteArray = certificate.classify(plane, true)
+	check(mask.size() == 32 and mask[10] & 2 and mask[16] & 16 and not mask[18] & 64
+		and not mask[20] & 2 and not mask[24] & 32,
+		"conservative scan retains low-byte aliases and skips condition and alpha")
+	check(certificate.classify(plane).is_empty(), "desktop refuses unqualified RGBA8 classifier")
 	var surface: CyberDepthLayerSurface = Surface.new()
 	check(surface.configure("wide", true, Vector2i(8,8), Vector2i(8,8)), "wide fixture configured")
 	var cells := PackedByteArray()
