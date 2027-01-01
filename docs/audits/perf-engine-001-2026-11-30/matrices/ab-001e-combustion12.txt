@@ -1,0 +1,21 @@
+# react_combustion 1024 12 workers 100/200, ENGINE_BENCH_PJT=2, tick_p50_ms, alternating main/cum, 30 Nov 2026 (desktop in use)
+e-main-r 7.833
+cum 7.583
+e-main-r 7.421
+cum 8.128
+e-main-r 8.613
+cum 8.431
+e-main-r 7.473
+cum 7.371
+e-main-r 7.767
+cum 8.895
+e-main-r 8.645
+cum 8.948
+e-main-r 7.967
+cum 8.934
+e-main-r 7.952
+cum 8.02
+e-main-r 7.24
+cum 7.616
+e-main-r 7.481
+cum 7.68

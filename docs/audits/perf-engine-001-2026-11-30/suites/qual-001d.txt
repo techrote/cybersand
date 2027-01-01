@@ -1,0 +1,3 @@
+# PERF-ENGINE-001D qualification batch (WSL g++ 13.3), 30 Nov 2026
+Binary file (standard input) matches
+spill wv tsan exit 0 WAVE_SPILL: 47 tests; 0 failures (47 registered)

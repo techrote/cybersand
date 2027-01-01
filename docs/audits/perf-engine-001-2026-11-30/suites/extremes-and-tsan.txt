@@ -1,0 +1,9 @@
+# Targeted re-run after fixing the extremes scene and TSan ASLR (30 Nov 2026)
+ext base plain: 150 21a4fb227cb81cf3 e8b90a4c995f4981
+ext base asan: clean 150 21a4fb227cb81cf3 e8b90a4c995f4981
+ext w4 plain: 150 21a4fb227cb81cf3 e8b90a4c995f4981
+ext w4 asan: native/src/world_wave.inc:1704:70: runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'long int' native/src/world_wave.inc:1704:70: runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'long int'
+ext v2 plain: 150 21a4fb227cb81cf3 e8b90a4c995f4981
+ext v2 asan: clean 150 21a4fb227cb81cf3 e8b90a4c995f4981
+ext v2 tsan: 40 54e65562283648a2 b41e0b5fb07aab9e
+flow v2 tsan: WAVE_FLOW: 34 tests; 0 failures (34 registered)
