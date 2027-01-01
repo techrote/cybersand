@@ -53,5 +53,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-027](EL-027.md) | Physical Stone Grinder cancellation after admitted deployment, delayed receipt and fresh readback | 768 symbolic cases, 7,888 assertions; finite charge/stock and blocked refusal, no native timing or production claim. |
 
+| [EL-028](EL-028.md) | Native virtual Firewarden finite demand, retained outlet and retirement | 1041 actual checks, 119 World turns; 12 source slots exactly, no 13th pulse or inventory claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

@@ -1,0 +1,7 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"no-demand","cycles":0,"identity":1,"other":13,"output":0,"remaining":12,"source_slots":0}
+{"arm":"outside-square-only","cycles":0,"identity":1,"other":13,"output":0,"remaining":12,"source_slots":0}
+{"arm":"wrong-inside-material","cycles":0,"identity":1,"other":13,"output":0,"remaining":12,"source_slots":0}
+{"arm":"inside-live-recovery-exhaust","cycles":12,"explicitly_removed_outputs":11,"identity":1,"other":13,"remaining_final_output":3,"retired":true,"source_slots":12}
+EL028 checks=1041 failures=0 actual_native_turns=119

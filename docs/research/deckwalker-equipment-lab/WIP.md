@@ -177,3 +177,8 @@
 
 - Source-grounded bounded model of physical U23 cancellation linearized before/after deployment admission. Fresh readback can recover authoritative charge and object stock without retroactively accepting the stale receipt or promoting local fixed state. Duplicate same-identity deployment refuses without a second charge.
 - 768 symbolic cases, 7,888 assertions, Node v24.24.0 exit0. No native worker-timing, material execution, foreground or production changes. Native before/after admission instrumentation is the next falsifiable qualification if needed.
+
+## 2027-01-01 07:45 UTC — EL-028 native Firewarden source lifecycle
+
+- Research-only owner/native evidence, exact current-main ordinary runtime and retained native World in isolated DevRig. Three no-condition/outside-square/wrong-material arms hold all 12 source slots with no native writes; same positive owner initially outside-only, then blocked, live condition/outlet recovery and retained-product backpressure.
+- Exactly 12 actual discrete emitted Water material slots: eleven explicitly removed in the fixture after observation, last retained on ordinary depletion retirement; unused second outlet remains Stone. Ten subsequent demanded turns after depletion never emit another slot. 1,041/1,041 native checks, 119 World turns, exit0, empty stderr. Source is fictional game object allowance, not conserved material or collected inventory. Explicitly authored condition per sample avoids claiming native fire dynamics or real suppression capability. No production changes, GPU/UI/full-host qualification.
