@@ -19,10 +19,12 @@ const DISTRICTS := {
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["light-bench","depth-lab","night-works","night-garden","pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["rainworks","lumen-hollow","light-bench","depth-lab","night-works","night-garden","pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["rainworks","Rainworks · Pump Nine","A flooded pumping station on a wet night. Take the torch. Blast the amber pin at 706,372 with radius 5 and the lit room shows in the water."],
+	["lumen-hollow","Lumen Hollow","A cave that lives: pools under crystals, caps the light comes through, and lamps that grew. Nothing here is out to get you."],
 	["light-bench","Light Bench","Five lamps of different shape over the same bar and pillar, and forty surfaces between a warm and a cold lamp. L is the torch."],
 	["night-works","Night Works","Almost nothing is lit, and what is not lit is black. Blast the amber pin at 434,370 with radius 5 and the corridor lamp reaches the hall."],
 	["night-garden","Night Garden","The same building in flower: living light, a moon through the roof and coloured bounce. Same pin, same door."],
@@ -144,6 +146,8 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 static func read(id: String) -> Dictionary:
 	if id in ["night-works","night-garden"]: return preload("res://scripts/nocturne.gd").map(id == "night-garden")
+	if id == "rainworks": return preload("res://scripts/showplaces.gd").rainworks()
+	if id == "lumen-hollow": return preload("res://scripts/showplaces.gd").lumen_hollow()
 	if id == "light-bench": return preload("res://scripts/light_bench.gd").map()
 	if id == "depth-lab": return preload("res://scripts/depth_laboratory.gd").map()
 	if id == "pressure":

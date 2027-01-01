@@ -56,16 +56,16 @@ void fragment() {
 				float high = down * (1.0 + 0.085 * down), stir = stay.b, room = max(stay.r - 1.0, 0.0); high = min(high, max(room - 1.0, 0.5));
 				float sway = (sin(cell.y * 1.9 + cell.x * 0.07 + clock * 2.1) + sin(cell.y * 0.83 - cell.x * 0.13 - clock * 1.4)) * (0.35 + 0.055 * high) * (0.7 + 3.0 * stir);
 				vec3 seen = above(SCREEN_UV, vec2(floor(sway + 0.5), -(down + high - 0.5)) * one, clamp(0.3 + 0.035 * high + 3.0 * stir, 0.0, 5.0));
-				float grazing = mix(0.80, 0.20, smoothstep(0.5, 26.0, down)), crest = 0.62 + 0.38 * sin(cell.y * 2.3 + sin(cell.x * 0.31 + clock * 1.3) * 2.0 - clock * 2.4);
-				float share = clamp(reflect_ * water * own.y * grazing * (1.0 - 0.65 * stir) * (1.0 - clamp(stay.a, 0.0, 1.0)) * mix(1.0, crest, 0.45) * (1.0 - smoothstep(24.0, 31.0, down)), 0.0, 0.9);
+				float grazing = mix(0.92, 0.38, smoothstep(0.5, 27.0, down)), crest = 0.62 + 0.38 * sin(cell.y * 2.3 + sin(cell.x * 0.31 + clock * 1.3) * 2.0 - clock * 2.4);
+				float share = clamp(reflect_ * water * own.y * grazing * (1.0 - 0.65 * stir) * (1.0 - clamp(stay.a, 0.0, 1.0)) * mix(1.0, crest, 0.45) * (1.0 - smoothstep(25.0, 31.0, down)), 0.0, 0.92);
 				c = mix(c, seen * mix(vec3(0.92, 0.97, 1.0), tint.rgb, 0.35), share);
-			} else if (!pool && down > 0.5 && down < 13.0) {
+			} else if (!pool && down > 0.5 && down < 26.0) {
 				// The front of a floor, just under its edge, shows what stands on it: clear where it is wet, a breath where it is polished.
 				float wet = texelFetch(film, ivec2(at), 0).a, shine = max(min(wet, 1.0), texelFetch(lean_b, ivec2(at), 0).a * 0.55);
 				if (shine > 0.03) {
-					float high = (down - 0.5) * (1.5 + 0.13 * down), sway = (noise(vec2(cell.x * 0.35, cell.y * 0.9)) - 0.5) * (1.0 + 0.5 * down);
-					vec3 seen = above(SCREEN_UV, vec2(floor(sway + 0.5), -(down + high - 0.5)) * one, clamp(1.0 + 0.16 * down + 1.5 * (1.0 - shine), 0.0, 4.0));
-					c += seen * clamp(shine * reflect_ * 0.85 * exp(-down / 4.6), 0.0, 0.9) * (vec3(1.0) - 0.6 * clamp(c, 0.0, 1.0));
+					float high = (down - 0.5) * (1.5 + 0.13 * down), sway = (noise(vec2(cell.x * 0.35, cell.y * 0.9)) - 0.5) * (1.0 + 0.22 * down);
+					vec3 seen = above(SCREEN_UV, vec2(floor(sway + 0.5), -(down + high - 0.5)) * one, clamp(0.8 + 0.11 * down + 1.5 * (1.0 - shine), 0.0, 4.0));
+					c += seen * clamp(shine * reflect_ * 0.95 * exp(-down / (3.0 + 6.0 * wet)) * (1.0 - smoothstep(20.0, 26.0, down)), 0.0, 0.9) * (vec3(1.0) - 0.6 * clamp(c, 0.0, 1.0));
 				}
 			}
 		}

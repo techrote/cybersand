@@ -145,8 +145,10 @@ func run() -> void:
 	current_scene = host
 	if not await until(func() -> bool:
 		wb = host.shared_workbench
+		if wb != null and "refused" in str(wb.message).to_lower() and wb.applied.is_empty(): return true      # no use in waiting for it
 		return wb != null and host.latest_snapshot != null and not wb.applied.is_empty() and not wb.busy(true) and not wb.presenting):
 		fail("the map did not open"); return
+	if wb.applied.is_empty(): fail("the map was refused"); return
 	if job.get("breakable",false) and not await until(func() -> bool: return wb.breakable.awake): fail("Breakable did not wake"); return
 	if not await pause(true): fail("no pause"); return
 	wb.workspace_layout.set_collapsed(true)

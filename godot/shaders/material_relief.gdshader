@@ -258,7 +258,7 @@ void fragment() {
 				// Still water shows lamps and depth. Stirred water breaks them up, and falling water is white with the light in it.
 				float deep = c.z == 0.0 ? 30.0 : c.z, clear_ = tint.a, stir = stay.b, falls = clamp(stay.a, 0.0, 1.0);
 				float crest = sin(cell.x * 0.37 + clock * 1.9 + sin(cell.x * 0.11 - clock * 0.7) * 2.0) * 0.5 + 0.5, net = sin(cell.x * 0.21 + sin(cell.y * 0.17 + clock * 0.9) * 2.2 + clock * 0.6) * sin(cell.x * 0.13 - cell.y * 0.19 + clock * 0.7);
-				net = pow(1.0 - abs(net), 6.0); add = add * mix(1.0, 0.72, clear_ * (1.0 - falls)) + arriving.rgb * tint.rgb * net * (0.10 + 0.22 * stir) * clear_ * exp(-deep * 0.05);
+				net = pow(1.0 - abs(net), 6.0); add = add * mix(1.0, mix(0.62, 0.34, min(deep / 24.0, 1.0)), clear_ * (1.0 - falls) * min(how_reflect, 1.0)) + arriving.rgb * tint.rgb * net * (0.10 + 0.22 * stir) * clear_ * exp(-deep * 0.05);
 				if (deep < 2.5) add += arriving.rgb * mix(tint.rgb, vec3(1.0), 0.6) * (deep < 1.5 ? 0.30 + 0.75 * crest * crest + 0.5 * stir : 0.12 + 0.25 * crest) * polish;
 				float run = smooth_noise(vec2(cell.x * 0.85, cell.y * 0.16 - clock * 5.5)) * 0.65 + smooth_noise(vec2(cell.x * 1.9 + 7.0, cell.y * 0.34 - clock * 8.0)) * 0.35; add += arriving.rgb * mix(tint.rgb, vec3(1.0), 0.7) * falls * (0.10 + 1.5 * run * run * run);
 				float fleck = step(0.80 - 0.30 * stir, smooth_noise(cell * vec2(0.55, 0.9) + vec2(clock * 1.3, -clock * 0.4))) * stir * (1.0 - smoothstep(1.0, 7.0, deep)); add += arriving.rgb * fleck * 0.45;
