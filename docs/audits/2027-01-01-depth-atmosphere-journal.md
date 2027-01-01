@@ -32,3 +32,68 @@ Glowing tiles were round lamps: up to 169 a cell, each with a march of up to 20 
 - `material_optics.gd` is generated from the catalogue: 276 Solids, 73 of them above 255, with 50 named or measured exceptions.
 - `depth_field.gd` draws the rectangles the solver has installed, tile by tile, from either owner of the colliders.
 - `test_depth_field.gd` asks the solver about 75,744 places in the laboratory: none differ. It covers twins, high numbers, loose matter, a one-way deck, a ladder, a falling slab and the change back to fixed supports.
+
+## 3. Light as light
+
+- The radiance cascade replaced the round lamps. A first version was too dim, then the medium was averaged for far rays, which halved its cost.
+- That change left half of the medium's blocks never refreshed, because they shared a take-turns rule with the tiles. Wrong-coloured squares gave it away in the Arsenal. Fixed.
+- Loose parts of rear layers were shaded as the wall they passed. They now have outlines of their own.
+
+## 4. Darkness first
+
+The owner asked for darkness as the measure: 0 to 20 % daylight, a true zero, no fake light.
+
+- **Floors found and removed:** unlit haze, unlit smoke and steam, the tint of unlit air, a constant in the edge light, the far view at half brightness, 45 % on actors, and painted marks on decks and ladders. The first four fade out below 35 % daylight. The last three are named settings.
+- **Colour bounce first made light.** It was multiplied by the display gain on each round and filled whole rooms with green. It is now divided by that gain and loses over a third each round at any setting.
+- **A lit spot that would not hold still** near the door pin was an existing marker on supports, present with every new effect off.
+- **A thick crystal went black at its core.** Panes counted as opaque bodies. Fixed.
+
+`dark.py`, exposure fixed, bloom off, share of pixels at 2/255 or less:
+
+| View | 0 % | 10 % | 60 % | Left without any light |
+| --- | --- | --- | --- | --- |
+| Night Works, door | 0.38 | 0.01 | 0 | 1.00 |
+| Night Works, roof | 0.39 | 0.08 | 0 | 1.00 |
+| Night Garden, hall | 0.01 | 0 | 0 | 1.00 |
+| Pressure, decks | 0.06 | 0.00 | 0 | 0.98 |
+| Pressure, mill | 0.71 | 0.01 | 0 | 1.00 |
+| Industry, machines | 0.11 | 0.00 | 0 | 1.00 |
+
+What remains on the Pressure decks is names, lit visors and a shadow tint of 2/255 under decks.
+
+![Two moods](2027-01-01-depth-atmosphere/two-moods.jpg)
+![Darkness](2027-01-01-depth-atmosphere/darkness.jpg)
+![Legibility](2027-01-01-depth-atmosphere/legibility.jpg)
+![Before and after](2027-01-01-depth-atmosphere/before-after.jpg)
+
+## 5. Cost
+
+TITAN RTX, 581.80, Forward+, 1600 x 900, vsync off, simulation running, same scene, camera and lights. Old means this build with the new light at 0. Mean and 99th percentile in ms of GPU time.
+
+| Scene | Tier | Light pass, old | Light pass, new | All GPU, old | All GPU, new |
+| --- | --- | --- | --- | --- | --- |
+| Pressure, 480 x 270 cells, 12 lamps | Performance | 0.73 / 0.81 | 0.49 / 0.66 | 1.75 / 2.45 | 1.57 / 2.28 |
+| | Balanced | 1.05 / 1.72 | 0.55 / 0.81 | 2.04 / 2.70 | 1.64 / 2.38 |
+| | High | 1.00 / 1.02 | 1.93 / 2.53 | 1.99 / 2.01 | 3.02 / 3.63 |
+| Acid cascade, 1460 x 882 cells, 1 lamp | Performance | 1.76 / 4.00 | 2.52 / 3.64 | 2.81 / 5.52 | 3.91 / 5.22 |
+| | Balanced | 5.46 / 6.35 | 3.07 / 3.71 | 6.95 / 8.30 | 4.67 / 5.65 |
+| | High | 5.44 / 6.12 | 4.12 / 4.67 | 6.92 / 7.65 | 5.70 / 6.56 |
+
+The final lighting step alone went from 3.19 to 0.48 ms in the acid scene and from 0.51 to 0.13 in the district.
+
+- High costs more than before in small views. It is not the default.
+- The old Performance row in the acid scene ran first, before the collapse: its frames were 5 ms against 26 later, and its shadow work a third. Without the shadow step the means are 1.39 old and 1.60 new, so there the new light does cost slightly more.
+- Frame time is set by the simulation in both scenes, near 18 and 38 ms, and did not change.
+- No P400 was available. The owner's 98 ms is not remeasured.
+
+## 6. Checks
+
+- `gate.py` on native Vulkan: 14 of 14, two of them new.
+- `test_depth_field.gd`: 736 checks. `test_strata_optical_renderer.gd`: 420, with all 329 materials in one picture.
+- Passed: Deckwalker traversal, Pressure District, back walls, strata document, visual overhaul.
+- `test_workbench_playbook.gd` fails in this local setup on the baseline too, with the same two messages.
+- The native library is the committed one. Its source inputs did not change and its digest matches its record. It was not rebuilt here.
+
+## 7. The former picture is kept
+
+Maps without air of their own start with **As before**. Against the baseline build, out of the box, the Industry view is the same in every pixel. The Arsenal and Freight views differ in 0.09 % and 0.17 % of pixels, where things blink or move. The baseline differs from itself by the same share.

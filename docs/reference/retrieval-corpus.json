@@ -320,6 +320,7 @@
     "architecture/quick-liquids.md",
     "reference/machine-roster-status.md",
     "architecture/depth-and-air.md",
+    "operations/depth-evaluation.md",
     "architecture/material-light-and-texture.md",
     "systems/architectural-generator.md",
     "systems/gen-places.md",

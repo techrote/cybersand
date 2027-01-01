@@ -10,7 +10,7 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
-[Depth, light and air](architecture/depth-and-air.md) covers how the lit renderer tells solid ground from scenery, lights from glowing surfaces and stays dark, with the [working journal](audits/2027-01-01-depth-atmosphere-journal.md).
+[Depth, light and air](architecture/depth-and-air.md) covers how the lit renderer tells solid ground from scenery, lights from glowing surfaces and stays dark, with the [working journal](audits/2027-01-01-depth-atmosphere-journal.md) and an [owner evaluation](operations/depth-evaluation.md).
 
 [Web Renaissance III](operations/web-renaissance-iii.md) tracks the current-main browser draft, evaluator and known limits.
 

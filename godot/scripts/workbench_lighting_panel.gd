@@ -41,7 +41,7 @@ const MACHINES := {"painted":true,"contact":true,"names":false}      # work with
 const PREVIEW := "WebGL preview · No shadows, mount damage, material relief or automatic lights."
 const PREVIEW_KEYS := ["ambient", "placed", "torch"]
 var wb: Control
-var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0,"follow":true}).merged(DEPTH).merged(CyberAirPresets.values("industrial"))
+var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0,"follow":true}).merged(DEPTH).merged(CyberAirPresets.values("before"))
 var _air_page: VBoxContainer
 var _air_rows := {}                        # value -> [slider, figure, switch or null]
 var _before := {}                          # what a row was at before it was switched off
@@ -72,6 +72,8 @@ func mount(bench: Control) -> void:
 	for argument: String in OS.get_cmdline_user_args():           # --picture=performance, balanced or high
 		if argument.begins_with("--picture="): values.quality = float(maxi(0,["performance","balanced","high"].find(argument.trim_prefix("--picture="))))
 		if argument.begins_with("--picture="): values.volume = values.quality
+		# --air=industrial and the like: what maps without air of their own start with, this time.
+		if argument.begins_with("--air=") and CyberAirPresets.PRESETS.has(argument.trim_prefix("--air=")): values.merge(CyberAirPresets.values(argument.trim_prefix("--air=")),true)
 	var box := VBoxContainer.new()
 	add_child(box)
 	var top := HBoxContainer.new()

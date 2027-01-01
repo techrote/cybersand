@@ -59,6 +59,7 @@ This is a picture, not fog of war. Nothing about what actors perceive has change
 
 | Choice | Meaning |
 | --- | --- |
+| As before | The picture from before this work. What a map without its own air starts with |
 | Neutral industrial, Containment, Dust and steam, Deep recess, Clear air | Air that leaves daylight alone |
 | Oppressive dark, Luminous night | Moods that also set daylight, and give it back when left |
 | The map's own | What the author kept, with up to 12 zones that fade into each other at the camera |
@@ -86,7 +87,8 @@ Compatibility keeps its plain picture and gets none of this.
 
 ## Design choices
 
-- **The new light is on by default where lighting is on.** Balanced costs less than the old pass. Setting Glowing surfaces to 0 brings the round lamps back.
+- **Maps without their own air look as before.** The other choice was to turn the new light on everywhere, where it costs less at Balanced. It is one click or `--air=industrial`. To make it the default, name `industrial` where the lighting panel names `before`.
+- **The Pressure District has air of its own**, so it does look different. Removing `map.air` in `pressure_district_art.gd` reverses it.
 - **Panes now cast a lighter shadow on rear layers**, 44 % and not full. Maps with strata shadows and glass look slightly lighter there. Reversing it is one number in `optics.py`.
 - **Decks and ladders dim with daylight.** Their marking stays at half strength in full dark unless Actors in the dark is lowered.
 - DOOM2oo3 at `d50d6b6b` was read for its separation of emitters from ambient fill and its source-radius shadows. No code was taken.
