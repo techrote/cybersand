@@ -41,5 +41,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-021](EL-021.md) | Sighted finite depot: stale or missing local observation versus live delivery | 1,296 symbolic cases, 9,077 assertions; no native or production qualification. |
 
+| [EL-022](EL-022.md) | Physical Stone Grinder: continuous settling, blocked-port retry and ordinary drop | 2,726 symbolic cases, 19,913 assertions; no native/production qualification. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

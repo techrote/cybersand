@@ -144,3 +144,8 @@
 ## 2027-01-01 00:45 UTC — EL-021 sighted finite depot
 - Verified exact parent f7dbc402 and physical runtime ff4e6f04. Source distinguishes optional 81-cell reads after effects, suspended early return, and copied frame/runtime tick metadata. Proposed display-only survey and separate finite delivery receipt; no new production ID or engine change.
 - 1,296 symbolic cases, 9,077 V8 assertions, zero failures; stale/omitted/suspended, live blocker, cancel, replay and capacity controls, plus explicit recovery. Native patch behavior and actual reuse of finite stock owner remain unqualified.
+
+## 2027-01-01 01:45 UTC — EL-022 supported settle pocket and blocked-port distinction
+- Exact parent `3527a51135a7ddedc45f0b40634e88602c3222a9`; source owner and worker blobs verified. Cloud read-only shell ran a small Node oracle without building or taking foreground. No native runtime, production files or IDs changed.
+- 2,726 symbolic cases, 19,913 assertions, exit 0: interrupted support/speed/spin resets the streak, ordinary release does not install, 360-turn timeout retains body, blocked port preserves charge, retry admits and pays once, recovery depends on proximity/clearance. Native mount geometry, actual Stone/Sand and asynchronous worker receipt races remain unqualified.
+- Authoring takeaway: supported settle pocket and clear ports are independent requirements. Include an explicit obstructed-pocket teaching control and recover/reposition the same U23 body rather than adding a replacement.
