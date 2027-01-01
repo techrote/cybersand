@@ -237,3 +237,34 @@ Discarded:
 
 Kept from that work: joined vessels do level under shipped Gameplay, by about tick
 1,800. The witness stopped at 1,500, so its "never level" was wrong.
+
+
+## Entry 7 · Reconciliation on 1 January 2027
+
+The lead at `6e447fcd3f` was already a parent of gameplay `bcb8c8e811`.
+The latter supplies the [Windows journal](2026-12-31-waveflow-renaissance-2-windows.md),
+the live Workbench page, the ramp measurement and the independent picture beat.
+The [character study](2026-12-31-waveflow-renaissance-2-character.md)
+at `c7b5b990da` contributes its findings and head-flow probe. The probe now sets
+a simulation region so that levelling actually runs. No rejected laws were imported.
+The [pool journal](2026-12-31-waveflow-renaissance-2-workers.md) includes both
+528-row sweeps and the corrected paced comparison.
+
+Displacement `ddc6e2d930` plus the pending vacancy-word cache answered the
+same ordered searches as the reference in [69,866 checks](waveflow-renaissance-2/room-donor.txt).
+Default slab destination work fell from 362 to 65 ms in that run. The
+[early levelling trial](waveflow-renaissance-2/hft.txt) slowed mixed.
+The [later trial](waveflow-renaissance-2/head-donor.txt) reduced the same
+window within that comparison from 21–22 to 14–15 ms with matching hashes.
+It also retained the failure to sleep at 24,000 ticks. Strong motion had
+promoted distant Water to coarse cadence and removed settling at the same
+time. The integrated law keeps far damping during that promotion. The test
+again requires sleep after 9,000 ticks and checks quantity.
+
+The [gallery failures](waveflow-renaissance-2/gallery-donor.txt) prompted
+explicit checks of all 23 entries, including the original owner's slot and
+the six appended starts. Earlier [Windows timings](waveflow-renaissance-2/measure.txt),
+[picture cadence](waveflow-renaissance-2/measure-beat.txt),
+[retuning](waveflow-renaissance-2/measure-live.txt) and
+[native ticks](waveflow-renaissance-2/native.txt) describe the donor builds.
+See the [protected source transition](2027-01-01-waveflow-ii-source-transition.md).

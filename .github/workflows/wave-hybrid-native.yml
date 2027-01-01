@@ -26,7 +26,8 @@ jobs:
       fail-fast: false
       matrix:
         target: [wave-hybrid-test, wave-hybrid-sanitize, wave-hybrid-thread-sanitize, wave-spill-test, wave-spill-sanitize, wave-spill-thread-sanitize,
-                 wave-rows-test, wave-rows-sanitize, wave-rows-thread-sanitize, wave-options-test, wave-options-sanitize, wave-options-thread-sanitize]
+                 wave-rows-test, wave-rows-sanitize, wave-rows-thread-sanitize, wave-options-test, wave-options-sanitize, wave-options-thread-sanitize,
+                 objectshard-room-test, objectshard-room-sanitize, worker-policy-test, worker-pool-test]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

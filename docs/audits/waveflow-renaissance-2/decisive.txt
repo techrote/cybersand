@@ -1,0 +1,90 @@
+round=1 frame=4 rooms    w=5  used=5  tick mean=  6.436 p95=  7.543 p99=  8.535 late=1 | frame work mean= 4.184 p95= 4.364 p99= 5.063 | cpu per tick=  39.86 ms hash=539c4814f4dd9846
+round=1 frame=4 rooms    w=6  used=6  tick mean=  5.452 p95=  6.414 p99=  7.464 late=0 | frame work mean= 4.188 p95= 4.378 p99= 5.108 | cpu per tick=  39.99 ms hash=539c4814f4dd9846
+round=1 frame=4 rooms    w=7  used=7  tick mean=  5.319 p95=  6.158 p99=  7.107 late=0 | frame work mean= 4.498 p95= 5.832 p99= 6.551 | cpu per tick=  43.13 ms hash=539c4814f4dd9846
+round=1 frame=4 rooms    w=8  used=8  tick mean=  4.886 p95=  5.796 p99=  7.891 late=0 | frame work mean= 4.379 p95= 5.033 p99= 8.606 | cpu per tick=  43.64 ms hash=539c4814f4dd9846
+round=1 frame=4 rooms    w=10 used=10 tick mean=  4.755 p95=  5.972 p99=  7.091 late=0 | frame work mean= 5.301 p95= 7.953 p99= 8.786 | cpu per tick=  48.31 ms hash=539c4814f4dd9846
+round=1 frame=8 rooms    w=5  used=5  tick mean=  6.827 p95=  8.066 p99=  9.955 late=2 | frame work mean= 8.310 p95= 8.830 p99= 9.673 | cpu per tick=  49.39 ms hash=539c4814f4dd9846
+round=1 frame=8 rooms    w=6  used=6  tick mean=  6.433 p95=  7.268 p99= 18.685 late=7 | frame work mean= 8.737 p95= 9.668 p99=16.912 | cpu per tick=  51.15 ms hash=539c4814f4dd9846
+round=1 frame=8 rooms    w=7  used=7  tick mean=  5.494 p95=  6.394 p99=  7.727 late=0 | frame work mean= 8.703 p95=10.000 p99=16.567 | cpu per tick=  51.57 ms hash=539c4814f4dd9846
+round=1 frame=8 rooms    w=8  used=8  tick mean=  5.587 p95=  6.850 p99=  7.799 late=0 | frame work mean= 9.451 p95=11.852 p99=12.953 | cpu per tick=  55.05 ms hash=539c4814f4dd9846
+round=1 frame=8 rooms    w=10 used=10 tick mean=  5.672 p95=  8.521 p99= 12.295 late=1 | frame work mean=10.297 p95=13.988 p99=18.842 | cpu per tick=  56.13 ms hash=539c4814f4dd9846
+round=1 frame=4 mixed    w=5  used=5  tick mean=  6.469 p95=  9.319 p99= 10.563 late=1 | frame work mean= 4.575 p95= 7.568 p99=10.265 | cpu per tick=  37.45 ms hash=df188b2cd308b852
+round=1 frame=4 mixed    w=6  used=6  tick mean=  5.772 p95=  7.990 p99=  9.576 late=0 | frame work mean= 4.377 p95= 5.995 p99= 7.358 | cpu per tick=  39.21 ms hash=df188b2cd308b852
+round=1 frame=4 mixed    w=7  used=7  tick mean=  5.371 p95=  7.431 p99=  8.326 late=0 | frame work mean= 4.900 p95= 6.665 p99= 7.692 | cpu per tick=  41.91 ms hash=df188b2cd308b852
+round=1 frame=4 mixed    w=8  used=8  tick mean=  5.314 p95=  6.942 p99=  8.026 late=0 | frame work mean= 5.095 p95= 6.824 p99= 8.526 | cpu per tick=  45.13 ms hash=df188b2cd308b852
+round=1 frame=4 mixed    w=10 used=10 tick mean=  5.349 p95=  6.691 p99=  7.679 late=0 | frame work mean= 6.502 p95= 8.609 p99= 9.157 | cpu per tick=  45.82 ms hash=df188b2cd308b852
+round=1 frame=8 mixed    w=5  used=5  tick mean=  5.357 p95=  6.632 p99=  7.089 late=1 | frame work mean= 8.172 p95= 8.389 p99= 8.538 | cpu per tick=  41.67 ms hash=df188b2cd308b852
+round=1 frame=8 mixed    w=6  used=6  tick mean=  4.925 p95=  6.360 p99=  7.348 late=0 | frame work mean= 8.297 p95= 8.674 p99= 9.180 | cpu per tick=  43.43 ms hash=df188b2cd308b852
+round=1 frame=8 mixed    w=7  used=7  tick mean=  5.420 p95=  7.509 p99=  8.899 late=0 | frame work mean= 9.117 p95=11.392 p99=12.707 | cpu per tick=  48.75 ms hash=df188b2cd308b852
+round=1 frame=8 mixed    w=8  used=8  tick mean=  5.262 p95=  7.815 p99= 16.710 late=8 | frame work mean= 9.426 p95=11.938 p99=16.950 | cpu per tick=  50.42 ms hash=df188b2cd308b852
+round=1 frame=8 mixed    w=10 used=10 tick mean=  5.103 p95=  6.954 p99=  8.516 late=0 | frame work mean=10.112 p95=13.129 p99=14.440 | cpu per tick=  52.97 ms hash=df188b2cd308b852
+round=1 frame=4 glug     w=5  used=5  tick mean=  1.899 p95=  2.232 p99=  2.503 late=1 | frame work mean= 4.076 p95= 4.239 p99= 4.291 | cpu per tick=  19.00 ms hash=5e996bba716d2382
+round=1 frame=4 glug     w=6  used=6  tick mean=  1.879 p95=  2.285 p99=  2.603 late=0 | frame work mean= 4.104 p95= 4.256 p99= 4.371 | cpu per tick=  19.84 ms hash=5e996bba716d2382
+round=1 frame=4 glug     w=7  used=7  tick mean=  1.888 p95=  2.365 p99=  3.560 late=0 | frame work mean= 4.109 p95= 4.274 p99= 4.553 | cpu per tick=  20.19 ms hash=5e996bba716d2382
+round=1 frame=4 glug     w=8  used=7  tick mean=  2.030 p95=  2.826 p99=  3.533 late=0 | frame work mean= 4.190 p95= 4.509 p99= 5.831 | cpu per tick=  19.98 ms hash=5e996bba716d2382
+round=1 frame=4 glug     w=10 used=10 tick mean=  2.255 p95=  3.217 p99=  5.869 late=2 | frame work mean= 4.308 p95= 5.540 p99= 6.891 | cpu per tick=  20.74 ms hash=5e996bba716d2382
+round=1 frame=8 glug     w=5  used=5  tick mean=  1.959 p95=  2.414 p99=  2.596 late=1 | frame work mean= 8.172 p95= 8.419 p99= 8.589 | cpu per tick=  26.90 ms hash=5e996bba716d2382
+round=1 frame=8 glug     w=6  used=6  tick mean=  2.423 p95=  2.846 p99= 14.258 late=8 | frame work mean= 8.287 p95= 8.472 p99=14.280 | cpu per tick=  27.97 ms hash=5e996bba716d2382
+round=1 frame=8 glug     w=7  used=7  tick mean=  2.087 p95=  2.782 p99=  3.978 late=0 | frame work mean= 8.286 p95= 8.818 p99=11.932 | cpu per tick=  28.29 ms hash=5e996bba716d2382
+round=1 frame=8 glug     w=8  used=7  tick mean=  2.015 p95=  2.486 p99=  2.734 late=0 | frame work mean= 8.214 p95= 8.545 p99= 8.835 | cpu per tick=  28.67 ms hash=5e996bba716d2382
+round=1 frame=8 glug     w=10 used=7  tick mean=  1.889 p95=  2.336 p99=  2.615 late=0 | frame work mean= 8.129 p95= 8.342 p99= 8.528 | cpu per tick=  27.66 ms hash=5e996bba716d2382
+round=2 frame=4 rooms    w=5  used=5  tick mean=  5.856 p95=  6.925 p99=  7.506 late=1 | frame work mean= 4.140 p95= 4.300 p99= 4.456 | cpu per tick=  37.33 ms hash=539c4814f4dd9846
+round=2 frame=4 rooms    w=6  used=6  tick mean=  5.603 p95=  6.732 p99=  7.783 late=0 | frame work mean= 4.243 p95= 4.536 p99= 5.957 | cpu per tick=  40.46 ms hash=539c4814f4dd9846
+round=2 frame=4 rooms    w=7  used=7  tick mean=  4.821 p95=  5.432 p99=  5.921 late=0 | frame work mean= 4.176 p95= 4.331 p99= 4.492 | cpu per tick=  40.22 ms hash=539c4814f4dd9846
+round=2 frame=4 rooms    w=8  used=8  tick mean=  4.857 p95=  5.677 p99=  7.053 late=0 | frame work mean= 4.369 p95= 5.381 p99= 7.018 | cpu per tick=  44.30 ms hash=539c4814f4dd9846
+round=2 frame=4 rooms    w=10 used=10 tick mean=  5.004 p95=  6.378 p99=  7.471 late=0 | frame work mean= 5.637 p95= 8.215 p99= 9.439 | cpu per tick=  51.47 ms hash=539c4814f4dd9846
+round=2 frame=8 rooms    w=5  used=5  tick mean=  5.988 p95=  6.994 p99=  8.060 late=1 | frame work mean= 8.198 p95= 8.402 p99= 8.578 | cpu per tick=  46.00 ms hash=539c4814f4dd9846
+round=2 frame=8 rooms    w=6  used=6  tick mean=  5.674 p95=  6.547 p99=  7.179 late=0 | frame work mean= 8.334 p95= 8.654 p99= 9.138 | cpu per tick=  49.10 ms hash=539c4814f4dd9846
+round=2 frame=8 rooms    w=7  used=7  tick mean=  5.504 p95=  6.348 p99=  7.786 late=1 | frame work mean= 8.705 p95= 9.681 p99=11.858 | cpu per tick=  51.77 ms hash=539c4814f4dd9846
+round=2 frame=8 rooms    w=8  used=8  tick mean=  4.785 p95=  5.434 p99=  5.764 late=0 | frame work mean= 8.535 p95= 9.616 p99=10.477 | cpu per tick=  51.66 ms hash=539c4814f4dd9846
+round=2 frame=8 rooms    w=10 used=10 tick mean=  4.924 p95=  5.846 p99=  7.580 late=4 | frame work mean=10.099 p95=14.026 p99=17.843 | cpu per tick=  56.51 ms hash=539c4814f4dd9846
+round=2 frame=4 mixed    w=5  used=5  tick mean=  5.395 p95=  6.848 p99=  7.957 late=1 | frame work mean= 4.137 p95= 4.319 p99= 4.422 | cpu per tick=  33.88 ms hash=df188b2cd308b852
+round=2 frame=4 mixed    w=6  used=6  tick mean=  4.889 p95=  7.078 p99=  7.759 late=0 | frame work mean= 4.378 p95= 6.066 p99= 6.787 | cpu per tick=  35.66 ms hash=df188b2cd308b852
+round=2 frame=4 mixed    w=7  used=7  tick mean=  5.563 p95=  7.993 p99=  9.809 late=4 | frame work mean= 5.093 p95= 7.743 p99=10.749 | cpu per tick=  41.95 ms hash=df188b2cd308b852
+round=2 frame=4 mixed    w=8  used=8  tick mean=  5.134 p95=  7.253 p99=  8.603 late=0 | frame work mean= 5.415 p95= 7.287 p99= 9.265 | cpu per tick=  44.72 ms hash=df188b2cd308b852
+round=2 frame=4 mixed    w=10 used=10 tick mean=  4.878 p95=  6.483 p99=  7.215 late=0 | frame work mean= 5.941 p95= 8.153 p99= 9.257 | cpu per tick=  50.42 ms hash=df188b2cd308b852
+round=2 frame=8 mixed    w=5  used=5  tick mean=  5.274 p95=  6.482 p99=  7.026 late=1 | frame work mean= 8.198 p95= 8.370 p99= 8.976 | cpu per tick=  41.22 ms hash=df188b2cd308b852
+round=2 frame=8 mixed    w=6  used=6  tick mean=  5.090 p95=  6.875 p99=  8.104 late=0 | frame work mean= 8.423 p95= 9.144 p99=12.866 | cpu per tick=  43.88 ms hash=df188b2cd308b852
+round=2 frame=8 mixed    w=7  used=7  tick mean=  4.988 p95=  6.699 p99=  7.740 late=0 | frame work mean= 8.491 p95= 9.968 p99=11.748 | cpu per tick=  46.91 ms hash=df188b2cd308b852
+round=2 frame=8 mixed    w=8  used=8  tick mean=  4.602 p95=  6.001 p99=  6.474 late=0 | frame work mean= 8.676 p95=10.464 p99=11.759 | cpu per tick=  48.40 ms hash=df188b2cd308b852
+round=2 frame=8 mixed    w=10 used=10 tick mean=  4.678 p95=  5.996 p99=  9.114 late=0 | frame work mean=10.107 p95=12.560 p99=13.916 | cpu per tick=  53.44 ms hash=df188b2cd308b852
+round=2 frame=4 glug     w=5  used=5  tick mean=  2.179 p95=  2.606 p99=  3.054 late=1 | frame work mean= 4.102 p95= 4.257 p99= 4.439 | cpu per tick=  19.59 ms hash=5e996bba716d2382
+round=2 frame=4 glug     w=6  used=6  tick mean=  2.199 p95=  2.760 p99= 10.174 late=3 | frame work mean= 4.244 p95= 4.379 p99= 7.364 | cpu per tick=  19.71 ms hash=5e996bba716d2382
+round=2 frame=4 glug     w=7  used=7  tick mean=  2.117 p95=  2.684 p99=  3.022 late=0 | frame work mean= 4.149 p95= 4.461 p99= 5.065 | cpu per tick=  20.10 ms hash=5e996bba716d2382
+round=2 frame=4 glug     w=8  used=7  tick mean=  1.954 p95=  2.543 p99=  2.689 late=0 | frame work mean= 4.095 p95= 4.244 p99= 4.382 | cpu per tick=  19.89 ms hash=5e996bba716d2382
+round=2 frame=4 glug     w=10 used=10 tick mean=  2.317 p95=  3.121 p99= 17.329 late=3 | frame work mean= 4.287 p95= 5.266 p99= 7.190 | cpu per tick=  20.77 ms hash=5e996bba716d2382
+round=2 frame=8 glug     w=5  used=5  tick mean=  2.405 p95=  4.214 p99= 10.748 late=4 | frame work mean= 8.405 p95= 9.664 p99=11.848 | cpu per tick=  27.17 ms hash=5e996bba716d2382
+round=2 frame=8 glug     w=6  used=6  tick mean=  1.830 p95=  2.198 p99=  2.511 late=0 | frame work mean= 8.134 p95= 8.338 p99= 8.634 | cpu per tick=  27.08 ms hash=5e996bba716d2382
+round=2 frame=8 glug     w=7  used=7  tick mean=  2.263 p95=  3.045 p99= 10.075 late=4 | frame work mean= 8.270 p95= 8.591 p99=10.928 | cpu per tick=  27.55 ms hash=5e996bba716d2382
+round=2 frame=8 glug     w=8  used=8  tick mean=  2.104 p95=  2.554 p99=  3.887 late=0 | frame work mean= 8.302 p95= 8.721 p99=10.092 | cpu per tick=  28.69 ms hash=5e996bba716d2382
+round=2 frame=8 glug     w=10 used=8  tick mean=  2.174 p95=  2.925 p99= 12.582 late=2 | frame work mean= 8.426 p95= 9.784 p99=12.217 | cpu per tick=  28.20 ms hash=5e996bba716d2382
+round=3 frame=4 rooms    w=5  used=5  tick mean=  6.187 p95=  7.849 p99= 10.789 late=1 | frame work mean= 4.235 p95= 4.354 p99= 9.593 | cpu per tick=  38.41 ms hash=539c4814f4dd9846
+round=3 frame=4 rooms    w=6  used=6  tick mean=  5.812 p95=  7.349 p99= 14.690 late=6 | frame work mean= 4.304 p95= 4.530 p99= 8.403 | cpu per tick=  40.51 ms hash=539c4814f4dd9846
+round=3 frame=4 rooms    w=7  used=7  tick mean=  5.404 p95=  6.640 p99=  8.863 late=0 | frame work mean= 4.646 p95= 6.750 p99= 9.279 | cpu per tick=  42.98 ms hash=539c4814f4dd9846
+round=3 frame=4 rooms    w=8  used=8  tick mean=  5.623 p95=  7.755 p99= 16.505 late=7 | frame work mean= 5.376 p95= 9.652 p99=13.461 | cpu per tick=  45.40 ms hash=539c4814f4dd9846
+round=3 frame=4 rooms    w=10 used=10 tick mean=  5.140 p95=  6.427 p99=  7.877 late=0 | frame work mean= 5.846 p95= 8.536 p99=10.273 | cpu per tick=  52.93 ms hash=539c4814f4dd9846
+round=3 frame=8 rooms    w=5  used=5  tick mean=  6.461 p95=  7.690 p99=  8.235 late=1 | frame work mean= 8.316 p95= 8.666 p99= 9.394 | cpu per tick=  48.02 ms hash=539c4814f4dd9846
+round=3 frame=8 rooms    w=6  used=6  tick mean=  5.951 p95=  6.745 p99=  7.134 late=0 | frame work mean= 8.486 p95= 9.078 p99= 9.932 | cpu per tick=  50.46 ms hash=539c4814f4dd9846
+round=3 frame=8 rooms    w=7  used=7  tick mean=  4.856 p95=  5.502 p99=  5.912 late=0 | frame work mean= 8.218 p95= 8.397 p99= 8.613 | cpu per tick=  48.75 ms hash=539c4814f4dd9846
+round=3 frame=8 rooms    w=8  used=8  tick mean=  5.056 p95=  5.835 p99=  6.667 late=0 | frame work mean= 8.635 p95=10.305 p99=12.773 | cpu per tick=  52.81 ms hash=539c4814f4dd9846
+round=3 frame=8 rooms    w=10 used=10 tick mean=  4.494 p95=  5.226 p99=  5.698 late=0 | frame work mean= 8.829 p95=11.586 p99=12.179 | cpu per tick=  55.13 ms hash=539c4814f4dd9846
+round=3 frame=4 mixed    w=5  used=5  tick mean=  5.400 p95=  6.785 p99=  7.270 late=1 | frame work mean= 4.160 p95= 4.365 p99= 4.701 | cpu per tick=  33.97 ms hash=df188b2cd308b852
+round=3 frame=4 mixed    w=6  used=6  tick mean=  5.092 p95=  6.972 p99=  7.905 late=0 | frame work mean= 4.315 p95= 5.472 p99= 6.171 | cpu per tick=  36.35 ms hash=df188b2cd308b852
+round=3 frame=4 mixed    w=7  used=7  tick mean=  5.245 p95=  7.256 p99=  8.046 late=0 | frame work mean= 5.026 p95= 6.667 p99= 7.527 | cpu per tick=  41.25 ms hash=df188b2cd308b852
+round=3 frame=4 mixed    w=8  used=8  tick mean=  5.846 p95=  8.182 p99= 12.944 late=6 | frame work mean= 5.760 p95= 8.386 p99=12.091 | cpu per tick=  46.52 ms hash=df188b2cd308b852
+round=3 frame=4 mixed    w=10 used=10 tick mean=  5.237 p95=  6.857 p99=  8.505 late=0 | frame work mean= 6.475 p95= 9.059 p99=10.521 | cpu per tick=  49.01 ms hash=df188b2cd308b852
+round=3 frame=8 mixed    w=5  used=5  tick mean=  6.616 p95=  9.745 p99= 13.795 late=2 | frame work mean= 8.761 p95=11.582 p99=14.627 | cpu per tick=  46.15 ms hash=df188b2cd308b852
+round=3 frame=8 mixed    w=6  used=6  tick mean=  6.115 p95=  8.710 p99= 15.113 late=13 | frame work mean= 9.020 p95=11.967 p99=20.880 | cpu per tick=  46.36 ms hash=df188b2cd308b852
+round=3 frame=8 mixed    w=7  used=7  tick mean=  4.781 p95=  6.265 p99=  6.830 late=0 | frame work mean= 8.344 p95= 8.942 p99=11.780 | cpu per tick=  45.59 ms hash=df188b2cd308b852
+round=3 frame=8 mixed    w=8  used=8  tick mean=  5.619 p95=  7.495 p99= 15.137 late=6 | frame work mean= 9.875 p95=13.102 p99=17.736 | cpu per tick=  51.87 ms hash=df188b2cd308b852
+round=3 frame=8 mixed    w=10 used=10 tick mean=  4.671 p95=  6.317 p99=  6.943 late=0 | frame work mean= 9.960 p95=12.542 p99=13.441 | cpu per tick=  53.26 ms hash=df188b2cd308b852
+round=3 frame=4 glug     w=5  used=5  tick mean=  2.261 p95=  2.811 p99=  3.170 late=1 | frame work mean= 4.206 p95= 4.581 p99= 5.005 | cpu per tick=  19.38 ms hash=5e996bba716d2382
+round=3 frame=4 glug     w=6  used=6  tick mean=  2.105 p95=  2.588 p99=  3.160 late=0 | frame work mean= 4.120 p95= 4.327 p99= 4.536 | cpu per tick=  19.64 ms hash=5e996bba716d2382
+round=3 frame=4 glug     w=7  used=7  tick mean=  1.950 p95=  2.411 p99=  2.743 late=0 | frame work mean= 4.150 p95= 4.393 p99= 4.591 | cpu per tick=  20.21 ms hash=5e996bba716d2382
+round=3 frame=4 glug     w=8  used=8  tick mean=  1.906 p95=  2.230 p99=  2.416 late=0 | frame work mean= 4.162 p95= 4.400 p99= 4.600 | cpu per tick=  20.24 ms hash=5e996bba716d2382
+round=3 frame=4 glug     w=10 used=7  tick mean=  1.876 p95=  2.246 p99=  2.438 late=0 | frame work mean= 4.117 p95= 4.292 p99= 4.459 | cpu per tick=  19.95 ms hash=5e996bba716d2382
+round=3 frame=8 glug     w=5  used=5  tick mean=  2.104 p95=  2.481 p99= 12.222 late=4 | frame work mean= 8.193 p95= 8.373 p99= 9.256 | cpu per tick=  26.88 ms hash=5e996bba716d2382
+round=3 frame=8 glug     w=6  used=6  tick mean=  1.840 p95=  2.184 p99=  2.304 late=0 | frame work mean= 8.101 p95= 8.266 p99= 8.444 | cpu per tick=  27.16 ms hash=5e996bba716d2382
+round=3 frame=8 glug     w=7  used=7  tick mean=  1.920 p95=  2.306 p99=  2.565 late=0 | frame work mean= 8.188 p95= 8.412 p99= 8.689 | cpu per tick=  28.13 ms hash=5e996bba716d2382
+round=3 frame=8 glug     w=8  used=7  tick mean=  1.958 p95=  2.449 p99=  2.903 late=0 | frame work mean= 8.176 p95= 8.448 p99= 8.768 | cpu per tick=  27.83 ms hash=5e996bba716d2382
+round=3 frame=8 glug     w=10 used=7  tick mean=  1.973 p95=  2.375 p99=  2.823 late=0 | frame work mean= 8.180 p95= 8.387 p99= 9.550 | cpu per tick=  28.56 ms hash=5e996bba716d2382

@@ -978,7 +978,9 @@ disturbed pools into tall columns and was removed (1 January 2027).
   units, each booked as consumed, up to `lod_crumb_limit` millionths of the World's
   Water over its lifetime. `crumb_units` reports the loss.
 - **Identity.** Interests, laws, timers and the loss are hashed and saved while the
-  option is on. Hybrid transport and bulk pressure pockets refuse it.
+  option is on. The loss total survives disabling detail and saving, so
+  re-enabling it does not renew the budget. The display uses the same integer
+  limit as the solver, based on held Water plus past loss. Hybrid transport and bulk pressure pockets refuse it.
 
 ## Cumulative 010A launch fidelity (12 December 2026)
 

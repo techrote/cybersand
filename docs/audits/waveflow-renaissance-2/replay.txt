@@ -1,0 +1,20 @@
+| most=2  vs best vs all  team | most=4  vs best vs all  team | most=6  vs best vs all  team | most=8  vs best vs all  team | most=12 vs best vs all  team
+win_bodies   |  1.00 ( 2)  1.00  ends  2  |  1.01 ( 4)  1.01  ends  4  |  1.02 ( 6)  1.02  ends  6  |  1.01 ( 7)  0.99  ends  8  |  1.03 (12)  1.03  ends 10
+win_curtain  |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.02 ( 6)  1.02  ends  6  |  1.02 ( 6)  1.01  ends  6  |  1.02 ( 6)  0.98  ends  6
+win_deep     |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.01 ( 6)  1.01  ends  6  |  1.02 ( 8)  1.02  ends  8  |  1.02 ( 8)  0.98  ends  8
+win_flood    |  1.00 ( 2)  1.00  ends  2  |  1.02 ( 4)  1.02  ends  4  |  1.02 ( 6)  1.02  ends  6  |  1.01 ( 8)  1.01  ends  8  |  1.12 (12)  1.12  ends  8
+win_glug     |  1.00 ( 2)  1.00  ends  2  |  1.02 ( 4)  1.02  ends  4  |  0.99 ( 6)  0.99  ends  6  |  0.98 ( 7)  0.96  ends  7  |  1.03 (10)  1.02  ends  8
+win_light    |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  0.99 ( 6)  0.99  ends  6  |  0.99 ( 6)  0.96  ends  5  |  1.02 (11)  0.93  ends  5
+win_mixed    |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.02 ( 6)  1.02  ends  6  |  1.05 ( 8)  1.05  ends  8  |  1.11 (10)  1.05  ends 10
+win_rooms    |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.03 ( 6)  1.03  ends  6  |  1.02 ( 8)  1.02  ends  8  |  1.12 (12)  1.12  ends 10
+win_slosh    |  1.00 ( 2)  1.00  ends  2  |  1.01 ( 4)  1.01  ends  4  |  1.01 ( 6)  1.01  ends  5  |  1.02 ( 8)  1.02  ends  8  |  1.03 ( 8)  0.88  ends  8
+wsl_bodies   |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.00 ( 6)  1.00  ends  6  |  1.02 ( 8)  1.02  ends  8  |  1.10 ( 9)  0.61  ends  8
+wsl_curtain  |  1.00 ( 2)  1.00  ends  2  |  1.02 ( 4)  1.02  ends  4  |  0.99 ( 6)  0.99  ends  4  |  1.00 ( 6)  0.90  ends  6  |  1.00 ( 6)  0.48  ends  6
+wsl_deep     |  1.00 ( 2)  1.00  ends  2  |  1.04 ( 4)  1.04  ends  4  |  0.98 ( 5)  0.65  ends  6  |  1.06 ( 7)  0.79  ends  7  |  0.99 ( 7)  0.30  ends  7
+wsl_flood    |  1.00 ( 2)  1.00  ends  2  |  1.02 ( 4)  1.02  ends  4  |  1.01 ( 6)  1.01  ends  6  |  1.01 ( 8)  1.01  ends  7  |  1.01 ( 8)  0.45  ends  7
+wsl_glug     |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.02 ( 6)  1.02  ends  6  |  0.99 ( 6)  0.86  ends  6  |  0.99 ( 6)  0.68  ends  6
+wsl_light    |  1.00 ( 2)  1.00  ends  2  |  1.04 ( 4)  1.04  ends  4  |  1.01 ( 4)  0.90  ends  5  |  0.97 ( 4)  0.58  ends  4  |  0.97 ( 4)  0.84  ends  4
+wsl_mixed    |  1.00 ( 2)  1.00  ends  2  |  1.03 ( 4)  1.03  ends  4  |  1.03 ( 6)  1.03  ends  6  |  1.07 ( 8)  1.07  ends  6  |  1.11 (10)  1.00  ends 12
+wsl_rooms    |  1.00 ( 2)  1.00  ends  2  |  1.05 ( 4)  1.05  ends  4  |  1.04 ( 6)  1.04  ends  6  |  1.02 ( 8)  1.02  ends  8  |  1.06 ( 8)  0.54  ends  9
+wsl_slosh    |  1.00 ( 2)  1.00  ends  2  |  1.02 ( 4)  1.02  ends  4  |  1.00 ( 6)  1.00  ends  6  |  1.07 ( 7)  1.01  ends  6  |  1.04 ( 7)  0.80  ends  6
+mean cost vs best fixed 1.020, vs all workers 0.959, worst 1.12
