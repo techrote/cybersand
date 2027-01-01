@@ -322,6 +322,7 @@ WORKBENCH_LAUNCH = {
     "test_cableworks_npc_trihex_original_stage": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage"),
     "test_cableworks_npc_goal_bounds": ("--map=cableworks",),
     "test_cableworks_npc_cancel_goal": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_pure"),
+    "test_cableworks_npc_stopped_goal": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_pure"),
     "test_cableworks_npc_goal_refresh": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--six-ticks"),
     "test_cableworks_npc_trihex_original_default": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--six-ticks"),
     "test_cableworks_npc_trihex_original_mirror": ("--map=cableworks", "--cable-desk", "--desk", "--pilot-by-instance", "--ride=cw_trihex", "--trihex-original-stage", "--cable-npc-mirror"),

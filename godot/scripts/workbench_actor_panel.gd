@@ -1009,9 +1009,12 @@ func refresh(force: bool = false) -> void:
 			_cable_goal_x.set_value_no_signal(float(a.spawn[0]))
 			_cable_goal_y.set_value_no_signal(float(a.spawn[1]))
 		var cable_session: Variant = wb.host.physical_actor_session
-		_cable_cancel_button.disabled = cable_session==null or not cable_session.has_cable_npc_goal(inspected)
+		var goal_state: Dictionary = cable_session.cable_npc_goal_state(inspected) if cable_session!=null else {}
+		_cable_cancel_button.disabled = goal_state.is_empty()
 		var decision: Dictionary = cable_session.get_cable_npc_decision(inspected) if cable_session != null else {}
-		if decision.is_empty():
+		if not goal_state.is_empty() and not bool(goal_state.enabled):
+			_cable_goal_note.text = "Controller stopped | retained goal: %s. Re-enable to resume or Cancel Cable goal to discard." % str(goal_state.goal)
+		elif decision.is_empty():
 			_cable_goal_note.text = "No live goal receipt. Send a destination; Pilot inspected takes over."
 		else:
 			var requested: Vector2 = decision.get("requested_goal",decision.target)

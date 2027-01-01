@@ -895,7 +895,15 @@ func has_cable_npc_goal(instance_id: int) -> bool:
 	if slot<0 or str(_definitions[slot].model) not in CableNpc.MODELS:return false
 	var control:=_workbench_configuration(slot)
 	var current:Dictionary=_cable_npc_goals.get(slot,{})
-	return control.enabled and control.source=="policy" and control.policy=="external" and current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id
+	# A stopped external controller retains its destination for deliberate
+	# resume. It must still be cancellable without re-enabling decisions.
+	return control.source=="policy" and control.policy=="external" and StringName(str(_definitions[slot].producer))==&"policy" and current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id
+
+
+func cable_npc_goal_state(instance_id: int) -> Dictionary:
+	if not has_cable_npc_goal(instance_id):return {}
+	var slot:=slot_for_instance(instance_id)
+	return {"goal":_cable_npc_goals[slot].goal,"enabled":bool(_workbench_configuration(slot).enabled)}
 
 
 func clear_cable_npc_goal(instance_id: int) -> bool:
