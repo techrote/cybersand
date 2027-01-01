@@ -84,6 +84,7 @@ def canvas_summary(row):
         rate = (frames[end][1] - first[1]) * 1e6 / (frames[end][0] - first[0])
         worst = rate if worst is None else min(worst, rate)
     return {"completed_per_second": done / seconds, "draws_per_second": len(gaps) / seconds,
+            "pictures_per_second": sum(a[2] != b[2] for a, b in zip(frames, frames[1:])) / seconds,
             "p95": quantile(gaps, .95), "p99": quantile(gaps, .99), "worst_second_tps": worst, "state": row["state"]}
 
 
@@ -122,12 +123,14 @@ def main():
         rows = {side: play(args, side, case, f"{label}/{side}") for side in sides}
         summary = {side: canvas_summary(row) if case in CANVAS else row["summary"] for side, row in rows.items()}
         census = [[[r[0], *r[2:]] for r in row["turns"]] + row["releases"] if case not in CANVAS else 0 for row in rows.values()]
+        for s in summary.values():  # how often the drawn World itself is a new one
+            s.setdefault("pictures_per_second", s.get("world_serial_changes", 0) * s["draws_per_second"] / max(1, s.get("frames", 1)))
         same = len({s["state"]["hash"] for s in summary.values()}) == 1 and all(c == census[0] for c in census)
         failed |= not same
         for side in sides:
             s, row = summary[side], rows[side]
             print(f"  {side:5} w{row['workers']}  {s['completed_per_second']:6.1f} turns/s  p95 {s['p95']:5.1f}  p99 {s['p99']:5.1f}  "
-                  f"worst s {s['worst_second_tps'] or 0:5.1f}  {s['draws_per_second']:5.1f} fps  tick {s['state']['tick']}  {s['state']['hash']}")
+                  f"worst s {s['worst_second_tps'] or 0:5.1f}  {s['draws_per_second']:5.1f} fps  {s['pictures_per_second']:5.1f} pictures/s  tick {s['state']['tick']}  {s['state']['hash']}")
         print("  SAME" if same else "  DIFFERENT", case, label, flush=True)
         with (args.out / "summary.jsonl").open("a", encoding="utf8") as log:
             log.write(json.dumps({"case": case, "label": label, "same": same, "binding": binding, "summary": summary}) + "\n")
