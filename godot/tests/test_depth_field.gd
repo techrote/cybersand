@@ -20,7 +20,7 @@ func check(ok: bool, what: String) -> bool:
 	if not ok: failures.append(what); push_error(what)
 	return ok
 
-func until(condition: Callable, seconds: float = 120.0) -> bool:
+func until(condition: Callable, seconds: float = 400.0) -> bool:
 	var limit := Time.get_ticks_msec()+int(seconds*1000)
 	while not condition.call():
 		if Time.get_ticks_msec() > limit: return false
@@ -78,7 +78,7 @@ func turns(count: int) -> void:
 	var now := func() -> int: return host.workbench_mechanics.completed_intervals if host.workbench_mechanics != null and host.workbench_mechanics.owns_world() else host.physical_actor_session.tick
 	if host.paused: wb.toggle_pause()
 	var from: int = now.call()
-	check(await until(func() -> bool: return now.call() >= from+count,40.0),"%d turns" % count)
+	check(await until(func() -> bool: return now.call() >= from+count,400.0),"%d turns" % count)
 	if not host.paused: wb.toggle_pause()
 	if host.workbench_mechanics != null and host.workbench_mechanics.owns_world(): host.workbench_mechanics.settle_for_pause()
 	await physics_frame

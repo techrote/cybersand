@@ -62,12 +62,16 @@ static func _sound(some: Dictionary) -> bool:
 	return true
 
 
+# Thousandths, written so that a file gives back exactly what it was given.
+static func _tidy(value: Variant) -> float: return roundf(float(value)*1000.0)/1000.0
+
+
 static func canonical(value: Dictionary) -> Dictionary:
 	var out := fresh(value.preset)
-	for key: String in [DAY]+RANGES.keys(): if value.values.has(key): out.values[key] = float(value.values[key])
+	for key: String in [DAY]+RANGES.keys(): if value.values.has(key): out.values[key] = _tidy(value.values[key])
 	for zone: Dictionary in value.zones:
 		var row := {"box":Array(PackedInt32Array(zone.box)),"edge":float(zone.edge),"preset":str(zone.preset),"values":{}}
-		for key: String in [DAY]+RANGES.keys(): if zone.values.has(key): row.values[key] = float(zone.values[key])
+		for key: String in [DAY]+RANGES.keys(): if zone.values.has(key): row.values[key] = _tidy(zone.values[key])
 		out.zones.append(row)
 	return out
 
@@ -84,5 +88,6 @@ static func at(map: Dictionary, place: Vector2, daylight: float = 1.0) -> Dictio
 		if share > 0.0:
 			out = mix(out,values(zone.preset).merged(zone.values,true),share)
 			day = lerpf(day,float(zone.values.get(DAY,PRESETS[zone.preset].get(DAY,daylight))),share)
+	out.erase(DAY)
 	out["ambient"] = day
 	return out

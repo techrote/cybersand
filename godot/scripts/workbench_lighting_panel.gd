@@ -337,7 +337,7 @@ func keep_with_map() -> bool:
 	var now := {}
 	for key: String in CyberAirPresets.RANGES: now[key] = snappedf(float(values[key]) if not values.follow or not is_instance_valid(relief) else float(relief.settings[key]),0.001)
 	air.preset = _preset_of(now,"industrial")
-	air["values"] = {CyberAirPresets.DAY:snappedf(float(relief.settings.ambient) if is_instance_valid(relief) else float(values.ambient),0.001)}
+	air["values"] = {CyberAirPresets.DAY:snappedf(float(values.ambient) if not values.follow or not is_instance_valid(relief) else float(relief.settings.ambient),0.001)}
 	var base := CyberAirPresets.values(air.preset)
 	for key: String in now: if not is_equal_approx(now[key],base[key]): air["values"][key] = now[key]
 	var done: bool = wb.ensure_strata().set_scenery({"air":air})

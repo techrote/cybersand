@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[Depth, light and air](architecture/depth-and-air.md) covers how the lit renderer tells solid ground from scenery, lights from glowing surfaces and stays dark, with the [working journal](audits/2027-01-01-depth-atmosphere-journal.md).
+
 [Web Renaissance III](operations/web-renaissance-iii.md) tracks the current-main browser draft, evaluator and known limits.
 
 [The Logic Foundry V2.56](research/canvas-computing/foundry3.md) covers programming the four-bit mill in Workbench. Follow the [CPU and display wiring](research/canvas-computing/foundry3-control.md) from the instruction switches through RAM to the two presses.

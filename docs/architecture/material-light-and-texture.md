@@ -5,7 +5,7 @@ document-kind: contract
 scope: The opt-in Vulkan pass that gives materials relief, texture and local light, how scenery planes align with Play, and how the Display panel sizes the view and the window
 canonical-for: [material-relief-pass, material-shading-table, workbench-lighting-panel, workbench-display-panel, whole-pixel-cells, strata-plane-alignment, world-view-draw-order]
 last-reviewed: 2026-12-29
-related-documents: [../operations/full-material-pass.md, ../systems/materials-and-rule-kernels.md]
+related-documents: [depth-and-air.md, ../operations/full-material-pass.md, ../systems/materials-and-rule-kernels.md]
 ---
 
 # Material light, texture and display sizing
@@ -42,6 +42,9 @@ are kept in `user://workbench/lighting.json`. A map may suggest its own values.
 | Texture | Each material's own surface, wear, stains and contact shadow |
 | Machine lamps | Headlamps, engine glow and charge light carried by the machines |
 | Torch at cursor | A light that follows the mouse |
+
+Glowing surfaces, light in the air, the marking of solid ground and darkness are in
+[Depth, light and air](depth-and-air.md).
 
 ## Where does each material's response come from?
 

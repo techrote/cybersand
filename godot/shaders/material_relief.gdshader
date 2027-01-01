@@ -264,7 +264,7 @@ void fragment() {
 			if (away > 0.0) {
 				float shade = smoothstep(0.02, 0.80, near.g) * 0.80 + near.b * 0.20;
 				result *= 1.0 - clamp(how_ground * shade * (0.45 + 0.5 * min(away, 1.0)), 0.0, 0.88) * (1.0 - 0.7 * shines);
-				float grade = clamp(how_depth * away, 0.0, 1.0) * (1.0 - 0.55 * shines);
+				float grade = clamp(how_depth * away, 0.0, 1.0) * (back && id == 0 && torn < 0.2 ? 0.4 : 1.0) * (1.0 - 0.55 * shines);
 				result = mix(result, vec3(tone(result)) * (air_tint / max(tone(air_tint), 0.02)), grade * 0.50) * (1.0 - 0.14 * grade);
 			}
 			// What one can stand on keeps its full tone while everything behind it gives some up.
