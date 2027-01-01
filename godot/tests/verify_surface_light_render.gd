@@ -112,6 +112,11 @@ func shapes() -> void:
 	check(low.call(flat_now) > 0.70 and low.call(flat_old) < 0.45,"a panel lights evenly below itself where three points left fans: %.2f, %.2f" % [low.call(flat_now),low.call(flat_old)])
 	check(spot(now,at.Panel+47.0,56.0) < spot(now,at.Panel,56.0)*0.25,"and hardly beside its end")
 	var tube := await with({"shape":1.0},[lamp("Tube",{"strength":2.4})])
+	# The cells on the lamp's own line are all before it or all behind it, and not by turns.
+	var level: float = float(relief()._placed_lights()[0].at[1])+0.5
+	var along := PackedFloat32Array()
+	for u: int in range(-30,31,3): along.append(spot(tube,at.Tube+u,level,Vector2(1,1)))
+	check(low.call(along) > 0.6,"the edge of light at a tube is a line: %s" % along)
 	check(spot(tube,at.Tube-32.0,58.0) > spot(tube,at.Tube,58.0)*0.72 and spot(tube,at.Tube+32.0,58.0) > spot(tube,at.Tube,58.0)*0.72,"a tube lights evenly close by")
 	check(spot(tube,at.Tube+44.0,320.0) > spot(tube,at.Tube+12.0,320.0)*0.6 and spot(tube,at.Tube+12.0,320.0) > 0.01,"and spreads with distance: %.3f, %.3f" % [spot(tube,at.Tube+44.0,320.0),spot(tube,at.Tube+12.0,320.0)])
 	# The same bar under a point and under a tube. The bar hangs from 274 to 300 under the tube and from 58 to 84 under the point.

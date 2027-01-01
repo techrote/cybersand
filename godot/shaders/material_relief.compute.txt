@@ -692,7 +692,7 @@ vec3 finite_light(int i, vec2 here, bool solid, vec2 glance, bool want, out vec3
 		}
 		middle = clamp(u, -hl, hl);
 	} else {
-		fall = inside ? 1.0 : clamp(filled(u, max(abs(v - front_), 0.4) * (v < front_ ? -1.0 : 1.0), hl, h, edge, how) / full, 0.0, 1.0);
+		fall = inside ? 1.0 : clamp(filled(u, max(abs(v - front_), 0.4) * (v < front_ - 0.25 ? -1.0 : 1.0), hl, h, edge, how) / full, 0.0, 1.0);
 		float one = clamp(atan(u + hl, v - front_), -h, h), two = clamp(atan(u - hl, v - front_), -h, h); middle = clamp(u - (v - front_) * tan(clamp((one + two) * 0.5, -1.45, 1.45)), -hl, hl);
 	}
 	if (fall < 0.002) return vec3(0.0);
@@ -705,7 +705,8 @@ vec3 finite_light(int i, vec2 here, bool solid, vec2 glance, bool want, out vec3
 	if (whole) { got = vec3(1.0); sum = 1.0; kept = 1.0; seen = vec3(1.0); shown = 1.0; }
 	else for (int k = 0; k < many; ++k) {
 		vec4 st = lights.station[first + k]; vec2 p = here - st.xy; float mid = dot(st.xy - a.xy, along), w, half_, r = max(length(p), 0.5), us = dot(p, along) / r, vs = dot(p, aim) / r;
-		if (round_ && panel) { half_ = abs(vs) * st.z + abs(us) * hw; w = half_ / max(r, half_); } else { half_ = abs(vs) * st.z + abs(us) * max(hw * float(panel), 0.5); w = filled(us * r, max(abs(vs * r), 0.4) * (vs < 0.0 ? -1.0 : 1.0), st.z, h, edge, how); }
+		// What lies on the lamp's own line lies before it.
+		if (round_ && panel) { half_ = abs(vs) * st.z + abs(us) * hw; w = half_ / max(r, half_); } else { half_ = abs(vs) * st.z + abs(us) * max(hw * float(panel), 0.5); w = filled(us * r, max(abs(vs * r), 0.4) * (vs * r < -0.25 ? -1.0 : 1.0), st.z, h, edge, how); }
 		float near_ = want ? max(1.0 - abs(at_mirror - mid) / (2.0 * part), 0.0) : 0.0; w = max(w, 0.0); if (w < least && near_ <= 0.0) continue; sum += w;
 		if (st.w < 0.0 || (shade && shut_to(first + k))) { shown += near_; continue; }       // it has lost its mount, or something stands before all of it
 		vec3 see = shade && !open_to(first + k) ? section(first + k, i, st.xy, half_ * push.area.y + q.x * 2.5, here, solid, grain) : vec3(1.0); got += see * w; float l = max(see.r, max(see.g, see.b)) * w; kept += l; moved += l * mid; if (near_ > 0.0) { seen += see * near_; shown += near_; }

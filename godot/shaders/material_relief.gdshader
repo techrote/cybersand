@@ -247,6 +247,8 @@ void fragment() {
 			if (how_gloss > 0.0) {
 				// Highlights of every lamp by itself. The grain the palette draws leans them a little, where no finish has a depth of its own.
 				vec3 own = base / max(max(base.r, max(base.g, base.b)), 0.02), metal_ = mix(mix(tint.rgb, own, 0.6), vec3(1.0), 0.12); float turned = clamp(1.0 - dot(drawn * relief, from.xy) * 1.7, 0.25, 2.1);
+				// On a face that is bright already there is little room above it. A highlight there takes what is left and the paint stays in sight.
+				vec3 lit_ = result + add * light; float full = max(lit_.r, max(lit_.g, lit_.b)); turned /= 1.0 + 3.4 * full * full;
 				add += bright.rgb * mix(vec3(1.0), metal_, bright.a) * turned * (leaf ? 0.6 : 1.0) * (coat.w > 0.0 ? 1.0 - 0.5 * coat.w : 1.0) + wet.rgb * (liquid ? 0.0 : 1.0);
 			} else {
 				// Highlight: tight on glass, broad on worn metal, in the metal's own colour.
