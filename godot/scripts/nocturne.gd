@@ -13,8 +13,8 @@ const STEEL := 62
 const CONCRETE := 58
 const SKIN := 58 | (1 << 16)
 const PLATE := 268
-const DOOR := [431,334,9,104]
-const PIN := [433,322,5,12]
+const DOOR := [430,376,8,62]
+const PIN := [432,366,4,10]
 const CRATE := [934,408,24,32]
 const AMBER := 79
 const WHITE := 80
@@ -65,7 +65,9 @@ static func map(garden: bool) -> Dictionary:
 	for x: int in [568,608,648,688]: kit.play(x,0,4,28,STEEL,45)
 	# Corridor below, store above.
 	kit.play(20,318,411,12,STEEL,44)
-	kit.play(428,28,12,294,STEEL,45)
+	kit.play(428,28,12,338,STEEL,45)
+	# A slot in the floor takes the door when it is let go.
+	kit.play(428,FLOOR,12,66,0)
 	kit.play(428,196,12,64,71)
 	kit.play(PIN[0],PIN[1],PIN[2],PIN[3],74)
 	kit.play(DOOR[0],DOOR[1],DOOR[2],DOOR[3],STEEL,121)
@@ -95,7 +97,7 @@ static func map(garden: bool) -> Dictionary:
 	_wall(kit,570,150,120,290,CONCRETE)
 	_wall(kit,812,28,68,412,CONCRETE)
 	_wall(kit,892,28,112,412,SKIN)
-	for x: int in [36,37+360]: kit.rear(x,332,8,108,28)
+	for x: int in [52,397]: kit.rear(x,332,8,108,28)
 	kit.rear(20,342,408,5,28)
 	kit.rear(20,350,408,2,PLATE)
 	for x: int in range(60,420,90): kit.rear(x,374,34,40,STEEL | (44 << 16))
@@ -120,7 +122,7 @@ static func map(garden: bool) -> Dictionary:
 	for x: int in range(696,798,11): kit.rear(x,155,2,20+x*5%46,VINE)
 	for x: int in range(452,800,39): kit.rear(x,176+x*3%30,4,4,BLOOM)
 	# Small fixed lamps: a few cells each, and long where a tube is long.
-	kit.rear(408,346,12,3,WHITE)
+	kit.rear(24,392,3,12,WHITE)
 	kit.rear(66,246,7,3,AMBER)
 	kit.rear(908,384,26,2,AMBER)
 	kit.rear(848,338,3,14,MAGENTA)
@@ -131,7 +133,7 @@ static func map(garden: bool) -> Dictionary:
 		for y: int in range(row[1]+6,146,12): kit.rear(row[0]+5+y%7,y,3,2,AMBER if y%3 else WHITE,"background")
 	var id := "night-garden" if garden else "night-works"
 	var out := kit.start(id,"Night Garden" if garden else "Night Works",Vector2(56,FLOOR-14),"acrobat")
-	out.about = "The same building as %s. Blast the amber pin at 435,328 with radius 6 to open the door. Picture… has the air and the light views." % ("Night Works" if garden else "Night Garden")
+	out.about = "The same building as %s. Blast the amber pin at 434,370 with radius 5 to open the door. Picture… has the air and the light views." % ("Night Works" if garden else "Night Garden")
 	out.view = [200,182,480,270]
 	out.parallax = 0.3
 	out.fog = 0.0
@@ -152,7 +154,7 @@ static func map(garden: bool) -> Dictionary:
 
 static func _lights(garden: bool) -> Array:
 	var rows := [
-		["Corridor lamp","spot",416,352,"ffd6a0",178.0,38.0,430.0,2.3,0.12,0.5,"none"],
+		["Corridor lamp","spot",30,398,"ffd6a0",1.0,24.0,820.0,2.6,0.10,0.25,"none"],
 		["Shaft","projector",846,34,"9cc8ff",92.0,34.0,460.0,2.4,0.08,0.6,"none"],
 		["Bench","spot",921,388,"ffb867",98.0,96.0,90.0,1.9,0.3,0.9,"none"]]
 	if garden: rows = [

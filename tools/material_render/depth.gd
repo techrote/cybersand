@@ -141,6 +141,10 @@ func run() -> void:
 				relief().settings.still = 0.0
 				if not await timed(float(step[1]),str(step[2])): fail("time"); return
 				relief().settings.still = float(job.get("still",1.0))
+			"light":                             # a lamp of the map's own, turned or moved for the pictures that follow
+				var lamps: Array = relief()._placed_lights().duplicate(true)
+				lamps[int(step[1])][str(step[2])] = step[3]
+				relief().fixtures = lamps
 			"blast":
 				wb.breakable.radius = int(step[3])
 				if not wb.breakable.blast(Vector2i(int(step[1]),int(step[2]))): fail("blast"); return

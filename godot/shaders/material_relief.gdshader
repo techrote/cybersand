@@ -274,7 +274,7 @@ void fragment() {
 				vec2 texel = vec2(1.0) / vec2(textureSize(sight_map, 0)), out_ = -vec2(texture(sight_map, on_air + vec2(texel.x, 0.0)).g - texture(sight_map, on_air - vec2(texel.x, 0.0)).g, texture(sight_map, on_air + vec2(0.0, texel.y)).g - texture(sight_map, on_air - vec2(0.0, texel.y)).g);
 				float steep = length(out_); if (steep > 0.01) {
 					out_ /= steep; float edge = 0.0; for (int k = 1; k <= 2; k++) { ivec2 q = home + ivec2(round(out_ * float(k))); if (texelFetch(cue, clamp(q - ivec2(window_origin), ivec2(0), ivec2(window_size) - 1), 0).w < 0.45 || texelFetch(way, clamp(q - ivec2(window_origin), ivec2(0), ivec2(window_size) - 1), 0).a < 0.0) { edge = k == 1 ? 1.0 : 0.42; break; } }
-					if (edge > 0.0) { vec3 behind = texture(air_map, on_air + out_ * 5.0 / air_grain * texel).rgb; result += (behind * (0.35 + base * 1.3) + air_tint * 0.35 * dusk * max(-out_.y, 0.0)) * edge * how_rim * (1.0 - 0.6 * clamp(tone(result), 0.0, 1.0)); }
+					if (edge > 0.0) { vec3 behind = texture(air_map, on_air + out_ * 5.0 / air_grain * texel).rgb * float(show != 2 && show != 4); result += (behind * (0.35 + base * 1.3) + air_tint * 0.35 * dusk * max(-out_.y, 0.0)) * edge * how_rim * (1.0 - 0.6 * clamp(tone(result), 0.0, 1.0)); }
 				}
 			}
 			float extra = 0.0; vec3 extra_light = vec3(0.0);

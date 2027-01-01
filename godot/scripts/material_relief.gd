@@ -320,7 +320,7 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
-	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"actor":float(settings.actor),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
+	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"actor":float(settings.actor),"seen":float(int(settings.show) not in [2,4]),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	_fade_air(delta,camera+cells*0.5)
 	var level := clampi(int(settings.quality),0,2)

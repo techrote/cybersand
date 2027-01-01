@@ -136,7 +136,7 @@ func receive_light(light: Dictionary) -> void:
 	for layer: Control in [self,_mirror]:
 		var paint: ShaderMaterial = layer.material
 		paint.set_shader_parameter("lamps",lamps)
-		paint.set_shader_parameter("lamp_colour",lamp_colour)
+		paint.set_shader_parameter("lamp_colour",lamp_colour*float(light.get("seen",1.0)))
 		paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45*clampf(float(light.get("actor",1.0)),0.0,1.0) if lamps else 1.0)
 		if lamps:
 			for key: String in ["lit","way","window_origin","window_size"]: paint.set_shader_parameter(key,light[key])

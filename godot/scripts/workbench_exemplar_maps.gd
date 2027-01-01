@@ -23,7 +23,7 @@ const DEMOLITION := ["depth-lab","night-works","night-garden","pressure","indust
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
-	["night-works","Night Works","Almost nothing is lit, and what is not lit is black. Blast the amber pin at 435,328 with radius 6 and the corridor lamp reaches the hall."],
+	["night-works","Night Works","Almost nothing is lit, and what is not lit is black. Blast the amber pin at 434,370 with radius 5 and the corridor lamp reaches the hall."],
 	["night-garden","Night Garden","The same building in flower: living light, a moon through the roof and coloured bounce. Same pin, same door."],
 	["depth-lab","Depth Laboratory","Five bays of things that look alike and are not. Picture… has the air. Blast the orange hanger at 612,118 with radius 8."],
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],

@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENGINE = os.environ.get('GODOT_BIN') or r'C:\Godot47\Godot_v4.7-stable_win64_console.exe'
 SCENES = {
-    'night-works': dict(breakable=True, views=[[200, 182, 480, 270, 'door'], [540, 20, 480, 270, 'roof']], steps=[['still', 'shut'], ['blast', 435, 328, 6], ['run', 90], ['still', 'open']]),
+    'night-works': dict(breakable=True, views=[[200, 182, 480, 270, 'door'], [540, 20, 480, 270, 'roof']], steps=[['still', 'shut'], ['blast', 434, 370, 5], ['run', 110], ['still', 'open'], ['light', 0, 'aim', -9.0], ['still', 'moved']]),
     'night-garden': dict(breakable=True, views=[[430, 180, 480, 270, 'hall'], [200, 182, 480, 270, 'door']]),
     'depth-lab': dict(breakable=True, views=[[20, 180, 480, 270, 'twins'], [500, 176, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 616, 118, 8], ['run', 42], ['still', 'falling'], ['run', 200], ['still', 'settled']]),
     'pressure': dict(views=[[700, 420, 480, 270, 'decks'], [1380, 600, 480, 270, 'mill']]),
