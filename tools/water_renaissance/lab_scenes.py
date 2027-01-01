@@ -89,7 +89,8 @@ def obstacles():
         if k % 2:
             e += [[x - 8, 760 - h - 60, 30, 10, WALL]]
     e += [[380, 730, 1148, 30, WATER]]
-    barrels = [[430, 690], [470, 660], [590, 690], [700, 690], [840, 690], [860, 640], [980, 690], [1110, 690], [1250, 690], [1400, 690]]
+    # Eight is what a Workbench admits before its Sandbox Capacity is raised.
+    barrels = [[430, 690], [470, 660], [590, 690], [700, 690], [840, 690], [860, 640], [1110, 690], [1250, 690]]
     return (1536, 768), e, barrels
 
 
@@ -118,7 +119,7 @@ SCENES = [
     ("stacked-007", "Stacked pools · 1280²", "One tank feeds five pools that spill from alternate sides. Compare thin spills, settling between levels and the surface of a pool that is fed and drained at once.", stacked),
     ("flooding-007", "Flooding building · 1536×1152", "A roof tank breaks into thirty rooms through holes, doors and gaps. Dig another hole anywhere. Many shallow broken pools: the costliest Water for its volume.", flooding),
     ("shower-007", "Falls and showers · 1536×1024", "A broad free fall, a sieve and a slot, over deep, ankle-deep and middling Water. Compare coherence against spray, and how each landing settles.", shower),
-    ("obstacles-007", "Dam break past barrels · 1536×768", "A released block of Water runs through posts and ten loose barrels. Select a barrel and press R to drop it again.", obstacles),
+    ("obstacles-007", "Dam break past barrels · 1536×768", "A released block of Water runs through posts and eight loose barrels. Select a barrel and press R to drop it again.", obstacles),
     ("vast-007", "Far and near · 4096×1536", "Lakes, falls, sieves and terraces in one map of 1.6 million cells of Water. Turn on distance detail, show its tiers, and pan: what you look at stays exact.", vast),
 ]
 

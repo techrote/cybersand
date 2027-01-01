@@ -1,7 +1,7 @@
 extends RefCounted
 ## Whole Wave laws by name, as data. Nothing here touches a World or a control. Every
 ## law is complete and in the Workbench's own option names, as native writes it.
-const Panel = preload("res://scripts/workbench_water_spray_panel.gd")
+const Presets = preload("res://scripts/workbench_water_spray_panel.gd")
 const NATIVE := &"CyberNativeCellWorld"
 const RUNNING := "running"
 
@@ -73,10 +73,10 @@ static func law(id: String, running: Dictionary) -> Dictionary:
 	if id.begins_with("stage:"): return {}
 	if id.begins_with("preset:"):
 		if running.is_empty(): return {}
-		var preset: Dictionary = Panel.WAVE_PRESETS[int(id.trim_prefix("preset:"))]
+		var preset: Dictionary = Presets.WAVE_PRESETS[int(id.trim_prefix("preset:"))]
 		var values := {}
 		if not preset.get("harbour",false):
-			for spec: Array in Panel.WAVE_SPINS: values[spec[0]] = int(spec[5])
+			for spec: Array in Presets.WAVE_SPINS: values[spec[0]] = int(spec[5])
 		values.merge(preset.values,true)
 		return changed(running,values)
 	var base := gameplay()
@@ -86,17 +86,17 @@ static func law(id: String, running: Dictionary) -> Dictionary:
 		"rush": return shaped(base,{"flow":70})
 		"splash": return shaped(base,{"spray":60,"glug":20})
 		"long": return shaped(base,{"life":70})
-		"fast_lip": return changed(base,Panel.FAST_LIP_DRAIN)
+		"fast_lip": return changed(base,Presets.FAST_LIP_DRAIN)
 		"balanced_lip": return changed(base,{"workbench_wave_coast":128,"workbench_wave_substeps":2,
 			"workbench_wave_spill_launch_speed":384,"workbench_wave_spill_launch_budget":512})
 		"raw":
 			var v2 := {"workbench_wave_flow":true,"workbench_ballistic":false,"workbench_wave_spill":false}
-			for spec: Array in Panel.WAVE_SPINS: v2[spec[0]] = int(spec[5])
+			for spec: Array in Presets.WAVE_SPINS: v2[spec[0]] = int(spec[5])
 			return whole(v2)
 		"hybrid","hybrid_smooth","hybrid_anti_spike":
-			var hybrid: Dictionary = Panel.WAVE_HYBRID.duplicate()
-			if id != "hybrid": hybrid[Panel.HYBRID_SLOT_KEY] = Panel.HYBRID_SMOOTH_SLOT
-			if id == "hybrid_anti_spike": hybrid[Panel.HYBRID_DEEP_CAP_KEY] = Panel.HYBRID_DEEP_CAP_ANTI_SPIKE
+			var hybrid: Dictionary = Presets.WAVE_HYBRID.duplicate()
+			if id != "hybrid": hybrid[Presets.HYBRID_SLOT_KEY] = Presets.HYBRID_SMOOTH_SLOT
+			if id == "hybrid_anti_spike": hybrid[Presets.HYBRID_DEEP_CAP_KEY] = Presets.HYBRID_DEEP_CAP_ANTI_SPIKE
 			return changed(base,hybrid)
 	return {}
 
@@ -124,7 +124,7 @@ static func rebuild_reason(wanted: Dictionary, running: Dictionary) -> String:
 	return ""
 
 static func short(key: String) -> String:
-	for list: Array in [Panel.WAVE_SPINS,Panel.SPILL_SPINS,Panel.SPILL_SWITCHES]:
+	for list: Array in [Presets.WAVE_SPINS,Presets.SPILL_SPINS,Presets.SPILL_SWITCHES]:
 		for spec: Array in list: if spec[0] == key: return str(spec[1])
 	return {"workbench_wave_rest_ripple":"Quiet limit","workbench_wave_rest_ripple_ticks":"Quiet after","workbench_wave_lod":"Distance detail",
 		"workbench_wave_lod_near":"Near","workbench_wave_lod_far":"Far","workbench_wave_lod_crumb":"Loses drops to","workbench_wave_lod_crumb_limit":"Loss limit",

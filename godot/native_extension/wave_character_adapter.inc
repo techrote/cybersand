@@ -33,7 +33,8 @@ String CyberNativeCellWorld::ramp_wave(const Dictionary& options, std::int64_t t
     if (!world_ || world_->has_failed()) return "the World has stopped and takes no further changes";
     if (ticks < 0 || ticks > 36'000) return "a ramp takes 0 to 36000 ticks";
     const auto& running = world_->config();
-    if (!running.wave_flow.enabled) return "turning Wave Flow on or off needs a rebuilt World";
+    if (!running.wave_flow.enabled || (options.has("workbench_wave_flow") && !static_cast<bool>(options["workbench_wave_flow"])))
+        return "turning Wave Flow on or off needs a rebuilt World";
     const auto wanted = read_wave_law(options, running.ballistic_water.enabled);
     const auto& target = wanted->wave_flow;
     if (wanted->ballistic_water.enabled != running.ballistic_water.enabled ||

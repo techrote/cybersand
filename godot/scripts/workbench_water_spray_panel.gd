@@ -60,6 +60,7 @@ var _jet_point: Callable
 var _workbench: Control
 var _water_pages: Dictionary = {}
 var _fallback_message := ""
+const WaterLaws := preload("res://scripts/workbench_water_laws.gd")
 const ComparisonScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 
 const SPINS := [
@@ -740,6 +741,7 @@ func _select_wave_preset(index: int) -> void:
 		for key: String in values: values[key] = defaults.get(key,values[key])
 	else:
 		values.merge(WAVE_PRESETS[index].values,true)
+	if not WAVE_PRESETS[index].get("harbour",false): _unsay()
 	for key: String in values:
 		host.workbench_water_options[key] = int(values[key])
 		if _wave_fields.has(key): _wave_fields[key].set_value_no_signal(int(values[key]))
@@ -747,6 +749,23 @@ func _select_wave_preset(index: int) -> void:
 	if WAVE_PRESETS[index].get("harbour",false):
 		_fallback_message = "Harbour calm staged for all Wave bodies. Even thin Water pushes at full strength. Apply solver / tuning to install. Gameplay default also resets spill."
 	_wave_notice.text = _fallback_message
+
+# The presets and profiles here describe whole laws from before quiet rest, distance
+# detail and the finer spill values. Staging one returns those to their defaults.
+func _unsay() -> void:
+	for key: String in host.WAVE_SPOKEN+host.WAVE_SPILL_SPOKEN: host.workbench_water_options.erase(key)
+
+# Show staged options that were set elsewhere.
+func show_staged() -> void:
+	var options: Dictionary = host.workbench_water_options
+	_wave.set_pressed_no_signal(_option_on("workbench_wave_flow"))
+	_ballistic.set_pressed_no_signal(_option_on("workbench_ballistic"))
+	for controls: Dictionary in [_wave_fields,_spill_fields]:
+		for key: String in controls: if options.get(key) is int: controls[key].set_value_no_signal(options[key])
+	for key: String in _spill_toggles: _spill_toggles[key].set_pressed_no_signal(_option_on(key))
+	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(options.get(HYBRID_SLOT_KEY,0)))
+	_update_wave_controls()
+	_sync_studio_solver()
 
 func _reset_wave_defaults() -> void:
 	_wave_preset.select(0)
@@ -817,6 +836,9 @@ func _revert_wave() -> void:
 	if int(hybrid.enabled) == 1 and int(hybrid.compress_deep) != HYBRID_DEEP_CAP_STOCK:
 		host.workbench_water_options[HYBRID_DEEP_CAP_KEY] = int(hybrid.compress_deep)
 	if _hybrid_slot != null: _hybrid_slot.set_value_no_signal(int(host.workbench_water_options.get(HYBRID_SLOT_KEY,0)))
+	_unsay()
+	for key: String in host.WAVE_SPOKEN+host.WAVE_SPILL_SPOKEN:
+		if on and wave.get("law",{}).has(key): host.workbench_water_options[key] = int(wave.law[key])
 	if context.get("liquid_solver_policy",{}).has("envelope"):
 		_workbench._liquids.requested_policy = PackedInt32Array(context.liquid_solver_policy.envelope)
 		_workbench._liquids._dirty = false
@@ -1289,6 +1311,13 @@ func _refresh_wave(context: Dictionary) -> void:
 		if different: changes.append(str(spec[1]))
 		actual_values.append("%s: requested %s; %s" % [spec[1],str(requested_value),label.text])
 	_refresh_spill(wave,requested,changes,actual_values)
+	if requested and wave.get("law") is Dictionary:
+		for key: String in host.WAVE_SPOKEN+(host.WAVE_SPILL_SPOKEN if _option_on("workbench_wave_spill") else []):
+			var asked: Variant = host.workbench_water_options.get(key,WaterLaws.UNSAID[key])
+			var runs: Variant = wave.law.get(key,WaterLaws.UNSAID[key])
+			if asked == runs and asked == WaterLaws.UNSAID[key]: continue
+			if asked != runs: changes.append(WaterLaws.short(key))
+			actual_values.append("%s: requested %s; native %s" % [WaterLaws.short(key),asked,runs])
 	var native_workers := int(wave.get("workers_requested",1))
 	if not host.workbench_water_options.has("workbench_worker_threads"):
 		_worker_threads.set_value_no_signal(clampi(native_workers,1,32))
