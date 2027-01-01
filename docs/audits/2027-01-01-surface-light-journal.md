@@ -108,7 +108,14 @@ At `c5b321d73`, the last change to code. What follows it is documents and pictur
 - Retrieval evaluation: the same rank for all 33 and all 174 questions as before this round.
 - Not done: no small graphics card, no playtest by another person, and the native library was not rebuilt, since none of its inputs changed.
 
-## 10. Pictures
+## 10. Brought up to main
+
+Main gained WaveFlow II, techrote/cybersand#1098, while this round was made. It is merged here at `e4af80863`. The one conflict was in `docs/README.md`, where both introductions stay. Nothing of WaveFlow was changed, and the native library is now the one main carries.
+
+- On the merged tree: `gate.py` 17 of 17, 35 affected suites with the water ones included, and the repository checks. All pass.
+- Costs and pictures above are from before the merge. The light does not read the native library, but water may run a little differently.
+
+## 11. Pictures
 
 Native Vulkan captures at 1600 x 900, cropped to the World. Nothing is retouched. "New values at 0" is this build with the new work switched off, for maps that did not exist before. "Former build" is `61d3a8f2e` itself.
 
