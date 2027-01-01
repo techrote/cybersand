@@ -920,6 +920,9 @@ bool World::retune_wave(const WaveFlowConfig& next, std::string* refusal) {
         auto& wave = *entry.second->wave;
         if (next.flux_smoothing != 0 && wave.rim.empty()) wave.rim.assign(4U * size, 0);
         wave.rim_zero = {};
+        // A saved dry chunk has no proof that the new law has retired its
+        // faces. Invalidate that proof here too so both continuations solve it.
+        wave.dry_settled = false;
         wave.still = 0;
         if (previous.rest_ripple == 0) wave.lively = tick_index_;
         if (previous.lod == 0 || next.lod == 0) {
@@ -4098,7 +4101,9 @@ void World::advance_wave_flow(TickStats& stats) {
     if (state.tasks.empty()) {
         // The round phases the transfer dither and is hashed. Rested columns
         // still count as solved, so it advances as if they had been visited.
-        if (rested) {
+        // A far-only scene can have no due tasks this tick. Its next
+        // due round must remain reachable even with no nearby activity.
+        if (rested || !state.sorted.empty()) {
             state.round += static_cast<std::uint32_t>(config_.wave_flow.substeps);
             diagnostics.rounds += static_cast<std::uint64_t>(config_.wave_flow.substeps);
         }

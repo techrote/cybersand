@@ -208,7 +208,14 @@ void strong_flow_stays_coarse() {
     run(w, 40);
     require(w.wave_tier(1480, 280) == 1, "a dam breach far away is under law " + std::to_string(w.wave_tier(1480, 280)));
     const auto water = total(w);
+    // With every stretch far, a tick with no due tasks must still
+    // advance the phase. Otherwise this active pool freezes forever.
     run(w, 9000);
+    const auto mid = w.wave_flow_diagnostics();
+    run(w, 4);
+    require(mid.last_solved_chunks == 0 || w.wave_flow_diagnostics().rounds > mid.rounds,
+            "far-only cadence stopped advancing");
+    run(w, 24000 - 9004); // lead's full window at half speed or less
     require(total(w) == water, "distant breach changed Water quantity");
     require(w.wave_flow_diagnostics().last_solved_chunks == 0, "far Water is still solved long after the breach");
 }
