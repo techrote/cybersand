@@ -715,23 +715,23 @@ policy, which stopped at six:
 |---|---:|---|
 | Below 4 logical processors | 2 | Unchanged since 2026-09-08 |
 | 4–11 logical processors | 4 | Unchanged since 2026-09-08 |
-| 6 cores, 12 threads | 8 | Measured on one Ryzen 5 5600X |
+| 6 cores, 12 threads | 6 | Measured on one Ryzen 5 5600X |
 | 8 cores, 16 threads | 10 | Extrapolated |
 | 12 cores, 24 threads | 16 | Extrapolated |
 | 16 cores, 32 threads | 21 | Extrapolated |
 | 18 cores or more | 24 | Extrapolated ceiling |
 
-From 12 logical processors the count is a third more than the physical cores, at
+From 12 logical processors, six physical cores use six workers. Above six cores
+the count is a third more than the physical cores, at
 most the logical processors less two, and at most 24. Cores that the host does
 not report count as half the logical processors. The
 [measurements](../audits/2026-12-31-waveflow-renaissance-2-workers.md) say why
 more workers than cores helped and where they hurt.
 
 Auto is a capacity. A dispatch calls only the workers it can use, so a small World
-costs the same with 8 as with 24; see
+can use fewer workers than requested. See see
 [who runs a dispatch](../architecture/simulation-tick-and-threading.md#who-runs-a-dispatch).
-A World never uses more workers at once than the host has logical processors,
-whatever was requested.
+The standalone native benches also allow oversubscription to test scheduling.
 
 A positive explicit request is clamped to 1 through
 `min(32, reported logical processors)`; the adapter clamps its processor input

@@ -122,8 +122,8 @@ class CampaignEvidenceTests(unittest.TestCase):
         self.assertEqual(value, {"count": 4, "mean": 2.5, "p50": 2., "p95": 4., "p99": 4., "max": 4.})
 
     def test_production_auto_thresholds_include_unclamped_low_core_policy(self):
-        for logical, physical, expected in ((1, 1, 2), (2, 1, 2), (3, 3, 2), (4, 2, 4), (11, 0, 4), (12, 6, 8),
-                                            (12, 0, 8), (12, 12, 10), (24, 12, 16), (32, 16, 21), (64, 32, 24)):
+        for logical, physical, expected in ((1, 1, 2), (2, 1, 2), (3, 3, 2), (4, 2, 4), (11, 0, 4), (12, 6, 6),
+                                            (12, 0, 6), (12, 12, 10), (24, 12, 16), (32, 16, 21), (64, 32, 24)):
             with self.subTest(logical=logical, physical=physical):
                 self.assertEqual(campaign.native_auto_workers(logical, physical), expected)
                 campaign.verify_report(report(logical, physical))

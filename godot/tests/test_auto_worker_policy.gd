@@ -13,7 +13,7 @@ func _run() -> void:
 			quit(1)
 			return
 	# Logical processors, physical cores (0: not reported), Auto workers.
-	for row: Array in [[0,0,2], [1,1,2], [3,3,2], [4,2,4], [8,8,4], [11,0,4], [12,6,8], [12,0,8],
+	for row: Array in [[0,0,2], [1,1,2], [3,3,2], [4,2,4], [8,8,4], [11,0,4], [12,6,6], [12,0,6],
 			[12,12,10], [16,8,10], [20,12,16], [24,12,16], [32,16,21], [36,18,24], [48,24,24], [64,32,24], [256,128,24]]:
 		var actual: int = int(ClassDB.class_call_static(&"CyberNativeCellWorld", &"auto_worker_threads", row[0], row[1]))
 		# Threaded Web shares 32 prewarmed threads between Worlds and stays at six.

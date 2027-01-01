@@ -58,14 +58,15 @@ inline std::uint32_t physical_core_count() {
 
 // Workers for a host with this many logical processors and physical cores
 // (0: not reported, taken as two threads a core). Small hosts keep the counts
-// they always had. From twelve threads up it is a third more workers than
-// cores, leaving two threads to the rest of the game: measured on 6 cores and
-// 12 threads, where more workers slowed the frame, and extrapolated above that.
+// they always had. On 6C/12T keep a worker per core: larger pools
+// improved rooms but competed with frame work on mixed scenes.
+// Above six cores the extra third is an extrapolation, capped at 24.
 constexpr std::uint32_t kMaximumAutoWorkers = 24;
 constexpr std::uint32_t auto_worker_threads(std::uint32_t logical, std::uint32_t physical) noexcept {
     if (logical < 4U) return 2U;
     if (logical < 12U) return 4U;
     const auto cores = physical == 0U ? logical / 2U : std::clamp(physical, logical / 2U, logical);
+    if (cores == 6U) return cores;
     return std::min({cores + cores / 3U, logical - 2U, kMaximumAutoWorkers});
 }
 

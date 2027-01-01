@@ -101,6 +101,8 @@ def native_auto_workers(logical_processors: int, physical_cores: int = 0) -> int
         return 2 if logical_processors < 4 else 4
     half = logical_processors // 2
     cores = min(max(physical_cores, half), logical_processors) if physical_cores else half
+    if cores == 6:
+        return cores
     return min(cores + cores // 3, logical_processors - 2, 24)
 
 

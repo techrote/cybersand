@@ -9,7 +9,7 @@ related-documents: [2026-12-31-waveflow-renaissance-2.md, 2026-12-31-waveflow-re
 
 # WaveFlow Renaissance II: small cures that leave the character alone
 
-@@SUMMARY@@
+These trials explain the Gameplay limits. The integrated draft keeps the stock transport and the head-flow witness. All three candidate laws stayed out.
 
 ## Why does each fault happen?
 
@@ -53,7 +53,14 @@ joined Water by itself; an ordinary Workbench canvas does not.
 **The buried parcels.** A parcel that Water closes over looks for room in the 64
 rows above it. Below that it hangs until the Water sinks, and keeps its slot.
 
-@@OPTIONS@@
+## Disposition of the prototypes
+
+Bulk smoothing removed 13–21% of dense packets from the neck and funnel.
+Rejoining buried parcels brought no visible improvement. Filling holes left
+ripples behind moving hulls. The experimental controls, their private state and
+the tests specific to those laws remain on the characterisation donor.
+The retained witness can run `headflow=16 settling=180` inside a simulation
+region to compare the Busy Worlds settings with ordinary Gameplay.
 
 ## What failed, and why?
 
