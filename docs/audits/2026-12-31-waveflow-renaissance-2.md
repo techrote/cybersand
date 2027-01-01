@@ -400,3 +400,10 @@ comparison. Turn interval p95 fell from 24.3 to 17.4 ms.
 In [candidate](waveflow-renaissance-2/flood-080432-rev-w6-Cand.json)
 then [main](waveflow-renaissance-2/flood-080432-rev-w6-Main.json)
 order, fresh pictures/s were 59.6 and 35.8, p95 17.3 and 25.5 ms.
+
+The hosted Windows archive reproduced the updated DLL exactly. The hosted
+Linux library `edc106e432212676161438ec6ce8aa0cb37bb75246294e79143cb10c14ea3fd9`
+passed the same floor check with GLIBC 2.33, GLIBCXX 3.4.30 and CXXABI 1.3.9.
+The combined floor is GLIBC 2.34 with the unchanged Rapier library.
+Both archive IDs and ZIP digests are pinned in the
+[runtime selection](../../tools/cumulative_mechanical/runtime-selection.json).
