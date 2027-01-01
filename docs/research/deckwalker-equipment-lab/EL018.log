@@ -1,0 +1,9 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"open","brick_count":5,"charge":97.8,"cooldown":0.2,"preserved_wall":0,"receipt":"applied","source_slots":5}
+{"arm":"partial","brick_count":3,"charge":97.8,"cooldown":0.2,"preserved_wall":2,"receipt":"applied","source_slots":3}
+{"arm":"precision","brick_count":5,"charge":97.8,"cooldown":0.2,"preserved_wall":0,"receipt":"applied","source_slots":5}
+{"arm":"blocked","brick_count":0,"charge":100.0,"cooldown":0.0,"preserved_wall":1,"receipt":"blocked","source_slots":0}
+{"arm":"cancel","brick_count":0,"charge":100.0,"cooldown":0.0,"preserved_wall":0,"receipt":"equipped","source_slots":0}
+{"arm":"switch","brick_count":5,"cement_count":5,"charge":98.0999999999999,"cooldown":0.12,"receipt":"applied"}
+EL018 checks=103 failures=0 actual_native_turns=21

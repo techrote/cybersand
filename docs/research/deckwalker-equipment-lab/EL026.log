@@ -1,0 +1,7 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"feed0-output2-wrongfalse","cycles":2,"identity":1,"native_products":[3,23],"remaining":14,"second_retained_port":3,"sink_slots":4,"source_slots":4}
+{"arm":"feed1-output3-wrongfalse","cycles":2,"identity":1,"native_products":[3,23],"remaining":14,"second_retained_port":2,"sink_slots":4,"source_slots":4}
+{"arm":"feed0-output3-wrongtrue","cycles":2,"identity":1,"native_products":[3,23],"remaining":14,"second_retained_port":2,"sink_slots":4,"source_slots":4}
+{"arm":"feed1-output2-wrongtrue","cycles":2,"identity":1,"native_products":[3,23],"remaining":14,"second_retained_port":3,"sink_slots":4,"source_slots":4}
+EL026 checks=956 failures=0 actual_native_turns=72

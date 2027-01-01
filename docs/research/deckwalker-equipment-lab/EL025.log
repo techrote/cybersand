@@ -1,0 +1,11 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"shared","batch":1,"cumulative":1,"outputs":1,"owner0_stock":15,"owner1_stock":16,"remaining_input":0}
+{"arm":"shared","batch":16,"cumulative":16,"outputs":1,"owner0_stock":0,"owner1_stock":16,"remaining_input":0}
+{"arm":"shared","batch":17,"cumulative":17,"outputs":1,"owner0_stock":-1,"owner1_stock":15,"remaining_input":0}
+{"arm":"shared","batch":32,"cumulative":32,"outputs":1,"owner0_stock":-1,"owner1_stock":0,"remaining_input":0}
+{"arm":"shared","batch":33,"cumulative":32,"outputs":0,"owner0_stock":-1,"owner1_stock":-1,"remaining_input":35}
+{"arm":"separate","batch":1,"cumulative":2,"outputs":2,"owner0_stock":15,"owner1_stock":15,"remaining_input":0}
+{"arm":"separate","batch":16,"cumulative":32,"outputs":2,"owner0_stock":0,"owner1_stock":0,"remaining_input":0}
+{"arm":"separate","batch":17,"cumulative":32,"outputs":0,"owner0_stock":-1,"owner1_stock":-1,"remaining_input":35}
+EL025 checks=1174 failures=0 actual_native_turns=352

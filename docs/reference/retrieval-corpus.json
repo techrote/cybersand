@@ -375,6 +375,146 @@
   ],
   "excluded": [
     {
+      "path": "research/deckwalker-equipment-lab/EL-002.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-003.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-004.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-005.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-006.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-007.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-008.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-009.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-010.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-011.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-012.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-013.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-014.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-015.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-016.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-017.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-018.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-019.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-020.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-021.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-022.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-023.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-024.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-025.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-026.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-027.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-028.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-029.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-030.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-031.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-032.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/EL-033.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/README.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/WIP.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
+      "path": "research/deckwalker-equipment-lab/el001-reclaim-custody.md",
+      "reason": "Experimental Deckwalker Equipment Lab research-only material and WIP receipt; inspect directly through the lab index, not the current production equipment catalogue or native qualification authority."
+    },
+    {
       "path": "operations/wave-hybrid-anti-spike-trial.md",
       "reason": "Opt-in Workbench trial with exploratory flooded-canvas evidence; use the Wave Flow and DISCHARGE-005 guides for canonical behavior."
     },

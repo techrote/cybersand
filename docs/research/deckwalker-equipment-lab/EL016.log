@@ -1,0 +1,7 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"actor":0,"arm":"normal","bypass_cycles":0,"bypass_held":0,"first_followup_receiver":"stored","first_followup_source":"exhausted","linked_held":16,"source_cycles":16,"world":[0,0]}
+{"actor":0,"arm":"disabled","bypass_cycles":0,"bypass_held":0,"first_followup_receiver":"full","first_followup_source":"exhausted","linked_held":15,"source_cycles":16,"world":[0,1]}
+{"actor":1,"arm":"bypass","bypass_cycles":1,"bypass_held":0,"first_followup_receiver":"full","first_followup_source":"exhausted","linked_held":15,"source_cycles":16,"world":[0,0]}
+{"actor":1,"arm":"full_bypass","bypass_cycles":1,"bypass_held":1,"first_followup_receiver":"full","first_followup_source":"exhausted","linked_held":14,"source_cycles":16,"world":[0,0]}
+EL016 checks=931 failures=0 actual_native_turns=146

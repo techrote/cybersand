@@ -1,0 +1,57 @@
+// EL021: symbolic game-only finite depot receipt; no production or native engine.
+import assert from 'node:assert/strict';
+let checks=0,cases=0;
+const check=(ok,msg)=>{checks++;assert.ok(ok,msg)};
+const deplete=(s,req,obs,live)=>{
+  const fail=r=>({s:{...s},r});
+  if(req.cancel)return fail('cancelled');
+  if(obs.suspended||!obs.patch)return fail('unknown');
+  if(obs.run!==req.run||obs.epoch!==req.epoch||obs.patch.tick!==obs.tick||obs.patch.frame!==obs.frame||req.frame!==obs.frame||req.tick!==obs.tick)return fail('stale');
+  if(obs.patch.origin!==req.origin||obs.patch.cells.length!==81||req.slot<0||req.slot>=81)return fail('outside');
+  if(obs.patch.cells[req.slot]!=='clear')return fail('occupied');
+  if(req.seq<=s.last)return fail('replayed');
+  if(!live.sameTarget||live.cell!=='clear')return fail('blocked');
+  if(s.stock===0)return fail('empty');
+  if(s.received===s.capacity)return fail('full');
+  return {s:{...s,stock:s.stock-1,received:s.received+1,last:req.seq},r:'delivered'};
+};
+const mk=()=>({run:'R',epoch:3,frame:20,tick:10,suspended:false,patch:{origin:'P',tick:10,frame:20,cells:Array(81).fill('clear')}});
+const req={run:'R',epoch:3,frame:20,tick:10,origin:'P',slot:40,seq:1,cancel:false};
+const faults=['none','missing','suspended','frame','tick','run','epoch','origin','short','slot','occupied','cancel'];
+for(const fault of faults)for(const stock of [0,1,2])for(const received of [0,1,2])for(const sameTarget of [false,true])for(const cell of ['clear','wall','grain'])for(const seq of [0,1]){
+  const obs=mk(),r={...req,seq};
+  if(fault==='missing')obs.patch=null;
+  if(fault==='suspended')obs.suspended=true;
+  if(fault==='frame')obs.frame++;
+  if(fault==='tick')obs.tick++;
+  if(fault==='run')obs.run='Other';
+  if(fault==='epoch')obs.epoch++;
+  if(fault==='origin')r.origin='Q';
+  if(fault==='short')obs.patch.cells.pop();
+  if(fault==='slot')r.slot=81;
+  if(fault==='occupied')obs.patch.cells[40]='grain';
+  if(fault==='cancel')r.cancel=true;
+  const initial={stock,received,capacity:2,last:0};
+  const out=deplete(initial,r,obs,{sameTarget,cell});
+  const expect=fault==='none'&&stock>0&&received<2&&sameTarget&&cell==='clear'&&seq===1;
+  cases++;
+  check((out.r==='delivered')===expect,'admission');
+  check(out.s.stock+out.s.received===stock+received,'conservation');
+  check(out.s.stock>=0&&out.s.received<=2,'bounds');
+  check(out.s.stock===stock-(expect?1:0),'stock');
+  check(out.s.received===received+(expect?1:0),'receipt');
+  check(out.s.last===(expect?1:0),'sequence');
+  check(initial.stock===stock&&initial.received===received,'no mutation');
+}
+const begin={stock:2,received:0,capacity:2,last:0},obs=mk(),live={sameTarget:true,cell:'clear'};
+const a=deplete(begin,req,obs,live);
+check(a.r==='delivered','positive');
+const b=deplete(a.s,req,obs,live);
+check(b.r==='replayed'&&b.s.stock===1,'duplicate');
+const c=deplete(b.s,{...req,seq:2,cancel:true},obs,live);
+check(c.r==='cancelled'&&c.s.stock===1,'cancel');
+const d=deplete(c.s,{...req,seq:2},obs,{...live,cell:'wall'});
+check(d.r==='blocked'&&d.s.stock===1,'live change after observation');
+const e=deplete(d.s,{...req,seq:2},obs,live);
+check(e.r==='delivered'&&e.s.stock===0&&e.s.received===2,'explicit retry');
+console.log(`EL021 symbolic cases=${cases} checks=${checks} failures=0`);

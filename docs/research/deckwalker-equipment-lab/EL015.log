@@ -1,0 +1,8 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"actor":1,"arm":"complete","cycles":16,"end_receiver":"disconnected","end_source":"exhausted","final_process_tick":31,"first_followup_held":16,"first_followup_receiver":"stored","first_followup_source":"exhausted","held":15,"received":16,"world":[0,0]}
+{"actor":0,"arm":"damaged_final","cycles":16,"end_receiver":"disconnected","end_source":"damaged","final_process_tick":31,"first_followup_held":15,"first_followup_receiver":"disconnected","first_followup_source":"damaged","held":15,"received":15,"world":[0,1]}
+{"actor":0,"arm":"unsupported_final","cycles":16,"end_receiver":"disconnected","end_source":"unsupported","final_process_tick":31,"first_followup_held":15,"first_followup_receiver":"disconnected","first_followup_source":"unsupported","held":15,"received":15,"world":[0,1]}
+{"actor":1,"arm":"full_final","cycles":16,"end_receiver":"disconnected","end_source":"exhausted","final_process_tick":31,"first_followup_held":15,"first_followup_receiver":"full","first_followup_source":"exhausted","held":14,"received":15,"world":[0,1]}
+{"actor":0,"arm":"nonfinal_control","cycles":16,"end_receiver":"interlocked","end_source":"missing_feed","final_process_tick":31,"first_followup_held":16,"first_followup_receiver":"stored","first_followup_source":"blocked_output","held":16,"received":16,"world":[0,0]}
+EL015 checks=1159 failures=0 actual_native_turns=200

@@ -1,0 +1,11 @@
+Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2[39m[0m
+{"after":255,"amount_before":64,"cycles":1,"jam_water":64,"kind":"legacy","net":191,"stock":15}
+{"after_explicit_full_feed":255,"amount_before":64,"author_added":191,"clear_state":"partial_water","cycles":0,"initial_refusal":"blocked_output","kind":"industry","net":0,"resumed_cycles":1,"stock":16,"water_at_inlet":64,"water_at_outlet":0}
+{"after":255,"amount_before":128,"cycles":1,"jam_water":128,"kind":"legacy","net":127,"stock":15}
+{"after_explicit_full_feed":255,"amount_before":128,"author_added":127,"clear_state":"partial_water","cycles":0,"initial_refusal":"blocked_output","kind":"industry","net":0,"resumed_cycles":1,"stock":16,"water_at_inlet":128,"water_at_outlet":0}
+{"after":255,"amount_before":255,"cycles":1,"jam_water":255,"kind":"legacy","net":0,"stock":15}
+{"amount_before":255,"clear_state":"processed","cycles":1,"initial_refusal":"blocked_output","kind":"industry","net":0,"stock":15,"water_at_inlet":0,"water_at_outlet":255}
+EL003 checks=72 failures=0

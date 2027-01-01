@@ -1,0 +1,10 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"fresh","census":[1,0,0],"cycles":1,"out_a":240,"stock":15}
+{"arm":"blocked_fresh","census":[1,0,0],"cycles":1,"out_a":240,"stock":15}
+{"arm":"no_scrap","census":[0,1,0],"cycles":0,"native_recharge_turns":128,"out":0,"source":215,"source_a":0,"state":"missing_feed","stock":16}
+{"arm":"recycled","census":[1,0,0],"cycles":0,"native_recharge_turns":3,"out":0,"source":214,"source_a":72,"state":"used_living_cell","stock":16}
+{"arm":"recycled_blocked","census":[1,0,0],"cycles":0,"native_recharge_turns":3,"out":0,"source":214,"source_a":72,"state":"used_living_cell","stock":16}
+{"actor":0,"arm":"fresh_hopper","census":[0,0,0],"cycles":1,"source":0,"source_a":0,"state":"missing_feed","stock":15,"stored":1}
+{"actor":0,"arm":"recycled_hopper","census":[1,0,0],"cycles":0,"source":214,"source_a":72,"state":"used_living_cell","stock":16,"stored":0}
+EL014 checks=731 failures=0 native_ticks=267
