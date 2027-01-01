@@ -1857,7 +1857,11 @@ func advance(delta: float) -> void:
 			var debris_since: int = int(prior.get("debris_stall_since",tick)) if dynamic_stall else tick
 			dynamic_stall = dynamic_stall and tick-debris_since>=12
 			view["debris_stall"]=dynamic_stall
-			var result := CableNpc.decide(view,cable_goal.goal,_rigs[index].cable_npc_anchors(peer_bodies,recovering or dynamic_stall))
+			var anchors: PackedVector2Array = _rigs[index].cable_npc_anchors(peer_bodies,recovering or dynamic_stall)
+			var target:Vector2=view.landing.get("alternate",cable_goal.goal)
+			if str(_definitions[index].model)=="cw_winchbug" and CableNpc.winchbug_gap_probe_due(view,target,anchors):
+				view["winchbug_ledge"]=_rigs[index].ambient_ledge_observation(12.0,20.0)
+			var result := CableNpc.decide(view,cable_goal.goal,anchors)
 			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"requested_goal":cable_goal.goal,"target":result.get("target",cable_goal.goal)}
 			if blocked_stall:
 				_cable_npc_debug[index]["debris_stall_since"]=debris_since

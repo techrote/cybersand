@@ -84,6 +84,18 @@ static func _pure_hanger(view: Dictionary,goal: Vector2) -> Dictionary:
 	return {"action":{"move":Vector2(drive,0),"primary":false},"reason":"pure releases stalled catch on observed deck","target":goal,"air_stage":stage}
 
 
+# Only a released, grounded heavy rig approaching a roughly level goal
+# without an overhead catch needs this inexpensive observation. An actual
+# lower destination, a hook, or a missing sensor is not an edge veto.
+static func winchbug_gap_probe_due(view: Dictionary, goal: Vector2, anchors: PackedVector2Array) -> bool:
+	var p: Vector2=view.position
+	var delta:=goal-p
+	if not bool(view.get("grounded",false)) or bool(view.get("rope_attached",false)) or absf(delta.y)>14.0 or absf(delta.x)<=12.0:return false
+	for anchor:Vector2 in anchors:
+		if anchor.y<p.y-4.0:return false
+	return true
+
+
 static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array) -> Dictionary:
 	var position: Vector2 = view.position
 	var velocity: Vector2 = view.velocity
@@ -141,6 +153,10 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		var staged:=_hauler_side_drop(view,goal)
 		if not staged.is_empty(): return staged
 	var winchbug := profile == "cw_winchbug"
+	if winchbug and winchbug_gap_probe_due(view,target,anchors):
+		var edge:Dictionary=view.get("winchbug_ledge",{}).get("left" if delta.x<0.0 else "right",{})
+		if bool(edge.get("available",false)) and not bool(edge.get("support_found",true)) and float(edge.get("drop_cells",0.0))>12.0:
+			return {"action":{"move":Vector2(0,1),"primary":false},"reason":"winchbug waits at observed unsupported edge","target":target}
 	if winchbug:
 		var debris_stage: Dictionary = view.get("air_stage",{}).duplicate()
 		var active_debris: bool = debris_stage.get("kind","")=="winchbug_debris" and debris_stage.get("phase","")!="spent"
