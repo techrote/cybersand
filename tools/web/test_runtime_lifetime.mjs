@@ -16,7 +16,8 @@ const browser=await ({chromium,firefox})[family].launch({headless:true,...(famil
       ? ['--use-angle=swiftshader','--enable-unsafe-swiftshader']
       : process.platform==='win32'?['--use-angle=d3d11']:[])]}
   : {firefoxUserPrefs:{'webgl.force-enabled':true}})});
-const page=await browser.newPage({viewport:{width:1280,height:800}});
+const context=await browser.newContext({viewport:{width:1280,height:800}});
+const page=await context.newPage();
 const t=Date.now();
 const report={task,url:url.href,family,version:browser.version(),steps:[],errors:[],passed:false};
 const save=()=>writeFileSync(join(dir,'lifetime.json'),JSON.stringify(report,null,2)+'\n');

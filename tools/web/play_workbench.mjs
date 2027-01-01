@@ -111,9 +111,9 @@ async function matterworks() {
   // The orange hopper plate releases grains alone. The foundry flue is a
   // separate vertical support which releases a real body when severed.
   await blast(216,219);
-  await wait(()=>window.cybersand.workbench.message.startsWith('Blast · '));
+  await wait(()=>window.cybersand.workbench.message.startsWith('Blast Â· '));
   const plate = await frame('hopper');
-  assert.match(plate.workbench.message,/^Blast · [1-9]\d* cells/);
+  assert.match(plate.workbench.message,/^Blast Â· [1-9]\d* cells/);
   assert.deepEqual(structures(plate),structures(ready),'Released grain is not a rigid body');
   await blast(1397,244);
   await wait(()=>window.cybersand.controls.some(c=>/^[1-9]\d* loose/.test(c.text)));
@@ -230,17 +230,21 @@ async function play(launcher) {
     }
   }
   const before = await frame('before-move',false);
-  await page.keyboard.down('d');
+  // Jump away from Midge #3 in Pressure. Landing on its launch pad
+  // correctly blocks deployment or pushes the parked craft out of place.
+  const stride = map==='pressure' ? -1 : 1;
+  const direction = stride<0 ? 'a' : 'd';
+  await page.keyboard.down(direction);
   if (map!=='cableworks') await page.keyboard.down('Space');
-  await wait(({x,y,jump})=>{
+  await wait(({x,y,jump,stride})=>{
     const s = window.cybersand;
     const body = s.actors.workbench_bodies.find(b=>b.instance_id===s.gameplay.pilot);
-    return body.position[0]>x+1 && (!jump || body.position[1]<y-2);
-  },{x:pilot(before).position[0],y:pilot(before).position[1],jump:map!=='cableworks'},4500);
+    return (body.position[0]-x)*stride>1 && (!jump || body.position[1]<y-2);
+  },{x:pilot(before).position[0],y:pilot(before).position[1],jump:map!=='cableworks',stride},4500);
   if (map!=='cableworks') await page.keyboard.up('Space');
-  await page.keyboard.up('d');
+  await page.keyboard.up(direction);
   const moved = await frame('moved');
-  assert.ok(pilot(moved).position[0]>pilot(before).position[0]+1,'Right input must move the physical body');
+  assert.ok((pilot(moved).position[0]-pilot(before).position[0])*stride>1,'Movement input must move the physical body');
   assert.ok(moved.actors.accepted_commands > before.actors.accepted_commands);
   if (map!=='cableworks') assert.ok(pilot(moved).position[1]<pilot(before).position[1]-2,'Jump');
   if (map==='cableworks') {
@@ -264,19 +268,7 @@ async function play(launcher) {
   }
   if (map==='pressure') {
     const runner = moved.gameplay.pilot;
-    // A running jump can land on the launch envelope above Midge #3.
-    // Walk left of the pad with the same pilot before requesting control.
-    await turns(47);
-    const nearPad = await frame('near-pad');
-    if (pilot(nearPad).position[0]>=1050) {
-      await page.keyboard.down('a');
-      try {
-        await wait(id=>window.cybersand.actors.workbench_bodies.find(b=>b.instance_id===id)?.position[0]<1040,runner,6500);
-      } finally {
-        await page.keyboard.up('a');
-      }
-      await turns(9);
-    }
+    await turns(18);
     const clear = await frame('clear-of-pad');
     assert.ok(clear.gameplay.pilot===runner && pilot(clear).position[0]<1050,'Runner clear of the pad');
     await page.keyboard.press('1');

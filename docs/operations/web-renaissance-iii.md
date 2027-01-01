@@ -12,6 +12,37 @@ related-documents: [web-threading.md, ../reference/status-and-roadmap.md]
 
 Draft offline evaluation. See the latest entry for the tested source and gaps.
 
+## Run locally
+
+Choose the Threaded evaluator on a machine with cross-origin isolation
+and SharedArrayBuffer. Compatibility uses a single cellular worker. Extract
+the ZIP and run **Open CyberSand.cmd** on Windows. Keep the server open.
+See the [owner guide](../../tools/web/OWNER-TESTING.txt) for browser selection
+and backup instructions. For unpacked static files use the source command
+`python tools/serve_web.py --directory PATH --open`. Both previews are local.
+The standalone page needs HTTP. Opening index.html from disk will fail.
+
+| Goal | Working path | Boundary |
+|---|---|---|
+| Play | Choose Cableworks, Open map, P, Play view. Aim above, hold Space, A/D and X/Z. Use Pad for touch controls. | Real rope, actor and body state. Touch evidence uses browser emulation. |
+| Equipment | Choose Deckwalker, Industry or Pressure. Comma changes gear, M uses it. In Pressure stay clear of pad 3, press 1, W and backtick. | Obstructions can refuse launch. No experimental NPC or equipment branches. |
+| Collapse | Matterworks, P, Click blasts on the tall foundry flue | A hopper blast can release grains alone. A severed flue releases a body. |
+| Create | New Workbench, paint, undo, step or P. Use Layers for STRATA. | 512–2048 per side in multiples of 64, at most 2097152 cells. Selected maps only. |
+| Lighting | Edit fixtures in the shared Workbench | Up to 24 fixture previews. Vulkan relief and occlusion are unavailable. |
+| Display | Balanced by default, Fast for simpler shading | ANGLE and Reference can stall a desktop driver. Software GL is slow. |
+| Storage | Save start and Load start for local layouts, Download start for backup | One mounted writer per origin. A transient tab must download first. Starts omit evolved state. |
+| Resume | Persistent areas, save and download a checkpoint | Wait for confirmation. Eviction protection is separate. Firefox Threaded admits one VM per origin. |
+
+The build uses [the pinned toolchain](../../third_party/web-toolchain.lock.json)
+and [the dedicated workflow](../../.github/workflows/web-renaissance-iii.yml).
+The workflow records a clean checkout, separate native and Web godot-cpp
+builds, the editor adapter, side module, application manifest, static files,
+evaluator receipt and browser checks. Use `python tools/package_web.py
+--directory PATH --output NEW.zip --check-reproducible`, then
+`python tools/package_web.py --verify NEW.zip`. Reproduction refers to
+packaging identical sealed inputs. No independent compiler or PCK
+byte-reproduction claim.
+
 ## 2027-01-01 03:57 UTC · recovery ledger
 
 Remote main and worktree base e05f658fb41845a35e2cb6573b4443c8fce071ca,
@@ -290,3 +321,25 @@ continue in [the draft journal](https://github.com/techrote/cybersand/pull/1099)
   headless tests passed. test_web_start_menu still expected three choices.
   Verify four labels and ordering. Test handoff with a real lock held
   across reload and a delayed release. Preserve immediate cold refusal.
+
+## 04:50–04:54 UTC · reload admission and the evaluator
+
+The previous Windows Threaded launcher served the real Deckwalker starts on
+localhost:8762, Chromium 141 D3D11, Balanced, six workers. Deckwalker accepted
+eight Water Lance uses, paused tick 180. Industry changed to Cement and paused
+at 61. Pressure correctly refused launch twice while the pilot obstructed
+the Midge, and contact in a third run prevented the expected climb. Jumping
+left kept the pad clear. The Midge rose y548.50→541.84, control returned to
+the runner and both ticks stopped at 236.
+
+8e7c8dbb6f9cc38f2d02807283e1f750d7898500 queues a cancellable Web Lock
+for up to a second on explicit reload only. Normal contenders still take
+the immediate nonblocking path. The first handover harness incorrectly used
+a single-page context. With the multi-page fixture, Chromium Compatibility
+and Threaded denied a live competing writer at 1009 and 1016 ms and admitted
+the next mount on actual release at 121 and 65 ms. No late grant after
+cancellation. The original 1920×1080 Balanced case passed including exclusive
+transfer, 6146 ms second launcher. The startup watchdog remains 180 s.
+The corrected start menu passed 28 checks. The [draft record](https://github.com/techrote/cybersand/pull/1099)
+will retain the final full-source build and artifact links without
+changing the application commit after qualification.
