@@ -2874,6 +2874,10 @@ std::vector<std::uint8_t> World::save_physical_state() const {
             for (std::size_t i = 0; i < wave.weight.size(); ++i) out.put(wave.head_at(i));
             for (const auto v : wave.meta) out.put(v);
             if (config_.wave_flow.rest_ripple != 0) out.put(wave.lively);
+            if (config_.wave_flow.lod != 0) {
+                out.put(static_cast<std::uint8_t>(wave.tier | (wave.wide ? 4U : 0U) | (wave.wide_edge ? 8U : 0U) | (wave.reason ? 16U : 0U)));
+                out.put(wave.held); out.put(wave.flow);
+            }
         }
         if (wave_ != nullptr && chunk.granular_arrivals != nullptr) {
             const auto& arrivals=*chunk.granular_arrivals;
@@ -2959,6 +2963,11 @@ std::vector<std::uint8_t> World::save_physical_state() const {
     }
     if (wave_ != nullptr) {
         out.put(wave_->round); out.put(static_cast<std::uint8_t>(wave_->launch_backoff));
+        if (config_.wave_flow.lod != 0) {
+            out.put(wave_->crumb_units);
+            out.put(static_cast<std::uint32_t>(wave_interests_.size()));
+            for (const auto& r : wave_interests_) { out.put(r.x); out.put(r.y); out.put(r.width); out.put(r.height); }
+        }
     }
     const auto digest = Sha256::of(out.bytes);
     out.bytes.insert(out.bytes.end(), digest.begin(), digest.end());
@@ -3300,6 +3309,14 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 wave.lively=in.get<std::uint64_t>();
                 if (wave.lively>w.tick_index_) refuse_state("Wave motion later than the clock");
             }
+            if (config.wave_flow.lod != 0) {
+                const auto packed=in.get<std::uint8_t>();
+                if ((packed & 3U)==3U || (packed & ~31U)!=0U) refuse_state("invalid Wave detail tier");
+                wave.tier=static_cast<std::uint8_t>(packed & 3U);
+                wave.wide=(packed & 4U)!=0U; wave.wide_edge=(packed & 8U)!=0U; wave.reason=(packed & 16U)!=0U;
+                wave.held=in.get<std::uint64_t>(); wave.flow=in.get<std::int64_t>();
+                if (wave.flow<0) refuse_state("negative Wave flow");
+            }
         }
         if ((flags & 16U) != 0U) {
             auto& arrivals=*chunk.granular_arrivals;
@@ -3473,6 +3490,17 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         const auto backoff=in.get<std::uint8_t>();
         if (backoff>1U) refuse_state("invalid Wave launch backoff");
         w.wave_->launch_backoff=backoff!=0U;
+        if (config.wave_flow.lod != 0) {
+            w.wave_->crumb_units=in.get<std::uint64_t>();
+            const auto count=in.get<std::uint32_t>();
+            if (count>kMaximumWaveInterests) refuse_state("too many Wave interests");
+            for (std::uint32_t n=0; n<count; ++n) {
+                RectI64 r{};
+                r.x=in.get<std::int64_t>(); r.y=in.get<std::int64_t>(); r.width=in.get<std::int64_t>(); r.height=in.get<std::int64_t>();
+                if (r.width<0 || r.height<0) refuse_state("invalid Wave interest");
+                w.wave_interests_.push_back(r);
+            }
+        }
     }
     if (!in.done()) refuse_state("trailing bytes");
     try { w.validate_inertial_ledger(); }

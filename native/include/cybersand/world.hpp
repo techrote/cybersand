@@ -553,6 +553,13 @@ public:
     // built without (turning Wave or Hybrid on or off). Every chunk is solved again.
     // Deterministic: the same change before the same tick gives the same future.
     [[nodiscard]] bool retune_wave(const WaveFlowConfig& next, std::string* refusal = nullptr);
+    // What distance detail measures from: the camera's view, players, whatever matters.
+    // Set between ticks; the last set stays until replaced. With none, all Water is near.
+    static constexpr std::size_t kMaximumWaveInterests = 32;
+    bool set_wave_interests(std::span<const RectI64> interests);
+    // The law a chunk of Water is under: 0 near, 1 coarse, 2 far; -1 without Water or
+    // asleep. For displays; changes nothing.
+    [[nodiscard]] int wave_tier(std::int64_t x, std::int64_t y) const noexcept;
     // Owner-only, before dispatch. Per-strip clocks are off in ordinary play.
     void set_wave_task_timings(bool enabled) noexcept;
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
@@ -1029,6 +1036,11 @@ private:
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     [[nodiscard]] bool rest_wave_columns();
+    void choose_wave_tiers();
+    void list_body_columns();
+    void drop_wave_crumbs();
+    void mark_water_moved(Chunk& chunk, std::int32_t local_x, std::int32_t local_y);
+    void scale_wave_motion(Chunk& chunk, bool wide, bool wide_edge) noexcept;
     void advance_floating_oil();
     void wave_column_task(std::size_t task_index, const WaveStep& step) noexcept;
     template <bool WithEmptyDerived>
@@ -1208,6 +1220,7 @@ private:
     void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
+    std::vector<RectI64> wave_interests_;
     static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
     // These inline tick tables are indexed only by admitted cell IDs. Unassigned
     // capacity needs neither stack space in each World nor a per-tick probe.
