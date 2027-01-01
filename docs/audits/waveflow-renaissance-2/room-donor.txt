@@ -1,0 +1,55 @@
+-rwxr-xr-x 1 i i 2562992 Jan  1 06:32 test
+moves 2122 relocations 103184 (sided 16906 crowded 31453 vacated 25432 relief 66949) vented 36555 constrained 169 stopped 0 actors 409 claims 514 largest search 44761
+  refused claim_already_penetrated 1
+  refused contact_owner_probe_budget 92
+  refused contact_sweep_budget 24
+  refused live_native_motion_claim 50
+  refused no_destination_within_radius 7
+  refused outside_resident_region 53
+  refused relocation_probe_budget 221
+  refused translation_limit 10
+ObjectShard room: 69866 checks, 0 failures
+== base
+destination 362.207 ms  a commit 5.327  worst 15.891  a cell 5865.5 ns  of relocation 464.198 ms (scan 2.377 compose 12.447)
+print ba6f561a7e07c5c9
+== cand
+destination 65.310 ms  a commit 0.960  worst 1.484  a cell 1057.6 ns  of relocation 145.825 ms (scan 2.140 compose 10.491)
+print ba6f561a7e07c5c9
+== base --vent --drop 3.7
+destination 337.113 ms  a commit 6.610  worst 12.917  a cell 4159.0 ns  of relocation 439.775 ms (scan 1.603 compose 8.146)
+print fbe16c1dc03fb22c
+== cand --vent --drop 3.7
+destination 72.747 ms  a commit 1.426  worst 2.673  a cell 897.5 ns  of relocation 166.274 ms (scan 1.433 compose 7.642)
+print fbe16c1dc03fb22c
+== base --deep --vent --turns 90 --drop 3.7
+destination 751.284 ms  a commit 8.537  worst 12.800  a cell 4571.5 ns  of relocation 936.159 ms (scan 2.417 compose 12.201)
+print b3c124f076a6b271
+== cand --deep --vent --turns 90 --drop 3.7
+destination 143.580 ms  a commit 1.632  worst 2.961  a cell 873.7 ns  of relocation 324.387 ms (scan 2.073 compose 11.782)
+print b3c124f076a6b271
+== base --mixed
+destination 216.695 ms  a commit 3.187  worst 5.518  a cell 1986.3 ns  of relocation 324.421 ms (scan 1.469 compose 8.574)
+print fe9d29554b536e50
+== cand --mixed
+destination 81.447 ms  a commit 1.198  worst 1.940  a cell 746.6 ns  of relocation 199.388 ms (scan 1.585 compose 9.283)
+print fe9d29554b536e50
+== base --mixed --vent --drop 3.7
+destination 249.376 ms  a commit 4.890  worst 11.289  a cell 1653.5 ns  of relocation 392.004 ms (scan 1.136 compose 6.330)
+print 73b4039714cdd210
+== cand --mixed --vent --drop 3.7
+destination 91.661 ms  a commit 1.797  worst 2.948  a cell 607.8 ns  of relocation 235.774 ms (scan 1.149 compose 6.510)
+print 73b4039714cdd210
+== base --narrow
+destination 32.645 ms  a commit 1.484  worst 2.863  a cell 2173.0 ns  of relocation 51.545 ms (scan 0.646 compose 3.373)
+print 35bb00fbb15fbee7
+== cand --narrow
+destination 9.661 ms  a commit 0.439  worst 0.738  a cell 643.1 ns  of relocation 27.611 ms (scan 0.529 compose 3.182)
+print 35bb00fbb15fbee7
+== base --narrow --vent --drop 3.7
+destination 164.214 ms  a commit 3.220  worst 6.517  a cell 2033.0 ns  of relocation 248.874 ms (scan 1.077 compose 6.455)
+print 1a99d8f155dfcbb0
+== cand --narrow --vent --drop 3.7
+destination 32.213 ms  a commit 0.632  worst 1.034  a cell 398.8 ns  of relocation 118.231 ms (scan 1.059 compose 6.260)
+print 1a99d8f155dfcbb0
+
+[exited with code 0]

@@ -27,12 +27,14 @@ static func statistics(values: Array[float]) -> Dictionary:
 static func worker_resolution(requested: int) -> Dictionary:
 	var logical: int = maxi(1, int(ClassDB.class_call_static(
 		&"CyberNativeCellWorld", &"logical_processor_count")))
+	var physical: int = int(ClassDB.class_call_static(
+		&"CyberNativeCellWorld", &"physical_core_count"))
 	var automatic: int = int(ClassDB.class_call_static(
-		&"CyberNativeCellWorld", &"auto_worker_threads", logical))
+		&"CyberNativeCellWorld", &"auto_worker_threads", logical, physical))
 	var threaded: bool = not OS.has_feature("web") or OS.has_feature("threads")
 	if requested not in SUPPORTED_REQUESTS:
 		return {"ok": false, "requested_workers": requested,
-			"logical_threads": logical, "auto_workers": automatic,
+			"logical_threads": logical, "physical_cores": physical, "auto_workers": automatic,
 			"threaded_runtime": threaded, "error": "Unsupported worker request"}
 	var resolved: int = 1
 	var source: String = "no-thread-runtime"
@@ -46,7 +48,7 @@ static func worker_resolution(requested: int) -> Dictionary:
 			resolved = clampi(requested, 1, mini(32, logical))
 			source = "explicit-request-clamped-to-host"
 	return {"ok": true, "requested_workers": requested,
-		"resolved_workers": resolved, "logical_threads": logical,
+		"resolved_workers": resolved, "logical_threads": logical, "physical_cores": physical,
 		"auto_workers": automatic, "threaded_runtime": threaded,
 		"resolution_source": source}
 
@@ -197,6 +199,7 @@ static func sample(tree: SceneTree, requested_workers: int, side: int, ticks: in
 		# Compatibility alias for the existing benchmark presentation.
 		"workers": actual_workers,
 		"logical_threads": int(resolution.logical_threads),
+		"physical_cores": int(resolution.physical_cores),
 		"auto_workers": int(resolution.auto_workers),
 		"threaded_runtime": bool(resolution.threaded_runtime),
 		"resolution_source": str(resolution.resolution_source),
@@ -291,6 +294,7 @@ static func run(tree: SceneTree, stress: bool, host_workers: int,
 		"global_setting_after": global_setting_after,
 		"mode": "stress" if stress else "benchmark",
 		"logical_threads": int(resolution.get("logical_threads", 1)),
+		"physical_cores": int(resolution.get("physical_cores", 0)),
 		"auto_workers": int(resolution.get("auto_workers", 1)),
 		"threaded_runtime": bool(resolution.get("threaded_runtime", false)),
 		"host_workers": host_workers,

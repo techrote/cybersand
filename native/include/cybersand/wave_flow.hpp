@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 
 // WAVE-MT-001 wave_flow_v1 (experimental, opt-in): a bulk, strip-parallel Water
@@ -241,6 +242,35 @@ struct WaveFlowConfig {
     //                      (a faint trickle presses ~1% of a full cell); 0: per cell
     std::int32_t body_push = 256;
     std::int32_t body_push_by_mass = 0;
+    // Quiet rest (0: off, exactly the law without it). The lively damping that lets
+    // waves travel also lets ripples nobody can see run for ever, and every one of
+    // them is solved. Where the columns of faces in a chunk and beside it have passed no
+    // more than `rest_ripple` units in a round (the mean of any sixteen neighbours) for
+    // `rest_ripple_ticks`, the settling damping of set_wave_settling applies until
+    // something moves more. A wave one cell high passes about 127 units.
+    std::int32_t rest_ripple = 0;         // 0..1024 mass units per column and round
+    std::int32_t rest_ripple_ticks = 120; // 1..3600
+    // Distance detail (0: off, every drop under the full law). Water far from every
+    // interest given to World::set_wave_interests takes fewer rounds of the same law:
+    //   near    the full law, every round;
+    //   coarse  every second round, slower flow and no thrown spray;
+    //   far     the coarse round only once in `lod_far_period`, with the settling
+    //           damping even when strong flow promotes it to coarse cadence.
+    // A stretch of Water is near whatever its distance while something other than Water
+    // changes it (an edit, a breach, a reaction; not its own spray) or a body touches its
+    // columns, and for `lod_hold` ticks after. Strong flow keeps it at least coarse.
+    // Quantity stays exact in every tier unless `lod_crumb` allows a loss.
+    std::int32_t lod = 0;
+    std::int32_t lod_near = 768;      // cells from an interest under the full law, 0..65536
+    std::int32_t lod_far = 2048;      // cells beyond which the far law begins, 0..65536
+    std::int32_t lod_band = 256;      // further out than that before detail is given up, 0..8192
+    std::int32_t lod_hold = 120;      // ticks near after the last reason, 0..3600
+    std::int32_t lod_lively = 512;    // flow (see rest_ripple) that forbids the far law, 0..65535; 0: none does
+    std::int32_t lod_far_period = 2;  // 1..8
+    // Far Water only. A loose drop or a film of at most this many units may be given up,
+    // and never more than `lod_crumb_limit` millionths of the World's Water altogether.
+    std::int32_t lod_crumb = 0;       // 0..64 mass units; 0 loses nothing
+    std::int32_t lod_crumb_limit = 1000; // 0..100000
     [[nodiscard]] bool operator==(const WaveFlowConfig&) const = default;
 };
 
@@ -289,6 +319,15 @@ struct WaveFlowDiagnostics {
     std::uint64_t column_rows = 0, deep_rows = 0, deep_columns = 0;
     std::uint64_t internal_faces = 0, boundary_faces = 0, boundary_transfers = 0;
     std::uint64_t body_columns = 0, body_presses = 0;
+    // Pool columns settled as one packed run, and their rows (in column_rows too).
+    std::uint64_t pool_columns = 0, pool_rows = 0;
+    std::uint32_t last_hushed_chunks = 0; // solved under the settling damping of rest_ripple
+    std::uint64_t last_column_flow = 0;   // the largest flow rest_ripple was compared with
+    // Distance detail: chunks solved or waiting under each law this tick, how many
+    // ever changed law, and what was given up.
+    std::array<std::uint32_t, 3> last_tier_chunks{};
+    std::uint64_t tier_promotions = 0, tier_demotions = 0;
+    std::uint64_t crumbs = 0, crumb_units = 0, crumb_limit = 0;
 };
 
 }  // namespace cybersand

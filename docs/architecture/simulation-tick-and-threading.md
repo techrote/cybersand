@@ -91,9 +91,12 @@ general race freedom or human responsiveness.
 cells synchronously from the main-thread `_physics_process`. Native World's
 persistent pool is a separate layer: it parallelizes eligible cellular jobs
 inside either owner's tick, without calling Godot APIs. Compatibility Web
-forces one cellular worker; threaded Web and native Auto select 2/4/6 at
-reported logical-processor thresholds 4 and 12. This is startup selection,
-not a live adaptive policy. See [Web profiles](../operations/web-threading.md).
+forces one cellular worker. Native Auto selects 2 to 24 workers from the
+reported processors and cores, threaded Web 2 to 6; the
+[worker policy](../reference/configuration-reference.md#adapter-worker-policy)
+has the table. That capacity is fixed when a World is constructed. How many
+workers a dispatch uses is decided each time, as described
+[below](#who-runs-a-dispatch). See [Web profiles](../operations/web-threading.md).
 
 ## Current desktop worker loop
 
@@ -362,14 +365,57 @@ Geometry and write restrictions are defined in
 and hash limits belong in [determinism](determinism-and-boundary-transfers.md).
 `SerialInPlace` is executable. `Buffered` throws as unimplemented.
 
+### Who runs a dispatch?
+
+Source: [PersistentWorkerPool](../../native/src/persistent_worker_pool.hpp).
+
+N configured workers never mean more than N busy threads. In a short dispatch
+the calling thread is the first worker and starts at once. In one expected to
+last longer than `stand_aside_ns` it sleeps, and a pool thread takes its place.
+
+1. The caller writes down the tasks, the context and a team size. The team is
+   never larger than the tasks, the configured workers, the host's logical
+   processors or the dispatch's own `most`. Two workers always share a dispatch
+   of several tasks. Each further one is called only if every worker would still
+   get a useful share, estimated from what the same function cost before. A
+   sleeping worker must be worth more than one that is still awake.
+2. It opens the dispatch and calls seats in order. The first seats are always
+   used first, so the remaining threads of a large pool stay asleep.
+3. A called thread joins by one atomic step while the dispatch is open. Joining
+   is the only way to borrow the context.
+4. When no task is left the caller closes the dispatch and waits only for
+   threads that joined. A thread that wakes later finds it closed and goes back
+   to sleep; it may join a newer dispatch, never an old one.
+5. A worker watches for the next pass for a short bounded time, then sleeps. A
+   thread that was not called does not watch.
+
+A dispatch may ask for its team by `trial` instead, as the Wave solve does. Its
+tasks wait for one another, so time spent in them says nothing about what one
+more worker is worth. `TeamTrial` compares the wall time of whole dispatches: now
+and then it runs pairs, one with the current team and one with a team a quarter
+larger or smaller, in the order ABBA BAAB. It starts from eight workers, or half
+of a larger capacity. A trial ends after 6 to 32 pairs, as soon as they agree
+well enough; an unclear one changes nothing, and a team that loses its first two
+pairs by more than a tenth is dropped at once. More workers must save 3%, fewer
+may cost 1%. It never tries a single worker where two are allowed. After two refusals it rests, for 32 dispatches at first and up to 1,024,
+and it starts afresh when the load changes by half. Tasks are claimed in index
+order in every case.
+
+Who runs a task never affects results: tasks write disjoint storage and merges
+run in task order on the caller. `participating_workers()` counts the distinct
+threads, the caller included, that ran at least one task.
+
 ### Experimental actual-task completion barrier
 
 The PUBPRES recovery candidate adds an explicit default-off execution policy,
 `WorldConfig::pubpres_task_completion_barrier`. Its
-[private production pool](../../native/src/persistent_worker_pool.hpp) keeps the
-original all-worker completion path as control. In that path every awakened
-worker borrows the dispatch context, so the caller must wait even for workers
-that claim no task. The alternative acquires a real task and its current
+[private production pool](../../native/src/persistent_worker_pool.hpp) once kept
+an all-worker completion path as control, in which every awakened worker
+borrowed the dispatch context and the caller waited even for workers that
+claimed no task. The default described above replaced that control on
+31 December 2026; status readback keeps its old setting name `all_workers` and
+adds `dispatch: called_workers`. The experiment is unchanged: N pool threads, a
+sleeping caller, and a worker that acquires a real task and its current
 context together under the existing mutex. It releases the lock while that
 task runs, then decrements the actual unfinished-task count only after the
 callback and its destructors have returned. The caller reacquires the same

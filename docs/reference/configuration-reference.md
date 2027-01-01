@@ -422,7 +422,7 @@ subset, with the separate liquid-policy entry point noted below.
 | `maximum_rule_radius` | 2 | Prepared write expansion; active catalogue requires at least 2 |
 | `worker_threads` | 1 | Standalone worker count; adapter overrides below |
 | `parallel_job_threshold` | 8 | Minimum phase jobs before pool dispatch |
-| `pubpres_task_completion_barrier` | false | Experimental PUBPRES execution policy; retire a dispatch after all real task borrowers return instead of all configured workers acknowledging. No physical/save/hash semantics change; not selected by default. |
+| `pubpres_task_completion_barrier` | false | Experimental PUBPRES execution policy; N pool threads claim tasks one at a time under a mutex while the caller sleeps, instead of the default [called workers](../architecture/simulation-tick-and-threading.md#who-runs-a-dispatch). No physical/save/hash semantics change; not selected by default. |
 | `active_core_capacity` | 4096 | Gathered core candidates/results; distinct cores per chunk are checked, cross-chunk duplicates removed after |
 | `active_chunk_capacity` | 4096 | Active-chunk scratch bound |
 | `maximum_chunk_count` | 4096 | Resident chunk limit |
@@ -707,21 +707,42 @@ byte limits and has no general defaults. Adapter choices are a separate layer.
 ## Adapter worker policy
 
 The project setting is `cybersand/native_worker_threads=0`.
-`auto_worker_threads` implements the owner's 2026-09-08 policy:
+[`auto_worker_threads`](../../godot/native_extension/worker_policy.hpp) takes the
+reported logical processors and physical cores. It extends the owner's 2026-09-08
+policy, which stopped at six:
 
-| Reported logical processors | Auto workers |
-|---|---:|
-| Below 4 | 2 |
-| 4–11 | 4 |
-| 12 or more | 6 |
+| Host | Auto workers | Basis |
+|---|---:|---|
+| Below 4 logical processors | 2 | Unchanged since 2026-09-08 |
+| 4–11 logical processors | 4 | Unchanged since 2026-09-08 |
+| 6 cores, 12 threads | 6 | Measured on one Ryzen 5 5600X |
+| 8 cores, 16 threads | 10 | Extrapolated |
+| 12 cores, 24 threads | 16 | Extrapolated |
+| 16 cores, 32 threads | 21 | Extrapolated |
+| 18 cores or more | 24 | Extrapolated ceiling |
 
-A positive explicit request is clamped to 1 through
+From 12 logical processors, six physical cores use six workers. Above six cores
+the count is a third more than the physical cores, at
+most the logical processors less two, and at most 24. Cores that the host does
+not report count as half the logical processors. The
+[measurements](../audits/2026-12-31-waveflow-renaissance-2-workers.md) say why
+more workers than cores helped and where they hurt.
+
+Auto is a capacity. A dispatch calls only the workers it can use, so a small World
+can use fewer workers than requested. See
+[who runs a dispatch](../architecture/simulation-tick-and-threading.md#who-runs-a-dispatch).
+The standalone native benches also allow oversubscription to test scheduling.
+
+The desktop project setting clamps a positive explicit request to 1 through
 `min(32, reported logical processors)`; the adapter clamps its processor input
-to at least 1. Nonpositive requests take Auto. Auto can intentionally choose two
-on a one-processor report. Counts are resolved when constructing a world, not
-retuned during play.
+to at least 1. A Workbench request of 1 to 32 is taken as it is. Nonpositive
+requests take Auto. Auto can intentionally choose two on a one-processor report.
+Counts are resolved when constructing a world, not retuned during play.
 
-No-thread Web forces one cellular worker. Threaded Web keeps Auto and separately
+The program sets no thread affinity, priority or power option.
+
+No-thread Web forces one cellular worker. Threaded Web keeps Auto, capped at six
+because every World alive at once shares the prewarmed threads, and separately
 stages `threads/emscripten_pool_size=32` plus `threads/godot_pool_size=2` in
 [build_web.py](../../tools/build_web.py). Prewarmed slots are not all cellular
 workers. Browser UI reports `navigator.hardwareConcurrency`; it does not detect

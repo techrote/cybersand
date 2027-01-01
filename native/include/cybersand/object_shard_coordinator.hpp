@@ -1226,6 +1226,14 @@ private:
     // The accepted list as bits, so what a motion vacates is old and not new, by the word.
     std::vector<std::uint64_t> accepted_words_;
     std::uint32_t accepted_low_{UINT32_MAX},accepted_high_{};
+    // Which cells a plan may still take, a bit each along the rows: empty, under no body or actor,
+    // in no pocket's way in, not promised. Read the first time a plan asks about a word, for the
+    // World and the masks stand still while it is made, and kept up as it promises cells.
+    struct FreeWord {std::uint64_t plan{},bits{};};
+    std::vector<FreeWord> free_;
+    [[nodiscard]] std::uint64_t covered_bits(std::size_t at) const noexcept;
+    std::uint64_t read_free_word(std::uint32_t column,std::uint32_t y);
+    [[nodiscard]] std::uint64_t free_bits(std::int64_t x,std::int64_t y,unsigned count);
     // Whether a square of 16 cells had any cell free to take, read once a plan. Plans only
     // use room up, so a square without any never needs a second look.
     struct Room {std::uint64_t plan{};bool any{};};
@@ -1290,8 +1298,25 @@ private:
     struct ReliefSource {
         std::uint32_t at{},seed{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
     };
-    std::vector<std::uint8_t> relief_step_;   // 0 unseen, else 1 + direction walked, 5 for a source
-    std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
+    // One byte a cell while a search runs, column after column: below, the way the cell was
+    // reached (1 up, 2 left, 3 right, 4 down, 5 a source, 0 not yet), then what is there, and on top
+    // whether the region ends beside it. Zero is a cell whose tile was not read yet.
+    static constexpr std::uint32_t kReliefWide=128,kReliefDeep=16; // A tile: where chunks are 128 wide its cells lie in one piece.
+    static constexpr unsigned kReliefKindShift=3;
+    static constexpr std::uint8_t kReliefWay=7,kReliefSeed=5,kReliefKinds=15U<<kReliefKindShift,kReliefEdge=128;
+    static constexpr std::uint8_t kReliefShut=1U<<kReliefKindShift,kReliefRoom=2U<<kReliefKindShift,kReliefHeld=3U<<kReliefKindShift,
+        kReliefBare=4U<<kReliefKindShift,   // Loose, but under a body: on its own way out.
+        kReliefLoose=5U<<kReliefKindShift,  // The first material met, and nine more after it.
+        kReliefOther=15U<<kReliefKindShift; // Any loose material past those.
+    struct ReliefReading {
+        bool one_side{},ingress{},others{};
+        std::uint8_t materials{};
+        std::array<Material,10> material{};
+        std::array<std::uint8_t,kMaterialCapacity> kind{}; // Of each material, zero until it is met.
+    };
+    std::vector<std::uint8_t> relief_step_;
+    std::vector<std::uint16_t> relief_root_;  // The source whose search reached this cell, in the same order.
+    std::vector<std::uint32_t> relief_tiles_; // The first cell of every tile the running search has read.
     std::vector<std::uint32_t> relief_seen_,relief_level_,relief_exits_;
     std::vector<ReliefSource> relief_sources_,grain_sources_;
     // Cells of grain a trapped group may search, for each cell it has to place and 34
@@ -1321,7 +1346,15 @@ private:
     auto material_reader() const;
     std::uint32_t relief_group(std::uint32_t source) noexcept;
     Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach=0);
+    void read_relief_tile(ReliefReading& reading,std::uint32_t at);
+    void reserve_destination(std::uint32_t at);
     void clear_relief() noexcept;
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+    static bool plain_room_search_; // Tests only: plan as before the search read whole tiles.
+    [[nodiscard]] bool room_in_plain_sight(std::int64_t left,std::int64_t top) const;
+    [[nodiscard]] static bool clear_in_plain_sight(const Shard& shard,double from_x,double from_y,double to_x,double to_y);
+    Outcome relieve_displacement_plainly(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach);
+#endif
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;
     // Derived marks retire after every attempted plan, including a refused

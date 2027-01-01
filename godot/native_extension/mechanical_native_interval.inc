@@ -817,7 +817,10 @@ bool CyberNativeCellWorld::mechanical_async_submit(const Dictionary& request) {
         if (shard_lab_->coordinator_->begin_owner_world_tick().outcome != cybersand::object_shard::Outcome::Accepted)
             job.failure = "owner tick admission refused";
         else
+        {
             pixelboat_flooding_before_tick();
+            wave_law_before_tick();
+        }
     } catch (...) { job.failure = "owner tick preparation failed"; }
     mechanical_.committing_tick = false;
     auto& hulls = job.hulls;

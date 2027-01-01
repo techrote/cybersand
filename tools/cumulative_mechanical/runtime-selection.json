@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
-        "run_id": 52628175238,
-        "artifact_id": 18189124601,
-        "zip_sha256": "0a545ccbb42a0d0bd130c359c1d781fe086ce3a393e6740adae89c048e6e04aa",
-        "artifact_name": "cumulative-runtime-native-linux-52628175238-1",
+        "source": "8808db74a39990ee908095c08a5c2385c8f09b8f",
+        "run_id": 53148622332,
+        "artifact_id": 18405088446,
+        "zip_sha256": "7ec90d18f80f5bfc54595dd3d4e33ce49be061b1d0b0494bb58c2c342b598b20",
+        "artifact_name": "cumulative-runtime-native-linux-53148622332-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
-        "run_id": 52628175238,
-        "artifact_id": 18190496484,
-        "zip_sha256": "bddead969400767aa88dee3860a78c0a5b79b2199525ed3729c9dbe9266fd542",
-        "artifact_name": "cumulative-runtime-native-windows-52628175238-1",
+        "source": "8808db74a39990ee908095c08a5c2385c8f09b8f",
+        "run_id": 53148622332,
+        "artifact_id": 18405113179,
+        "zip_sha256": "d8d3505aea852ae00a384aad96158ffd4424aa6e9504b2487c921eb17bfe7726",
+        "artifact_name": "cumulative-runtime-native-windows-53148622332-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Structures & Mechanics Lab selects Windows and Linux archives from run 52628175238 at 4a45d2381a54532edbcf67304cd76afaf795ad81. The Rapier selection is unchanged. Application qualification is recorded separately.",
+  "scope": "WaveFlow II CI-corrected exact source producer run 53148622332 attempt 1; complete native input custody required. Rapier backend selection unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -642,5 +642,95 @@
       }
     },
     "scope": "Structures & Mechanics Lab selects Windows and Linux archives from run 52611888763 at 37ea90698e8b8d67f5fb750535c45a82f35f99e2. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_structures_52628175238": {
+    "native_source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
+    "native_run_id": 52628175238,
+    "selection_sha256": "a0b313b7dc1fe764bd2750f3e3e7f03e0fbb8471137ba0dc420327343d6aca96",
+    "platforms": {
+      "linux": {
+        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
+        "run_id": 52628175238,
+        "artifact_id": 18189124601,
+        "zip_sha256": "0a545ccbb42a0d0bd130c359c1d781fe086ce3a393e6740adae89c048e6e04aa",
+        "artifact_name": "cumulative-runtime-native-linux-52628175238-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "4a45d2381a54532edbcf67304cd76afaf795ad81",
+        "run_id": 52628175238,
+        "artifact_id": 18190496484,
+        "zip_sha256": "bddead969400767aa88dee3860a78c0a5b79b2199525ed3729c9dbe9266fd542",
+        "artifact_name": "cumulative-runtime-native-windows-52628175238-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Structures & Mechanics Lab selects Windows and Linux archives from run 52628175238 at 4a45d2381a54532edbcf67304cd76afaf795ad81. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_waveflow_53110256459": {
+    "native_source": "24564d6064ce4efef2da4f64fa2a381c4293cccb",
+    "native_run_id": 53110256459,
+    "selection_sha256": "bc76a616280299e743779f31fbf3303ad8ad7500ca099bb3567db930fe0ed5b8",
+    "platforms": {
+      "linux": {
+        "source": "24564d6064ce4efef2da4f64fa2a381c4293cccb",
+        "run_id": 53110256459,
+        "artifact_id": 18390476573,
+        "zip_sha256": "2f69af3362d332798e6f6d9ae483c4f37918165e1a1fc5518ff984ef7a210c06",
+        "artifact_name": "cumulative-runtime-native-linux-53110256459-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "24564d6064ce4efef2da4f64fa2a381c4293cccb",
+        "run_id": 53110256459,
+        "artifact_id": 18391035109,
+        "zip_sha256": "a6cdabeb5df7eb741e36ed738e45bff2d582a7e03ca42be27a8ca019eb9ebd2a",
+        "artifact_name": "cumulative-runtime-native-windows-53110256459-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "WaveFlow Renaissance II selects Windows and Linux archives from run 53110256459 at 24564d6064ce4efef2da4f64fa2a381c4293cccb. Rapier is unchanged. Application qualification is separate. Draft/HOLD."
+  },
+  "historical_waveflow_pre_ci_correction_53113069984": {
+    "native_source": "86e0901856c5a90be4b69332e2bca0d78bac956f",
+    "platforms": {
+      "linux": {
+        "backend": {
+          "artifact_id": 15662033718,
+          "artifact_name": "rapier-production-backend-linux-46987534903-1",
+          "manifest_member": "backend/rapier-build.json",
+          "run_id": 46987534903,
+          "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
+        },
+        "native": {
+          "source": "86e0901856c5a90be4b69332e2bca0d78bac956f",
+          "run_id": 53113069984,
+          "artifact_id": 18390149924,
+          "zip_sha256": "1b21e1f7908db0c1f51eeb9f47a5045c56b4ab149143cbfda7b7d1bb61a4ad9d",
+          "artifact_name": "cumulative-runtime-native-linux-53113069984-1",
+          "manifest_member": "native-candidate.json"
+        }
+      },
+      "windows": {
+        "backend": {
+          "artifact_id": 15663767459,
+          "artifact_name": "rapier-production-backend-windows-46987534903-1",
+          "manifest_member": "backend/rapier-build.json",
+          "run_id": 46987534903,
+          "source": "ec3755372b78ab6929c86492b8e2a9eeeb3cfe52",
+          "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
+        },
+        "native": {
+          "source": "86e0901856c5a90be4b69332e2bca0d78bac956f",
+          "run_id": 53113069984,
+          "artifact_id": 18391845656,
+          "zip_sha256": "8522624245c5e74dc207aefc229e74546ecf07a9396d8fb1377cb5afb1127153",
+          "artifact_name": "cumulative-runtime-native-windows-53113069984-1",
+          "manifest_member": "native-candidate.json"
+        }
+      }
+    },
+    "scope": "Original WaveFlow II native producer retained as historical identity; superseded after the signed-overflow source correction. No prior receipt is relabelled."
   }
 }

@@ -73,6 +73,27 @@ STRUCTURES_CHANGED = {
     "native/src/world_wave.inc":
         "17b83a0db3c0633f78d72a17689e7db7477b29dc37f0d230676da10e002cd999",
 }
+WAVEFLOW_MISSION = "WAVEFLOW-RENAISSANCE-II"
+WAVEFLOW_PREDECESSOR = "e05f658fb41845a35e2cb6573b4443c8fce071ca"
+WAVEFLOW_COMMIT = "4d5a328d37b0eb4cff44d0e429c2fec233ed45e0"
+WAVEFLOW_RECORD = "docs/audits/2027-01-01-waveflow-ii-source-transition.md"
+WAVEFLOW_CHANGED = {
+    "native/include/cybersand/world.hpp":
+        "5c5b1a8ce189b55d8a8f13c257d8f1254b1eadfd12482b7e940f7b8ce918458e",
+    "native/src/world.cpp":
+        "b4fbd2d6b04d6af76266af8ffe98a8981daf21a08e2fef5a00cda6ea311b5d8d",
+    "native/src/world_pressure.inc":
+        "ebd66e77faeb93e091d093dbd804611864598fb3bf6e918b3fb3e1e5e227eccc",
+    "native/src/world_wave.inc":
+        "62c6424130273896a30fb0699e184461bd90e7cea94d8af42d40894998f5c68d",
+}
+WAVEFLOW_CI_MISSION = "WAVEFLOW-RENAISSANCE-II-CI-CORRECTION"
+WAVEFLOW_CI_PREDECESSOR = "4a6d3c045e570b9972474db670b111896aa04aec"
+WAVEFLOW_CI_COMMIT = "2be1e9ea5caf904c08cad388a2452a66e3ace871"
+WAVEFLOW_CI_CHANGED = {
+    "native/src/world_wave.inc":
+        "7f2afff94f57d69dceee5aed09701aa97fdd0923c80787c851363eb43b3da88d",
+}
 RETAINED = 318
 ALLOCATED = 329
 NAMES = (
@@ -262,6 +283,23 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     require(set(STRUCTURES_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp", "native/src/world_wave.inc"}
             and STRUCTURES_CHANGED.keys() <= names, "structures requires the World header, source and Wave implementation")
     structures_record = [STRUCTURES_MISSION, SURFACE_COMMIT, STRUCTURES_PREDECESSOR, STRUCTURES_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (WAVEFLOW_PREDECESSOR, WAVEFLOW_COMMIT))
+            and guard._is_ancestor(repository, STRUCTURES_COMMIT, WAVEFLOW_PREDECESSOR)
+            and guard._is_ancestor(repository, WAVEFLOW_PREDECESSOR, WAVEFLOW_COMMIT)
+            and guard._is_ancestor(repository, WAVEFLOW_COMMIT, head), "WaveFlow source outside retained ancestry")
+    require(set(WAVEFLOW_CHANGED) == {"native/include/cybersand/world.hpp", "native/src/world.cpp",
+                                      "native/src/world_pressure.inc", "native/src/world_wave.inc"}
+            and WAVEFLOW_CHANGED.keys() <= names, "WaveFlow requires exactly four protected World inputs")
+    wave_record = [WAVEFLOW_MISSION, STRUCTURES_COMMIT, WAVEFLOW_PREDECESSOR, WAVEFLOW_COMMIT]
+    require(all(re.fullmatch(r"[0-9a-f]{40}", revision)
+                for revision in (WAVEFLOW_CI_PREDECESSOR, WAVEFLOW_CI_COMMIT))
+            and guard._is_ancestor(repository, WAVEFLOW_COMMIT, WAVEFLOW_CI_PREDECESSOR)
+            and guard._is_ancestor(repository, WAVEFLOW_CI_PREDECESSOR, WAVEFLOW_CI_COMMIT)
+            and guard._is_ancestor(repository, WAVEFLOW_CI_COMMIT, head), "WaveFlow CI correction outside retained ancestry")
+    require(set(WAVEFLOW_CI_CHANGED) == {"native/src/world_wave.inc"}
+            and WAVEFLOW_CI_CHANGED.keys() <= names, "WaveFlow CI correction may change only the Wave implementation")
+    wave_ci_record = [WAVEFLOW_CI_MISSION, WAVEFLOW_COMMIT, WAVEFLOW_CI_PREDECESSOR, WAVEFLOW_CI_COMMIT]
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -307,9 +345,25 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
             structures_record.extend((name, final, reviewed))
         require(guard.sha(guard._retained_file(repository, STRUCTURES_COMMIT, name)) == reviewed,
                 "structures source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, WAVEFLOW_PREDECESSOR, name)) == reviewed,
+                "WaveFlow predecessor mismatch: " + name)
+        candidate = WAVEFLOW_CHANGED.get(name, reviewed)
+        if name in WAVEFLOW_CHANGED:
+            require(candidate != reviewed, "WaveFlow source unchanged: " + name)
+            wave_record.extend((name, reviewed, candidate))
+        require(guard.sha(guard._retained_file(repository, WAVEFLOW_COMMIT, name)) == candidate,
+                "WaveFlow source pin mismatch: " + name)
+        require(guard.sha(guard._retained_file(repository, WAVEFLOW_CI_PREDECESSOR, name)) == candidate,
+                "WaveFlow CI predecessor mismatch: " + name)
+        corrected = WAVEFLOW_CI_CHANGED.get(name, candidate)
+        if name in WAVEFLOW_CI_CHANGED:
+            require(corrected != candidate, "WaveFlow CI source unchanged: " + name)
+            wave_ci_record.extend((name, candidate, corrected))
+        require(guard.sha(guard._retained_file(repository, WAVEFLOW_CI_COMMIT, name)) == corrected,
+                "WaveFlow CI source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == reviewed, "unreviewed source-byte drift: " + name)
+        require(guard.sha(path.read_bytes()) == corrected, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
@@ -318,6 +372,8 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
     guard._successor_record(repository, ACTIVE_WATER_RECORD, water_record)
     guard._successor_record(repository, SURFACE_RECORD, surface_record)
     guard._successor_record(repository, STRUCTURES_RECORD, structures_record)
+    guard._successor_record(repository, WAVEFLOW_RECORD, wave_record)
+    guard._successor_record(repository, WAVEFLOW_RECORD, wave_ci_record)
     consumers = guard.native_capability_consumers(root)
     require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
             "missing or unadmitted capability consumer")
@@ -327,6 +383,14 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "waveflow_ci_transition": {"mission": WAVEFLOW_CI_MISSION, "record": WAVEFLOW_RECORD,
+                                       "predecessor_commit": WAVEFLOW_CI_PREDECESSOR,
+                                       "source_commit": WAVEFLOW_CI_COMMIT,
+                                       "changed_inputs": sorted(WAVEFLOW_CI_CHANGED)},
+            "waveflow_transition": {"mission": WAVEFLOW_MISSION, "record": WAVEFLOW_RECORD,
+                                    "predecessor_commit": WAVEFLOW_PREDECESSOR,
+                                    "source_commit": WAVEFLOW_COMMIT,
+                                    "changed_inputs": sorted(WAVEFLOW_CHANGED)},
             "structures_transition": {"mission": STRUCTURES_MISSION, "record": STRUCTURES_RECORD,
                                       "predecessor_commit": STRUCTURES_PREDECESSOR,
                                       "source_commit": STRUCTURES_COMMIT,

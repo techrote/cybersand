@@ -10,6 +10,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+Draft [#1098](https://github.com/techrote/cybersand/pull/1098) keeps Gameplay Water as the default. [Water Lab](../operations/workbench-water-lab.md#character-change-water-while-it-runs) adds live character controls and six authored scenes. The [Wave solver](../architecture/wave-flow-v1.md#distance-detail-optional) can run distant Water more slowly. Loss needs separate opt-in. The [measurements](../audits/2026-12-31-waveflow-renaissance-2-workers.md) cover one desktop. Physical acceptance and larger hosts remain open.
+
 [Web Renaissance III](../operations/web-renaissance-iii.md) brings Shared Workbench and selected editable starts to the browser as an experimental draft. Check the journal before relying on a browser feature or timing.
 
 [Pressure District](../operations/pressure.md) adds an optional Deckwalker III start in this draft. Authors can link salvage, processor work and water levels to the same district's gates. Flight orders, direct piloting and encounters use the existing physical actors. The camera can track an enrolled hull independently. Stock containment in the west bay protects the service deck during idle play and still permits local corrosion after a breach. Again rebuilds the authored start. See [qualification](../operations/pressure.md#qualification) and the [engineering journal](../operations/pressure-journal.md) for the scope of play and performance checks.

@@ -1,0 +1,10 @@
+103
+both FAIL  test_liquid_inertial_host  4.0/3.9 s  1/1 | ['ERROR: Parse JSON failed. Error at line 0: Unknown error getting token'] | ['ERROR: Parse JSON failed. Error at line 0: Unknown error getting token']
+unknown test_pixelboats_persistence
+unknown test_pixelboats_persistence
+B FAILS  test_water_dynamics_gallery  1.9/1.9 s  0/1 | [] | ['ERROR: wrong gallery population']
+B FAILS  test_water_original_access  14.9/15.1 s  0/1 | [] | ['ERROR: WATER_ORIGINAL_ACCESS: appended original scene is selectable']
+both FAIL  test_workbench_water_composition  6.4/6.4 s  1/1 | ['ERROR: WATER_COMPOSITION: the held Water endpoint preserves its original selected physical step'] | ['ERROR: WATER_COMPOSITION: the held Water endpoint preserves its original selected physical step']
+DONE
+
+[exited with code 0]

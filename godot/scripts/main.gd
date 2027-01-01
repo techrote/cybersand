@@ -59,6 +59,12 @@ const WAVE_SPILL_TUNING := [
 	# DISCHARGE-005 drain slot: staged only with the hybrid on.
 	"workbench_wave_hybrid_slot",
 ]
+# Options a start mentions only once somebody has set them: quiet rest, distance detail
+# and the finer spill values a Water character moves. Absent means the native default.
+const WAVE_SPOKEN := ["workbench_wave_rest_ripple","workbench_wave_rest_ripple_ticks","workbench_wave_lod",
+	"workbench_wave_lod_near","workbench_wave_lod_far","workbench_wave_lod_band","workbench_wave_lod_hold","workbench_wave_lod_lively",
+	"workbench_wave_lod_far_period","workbench_wave_lod_crumb","workbench_wave_lod_crumb_limit"]
+const WAVE_SPILL_SPOKEN := ["workbench_wave_spill_launch_min","workbench_wave_spill_stream","workbench_wave_spill_share_shift"]
 const PlayableSessionPanel = preload("res://scripts/playable_session_panel.gd")
 const DEFAULT_PLAYABLE_OPTIONS: Dictionary = {"controls":"keyboard_gamepad", "rules":"lap", "camera":"follow"}
 const PLAYABLE_RECOVERY_META: StringName = &"cybersand_playable_recovery"
@@ -879,7 +885,7 @@ func open_workbench_mechanics() -> void:
 
 func accepted_water_settings() -> Dictionary:
 	var accepted_water := {}
-	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
+	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPOKEN + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + WAVE_SPILL_SPOKEN + [
 		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
 		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
 		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
@@ -1199,7 +1205,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		for key: String in FACE_TUNING:
 			if water_options.has(key): settings[key] = water_options[key]
 	if settings.get("workbench_wave_flow",false):
-		for key: String in WAVE_TUNING:
+		for key: String in WAVE_TUNING+WAVE_SPOKEN:
 			if water_options.has(key): settings[key] = water_options[key]
 		# Spill belongs to Wave only. A staged spill request is never sent to
 		# another law, and its tuning only accompanies an enabled spill.
@@ -1210,7 +1216,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 					return false
 				settings[key] = water_options[key]
 		if settings.get("workbench_wave_spill",false):
-			for key: String in WAVE_SPILL_TUNING:
+			for key: String in WAVE_SPILL_TUNING+WAVE_SPILL_SPOKEN:
 				if water_options.has(key): settings[key] = water_options[key]
 	# Lossy conversion belongs only to an explicit developer policy switch.
 	# Ordinary replacements (including Apply of an unchanged policy) keep
@@ -8773,7 +8779,29 @@ func _world_cell_from_screen_point(physical: Vector2, input_screen: Transform2D,
 	return cell if Rect2i(Vector2i.ZERO, world_extent).has_point(cell) else Vector2i(-1, -1)
 
 
+# Change the Wave law of the running World, whoever holds it: at once, or over some
+# ticks of its own time. 0 when it cannot be asked now. wave_law_state() has the answer.
+func request_wave_law(options: Dictionary, ticks: int) -> int:
+	var request := {"options":options,"ticks":ticks}
+	return workbench_mechanics.change_wave_law(request) if workbench_mechanical_active() else simulation_worker.queue_wave_law(request)
+
+
+func wave_law_state() -> Dictionary:
+	if workbench_mechanical_active(): return workbench_mechanics.wave_law_state()
+	return {"wave":tower_context.get("wave_flow",{}),"receipt":tower_context.get("wave_law",{}),"tiers":tower_context.get("wave_tiers",PackedInt32Array())}
+
+
+# The running law was changed in place, to stay. What the panels stage and what
+# Restore start returns to follow it; the authored start itself does not hold a law.
+func adopt_wave_law(law: Dictionary) -> void:
+	for held: Dictionary in [workbench_water_options,microscenario_liquid_setup]:
+		for key: String in WAVE_SPOKEN+WAVE_SPILL_SPOKEN+["workbench_wave_hybrid_slot","workbench_wave_hybrid_compress_deep"]: held.erase(key)
+		held.merge(law,true)
+
+
 func update_worker_frame_state() -> void:
+	if shared_workbench != null:
+		simulation_worker.set_wave_view(Rect2i(Vector2i(camera_origin.floor()),current_view_size),shared_workbench.water_character.shows_tiers())
 	if _independent_handoff and paused and _held_flight_callbacks > 0:
 		_clear_held_flight()
 	if shared_workbench != null:

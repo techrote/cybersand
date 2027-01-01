@@ -3,8 +3,8 @@ title: Workbench Water Lab — consolidated controls
 status: Current
 document-kind: guide
 canonical-for: [workbench-water-lab-controls]
-scope: Water Lab controls, existing Wave behavior and candidate PF renaissance construction overrides
-last-reviewed: 2026-12-11
+scope: Water Lab controls, live Water character and distance detail, existing Wave behavior and candidate PF renaissance construction overrides
+last-reviewed: 2027-01-01
 related-documents: [wave-flow-evaluation.md, ../architecture/wave-flow-v1.md, ../architecture/pressure-optimization.md, ../reference/configuration-reference.md]
 ---
 
@@ -69,15 +69,16 @@ it deliberately does **not** add another Water solver or native authority.
 In the cumulative candidate, the retained foundation shelf exposes **Tools & settings → Water Lab…**. If the shelf is hidden, use **Controls** or **Ctrl+F1**; **Commands / Ctrl+K** also finds the action. This relocation preserves the existing Lab and its callbacks.
 
 The Workbench has **one** permanent **Water Lab…** entry in the top toolbar.
-Open it to access a resizable, scrollable, non-modal five-tab Water Lab:
+Open it to access a resizable, scrollable, non-modal six-tab Water Lab:
 
 | Tab | Controls |
 |---|---|
-| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; sixteen authored comparison scenes, twelve staged profiles and pool workers |
+| Solvers & scenes | One Water-law selector for FreeMass, Wave Flow, PressureFlow reference/cached/dormant and Inertial; 23 authored comparison scenes, fourteen staged profiles and pool workers |
 | Wave tuning | Bounded Wave controls, Body push (Water force on Rapier actors), presets, Reset, Revert and native values |
 | Transport & spray | Ballistic, IN signed, face release and tuning, PF gas/capacity, Fast PF gas, PF bulk/pour/inertia, fine cores, impact spray, jet tuning |
 | Equipment | Valves, drains, nozzles, aiming, pumps, supply, placement and built-in equipment starts |
 | Advanced policy | Full native-backed liquid policy assignment editor, original presets, geometry and one-shot normalization |
+| Character | A named Wave law, a blend with a second one, five directions, ramp, preview and distance detail, [changed while Water runs](#character-change-water-while-it-runs) |
 
 The native **Applied/Requested/STAGED/REFUSED** report and **Apply solver /
 tuning** action stay fixed below the tabs. No secondary Wave/spray popups are
@@ -101,6 +102,67 @@ Remembered Water parameters return only where they belong to Water or to a
 currently dormant family; an already active shared family keeps its current
 parameters, including its defaults. Native validation still decides admission.
 The [water ramp evaluation](../audits/2026-11-19-wave-water-ramp-003.md) compares the fresh settings against Sloshy + Max over-ledge on the same authored canvas.
+
+## Character: change Water while it runs
+
+**Experimental, January 2027, draft branch.** The other tabs build a new World on
+Apply and waves start from rest. This page changes the law of the World that is
+running: Water, waves and flying drops go on. The window shrinks to a strip along
+the lower edge, so the canvas stays in view.
+
+| Control | What it does |
+|---|---|
+| Water | The law to start from. It names the law that runs when it is a known one, otherwise **As it runs** |
+| blend, second law | Moves from the first law towards the second. Both ends are exact |
+| over | Ticks of the World to change over. A paused World waits, one Step moves one tick, 0 changes at once |
+| Preview | The World follows the page while it is on. Off puts the earlier law back, value for value. Water that has moved stays where it is, and the page keeps its settings so that you can compare again |
+| Apply | Keeps the law for this session. The other tabs then stage it, and Restore start returns to it. Where the law cannot change in place the button reads **Rebuild**, and the tooltip says why |
+| Waves, Flow, Spray, Glug | -100 to 100, 0 is the chosen law. Spray and Glug act on thrown Water and need ballistic release |
+| Rest | 0 to 100. Ripples too small to see may end, so old pools stop costing time |
+| Distance detail | Distant Water runs slower: away from the view, from actors and from anything that happens, it takes fewer rounds. Off, the default, is full speed everywhere |
+| May lose drops | Far Water only. Loose drops of up to 8 of a cell's 255 units may vanish, never more in all than the limit, 0.1% of the World's Water unless you change it |
+| Map | The whole World drawn small: green near, amber coarse, violet far, white the view. Water asleep has no colour |
+
+Below the sliders the page lists every parameter they move, from the first law to
+the one asked for. Green runs already, amber does not yet. The last line gives what
+runs, the time of a tick, and the workers set against those that took part.
+
+**The laws.** Exact reference is the shipped gameplay law, value for value. Quiet
+pools adds a quiet limit of 96. High throughput (Flow 70), Splashier (Spray 60,
+Glug 20) and Long waves (Waves 70) are starting points, not measured defaults. Every
+older preset and profile is there unchanged; a test compares each with what its own
+button stages. *Tuning* presets change only Wave tuning, over the spill that runs.
+FreeMass and PressureFlow need a rebuild and keep their own settings on the other tabs.
+
+**What needs a rebuild.** Turning Wave Flow, Hybrid transport or Ballistic Water on
+or off. A World also keeps the number of parcel slots it was built with: 4,096 at
+the shipped release budget, 32,768 when a law above 256 parcels a tick is rebuilt.
+Under a live change to such a law the smaller pool can fill; the Wave tuning tab
+counts those ticks.
+
+**Nothing is stored by itself.** Moving a slider changes nothing until Preview or
+Apply. A saved start holds no Wave law, as before. The new options are mentioned in
+the session's settings only once one of them has been set, and staging an older
+profile takes them back to their defaults.
+
+**While Structures holds the World** the page works the same. Main then owns the
+World, so a request waits for the turn under way.
+
+Six scenes were made for this page and stand at the end of the scene list: glugging
+necks, stacked pools, a flooding building, falls and showers, a dam break past
+barrels, and a 4096 × 1536 map for distance detail.
+`tools/water_renaissance/lab_scenes.py` writes them. In the lit view the first five
+are dark, because an ordinary start holds no lamps.
+
+For scripts, the native adapter offers `retune_wave(options)` and
+`ramp_wave(options, ticks)`, which return an empty text or the reason for a refusal,
+`set_wave_view(rects)`, `get_wave_tiers()`, and the pure `shape_wave_options` and
+`blend_wave_options`. The options name a whole law in the Workbench's own option
+names. They are read by the same code that reads them for a new World, and an option
+left out has its default. Only the owner of the World may call the first four,
+between ticks. `get_wave_flow_status()` reports the running law as `law`, the ramp as
+`ramp` and the tiers as `detail`. See the
+[Wave law](../architecture/wave-flow-v1.md) for what each option does.
 
 ## Ordinary Water Feel transition candidate — 007
 
@@ -181,7 +243,7 @@ selected spike correction, measurements and accepted performance trade-offs.
 
 The Solvers & scenes tab adds a **Stage Water profile** action and eleven matched
 Water experiments. Select a profile, Stage, then Apply or Load / reset. Scene
-load is destructive to the current authored canvas; save first. In the cumulative candidate, Load / reset requires explicit confirmation naming the selected scene and replacement of canvas, history and Strata layers. Cancel preserves the current World; a changed native generation refuses stale confirmation. Staging and refusal feedback stays visible below all five tabs. Profile choices
+load is destructive to the current authored canvas; save first. In the cumulative candidate, Load / reset requires explicit confirmation naming the selected scene and replacement of canvas, history and Strata layers. Cancel preserves the current World; a changed native generation refuses stale confirmation. Staging and refusal feedback stays visible below those five tabs. Profile choices
 are requests, not active-native acknowledgements. PF profiles retain the existing
 shared gas policy; compare like gas settings. Standard PF uses cached/dormant
 PressureFlow with bulk disabled; the owner reference uses bulk, pour 8 and inertia.
@@ -302,7 +364,7 @@ Editor Save/Load remains a starting-canvas recipe, not a physical Wave snapshot.
 Changing Wave settings preserves compatible cells/actors but resets Wave's
 retained flux; illegal conversion or configuration still refuses atomically.
 
-Regression added to the real Shared Workbench Wave test verifies all five tabs,
+Regression added to the real Shared Workbench Wave test verifies all tabs,
 the exact original control objects and always-visible native readback, no extra
 Wave/spray popup, and tab switching. The remediation adds keyboard-entered
 numeric text followed by an action click, native readback, and preservation of
