@@ -179,7 +179,7 @@ func _machine_lamps() -> PackedFloat32Array:
 	if strength <= 0.0 or overlay == null or overlay.art == null or not overlay.art.visible: return rows
 	for lamp: Dictionary in overlay.art.lamps:
 		if rows[0] >= MAX_CARRIED: break
-		if float(settings.shape) > 0.0 and (float(lamp.cone) > -1.0 or float(settings.area) > 0.0): continue      # see _worn() and _casters()
+		if float(settings.shape) > 0.0 and (float(lamp.cone) > -1.0 or float(settings.area) > 0.0): continue      # see _worn() and _glows()
 		var colour: Color = lamp.colour*strength*float(lamp.power)
 		rows.append_array([lamp.at.x,lamp.at.y,lamp.reach,lamp.cone,lamp.aim.x,lamp.aim.y,lamp.soft,0,colour.r,colour.g,colour.b,0])
 		rows[0] += 1
@@ -286,8 +286,13 @@ func _placed_lights() -> Array:
 func _casters(window: Rect2) -> Array:
 	var overlay: Control = host.physical_actor_overlay
 	if not is_instance_valid(overlay) or float(settings.cast) <= 0.0: return []
-	var out: Array = overlay.casters(window)
-	if float(settings.shape) <= 0.0 or float(settings.area) <= 0.0: return out
+	return overlay.casters(window)
+
+
+# What shines on and about the actors and stops no light: small lamps on machines, tools at work, the line of an aim.
+func _glows(window: Rect2) -> Array:
+	var overlay: Control = host.physical_actor_overlay
+	if not is_instance_valid(overlay) or float(settings.cast) <= 0.0 or float(settings.shape) <= 0.0 or float(settings.area) <= 0.0: return []
 	var streaks: Array = []
 	if float(settings.lamps) > 0.0 and overlay.art != null and overlay.art.visible:
 		for lamp: Dictionary in overlay.art.lamps:
@@ -295,13 +300,7 @@ func _casters(window: Rect2) -> Array:
 			# A small lamp gives about as much light as it did when it had a light of its own: the wider it reached, the more.
 			streaks.append(CyberActorShadows.streak(lamp.at,lamp.at,1.6,lamp.colour,float(lamp.power)*float(settings.lamps)*float(lamp.reach)*0.055))
 	streaks.append_array(overlay.cue_light(float(settings.cues),depth.solid if depth.source != "none" else null))
-	var left := CyberActorShadows.STREAKS
-	for row: Dictionary in streaks:
-		if left <= 0: break
-		if row.box.intersects(window):
-			out.append(row)
-			left -= 1
-	return out
+	return streaks.filter(func(row: Dictionary) -> bool: return row.box.intersects(window)).slice(0,CyberActorShadows.STREAKS)
 
 
 var _own_surfaces := {}                    # the player's
@@ -436,6 +435,7 @@ func _process(delta: float) -> void:
 	var casters := _casters(window)
 	var middle := camera+cells*0.5
 	var placed := Emitters.pack(_placed_lights(),_worn(casters,middle),window,_clock(),float(settings.placed),BINS[level],level,float(settings.shape) > 0.0)
+	casters.append_array(_glows(window))      # drawn with them, and in the way of nothing
 	emitters = placed
 	var bench: Variant = host.shared_workbench
 	tune_surfaces([bench.strata.surfaces() if bench != null and is_instance_valid(bench.strata) else {},_own_surfaces])

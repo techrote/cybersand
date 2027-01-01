@@ -39,7 +39,7 @@ func build(device: RenderingDevice) -> bool:
 			return false
 		set(row[1],_device.shader_create_from_spirv(spirv))
 		set(row[1]+"_pipeline",_device.compute_pipeline_create(get(row[1])))
-	_parts = _device.storage_buffer_create(PARTS*ROW*4)
+	_parts = _device.storage_buffer_create((PARTS+STREAKS)*ROW*4)
 	_boxes = _device.storage_buffer_create(MOST*16)
 	return true
 

@@ -426,7 +426,8 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.get("inspection_views") is Array: wb.camera_navigation.offer_views(row.inspection_views)
-	if row.has("lighting"): wb.lighting.suggest(row.lighting)
+	# A torch left burning in the last map is out in the next, unless that one starts with it lit.
+	if row.has("lighting") or wb.lighting.values.flash: wb.lighting.suggest({"flash":false}.merged(row.get("lighting",{}),true))
 	# Brine is a paused Paint choice outside the live Setup material list.
 	# Only set the brush when opening this exemplar, never during restore.
 	if row.id in ["foundry","foundry2","foundry3"] and wb.paint_editor != null:

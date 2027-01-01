@@ -1,6 +1,9 @@
 extends "res://tests/test_depth_field.gd"
 # The panel's own controls, and what a saved start brings back: -- --map=night-garden --desk --pilot-by-instance --lighting
 # With --panel-picture=FILE the open panel is photographed.
+const ExemplarMaps := preload("res://scripts/workbench_exemplar_maps.gd")
+
+
 func surfaces(panel: PopupPanel) -> void:
 	var tuner: VBoxContainer = panel.tuner
 	var relief: CyberMaterialRelief = host.material_relief
@@ -119,6 +122,19 @@ func run() -> void:
 		var back: Dictionary = Document.read_named(label)
 		check(not back.has("error") and back.document.presentation.air == kept,"and reopened as it was: %s %s" % [var_to_str(kept).replace("\n"," "),str(back.get("error",back.get("document",{}).get("presentation",{}).get("air",back.keys())))])
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(wb.Setup._path(label)))
+	# The torch is a thing in the hand and not a setting. No file keeps it lit, and the next map starts as that map says.
+	panel.change("flash",true)
+	panel.change("flash_power",2.0)
+	var written: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(panel.FILE))
+	check(not written.has("flash") and written.flash_power == 2.0,"how strong the torch is goes to the file, that it is lit does not")
+	var serial: int = host._microscenario_request_serial
+	if check(serial > 0 and wb._pending_request_serial != serial,"nothing is on its way in"):
+		var next := {"id":"night-garden","title":"Next","about":"","view":[0,0,512,288]}
+		await ExemplarMaps._present(wb,next,serial)
+		check(not panel.values.flash and (not is_instance_valid(host.material_relief) or not host.material_relief.pilot_light.lit),"the next map starts without it")
+		await ExemplarMaps._present(wb,next.merged({"lighting":{"flash":true}}),serial)
+		check(panel.values.flash,"unless it starts with it lit")
+	panel.change("flash",false)
 	for argument: String in OS.get_cmdline_user_args():
 		if not argument.begins_with("--panel-picture="): continue
 		panel.open()

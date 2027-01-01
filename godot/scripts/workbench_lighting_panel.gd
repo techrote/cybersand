@@ -91,7 +91,9 @@ func mount(bench: Control) -> void:
 	asked = asked or (OS.get_name() in ["Windows","Linux","macOS"] and RenderingServer.get_current_rendering_driver_name() == "vulkan")
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
-	if saved is Dictionary: take(saved)
+	if saved is Dictionary:
+		saved.erase("flash")           # the torch is lit by a map or by hand, never by a file
+		take(saved)
 	for argument: String in OS.get_cmdline_user_args():           # --picture=performance, balanced or high
 		if argument.begins_with("--picture="): values.quality = float(maxi(0,["performance","balanced","high"].find(argument.trim_prefix("--picture="))))
 		if argument.begins_with("--picture="): values.volume = values.quality
@@ -378,7 +380,9 @@ func apply(keep: bool = true) -> void:
 func _write() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILE.get_base_dir()))
 	var file := FileAccess.open(FILE,FileAccess.WRITE)
-	if file != null: file.store_string(JSON.stringify(values.merged({"look":LOOK})))
+	var kept := values.merged({"look":LOOK})
+	kept.erase("flash")
+	if file != null: file.store_string(JSON.stringify(kept))
 
 
 # A hand on a slider takes over from the map, starting where the picture stands.
