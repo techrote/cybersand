@@ -64,8 +64,8 @@ bool shifts(int s, uint reach, vec2 mid) {
 	for (uint left = push.stir.y; left != 0u; left &= left - 1u) { vec4 box = bodies.body[findLSB(left)]; vec2 c = (box.xy + box.zw) * 0.5 - from; float t = clamp(dot(c, way) / max(dot(way, way), 1.0), 0.0, 1.0); if (length(c - way * t) < mix(wide, key ? 32.0 : 6.6, t) + length(box.zw - box.xy) * 0.5 + 1.0) return true; }
 	return false;
 }
-// Which of so many frames a block is due in. Scattered: picked in a pattern, the blocks of one frame would all go to the same few
-// processors of the GPU, and the rest of them would wait.
+// Which of so many frames a block is due in. Scattered: picked in a regular pattern the same number of blocks took longer, probably
+// because they went to the same few processors of the GPU.
 uint lot(ivec2 g) { uint h = uint(g.x) * 0x9E3779B1u ^ uint(g.y) * 0x85EBCA77u; h ^= h >> 15; h *= 0x2C1B3C6Du; return (h >> 12) + uint(push.how.x); }
 vec3 glow(sampler2D field, float probe, vec2 at) { if (probe <= 0.0) return vec3(0.0); vec4 v = textureLod(field, at / (vec2(textureSize(field, 0)) * probe), 0.0); return v.rgb / max(v.a, 0.05); }
 void main() {

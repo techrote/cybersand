@@ -4,7 +4,7 @@
 // The surface functions between the BEGIN/END marks are copied from material_palette.gdshader by
 // tools/material_render/sync_surface.py, so a groove here is the groove that is drawn.
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
-// Each stage is built by itself from this one source. Built together, all of them would run with the registers of the largest.
+// Each stage is built by itself from this one source. Built together, the small ones were a fifth slower.
 layout(constant_id = 0) const int ONLY = 2;
 layout(set = 0, binding = 0) uniform sampler2D cells;       // material, condition
 layout(set = 0, binding = 1) uniform sampler2D looks;       // authored look
