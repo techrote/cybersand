@@ -10,7 +10,17 @@ const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
 const Document_ = preload("res://scripts/depth/workbench_layer_document.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
-const BAY := Rect2i(1250,364,130,92)
+# In the owner's Hush Vault R18 when WORLDSMITH_SOURCE names it. Otherwise the same bay where it
+# now stands in Tailrace Yard, which came from there.
+var bay := Rect2i(1250,364,130,92) if not OS.get_environment("WORLDSMITH_SOURCE").is_empty() else Rect2i(494,209,130,92)
+
+
+func first_map() -> Dictionary:
+	var path := OS.get_environment("WORLDSMITH_SOURCE")
+	return Document_.read_path(path) if not path.is_empty() else Maps.make(Maps.read("tailrace-yard"),ui._liquids.bridge.default_liquid_policy())
+
+
+static func plain(rows: Array) -> Array: return rows.map(func(r: Dictionary) -> String: return str(r.id).get_slice("~",0))
 
 
 var planes: Planes
@@ -23,17 +33,17 @@ func exercise() -> bool:
 	take(host)
 	if not host.paused: ui.toggle_pause()
 	# 1. Captured where the owner made it.
-	if not await open(Document_.read_path(OS.get_environment("WORLDSMITH_SOURCE")),"Hush Vault"): return false
+	if not await open(first_map(),"the first map"): return false
 	planes = Planes.new(ui)
 	var started := Time.get_ticks_usec()
-	var got := Capture.take(ui,planes,BAY,PackedByteArray(),[],"Inspection carrier")
+	var got := Capture.take(ui,planes,bay,PackedByteArray(),[],"Inspection carrier")
 	note("capture",started,got)
 	if not check(got.has("asset") and got.blocked.is_empty(),"captured whole / %s %s" % [got.get("error",""),got.get("blocked",[])]): return false
 	var asset: Dictionary = got.asset
 	print("WS owners ",Assembly.owners(asset)," ",Assembly.owners(asset).map(func(o: String) -> String: return Assembly.part_line(asset,o)))
 	for row: Dictionary in got.relations: if row.kind != Capture.Kind.INSIDE: print("WS relation ",row)
 	check(Assembly.owners(asset) == ["play","background","scripted","lights","structures"],"every owner that lives in the bay")
-	check(asset.structures.joins.map(func(j: Dictionary) -> String: return j.id) == ["repair-west-primary","repair-west-spare"] and asset.structures.foreground.size() == 1,"both ties and the hung carrier")
+	check(plain(asset.structures.joins) == ["repair-west-primary","repair-west-spare"] and asset.structures.foreground.size() == 1,"both ties and the hung carrier")
 	check(asset.lights.size() == 1 and asset.lights[0].name == "service-crossover","the bay's own lamp")
 	asset.sockets.append({"id":"header left","at":[10,8],"facing":"left","kind":"edge"})
 	asset.sockets.append({"id":"header right","at":[121,8],"facing":"right","kind":"edge"})
@@ -66,7 +76,7 @@ func exercise() -> bool:
 	var placed := state()
 	check(placed.lights.size() == start.lights.size()+1 and placed.structures.joins.size() == 2 and placed.rear != drawn.rear,"all owners took their part")
 	check(landed(piece,corner),"every cell is what the piece says")
-	check(placed.structures.joins.all(func(j: Dictionary) -> bool: return j.id not in ["repair-west-primary","repair-west-spare"]) and placed.structures.joins[0].id in placed.structures.foreground[0].joins,"fresh names, and the link goes to the fresh one")
+	check(placed.structures.joins.all(func(j: Dictionary) -> bool: return not asset.structures.joins.any(func(s: Dictionary) -> bool: return s.id == j.id)) and placed.structures.joins[0].id in placed.structures.foreground[0].joins,"fresh names, and the link goes to the fresh one")
 	ui.light_rig.pull()
 	ui.light_rig.chosen.lights = 0
 	ui.light_rig.change("lights","strength",0.5)

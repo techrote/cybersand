@@ -7,28 +7,28 @@ func exercise() -> bool:
 	current_scene = host
 	take(host)
 	if not host.paused: ui.toggle_pause()
-	if not await open(Document_.read_path(OS.get_environment("WORLDSMITH_SOURCE")),"Hush Vault"): return false
+	if not await open(first_map(),"the first map"): return false
 	if not check(ui.actions.invoke("studio.worldsmith"),"the rail opens / "+str(ui.message)): return false
 	smith = ui.worldsmith
 	await frames(3)
 	check(smith.active() and smith.page == "select" and not ui.workspace_layout.studio._operations.visible,"in place of the drawing tools")
 	# Touch takes the carrier's tie, header and everything they hold.
-	show(Rect2i(1180,330,320,180))
+	show(Rect2i(bay.position-Vector2i(70,34),Vector2i(320,180)))
 	await frames(6)
 	smith._ui.touch.pressed.emit()
-	click(Vector2i(1300,372))
-	check(smith.selection.area.encloses(Rect2i(1277,369,78,56)),"touch follows the ties to the carrier / %s" % smith.selection.area)
+	click(bay.position+Vector2i(50,8))
+	check(smith.selection.area.encloses(Rect2i(bay.position+Vector2i(27,5),Vector2i(78,56))),"touch follows the ties to the carrier / %s" % smith.selection.area)
 	smith._ui.box.pressed.emit()
-	drag_over(Vector2i(1250,364),Vector2i(1379,455))
-	check(smith.selection.area == BAY,"a dragged box / %s" % smith.selection.area)
+	drag_over(bay.position,bay.end-Vector2i.ONE)
+	check(smith.selection.area == bay,"a dragged box / %s" % smith.selection.area)
 	key(KEY_ENTER)
 	check(smith.page == "piece" and smith.draft.structures.joins.size() == 2,"looking inside")
 	smith._ui.mark_socket.pressed.emit()
-	click(Vector2i(1260,372))
-	click(Vector2i(1371,372))
+	click(bay.position+Vector2i(10,8))
+	click(bay.position+Vector2i(121,8))
 	check(smith.draft.sockets.map(func(s: Dictionary) -> String: return s.facing) == ["left","right"],"sockets face out / %s" % [smith.draft.sockets])
 	smith._ui.mark_protect.pressed.emit()
-	drag_over(Vector2i(1250,448),Vector2i(1255,455))
+	drag_over(bay.position+Vector2i(0,84),bay.position+Vector2i(5,91))
 	check(smith.draft.protect == [[0,84,6,8]],"a protected corner / %s" % [smith.draft.protect])
 	smith._ui.title.text = "Carrier bay"
 	smith._ui.category.text = "Industry"

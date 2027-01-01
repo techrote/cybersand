@@ -96,6 +96,23 @@ revisions. If Play is stopped with some cells already written, those are painted
 is gone. Should even that fail, the map asks for Restore start and will not save, as after any
 partial edit.
 
+## Moving
+
+**Move it** takes the selection in hand while it still stands where it was. Esc, another page or
+another tool leaves it there, with nothing written and nothing in Undo. Putting it down clears the
+old place and fills the new one in the same transaction, so one Undo brings all of it back.
+
+The preview judges the map as it will be once the piece has left, so a piece may move a little way
+over its own place. Only the chosen cells leave. What merely shares their box stays. Ties, hung
+pieces, lamps and whole support zones keep their names, order and links. A zone that still holds
+something else stays, and the part that came along gets a zone of its own.
+
+A move never cuts anything without saying so. It is refused when a tie reaches out of the selection
+at either end, when a tie left behind would lose its steel or its support, when a valve is part of
+it, when cells of the piece would be lost under what is there, or when the piece itself has been
+edited since it was taken in hand. Edits elsewhere do not matter. An ordinary placement is held to
+the same rule about ties it would draw over.
+
 ## Undo
 
 One Undo takes back a whole piece, one Redo puts it in again with the same names. Lamp edits and
@@ -111,6 +128,13 @@ disposable copy. The copy reports steps, ties holding, pieces hanging and pieces
 Breakable, what is drawn stands until something beside it goes, so do something in the copy.
 **Take over** makes the ticked parts of a version the map's, as one Undo. It takes what was drawn.
 Nothing that happened in a copy is ever part of it.
+
+Versions belong to one authored document. `document_id` on the Workbench is given when a start is
+installed, and lasts through edits, Undo and Redo, saving under any name, Flatten, Restore start,
+Breakable on and off, and Test Play. Any other start gets a new one: another map, a new canvas, and
+also the same file opened again, since nothing in a file shows that it is the one that was open.
+Versions of an earlier document are named as such and can be neither compared, tried nor taken over.
+Keeping a new one lets them go. Size and name are never used to decide.
 
 ## The shelf
 

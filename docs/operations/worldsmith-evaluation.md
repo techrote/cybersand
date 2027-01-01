@@ -26,7 +26,8 @@ Extract the folder to a writable place on Windows x64 with Vulkan. **Profile** k
 2. Double-click **Inspection carrier** and move over the map. Green fits. Red says why not. **Click** places it, **Ctrl+Z** takes all of it back.
 3. In hand: **R** turns, **M** mirrors, arrows nudge, **End** drops it onto what is below, **Esc** lets go. On **Railed deck**, **]** makes it longer.
 4. **Select**: drag a box round anything, or use **Touch** on something solid. **Look inside** shows what it is made of. Give it a name and **Keep on shelf**. It is there on every map.
-5. Turn **Breakable** on, press **P**, and cut a carrier's tie. The left carrier hangs by one tie and falls. The right one has its spare linked and stays. Switch Breakable off to build again.
+5. **Move it**, or **G**, takes the selection in hand. It stays where it is until you put it down, and **Esc** leaves it there. One Undo puts it back.
+6. Turn **Breakable** on, press **P**, and cut a carrier's tie. The left carrier hangs by one tie and falls. The right one has its spare linked and stays. Switch Breakable off to build again.
 
 ## Worth trying
 
@@ -44,4 +45,5 @@ Does placing feel direct? Is it clear why something will not go in? Is anything 
 
 * Machines are placed from **Kits**, not with a piece.
 * Playing clears Undo, as before. Build paused.
+* Kept versions go with the map that is open. Opening any map, the same one too, starts afresh.
 * A piece with large rear layers takes up to about a second to land.

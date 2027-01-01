@@ -8,7 +8,7 @@ func exercise() -> bool:
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))
 	take(host)
 	if not host.paused: ui.toggle_pause()
-	var part := "ties"
+	var part: String = (CasePart.of(["ties","slabs","sluice","wood"])+[""])[0]
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
 	if part == "wood": return await wood()
 	if not await open(Maps.make(Maps.read("tailrace-yard"),ui._liquids.bridge.default_liquid_policy()),"Tailrace Yard"): return false

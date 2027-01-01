@@ -10,7 +10,7 @@ func exercise() -> bool:
 	if not host.paused: ui.toggle_pause()
 	if not await open(Maps.make(Maps.read("tailrace-yard"),ui._liquids.bridge.default_liquid_policy()),"Tailrace Yard"): return false
 	if not await rail(): return false
-	var part := "same"
+	var part: String = (CasePart.of(["same","other"])+[""])[0]
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
 	if part == "other": return await other()
 	return await same_map()

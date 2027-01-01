@@ -16,7 +16,7 @@ func exercise() -> bool:
 	show(Rect2i(440,190,420,236))
 	await frames(6)
 	if not await stroke(Vector2i(700,440)): return false
-	var part := "move"
+	var part: String = (CasePart.of(["move","refuse","late"])+[""])[0]
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
 	match part:
 		"refuse": return await refused()

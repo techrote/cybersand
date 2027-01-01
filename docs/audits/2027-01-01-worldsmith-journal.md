@@ -54,6 +54,25 @@ The rail was driven with pointer and keys in a test, and then looked at. On scre
 
 Each version ran in the real disposable copy, with its own window. The copy reported 11 of 11 ties, and 10 of 10 with one tie taken out. The first idea, a tie far too weak for its load, showed nothing: in Breakable, what is drawn stands until something beside it goes. That is how the product works, and the guide says so.
 
+## 7. Two gaps found in review
+
+**Move was cut and paste.** It cleared the source first and asked where to put it afterwards, so giving up half way left a hole. The source now stands until the one transaction that does both.
+
+`test_worldsmith_move.gd` works out separately what the whole map ought to be, and compares every cell of all four layers, every structure row in order, and every lamp:
+
+- Moved across the yard, mirrored on the way, by 10,3 and by -9,-2 over its own place, and with only some of its cells chosen: as worked out. One Undo and one Redo each.
+- Carried about and let go: nothing changed, nothing in Undo.
+- Refused with nothing changed: taken ground, a tie reaching out at either end, ties left behind, the piece edited while in hand, a lamp dimmed between the click and the writing, a barrel where it would land, and a stop on the way.
+- In native play the moved carrier hung by its tie and came down when that tie was cut.
+
+Two faults of the new code were found this way. The rail checked its own half-finished move, saw the lamp already gone and called the piece changed. And an owner's refusal was overwritten a frame later by "Ready", so nobody could have read it.
+
+**Versions went by size.** Any map of the same size passed for an earlier version of this one. They now belong to a document identity. `test_worldsmith_identity.gd`: kept through a stroke, a tie edit, renaming, saving, Undo and Redo, both versions back from Test Play, Restore start, and Breakable on and off, which makes a new World and a new Main. Refused after the same start was opened again, and after a blank of the same size was given the same name. A version overtaken by an edit was refused. Ties alone were taken over from A with the drawing of B left as it was, as one turn in Undo.
+
+## 8. Neighbours
+
+Run on this branch and green: paint editor, edit ordering, recovery, deferred paint, agent undo, Flatten, GEN, combined authoring, art layers and donors, layer stamps, Strata document and layers, patterns, Studio, Structures panel and authoring, Breakable, lamps, lit start, the lighting panel, Test Play and Playbook. The lighting panel and Playbook suites stop without their launch arguments. So does the lighting panel on the untouched baseline.
+
 ## Not claimed
 
 - These were scripted native actions and pictures, not a person playing. No traversal was tried.
