@@ -11,7 +11,7 @@ const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each o
 const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"glow_from":0.42,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0,
-	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"damp":0.0,"reflect":0.0,"contact":0.0,"trails":0.0,"cues":0.0,"mode":0.0,"select":0.0,"style":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
+	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"damp":0.0,"reflect":0.0,"touch":0.0,"trails":0.0,"cues":0.0,"mode":0.0,"select":0.0,"style":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
 var _preview := false
@@ -393,7 +393,7 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("foliage",float(settings.foliage))
 	material.set_shader_parameter("clock",_clock())
 	material.set_shader_parameter("flame",float(settings.flame))
-	for key: String in ["gloss","reflect","contact","damp"]: material.set_shader_parameter("how_"+key,float(settings[key]))
+	for key: String in ["gloss","reflect","touch","damp"]: material.set_shader_parameter("how_"+key,float(settings[key]))
 	# Far out, a cell is hardly a pixel. Fine grain and the densest light samples would be averaged away again.
 	var wide: float = host.view_content_rect().size.x/cells.x
 	settings.fine = float(settings.far) > 1.5 or (float(settings.far) > 0.5 and wide >= 1.5)

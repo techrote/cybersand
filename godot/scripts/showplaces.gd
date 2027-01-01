@@ -232,7 +232,7 @@ static func rainworks() -> Dictionary:
 		"links":[{"when":"wet","at":[500,456,16,4],"do":"drain"},{"when":"wet","at":[500,456,16,4],"do":"nozzle"}]}
 	out.lighting = {"relief":1.0,"light":1.0,"shadow":1.0,"ambient":0.5,"mirror":1.0,"foliage":1.0,"surface":1.0,"bloom":0.22,"glow_from":0.62,"haze":0.0,"shafts":0.0,"exposure":1.0,"flash":true}
 	out.air = CyberAirPresets.fresh("night")
-	out.air["values"] = {CyberAirPresets.DAY:0.05,"damp":0.75,"air":0.62,"bounce":1.0,"ground":0.35,"sky":0.25,"reflect":1.15,"contact":0.8,"tint_r":0.035,"tint_g":0.06,"tint_b":0.085}
+	out.air["values"] = {CyberAirPresets.DAY:0.05,"damp":0.75,"air":0.62,"bounce":1.0,"ground":0.35,"sky":0.25,"reflect":1.15,"touch":0.8,"tint_r":0.035,"tint_g":0.06,"tint_b":0.085}
 	out.air.zones = [{"box":[942,28,318,412],"edge":90.0,"preset":"night","values":{CyberAirPresets.DAY:0.12,"damp":1.0,"air":0.8,"sky":0.5,"reflect":1.2,"tint_r":0.05,"tint_g":0.08,"tint_b":0.12}},
 		{"box":[20,204,298,126],"edge":24.0,"preset":"night","values":{CyberAirPresets.DAY:0.08,"damp":0.0,"air":0.3}}]
 	out.lights = _lamps([

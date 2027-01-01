@@ -20,7 +20,7 @@ uniform sampler2D sheen : filter_nearest, repeat_disable;     // water on it, ce
 uniform sampler2D surfaces : filter_nearest, repeat_disable;  // material_surface.gd
 uniform float how_gloss = 0.0;               // 0: one direction for all light and one highlight from it, as before
 uniform float how_reflect = 0.0;             // above 0 the finish draws what water and wet floors reflect, from the lit picture
-uniform float how_contact = 0.0;             // shade where things stand close together. Light from all round loses most, a lamp that shines straight in hardly any
+uniform float how_touch = 0.0;             // shade where things stand close together. Light from all round loses most, a lamp that shines straight in hardly any
 uniform float how_damp = 0.0;                // it has been raining: ledges drip
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
@@ -277,7 +277,7 @@ void fragment() {
 				float dew = step(0.985, noise(cell + vec2(floor(clock * 0.7 + noise(cell) * 9.0), 3.0))) * c.z;
 				add = add * 0.8 + (arriving.rgb * (base * 1.05 + base.g * vec3(0.06, 0.12, 0.01)) * c.z * (0.75 + 0.25 * gust) + arriving.rgb * dew * 0.6) * foliage;
 			}
-			if (how_contact > 0.0) { float near_ = back ? covered : from.a < 0.0 ? lb.a : 0.0; add *= 1.0 - clamp(how_contact * near_ * mix(0.72, 0.16, smoothstep(0.15, 0.85, length(from.xy))), 0.0, 0.85); }
+			if (how_touch > 0.0) { float near_ = back ? covered : from.a < 0.0 ? lb.a : 0.0; add *= 1.0 - clamp(how_touch * near_ * mix(0.72, 0.16, smoothstep(0.15, 0.85, length(from.xy))), 0.0, 0.85); }
 			result += add * light * (1.0 - clamp(self, 0.0, 1.0) * step(0.02, abs(arriving.a - 0.5))) * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
 		}
 		if (cracks > 0.0) result = mix(result, mix(vec3(0.85, 0.16, 0.02), vec3(1.0, 0.72, 0.22), state.w), cracks);

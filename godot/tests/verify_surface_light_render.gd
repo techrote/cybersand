@@ -2,7 +2,7 @@ extends "res://tests/verify_depth_air_render.gd"
 # Lamps of different shape, surfaces of different kinds, a torch, wet and dry, and a pool, on a real Vulkan device:
 # -- --map=light-bench --desk --pilot-by-instance --lighting --require-vulkan. Every claim is measured beside its opposite.
 const Bench = preload("res://scripts/light_bench.gd")
-const BARE := {"follow":false,"ambient":0.0,"actor":0.0,"sky":0.0,"bloom":0.0,"haze":0.0,"shafts":0.0,"exposure":1.0,"still":1.0,"motes":0.0,"air":0.0,"depth":0.0,"ground":0.0,"contact":0.0,"bounce":0.0,"rim":0.0,"reflect":0.0,"lamps":0.0,"cues":0.0,"area":0.0,"damp":0.0}
+const BARE := {"follow":false,"ambient":0.0,"actor":0.0,"sky":0.0,"bloom":0.0,"haze":0.0,"shafts":0.0,"exposure":1.0,"still":1.0,"motes":0.0,"air":0.0,"depth":0.0,"ground":0.0,"touch":0.0,"bounce":0.0,"rim":0.0,"reflect":0.0,"lamps":0.0,"cues":0.0,"area":0.0,"damp":0.0}
 var lamps: Array = []
 
 

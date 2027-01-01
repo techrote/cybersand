@@ -8,18 +8,18 @@ const VERSION := 1
 # between the layers, and can be taken away whole without touching the light.
 const LIGHT := ["area","carry","soft","bounce","living","layers","cast","shape","ground","rim"]
 # What the light finds: how surfaces shine, how wet they are, what water and wet floors reflect, how close things touch.
-const SURFACE := ["gloss","wet","damp","reflect","contact"]
+const SURFACE := ["gloss","wet","damp","reflect","touch"]
 const ATMOSPHERE := ["air","aim","drift","settle","depth","motes","sky","tint_r","tint_g","tint_b"]
 const MOST_ZONES := 12
 # value: least, most, the default of a map that says nothing
 const RANGES := {"area":[0.0,1.6,1.0],"carry":[0.0,1.6,1.0],"soft":[0.0,2.0,1.0],"air":[0.0,1.6,0.55],"aim":[0.0,1.0,0.65],"depth":[0.0,1.6,0.6],
-	"ground":[0.0,1.6,0.6],"rim":[0.0,1.6,0.6],"bounce":[0.0,1.6,0.6],"layers":[0.0,1.0,0.7],"cast":[0.0,1.0,1.0],"shape":[0.0,1.0,1.0],"gloss":[0.0,1.6,1.0],"wet":[0.0,1.6,1.0],"damp":[0.0,1.0,0.0],"reflect":[0.0,1.6,1.0],"contact":[0.0,1.6,0.7],"living":[0.0,1.6,1.0],"motes":[0.0,1.6,0.2],"sky":[0.0,1.0,0.5],"drift":[0.0,1.0,0.6],"settle":[0.0,1.6,0.5],"tint_r":[0.0,1.0,0.10],"tint_g":[0.0,1.0,0.15],"tint_b":[0.0,1.0,0.19]}
+	"ground":[0.0,1.6,0.6],"rim":[0.0,1.6,0.6],"bounce":[0.0,1.6,0.6],"layers":[0.0,1.0,0.7],"cast":[0.0,1.0,1.0],"shape":[0.0,1.0,1.0],"gloss":[0.0,1.6,1.0],"wet":[0.0,1.6,1.0],"damp":[0.0,1.0,0.0],"reflect":[0.0,1.6,1.0],"touch":[0.0,1.6,0.7],"living":[0.0,1.6,1.0],"motes":[0.0,1.6,0.2],"sky":[0.0,1.0,0.5],"drift":[0.0,1.0,0.6],"settle":[0.0,1.6,0.5],"tint_r":[0.0,1.0,0.10],"tint_g":[0.0,1.0,0.15],"tint_b":[0.0,1.0,0.19]}
 # A mood may also set the daylight, as "day". One that does not leaves it to the map and the player.
 const DAY := "day"
 const NAMES := {"before":"As before · legacy","night":"Oppressive dark","garden":"Luminous night","industrial":"Neutral industrial","containment":"Containment · high contrast","steam":"Dust and steam","recess":"Deep recess","clear":"Clear air"}
 const PRESETS := {
 	# The picture this renderer drew before it had any of this, kept to compare with.
-	"before":{"area":0.0,"air":0.0,"depth":0.0,"ground":0.0,"rim":0.0,"bounce":0.0,"motes":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"reflect":0.0,"contact":0.0},
+	"before":{"area":0.0,"air":0.0,"depth":0.0,"ground":0.0,"rim":0.0,"bounce":0.0,"motes":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"reflect":0.0,"touch":0.0},
 	"industrial":{},
 	"containment":{"area":0.95,"carry":0.75,"soft":0.45,"air":0.5,"aim":0.95,"depth":0.9,"ground":0.95,"rim":1.1,"drift":0.35,"settle":0.3,"tint_r":0.05,"tint_g":0.12,"tint_b":0.14},
 	"steam":{"area":1.1,"carry":0.8,"soft":1.6,"air":1.2,"aim":0.75,"depth":0.45,"ground":0.5,"rim":0.6,"drift":1.0,"settle":1.1,"tint_r":0.20,"tint_g":0.175,"tint_b":0.15},

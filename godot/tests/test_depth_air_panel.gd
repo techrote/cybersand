@@ -47,6 +47,11 @@ func run() -> void:
 	panel.apply(false)
 	check(panel._preset.selected == ids.size()+1,"the map's own air is followed")
 	check(CyberAirPresets.LIGHT.size()+CyberAirPresets.SURFACE.size()+CyberAirPresets.ATMOSPHERE.size() == CyberAirPresets.RANGES.size(),"every value is light, surface or atmosphere")
+	# One name, one value. Two controls that shared a key would overwrite each other without a word.
+	var names := {}
+	for some: Array in [panel.NIGHT.keys(),panel.MACHINES.keys(),panel.DEPTH.keys(),CyberAirPresets.RANGES.keys(),panel._torch().keys(),["quality","follow","atmosphere","surfaces","look"]]:
+		for name_: String in some: names[name_] = names.get(name_,0)+1
+	check(names.values().all(func(n: int) -> bool: return n == 1),"no two controls share a name: %s" % str(names.keys().filter(func(k: String) -> bool: return names[k] > 1)))
 	# The map's own look after another choice: the sliders say what the picture has, and looking takes nothing over.
 	var garden := CyberAirPresets.at(wb.strata.air(),Vector2(512,256),0.5)
 	panel._pick_preset(ids.find("steam"))

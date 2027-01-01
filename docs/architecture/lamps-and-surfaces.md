@@ -104,7 +104,7 @@ Measured in the [journal](../audits/2027-01-01-surface-light-journal.md). Coarse
 ## Design choices
 
 - **Tubes look different on every map that has one.** Three fans became an even wash. Reverse: **Lamps shine from their real shape** off, or `shape` 0 in the presets.
-- **Highlights, wetness and reflections are on by default**, also on maps with no look of their own. Reverse: `gloss`, `wet`, `reflect` and `contact` 0 in `depth_air_presets.gd`. **As before · legacy** has them at 0.
+- **Highlights, wetness and reflections are on by default**, also on maps with no look of their own. Reverse: `gloss`, `wet`, `reflect` and `touch` 0 in `depth_air_presets.gd`. **As before · legacy** has them at 0.
 - **The acrobat's fading copies are off.** Reverse: **Fading copies behind a fast runner** under Picture.
 - **Headlamps cast shadows** and no longer shine through actors.
 - DOOM2oo3 at `d50d6b6b` was read for offsets against scales in material tuning, a hot middle with spill, and widening a highlight where a normal is invented. No code was taken.

@@ -18,7 +18,7 @@ const PAGES := {
 		["cues","Aim and tool light","A fine line along a tool's own aim, a mark where it ends, and a short glow where something was done. 0 draws the plain marks"],["torch","Light at cursor","For looking around while editing. It follows the mouse and not the pilot"]],
 	"Surfaces":[["gloss","Highlights","Each lamp by itself, tight on glaze and glass, broad on worn metal, hardly there on brick"],["wet","Wet surfaces","What water has been on is darker and glossier until it dries"],
 		["reflect","Reflections","Water and wet or polished floors show the lit picture above them"],["mirror","Water mirror","The same for water alone"],
-		["damp","Rain-wet","As if it had been raining: upward faces, streaks and dripping ledges. A look, and no water"],["contact","Contact shade","Shade where things stand close together. Light from all round loses most"],
+		["damp","Rain-wet","As if it had been raining: upward faces, streaks and dripping ledges. A look, and no water"],["touch","Contact shade","Shade where things stand close together. Light from all round loses most"],
 		["relief","Relief","Grooves, seams and rounded edges on built surfaces"],["surface","Texture","Each material's own surface: bark, leaves, cast metal, stains, rubbed edges"],
 		["rim","Edge light","Light behind a body catches its outline"],["foliage","Foliage","Light through leaves, slow gusts and a faint night glow"]],
 	"Atmosphere":[["air","Air density","Dust, steam and damp between the layers, lit by the lamps around it"],["aim","Beams or glow","Right: narrow beams stand out in the air. Left: light spreads through the room"],
@@ -30,7 +30,7 @@ const PAGES := {
 		["exposure","Exposure","Never changes by itself"],["contrast","Contrast","Around the middle tones"],["colour","Colour","0 is grey"],["flame","Flame and smoke","Tongues of flame, soft smoke and steam. 0 shows plain cells"],
 		["actor","Actors in the dark","A player and machines keep this much of their colour without light. 0 leaves them as dark as the room"],["select","Strength of marking","How strongly the marking chosen below shows"],["steady","Steady light","Smooths light and air over a few frames. 0 follows every frame"]]}
 const SHOWS := ["Finished picture","Light alone, on grey","What shines by itself","Light in the air","What is left without light ×12"]
-const SWITCHED := ["area","air","depth","ground","rim","bounce","living","layers","cast","motes","sky","gloss","wet","damp","reflect","contact","cues"]
+const SWITCHED := ["area","air","depth","ground","rim","bounce","living","layers","cast","motes","sky","gloss","wet","damp","reflect","touch","cues"]
 const MODES := ["Off","Mark what blocks","Show the way through","Distance alone","Show the facts"]
 const MODE_TIPS := ["The air follows distance and light only","Haze lies on everything that stops a walker","Haze stands in recesses and scenery. Floors and ladders stay clear",
 	"Even air, thicker with every layer","Orange blocks. Green is a one-way deck or ladder. Yellow is loose or liquid. Blue hangs behind"]
@@ -42,7 +42,7 @@ const TORCH := [["flash_power","Power","How bright the pilot's torch is"],["flas
 const PREVIEW := "WebGL preview · No shadows, mount damage, material relief or automatic lights."
 const PREVIEW_KEYS := ["ambient", "placed", "torch"]
 const LOOK := 3                            # of the saved file. 1 had the legacy picture as its default, 2 knew nothing of surfaces
-const LATER := ["shape","gloss","wet","damp","reflect","contact"]     # values a file of version 2 does not have
+const LATER := ["shape","gloss","wet","damp","reflect","touch"]     # values a file of version 2 does not have
 var wb: Control
 var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0,"follow":true,"atmosphere":true,"surfaces":{}}).merged(DEPTH).merged(CyberAirPresets.values("industrial")).merged(_torch())
 var _air_page: Control                     # any page but the web's own
