@@ -1,0 +1,71 @@
+Raft Foam — headless native witness, 2026-12-30 UTC
+Base b88087d4df22c6daab168fd792b719ea83fff077
+Base tree c0f17352641ec3ba7c09fe79614479d7ee493c18
+Scratch-only appended ID 329, all 16 liquid rows unchanged.
+Debian GNU/Linux 13 x86_64, g++ 14.2.0, C++20 -O2 -pthread.
+Final run exit=0; all explicit population/near-surface/Water/heat/worker assertions passed.
+
+Geometry: 72x52 enclosed pocket, pool initially y22..51, paint 64 cells at y35..42; y grows down.
+largest8 = largest same-material Moore-connected component (not a rigid body).
+Water=stored World water_quantity units; exact integer closed inventory.
+near17to27 = count in fixed eleven-row band around authored y22 surface; above17 is far airborne.
+
+Comparison on Workbench's WaveFlow:
+  At t40 Foam37 64/64 far airborne, centroid 1.84; Raft 0/64 far airborne, 64 survive.
+  At t160 Foam37 zero; Raft 64/64 near authored surface, largest component 63, centroid 22.78.
+  Shifted WaveFlow 4-worker case at t160 all 64 in one connected component.
+  FreeMass Raft t160 64/64 in one connected component near surface; old Foam37 has expired.
+  Every cool trial retains 534480 Water units at every sample including Raft t800 expiry.
+  Hot exposed dry test t80: 19/32 survive, matched cold 32/32.
+  Same-position WaveFlow crossing both x/y chunk boundaries with 1 vs 4 actual workers
+  gives exact material, A, B tuples in entire 72x52 pocket plus wall at each 40-tick checkpoint.
+  Native dense 1792-cell dry case, five 80-tick repetitions, setup/reporting excluded:
+  old Foam median 0.4255 ms/tick, Raft median 0.2232 ms/tick; min/max below.
+  This is local whole-World time, not isolated kernel profiling, no GPU/user FPS claim.
+  Structures/active counts differ as materials actually move; do not extrapolate ratios to
+  large maps. These times are evidence that this bounded candidate isn't obviously expensive
+  in this fixture, not a release budget.
+
+Unqualified: Brine, oil, Acid, mask/actor displacement, Save/reopen, renderer/picker, timed plug,
+actual flow channels, wider scenes, multi-machine parity, PressureFlow/IN, full test suites.
+Read radius <=2, write radius <=1. The patch leaves original Foam37 rule text untouched;
+it does not admit provisional ID into any released catalogue. No shader work.
+
+----- Actual stdout -----
+initial n=64 largest8=64 cy=38.50 above17=0 near17to27=0 water=534480
+foam wave=0 workers=1 shift=8,8 tick=40 n=64 largest8=62 cy=1.05 above17=64 near17to27=0 water=534480
+foam wave=0 workers=1 shift=8,8 tick=80 n=64 largest8=57 cy=0.55 above17=64 near17to27=0 water=534480
+foam wave=0 workers=1 shift=8,8 tick=120 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+foam wave=0 workers=1 shift=8,8 tick=160 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+initial n=64 largest8=64 cy=38.50 above17=0 near17to27=0 water=534480
+raft wave=0 workers=1 shift=8,8 tick=40 n=64 largest8=64 cy=23.62 above17=0 near17to27=64 water=534480
+raft wave=0 workers=1 shift=8,8 tick=80 n=64 largest8=64 cy=23.62 above17=0 near17to27=64 water=534480
+raft wave=0 workers=1 shift=8,8 tick=120 n=64 largest8=64 cy=23.62 above17=0 near17to27=64 water=534480
+raft wave=0 workers=1 shift=8,8 tick=160 n=64 largest8=64 cy=23.62 above17=0 near17to27=64 water=534480
+raft t800 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+initial n=64 largest8=64 cy=38.50 above17=0 near17to27=0 water=534480
+foam wave=1 workers=1 shift=8,8 tick=40 n=64 largest8=63 cy=1.84 above17=64 near17to27=0 water=534480
+foam wave=1 workers=1 shift=8,8 tick=80 n=64 largest8=60 cy=0.66 above17=64 near17to27=0 water=534480
+foam wave=1 workers=1 shift=8,8 tick=120 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+foam wave=1 workers=1 shift=8,8 tick=160 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+initial n=64 largest8=64 cy=38.50 above17=0 near17to27=0 water=534480
+raft wave=1 workers=1 shift=8,8 tick=40 n=64 largest8=53 cy=31.94 above17=0 near17to27=13 water=534480
+raft wave=1 workers=1 shift=8,8 tick=80 n=64 largest8=60 cy=25.52 above17=0 near17to27=45 water=534480
+raft wave=1 workers=1 shift=8,8 tick=120 n=64 largest8=62 cy=23.33 above17=0 near17to27=63 water=534480
+raft wave=1 workers=1 shift=8,8 tick=160 n=64 largest8=63 cy=22.78 above17=0 near17to27=64 water=534480
+raft t800 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+initial n=64 largest8=64 cy=38.50 above17=0 near17to27=0 water=534480
+raft wave=1 workers=4 shift=60,61 tick=40 n=64 largest8=56 cy=32.34 above17=0 near17to27=7 water=534480
+raft wave=1 workers=4 shift=60,61 tick=80 n=64 largest8=53 cy=25.58 above17=0 near17to27=42 water=534480
+raft wave=1 workers=4 shift=60,61 tick=120 n=64 largest8=64 cy=23.39 above17=0 near17to27=62 water=534480
+raft wave=1 workers=4 shift=60,61 tick=160 n=64 largest8=64 cy=22.92 above17=0 near17to27=64 water=534480
+raft t800 n=0 largest8=0 cy=0.00 above17=0 near17to27=0 water=534480
+dry cool t80 n=32 largest8=32 cy=29.81 above17=0 near17to27=0 water=0
+hot t80 n=19 largest8=19 cy=28.58 above17=0 near17to27=4 water=0
+same-position worker parity tick=40 tuple_diffs=0 observed=4
+same-position worker parity tick=80 tuple_diffs=0 observed=4
+same-position worker parity tick=120 tuple_diffs=0 observed=4
+same-position worker parity tick=160 tuple_diffs=0 observed=4
+dense dry 1792 foam37 ms/tick min=0.3690 median=0.4255 max=0.4703
+dense dry 1792 raft ms/tick min=0.2125 median=0.2232 max=0.2845
+native local witness completed

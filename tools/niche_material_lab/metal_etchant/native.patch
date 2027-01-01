@@ -1,0 +1,217 @@
+diff --git a/native/include/cybersand/material.hpp b/native/include/cybersand/material.hpp
+index 30bb93f..c0be314 100644
+--- a/native/include/cybersand/material.hpp
++++ b/native/include/cybersand/material.hpp
+@@ -349,6 +349,7 @@ enum class Material : std::uint16_t {
+     ShadeGlass = 326,
+     SentryPlate = 327,
+     SentryTripped = 328,
++    MetalEtchant = 329, // disposable research ID; not a production allocation
+ };
+ 
+ enum class MaterialState : std::uint8_t {
+@@ -438,7 +439,7 @@ struct MaterialDefinition {
+     std::uint8_t viscosity_index;
+ };
+ 
+-inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
++inline constexpr std::array<MaterialDefinition, 330> kMaterialDefinitions{{
+     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
+      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
+@@ -1107,6 +1108,8 @@ inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
+      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+     {"sentry-tripped", MaterialState::Solid, 4300, {222,72,52,255}, false, true, true,
+      RuleKernel::Expansion, 255, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
++    {"metal-etchant", MaterialState::Liquid, 1'050, {112, 213, 183, 255}, true, true, true,
++     RuleKernel::Acid, 255, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 64},
+ }};
+ 
+ [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
+@@ -1128,7 +1131,7 @@ inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
+ }
+ 
+ inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
+-inline constexpr Material kLastMaterial = Material::SentryTripped;
++inline constexpr Material kLastMaterial = Material::MetalEtchant;
+ static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
+ 
+ // The currently allocated pages cover two 256-row texture banks. Storage and
+diff --git a/native/include/cybersand/material_lifecycle.hpp b/native/include/cybersand/material_lifecycle.hpp
+index abc43fd..30197e6 100644
+--- a/native/include/cybersand/material_lifecycle.hpp
++++ b/native/include/cybersand/material_lifecycle.hpp
+@@ -114,6 +114,40 @@ struct AcidBite {
+     return bite;
+ }
+ 
++// Fictional selective etchant. The old broad law remains exactly the old
++// overload. Explicit allow-list, with no generic density/metal inference.
++[[nodiscard]] constexpr bool acid_source(Material m) noexcept {
++    return m==Material::Acid || m==Material::MetalEtchant;
++}
++[[nodiscard]] constexpr Corrosion etchant_corrosion(Material target) noexcept {
++    switch (target) {
++    case Material::Rust: case Material::RustedSteel: case Material::VerdigrisCopper: return {191,32};
++    case Material::Metal: case Material::BareIron: case Material::WroughtIron:
++    case Material::Copper: case Material::CopperPipe:
++    case Material::SteelGrating: case Material::Chainlink: return {127,64};
++    case Material::SteelPlate: case Material::CorrugatedSteel: case Material::SteelPipe: return {63,128};
++    default: return {0,0};
++    }
++}
++[[nodiscard]] constexpr bool acid_susceptible(Material source,Material target) noexcept {
++    if (source==Material::Acid) return acid_susceptible(target);
++    return source==Material::MetalEtchant && etchant_corrosion(target).cost!=0;
++}
++[[nodiscard]] constexpr AcidBite acid_bite(Material source,Material target,
++        std::uint16_t target_a,std::uint8_t target_b,std::uint16_t strength,
++        std::uint8_t roll,std::uint8_t product) noexcept {
++    if (source==Material::Acid) return acid_bite(target,target_a,target_b,strength,roll,product);
++    if (source!=Material::MetalEtchant || !strength) return {};
++    const auto law=etchant_corrosion(target);
++    if (!law.cost || roll>law.threshold) return {};
++    AcidBite bite{true}; // target disappears; no autonomous chemical products.
++    if (strength>law.cost) {
++        bite.acid=source;
++        bite.acid_a=static_cast<std::uint8_t>(std::min<unsigned>(255U,strength-law.cost));
++    }
++    return bite;
++}
++
+ // ---- Vapour. A Steam cell carries roughly the Water it was boiled from, in one byte and by shifts alone.
+ // It is lossy on purpose: the remainder is dropped, never rounded up, so a boiler cannot feed itself.
+ // state_b 0 is painted Steam and stands for a full cell, 1 is dry and gives nothing back, 255 is a full cell.
+diff --git a/native/src/object_shard_coordinator.cpp b/native/src/object_shard_coordinator.cpp
+index d1f09f5..d238551 100644
+--- a/native/src/object_shard_coordinator.cpp
++++ b/native/src/object_shard_coordinator.cpp
+@@ -7648,7 +7648,8 @@ void Coordinator::begin_acid_tick() {
+     auto& journal=*world_->object_shard_mutations_;
+     journal.end_acid_tick();
+     if (!std::any_of(bodies_.begin(),bodies_.end(),[](const auto& b){return b.has_body;})) return;
+-    if (world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Acid)]==0) return;
++    if (world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Acid)]==0 &&
++        world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::MetalEtchant)]==0) return;
+     journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
+ }
+ 
+@@ -7735,7 +7736,7 @@ void Coordinator::advance_acid() {
+         const auto candidate=journal.take_acid(x,y,tick);
+         if (!candidate) continue;
+         const auto source=inspect_world(x,y);
+-        if (source.material!=Material::Acid || world_->transient_obstacle_at(x,y)) continue;
++        if (!chemistry::acid_source(source.material) || world_->transient_obstacle_at(x,y)) continue;
+         const auto offset=chemistry::kNeighbours[candidate-1U];
+         const auto tx=x+offset.x,ty=y+offset.y;
+         if (!resident(tx,ty)) continue;
+@@ -7765,13 +7766,13 @@ void Coordinator::advance_acid() {
+         }
+         if (!target || ambiguous) continue;
+         const auto before=target->payload(cell);
+-        if (!chemistry::acid_susceptible(before.material)) continue;
++        if (!chemistry::acid_susceptible(source.material,before.material)) continue;
+         // Admitted structural materials have no explicit Acid pair rule. If the
+         // catalogue expands, do not substitute broad corrosion for a pair product.
+-        if (MaterialRules::pair_reaction(Material::Acid,before.material,0).has_value()) continue;
++        if (MaterialRules::pair_reaction(source.material,before.material,0).has_value()) continue;
+         // The same bite as on standing ground: etched first, or gone, or alight. Only an
+         // accepted one leaves anything, and what the Acid leaves lies where the Acid was.
+-        const auto bite=chemistry::acid_bite(before.material,before.state_a,before.state_b,source.state_a,
++        const auto bite=chemistry::acid_bite(source.material,before.material,before.state_a,before.state_b,source.state_a,
+             chemistry::random(tick, x, y, 41U),chemistry::random(tick, x, y, 42U));
+         if (!bite.accepted) continue;
+         const Payload bitten{bite.target,bite.target_a,bite.target_b,before.temperature};
+diff --git a/native/src/world.cpp b/native/src/world.cpp
+index 2c77458..ee4bdc2 100644
+--- a/native/src/world.cpp
++++ b/native/src/world.cpp
+@@ -2363,7 +2363,7 @@ bool World::write_shard_debit(std::int64_t x, std::int64_t y,
+         for (std::size_t i = 0; i < count; ++i, ++at.index, ++at.local_x) {
+             auto& cell = chunk->cells[at.index];
+             const auto before = cell.material_value();
+-            if (before == Material::Empty || before == Material::Water || before == Material::Acid) return false;
++            if (before == Material::Empty || before == Material::Water || material_lifecycle::acid_source(before)) return false;
+             if (chunk->granular_arrivals) (*chunk->granular_arrivals)[at.index] = 0;
+             if (i && chunk->wave) chunk->wave->reset(at.index);
+             record_quantity_transition(before, cell.state_a_value(), 0, Material::Empty, 0, 0, nullptr, {});
+@@ -2435,7 +2435,7 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
+     // Any admitted non-transport write retires provenance, including no-op paint.
+     if (chunk->granular_arrivals) (*chunk->granular_arrivals)[target.index] = 0;
+     const auto before = cell.material_value();
+-    if (object_shard_mutations_ && (before==Material::Acid || material==Material::Acid))
++    if (object_shard_mutations_ && (material_lifecycle::acid_source(before) || material_lifecycle::acid_source(material)))
+         object_shard_mutations_->invalidate_acid(x,y);
+     if (effects == nullptr && (external || reaction_product || before != material)) reset_wave_cell(x, y);
+     const auto old_overfill = chunk->pressure == nullptr ? std::uint16_t{0}
+@@ -2732,7 +2732,7 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
+     reset_wave_cell(x, y);
+     if (chunk.granular_arrivals) (*chunk.granular_arrivals)[target.index] = 0;
+     const auto previous_material = chunk.cells[target.index].material_value();
+-    if (object_shard_mutations_ && (previous_material==Material::Acid || material==Material::Acid))
++    if (object_shard_mutations_ && (material_lifecycle::acid_source(previous_material) || material_lifecycle::acid_source(material)))
+         object_shard_mutations_->invalidate_acid(x,y);
+     const auto previous_overfill = chunk.pressure == nullptr ? std::uint16_t{0}
+         : chunk.pressure->cells[target.index].overfill;
+@@ -3509,9 +3509,10 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
+     if (!fine) { quarantine_external_coupling(); return false; }
+     // Lava, Acid and Fire act on a piece only while they are awake, and beside one that lies
+     // still nothing else keeps them so.
+-    const auto bites = [](Material m) { return m == Material::Lava || m == Material::Acid || m == Material::Fire; };
++    const auto bites = [](Material m) { return m == Material::Lava || material_lifecycle::acid_source(m) || m == Material::Fire; };
+     const bool biting = quantity_.material_cells[static_cast<std::size_t>(Material::Lava)] != 0U ||
+-        quantity_.material_cells[static_cast<std::size_t>(Material::Acid)] != 0U || quantity_.material_cells[static_cast<std::size_t>(Material::Fire)] != 0U;
++        quantity_.material_cells[static_cast<std::size_t>(Material::Acid)] != 0U ||
++        quantity_.material_cells[static_cast<std::size_t>(Material::MetalEtchant)] != 0U || quantity_.material_cells[static_cast<std::size_t>(Material::Fire)] != 0U;
+     for (std::size_t r = 0; r < bh; ++r) for (auto c = rows[r].first; c < rows[r].end; ++c) {
+         auto mark = marks[r * bw + c];
+         if (mark == 0U || (mark == 4U && !biting)) continue;
+@@ -4575,7 +4576,7 @@ void World::move_cell(std::int64_t from_x, std::int64_t from_y, std::int64_t to_
+         if (!inertial_family(source_material)) b = {};
+         if (!inertial_family(swap ? destination_material : Material::Empty)) a = {};
+     }
+-    if (object_shard_mutations_ && (source_material==Material::Acid || destination_material==Material::Acid)) {
++    if (object_shard_mutations_ && (material_lifecycle::acid_source(source_material) || material_lifecycle::acid_source(destination_material))) {
+         object_shard_mutations_->invalidate_acid(from_x,from_y);
+         object_shard_mutations_->invalidate_acid(to_x,to_y);
+     }
+@@ -5097,7 +5098,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
+     const bool has_pair_reactions = MaterialRules::has_pair_reactions(material);
+     const bool is_ice = material == Material::Ice;
+     const bool is_molten_glass = material == Material::MoltenGlass;
+-    const bool is_acid = material == Material::Acid;
++    const bool is_acid = material_lifecycle::acid_source(material);
+     if (!has_pair_reactions && !is_ice && !is_molten_glass && !is_acid) return;
+ 
+     bool pair_pending = false;
+@@ -5129,7 +5130,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
+             // selecting its susceptible neighbour. Keep the ordinary lifecycle
+             // deadline, not the whole block awake forever. Mutable shard masks
+             // may hide such a target; immutable actor masks/true World Wall do not.
+-            acid_pending = material_lifecycle::acid_susceptible(target) ||
++            acid_pending = material_lifecycle::acid_susceptible(material,target) ||
+                 (target==Material::Wall && object_shard_mutations_ &&
+                  object_shard_mutations_->acid_mask_candidate(
+                      transient_obstacle_at(x+offset.x,y+offset.y),tick_index_));
+diff --git a/native/src/world_base_kernels.inc b/native/src/world_base_kernels.inc
+index a132c64..e44fd5f 100644
+--- a/native/src/world_base_kernels.inc
++++ b/native/src/world_base_kernels.inc
+@@ -538,7 +538,7 @@
+             const auto direction_index=static_cast<std::uint8_t>(deterministic_random(x,y,40U)%kMooreNeighbours.size());
+             const auto [target_x, target_y] = neighbour(direction_index);
+             const auto target = cursor.visible(target_x, target_y);
+-            if (!material_lifecycle::acid_susceptible(target)) {
++            if (!material_lifecycle::acid_susceptible(material,target)) {
+                 // Never expose shard material to ordinary World collision/transport.
+                 // Only this consuming kernel can offer an owner-boundary transaction.
+                 if (target==Material::Wall && object_shard_mutations_ &&
+@@ -546,7 +546,7 @@
+                     object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
+                 return false;
+             }
+-            const auto bite = material_lifecycle::acid_bite(target, state_a(target_x, target_y), state_b(target_x, target_y),
++            const auto bite = material_lifecycle::acid_bite(material,target, state_a(target_x, target_y), state_b(target_x, target_y),
+                 strength, deterministic_random(x, y, 41U), deterministic_random(x, y, 42U));
+             if (!bite.accepted) return false;
+             bool changed = write_kernel_cell(target_x, target_y, bite.target, bite.target_a, bite.target_b, effects);

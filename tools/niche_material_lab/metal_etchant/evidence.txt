@@ -1,0 +1,46 @@
+Metal Etchant research-only native C++ witness
+Base b88087d4df22c6daab168fd792b719ea83fff077 (disposable scratch)
+GCC g++ (Debian 14.2.0-19) 14.2.0, C++20 -O2 -pthread
+Native source compiled into separate objects and linked directly with witness.cpp
+Policy generators ran successfully after provisional append; new 17th liquid row329.
+No native runtime sources in this repository draft changed.
+The initial detached Lab discovery refused metal (legacy Wood/RedBrick policy).
+Switched fixture to actual attached World architecture owner, not changed admission.
+Read actual occupied detached payload instead of assuming index0 in padded geometry.
+Final exact witness exit0; output:
+finite source target=65 accepted=8
+finite source target=53 accepted=4
+finite source target=62 accepted=2
+legacy decision parity 10496 sampled tuples
+contact ground source=329 target=65 tick=43 roll=30 target_cells=1->0 source_a=255->223
+contact ground source=329 target=53 tick=43 roll=30 target_cells=1->0 source_a=255->191
+contact ground source=329 target=62 tick=43 roll=30 target_cells=1->0 source_a=255->127
+protected payload target=31 m=31 a=0 b=0 temp=200
+contact ground source=329 target=31 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=322 m=322 a=0 b=0 temp=200
+contact ground source=329 target=322 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=7 m=7 a=0 b=0 temp=200
+contact ground source=329 target=7 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=31 m=31 a=192 b=0 temp=200
+contact ground source=12 target=31 tick=43 roll=30 target_cells=1->1 source_a=255->219
+contact detached source=329 target=65 tick=43 roll=30 target_cells=1->0 source_a=255->223
+contact detached source=329 target=53 tick=43 roll=30 target_cells=1->0 source_a=255->191
+contact detached source=329 target=62 tick=43 roll=30 target_cells=1->0 source_a=255->127
+protected payload target=31 m=31 a=0 b=0 temp=200
+contact detached source=329 target=31 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=322 m=322 a=0 b=0 temp=200
+contact detached source=329 target=322 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=7 m=7 a=0 b=0 temp=200
+contact detached source=329 target=7 tick=43 roll=30 target_cells=1->1 source_a=255->255
+protected payload target=31 m=31 a=192 b=0 temp=200
+contact detached source=12 target=31 tick=43 roll=30 target_cells=1->1 source_a=255->219
+scheduler t100 tuple_diffs=0 observed_workers=4
+scheduler t1000 tuple_diffs=0 observed_workers=4
+scheduler contact pockets 18 targeted removals, 18 intact controls
+dense acid sealed-liquid ms/tick min=0.03267 median=0.03473 max=0.03971
+dense etchant sealed-liquid ms/tick min=0.02881 median=0.03537 max=0.05479
+dense acid steel-contact ms/tick min=0.58867 median=0.70663 max=0.89054
+dense etchant steel-contact ms/tick min=0.57278 median=0.93983 max=0.96578
+actual native selective world + detached coordinator contact PASS
+
+The RNG-selected matched one-tick specimen cases are explicit intervention tests; 36 pockets use normal unscripted scheduler with multiple actual threads. Native source identities and World/shard accounting checked, no GUI, render, saved map or moving-shard mass/torque performance claims. Timing trajectories differ, not same-work speedup. Provisional ID329 collides with the separate foam scratch experiment and is never admitted.

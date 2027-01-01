@@ -1,0 +1,102 @@
+diff --git a/native/include/cybersand/material.hpp b/native/include/cybersand/material.hpp
+index 30bb93f..fe3570b 100644
+--- a/native/include/cybersand/material.hpp
++++ b/native/include/cybersand/material.hpp
+@@ -349,6 +349,7 @@ enum class Material : std::uint16_t {
+     ShadeGlass = 326,
+     SentryPlate = 327,
+     SentryTripped = 328,
++    RaftFoam = 329, // disposable prototype, not an allocated production ID
+ };
+ 
+ enum class MaterialState : std::uint8_t {
+@@ -438,7 +439,7 @@ struct MaterialDefinition {
+     std::uint8_t viscosity_index;
+ };
+ 
+-inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
++inline constexpr std::array<MaterialDefinition, 330> kMaterialDefinitions{{
+     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
+      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
+@@ -1107,6 +1108,8 @@ inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
+      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+     {"sentry-tripped", MaterialState::Solid, 4300, {222,72,52,255}, false, true, true,
+      RuleKernel::Expansion, 255, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
++    {"raft-foam", MaterialState::Gas, 960, {208,235,219,255}, true, true, true,
++     RuleKernel::Foam, 180, 0, 1, DensityMotion::Up, true, LateralFlowMode::None, 0},
+ }};
+ 
+ [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
+@@ -1128,7 +1131,7 @@ inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
+ }
+ 
+ inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
+-inline constexpr Material kLastMaterial = Material::SentryTripped;
++inline constexpr Material kLastMaterial = Material::RaftFoam;
+ static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
+ 
+ // The currently allocated pages cover two 256-row texture banks. Storage and
+diff --git a/native/src/world_base_kernels.inc b/native/src/world_base_kernels.inc
+index a132c64..4c4171c 100644
+--- a/native/src/world_base_kernels.inc
++++ b/native/src/world_base_kernels.inc
+@@ -56,6 +56,58 @@
+         }
+ 
+         case RuleKernel::Foam: {
++            // Isolated RaftFoam trial. Keep the old Foam37 path byte-for-byte.
++            if (material == Material::RaftFoam) {
++                bool changed = false;
++                // Finite painted units, no reproduction or Water-to-Foam conversion.
++                // This global quarter-rate age lane avoids lifetime phase chasing as cells move.
++                if (tick_index_ % 4U == 0U) {
++                    const auto heat = find_neighbour([](Material m, auto, auto) { return is_hot(m); });
++                    const unsigned cost = heat ? 24U : 1U;
++                    const auto life = state_a(x,y);
++                    if (life <= cost) return write_kernel_cell(x,y,Material::Empty,0,0,effects);
++                    changed = write_kernel_cell(x,y,material,static_cast<std::uint16_t>(life-cost),0,effects);
++                }
++                // Only a quarter of selected visits search for a move. Keep a blocked
++                // foam cell awake for bounded lifetime and for nearby moving liquid.
++                keep_cell_active(x,y,effects);
++                if (deterministic_random(x,y,2071U) >= 64U) return changed;
++                // Surface-energy proxy counts actual Moore contacts; prospective
++                // locations must exclude the source, which becomes liquid/air.
++                const auto bonds = [&](std::int64_t cx, std::int64_t cy) {
++                    int n = 0;
++                    for (const auto off : kMooreNeighbours) {
++                        const auto nx = cx + off.x, ny = cy + off.y;
++                        if ((nx!=x || ny!=y) && cursor.visible(nx,ny)==material) ++n;
++                    }
++                    return n;
++                };
++                const int before = bonds(x,y);
++                int best = -100, dx = 0, dy = 0;
++                bool swap = false;
++                const auto consider = [&](int mx, int my) {
++                    const auto target = cursor.visible(x+mx,y+my);
++                    // Upward water/brine exchange only, no gas flight into empty
++                    // air. Downward settling with no swap gathers dry puddles.
++                    const bool wet = my<0 && (target==Material::Water || target==Material::Brine);
++                    if (!wet && target!=Material::Empty) return;
++                    const int delta = bonds(x+mx,y+my)-before;
++                    int score;
++                    if (wet) score = 2*delta + 6;
++                    else if (my>0) score = 2*delta + 3;
++                    else if (my==0) score = 2*delta - 1;
++                    else score = 2*delta - 4;
++                    if (score < 0 || score <= best) return;
++                    best=score; dx=mx; dy=my; swap=wet;
++                };
++                consider(0,-1);
++                consider(direction,-1); consider(-direction,-1);
++                consider(0,1);
++                consider(direction,1); consider(-direction,1);
++                consider(direction,0); consider(-direction,0);
++                if (best >= 0 && try_move(material,x,y,x+dx,y+dy,swap,effects)) return true;
++                return changed;
++            }
+             const auto lifetime = state_a(x, y);
+             if (lifetime <= 1U) {
+                 return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);

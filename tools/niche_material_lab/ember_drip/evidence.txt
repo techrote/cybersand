@@ -1,0 +1,16 @@
+Compilation: actual g++ -O2 -std=c++20 -pthread; exact scratch base b88087d4 plus attached patch.
+isolated quench wet=3 ash=1 liquid_preserved=1 burn=0
+isolated quench wet=24 ash=1 liquid_preserved=1 burn=0
+blocked expiry t96=Ash
+t=1 diffs=0 workers=4
+t=10 diffs=0 workers=4
+t=30 diffs=0 workers=4
+t=120 diffs=0 workers=4
+column=0 first_lit=11 burning_sample_ticks=110
+column=1 first_lit=0 burning_sample_ticks=0
+column=2 first_lit=0 burning_sample_ticks=0
+column=3 first_lit=0 burning_sample_ticks=0
+column=4 first_lit=11 burning_sample_ticks=110
+column=5 first_lit=0 burning_sample_ticks=0
+remaining drips=0
+Exit 0.
