@@ -134,11 +134,14 @@ void fragment() {
 		if (abs(line) < high) {
 			if (!lamps) result = mix(result, mix(tint, vec3(1.0), 0.72), 0.82);
 			else {
-				// A lip of water drawn up against the body. It is clear, so the body shows through it, darker for being wet. It faces up
-				// along its crest and toward the viewer at its foot, and shines with the lamps that stand over it and nothing else.
-				float rise = -line / high; vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour;
-				vec3 lip = normalize(vec3(cos(place.x * 0.8 + clock * 2.2) * 0.30, -0.35 - 0.60 * rise, 0.75)), falls = max(vec3(dot(lip.xy, la.xy), dot(lip.xy, la.zw), dot(lip.xy, lb.xy)) + lip.z * lb.z * came, vec3(0.0));
-				result = mix(result * mix(vec3(0.58, 0.68, 0.80), tint, 0.35), mix(tint, vec3(1.0), 0.38) * (0.36 * open_day + 1.25 * falls), 0.50) + sheen_of(lip, came, la, lb, 0.24, 0.24) * mix(tint, vec3(1.0), 0.75);
+				// A lip of water drawn up against the body: clear at its foot, where the wet body shows through, and broken to white
+				// along its crest. White water scatters what falls on it from all sides and has no light of its own. Its slope turns
+				// with the ripple, so lamps run along it, and it is never one flat tone.
+				float rise = -line / high, crest = smoothstep(-0.35, 0.85, rise + 0.35 * sin(floor(place.x * 2.0) * 1.9 - clock * 3.1));
+				vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour;
+				vec3 lip = normalize(vec3(cos(place.x * 0.8 + clock * 2.2) * 0.45, -0.25 - 0.70 * rise, 0.70)), falls = max(vec3(dot(lip.xy, la.xy), dot(lip.xy, la.zw), dot(lip.xy, lb.xy)) + lip.z * lb.z * came, vec3(0.0));
+				vec3 white = mix(tint, vec3(1.0), 0.30 + 0.45 * crest) * (0.42 * open_day + 0.30 * came + 1.9 * falls);
+				result = mix(result * mix(vec3(0.58, 0.68, 0.80), tint, 0.35), white, 0.22 + 0.50 * crest) + sheen_of(lip, came, la, lb, 0.24, 0.24) * mix(tint, vec3(1.0), 0.75);
 			}
 		}
 	}

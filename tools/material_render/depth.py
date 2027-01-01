@@ -12,6 +12,8 @@ SCENES = {
     'pressure:runner': dict(breakable=True, views=[[930, 440, 256, 144, 'runner']], steps=[['run', 40], ['key', 'A', 24], ['still', '']]),
     'rainworks': dict(breakable=True, views=[[16, 214, 480, 270, 'intake'], [330, 220, 480, 270, 'hall'], [780, 214, 480, 270, 'yard']], steps=[['run', 200], ['still', '']]),
     'rainworks:torch': dict(breakable=True, views=[[286, 232, 420, 236, 'hall']], steps=[['run', 120], ['walk', 372], ['point', 520, 392, 1], ['still', 'level'], ['point', 470, 290, 1], ['still', 'up'], ['walk', 452], ['point', 600, 452, 1], ['still', 'sump']]),
+    'rainworks:play': dict(breakable=True, pace=True, views=[[16, 214, 480, 270, 'intake']]),
+    'pressure:play': dict(breakable=True, pace=True, views=[[700, 420, 480, 270, 'decks']]),
     'rainworks:tube': dict(breakable=True, views=[[140, 384, 128, 72, 'feet']], steps=[['run', 30], ['walk', 192], ['still', '']]),
     'rainworks:puddle': dict(breakable=True, views=[[40, 392, 112, 63, 'feet']], steps=[['run', 30], ['walk', 94], ['still', '']]),
     'rainworks:shutter': dict(breakable=True, views=[[400, 226, 480, 270, 'hall']], steps=[['run', 160], ['still', 'shut'], ['blast', 706, 372, 5], ['run', 130], ['still', 'open']]),
@@ -38,7 +40,7 @@ ARMS = {'default': {}}
 def run(out, scene, mode, arms, project, seconds):
     p = out/scene.replace(':', '-'); shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); shutil.copy(HERE/'depth.gd', p/'depth.gd')
     job = dict(SCENES[scene], arms=arms)
-    job['steps'] = [['time', seconds, '']] if mode == 'times' else job.get('steps', [['still', '']])
+    job['steps'] = [['time', seconds, '']+['pace']*job.pop('pace', False)] if mode == 'times' else job.get('steps', [['still', '']])
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME'): (p/'profile').mkdir(exist_ok=True); env[q] = str(p/'profile')
     env.update(DEPTH=json.dumps(job), OUT=str(p), LEDGER='1' if mode == 'times' else '0', GODOT_SILENCE_ROOT_WARNING='1')

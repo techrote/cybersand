@@ -2,7 +2,8 @@ extends SceneTree
 ## Matched stills and timings of authored maps in the ordinary Workbench, one map a process. Driven by depth.py.
 ## DEPTH = {"views":[[x,y,w,h,name],...],"arms":{name:{setting:value}},"steps":[["blast",x,y,r]|["run",turns]|["still",tag]|["time",seconds,tag]]}
 ## "still" photographs every view under every arm while paused. "time" holds the first view and measures each arm in
-## turn while the simulation runs, twice round, so that a slow drift lands on every arm alike.
+## turn while the simulation runs, twice round, so that a slow drift lands on every arm alike. With a fourth value the pilot
+## runs to and fro meanwhile under the camera a player has, so that body, torch and view are all on the move.
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 var host: Control
@@ -86,12 +87,15 @@ func still(tag: String) -> bool:
 			print("STILL ",name_)
 	return true
 
-func timed(seconds: float, tag: String) -> bool:
-	look(job.views[0])
+func timed(seconds: float, tag: String, pace: bool = false) -> bool:
+	if pace: wb.set_camera(1)
+	else: look(job.views[0])
 	if not await pause(false): return false
 	var view := root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(view,true)
 	var all := {}
+	var side := 0
+	var turns_at := 0
 	for round_: int in 2:
 		for arm: String in job.arms:
 			set_arm(arm)
@@ -108,6 +112,12 @@ func timed(seconds: float, tag: String) -> bool:
 				for key: String in relief().pass_breakdown: if key != "gpu_frame": sample["pass_"+key] = relief().pass_breakdown[key]
 				for key: String in sample: rows.get_or_add(key,PackedFloat64Array()).append(sample[key])
 				last = now
+				if pace and now >= turns_at:
+					if side != 0: hold(KEY_D if side > 0 else KEY_A,false)
+					side = 1 if side <= 0 else -1
+					hold(KEY_D if side > 0 else KEY_A,true)
+					turns_at = now+1200000
+	if side != 0: hold(KEY_D if side > 0 else KEY_A,false)
 	for arm: String in all:
 		var table := {}
 		for key: String in all[arm]: table[key] = percentiles(all[arm][key])
@@ -136,7 +146,7 @@ func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	set_meta("cybersand_feature","shared_workbench")
-	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] in ["key","torch","walk"])
+	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] in ["key","torch","walk"] or (step[0] == "time" and step.size() > 3))
 	root.unfocusable = not keys                  # a window that cannot have the focus is not sent any keys
 	root.mouse_passthrough = true                # the desktop's own cursor must not lay a brush preview in the picture
 	host = load("res://main.tscn").instantiate()
@@ -164,7 +174,7 @@ func run() -> void:
 				if not await still(str(step[1])): fail("still"); return
 			"time":
 				relief().settings.still = 0.0
-				if not await timed(float(step[1]),str(step[2])): fail("time"); return
+				if not await timed(float(step[1]),str(step[2]),step.size() > 3): fail("time"); return
 				relief().settings.still = float(job.get("still",1.0))
 			"light":                             # a lamp of the map's own, turned or moved for the pictures that follow
 				var lamps: Array = relief()._placed_lights().duplicate(true)
