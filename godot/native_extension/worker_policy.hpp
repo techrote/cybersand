@@ -14,6 +14,7 @@
 #undef near
 #undef far
 #elif defined(__linux__) && !defined(__EMSCRIPTEN__)
+#include <cstdio>
 #include <fstream>
 #include <set>
 #endif
@@ -42,7 +43,11 @@ inline std::uint32_t physical_core_count() {
     // Threads of one core name the same siblings.
     std::set<std::string> cores;
     for (std::uint32_t cpu = 0; cpu < 1024U; ++cpu) {
-        std::ifstream list("/sys/devices/system/cpu/cpu" + std::to_string(cpu) + "/topology/thread_siblings_list");
+        // Avoid the newer libstdc++ string replacement ABI in path concatenation.
+        char path[96];
+        std::snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%u/topology/thread_siblings_list",
+                      static_cast<unsigned>(cpu));
+        std::ifstream list(path);
         std::string siblings;
         if (!std::getline(list, siblings)) {
             if (cpu != 0U) break;

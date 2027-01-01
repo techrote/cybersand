@@ -899,7 +899,8 @@ void World::hash_wave_options(Sink& hash) const {
 
 bool World::retune_wave(const WaveFlowConfig& next, std::string* refusal) {
     const auto refuse = [&](const char* why) {
-        if (refusal != nullptr) *refusal = why;
+        // Direct construction avoids GCC 13's newer string replacement ABI.
+        if (refusal != nullptr) *refusal = std::string(why);
         return false;
     };
     if (tick_failed_) return refuse("the World has failed and takes no further changes");
