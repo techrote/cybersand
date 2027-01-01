@@ -40,9 +40,11 @@ inside every comparison below unless a row says otherwise.
 Yes, wherever it was compared.
 
 - **Kernels and random Worlds.** `test_wave_rows`, built for Windows with the same
-  compiler and run natively: @FUZZ@
+  compiler and run natively: 40,000 random rows agree between AVX2 and the plain
+  code, and seeds 1 to 1,000 at 60 ticks match the literal full solve. No failure.
 - **Linux against Windows.** `wave_renaissance` with 12 scenes, 4 laws, 1, 6 and 12
-  workers and a state hash every 20 ticks to 60: @IDENT@
+  workers and a state hash every 20 ticks to 60: all 48 cases are the same on both
+  systems, hash for hash.
 - **Main against candidate.** All 11 bench scenes below and every game run ended
   in one physical state hash on both libraries.
 
@@ -168,7 +170,31 @@ covers the rule; the old one gives 37.7 to 40 pictures a second in it.
 
 ## Do the Godot suites still pass?
 
-@SUITES@
+Each registered headless case ran on both sides with the suite's own flags and verdict
+rules, four at a time.
+
+| Sides | Cases | Both pass | Only one side fails | Both fail |
+|---|---:|---:|---:|---|
+| Main against candidate: Water, liquids, workers, Water Lab, breakable switch | 86 | 85 | 0 | `test_workbench_water_composition` |
+| Candidate without and with the picture rule: publication, cadence, pause, step | 80 | 78 | 0 | `test_play_life010_acrobat`, `test_play_life011_acrobat` |
+
+The two `play_life` cases want inputs that only their qualification runner supplies.
+`test_workbench_water_composition` fails six script-level checks on this machine
+with the official library too; its cause was not looked for. The suites that need a
+display were not run.
+
+## Design choices
+
+**Pictures are measured from when they were due.** Chosen: commit `76ced0c29d`, for
+every Workbench session and every material, not only Water. What changes for
+everyone: at 60 turns a second the drawn World is new about 60 times a second
+instead of 39, so motion looks smoother, and the graphics card receives more
+uploads, about 1.4 ms of processor time for each extra one in a large World. The
+alternative was to keep measuring from the last arrival, which holds uploads down by
+dropping every third picture. Chosen because the owner judges by motion, and no clear
+cost showed in frame times. The rate still cannot pass the chosen one, 60 by default.
+To reverse it, let `_last_render_snapshot_usec` take `now_usec` again in
+`_compose_snapshot` of `simulation_worker.gd` and remove `render_beat` and its test.
 
 ## How is this repeated?
 

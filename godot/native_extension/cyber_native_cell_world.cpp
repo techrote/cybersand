@@ -1,6 +1,8 @@
 #include "cyber_native_cell_world.hpp"
 #include "../../native/experiments/terramechanics/fleet.hpp"
 #include "worker_policy.hpp"
+#include "wave_options.hpp"
+#include "cybersand/wave_character.hpp"
 #include "worker_poll_wait.hpp"
 #include "presentation_particle_bounds.hpp"
 #include "presentation_material_domain.hpp"
@@ -44,8 +46,6 @@
 
 namespace godot {
 #include "material_span_pack.inc"
-#include "wave_options.hpp"
-#include "cybersand/wave_character.hpp"
 #include "pixeltanks_water_configuration.inc"
 namespace {
 
