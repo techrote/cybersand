@@ -186,3 +186,7 @@
 ## 2027-01-01 08:45 UTC — EL-029 virtual fan source placement
 
 - Exact ordinary current-main owner and retained native World; open and exact-repeat 28 discrete Foam slots, mid-wall 14, immediate Wall and cancellation zero. The protected actor target mask rejects nine occupied candidates, retains 19 (12 beyond mask), unlike physical Wall occlusion; no claimed locomotion or actual coverage. Ordinary partial/full pulses both cost 0.85 charge; blocked/cancelled no cost. All receipts equal actual native occupied slots; no sinks, no inventory. 209/209 checks and 6 World turns; no production, UI or real device claim.
+
+## 2027-01-01 09:45 UTC - EL-030 native incubation growth versus equipment production
+
+- Actual ordinary U31 and retained native World; no-machine/dry/blocked/open arms all independent direct Plant gardens 1 to 43, Seed goes to zero. One admitted open batch source1/sink2/write3 and 29 machine-side Plant by t30, finite stock15/16 unchanged thereafter. Negative machine-side Plant remains zero, no additional equipment receipts over 480 native World ticks. 1370/1370 checks, no physical mount/GUI/save/inventory claim or production changes.
