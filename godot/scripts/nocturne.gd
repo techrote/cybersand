@@ -136,7 +136,7 @@ static func map(garden: bool) -> Dictionary:
 		for y: int in range(row[1]+6,146,12): kit.rear(row[0]+5+y%7,y,3,2,AMBER if y%3 else WHITE,"background")
 	var id := "night-garden" if garden else "night-works"
 	var out := kit.start(id,"Night Garden" if garden else "Night Works",Vector2(56,FLOOR-14),"acrobat")
-	out.about = "The same building as %s. Blast the amber pin at 434,370 with radius 5 to open the door. Picture… has the air and the light views." % ("Night Works" if garden else "Night Garden")
+	out.about = "The same building as %s. Blast the amber pin at 434,370 with radius 5 to open the door. The Lighting panel has the looks and the light views." % ("Night Works" if garden else "Night Garden")
 	out.view = [200,182,480,270]
 	out.parallax = 0.3
 	out.fog = 0.0

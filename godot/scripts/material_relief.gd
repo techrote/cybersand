@@ -543,8 +543,8 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	# The field is worked out every other frame while the window stands and nothing loose moves, and the steadying below bridges
 	# the one between. Fine air follows every frame.
 	var work_field := area_on and (fresh or tier > 1 or not motion.is_empty() or frames % 2 == 0)
-	# The rear field takes the frames between, so neither frame carries both.
-	var work_rear := layered and (fresh or frames % 2 == 1)
+	# The rear field takes the frames between, so neither frame carries both, and every fourth when cells are hardly a pixel.
+	var work_rear := layered and (fresh or (frames % 2 == 1 if how.fine else frames % 4 == 1))
 	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4]+([5] if work_field else [])+([6] if work_field or work_rear else [])+([7] if work_rear else [])+[2]):
 		if stage == 2 and (work_field or work_rear):
 			_device.compute_list_end()

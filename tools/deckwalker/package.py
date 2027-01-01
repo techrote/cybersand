@@ -42,7 +42,7 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
     if depth:
         starts = [("01 Night Works", "--map=night-works"), ("02 Night Garden", "--map=night-garden"),
                   ("03 Depth Laboratory", "--map=depth-lab"), ("04 Pressure District", "--map=pressure"),
-                  ("05 Night Works Coarse", "--map=night-works --picture=performance"), ("06 Workbench", "--workbench --air=industrial"),
+                  ("05 Night Works Coarse", "--map=night-works --picture=performance"), ("06 Workbench", "--workbench"),
                   ("07 Plain picture", "--map=depth-lab --plain")]
     for name, target in starts:
         launcher = (

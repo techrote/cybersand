@@ -44,6 +44,16 @@ func run() -> void:
 	check(mean(with,chest) > mean(without,chest)*0.80,"the body does not darken itself: %.3f of %.3f" % [mean(with,chest),mean(without,chest)])
 	check(relief().shadow_total == traced and relief().depth.serial == ground,"no terrain ray was traced again and solid ground is as it was")
 	check(not relief().depth.blocks(Vector2i(body.get_center())),"a shadow makes nothing solid")
+	# With every placed lamp out only the glowing tube is left, and the runner stands in its light as well.
+	var lamps: Variant = relief().fixtures
+	relief().fixtures = []
+	var lee := Rect2(body.end.x+4.0,body.get_center().y-2.0,12,5)
+	var glow_free := mean(await look_now({"cast":0.0}),lee)
+	var glow_cast := mean(await look_now({"cast":1.0}),lee)
+	print("GLOW behind the runner ",glow_free," without casting, ",glow_cast," with")
+	check(glow_free > 0.02 and glow_cast < glow_free*0.85,"a glowing surface casts too: %.3f of %.3f" % [glow_cast,glow_free])
+	relief().fixtures = lamps
+	await shoot()
 	# The shape follows the pose: the same runner moved and crouched casts another outline.
 	var rows: PackedFloat32Array = casters[0].rows
 	await turns(1)

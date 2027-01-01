@@ -30,7 +30,7 @@ if __name__ == '__main__':
             row = {a: measure(out/d['scene']/f'{v[4]}-{a}.png') for a in arms('night')}; table[f"{d['scene']}/{v[4]}"] = row
             # Names over actors are labels, visors and lamps on machines shine, and both are drawn above the light pass. A picture
             # without actors must be black outright; one with them may keep two hundredths, and no more than one brighter than 12.
-            alone = d['scene'].startswith('night'); r = row['left']
+            alone = v[4] == 'roof'; r = row['left']
             if r['median'] > 0 or r['black'] < (.9999 if alone else .98) or r['dark'] < .99: fault.append(f"{d['scene']}/{v[4]}: {row['left']} is left with every light off")
             ims = [Image.open(out/d['scene']/f'{v[4]}-{a}.png').convert('RGB') for a in row]; w = 640; h = int(ims[0].height*w/ims[0].width); sheet = Image.new('RGB', (w*3, h*3))
             for i, im in enumerate(ims): sheet.paste(im.resize((w, h), Image.LANCZOS), (i % 3*w, i//3*h))

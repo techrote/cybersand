@@ -97,3 +97,58 @@ The final lighting step alone went from 3.19 to 0.48 ms in the acid scene and fr
 ## 7. The former picture is kept
 
 Maps without air of their own start with **As before**. Against the baseline build, out of the box, the Industry view is the same in every pixel. The Arsenal and Freight views differ in 0.09 % and 0.17 % of pixels, where things blink or move. The baseline differs from itself by the same share.
+
+# Second renaissance
+
+From `7f4ffd808`, same branch and pull request.
+
+## 8. What the owner decided and found
+
+- Neutral industrial is the default for maps without a look of their own. Section 7 above describes the state before this.
+- **The map's own** brought the right picture back but left the sliders on the former choice. The panel read its own values. It now reads what the map asks for at the camera. Covered: changing moods, crossing a zone untouched, taking over by hand, saving and reopening.
+- The guide named a button that the compact desk does not show. It now gives the real path.
+- CI failed in five shards after the pull request was marked ready. All were three new tests of mine, started without the map they need, so they waited until the shard ran out. They are registered with their arguments, and the picture test is now `verify_depth_air_render.gd`, run by the Vulkan gate alone. The product did not fail.
+
+## 9. Actors
+
+- A viewport for the outlines was rejected: the compute pass runs before viewports are drawn, so a shadow would trail a runner by a frame and catch the body itself. The outline is laid out in compute from the frame's own sprites.
+- Measured in Night Works: the beam behind the runner falls to under 45 % with casting and not without it. The body keeps over 80 % of its light. No terrain ray was traced again. With placed lamps out, light from the tube behind the runner falls from 0.100 to 0.067.
+- The capture tool first held keys across a pause, which the game rightly ignores.
+
+## 10. Rear lamps and light from off screen
+
+- The first version let rear light through closed walls. It now passes behind Play only where the map has a wall running on there.
+- The pond moved 15/255 between two held pictures. That is the palette's own water. It moves 0.03 now and 0.12 in the legacy picture.
+
+## 11. Cost
+
+Same machine and settings as section 5. Mean and 99th percentile, ms of GPU time. Legacy and first are arms of this build.
+
+| Scene | | Light pass | All GPU |
+| --- | --- | --- | --- |
+| Pressure, 12 lamps, several actors in view | Legacy, Balanced | 1.06 / 1.50 | 2.06 / 2.92 |
+| | First renaissance, Balanced | 0.67 / 0.97 | 1.76 / 2.57 |
+| | Now, Coarse | 0.75 / 0.83 | 1.85 / 2.43 |
+| | Now, Balanced | 0.85 / 1.03 | 1.96 / 2.63 |
+| | Now, Balanced, no casting | 0.77 / 0.85 | 1.86 / 2.58 |
+| | Now, Fine | 2.60 / 3.71 | 3.70 / 4.81 |
+| Industry, old map on the new default | Legacy, Balanced | 0.94 / 1.58 | 1.70 / 2.66 |
+| | Now, Balanced | 0.60 / 0.82 | 1.48 / 2.08 |
+| Acid cascade, 1460 x 882 cells | Legacy, Balanced, run last | 5.45 / 6.66 | 6.94 / 8.13 |
+| | Now, Balanced | 3.58 / 4.77 | 5.19 / 6.35 |
+| | Now, Coarse | 3.37 / 4.51 | 4.97 / 6.13 |
+
+- Outlines and actor rays take 0.04 ms. With what reading them costs, casting adds about 0.08 in the district.
+- This build is dearer than the first renaissance by 0.18 in the district and stays under the legacy picture at Balanced.
+- Fine costs 2.5 times legacy in the district. Its gain is in thin gaps and small lamps. It is a choice, not a default.
+- In wide views Balanced and Coarse are nearly one, because Balanced steps down when a cell is hardly a pixel.
+- In the acid scene the first arm of a run meets a lighter World. Legacy was therefore run last.
+- No P400 or other small card was measured.
+
+## 12. Pictures
+
+![Casting](2027-01-01-depth-atmosphere/second-casting.jpg)
+![Default and depth](2027-01-01-depth-atmosphere/second-default-and-depth.jpg)
+![Marking](2027-01-01-depth-atmosphere/second-marking.jpg)
+
+The corridor lamp of Night Works was moved to the floor in this round, so its views are compared by switching casting and not with the former build.

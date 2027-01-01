@@ -27,6 +27,15 @@ func run() -> void:
 	var extra: Dictionary = all[0].duplicate(true)
 	extra["more"] = 1
 	check(not Lights.valid([extra],extent),"refuses an unknown field")
+	# A lamp on the wall behind is the one optional field. It traces no ray through Play, and a file that never had it reads as before.
+	var behind: Dictionary = all[0].duplicate(true)
+	behind.rear = true
+	check(Lights.valid([behind],extent) and Lights.canonical([behind])[0].rear,"a rear lamp is valid and kept")
+	check(not Lights.canonical([all[0]])[0].has("rear"),"and no other lamp gains the field")
+	var hung := Lights.pack([behind],Rect2(Vector2.ZERO,Vector2(extent)),1.0)
+	check(int(hung[3]) == 0 and hung[4+11] == 2.0,"it asks for no terrain rays")
+	behind.rear = 1
+	check(not Lights.valid([behind],extent),"refuses a rear that is not yes or no")
 	var crowd: Array = []
 	for i: int in Lights.MOST+1: crowd.append(all[0].duplicate(true))
 	check(not Lights.valid(crowd,extent),"holds at most %d" % Lights.MOST)

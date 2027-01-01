@@ -34,8 +34,21 @@ Five facts can look alike on screen. They are kept apart.
 | --- | --- |
 | Glowing surfaces | A radiance cascade over the lit window. A long tube lights as a long tube, and the cost does not rise with the number of lamps |
 | Placed lights | As before, one ray map each. Softness has a scene-wide scale, and blocks outside a cone are skipped |
+| Lamps of rear layers | A second, coarser field. It lights its own layer past what stands in front, where the map has a wall running on behind. Play takes an edge of it. **Light keeps its depth** mixes between this and one plane |
+| From off screen | A coarse ring of 256 cells about the lit window feeds the far rays, so a lamp just out of view does not go out |
 | Colour bounce | What arrived last time goes on in the colour of what it fell on. Each round returns less than two thirds of the last at any setting, so it dies out and can never make light |
 | Air | Light in open cells at a coarse grain, seen through more air the further back a layer hangs |
+
+## How do actors stand in the light?
+
+The sprites an actor is drawn with, in the pose of that frame, are laid out as an outline at half-cell steps. Actors without a painting use their real part shapes. Flames and after-images are left out.
+
+- **Placed lights:** for each ray, where it enters the body and where it has left. What lies beyond is in shade, sharp near the body and wider with distance and lamp size. The body itself never is, so nothing shadows itself.
+- **Glowing surfaces:** the outline stands in the medium of the light field.
+- **The wall behind:** the same outline falls on it, turned away from where most light comes from.
+- **Receiving:** actors take arriving light and its direction, light from behind on their edges, and the air in front of them. The dark blobs under each part are gone while they cast. The landing mark stays.
+
+Up to 16 actors cast, those nearest the middle first. The terrain's ray maps are not traced again, and the solid-ground picture, colliders and perception never hear of it.
 
 Play alone stands in the way of light. Loose pieces cast where they are drawn. Panes and leaves colour what goes through.
 
@@ -55,11 +68,15 @@ This is a picture, not fog of war. Nothing about what actors perceive has change
 
 ## What does the panel offer?
 
-**Picture… → Depth and air.** A row at 0 is off. Presets set the same values of one renderer, so any two can be mixed.
+**View → Full controls → Tools & settings → Display → Lighting**, then **Light and atmosphere**. Find also opens it: type Lighting. A row at 0 is off.
+
+**Light** is how lamps, glowing surfaces and shade work, and is always there. **Atmosphere** is haze, dust and fading with distance. Its switch takes that away and leaves every light, shadow and bounce. The saved document still calls the whole look `air`.
+
+While a map's own look is followed the sliders read what the picture has, zone by zone. Looking takes nothing over. A hand on a slider does, from where the picture stands.
 
 | Choice | Meaning |
 | --- | --- |
-| As before | The picture from before this work. What a map without its own air starts with |
+| As before · legacy | The picture from before this work, to compare with |
 | Neutral industrial, Containment, Dust and steam, Deep recess, Clear air | Air that leaves daylight alone |
 | Oppressive dark, Luminous night | Moods that also set daylight, and give it back when left |
 | The map's own | What the author kept, with up to 12 zones that fade into each other at the camera |
@@ -68,7 +85,7 @@ This is a picture, not fog of war. Nothing about what actors perceive has change
 | Coarse, Balanced, Fine air | Probes 8, 4 or 2 cells apart. Coarse and Balanced work the light out every other frame while nothing moves |
 | Less detail far out | One step coarser when a cell is under 1.5 screen pixels |
 
-A map without `air` is valid and uses the player's settings. Builds from before this refuse a file that has it.
+A lamp may carry `rear`, for one that hangs on the wall behind. A map without `air` or `rear` is valid and uses the player's settings. Builds from before this refuse a file that has it.
 
 ## What would another renderer need?
 
@@ -78,8 +95,12 @@ Compatibility keeps its plain picture and gets none of this.
 
 ## Limits
 
-- Light lives in the plane of play. A lamp on the rear wall is treated as if it stood in the room.
-- Light from further than about 80 cells outside the view is missing.
+- Depth is two planes of light, Play and the rear layers together. Dressing and wall do not shade each other.
+- Glowing surfaces further than about 336 cells outside the view are missing. Placed lamps have no such limit.
+- Lamps carried by machines, and the cursor torch, are not stopped by actors.
+- A shadow is as fine as half a cell. Gaps along one ray inside a body are closed.
+- The sampled Barrel player of the old sandbox does not cast.
+- The shadow of an actor from a glowing surface is soft and follows within a few frames.
 - A moving vehicle's collider is not in the field. Vehicles are drawn above the air.
 - Small chips of a rear wall are hazed as the wall behind them.
 - Above 2.1 million visible cells the whole pass stays off, as before.
@@ -87,7 +108,9 @@ Compatibility keeps its plain picture and gets none of this.
 
 ## Design choices
 
-- **Maps without their own air look as before.** The other choice was to turn the new light on everywhere, where it costs less at Balanced. It is one click or `--air=industrial`. To make it the default, name `industrial` where the lighting panel names `before`.
+- **Maps without a look of their own start with Neutral industrial**, decided by the owner. Their daylight, lamps and grading stay as authored. To go back, name `before` where the lighting panel names `industrial`, or launch with `--air=before`.
+- **Actors in the dark starts at 0.20, not 1.** An actor in a black room is nearly black, with its visor and name. Raise it for play that needs more.
+- **Rear lamps light Play less than they did.** Set Light keeps its depth to 0 for the former picture.
 - **The Pressure District has air of its own**, so it does look different. Removing `map.air` in `pressure_district_art.gd` reverses it.
 - **Panes now cast a lighter shadow on rear layers**, 44 % and not full. Maps with strata shadows and glass look slightly lighter there. Reversing it is one number in `optics.py`.
 - **Decks and ladders dim with daylight.** Their marking stays at half strength in full dark unless Actors in the dark is lowered.

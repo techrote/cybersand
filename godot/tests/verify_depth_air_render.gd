@@ -61,6 +61,7 @@ func run() -> void:
 	var where := Vector2i.ZERO
 	for y: int in range(226,446,3): for x: int in range(206,674,3):
 		if Rect2i(426,360,16,20).has_point(Vector2i(x,y)): continue       # the amber pin glints by itself, with or without any of this
+		if Rect2i(558,416,144,26).has_point(Vector2i(x,y)): continue       # so does the water, see below
 		var d := at(shut,Vector2(x,y))-at(again,Vector2(x,y))
 		var by := maxf(absf(d.r),maxf(absf(d.g),absf(d.b)))
 		if by > worst:
@@ -68,6 +69,19 @@ func run() -> void:
 			where = Vector2i(x,y)
 	print("STEADY ",worst," at ",where)
 	check(worst < 0.012,"still light holds still: %.4f at %s" % [worst,where])
+	# The palette moves the surface of water even in a held World. It does so in the legacy picture too, by as much.
+	var moves := []
+	for arm: Dictionary in [CyberAirPresets.values("night"),CyberAirPresets.values("before").merged({"ambient":0.6})]:
+		relief().take(arm,true)
+		var first := await shoot()
+		var second := await shoot()
+		var most := 0.0
+		for y: int in range(421,438,2): for x: int in range(562,672,2): most = maxf(most,absf(at(first,Vector2(x,y)).b-at(second,Vector2(x,y)).b))
+		moves.append(most)
+	print("WATER moves ",moves[0]," now, ",moves[1]," in the legacy picture")
+	check(moves[0] <= moves[1]+0.03,"water moves no more than it did: %.3f, %.3f" % moves)
+	relief().take(bare.merged(CyberAirPresets.values("night"),false),true)
+	await shoot()
 	relief().settings.show = 4.0
 	check(mean(await shoot(),Rect2(210,226,455,210)) < 0.004,"nothing is left without light")
 	relief().settings.show = 0.0

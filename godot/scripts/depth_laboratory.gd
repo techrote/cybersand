@@ -109,7 +109,7 @@ static func map() -> Dictionary:
 		kit.rear(row[0],row[1],row[2],row[3],CONCRETE,"background")
 		for y: int in range(row[1]+8,FLOOR-10,18): kit.rear(row[0]+4,y,row[2]-9,3,AMBER if y%4 == 0 else WHITE,"background")
 	var map_ := kit.start("depth-lab","Depth Laboratory",Vector2(52,FLOOR-14),"acrobat")
-	map_.about = "Five bays of things that look alike and are not. Picture… has the air. Blast the orange hanger at 612,118 with radius 8."
+	map_.about = "Five bays of things that look alike and are not. The Lighting panel has the looks. Blast the orange hanger at 612,118 with radius 8."
 	map_.view = [0,182,480,270]
 	map_.parallax = 0.35
 	map_.fog = 0.0

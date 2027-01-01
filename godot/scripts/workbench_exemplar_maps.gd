@@ -25,7 +25,7 @@ const DEMOLITION := ["depth-lab","night-works","night-garden","pressure","indust
 const MAPS := [
 	["night-works","Night Works","Almost nothing is lit, and what is not lit is black. Blast the amber pin at 434,370 with radius 5 and the corridor lamp reaches the hall."],
 	["night-garden","Night Garden","The same building in flower: living light, a moon through the roof and coloured bounce. Same pin, same door."],
-	["depth-lab","Depth Laboratory","Five bays of things that look alike and are not. Picture… has the air. Blast the orange hanger at 612,118 with radius 8."],
+	["depth-lab","Depth Laboratory","Five bays of things that look alike and are not. The Lighting panel has the looks. Blast the orange hanger at 612,118 with radius 8."],
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
 	["hanging-city","The Hanging City","Glazed ateliers, freight trams and a signal box above the viaduct. Cut one strap or bring the whole chamber down."],
