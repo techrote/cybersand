@@ -8,7 +8,7 @@ const Lights = preload("res://scripts/light_fixtures.gd")
 const LAMPS := 32
 const STATIONS := 64
 const ROWS := 6                        # vec4 a lamp
-const HEADER := 16                     # bytes: lamps, stations, lamps that reach the window, unused
+const HEADER := 16                     # bytes: lamps, stations, lamps that reach the window, lamps that reach an actor
 const SIZE := HEADER+LAMPS*ROWS*16+STATIONS*16+STATIONS*4
 const SPACING := [30.0,16.0,11.0]      # cells of lamp one section stands for, by quality
 const MOST_EACH := [4,8,12]            # sections of one lamp
@@ -191,9 +191,20 @@ static func places(mask: int) -> PackedInt32Array:
 	return out
 
 
-## The whole buffer. dirty: the sections to trace, in the order the dispatch takes them.
-func bytes(dirty: PackedInt32Array) -> PackedByteArray:
-	var out := PackedInt32Array([lamp_count(),count(),reach,carried]).to_byte_array()
+## The whole buffer. dirty: the sections to trace, in the order the dispatch takes them. casters: who may stand in the light.
+func bytes(dirty: PackedInt32Array, casters: Array = []) -> PackedByteArray:
+	var met := 0
+	for i: int in lamp_count():
+		var at := i*ROWS*4
+		var key := lamps[at+3] > 0.5 and lamps[at+3] < 1.5
+		var far := lamps[at+2]+lamps[at+16]+lamps[at+17]
+		for row: Dictionary in casters:
+			if not row.get("body",true): continue
+			var box: Rect2 = row.box
+			if key or Vector2(lamps[at],lamps[at+1]).distance_squared_to(Vector2(lamps[at],lamps[at+1]).clamp(box.position,box.end)) <= far*far:
+				met |= 1 << i
+				break
+	var out := PackedInt32Array([lamp_count(),count(),reach,met]).to_byte_array()
 	var rows := lamps.duplicate()
 	rows.resize(LAMPS*ROWS*4)
 	out.append_array(rows.to_byte_array())

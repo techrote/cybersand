@@ -47,8 +47,8 @@ void main() {
 	// The dispatch is dense: its nth group row takes the nth section on the list.
 	int slot = int(lights.dirty[gl_WorkGroupID.y]);
 	if (push.work.x == 2) {
-		int fine_ = push.bins / 16, all_ = fine_ + push.bins / 64; if (bin >= all_) return;
-		int grain = bin < fine_ ? 16 : 64, first = (bin < fine_ ? bin : bin - fine_) * grain; vec3 sum = vec3(FAR, 0.0, FAR);
+		int a_ = push.bins / 16, b_ = a_ + push.bins / 64, all_ = b_ + push.bins / 256; if (bin >= all_) return;
+		int grain = bin < a_ ? 16 : bin < b_ ? 64 : 256, first = (bin < a_ ? bin : bin < b_ ? bin - a_ : bin - b_) * grain; vec3 sum = vec3(FAR, 0.0, FAR);
 		for (int k = 0; k < grain; ++k) { vec4 v = imageLoad(map, ivec2(first + k, slot)); sum = vec3(min(sum.x, v.x), max(sum.y, v.x), min(sum.z, v.y)); }
 		imageStore(brief, ivec2(bin, slot), vec4(sum, 0.0)); return;
 	}

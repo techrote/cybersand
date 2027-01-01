@@ -535,7 +535,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		_targets.rays = _texture(Vector2i(BINS[level],Emitters.STATIONS),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		if old.is_valid(): _device.free_rid(old)
 		old = _targets.get("rays_brief",RID())
-		_targets.rays_brief = _texture(Vector2i(BINS[level]/16+BINS[level]/64,Emitters.STATIONS),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
+		_targets.rays_brief = _texture(Vector2i(BINS[level]/16+BINS[level]/64+BINS[level]/256,Emitters.STATIONS),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		if old.is_valid(): _device.free_rid(old)
 		_bins = BINS[level]
 		_shadow_before = null
@@ -562,7 +562,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	for slot: int in dirty: shadow_counts[slot] += 1
 	shadow_total += shadow_rows
 	_shadow_before = placed
-	var lights := placed.bytes(dirty)
+	var lights := placed.bytes(dirty,casters if float(how.cast) > 0.0 else [])
 	_device.buffer_update(_placed,0,lights.size(),lights)
 	lights = extra.to_byte_array()
 	_device.buffer_update(_more,0,lights.size(),lights)
@@ -629,7 +629,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 			for step_: int in [1,2]:      # the rays, then the short account of them
 				var reach := PackedInt32Array([extent.x,extent.y,_bins,loose,step_,0,0,0]).to_byte_array()
 				_device.compute_list_set_push_constant(list,reach,reach.size())
-				_device.compute_list_dispatch(list,((_bins if step_ == 1 else _bins/16+_bins/64)+63)/64,shadow_rows,1)
+				_device.compute_list_dispatch(list,((_bins if step_ == 1 else _bins/16+_bins/64+_bins/256)+63)/64,shadow_rows,1)
 				_device.compute_list_add_barrier(list)
 	if _profile_pass:
 		_device.compute_list_end()

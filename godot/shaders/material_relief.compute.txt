@@ -604,12 +604,26 @@ const float LIFT = 13.0;                                    // lamps hang this f
 const float HIGH = 34.0;                                    // and this far for what a surface mirrors, so that a polished face shows a lamp as a patch and not as a point
 // A narrower core inside the cone, with a modest spill round it. Share of the light at this far from the middle, 0 to 1 at the edge.
 float focus(float off) { float q = off / 0.42; return 0.24 + 1.05 * exp(-q * q * 1.6); }
-// Nearest stop, farthest stop and nearest pane of the rays from bin - half to bin + half.
-vec3 brief_of(sampler2D map, int row, float bin, float half_) {
-	int n = textureSize(reach_map, 0).x; bool near_ = half_ < 24.0; int grain = near_ ? 16 : 64, blocks = n / grain, base = near_ ? 0 : n / 16, a = int(floor((bin - half_) / float(grain))), z = min(int(floor((bin + half_) / float(grain))), a + blocks - 1); vec3 o = vec3(FARTHEST, 0.0, FARTHEST);
+// Nearest stop, farthest stop and nearest pane of the rays from lo to hi. Four looks at most, or with more care up to
+// seventeen, which take in less beside what was asked.
+vec3 brief_of(sampler2D map, int row, float lo, float hi, bool careful) {
+	float half_ = (hi - lo) * 0.5; if (half_ <= 0.0) return vec3(FARTHEST, FARTHEST, FARTHEST);
+	int n = textureSize(reach_map, 0).x, grain = half_ < (careful ? 64.0 : 24.0) ? 16 : careful || half_ < 96.0 ? 64 : 256, blocks = n / grain, base = grain == 16 ? 0 : grain == 64 ? n / 16 : n / 16 + n / 64, a = int(floor(lo / float(grain))), z = min(int(floor(hi / float(grain))), a + blocks - 1); vec3 o = vec3(FARTHEST, 0.0, FARTHEST);
 	for (int k = a; k <= z; ++k) { vec4 v = texelFetch(map, ivec2(base + ((k % blocks) + blocks) % blocks, row), 0); o = vec3(min(o.x, v.x), max(o.y, v.y), min(o.z, v.z)); }
 	return o;
 }
+// What lies between a place and a lamp lies on the lamp's near side. bin: the way to the place. Gives the first and last ray of
+// that side, a whole number of turns away from bin at most by half of one.
+vec2 near_side(int i, float bin, vec2 d, float n) {
+	vec2 aim = lights.lamp[i * 6 + 1].xy; if (lights.lamp[i * 6 + 1].z < -1.5) { if (lights.lamp[i * 6].w > 2.5) return bin + vec2(-0.25, 0.25) * n; aim *= dot(d, aim) < 0.0 ? -1.0 : 1.0; }
+	float mid = (atan(aim.y, aim.x) / 6.2831853 + 0.5) * n; mid += n * round((bin - mid) / n); return mid + vec2(-0.25, 0.25) * n;
+}
+bool met(int i) { return push.mood.w > 0.0 && (lights.head.w & (1u << i)) != 0u; }     // an actor may stand in this lamp's light
+// Sections that the whole of this block of cells sees in full, settled once for all of them.
+shared uint clear_[2];
+shared uint manned[2];                                     // and those with an actor somewhere between
+shared float nearest[64];                                  // how far from its lamp the first thing stands that could hide any of it
+bool open_to(int s) { return (clear_[s >> 5] & (1u << (s & 31))) != 0u; }
 // Where the looks of one section go, as shares of the widest that could matter: close together in the middle, where a far blocker
 // decides, and wide apart outside, where only a near one can.
 const float STOP5[6] = float[](-1.0, -0.45, -0.10, 0.10, 0.45, 1.0);
@@ -617,19 +631,17 @@ const float STOP7[8] = float[](-1.0, -0.60, -0.24, -0.06, 0.06, 0.24, 0.60, 1.0)
 const float STOP11[12] = float[](-1.0, -0.74, -0.48, -0.28, -0.13, -0.04, 0.04, 0.13, 0.28, 0.48, 0.74, 1.0);
 // How much of one section of a lamp this place sees, and in what colour. Every blocker met is laid back onto the lamp: near the
 // blocker its edge of shade is sharp, and far from it as wide as the section is long.
-vec3 section(int s, vec2 from, float half_, vec2 here, bool solid, float grain) {
+vec3 section(int s, int i, vec2 from, float half_, vec2 here, bool solid, float grain) {
 	int n = textureSize(reach_map, 0).x; vec2 d = here - from; float r = max(length(d), 0.5), a_bin = 6.2831853 / float(n), bin = (atan(d.y, d.x) / 6.2831853 + 0.5) * float(n); half_ = max(half_, 0.4);
-	float widest = min(half_ / 5.0, 0.75); vec3 b = brief_of(reach_brief, s, bin, widest / a_bin + 1.0); float lean = 0.0;
-	if (r > b.x + 0.9) { widest = clamp(half_ * (r - b.x) / (max(b.x, 1.5) * r), 1.2 * a_bin, 0.75); b = brief_of(reach_brief, s, bin, widest / a_bin + 1.0); }
-	else widest = 2.0 * a_bin;
-	bool man = false; float man_wide = 0.0, man_at = 0.0;
-	if (push.mood.w > 0.0) { vec3 m = brief_of(actor_brief, s, bin, min(half_ / 5.0, 0.75) / a_bin + 1.0); if (r > m.x) { man = true; man_at = m.y; man_wide = clamp(half_ * max(r - m.y, 0.0) / (max(m.y, 2.0) * r), 1.6 * a_bin, 0.75); } }
-	bool clear_ = r <= b.x + 0.9; if (clear_ && !man && r <= b.z + 0.5) return vec3(1.0);
+	vec2 side = near_side(i, bin, d, float(n)); float o_ = nearest[s], widest = o_ < r ? clamp(half_ * (r - o_) / (max(o_, 1.5) * r), 1.2 * a_bin, 0.75) : 2.0 * a_bin, w_ = widest / a_bin + 1.0; vec3 b = brief_of(reach_brief, s, max(bin - w_, side.x), min(bin + w_, side.y), false);
+	bool man = false; float man_wide = 0.0;
+	if ((manned[s >> 5] & (1u << (s & 31))) != 0u) { w_ = min(half_ / 5.0, 0.75) / a_bin + 1.0; vec3 m = brief_of(actor_brief, s, max(bin - w_, side.x), min(bin + w_, side.y), false); if (r > m.x) { man = true; man_wide = clamp(half_ * max(r - m.y, 0.0) / (max(m.y, 2.0) * r), 1.6 * a_bin, 0.75); } }
+	bool clear_ray = r <= b.x + 0.9; if (clear_ray && !man && r <= b.z + 0.5) return vec3(1.0);
 	if (!solid && r > b.y + 0.9) return vec3(0.0);
 	int looks = push.quality == 0 ? 5 : push.quality == 1 ? 7 : 11; float hidden = 0.0, shade = 0.0, open_ = 0.0; vec3 tint = vec3(0.0);
 	for (int k = 0; k < looks; ++k) {
 		float lo = looks == 5 ? STOP5[k] : looks == 7 ? STOP7[k] : STOP11[k], hi = looks == 5 ? STOP5[k + 1] : looks == 7 ? STOP7[k + 1] : STOP11[k + 1], t = mix(lo, hi, 0.5 + grain * 0.5);
-		int q = int(floor(bin + t * widest / a_bin)); vec4 m = texelFetch(reach_map, ivec2(((q % n) + n) % n, s), 0); float over = r - m.x;
+		float at_ = bin + t * widest / a_bin; int q = int(floor(at_)); bool before = at_ > side.x && at_ < side.y; vec4 m = before ? texelFetch(reach_map, ivec2(((q % n) + n) % n, s), 0) : vec4(FARTHEST, FARTHEST, 0.0, 0.0); float over = r - m.x;
 		if (m.x > -1.0 && over < 0.9) { float w = hi - lo; tint += (r > m.y + 0.5 ? unpackUnorm4x8(floatBitsToUint(m.z)).rgb : vec3(1.0)) * w; open_ += w; }
 		else {
 			float o = max(m.x, 1.0), on_lamp = o * r / max(r - o, 0.35) * widest, part = max(min(hi * on_lamp, half_) - max(lo * on_lamp, -half_), 0.0) / (2.0 * half_);
@@ -680,13 +692,14 @@ vec3 finite_light(int i, vec2 here, bool solid, vec2 glance, bool want, out vec3
 	float at_mirror = 0.0; vec2 to = vec2(0.0);
 	if (want) { vec2 m = here + glance - a.xy; at_mirror = clamp(dot(m, along), -hl, hl); to = a.xy + along * at_mirror + aim * (panel ? clamp(dot(m, aim), -hw, hw) : 0.0) - here; mirrored = to; }
 	int first = int(g.z + 0.5), many = int(g.w + 0.5); bool shade = int(c.a + 0.5) % 2 == 1; vec3 got = vec3(0.0); float sum = 0.0, moved = 0.0, kept = 0.0, part = hl / float(many), shown = 0.0;
-	float grain = cheap_hash(here + vec2(float(i) * 7.0, 2.0)) - 0.5;
-	for (int k = 0; k < many; ++k) {
+	float grain = cheap_hash(here + vec2(float(i) * 7.0, 2.0)) - 0.5; float least = 0.25 * fall * (round_ && panel ? 3.1415927 : full) / float(many); bool whole = true; for (int k = 0; k < many; ++k) whole = whole && lights.station[first + k].w >= 0.0 && (!shade || open_to(first + k));
+	if (whole) { got = vec3(1.0); sum = 1.0; kept = 1.0; seen = vec3(1.0); shown = 1.0; }
+	else for (int k = 0; k < many; ++k) {
 		vec4 st = lights.station[first + k]; vec2 p = here - st.xy; float mid = dot(st.xy - a.xy, along), w, half_, r = max(length(p), 0.5), us = dot(p, along) / r, vs = dot(p, aim) / r;
 		if (round_ && panel) { half_ = abs(vs) * st.z + abs(us) * hw; w = half_ / max(r, half_); } else { half_ = abs(vs) * st.z + abs(us) * max(hw * float(panel), 0.5); w = filled(us * r, max(abs(vs * r), 0.4) * (vs < 0.0 ? -1.0 : 1.0), st.z, h, edge, how); }
-		float near_ = want ? max(1.0 - abs(at_mirror - mid) / (2.0 * part), 0.0) : 0.0; w = max(w, 0.0); sum += w;
-		if (st.w < 0.0 || (w < 0.01 * full && near_ <= 0.0)) continue;                     // it has lost its mount, or is hardly there from here
-		vec3 see = shade ? section(first + k, st.xy, half_ * push.area.y + q.x * 2.5, here, solid, grain) : vec3(1.0); got += see * w; float l = max(see.r, max(see.g, see.b)) * w; kept += l; moved += l * mid; if (near_ > 0.0) { seen += see * near_; shown += near_; }
+		float near_ = want ? max(1.0 - abs(at_mirror - mid) / (2.0 * part), 0.0) : 0.0; w = max(w, 0.0); if (w < least && near_ <= 0.0) continue; sum += w;
+		if (st.w < 0.0) continue;                     // it has lost its mount, or is hardly there from here
+		vec3 see = shade && !open_to(first + k) ? section(first + k, i, st.xy, half_ * push.area.y + q.x * 2.5, here, solid, grain) : vec3(1.0); got += see * w; float l = max(see.r, max(see.g, see.b)) * w; kept += l; moved += l * mid; if (near_ > 0.0) { seen += see * near_; shown += near_; }
 	}
 	if (sum <= 0.0) return vec3(0.0);
 	// Where part of the lamp is hidden, the light leans to the rest.
@@ -713,7 +726,7 @@ vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 	b.w = wide_;
 	vec3 colour = c.rgb * fall; if (e.x > 0.5) colour *= pattern_of(int(e.x + 0.5), across, key ? mod(r, 4096.0) : r, e.y, e.z);
 	if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
-	if (push.mood.w > 0.0) {
+	if (met(i)) {
 		// An actor in the way. Near the body the edge is sharp; it opens with distance and with the size of the lamp.
 		float leave = FARTHEST, enter = FARTHEST; for (int k = -1; k <= 1; ++k) { int q = int(floor(bin + float(k) * 3.0)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; vec4 m = texelFetch(actor_map, ivec2(q, row), 0); leave = min(leave, m.y); enter = min(enter, m.x); }
 		if (r > enter && r > leave - 3.0) {
@@ -722,7 +735,7 @@ vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 			colour *= 1.0 - hidden / float(looks) * 0.96 * push.mood.w; if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
 		}
 	}
-	if (int(c.a + 0.5) % 2 == 0) return colour;
+	if (int(c.a + 0.5) % 2 == 0 || open_to(row)) return colour;
 	// The penumbra widens with the distance from whatever casts it.
 	b.w = min(b.w * push.area.y, 1.6); int taps = push.quality == 0 ? 3 : push.quality == 1 ? 5 : 9; float gap = 0.0, wide = 0.0;
 	for (int k = -1; k <= 1; ++k) { float probe = bin + float(k) * (1.0 + b.w * 14.0 / cells_a_bin); int q = int(floor(probe)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; gap = max(gap, r - texelFetch(reach_map, ivec2(q, row), 0).x); }
@@ -836,6 +849,28 @@ void find_sources() {
 			float r = length(d); if (meets && a.w < 0.5 && b.z > -1.5 && r > 12.0) meets = acos(clamp(dot(d, b.xy) / r, -1.0, 1.0)) - asin(clamp(6.4 / r, 0.0, 1.0)) < acos(clamp(b.z - (0.015 + b.w * 0.22) * 0.5, -1.0, 1.0));
 		}
 		if (meets) atomicOr(fixtures, 1u << lane);
+	}
+	if (lane < 2u) { clear_[lane] = 0u; manned[lane] = 0u; }
+	nearest[lane] = 0.0;
+	barrier();
+	// Does all of this block see all of this section? The hull of the two, looked at from the section's middle.
+	if (lane < lights.head.y) {
+		vec4 st = lights.station[lane]; int i = int(st.w) & 31;
+		if (st.w >= 0.0 && (fixtures & (1u << i)) != 0u) {
+			vec4 a = lights.lamp[i * 6]; bool shade = (int(lights.lamp[i * 6 + 2].a + 0.5) & 1) != 0, yes = !shade;
+			if (shade && (a.w < 0.5 || a.w > 1.5)) {
+				float soft = lights.lamp[i * 6 + 5].x * push.area.y; vec2 d = vec2(corner) + 4.0 - st.xy; float r = length(d), half_ = a.w < 0.5 ? min(soft, 1.6) * 26.0 : (st.z + lights.lamp[i * 6 + 4].y) * push.area.y + soft * 2.5, a_bin = 6.2831853 / float(textureSize(reach_map, 0).x), bin = (atan(d.y, d.x) / 6.2831853 + 0.5) / a_bin * 6.2831853;
+				// In shells: what stands close to the lamp matters over a wide angle, what stands far from it only when it is nearly in line.
+				bool man = false, asks = a.w > 1.5 && met(i), pane = false; float o = FARTHEST; vec2 side = a.w > 1.5 ? near_side(i, bin, d, 6.2831853 / a_bin) : bin + vec2(-0.25, 0.25) * 6.2831853 / a_bin;
+				if (r <= 14.0) { o = 0.0; man = asks; }
+				else for (float near_ = 3.0; near_ < r; near_ *= 2.7) {
+					float far_ = near_ * 2.7 < r ? near_ * 2.7 : r + 6.0, wide = min((half_ * (1.0 - near_ / r) + 6.6 * near_ / r) / near_, 1.5) / a_bin + 2.0, lo = max(bin - wide, side.x), hi = min(bin + wide, side.y); vec3 b = brief_of(reach_brief, int(lane), lo, hi, true);
+					if (b.x <= far_) o = min(o, b.x); pane = pane || b.z <= far_; if (asks && !man) man = brief_of(actor_brief, int(lane), lo, hi, true).x <= far_;
+				}
+				yes = o > r + 6.0 && !pane && !man; nearest[lane] = o; if (man) atomicOr(manned[lane >> 5u], 1u << (lane & 31u));
+			}
+			if (yes) atomicOr(clear_[lane >> 5u], 1u << (lane & 31u));
+		}
 	}
 	barrier();
 }

@@ -71,7 +71,7 @@ func fit(window: Vector2i, bins: int, slots: int) -> void:
 		_bins = bins
 		if textures.has("brief"): _device.free_rid(textures.brief)
 		textures.map = _new(Vector2i(bins,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
-		textures.brief = _new(Vector2i(bins/16+bins/64,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
+		textures.brief = _new(Vector2i(bins/16+bins/64+bins/256,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		for key: String in ["map","brief"]: _device.texture_clear(textures[key],Color(1e6,1e6,0,0),0,1,0,1)
 
 
@@ -134,7 +134,7 @@ func run(casters: Array, sheet: RID, detail: RID, origin: Vector2i, lights: RID,
 	_device.compute_list_add_barrier(list)
 	reach = PackedInt32Array([origin.x,origin.y,_bins,casting,points,1,0,0]).to_byte_array()
 	_device.compute_list_set_push_constant(list,reach,reach.size())
-	_device.compute_list_dispatch(list,(_bins/16+_bins/64+63)/64,points,1)
+	_device.compute_list_dispatch(list,(_bins/16+_bins/64+_bins/256+63)/64,points,1)
 	_device.compute_list_end()
 
 

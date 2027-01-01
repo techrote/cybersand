@@ -15,8 +15,8 @@ float body(vec2 p, int wearer) { ivec2 q = ivec2(floor((p - vec2(push.origin)) *
 void main() {
 	int bin = int(gl_GlobalInvocationID.x), slot = int(gl_GlobalInvocationID.y); if (slot >= push.slots) return;
 	if (push.stage == 1) {
-		int fine_ = push.bins / 16, all_ = fine_ + push.bins / 64; if (bin >= all_) return;
-		int grain = bin < fine_ ? 16 : 64, first = (bin < fine_ ? bin : bin - fine_) * grain; vec2 sum = vec2(FAR);
+		int a_ = push.bins / 16, b_ = a_ + push.bins / 64, all_ = b_ + push.bins / 256; if (bin >= all_) return;
+		int grain = bin < a_ ? 16 : bin < b_ ? 64 : 256, first = (bin < a_ ? bin : bin < b_ ? bin - a_ : bin - b_) * grain; vec2 sum = vec2(FAR);
 		for (int k = 0; k < grain; ++k) sum = min(sum, imageLoad(map, ivec2(first + k, slot)).xy);
 		imageStore(brief, ivec2(bin, slot), vec4(sum, 0.0, 0.0)); return;
 	}
