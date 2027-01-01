@@ -392,6 +392,16 @@ static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anch
 	if not busy and old_y >= -0.3 and feet >= 2 and (delta.y < -12.0 or (absf(delta.x)>22.0 and not bool(landing.get("walkable",false)))):
 		action.move = Vector2(drive,-0.8)
 		return {"action":action,"reason":"trihex coils from contacting feet","target":target}
+	# Do not discard a committed long-line recovery simply because the
+	# fall has slowed/reversed or the actor touches a lip. The live line
+	# is already carrying the actor; stop when the goal is no longer above.
+	if not busy and feet == 0 and delta.y < -8.0 and bool(view.get("rope_attached",false)) and view.get("previous_reason","") == "trihex rope recovery":
+		var live_anchor: Vector2 = view.get("anchor",Vector2.INF)
+		if live_anchor.is_finite():
+			action.primary = true
+			action.aim = position.direction_to(live_anchor)
+			action.reel = 0.35
+			return {"action":action,"reason":"trihex rope recovery","target":target,"anchor":live_anchor}
 	# Short grip after actual lip collision is separate from the long line.
 	# On an already held claw, move toward the goal only while it remains
 	# above or nearby; release when falling toward the destination.
@@ -411,9 +421,12 @@ static func decide_trihex(view: Dictionary, goal: Vector2, target: Vector2, anch
 	if feet == 0 and delta.y < -16.0 and velocity.y > 10.0 and reserve >= 1.0 and old_y >= -0.3 and not busy and bool(state.get("struck",false)):
 		action.move = Vector2(drive,-0.8)
 		return {"action":action,"reason":"trihex twists toward higher goal","target":target}
-	# Ordinary long rope remains the recovery affordance once the burst
-	# reserve is exhausted, and is independent of the short claw.
-	if not busy and feet == 0 and reserve < 1.0 and delta.y < -8.0:
+	# A reserve is not an available launch without a real lip strike.
+	# On an unobstructed but uncontrolled descent toward a higher goal,
+	# use a measured overhead rope anchor rather than waiting for impact.
+	# Exhausted-reserve recovery remains unchanged.
+	var falling_without_launch := delta.y < -16.0 and velocity.y > 10.0 and not bool(state.get("struck",false)) and phase != "scrabble"
+	if not busy and feet == 0 and (reserve < 1.0 or falling_without_launch) and delta.y < -8.0:
 		var anchor: Vector2 = view.get("anchor",Vector2.INF) if view.get("rope_attached",false) else Vector2.INF
 		if not anchor.is_finite():
 			var score := -INF
