@@ -188,7 +188,8 @@ def native_inputs() -> dict[str, str]:
     """
     paths = {ROOT / source for source in SOURCES}
     for directory in ("native/include", "native/src", "godot/native_extension",
-                      "native/experiments/terramechanics", "tools/objectshard_m5/native_debris"):
+                      "native/experiments/terramechanics", "tools/objectshard_m5/native_debris",
+                      "tools/web/compat/include"):
         paths.update(path for path in (ROOT / directory).rglob("*")
                      if path.is_file() and path.suffix in {".h", ".hpp", ".cpp", ".inc"})
     paths.update((ROOT / "tools/build_web.py", ROOT / "tools/web/build_profile.json",
@@ -247,7 +248,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
     files = staged_application_inputs(stage)
     status = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain=v1",
                              "--untracked-files=all", "--", "godot", "examples/worldgen",
-                             "tools/build_web.py", "tools/web/build_profile.json",
+                             "tools/build_web.py", "tools/web/build_profile.json", "tools/web/compat/include",
                              "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
                              "tools/web/browser_shell.css", "tools/web/browser_startup.js", "tools/web/frame_queue.js",
                              "tools/web/payload_integrity.py", "tools/serve_web.py",
@@ -337,6 +338,10 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool,
     else:
         flags += ["-shared", "-pthread"]
     includes = [ROOT / "native/include", cpp / "include", cpp / "gen/include", cpp / "gdextension"]
+    # Select the inline Beside executor only for the no-pthread template.
+    # ObjectShard still runs its complete strain solver and publication fences.
+    if web and not threaded:
+        includes.insert(0, ROOT / "tools/web/compat/include")
     command = ["em++" if web else os.environ.get("CXX", "g++"), *flags]
     command += [f"-I{p}" for p in includes]
     command += [str(ROOT / p) for p in SOURCES] + [str(libs[0])]
@@ -518,6 +523,7 @@ def write_runtime_identity(stage: Path, library: Path, args: argparse.Namespace)
         "emscripten": "4.0.20",
         "native_worker_threads": "auto" if args.profile == "threaded" else 1,
         "compiled_source_commit": compiled["source_commit"],
+        "object_shard_beside": "pthread" if args.profile == "threaded" else "inline",
         "native_inputs": compiled["native_inputs"],
         "godot_cpp_library_sha256": compiled["godot_cpp_library_sha256"],
     }
