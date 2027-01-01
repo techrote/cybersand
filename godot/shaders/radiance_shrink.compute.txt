@@ -1,0 +1,14 @@
+#version 450
+// The medium of radiance_field.compute.txt at half the size, for the far stretches of its rays. Light and loss are both
+// amounts a cell, so their plain mean is the right one.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D glow;
+layout(set = 0, binding = 1) uniform sampler2D veil;
+layout(set = 0, binding = 2, rgba16f) uniform writeonly image2D small_glow;
+layout(set = 0, binding = 3, rgba16f) uniform writeonly image2D small_veil;
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy); if (any(greaterThanEqual(at, imageSize(small_glow)))) return;
+	vec4 a = vec4(0.0), b = vec4(0.0); ivec2 top = textureSize(glow, 0) - 1;
+	for (int k = 0; k < 4; ++k) { ivec2 q = min(at * 2 + ivec2(k & 1, k >> 1), top); a += texelFetch(glow, q, 0); b += texelFetch(veil, q, 0); }
+	imageStore(small_glow, at, a * 0.25); imageStore(small_veil, at, b * 0.25);
+}

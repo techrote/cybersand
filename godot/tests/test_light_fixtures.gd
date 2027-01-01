@@ -27,13 +27,24 @@ func run() -> void:
 	var extra: Dictionary = all[0].duplicate(true)
 	extra["more"] = 1
 	check(not Lights.valid([extra],extent),"refuses an unknown field")
+	# A lamp on the wall behind is the one optional field. It traces no ray through Play, and a file that never had it reads as before.
+	var behind: Dictionary = all[0].duplicate(true)
+	behind.rear = true
+	check(Lights.valid([behind],extent) and Lights.canonical([behind])[0].rear,"a rear lamp is valid and kept")
+	check(not Lights.canonical([all[0]])[0].has("rear"),"and no other lamp gains the field")
+	var hung := Lights.pack([behind],Rect2(Vector2.ZERO,Vector2(extent)),1.0)
+	check(int(hung[3]) == 0 and hung[4+11] == 2.0,"it asks for no terrain rays")
+	behind.rear = 1
+	check(not Lights.valid([behind],extent),"refuses a rear that is not yes or no")
 	var crowd: Array = []
 	for i: int in Lights.MOST+1: crowd.append(all[0].duplicate(true))
 	check(not Lights.valid(crowd,extent),"holds at most %d" % Lights.MOST)
-	# What reaches the GPU: a strip is three points, a light that is off or at nothing is none.
+	optional_fields(all,extent)
+	emitters()
+	# The older form, for the web preview and the legacy picture: a tube or a panel is three points, a light that is off or at nothing is none.
 	var window := Rect2(0,0,480,270)
-	check(Lights.pack(all,window,0.0)[0] == 6.0,"spot, strip of three, projector and key make six slots")
-	check(Lights.pack(all,window,0.0).size() == 4+6*16,"four rows of four a slot")
+	check(Lights.pack(all,window,0.0)[0] == 9.0,"spot, strip of three, projector, key and panel of three make nine slots")
+	check(Lights.pack(all,window,0.0).size() == 4+9*16,"four rows of four a slot")
 	check(Lights.pack(all,window,0.0,0.0)[0] == 0.0,"the master strength puts them all out")
 	var dark: Dictionary = all[0].duplicate(true)
 	dark.on = false
@@ -124,6 +135,81 @@ func run() -> void:
 		check(stock.has(321) and stock.has(323) and stock.has(327),"Ladle Lining, Condenser Fin and Sentry Plate are among them")
 	print("LIGHT_FIXTURES ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
+
+
+func optional_fields(all: Array, extent: Vector2i) -> void:
+	var panel: Dictionary = all[-1].duplicate(true)
+	check(panel.kind == "panel" and Lights.canonical([panel])[0].keys().size() == Lights.KEYS.size(),"a default width leaves no trace in the save")
+	panel.merge({"width":40.0,"flicker":0.5,"profile":"diffuse"},true)
+	var kept: Dictionary = Lights.canonical([panel])[0]
+	check(Lights.valid([panel],extent) and kept.width == 40.0 and kept.flicker == 0.5 and kept.profile == "diffuse","width, flicker and profile are kept")
+	for bad: Array in [["width",0.0],["width",INF],["flicker",1.5],["profile","laser"],["profile",2]]:
+		var row := panel.duplicate(true)
+		row[bad[0]] = bad[1]
+		check(not Lights.valid([row],extent),"refuses "+str(bad))
+	for i: int in Lights.STARTERS.size(): check(Lights.valid([Lights.starter(i,Vector2(100,100))],extent),Lights.STARTERS[i][0]+" is a valid start")
+
+
+# The finite sources of the Vulkan pass: how long lamps are cut up, and that points stay exactly what they were.
+func emitters() -> void:
+	var window := Rect2(0,0,480,270)
+	var spot := Lights.fresh("spot",Vector2(100,60))
+	var old := Lights.pack([spot],window,3.0)
+	var now := CyberLightEmitters.pack([spot],[],window,3.0,1.0,2048,1,true)
+	check(now.lamp_count() == 1 and now.count() == 1,"a point has one section")
+	check(Array(now.lamps.slice(0,3)) == Array(old.slice(4,7)) and Array(now.lamps.slice(4,16)) == Array(old.slice(8,20)),"and the same numbers as in the older form")
+	var tube := Lights.fresh("strip",Vector2(200,60))
+	tube.merge({"length":96.0,"aim":90.0},true)
+	now = CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,1,true)
+	check(now.lamp_count() == 1 and now.count() == 6,"96 cells of tube are six sections of one lamp at Balanced")
+	var covered := 0.0
+	var middle := Vector2.ZERO
+	for i: int in now.count():
+		covered += 2.0*now.stations[i*4+2]
+		middle += Vector2(now.stations[i*4],now.stations[i*4+1])/now.count()
+	check(is_equal_approx(covered,96.0) and middle.distance_to(Vector2(200.5,60.5)) < 0.01,"which cover it once, end to end, about its own middle")
+	check(now.rays == 63 and now.reach == 1,"each section asks for rays, the lamp is in range once")
+	check(CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,0,true).count() == 4 and CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,2,true).count() == 9,"fewer when coarse, more when fine")
+	check(CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,1,false).count() == 3 and CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,1,false).lamp_count() == 3,"the legacy picture keeps its three points")
+	var full: Array = []
+	for i: int in Lights.MOST:
+		full.append(Lights.fresh("strip",Vector2(20+i*9,30)))
+		full[i].length = 512.0
+	var shares := CyberLightEmitters.share(full,1.0,2,8)
+	var sum := 0
+	for n: int in shares: sum += n
+	check(0 not in shares and sum == CyberLightEmitters.STATIONS-8,"a full list of the longest tubes shares what there is and leaves none dark")
+	check(CyberLightEmitters.pack(full,[],window,0.0,1.0,2048,2,true).bytes(PackedInt32Array()).size() == CyberLightEmitters.SIZE,"and fits the buffer exactly")
+	# What makes a section look again.
+	var first := CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,1,true)
+	var none: Array[Rect2i] = []
+	check(CyberLightEmitters.changed(null,first,none,2048) == 63 and CyberLightEmitters.changed(first,CyberLightEmitters.pack([tube],[],window,9.0,1.0,2048,1,true),none,2048) == 0,"a tube that stands still traces once")
+	tube.merge({"colour":"ff0000","strength":2.0,"flicker":1.0},true)
+	check(CyberLightEmitters.changed(first,CyberLightEmitters.pack([tube],[],window,9.0,1.0,2048,1,true),none,2048) == 0,"its colour and its flicker ask for no rays")
+	check(CyberLightEmitters.changed(first,first,[Rect2i(150,100,4,4)] as Array[Rect2i],2048) != 0 and CyberLightEmitters.changed(first,first,[Rect2i(150,20,4,4)] as Array[Rect2i],2048) == 0,"a change before it does, and one behind it does not")
+	tube.aim = 120.0
+	check(CyberLightEmitters.changed(first,CyberLightEmitters.pack([tube],[],window,0.0,1.0,2048,1,true),none,2048) == 63,"turning it renews every section")
+	# A torch is the last lamp of the list and its wearer is named.
+	var worn := {"at":Vector2(50,50),"aim":Vector2.RIGHT,"reach":200.0,"cone":0.9,"edge":0.5,"source":0.1,"colour":Color.WHITE,"falloff":0.6,"profile":2.0,"owner":3}
+	now = CyberLightEmitters.pack([spot],[worn],window,0.0,1.0,2048,1,true)
+	check(now.carried == 1 and now.lamps[CyberLightEmitters.ROWS*4+22] == 3.0 and now.count() == 2,"a worn lamp follows the placed ones and names its wearer")
+	# Which lamps changed enough for the light around them to be worked out at once.
+	var breathing := worn.duplicate()
+	breathing.at += Vector2(0.01,-0.01)
+	var moving := worn.duplicate()
+	moving.at += Vector2(0.5,0.0)
+	check(CyberLightEmitters.stirred(now,now) == 0 and CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[breathing],window,0.0,1.0,2048,1,true)) == 0,"a lamp that breathes with its bearer holds still")
+	check(CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[moving],window,0.0,1.0,2048,1,true)) == 2,"one that moves does not, and no other with it")
+	check(CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[worn],window,0.0,0.9,2048,1,true)) == 1,"nor one that dims")
+	check(CyberLightEmitters.stirred(null,now) == 0xFFFFFFFF and CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[],window,0.0,1.0,2048,1,true)) == 0xFFFFFFFF,"and with a lamp more or fewer all of them count")
+	# A failing tube is one or near it most of the time, never brighter, and the same at the same moment.
+	tube.flicker = 0.6
+	var steady := 0
+	for i: int in 400:
+		var v := CyberLightEmitters.failing(tube,i*0.07)
+		if v == 1.0: steady += 1
+		check(v > 0.0 and v <= 1.0 and v == CyberLightEmitters.failing(tube,i*0.07),"a failing tube dims and returns") if i % 80 == 0 or v > 1.0 else null
+	check(steady > 90 and steady < 390,"it stutters in spells")
 
 
 func shadow_dependencies() -> void:

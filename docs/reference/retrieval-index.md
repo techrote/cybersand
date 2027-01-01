@@ -969,6 +969,7 @@ production-default promotion.
 | When does an authored look survive, and when is it lost? | [Looks](../operations/full-material-pass.md#what-is-an-authored-look-and-when-is-it-lost) |
 | Which large maps exist and which rides were proven on them? | [Large maps](../operations/full-material-pass.md#which-large-maps-are-there-and-what-can-i-ride) |
 | Is the Vulkan lighting pass on by default, and what does it need? | [Lighting pass](../architecture/material-light-and-texture.md#what-does-the-lighting-pass-do-and-is-it-on-by-default) |
+| How does the lit picture know what blocks a player, and why is an unlit room black? | [Depth, light and air](../architecture/depth-and-air.md#what-do-the-words-mean) |
 | How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
 
 [Full material pass questions](retrieval-questions-full-material.json) are additive.

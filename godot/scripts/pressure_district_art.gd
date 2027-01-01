@@ -380,4 +380,10 @@ static func decorate(map: Dictionary, decks: Array, lifts: Array) -> void:
 	map.parallax = 0.075
 	map.depths = {"effects":0.08,"background":0.35}
 	map.lights = _lights()
+	# Cold and deep where the sleepers lie, hot dust at the mill, spray over the ballast, hard light at the lock.
+	map.air = {"version":1,"preset":"industrial","values":{"area":1.15,"air":0.62,"depth":0.7,"rim":0.85},"zones":[
+		{"box":[393,246,262,304],"edge":110.0,"preset":"recess","values":{"area":1.1,"depth":0.85,"tint_r":0.06,"tint_g":0.12,"tint_b":0.17}},
+		{"box":[1290,442,428,218],"edge":120.0,"preset":"steam","values":{"air":0.95,"area":1.25,"tint_r":0.19,"tint_g":0.13,"tint_b":0.10}},
+		{"box":[600,660,360,210],"edge":110.0,"preset":"steam","values":{"air":1.05,"tint_r":0.09,"tint_g":0.16,"tint_b":0.19}},
+		{"box":[1470,690,248,180],"edge":90.0,"preset":"containment","values":{"area":1.2}}]}
 	map.lighting.merge({"ambient":0.46,"shadow":0.77,"bloom":0.31,"shafts":0.66},true)

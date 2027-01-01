@@ -56,6 +56,7 @@ func begin_rear_shadows(extent: Vector2i) -> Texture2D:
 	if _profile_pass: RenderingServer.viewport_set_measure_render_time(_casters.get_viewport_rid(),true)
 	_ink = ShaderMaterial.new()
 	_ink.shader = preload("res://shaders/strata_caster.gdshader")
+	_ink.set_shader_parameter("optics",CyberMaterialOptics.texture())
 	for p: Dictionary in _pieces.values(): _add_caster(p)
 	return _casters.get_texture()
 
@@ -167,6 +168,7 @@ func _new_piece(id: int) -> Dictionary:
 	var world: ShaderMaterial = host.world_shader
 	for key: String in ["material_lut","material_program_lut","material_lut_size","finish_lut","world_size_px"]: mat.set_shader_parameter(key,world.get_shader_parameter(key))
 	mat.set_shader_parameter("shading",_shading)
+	mat.set_shader_parameter("optics",CyberMaterialOptics.texture())
 	var node := Sprite2D.new(); node.centered = false; node.material = mat; node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(node)
 	return {"id":id,"node":node,"mat":mat,"tex":null,"rev":[],"from":Transform2D.IDENTITY,"to":Transform2D.IDENTITY,"turn":-1}
@@ -250,7 +252,16 @@ func frame(mapping: Transform2D, running: bool) -> void:
 	var lighting := {"piece_lamps":not arriving.is_empty()}
 	for key: String in ["relief","surface","light","ambient","shadow"]:
 		lighting["piece_"+key] = float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0)
-	for key: String in ["lit","way","window_origin","window_size"]:
+	if int(relief.settings.show) in [2,4] if shown else false:
+		lighting["piece_light"] = 0.0
+	var marks: int = int(relief.settings.mode) if shown else 0
+	lighting["piece_rim"] = float(relief.settings.rim) if shown else 0.0
+	lighting["piece_gloss"] = float(relief.settings.gloss) if shown else 0.0
+	if shown: lighting["surfaces"] = relief.material.get_shader_parameter("surfaces")
+	lighting["piece_mark"] = (5 if marks == 4 else 0) if front_plane else marks if marks in [1,4] else 0
+	lighting["piece_select"] = float(relief.settings.select) if shown else 0.0
+	if shown and int(relief.settings.show) in [2,4]: lighting["piece_rim"] = 0.0
+	for key: String in ["lit","way","lean_a","lean_b","window_origin","window_size"]:
 		if arriving.has(key): lighting["piece_"+key] = arriving[key]
 	if lighting != _lighting:
 		_lighting = lighting

@@ -7,7 +7,7 @@ const Lights = preload("res://scripts/light_fixtures.gd")
 const Sheets = preload("res://scripts/depth/strata_backdrops.gd")
 const FIELDS := {"lights":[["aim","Aim°",1.0,"Clockwise from the right. 90 points down"],["spread","Spread°",1.0,"How wide the light opens. 360 shines all round"],["reach","Reach",4.0,"Cells"],
 		["strength","Strength",0.05,""],["falloff","Falloff",0.05,"0 stays bright to its end"],["soft","Softness",0.05,"Edge of the beam and of every shadow it casts"],
-		["length","Length",2.0,"Strip only"],["scale","Pattern size",0.05,""],["drift","Pattern drift",0.05,"Turns or slides the pattern"]],
+		["length","Length",2.0,"Of a tube, or the long side of a panel"],["width","Width",1.0,"The short side of a panel"],["scale","Pattern size",0.05,""],["drift","Pattern drift",0.05,"Turns or slides the pattern"],["flicker","Failing",0.05,"How badly it stutters. 0 is steady"]],
 	"backdrops":[["depth","Depth",0.05,"1 is furthest and hardly moves"],["opacity","Opacity",0.05,""],["parallax","Parallax",0.05,"How much this sheet follows the depth above"],["scale","Size",0.05,""],
 		["height","Height",0.02,"Raises or lowers it"],["density","Density",0.05,"More towers, thicker mist, heavier rain"],["drift","Drift",0.05,""]]}
 var wb: Control
@@ -95,6 +95,9 @@ func _page(list: String, title: String, kinds: Array) -> void:
 	add.text = "Add"
 	add.flat = false
 	for kind: String in kinds: add.get_popup().add_item(kind)
+	if list == "lights":
+		add.get_popup().add_separator("Ready-made")
+		for row: Array in Lights.STARTERS: add.get_popup().add_item(row[0])
 	add.get_popup().index_pressed.connect(func(i: int) -> void: add_row(list,i))
 	line.add_child(add)
 	ui.remove = _button(line,"Delete","",func() -> void: remove_row(list))
@@ -114,16 +117,21 @@ func _page(list: String, title: String, kinds: Array) -> void:
 	if list == "lights":
 		var switches := HBoxContainer.new()
 		page.add_child(switches)
-		for row: Array in [["shadows","Casts shadows","Cells, doors and falling pieces stand in its way"],["mounted","Goes out if its mount breaks","The lamp dies when nothing firm is left beside it"]]:
+		for row: Array in [["shadows","Casts shadows","Cells, doors and falling pieces stand in its way"],["mounted","Goes out if its mount breaks","The lamp dies when nothing firm is left beside it"],["rear","Hangs on the wall behind","It lights that wall past whatever stands in front. Play takes only an edge of it, and throws no shadow from it"]]:
 			ui[row[0]] = CheckBox.new()
 			ui[row[0]].text = row[1]
 			ui[row[0]].tooltip_text = row[2]
 			if OS.has_feature("web"):
-				ui[row[0]].text = "Shadows" if row[0] == "shadows" else "Breakable mount"
+				ui[row[0]].text = {"shadows":"Shadows","mounted":"Breakable mount","rear":"On rear wall"}[row[0]]
 				ui[row[0]].tooltip_text = row[2] + ". Saved for Vulkan. No effect in WebGL preview."
 			ui[row[0]].add_theme_font_size_override("font_size",12)
 			ui[row[0]].toggled.connect(func(on: bool) -> void: change(list,row[0],on))
 			switches.add_child(ui[row[0]])
+		ui.profile = OptionButton.new()
+		for text: String in Lights.PROFILE_NAMES: ui.profile.add_item(text)
+		ui.profile.tooltip_text = "How the light spreads over its cone. Even to the edge, fading to the sides like a bare tube, or a bright middle with a dim spill"
+		ui.profile.item_selected.connect(func(i: int) -> void: change(list,"profile",Lights.PROFILES[i]))
+		choice.add_child(ui.profile)
 		_button(choice,"Place","Click in the World to put this lamp there",func() -> void: _held = "place"; _say("Click in the World to put the lamp there."))
 	else:
 		_button(choice,"↑","Further back in the list",func() -> void: move_row(-1))
@@ -150,8 +158,9 @@ func _page(list: String, title: String, kinds: Array) -> void:
 		label.add_theme_font_size_override("font_size",12)
 		grid.add_child(label)
 		var slider := HSlider.new()
-		slider.min_value = 0.0 if field[0] == "aim" else ranges[field[0]][0]
-		slider.max_value = ranges[field[0]][1]
+		var limit: Array = ranges.get(field[0],Lights.EXTRA.get(field[0],[0.0,1.0]))
+		slider.min_value = 0.0 if field[0] == "aim" else limit[0]
+		slider.max_value = limit[1]
 		slider.step = field[2]
 		slider.custom_minimum_size = Vector2(130,18)
 		slider.focus_mode = Control.FOCUS_NONE
@@ -204,15 +213,17 @@ func _row(list: String) -> Dictionary:
 
 func refresh() -> void:
 	_busy = true
-	var shared := Lights.share(rows.lights)
+	# How finely long lamps are cut up just now. One section is a lamp seen from its middle alone.
+	var quality := clampi(int(wb.lighting.values.quality),0,2)
+	var shared := CyberLightEmitters.share(rows.lights,1.0,quality,0)
 	for list: String in rows:
 		var ui: Dictionary = _ui[list]
 		chosen[list] = clampi(chosen[list],-1 if rows[list].is_empty() else 0,rows[list].size()-1)
 		ui.pick.clear()
 		for i: int in rows[list].size():
 			var kind := int((Lights.KINDS if list == "lights" else Sheets.KINDS).find(rows[list][i].kind))
-			var lean: bool = list == "lights" and rows.lights[i].kind == "strip" and shared[i] == 1
-			ui.pick.add_item("%d  %s%s" % [i+1,rows[list][i].name if list == "lights" else Sheets.KIND_NAMES[kind],"  · one point" if lean else ""])
+			var lean: bool = list == "lights" and shared[i] > 0 and shared[i]*3 < CyberLightEmitters.wanted(rows.lights[i],quality)
+			ui.pick.add_item("%d  %s%s" % [i+1,rows[list][i].name if list == "lights" else Sheets.KIND_NAMES[kind],"  · coarse" if lean else ""])
 		if chosen[list] >= 0: ui.pick.select(chosen[list])
 		var row := _row(list)
 		var none := row.is_empty()
@@ -223,8 +234,13 @@ func refresh() -> void:
 		ui.colour.color = Color.html(row.colour)
 		ui.select.select(Lights.PATTERNS.find(row.pattern) if list == "lights" else Sheets.FRONT_OF.find(row.front_of))
 		if list == "lights":
-			for key: String in ["shadows","mounted"]: ui[key].set_pressed_no_signal(row[key])
-			if row.kind == "strip" and shared[chosen.lights] == 1: _say("This strip is drawn from its middle alone. A scene has %d ray maps, a whole strip takes three, and earlier strips come first." % Lights.SLOTS)
+			for key: String in ["shadows","mounted","rear"]: ui[key].set_pressed_no_signal(row.get(key,false))
+			ui.profile.select(Lights.PROFILES.find(row.get("profile",Lights.OPTIONAL.profile)))
+			ui.profile.disabled = row.kind == "key"
+			if row.kind in ["strip","panel"] and row.on:
+				var got: int = shared[chosen.lights]
+				var want := CyberLightEmitters.wanted(row,quality)
+				_say("Lit from %d section%s along it%s." % [got,"" if got == 1 else "s","" if got >= want else ". %d would be finer, and the scene's %d are shared out" % [want,CyberLightEmitters.STATIONS]])
 		else:
 			ui.source.visible = row.kind == "picture"
 			ui.source.select(Sheets.SOURCES.find(row.source))
@@ -232,9 +248,10 @@ func refresh() -> void:
 			ui.seed.set_value_no_signal(row.seed)
 		for field: Array in FIELDS[list]:
 			var shown := true
-			if list == "lights": shown = not (field[0] == "length" and row.kind != "strip") and not (row.kind == "key" and field[0] in ["reach","spread","falloff"]) and not (field[0] in ["scale","drift"] and row.pattern == "none")
+			if list == "lights": shown = not (field[0] == "length" and row.kind not in ["strip","panel"]) and not (field[0] == "width" and row.kind != "panel") and not (row.kind == "key" and field[0] in ["reach","spread","falloff"]) and not (field[0] in ["scale","drift"] and row.pattern == "none")
 			for part: Control in ui[field[0]]: part.visible = shown
-			var value := fposmod(float(row[field[0]]),360.0) if field[0] == "aim" else float(row[field[0]])
+			var raw := float(row.get(field[0],Lights.OPTIONAL.get(field[0],0.0)))
+			var value := fposmod(raw,360.0) if field[0] == "aim" else raw
 			ui[field[0]][1].set_value_no_signal(value)
 			ui[field[0]][2].text = "%d" % value if float(field[2]) >= 1.0 else "%.2f" % value
 	_busy = false
@@ -242,7 +259,7 @@ func refresh() -> void:
 
 func change(list: String, key: String, value: Variant) -> void:
 	var row := _row(list)
-	if _busy or row.is_empty() or row[key] == value: return
+	if _busy or row.is_empty() or row.get(key) == value: return
 	_remember()
 	row[key] = value
 	refresh()
@@ -285,7 +302,8 @@ func add_row(list: String, kind: int) -> void:
 	if list == "lights":
 		var middle: Vector2 = wb.host.camera_origin+Vector2(wb.host.current_view_size)*0.5
 		var extent := Vector2(wb.host.world_extent)
-		rows.lights.append(Lights.fresh(Lights.KINDS[kind],middle.clamp(Vector2.ZERO,extent-Vector2.ONE)))
+		var at := middle.clamp(Vector2.ZERO,extent-Vector2.ONE)
+		rows.lights.append(Lights.fresh(Lights.KINDS[kind],at) if kind < Lights.KINDS.size() else Lights.starter(clampi(kind-Lights.KINDS.size()-1,0,Lights.STARTERS.size()-1),at))
 	else:
 		if Sheets.KINDS[kind] == "city3d" and rows.backdrops.any(func(r: Dictionary) -> bool: return r.kind == "city3d"):
 			_say("One 3D city at a time. Use a skyline or a ridge for more.")
@@ -353,9 +371,22 @@ func _draw_marks() -> void:
 		_overlay.draw_circle(far,3.5,Color.WHITE)
 		if row.kind in ["spot","projector"] and row.spread < 359.0:
 			for side: float in [-0.5,0.5]: _overlay.draw_line(at,at+(far-at).rotated(deg_to_rad(row.spread)*side),Color(ink,0.4),1.0)
-		if row.kind == "strip":
-			var along := Vector2.from_angle(deg_to_rad(row.aim)+PI*0.5)*float(row.length)*0.5
-			_overlay.draw_line(_screen(Vector2(row.at[0],row.at[1])-along),_screen(Vector2(row.at[0],row.at[1])+along),ink,3.0)
+		if row.kind in ["strip","panel"]:
+			# The lamp itself, as long and as wide as it shines, and how far its light spreads from its two ends.
+			var aim := Vector2.from_angle(deg_to_rad(row.aim))
+			var along := aim.orthogonal()*float(row.length)*0.5
+			var deep := aim*float(row.get("width",Lights.OPTIONAL.width))*0.5 if row.kind == "panel" else Vector2.ZERO
+			var middle := Vector2(row.at[0],row.at[1])+Vector2(0.5,0.5)
+			if row.kind == "panel":
+				var corners := PackedVector2Array([_screen(middle-along-deep),_screen(middle+along-deep),_screen(middle+along+deep),_screen(middle-along+deep)])
+				_overlay.draw_colored_polygon(corners,Color(ink,0.35))
+				corners.append(corners[0])
+				_overlay.draw_polyline(corners,ink,1.5)
+			else: _overlay.draw_line(_screen(middle-along),_screen(middle+along),ink,3.0)
+			if row.spread < 359.0:
+				for side: float in [-1.0,1.0]:
+					var end := _screen(middle-along*side+deep)
+					_overlay.draw_line(end,end+(far-at).rotated(deg_to_rad(row.spread)*0.5*side)*0.6,Color(ink,0.4),1.0)
 
 # True when the click was for a lamp. Everything else goes on to the tool in hand.
 func world_input(event: InputEvent) -> bool:

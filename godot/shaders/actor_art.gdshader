@@ -9,6 +9,9 @@ uniform sampler2D cells : filter_nearest, repeat_disable;      // World material
 uniform sampler2D shading : filter_nearest, repeat_disable;    // material_shading.gd: kind and tint of each material
 uniform sampler2D lit : filter_nearest, repeat_disable;        // from the lighting pass: lamp colour arriving at each cell
 uniform sampler2D way : filter_nearest, repeat_disable;        // and the direction it comes from
+uniform sampler2D lean_a : filter_nearest, repeat_disable;     // for each colour by itself, how much of it comes from where
+uniform sampler2D lean_b : filter_nearest, repeat_disable;
+uniform float gloss = 0.0;
 uniform vec2 sheet_size = vec2(1.0);
 uniform float twin = 0.0;                    // rows down to the motion-blurred copy
 uniform vec2 world_origin = vec2(0.0);
@@ -21,8 +24,15 @@ uniform bool cells_known = false;
 uniform bool lamps = false;
 uniform float lamp_colour = 1.0;             // how much lamp colour a machine may take
 uniform float daylight = 1.0;
+uniform float open_day = 1.0;                // the same without the floor that keeps a machine readable in the dark: water has no such floor
 uniform float clock = 0.0;
+uniform bool air_on = false;
+uniform sampler2D air : filter_linear, repeat_disable;         // light hanging in the air of the lit window, a: how thick it is
+uniform vec2 air_cells = vec2(1.0);          // cells that texture spans
+uniform float air_thick = 0.0;
+uniform float rim = 0.0;
 uniform bool mirrored = false;               // the reflection under the machine, drawn only on open liquid
+uniform float squeeze = 0.0;                 // above 0 the water shows its surroundings pressed together, see picture_finish.gdshader
 varying flat vec3 state;                     // glow, wheel blur, coverage
 varying vec2 place;
 varying float under;                         // cells below the liquid surface at this machine; negative in air
@@ -53,10 +63,20 @@ void vertex() {
 		if (a.y + b.y > 0.0) {
 			float l = a.y > 0.0 ? a.x / a.y : b.x / b.y, r = b.y > 0.0 ? b.x / b.y : l;
 			float line = mix(l, r, clamp((place.x - float(left)) / max(float(right - left), 1.0), 0.0, 1.0)); under = place.y - line;
-			if (mirrored) { place.y = line - under; VERTEX.y = (place.y - world_origin.y) * overlay_size.y / view_size.y; }
+			if (mirrored) { place.y = squeeze > 0.0 && under < 0.0 ? line + (sqrt(1.0 - 0.34 * under) - 1.0) / 0.17 : line - under; VERTEX.y = (place.y - world_origin.y) * overlay_size.y / view_size.y; }
 		}
 	}
 	COLOR = vec4(1.0);
+}
+// What a smooth part shows of the light that arrives: each colour by itself, from the side most of it comes from, so that a red
+// lamp and a blue one on either side make two highlights and never one between them. Light from all round is only a sheen.
+vec3 sheen_of(vec3 n, vec3 came, vec4 la, vec4 lb, float rough, float shine) {
+	vec3 sum = vec3(0.0);
+	for (int k = 0; k < 3; k++) {
+		float e = came[k]; if (e < 0.01) continue; vec2 t = (k == 0 ? la.xy : k == 1 ? la.zw : lb.xy) / e; float one = clamp(length(t), 0.0, 1.0), a = rough * rough + 0.05 + 0.45 * (1.0 - one);
+		vec3 h = normalize(normalize(vec3(t, 0.5)) + vec3(0.0, 0.0, 1.0)); vec2 q = (h.xy / h.z - n.xy / max(n.z, 0.2)) / a; float lobe = 1.0 / (1.0 + dot(q, q)); sum[k] = e * lobe * lobe * (0.35 + 0.65 * one) * 0.30 / (0.30 + a * a * 4.0);
+	}
+	sum *= shine * 15.0; return sum / (1.0 + 0.75 * max(sum.r, max(sum.g, sum.b)));
 }
 vec4 crisp(sampler2D from, vec2 t, vec2 w) { vec2 s = floor(t + 0.5); return textureLod(from, (s + clamp((t - s) / w, vec2(-0.5), vec2(0.5))) / sheet_size, 0.0); }
 vec4 arriving(sampler2D from, vec2 p) {
@@ -86,18 +106,44 @@ void fragment() {
 		vec3 in_ = arriving(lit, place).rgb * lamp_colour; vec3 from = arriving(way, place).xyz; from /= max(length(from), 1e-3); float peak = max(in_.r, max(in_.g, in_.b));
 		in_ = mix(vec3(peak), in_, 0.72); float face = max(dot(n, from), 0.0);
 		vec3 add = paint * in_ * (0.45 + 2.3 * face) + in_ * pow(max(dot(n, normalize(from + vec3(0.0, 0.0, 1.0))), 0.0), 8.0 + 40.0 * fine.b) * fine.b * 0.55;
+		if (gloss > 0.0) {
+			// Two lamps of two colours give a body two sides. Polished plates on it catch each of them where they face it.
+			vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour; vec3 came = arriving(lit, place).rgb * lamp_colour, falls = max(vec3(dot(n.xy, la.xy), dot(n.xy, la.zw), dot(n.xy, lb.xy)) + n.z * lb.z * came, vec3(0.0)); falls = mix(vec3(max(falls.r, max(falls.g, falls.b))), falls, 0.85);
+			add = paint * (in_ * 0.38 + falls * 2.55) + sheen_of(n, came, la, lb, mix(0.62, 0.24, fine.b), (0.03 + 0.24 * fine.b * fine.b) * gloss) * mix(vec3(1.0), paint / max(max(paint.r, max(paint.g, paint.b)), 0.05), 0.35);
+		}
 		result += add * (vec3(1.0) - 0.55 * clamp(result, 0.0, 1.0));
+	}
+	if (air_on && !mirrored) {
+		// Light from behind catches whatever turns away from the viewer, on the side it comes from. And there is air in front.
+		vec4 hung = texture(air, (place - window_origin) / air_cells); vec2 out_ = n.xy; float steep = smoothstep(0.35, 0.95, length(out_));
+		vec3 behind = texture(air, (place + out_ * 7.0 - window_origin) / air_cells).rgb; result += behind * (0.30 + paint * 1.1) * steep * rim * (1.0 - 0.6 * clamp(max(result.r, max(result.g, result.b)), 0.0, 1.0));
+		result += hung.rgb * (1.0 - exp(-hung.a * air_thick * 0.14));
 	}
 	if (under > -1e3) {
 		vec3 tint = liquid > 0 ? texelFetch(shading, ivec2(liquid, 3), 0).rgb : vec3(0.32, 0.65, 1.0);
 		float line = under + sin(place.x * 0.8 + clock * 2.2) * 0.22 + sin(place.x * 0.31 - clock * 1.3) * 0.25;
+		// What light there is here, of the day and of the lamps. Water has none of its own: in the dark it is as dark as all else.
+		vec3 came = lamps ? arriving(lit, place).rgb * lamp_colour : vec3(0.0);
 		if (line > 0.0) {
 			// Below: the liquid's colour closes in with depth, light arrives in slow bands.
 			float deep = 1.0 - exp(-line * 0.085); float net = 0.5 + 0.5 * sin(place.x * 0.7 + sin(place.y * 0.6 + clock) * 1.9 + clock * 0.8);
-			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result * 1.15, tint * (0.17 + 0.10 * daylight), 0.26 + 0.36 * deep) + tint * net * net * 0.08 * (1.0 - 0.7 * deep);
+			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result * 1.15, tint * (0.27 * open_day + 0.34 * came), 0.26 + 0.36 * deep) + tint * net * net * (0.08 * open_day + 0.20 * came) * (1.0 - 0.7 * deep);
 		} else if (line > -3.2) result *= mix(vec3(0.70, 0.76, 0.86), vec3(1.0), clamp(-line / 3.2, 0.0, 1.0));                  // a wet band just above
 		float broken = 0.5 + 0.5 * sin(floor(place.x * 1.5) * 2.3 + floor(clock * 5.0) * 1.7);
-		if (abs(line) < 0.34 + 0.30 * broken) result = mix(result, mix(tint, vec3(1.0), 0.72) * (0.55 + 0.45 * daylight), 0.82);
+		float high = 0.34 + 0.30 * broken;
+		if (abs(line) < high) {
+			if (!lamps) result = mix(result, mix(tint, vec3(1.0), 0.72), 0.82);
+			else {
+				// A lip of water drawn up against the body: clear at its foot, where the wet body shows through, and broken to white
+				// along its crest. White water scatters what falls on it from all sides and has no light of its own. Its slope turns
+				// with the ripple, so lamps run along it, and it is never one flat tone.
+				float rise = -line / high, crest = smoothstep(-0.35, 0.85, rise + 0.35 * sin(floor(place.x * 2.0) * 1.9 - clock * 3.1));
+				vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour;
+				vec3 lip = normalize(vec3(cos(place.x * 0.8 + clock * 2.2) * 0.45, -0.25 - 0.70 * rise, 0.70)), falls = max(vec3(dot(lip.xy, la.xy), dot(lip.xy, la.zw), dot(lip.xy, lb.xy)) + lip.z * lb.z * came, vec3(0.0));
+				vec3 white = mix(tint, vec3(1.0), 0.30 + 0.45 * crest) * (0.42 * open_day + 0.30 * came + 1.9 * falls);
+				result = mix(result * mix(vec3(0.58, 0.68, 0.80), tint, 0.35), white, 0.22 + 0.50 * crest) + sheen_of(lip, came, la, lb, 0.24, 0.24) * mix(tint, vec3(1.0), 0.75);
+			}
+		}
 	}
 	result = mix(result, paint * (0.75 + 0.55 * glow) + vec3(0.10) * glow, clamp(glow, 0.0, 1.0) * (under > 0.0 ? 0.75 : 1.0));
 	float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.3, 0.0, 0.45));

@@ -352,6 +352,23 @@ func run() -> void:
 		var shadow_pixel := output.get_texture().get_image().get_pixel(16,20)
 		var expected := 0.5 if material in [95,97,100,101,114,119] else 1.0
 		expect(absf(shadow_pixel.r-expected) < 0.035,"Architectural shadow material%d expected%.2f got%s" % [material,expected,str(shadow_pixel)])
+	# The whole catalogue in one picture, one material a cell. Numbers above 255 need the high byte.
+	mask_image = Image.create(64,64,false,Image.FORMAT_RGB8)
+	for material: int in CyberMaterialOptics.STATE.size(): mask_image.set_pixel(material%64,material/64,Color8(material & 255,0,material >> 8))
+	mask_texture = ImageTexture.create_from_image(mask_image)
+	for id: String in drawables: drawables[id].material.set_shader_parameter("play_cells",mask_texture)
+	var sheet := ColorRect.new()
+	sheet.color = Color.WHITE
+	sheet.size = Vector2(64,64)
+	source.add_child(sheet)
+	await settle()
+	var whole := output.get_texture().get_image()
+	sheet.hide()
+	sheet.queue_free()
+	for material: int in CyberMaterialOptics.STATE.size():
+		var got := whole.get_pixel(material%64,material/64).r
+		var want := 1.0-0.5*CyberMaterialOptics.cast(material)
+		expect(absf(got-want) < 0.035,"Catalogue shadow material%d expected%.2f got%.2f" % [material,want,got])
 	config.shadow = 0.0
 	config.clarity = 1.0
 	renderer.configure(config,"play",document_planes,true)

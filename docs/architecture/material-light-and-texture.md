@@ -5,7 +5,7 @@ document-kind: contract
 scope: The opt-in Vulkan pass that gives materials relief, texture and local light, how scenery planes align with Play, and how the Display panel sizes the view and the window
 canonical-for: [material-relief-pass, material-shading-table, workbench-lighting-panel, workbench-display-panel, whole-pixel-cells, strata-plane-alignment, world-view-draw-order]
 last-reviewed: 2026-12-29
-related-documents: [../operations/full-material-pass.md, ../systems/materials-and-rule-kernels.md]
+related-documents: [depth-and-air.md, lamps-and-surfaces.md, ../operations/full-material-pass.md, ../systems/materials-and-rule-kernels.md]
 ---
 
 # Material light, texture and display sizing
@@ -37,11 +37,15 @@ are kept in `user://workbench/lighting.json`. A map may suggest its own values.
 | Lamp light | Fire, lava, neon and lit lamps light what is near, with direction |
 | Shadows | Solid cells block it; glass and leaves pass some in their own colour |
 | Daylight | Lower it for night |
-| Water mirror | Calm liquid shows the scenery above it. Machines draw their own reflection |
+| Water mirror | Calm liquid shows the lit picture above it. Machines draw their own reflection |
 | Foliage | Light through leaves, slow gusts, dew |
 | Texture | Each material's own surface, wear, stains and contact shadow |
 | Machine lamps | Headlamps, engine glow and charge light carried by the machines |
-| Torch at cursor | A light that follows the mouse |
+| Light at cursor | A light that follows the mouse, for editing |
+
+Glowing surfaces, light in the air, the marking of solid ground and darkness are in
+[Depth, light and air](depth-and-air.md). Long lamps, highlights, wetness, reflections and
+the pilot's torch are in [Lamps and surfaces](lamps-and-surfaces.md).
 
 ## Where does each material's response come from?
 

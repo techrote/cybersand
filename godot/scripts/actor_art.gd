@@ -32,6 +32,11 @@ var _trail := {}
 var _clock := 0.0
 var lamps: Array[Dictionary] = []     # what this frame's machines shine on the World
 var drawn := {}                       # actor ids painted this frame
+var casters := {}                     # actor id -> rows for actor_shadows.gd, of what is solid in the painting: no flame, no after-image
+var flames := {}                      # actor id -> rows of its flames, which light the room and hide nothing
+var trails := false                   # fading copies of an actor that the art marks for it. A matter of style, off unless asked for
+var _casting: Variant = null
+var _as := 0                          # how _sprite() records what it draws: 0 body, 3 flame
 
 static func ready_art() -> bool:
 	if _loaded: return not _data.is_empty()
@@ -89,6 +94,8 @@ func _ready() -> void:
 ## World pictures this frame: {cells, world_size} and, with the lighting pass on, {lit, way, window_origin, window_size, ambient}.
 func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene: Dictionary) -> void:
 	drawn.clear()
+	casters.clear()
+	flames.clear()
 	lamps.clear()
 	_points.clear(); _uvs.clear(); _colours.clear(); _indices.clear()
 	_ground_points.clear(); _ground_uvs.clear(); _ground_colours.clear(); _ground_indices.clear()
@@ -128,7 +135,7 @@ func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene:
 		var model := str(row[0].get("model",""))
 		if not _data.models.has(model) or row.any(func(p: Dictionary) -> bool: return bool(p.get("water_composed",false))): continue
 		_machine(id,_data.models[model],row,Rect2(origin,view).grow(90.0))
-	for id: int in _trail.keys(): if not drawn.has(id): _trail.erase(id)
+	for id: int in _trail.keys(): if not trails or not drawn.has(id): _trail.erase(id)
 	_flush(area)
 
 func receive_light(light: Dictionary) -> void:
@@ -136,10 +143,17 @@ func receive_light(light: Dictionary) -> void:
 	for layer: Control in [self,_mirror]:
 		var paint: ShaderMaterial = layer.material
 		paint.set_shader_parameter("lamps",lamps)
-		paint.set_shader_parameter("lamp_colour",lamp_colour)
-		paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45 if lamps else 1.0)
+		paint.set_shader_parameter("lamp_colour",lamp_colour*float(light.get("seen",1.0)))
+		paint.set_shader_parameter("open_day",clampf(float(light.get("ambient",1.0)),0.0,1.0) if lamps else 1.0)
+		paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45*clampf(float(light.get("actor",1.0)),0.0,1.0) if lamps else 1.0)
 		if lamps:
-			for key: String in ["lit","way","window_origin","window_size"]: paint.set_shader_parameter(key,light[key])
+			for key: String in ["lit","way","lean_a","lean_b","gloss","window_origin","window_size"]: if light.has(key): paint.set_shader_parameter(key,light[key])
+		# The air in front of an actor and the light behind it, as on everything else that stands in Play.
+		paint.set_shader_parameter("air_on",lamps and light.get("air") is Texture2D)
+		if light.get("air") is Texture2D: for key: String in ["air","air_cells","air_thick","rim"]: paint.set_shader_parameter(key,light[key])
+	(_mirror.material as ShaderMaterial).set_shader_parameter("squeeze",float(light.get("reflect",0.0)))
+	# A body with a shadow of its own needs no dark blob under each part. The landing mark below a falling one stays.
+	(_ground.material as ShaderMaterial).set_shader_parameter("blobs",1.0-clampf(float(light.get("cast",0.0)),0.0,1.0))
 
 func _flush(area: Vector2) -> void:
 	for row: Array in [[self,_points,_uvs,_colours,_indices],[_mirror,_points,_uvs,_colours,_indices],[_ground,_ground_points,_ground_uvs,_ground_colours,_ground_indices]]:
@@ -158,6 +172,7 @@ func _sprite(region: Array, pose: Transform2D, size_: Vector2, light: float) -> 
 	for corner: Vector2 in [Vector2(-half.x,-half.y),Vector2(half.x,-half.y),half,Vector2(-half.x,half.y)]:
 		_points.append((pose*corner-_origin)*_scale)
 		_colours.append(Color(light,_tone.g,_tone.b,1.0))
+	if _casting != null: CyberActorShadows.part(_casting,pose,size_,_as,Rect2(region[0],region[1],region[2],region[3]),fmod(light,64.0)/31.0)
 	var w := Vector2(_data.size[0],_data.size[1])
 	var a := Vector2(region[0],region[1])/w
 	var b := Vector2(region[0]+region[2],region[1]+region[3])/w
@@ -204,7 +219,12 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 		for part: Dictionary in parts: if part.has("rollers"): stack.append([0.5,2,part])
 	stack.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var start := _points.size()
+	_casting = PackedFloat32Array()
+	_as = 3
 	_plumes(look,pose,thrust,charge,live)
+	flames[id] = _casting
+	_as = 0
+	_casting = PackedFloat32Array()
 	for row: Array in stack:
 		match int(row[1]):
 			0:
@@ -232,8 +252,10 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 		var follow := 1.0 if lamp[8] == "power" else thrust if lamp[8] == "thrust" else charge
 		if follow < 0.04: continue
 		var body: Transform2D = pose[lamp[0]]
-		lamps.append({"at":body*Vector2(float(lamp[1])*(turn if lamp[9] else 1.0),lamp[2]),"aim":body.basis_xform(Vector2(float(lamp[3])*(turn if lamp[9] else 1.0),lamp[4])).normalized(),
+		lamps.append({"actor":id,"at":body*Vector2(float(lamp[1])*(turn if lamp[9] else 1.0),lamp[2]),"aim":body.basis_xform(Vector2(float(lamp[3])*(turn if lamp[9] else 1.0),lamp[4])).normalized(),
 			"reach":float(lamp[5]),"cone":float(lamp[6]),"soft":0.22,"colour":Color(str(lamp[7])),"power":follow*float(lamp[10])})
+	casters[id] = _casting
+	_casting = null
 	if look.has("ring"):                 # charge lamps round the flywheel port light one after another
 		var ring: Array = look.ring
 		for i: int in 9:
@@ -242,7 +264,7 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 			_sprite(regions[ring[4]],(pose[ring[0]] as Transform2D).translated_local(Vector2(ring[1],ring[2])+Vector2.from_angle(a)*float(ring[3])),Vector2.ONE*(1.4 if on > 0.0 else 0.9),_pack(clampf(on,0.0,1.0)*1.6+0.05))
 	if cue.get("rope") is Vector2:
 		_between(pose[str(parts[0].part_id)]*Vector2(0,-parts[0].size.y*0.5),cue.rope,regions.rope,0.8,_pack(1.0))
-	if look.has("ghost"): _after_image(id,start,cue)
+	if trails and bool(look.get("ghost",false)): _after_image(id,start,cue)
 
 # Every link rides the real belt: its place comes from the measured tread phase, its lean from the path under it.
 func _tracks(part: Dictionary, art: Array) -> void:

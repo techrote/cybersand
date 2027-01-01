@@ -37,6 +37,8 @@ var _hard_surface_chunk_bodies: Array[RID] = []
 var _hard_surface_chunk_shape_rids: Array = []
 var _hard_surface_chunk_body_shape_rids: Array = []
 var _hard_surface_chunk_rectangles: Array = []
+# For pictures of the installed colliders. Noted only after the server has the shapes.
+var collision_cover := preload("res://scripts/collision_cover_log.gd").new()
 var _installed_hard_surface_chunk_snapshot: PackedInt32Array = PackedInt32Array()
 var _pending_hard_surface_chunk_snapshot: PackedInt32Array = PackedInt32Array()
 var _pending_hard_surface_scan_cursor: int = 0
@@ -455,6 +457,7 @@ func rebuild_hard_surface_colliders_from_rectangles_chunked(
 		if not _replace_hard_surface_chunk_shapes(chunk_index, next_rectangles):
 			return -1
 		_hard_surface_chunk_rectangles[chunk_index] = next_rectangles
+		collision_cover.note(chunk_index)
 
 	_hard_surface_shape_count = 0
 	for chunk_shapes: Array in _hard_surface_chunk_shape_rids:
@@ -547,6 +550,7 @@ func process_hard_surface_collider_budget(
 			if not _replace_hard_surface_chunk_shapes(chunk_index, next_rectangles):
 				break
 			_hard_surface_chunk_rectangles[chunk_index] = next_rectangles
+			collision_cover.note(chunk_index)
 			_hard_surface_shape_count += (
 				next_rectangles.size() / 4 - previous_shape_count
 			)
@@ -573,6 +577,14 @@ func process_hard_surface_collider_budget(
 		_pending_hard_surface_chunk_snapshot = PackedInt32Array()
 		_hard_surface_install_failure = ""
 	return processed
+
+
+# Read only. The installed tiles by number, and the rectangles of one.
+func collision_tiles() -> Array: return range(_hard_surface_chunk_rectangles.size())
+
+
+func collision_tile(id: int) -> PackedInt32Array:
+	return _hard_surface_chunk_rectangles[id] if id >= 0 and id < _hard_surface_chunk_rectangles.size() else PackedInt32Array()
 
 
 func pending_hard_surface_chunks() -> int:
@@ -881,6 +893,7 @@ func _destroy_chunk_hard_surface_colliders() -> void:
 	_hard_surface_chunk_shape_rids.clear()
 	_hard_surface_chunk_body_shape_rids.clear()
 	_hard_surface_chunk_rectangles.clear()
+	collision_cover.all()
 	_installed_hard_surface_chunk_snapshot = PackedInt32Array()
 	_pending_hard_surface_chunk_snapshot = PackedInt32Array()
 	_pending_hard_surface_scan_cursor = 0
@@ -1178,6 +1191,7 @@ func clear_state() -> void:
 	_hard_surface_chunk_shape_rids.clear()
 	_hard_surface_chunk_body_shape_rids.clear()
 	_hard_surface_chunk_rectangles.clear()
+	collision_cover.all()
 	_installed_hard_surface_chunk_snapshot = PackedInt32Array()
 	_pending_hard_surface_chunk_snapshot = PackedInt32Array()
 	_pending_hard_surface_scan_cursor = 0

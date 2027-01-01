@@ -3474,6 +3474,7 @@ func _world_input(event: InputEvent) -> void:
 		if is_instance_valid(lab) and lab.visible and lab.world_input(event): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if is_instance_valid(breakable) and breakable.world_input(event): return
+	if is_instance_valid(lighting) and lighting.world_input(event): return
 	if is_instance_valid(light_rig) and light_rig.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return

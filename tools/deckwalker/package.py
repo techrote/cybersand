@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
 from package import CONSOLE, ENGINE, PLAYER, game, git, sha
 
 
-def stage(out, engine, industry=False, pressure=False, evidence=None):
+def stage(out, engine, industry=False, pressure=False, evidence=None, depth=False):
     revision = git("rev-parse", "HEAD").decode().strip()
     out.mkdir(parents=True, exist_ok=False)
     info = game(out / "Play", revision)
@@ -39,6 +39,11 @@ def stage(out, engine, industry=False, pressure=False, evidence=None):
         starts = [("01 Pressure District", "--map=pressure"), ("02 Workbench", "--workbench"),
                   ("03 Equipment Lab", "--map=equipment-lab"), ("04 Industry", "--map=industry"),
                   ("05 Original Annex", "--map=deckwalker")]
+    if depth:
+        starts = [("01 Rainworks", "--map=rainworks"), ("02 Lumen Hollow", "--map=lumen-hollow"), ("03 Light Bench", "--map=light-bench"),
+                  ("04 Night Works", "--map=night-works"), ("05 Night Garden", "--map=night-garden"), ("06 Pressure District", "--map=pressure"),
+                  ("07 Depth Laboratory", "--map=depth-lab"), ("08 Rainworks Coarse", "--map=rainworks --picture=performance"),
+                  ("09 Workbench", "--workbench"), ("10 Plain picture", "--map=depth-lab --plain")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
@@ -50,12 +55,20 @@ def stage(out, engine, industry=False, pressure=False, evidence=None):
             f'--log-file "%CD%\\Profile\\play.log" -- {target} --desk --pilot-by-instance --lighting\n'
             'if errorlevel 1 pause\n'
         )
+        if target.endswith(" --plain"):
+            launcher = (launcher.replace(" --plain", "").replace(" --lighting", "")
+                        .replace("forward_plus", "gl_compatibility").replace("--rendering-driver vulkan", "--rendering-driver opengl3"))
         (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
-    guide_name = "pressure" if pressure else "industry" if industry else "deckwalker"
+    guide_name = "depth-evaluation" if depth else "pressure" if pressure else "industry" if industry else "deckwalker"
     guide = git("show", f"{revision}:docs/operations/{guide_name}.md").decode("utf8")
     # Keep the evaluator short and self-contained. Resolve companion
     # references against the same Git revision packaged here.
-    if pressure:
+    if depth:
+        text = "# Depth and darkness evaluation\n" + guide.split("# Depth and darkness evaluation\n", 1)[1]
+        text += f"\nSource commit `{revision}`. See binding.json for all file digests.\n"
+        if evidence is not None:
+            shutil.copytree(evidence, out / "Views")
+    elif pressure:
         text = guide.split("# Pressure District\n", 1)[1].split("## Authoring", 1)[0]
         text = "# Pressure District\n" + text + f"\nSource `{revision}`. See binding.json for file digests.\n"
         author = guide.split("## Authoring", 1)[1].split("## Qualification", 1)[0]
@@ -93,7 +106,8 @@ if __name__ == "__main__":
     starts.add_argument("--pressure", action="store_true", help="Include Pressure District, Workbench, Industry and Annex starts")
     parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
     starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
+    starts.add_argument("--depth", action="store_true", help="Include the lighting maps, the two nights, the Depth Laboratory and Pressure District")
     options = parser.parse_args()
-    if options.evidence and not options.pressure:
-        parser.error("--evidence requires --pressure")
-    stage(options.destination.resolve(), options.engine.resolve(), options.industry, options.pressure, options.evidence)
+    if options.evidence and not (options.pressure or options.depth):
+        parser.error("--evidence requires --pressure or --depth")
+    stage(options.destination.resolve(), options.engine.resolve(), options.industry, options.pressure, options.evidence, options.depth)

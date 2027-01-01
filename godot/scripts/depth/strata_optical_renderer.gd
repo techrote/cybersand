@@ -255,6 +255,7 @@ func _apply() -> void:
 		if not _materials.has(id):
 			var material := ShaderMaterial.new()
 			material.shader = OPTICAL_SHADER
+			material.set_shader_parameter("optics",CyberMaterialOptics.texture())
 			_materials[id] = material
 			_uniforms[id] = {}
 		_drawables[id].material = _materials[id]

@@ -1,20 +1,40 @@
 class_name CyberLightFixtures
 extends RefCounted
 
-## Lights an author places: spots, strips, patterned projectors, and a key light from the sky.
+## Lights an author places: spots, tubes, panels, patterned projectors, and a key light from the sky.
 ## They are part of the layered scene and saved with it. Presentation only: nothing here reaches
 ## the simulation. Desktop Compatibility stores the list. Web can preview its unshadowed beams.
-const KINDS := ["spot","strip","projector","key"]
-const KIND_NAMES := ["Spot","Strip","Projector","Sky key"]
+## light_emitters.gd turns them into the finite sources the Vulkan pass lights with. pack() below is the older form, a few
+## points along a tube: the web preview and the legacy picture still use it.
+const KINDS := ["spot","strip","projector","key","panel"]
+const KIND_NAMES := ["Spot","Tube or strip","Projector","Sky key","Panel"]
 const PATTERNS := ["none","bars","grid","fan","dots","hazard","caustic"]
 const PATTERN_NAMES := ["Plain","Bars","Window grid","Turning fan","Perforated","Hazard stripes","Water ripple"]
-const MOST := 12
-const SLOTS := 24                  # a strip is lit from three points along it
+const PROFILES := ["even","diffuse","focused"]
+const PROFILE_NAMES := ["Even","Diffuse","Focused, with spill"]
+const MOST := 20
+const SLOTS := 24                  # older form: a strip is lit from three points along it
 const BINS := 2048                 # rays round a light, or across a key light
 # name, least, most, default
 const RANGES := {"aim":[-360.0,360.0,90.0],"spread":[4.0,360.0,50.0],"reach":[24.0,2400.0,360.0],"falloff":[0.0,2.0,0.8],
 	"soft":[0.0,1.0,0.25],"strength":[0.0,4.0,1.4],"scale":[0.25,4.0,1.0],"drift":[-2.0,2.0,0.0],"length":[4.0,512.0,64.0]}
 const KEYS := ["kind","name","on","at","aim","spread","reach","falloff","soft","strength","colour","pattern","scale","drift","length","shadows","mounted"]
+# Optional, and absent from lamps that stand in Play: it hangs on the wall behind. It lights that wall past whatever stands in
+# front, and Play takes only an edge of it.
+const REAR := "rear"
+# The others a lamp may leave out. "width" is the short side of a panel. "flicker" is how badly a tube is failing.
+const OPTIONAL := {"rear":false,"width":16.0,"flicker":0.0,"profile":"even"}
+const EXTRA := {"width":[1.0,256.0],"flicker":[0.0,1.0]}
+# Ready-made lamps for the Add list: a name, the kind, and what differs from a fresh one.
+const STARTERS := [
+	["Fluorescent tube","strip",{"length":56.0,"spread":176.0,"reach":210.0,"strength":1.5,"soft":0.25,"colour":"d6efff","profile":"diffuse"}],
+	["Ceiling panel","panel",{"length":72.0,"width":8.0,"spread":150.0,"reach":280.0,"strength":1.3,"soft":0.45,"colour":"f0f4ff","profile":"diffuse"}],
+	["Lit sign","panel",{"length":60.0,"width":22.0,"spread":360.0,"reach":170.0,"strength":0.9,"soft":0.3,"colour":"ff5fb4"}],
+	["Narrow spot","spot",{"spread":24.0,"reach":520.0,"strength":2.4,"soft":0.12,"colour":"fff0d2","profile":"focused"}],
+	["Low industrial strip","strip",{"length":120.0,"aim":270.0,"spread":120.0,"reach":110.0,"strength":0.9,"soft":0.2,"colour":"ffb45e"}],
+	["Louvred wash","strip",{"length":120.0,"spread":26.0,"reach":340.0,"strength":1.4,"soft":0.3,"colour":"cfe2ff"}],
+	["Failing tube","strip",{"length":48.0,"spread":176.0,"reach":190.0,"strength":1.4,"soft":0.25,"colour":"cfeaff","profile":"diffuse","flicker":0.6}],
+	["Luminous growth","panel",{"length":34.0,"width":26.0,"spread":360.0,"reach":150.0,"strength":0.75,"soft":1.0,"falloff":1.1,"colour":"6ff5d2"}]]
 
 
 static func fresh(kind: String, at: Vector2) -> Dictionary:
@@ -24,13 +44,34 @@ static func fresh(kind: String, at: Vector2) -> Dictionary:
 		"strip": light.merge({"spread":170.0,"reach":180.0,"soft":0.6,"colour":"bfe8ff","strength":1.0},true)
 		"projector": light.merge({"spread":34.0,"reach":620.0,"soft":0.08,"colour":"4fe9ff","pattern":"grid","strength":1.8},true)
 		"key": light.merge({"aim":62.0,"soft":0.3,"colour":"b9c8ff","strength":0.7},true)
+		"panel": light.merge({"spread":150.0,"reach":260.0,"soft":0.4,"colour":"eaf3ff","strength":1.2,"width":16.0},true)
 	return light
+
+
+static func starter(index: int, at: Vector2) -> Dictionary:
+	var row: Array = STARTERS[index]
+	var light := fresh(row[1],at)
+	light.merge(row[2],true)
+	light.name = row[0]
+	return light
+
+
+static func _sound(light: Dictionary) -> bool:
+	for key: Variant in light:
+		if key is String and key in KEYS: continue
+		if not OPTIONAL.has(key): return false
+		var value: Variant = light[key]
+		if EXTRA.has(key):
+			if not (value is int or value is float) or not is_finite(value) or value < EXTRA[key][0] or value > EXTRA[key][1]: return false
+		elif key == REAR and not value is bool: return false
+		elif key == "profile" and (not value is String or value not in PROFILES): return false
+	return true
 
 
 static func valid(value: Variant, extent: Vector2i) -> bool:
 	if not value is Array or value.size() > MOST: return false
 	for light: Variant in value:
-		if not light is Dictionary or light.size() != KEYS.size() or not light.has_all(KEYS): return false
+		if not light is Dictionary or not light.has_all(KEYS) or not _sound(light): return false
 		if not light.kind is String or light.kind not in KINDS or not light.pattern is String or light.pattern not in PATTERNS: return false
 		if not light.name is String or light.name.length() > 40: return false
 		if not light.colour is String or light.colour.length() != 6 or not light.colour.is_valid_hex_number(false): return false
@@ -50,6 +91,7 @@ static func canonical(lights: Array) -> Array:
 		var row := {}
 		for key: String in KEYS: row[key] = float(light[key]) if RANGES.has(key) else light[key]
 		row.at = [int(light.at[0]),int(light.at[1])]
+		for key: String in OPTIONAL: if light.has(key) and light[key] != OPTIONAL[key]: row[key] = float(light[key]) if EXTRA.has(key) else light[key]
 		out.append(row)
 	return out
 
@@ -66,7 +108,7 @@ static func share(lights: Array, power: float = 1.0) -> PackedInt32Array:
 			out[i] = 1
 			free -= 1
 	for i: int in lights.size():
-		if out[i] == 1 and lights[i].kind == "strip" and free >= 2:
+		if out[i] == 1 and lights[i].kind in ["strip","panel"] and free >= 2:
 			out[i] = 3
 			free -= 2
 	return out
@@ -88,7 +130,7 @@ static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0,
 		var aim := Vector2.from_angle(angle)
 		var at := Vector2(light.at[0],light.at[1])+Vector2(0.5,0.5)
 		var colour := Color.html(light.colour).srgb_to_linear()*float(light.strength)*power
-		var end := [colour.r,colour.g,colour.b,1.0 if light.shadows else 0.0,
+		var end := [colour.r,colour.g,colour.b,2.0 if light.get(REAR,false) else 1.0 if light.shadows else 0.0,
 			PATTERNS.find(light.pattern),float(light.scale),fmod(clock*float(light.drift),TAU*64.0),float(light.falloff)]
 		if light.kind == "key":
 			var across := Vector2(-aim.y,aim.x)
@@ -103,7 +145,10 @@ static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0,
 			var place := at+Vector2(-aim.y,aim.x)*float(light.length)*(float(part)-1.0)/3.0 if parts == 3 else at
 			var half := deg_to_rad(float(light.spread))*0.5
 			rows.append_array([place.x,place.y,float(light.reach),-1.0 if light.mounted else 0.0,aim.x,aim.y,-2.0 if light.spread >= 359.0 else cos(half),float(light.soft)]+end)
-			if light.kind == "strip": for i: int in 3: rows[rows.size()-8+i] *= 0.42 if parts == 3 else 1.26      # as bright either way
+			if light.kind in ["strip","panel"]:
+				for i: int in 3: rows[rows.size()-8+i] *= 0.42 if parts == 3 else 1.26      # as bright either way
+				# Each point stands for its share of the tube, so its edge of shade is at least that wide and three never show as three.
+				rows[rows.size()-9] = maxf(float(light.soft),minf(float(light.length)/(130.0 if parts == 3 else 52.0),1.6))
 			_record(rows,light,_touches(rows,rows.size()-16,window,bins))
 	return rows
 
@@ -114,7 +159,7 @@ static func _record(rows: PackedFloat32Array, light: Dictionary, visible: bool) 
 	if not visible: return
 	if light.mounted: rows[1] += bit
 	rows[2] += bit
-	if light.shadows: rows[3] += bit
+	if light.shadows and not light.get(REAR,false): rows[3] += bit
 
 
 # Reject only rectangles wholly outside the traced rays, including cone padding

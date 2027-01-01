@@ -12,6 +12,7 @@ var _bench: Control
 var _fronts := {}
 var _serial := 0
 var _turn := 0
+var _keep := 1.0
 
 
 func mount(bench: Control) -> void:
@@ -175,6 +176,7 @@ func _redraw_fronts() -> void:
 		if entry.phase == "waiting": opacity = 0.22
 		elif entry.phase == "cosmetic": opacity = clampf((COSMETIC_TURNS-(_turn-entry.start))/24.0,0.0,1.0)
 		piece.mat.set_shader_parameter("front_opacity",opacity)
+		piece.mat.set_shader_parameter("front_keep",_keep)
 		var role: String = entry.source.get("traversal","") if entry.phase == "attached" else ""
 		piece.mat.set_shader_parameter("front_role",Document.TRAVERSAL.find(role)+1)
 
@@ -187,6 +189,12 @@ func _process(_delta: float) -> void:
 	var zoom := size/Vector2(host.current_view_size)
 	var mapping := Transform2D(Vector2(zoom.x,0),Vector2(0,zoom.y),-host.presentation_camera_origin()*zoom)
 	frame(mapping,not host.paused)
+	# With the lighting pass on, daylight and the panel's "Actors in the dark" say how much of the marking shows unlit.
+	var relief: Variant = host.get("material_relief")
+	var keep := clampf(float(relief.settings.ambient)+0.5*float(relief.settings.actor),0.0,1.0) if is_instance_valid(relief) and relief.visible else 1.0
+	if keep != _keep:
+		_keep = keep
+		for piece: Dictionary in _pieces.values(): piece.mat.set_shader_parameter("front_keep",keep)
 	_present_actor(zoom)
 
 
@@ -268,20 +276,22 @@ uniform float front_opacity = 1.0;
 uniform int front_role = 0;
 uniform float front_pixel = 0.5;
 uniform bool front_fade = false;
+uniform float front_keep = 1.0; // Share of its painted marking a deck or ladder keeps without light.
 vec4 front_face(vec4 face, vec2 p) {
+	float keep = clamp(front_keep+1.5*dot(face.rgb,vec3(0.3,0.59,0.11)),0.0,1.0);
 	vec2 edge = min(floor(p),vec2(piece_size)-1.0-floor(p));
 	if (min(edge.x,edge.y) < 1.0) face.rgb *= 0.66;
-	if (all(equal(edge,vec2(1.0)))) face.rgb = mix(face.rgb,vec3(0.95,0.80,0.51),0.75);
+	if (all(equal(edge,vec2(1.0)))) face.rgb = mix(face.rgb,vec3(0.95,0.80,0.51)*keep,0.75);
 	// The authored material remains visible. Open spaces between ladder
 	// rungs and a thin lit edge distinguish climbing, jumping and trim.
 	if (front_role == 3) {
 		float rung = mod(floor(p.y), 4.0);
 		if (edge.x >= 1.0 && rung > 0.0) face.a *= 0.18;
-		else if (rung == 0.0) face.rgb = mix(face.rgb,vec3(0.94,0.75,0.44),0.48);
+		else if (rung == 0.0) face.rgb = mix(face.rgb,vec3(0.94,0.75,0.44)*keep,0.48);
 	} else if (front_role > 0 && p.y < 1.0) {
 		vec3 band = front_role == 2 && mod(floor(p.x),8.0) < 2.0 ?
 			vec3(0.36,0.95,0.83) : vec3(0.94,0.75,0.44);
-		face.rgb = mix(face.rgb,band,0.55);
+		face.rgb = mix(face.rgb,band*keep,0.55);
 	}
 	face.a *= front_opacity;
 	if (front_parts == 0 || front_opacity < 0.4) return face;
@@ -303,8 +313,8 @@ vec4 front_face(vec4 face, vec2 p) {
 	}
 	if (front_fade) face.a *= mix(0.50,1.0,smoothstep(0.0,2.0,d));
 	if (d <= 0.0) {
-		face.rgb = mix(face.rgb,vec3(0.02,0.11,0.14),0.72);
-		if (d >= -front_pixel) face = vec4(0.60,1.0,0.88,front_opacity);
+		face.rgb = mix(face.rgb,vec3(0.02,0.11,0.14)*keep,0.72);
+		if (d >= -front_pixel) face = vec4(vec3(0.60,1.0,0.88)*keep,front_opacity);
 	}
 	return face;
 }

@@ -115,7 +115,7 @@ do not operate the panel. See [Workbench Strata ownership](../../systems/strata-
 The [v2 writer](../../../tools/exemplar_maps/art.py#L363) records optional
 light fixtures using the same shape as [lit variants](../../../tools/exemplar_maps/variants.py#L11).
 One key and eight directional spots are below the
-[12-fixture limit](../../../godot/scripts/light_fixtures.gd#L7). The
+[20-fixture limit](../../../godot/scripts/light_fixtures.gd#L15). The
 Workbench lighting pass controls shadows, haze and bloom. Compatibility
 retains the light list but omits this lighting pass. The miniature in the
 [map picker](../../../godot/scripts/workbench_playbook_art.gd#L127) is a

@@ -1794,6 +1794,14 @@ func _install_required_terrain(required: Array) -> Dictionary:
 	return {"accepted":true,"chunks":receipts}
 
 
+# Read only. This owner keeps its terrain apart from the ordinary bridge it extends, so it answers for its own tiles.
+func collision_tiles() -> Array: return _material_terrain.keys() if _material_host != null else super.collision_tiles()
+
+
+func collision_tile(id: int) -> PackedInt32Array:
+	return _material_terrain.get(id,{}).get("rectangles",PackedInt32Array()) if _material_host != null else super.collision_tile(id)
+
+
 func _install_material_terrain(receipts: bool = true) -> Dictionary:
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_terrain")
@@ -1902,6 +1910,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 				_cost("terrain_place_usec",Time.get_ticks_usec()-placing)
 				if not _terrain_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
 				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
+				collision_cover.note(id)
 				_wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
 				continue
@@ -1927,6 +1936,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			if not previous.is_empty():
 				previous.node.free()
 			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":placed,"served":served_covers}
+			collision_cover.note(id)
 			if not previous.is_empty(): _wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 		var installed: Dictionary = _material_terrain[id]
 		if not _terrain_shapes_match(installed.node.get_rid(),installed.placed):
@@ -1939,6 +1949,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			var retired: Dictionary = _material_terrain[old_id]
 			retired.node.free()
 			_material_terrain.erase(old_id)
+			collision_cover.note(int(old_id))
 	if chunks.is_read_only():
 		# The lists for the read back name every tile of the World. When the grid they
 		# name differs from this one in a few rows, only those rows are written again.
@@ -2698,6 +2709,7 @@ func _finish_material_retirement() -> void:
 	_material_bodies.clear()
 	_installed_grid = []
 	_material_terrain.clear()
+	collision_cover.all()
 	_material_frame.clear()
 	_material_host = null
 	_material_world_custody = null

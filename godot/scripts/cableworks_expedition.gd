@@ -11,7 +11,7 @@ const CENTRE := Vector2i(Yard.EXTENT.x, EXTENT.y - Foundry.EXTENT.y)
 const EAST := Vector2i(EXTENT.x - City.EXTENT.x, 0)
 const SPAWN := Yard.SPAWN + Vector2(WEST)
 
-# The lighting document holds twelve fixtures. Keep the four local lamps
+# The lighting document held twelve fixtures when this was laid out. Keep the four local lamps
 # nearest each site's main work areas. All emissive materials remain intact.
 class District extends RefCounted:
 	var kit: RefCounted

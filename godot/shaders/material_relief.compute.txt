@@ -4,6 +4,8 @@
 // The surface functions between the BEGIN/END marks are copied from material_palette.gdshader by
 // tools/material_render/sync_surface.py, so a groove here is the groove that is drawn.
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+// Each stage is built by itself from this one source. Built together, the small ones were a fifth slower.
+layout(constant_id = 0) const int ONLY = 2;
 layout(set = 0, binding = 0) uniform sampler2D cells;       // material, condition
 layout(set = 0, binding = 1) uniform sampler2D looks;       // authored look
 layout(set = 0, binding = 2) uniform sampler2D look_lut;
@@ -22,19 +24,51 @@ layout(set = 0, binding = 14, rgba16f) uniform image2D skin;       // Play grid:
 layout(set = 0, binding = 15, rgba16f) uniform image2D wall_skin;  // the same for the back wall
 layout(set = 0, binding = 16, std430) readonly buffer Lamps { vec4 count; vec4 row[]; } lamps;       // carried by machines, three rows each: place, reach, cone | aim, softness | colour
 layout(set = 0, binding = 17) uniform sampler2D reach_map;   // one row a placed light, from fixture_shadow.compute.txt
-layout(set = 0, binding = 18, std430) readonly buffer Lights { vec4 count; vec4 row[]; } lights;     // four rows each, see light_fixtures.gd
+layout(set = 0, binding = 18, std430) readonly buffer Lights { uvec4 head; vec4 lamp[192]; vec4 station[64]; uint dirty[64]; } lights;     // six rows a lamp, see light_emitters.gd
 layout(set = 0, binding = 19, rgba16f) uniform image2D beam;       // what the placed lights send through this cell's air, and how much smoke, steam or dust hangs about it
 layout(set = 0, binding = 20, rgba16f) uniform image2D aux;        // flame here, how well it is fed, wetness (in air: thickness of the cloud), condition (in air: soot, plus twice the share of steam in 31sts)
 layout(set = 0, binding = 21) uniform sampler2D pieces;            // silhouettes of loose pieces on the World's grid
 layout(set = 0, binding = 22, r32ui) uniform uimage2D seen;        // what each cell was when its surface was last worked out
 layout(set = 0, binding = 23, r32ui) uniform uimage2D wall_seen;   // the same for the back wall
+layout(set = 0, binding = 24, rgba16f) uniform writeonly image2D medium_glow;  // what radiance_field.compute.txt walks through: light given off a cell, a: share that is solid body
+layout(set = 0, binding = 25, rgba16f) uniform writeonly image2D medium_veil;  // light lost a cell, by colour
+layout(set = 0, binding = 26) uniform sampler2D area_light;  // its result, times how open the place is; a: that openness
+layout(set = 0, binding = 27) uniform sampler2D area_way;
+layout(set = 0, binding = 28) uniform sampler2D actors;      // outlines of actors, two texels a cell of the window
+layout(set = 0, binding = 29) uniform sampler2D actor_map;   // where each ray enters an actor and has left it, see actor_shadow.compute.txt
+layout(set = 0, binding = 30, rgba16f) uniform writeonly image2D rear_glow;   // the same medium for lamps on the rear layers, which shine past what stands in front of them
+layout(set = 0, binding = 31, rgba16f) uniform writeonly image2D rear_veil;
+layout(set = 0, binding = 32) uniform sampler2D rear_light;
+layout(set = 0, binding = 33) uniform sampler2D rear_way;
+layout(set = 0, binding = 34, rgba16f) uniform writeonly image2D far_glow;    // the coarse medium round the window, for light from off screen
+layout(set = 0, binding = 35, rgba16f) uniform writeonly image2D far_veil;
+layout(set = 0, binding = 36, rgba16f) uniform writeonly image2D far_rear;
+layout(set = 0, binding = 37) uniform sampler2D reach_brief; // nearest and farthest stop of every 16 and every 64 rays of reach_map
+layout(set = 0, binding = 38) uniform sampler2D actor_brief;
+layout(set = 0, binding = 39) uniform sampler2D area_way_b;  // area_way holds where red and green come from, this one blue
+layout(set = 0, binding = 40) uniform sampler2D rear_way_b;
+layout(set = 0, binding = 41, rgba16f) uniform writeonly image2D lean_a;     // for each colour by itself, how much of it comes from where: red, green
+layout(set = 0, binding = 42, rgba16f) uniform writeonly image2D lean_b;     // blue, then how far from the side the light comes in all
+layout(set = 0, binding = 43, rgba16f) uniform writeonly image2D gloss;      // highlights of every lamp on the surface here, a: how much they take its colour
+layout(set = 0, binding = 44, rgba16f) uniform writeonly image2D film;       // the same on a film of water, or on water itself
+layout(set = 0, binding = 45, std430) readonly buffer More { vec4 shift; vec4 eye; vec4 how; vec4 weather; uvec4 crowd; } more;     // whole and part cells the wall sits from Play | middle of the view, lean of a look toward its edge, relief | strength of highlights, of wet films, seconds since the last frame, emitters as shapes | rain-wet, its clock
+layout(set = 0, binding = 46) uniform sampler2D surfaces;    // two rows a stock and two a look, see material_surface.gd
+layout(set = 0, binding = 47) uniform sampler2D actor_glow;  // what shines on the actors of this frame, two texels a cell
+layout(set = 0, binding = 48, rgba16f) uniform image2D sheen;       // water on the surface, cells below an open top, how stirred a liquid is, falling liquid or a fresh break
+layout(set = 0, binding = 49) uniform sampler2D sheen_before;
+layout(set = 0, binding = 50, std430) readonly buffer Bodies { vec4 body[]; } bodies;    // actors that cast, as boxes in World cells
+layout(set = 0, binding = 51, std430) readonly buffer List { uint count; uint none[3]; uvec2 block[]; } list;    // the blocks to light in this frame, from light_awake.compute.txt
+const int PAD = 256, FAR_GRAIN = 8;                          // cells beyond the window, cells a texel
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
-	ivec4 turn;                                                                  // work everything out afresh, frame number
+	ivec4 turn;                                                                  // work everything out afresh, frame number, cells a texel of the medium (0: glowing things are separate lamps), cells between probes
+	vec4 area;                                                                   // strength of glowing surfaces, softness of placed shadows, cells the window moved since light was last worked out
+	vec4 mood;                                                                   // colour a lit surface gives back, strength of living light, how much rear lamps keep to their layer, strength of actor shadows
 	ivec2 dress; int quality; int loose;                                         // whole cells the dressing sits from the Play grid; the rest of a cell is for the last step
 } push;
 const int TILE = 16;
+ivec2 block;                                                 // of 8 x 8 cells, in the window
 int reach_tiles() { return push.quality == 0 ? 4 : 6; }
 const ivec2 STEP[4] = ivec2[](ivec2(1, 0), ivec2(0, 1), ivec2(-1, 0), ivec2(0, -1));
 // BEGIN SURFACE
@@ -249,6 +283,7 @@ ivec4 front(ivec2 p) {
 ivec4 cell_of(ivec2 p, bool back) { return back ? behind(p) : front(p); }
 bool piece_at(ivec2 p) { return push.loose != 0 && texelFetch(pieces, clamp(p, ivec2(0), push.world - 1), 0).r > 0.02; }
 int play_at(ivec2 p) { vec3 c = texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).rgb; return byte_of(c.r) | (byte_of(c.b) << 8); }
+bool pours(int m) { float k = kind_of(m); return k > 0.4 && k < 0.6; }
 ivec2 carried = ivec2(0);                                  // what is drawn on the dressing stays on it when that slides
 float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p - carried), surface.y, surface.w) * surface.z; }
 
@@ -399,7 +434,7 @@ vec3 shine(ivec4 f) {
 		vec4 range = texelFetch(look_lut, ivec2(6, f.z), 0), live = texelFetch(look_lut, ivec2(5, f.z), 0);
 		if (range.y > range.x && live.a > 0.05) glow += live.rgb * live.a * clamp((float(f.w) - range.x) / (range.y - range.x), 0.0, 1.0);
 	}
-	return glow;
+	return is_leaf(kind_of(f.x)) ? glow * push.mood.y : glow;
 }
 // About one tube in fourteen is failing: long steady spells, then a stutter. Fire is left to breathe on its own.
 float flicker(ivec2 tile) {
@@ -411,6 +446,14 @@ void tile_stage(ivec2 at) {
 	ivec2 tile = push.origin / TILE + at;
 	if (any(greaterThanEqual(tile * TILE, push.world))) return;
 	vec3 colour = vec3(0.0); vec2 centre = vec2(0.0); float total = 0.0, flames = 0.0, clouds = 0.0;
+	if (push.turn.z > 0) {
+		// The area light needs no lamps here. Only flame and cloud are counted, for the cells that look for them.
+		for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
+			vec3 c = texelFetch(cells, min(tile * TILE + ivec2(x, y), push.world - 1), 0).rgb; int m = byte_of(c.r) | (byte_of(c.b) << 8);
+			flames += float(m == 6 || (c.g > 0.0 && m != 0 && trait(m, 4).a > 0.5)); clouds += float(m == 4 || m == 22);
+		}
+		imageStore(tile_colour, tile, vec4(0.0, 0.0, 0.0, flames)); imageStore(tile_place, tile, vec4(0.0, 0.0, 0.0, clouds)); return;
+	}
 	for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
 		ivec4 f = front(tile * TILE + ivec2(x, y)); if (f.y > 1) continue;                      // back walls and the vista do not light the room
 		vec3 glow = shine(f); float s = max(glow.r, max(glow.g, glow.b)); flames += float(f.x == 6 || (f.y == 0 && f.w > 0 && trait(f.x, 4).a > 0.5)); clouds += float(f.y == 0 && (f.x == 4 || f.x == 22));
@@ -423,12 +466,109 @@ void tile_stage(ivec2 at) {
 	imageStore(tile_colour, tile, vec4(mix(was_colour.rgb, colour, push.settle), flames));
 	imageStore(tile_place, tile, vec4(mix(was_place.xy, centre, was_place.z > 0.01 ? push.settle : 1.0), mix(was_place.z, total, push.settle), clouds));
 }
+// What light meets on its way through the picture, for radiance_field.compute.txt. Play alone stands in the way; a sign on
+// the dressing gives light into the room and hides nothing. A body is opaque a cell in, a pane takes its colour, and a
+// glowing body shines from its face.
+const float GAIN = 5.0;                                     // the field's light, in the units the lamps and the picture use
+void medium_stage(ivec2 at) {
+	int s = push.turn.z; vec3 given = vec3(0.0), lost = vec3(0.0); float body = 0.0;
+	// What arrived here last time goes on from here, in the colour of what it fell on. Nothing lit, nothing given back: this
+	// can carry light round a corner but never make any. Divided by the gain the field is shown with, every round returns well
+	// under two thirds of the last at any setting, so it always dies out.
+	vec3 back_ = vec3(0.0); ivec2 was_at = at * s + s / 2 + ivec2(push.area.zw), here = push.origin + at * s + s / 2;
+	if (push.mood.x > 0.0 && push.turn.x != 2 && all(greaterThanEqual(was_at, ivec2(0))) && all(lessThan(was_at, push.size))) back_ = imageLoad(lit, was_at).rgb * push.mood.x / (GAIN * max(push.area.x, 0.05));
+	if (back_.r + back_.g + back_.b > 0.0 && on(8)) {
+		// The wall behind faces the whole room, so a beam across it lights the room a little.
+		ivec4 w = front(min(here, push.world - 1)); if (w.y > 0) { ivec4 b = w.y == 1 ? w : behind(here - push.dress); if (b.x != 0) given += back_ * (0.35 + 0.65 * trait(b.x, 3).rgb) * 0.0011 * float(s * s); }
+	}
+	for (int y = 0; y < s; ++y) for (int x = 0; x < s; ++x) {
+		ivec2 p = push.origin + at * s + ivec2(x, y); if (any(greaterThanEqual(p, push.world))) continue;
+		if (piece_at(p)) { lost += vec3(3.0 * push.shadow); body += 1.0; continue; }
+		ivec4 f = front(p); if (f.y > 1) continue; vec3 glow = shine(f); float sum = 0.35;
+		if (f.x >= 77 && f.x <= 80) glow *= flicker(f.y == 1 ? (p - push.dress) / TILE : p / TILE);
+		if (f.y == 1) glow *= 1.0 - push.mood.z;                // the rest of it is in the rear field
+		if (f.y == 0) {
+			float k = kind_of(f.x); vec4 t = trait(f.x, 3);
+			float stops = is_leaf(k) ? 0.16 : k > 0.6 ? (t.a > 0.05 ? mix(0.34, 0.05, t.a) : 3.2) : k > 0.4 ? 0.035 : k > 0.25 ? 0.05 : 0.02;
+			if (stops > 1.0) body += 1.0;      // light is inside a pane as it is in the air
+			if (k > 0.6) glow += back_ * (0.3 + 0.7 * t.rgb) * 0.30;
+			else if (k > 0.4 && more.how.x > 0.0 && !pours(play_at(p - ivec2(0, 1)))) {
+				// Open water throws light back up in moving bands.
+				float band = sin(float(p.x) * 0.23 + push.clock * 1.3) + sin(float(p.x) * 0.11 - push.clock * 0.8 + 2.0); glow += back_ * 0.34 * max(0.35 + 0.5 * band, 0.0);
+			}
+			sum = max(sum, stops); lost += stops * push.shadow * (stops < 1.0 ? vec3(1.0) + 3.0 * (vec3(1.0) - t.rgb) : vec3(1.0)); 
+			// Fire, melt and lit panels shine through their own depth. Faint matter must not add up to a lamp merely by being deep.
+			if (k < 0.6 || (k > 0.97 && stops < 1.0)) glow *= smoothstep(0.10, 0.55, max(glow.r, max(glow.g, glow.b))) * 0.5;
+		}
+		given += glow * sum;
+	}
+	float share = 1.0 / float(s * s), man = 0.0;
+	if (push.mood.w > 0.0) { for (int k = 0; k < 4; ++k) man += texelFetch(actors, ivec2((vec2(at) + 0.25 + 0.5 * vec2(k & 1, k >> 1)) * float(s) * 2.0), 0).r * 0.25; man *= push.mood.w; }
+	if (more.weather.z > 0.0) { vec3 worn = vec3(0.0); for (int k = 0; k < 4; ++k) worn += texelFetch(actor_glow, ivec2((vec2(at) + 0.25 + 0.5 * vec2(k & 1, k >> 1)) * float(s) * 2.0), 0).rgb * 0.25; given += worn * float(s * s) * 0.55 * more.weather.z; }
+	imageStore(medium_glow, at, vec4(given, body) * share); imageStore(medium_veil, at, vec4(lost * share, man));
+}
+// What a rear layer gives off at a place, whatever stands before it: a tube behind a girder still lights the wall round it.
+vec3 rear_shine(ivec2 p) {
+	ivec2 q = p - push.dress; vec3 glow = vec3(0.0);
+	if (on(2) && all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.world))) {
+		vec3 c = texelFetch(dress_cells, q, 0).rgb; int m = byte_of(c.r) | (byte_of(c.b) << 8), look = 0;
+		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, q, 0).r); glow = shine(ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g))); if (m >= 77 && m <= 80) glow *= flicker(q / TILE); }
+	}
+	return glow * push.mood.z;
+}
+void rear_stage(ivec2 at) {
+	int s = push.turn.z; vec3 given = vec3(0.0), lost = vec3(0.0); float body = 0.0;
+	for (int y = 0; y < s; ++y) for (int x = 0; x < s; ++x) {
+		ivec2 p = push.origin + at * s + ivec2(x, y); if (any(greaterThanEqual(p, push.world))) continue;
+		given += rear_shine(p) * 0.35;
+		// Play stands in front of these lamps. Where the wall runs on behind it there is a gap for light to pass, and it takes a
+		// little. Where nothing is drawn behind, it is the end of the room, and closed.
+		float k = kind_of(play_at(p)); if (k > 0.6 && !is_leaf(k)) lost += vec3((on(8) && behind(p).x != 0 ? 0.085 : 3.2) * push.shadow);
+		if (piece_at(p)) lost += vec3(0.055 * push.shadow);
+	}
+	float share = 1.0 / float(s * s); float man = push.mood.w > 0.0 ? texelFetch(actors, ivec2((vec2(at) + 0.5) * float(s) * 2.0), 0).r * 0.12 * push.mood.w : 0.0;
+	imageStore(rear_glow, at, vec4(given * share, 0.0)); imageStore(rear_veil, at, vec4(lost * share, man));
+}
+// Sixteen looks a texel are enough for lamps nobody can see.
+void far_stage(ivec2 at) {
+	vec3 given = vec3(0.0), lost = vec3(0.0), rear = vec3(0.0);
+	for (int k = 0; k < 16; ++k) {
+		ivec2 p = push.origin - PAD + at * FAR_GRAIN + ivec2(k & 3, k >> 2) * 2 + ((k >> 2) & 1); if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, push.world))) continue;
+		rear += rear_shine(p) * 0.35; ivec4 f = front(p); if (f.y > 1) continue; vec3 glow = shine(f); float sum = 0.35;
+		if (f.y == 1) glow *= 1.0 - push.mood.z;
+		else { float kind = kind_of(f.x); vec4 t = trait(f.x, 3); float stops = is_leaf(kind) ? 0.16 : kind > 0.6 ? (t.a > 0.05 ? mix(0.34, 0.05, t.a) : 3.2) : 0.03; sum = max(sum, stops); lost += vec3(stops * push.shadow); if (kind < 0.6 || (kind > 0.97 && stops < 1.0)) glow *= smoothstep(0.10, 0.55, max(glow.r, max(glow.g, glow.b))) * 0.5; }
+		given += glow * sum;
+	}
+	imageStore(far_glow, at, vec4(given / 16.0, 0.0)); imageStore(far_veil, at, vec4(lost / 16.0, 0.0)); imageStore(far_rear, at, vec4(rear / 16.0, 0.0));
+}
+// The area light at a place. A solid face takes it from the open air nearest to it, and it soaks in from there.
+int near_probe() { return push.turn.w & 255; }
+vec4 area_at(vec2 at) { return textureLod(area_light, at / float(near_probe()) / vec2(textureSize(area_light, 0)), 0.0); }
+// Light of the rear layers at a place on them, or catching the edges of Play from behind.
+struct Lean { vec2 r; vec2 g; vec2 b; };                   // for each colour by itself: how much of it, from where
+vec3 from_behind(vec2 at, bool solid, out Lean lean) {
+	vec2 size = vec2(textureSize(rear_light, 0)) * float(push.turn.w >> 8); vec4 v = textureLod(rear_light, at / size, 0.0), a = textureLod(rear_way, at / size, 0.0), b = textureLod(rear_way_b, at / size, 0.0);
+	float k = v.a < 0.02 ? 0.0 : (solid ? 0.42 : 1.0) / v.a; lean = Lean(a.xy * k, a.zw * k, b.xy * k); return v.rgb * k;
+}
+vec3 gather(vec2 at, bool solid, out Lean lean) {
+	vec2 size = vec2(textureSize(area_way, 0)) * float(near_probe()); vec4 sum = area_at(at), way_ = vec4(0.0), way_b = vec4(0.0); float soak = 1.0;
+	if (!solid || sum.a >= 0.35) { way_ = textureLod(area_way, at / size, 0.0); way_b = textureLod(area_way_b, at / size, 0.0); }
+	else {
+		float r = 3.5;
+		for (int ring = 0; ring < 2 && sum.a < 0.35; ++ring) { r = ring == 0 ? 3.5 : 8.0; sum = vec4(0.0); soak = ring == 0 ? 0.92 : 0.38; for (int d = 0; d < 4; ++d) sum += area_at(at + vec2(STEP[d]) * r); }
+		if (sum.a >= 0.02) for (int d = 0; d < 4; ++d) { vec2 q = (at + vec2(STEP[d]) * r) / size; way_ += textureLod(area_way, q, 0.0); way_b += textureLod(area_way_b, q, 0.0); }
+	}
+	lean = Lean(vec2(0.0), vec2(0.0), vec2(0.0)); if (sum.a < 0.02) return vec3(0.0);
+	soak = (solid ? soak * smoothstep(0.02, 0.30, sum.a) : 1.0) / sum.a; lean = Lean(way_.xy * soak, way_.zw * soak, way_b.xy * soak); return sum.rgb * soak;
+}
 // Foreground keys use bits 0..21 and 31. In the gas pass, classify each Play
 // cell once for the many short light paths through it. At each block origin
 // also record whether the wall or haze kernel could find anything here.
 // The back wall key has condition in these bits and uses a separate image.
-const uint PIECE = 1u << 22, AIR = 1u << 23, FRONT = 1u << 24, HAZE = 1u << 25;
-const uint GROUP = FRONT | HAZE, FLAGS = GROUP | PIECE | AIR;
+// A cell that is not what it was, or never holds still, says so, and its light is worked out again. Blocks also note whether they
+// hold liquid, anything wet, and a fresh gap, in this frame or the one before: a block read while it is being written has either.
+const uint PIECE = 1u << 22, AIR = 1u << 23, FRONT = 1u << 24, HAZE = 1u << 25, STIR = 1u << 26, POOL = 1u << 27, DAMP = 1u << 28, GAP = 1u << 29, LATE = 1u << 30;
+const uint GROUP = FRONT | HAZE, BLOCK = GROUP | STIR | POOL | DAMP | GAP | LATE, FLAGS = BLOCK | PIECE | AIR;
 vec3 open_path(vec2 from, vec2 to) {
 	// Few steps, softened. Glass, ice and leaves let part of the light on, in their own colour.
 	// A face is seen from the front, so a body does not hide its own surface: light soaks in and fades with depth.
@@ -466,8 +606,124 @@ vec3 one_ray(int i, float bin, float r, bool solid, bool wraps) {
 	float seen = over < 0.9 ? 1.0 : solid ? exp(-(over - 0.9) / 2.6) : 0.0; if (seen < 0.01) return vec3(0.0);
 	return r > m.y + 0.5 ? unpackUnorm4x8(floatBitsToUint(m.z)).rgb * seen : vec3(seen);
 }
+const float FARTHEST = 1.0e6;
+const float LIFT = 13.0;                                    // lamps hang this far before the wall, in cells
+const float HIGH = 34.0;                                    // and this far for what a surface mirrors, so that a polished face shows a lamp as a patch and not as a point
+// A narrower core inside the cone, with a modest spill round it. Share of the light at this far from the middle, 0 to 1 at the edge.
+float focus(float off) { float q = off / 0.42; return 0.24 + 1.05 * exp(-q * q * 1.6); }
+// Nearest stop, farthest stop and nearest pane of the rays from lo to hi. Four looks at most, or with more care up to
+// seventeen, which take in less beside what was asked.
+vec3 brief_of(sampler2D map, int row, float lo, float hi, bool careful) {
+	float half_ = (hi - lo) * 0.5; if (half_ <= 0.0) return vec3(FARTHEST, FARTHEST, FARTHEST);
+	int n = textureSize(reach_map, 0).x, grain = half_ < (careful ? 64.0 : 24.0) ? 16 : careful || half_ < 96.0 ? 64 : 256, blocks = n / grain, base = grain == 16 ? 0 : grain == 64 ? n / 16 : n / 16 + n / 64, a = int(floor(lo / float(grain))), z = min(int(floor(hi / float(grain))), a + blocks - 1); vec3 o = vec3(FARTHEST, 0.0, FARTHEST);
+	for (int k = a; k <= z; ++k) { vec4 v = texelFetch(map, ivec2(base + ((k % blocks) + blocks) % blocks, row), 0); o = vec3(min(o.x, v.x), max(o.y, v.y), min(o.z, v.z)); }
+	return o;
+}
+// What lies between a place and a lamp lies on the lamp's near side. bin: the way to the place. Gives the first and last ray of
+// that side, a whole number of turns away from bin at most by half of one.
+vec2 near_side(int i, float bin, vec2 d, float n) {
+	vec2 aim = lights.lamp[i * 6 + 1].xy; if (lights.lamp[i * 6 + 1].z < -1.5) { if (lights.lamp[i * 6].w > 2.5) return bin + vec2(-0.25, 0.25) * n; aim *= dot(d, aim) < 0.0 ? -1.0 : 1.0; }
+	float mid = (atan(aim.y, aim.x) / 6.2831853 + 0.5) * n; mid += n * round((bin - mid) / n); return mid + vec2(-0.25, 0.25) * n;
+}
+bool met(int i) { return push.mood.w > 0.0 && (lights.head.w & (1u << i)) != 0u; }     // an actor may stand in this lamp's light
+// Sections that the whole of this block of cells sees in full, settled once for all of them.
+shared uint clear_[2];
+shared uint manned[2];                                     // and those with an actor somewhere between
+shared float nearest[64];                                  // how far from its lamp the first thing stands that could hide any of it
+bool open_to(int s) { return (clear_[s >> 5] & (1u << (s & 31))) != 0u; }
+shared uint dark_[2];                                      // sections that none of this block sees anything of
+bool shut_to(int s) { return (dark_[s >> 5] & (1u << (s & 31))) != 0u; }
+// Where the looks of one section go, as shares of the widest that could matter: close together in the middle, where a far blocker
+// decides, and wide apart outside, where only a near one can.
+const float STOP5[6] = float[](-1.0, -0.45, -0.10, 0.10, 0.45, 1.0);
+const float STOP7[8] = float[](-1.0, -0.60, -0.24, -0.06, 0.06, 0.24, 0.60, 1.0);
+const float STOP11[12] = float[](-1.0, -0.74, -0.48, -0.28, -0.13, -0.04, 0.04, 0.13, 0.28, 0.48, 0.74, 1.0);
+// How much of one section of a lamp this place sees, and in what colour. Every blocker met is laid back onto the lamp: near the
+// blocker its edge of shade is sharp, and far from it as wide as the section is long.
+vec3 section(int s, int i, vec2 from, float half_, vec2 here, bool solid, float grain) {
+	int n = textureSize(reach_map, 0).x; vec2 d = here - from; float r = max(length(d), 0.5), a_bin = 6.2831853 / float(n), bin = (atan(d.y, d.x) / 6.2831853 + 0.5) * float(n); half_ = max(half_, 0.4);
+	vec2 side = near_side(i, bin, d, float(n)); float o_ = nearest[s], widest = o_ < r ? clamp(half_ * (r - o_) / (max(o_, 1.5) * r), 1.2 * a_bin, 0.75) : 2.0 * a_bin, w_ = widest / a_bin + 1.0; vec3 b = brief_of(reach_brief, s, max(bin - w_, side.x), min(bin + w_, side.y), false);
+	bool man = false; float man_wide = 0.0;
+	if ((manned[s >> 5] & (1u << (s & 31))) != 0u) { w_ = min(half_ / 5.0, 0.75) / a_bin + 1.0; vec3 m = brief_of(actor_brief, s, max(bin - w_, side.x), min(bin + w_, side.y), false); if (r > m.x) { man = true; man_wide = clamp(half_ * max(r - m.y, 0.0) / (max(m.y, 2.0) * r), 1.6 * a_bin, 0.75); } }
+	bool clear_ray = r <= b.x + 0.9; if (clear_ray && !man && r <= b.z + 0.5) return vec3(1.0);
+	if (!solid && r > b.y + 0.9) return vec3(0.0);
+	int looks = push.quality == 0 ? 5 : push.quality == 1 ? 7 : 11; float hidden = 0.0, shade = 0.0, open_ = 0.0; vec3 tint = vec3(0.0);
+	for (int k = 0; k < looks; ++k) {
+		float lo = looks == 5 ? STOP5[k] : looks == 7 ? STOP7[k] : STOP11[k], hi = looks == 5 ? STOP5[k + 1] : looks == 7 ? STOP7[k + 1] : STOP11[k + 1], t = mix(lo, hi, 0.5 + grain * 0.5);
+		float at_ = bin + t * widest / a_bin; int q = int(floor(at_)); bool before = at_ > side.x && at_ < side.y; vec4 m = before ? texelFetch(reach_map, ivec2(((q % n) + n) % n, s), 0) : vec4(FARTHEST, FARTHEST, 0.0, 0.0); float over = r - m.x;
+		if (m.x > -1.0 && over < 0.9) { float w = hi - lo; tint += (r > m.y + 0.5 ? unpackUnorm4x8(floatBitsToUint(m.z)).rgb : vec3(1.0)) * w; open_ += w; }
+		else {
+			float o = max(m.x, 1.0), on_lamp = o * r / max(r - o, 0.35) * widest, part = max(min(hi * on_lamp, half_) - max(lo * on_lamp, -half_), 0.0) / (2.0 * half_);
+			hidden += part * (solid ? 1.0 - exp(-(over - 0.9) / 2.6) : 1.0);
+		}
+		if (man) {
+			q = int(floor(bin + t * man_wide / a_bin)); m = texelFetch(actor_map, ivec2(((q % n) + n) % n, s), 0);
+			if (m.x < FARTHEST) { float gone = smoothstep(m.y - 0.3, m.y + 0.7, r), o = max(m.y, 1.0), on_lamp = o * r / max(r - o, 0.35) * man_wide; shade += gone * max(min(hi * on_lamp, half_) - max(lo * on_lamp, -half_), 0.0) / (2.0 * half_); }
+		}
+	}
+	return (1.0 - clamp(hidden, 0.0, 1.0)) * (1.0 - clamp(shade, 0.0, 1.0) * 0.96 * push.mood.w) * (open_ > 0.0 ? tint / open_ : vec3(1.0));
+}
+// Light given off between straight ahead and x, by a face that shines evenly as far as h to either side and then fades over e.
+float even(float x, float h, float e) { float s = sign(x), a = h - e; x = abs(x); if (x <= a) return s * x; float q = min((x - a) / (2.0 * e), 1.0); return s * (a + 2.0 * e * (q - q * q * q + 0.5 * q * q * q * q)); }
+float given_to(float x, float h, float e, int how) {
+	if (how == 1) { float y = clamp(x, -h, h); return sin(clamp(y, -1.5707963, 1.5707963)) * 1.5707963 * 0.85 + even(x, h, e) * 0.15; }
+	if (how == 2) return even(x, h, e) * 0.30 + even(x, h * 0.34, min(e, h * 0.3)) * 0.70 / 0.34;
+	return even(x, h, e);
+}
+// How much of a stretch of lamp, half hl long, reaches a place u along it and v in front, as the angle it fills there.
+float filled(float u, float v, float hl, float h, float e, int how) {
+	float a = atan(u + hl, v), b = atan(u - hl, v), sum = given_to(a, h, e, how) - given_to(b, h, e, how);
+	return v < 0.0 && a > 0.0 && b < 0.0 ? max(2.0 * given_to(3.1415927, h, e, how) - sum, 0.0) : sum;
+}
+// A tube or a panel: light from all of its length at once. What arrives is the angle it fills as seen from here, so the wash under
+// a long tube is as wide as the tube and spreads only with distance. glance: where a look at the surface here, mirrored, meets
+// the height the lamps hang at. mirrored: the nearest part of the lamp to that, as seen from here; seen: how much of it shows.
+vec3 finite_light(int i, vec2 here, bool solid, vec2 glance, bool want, out vec3 toward, out vec2 mirrored, out vec3 seen) {
+	vec4 a = lights.lamp[i * 6], b = lights.lamp[i * 6 + 1], c = lights.lamp[i * 6 + 2], e = lights.lamp[i * 6 + 3], g = lights.lamp[i * 6 + 4], q = lights.lamp[i * 6 + 5];
+	vec2 aim = b.xy, along = vec2(-aim.y, aim.x), d = here - a.xy; float u = dot(d, along), v = dot(d, aim), hl = g.x, hw = g.y; bool round_ = b.z < -1.5, panel = a.w > 2.5;
+	toward = vec3(0.0, 0.0, 1.0); mirrored = vec2(0.0); seen = vec3(0.0); float away = length(max(vec2(abs(u) - hl, abs(v) - hw), 0.0)); if (away >= a.z) return vec3(0.0);
+	float rim = 1.0 - away * away / (a.z * a.z), h = round_ ? 3.1415927 : q.w, edge = round_ ? 0.001 : min(0.03 + b.w * 0.24, min(h * 0.95, 3.14 - h + 0.03)), front_ = panel && !round_ ? hw : 0.0, full = min(2.0 * given_to(3.1415927, h, edge, int(q.y + 0.5)), q.y > 0.5 ? 1.0e6 : 3.1415927); rim *= rim; int how = int(q.y + 0.5); bool inside = panel && abs(u) < hl && abs(v) < hw; float fall, middle = 0.0;
+	if (round_ && panel) {
+		if (inside) fall = 1.0;
+		else {
+			// The angle a rectangle fills: between the two of its corners that lie furthest to either side.
+			vec2 w = -vec2(u, v); float lo = 0.0, hi = 0.0; for (int k = 0; k < 4; ++k) { vec2 to = w + vec2((k & 1) == 0 ? -hl : hl, k < 2 ? -hw : hw); float t = atan(w.x * to.y - w.y * to.x, dot(w, to)); lo = min(lo, t); hi = max(hi, t); }
+			fall = min((hi - lo) / 3.1415927, 1.0);
+		}
+		middle = clamp(u, -hl, hl);
+	} else {
+		fall = inside ? 1.0 : clamp(filled(u, max(abs(v - front_), 0.4) * (v < front_ - 0.25 ? -1.0 : 1.0), hl, h, edge, how) / full, 0.0, 1.0);
+		float one = clamp(atan(u + hl, v - front_), -h, h), two = clamp(atan(u - hl, v - front_), -h, h); middle = clamp(u - (v - front_) * tan(clamp((one + two) * 0.5, -1.45, 1.45)), -hl, hl);
+	}
+	if (fall < 0.002) return vec3(0.0);
+	vec3 colour = c.rgb * pow(fall, max(e.w * 1.25, 0.02)) * rim; if (e.x > 0.5) colour *= pattern_of(int(e.x + 0.5), u / (hl + max(v, 0.0) * tan(min(h, 1.2))), away, e.y, e.z);
+	if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
+	float at_mirror = 0.0; vec2 to = vec2(0.0);
+	if (want) { vec2 m = here + glance - a.xy; at_mirror = clamp(dot(m, along), -hl, hl); to = a.xy + along * at_mirror + aim * (panel ? clamp(dot(m, aim), -hw, hw) : 0.0) - here; mirrored = to; }
+	int first = int(g.z + 0.5), many = int(g.w + 0.5); bool shade = int(c.a + 0.5) % 2 == 1; vec3 got = vec3(0.0); float sum = 0.0, moved = 0.0, kept = 0.0, part = hl / float(many), shown = 0.0;
+	float grain = cheap_hash(here + vec2(float(i) * 7.0, 2.0)) - 0.5; float least = 0.25 * fall * (round_ && panel ? 3.1415927 : full) / float(many); bool whole = true; for (int k = 0; k < many; ++k) whole = whole && lights.station[first + k].w >= 0.0 && (!shade || open_to(first + k));
+	if (whole) { got = vec3(1.0); sum = 1.0; kept = 1.0; seen = vec3(1.0); shown = 1.0; }
+	else for (int k = 0; k < many; ++k) {
+		vec4 st = lights.station[first + k]; vec2 p = here - st.xy; float mid = dot(st.xy - a.xy, along), w, half_, r = max(length(p), 0.5), us = dot(p, along) / r, vs = dot(p, aim) / r;
+		// What lies on the lamp's own line lies before it.
+		if (round_ && panel) { half_ = abs(vs) * st.z + abs(us) * hw; w = half_ / max(r, half_); } else { half_ = abs(vs) * st.z + abs(us) * max(hw * float(panel), 0.5); w = filled(us * r, max(abs(vs * r), 0.4) * (vs * r < -0.25 ? -1.0 : 1.0), st.z, h, edge, how); }
+		float near_ = want ? max(1.0 - abs(at_mirror - mid) / (2.0 * part), 0.0) : 0.0; w = max(w, 0.0); if (w < least && near_ <= 0.0) continue; sum += w;
+		if (st.w < 0.0 || (shade && shut_to(first + k))) { shown += near_; continue; }       // it has lost its mount, or something stands before all of it
+		vec3 see = shade && !open_to(first + k) ? section(first + k, i, st.xy, half_ * push.area.y + q.x * 2.5, here, solid, grain) : vec3(1.0); got += see * w; float l = max(see.r, max(see.g, see.b)) * w; kept += l; moved += l * mid; if (near_ > 0.0) { seen += see * near_; shown += near_; }
+	}
+	if (sum <= 0.0) return vec3(0.0);
+	// Where part of the lamp is hidden, the light leans to the rest.
+	float even_ = 0.0, all_ = 0.0; if (shade && kept < sum * 0.98 && kept > 0.0) { for (int k = 0; k < many; ++k) { vec4 st = lights.station[first + k]; vec2 p = here - st.xy; float w = 1.0 / max(length(p), part); all_ += w; even_ += w * dot(st.xy - a.xy, along); } middle = clamp(middle + moved / kept - even_ / all_, -hl, hl); }
+	vec2 back = a.xy + along * middle + aim * (panel ? clamp(v, -hw, hw) : 0.0) - here; float r = length(back); toward = normalize(vec3(back, r * 0.62 + LIFT));
+	if (want) {
+		// The mirrored part must shine this way too.
+		float l = max(length(to), 0.5), turn = acos(clamp(dot(-to, aim) / l, -1.0, 1.0)), gate = round_ || l < 2.0 ? 1.0 : 1.0 - smoothstep(h - edge, h + edge, turn); seen *= gate * rim / max(shown, 0.01);
+	}
+	return colour * got / sum;
+}
+// A point: a spot, a projector or the sky. As it always was.
 vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
-	vec4 a = lights.row[i * 4], b = lights.row[i * 4 + 1], c = lights.row[i * 4 + 2], e = lights.row[i * 4 + 3]; float r, bin, cells_a_bin, fall = 1.0, across = 0.0; bool key = a.w > 0.5; int n = textureSize(reach_map, 0).x;
+	vec4 a = lights.lamp[i * 6], b = lights.lamp[i * 6 + 1], c = lights.lamp[i * 6 + 2], e = lights.lamp[i * 6 + 3]; float r, bin, cells_a_bin, fall = 1.0, across = 0.0; bool key = a.w > 0.5; int n = textureSize(reach_map, 0).x, row = int(lights.lamp[i * 6 + 4].z + 0.5); if (lights.station[row].w < 0.0) { toward = vec3(0.0, 0.0, 1.0); return vec3(0.0); } float wide_ = lights.lamp[i * 6 + 5].x;
 	if (key) {
 		float side = dot(here, vec2(-b.y, b.x)); r = dot(here, b.xy); bin = (side - a.x) / a.y; cells_a_bin = a.y; across = side / 90.0; toward = normalize(vec3(-b.xy, 0.8));
 	} else {
@@ -475,20 +731,31 @@ vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 		float facing = dot(d, b.xy) / max(r, 0.5); if (b.z > -1.5) { float edge = 0.015 + b.w * 0.22; fall = smoothstep(b.z - edge * 0.5, b.z + edge, facing); if (fall <= 0.0) return vec3(0.0); }
 		float rim = 1.0 - r * r / (a.z * a.z); fall *= rim * rim / (1.0 + e.w * r * r / (a.z * a.z * 0.06)); bin = (atan(d.y, d.x) / 6.2831853 + 0.5) * float(n); cells_a_bin = max(r, 1.0) * 6.2831853 / float(n);
 		float half_width = b.z > -1.5 ? max(acos(clamp(b.z, -1.0, 1.0)), 0.02) : 3.1415927; across = asin(clamp(dot(d, vec2(-b.y, b.x)) / max(r, 0.5), -1.0, 1.0)) / half_width; toward = normalize(vec3(-d, r * 0.62 + 13.0));
+		if (lights.lamp[i * 6 + 5].y > 1.5) fall *= focus(acos(clamp(facing, -1.0, 1.0)) / half_width);
 	}
+	b.w = wide_;
 	vec3 colour = c.rgb * fall; if (e.x > 0.5) colour *= pattern_of(int(e.x + 0.5), across, key ? mod(r, 4096.0) : r, e.y, e.z);
 	if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
-	if (c.a < 0.5) return colour;
+	if (met(i)) {
+		// An actor in the way. Near the body the edge is sharp; it opens with distance and with the size of the lamp.
+		float leave = FARTHEST, enter = FARTHEST; for (int k = -1; k <= 1; ++k) { int q = int(floor(bin + float(k) * 3.0)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; vec4 m = texelFetch(actor_map, ivec2(q, row), 0); leave = min(leave, m.y); enter = min(enter, m.x); }
+		if (r > enter && r > leave - 3.0) {
+			float away = max(r - leave, 0.0), lobe = clamp(b.w * min(push.area.y, 1.6) * (key ? away * 0.20 : away * 22.0 / max(leave, 14.0)), 0.0, 26.0) / cells_a_bin; lobe = max(lobe, 0.6 / cells_a_bin); int looks = push.quality == 0 ? 5 : push.quality == 1 ? 9 : 15; float hidden = 0.0;
+			for (int k = 0; k < looks; ++k) { float at_ = bin + ((float(k) + 0.5) / float(looks) - 0.5) * 2.0 * lobe; int q = int(floor(at_)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; vec4 m = texelFetch(actor_map, ivec2(q, row), 0); hidden += m.x < FARTHEST ? smoothstep(m.y - 0.3, m.y + 0.7, r) : 0.0; }
+			colour *= 1.0 - hidden / float(looks) * 0.96 * push.mood.w; if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
+		}
+	}
+	if (int(c.a + 0.5) % 2 == 0 || open_to(row)) return colour;
 	// The penumbra widens with the distance from whatever casts it.
-	int taps = push.quality == 0 ? 3 : push.quality == 1 ? 5 : 9; float gap = 0.0, wide = 0.0;
-	for (int k = -1; k <= 1; ++k) { float probe = bin + float(k) * (1.0 + b.w * 14.0 / cells_a_bin); int q = int(floor(probe)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; gap = max(gap, r - texelFetch(reach_map, ivec2(q, i), 0).x); }
+	b.w = min(b.w * push.area.y, 1.6); int taps = push.quality == 0 ? 3 : push.quality == 1 ? 5 : 9; float gap = 0.0, wide = 0.0;
+	for (int k = -1; k <= 1; ++k) { float probe = bin + float(k) * (1.0 + b.w * 14.0 / cells_a_bin); int q = int(floor(probe)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; gap = max(gap, r - texelFetch(reach_map, ivec2(q, row), 0).x); }
 	wide = gap > 0.0 ? clamp(b.w * (key ? gap * 0.20 : gap * 26.0 / max(r - gap, 12.0)), 0.0, 40.0) / cells_a_bin : 0.0; wide = max(wide, 0.5);
 	vec3 sum = vec3(0.0); float grain = (cheap_hash(here + vec2(float(i) * 7.0, 2.0)) - 0.5) / float(taps);
-	for (int k = 0; k < taps; ++k) sum += one_ray(i, bin + ((float(k) + 0.5) / float(taps) - 0.5 + grain) * 2.0 * wide, r, solid, !key);
+	for (int k = 0; k < taps; ++k) sum += one_ray(row, bin + ((float(k) + 0.5) / float(taps) - 0.5 + grain) * 2.0 * wide, r, solid, !key);
 	return colour * sum / float(taps);
 }
 // Flame: what stands in this cell's air, from the burning cells under and beside it.
-void aux_stage(ivec2 at, ivec4 f, float kind) {
+void aux_stage(ivec2 at, ivec4 f, float kind, bool dry) {
 	ivec2 p = push.origin + at; float heat = 0.0, fed = 0.0, wet = 0.0; ivec2 home = p / TILE; float near = 0.0;
 	for (int y = 0; y <= 1; ++y) for (int x = -1; x <= 1; ++x) near += imageLoad(tile_colour, clamp(home + ivec2(x, y), ivec2(0), imageSize(tile_colour) - 1)).a;
 	if (near > 0.0) {
@@ -500,7 +767,7 @@ void aux_stage(ivec2 at, ivec4 f, float kind) {
 		}
 		heat = 1.0 - exp(-heat * 0.42); fed = 1.0 - exp(-fuel * 0.5);
 	}
-	if (is_solid(kind)) for (int r = 1; r <= 3; ++r) for (int d = 0; d < 4; ++d) { int m = play_at(p + STEP[d] * r); if (m == 3 || m == 24) wet = max(wet, 1.15 - float(r) * 0.28); }
+	if (is_solid(kind) && !dry) for (int r = 1; r <= 3; ++r) for (int d = 0; d < 4; ++d) { int m = play_at(p + STEP[d] * r); if (m == 3 || m == 24) wet = max(wet, 1.15 - float(r) * 0.28); }
 	// Air near smoke or steam: how thick the cloud is here, how much of it is steam and how sooty the rest.
 	float shown = float(f.w) / 255.0;
 	if (kind < 0.45) {
@@ -516,28 +783,61 @@ void aux_stage(ivec2 at, ivec4 f, float kind) {
 	}
 	imageStore(aux, at, vec4(heat, fed, clamp(wet, 0.0, 1.0), shown));
 }
+// What a surface remembers. Water that has been on it lies there as a film and dries; a liquid that changed is stirred and comes
+// to rest; a face that a neighbour broke away from stays raw. All of it is read off the World's own cells, now and one frame
+// ago. Nothing is written back to them, and it is forgotten when the place leaves the lit window.
+bool wets(int m) { return texelFetch(surfaces, ivec2(m, 1), 0).w > 0.5 && kind_of(m) > 0.4 && kind_of(m) < 0.6; }
+// dry: no liquid and nothing wet in this block or around it. whole: nothing broke there a moment ago. Most of a picture is both.
+uint sheen_stage(ivec2 at, ivec4 f, float kind, uint before, bool dry, bool whole) {
+	ivec2 p = push.origin + at, was_at = at + ivec2(push.area.zw); vec4 old = push.turn.x == 2 || any(lessThan(was_at, ivec2(0))) || any(greaterThanEqual(was_at, push.size)) ? vec4(0.0) : texelFetch(sheen_before, was_at, 0);
+	int m = play_at(p); float wet = 0.0, above = 0.0, stir = 0.0, last = 0.0; bool known = push.turn.x == 0, pool = pours(m), stone = kind_of(m) > 0.6;
+	if (!dry && wets(m)) wet = 1.0;
+	else if (!dry) for (int r = 1; r <= 3 && wet == 0.0; ++r) for (int d = 0; d < 4; ++d) if (wets(play_at(p + STEP[d] * r))) { wet = 1.15 - float(r) * 0.28; break; }
+	if (!dry) wet = max(min(wet, 1.0), min(old.r, 1.0) - more.how.z * mix(0.16, 0.05, texelFetch(surfaces, ivec2(m, 1), 0).x));
+	if (!dry && !pool && more.how.z > 0.0) {
+		// On an upright face it runs down far and creeps to the sides a little. Each step has less, so it ends by itself.
+		for (int k = 0; k < 3; ++k) { ivec2 by = k == 0 ? ivec2(0, -1) : ivec2(k * 2 - 3, 0), q = was_at + by; if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, push.size)) || (kind_of(play_at(p + by)) > 0.6) != stone) continue; wet = max(wet, min(texelFetch(sheen_before, q, 0).r, 1.0) - (k == 0 ? 0.006 : 0.085) * (stone ? 3.0 : 1.0)); }
+	}
+	if (pool) above = imageLoad(cue, at).z;                 // found already, for the surface itself
+	else if (stone && !known) { for (int r = 1; r <= 26; ++r) if (kind_of(play_at(p - ivec2(0, r))) < 0.45) { above = float(r); break; } }
+	else if (stone) { float over = at.y > 0 ? texelFetch(sheen_before, was_at - ivec2(0, 1), 0).g : 0.0; above = kind_of(play_at(p - ivec2(0, 1))) < 0.45 ? 1.0 : over > 0.5 && over < 25.5 ? over + 1.0 : 0.0; }      // one more than the cell above it had
+	if (pool) {
+		int then = int(before & 1023u); bool poured = pours(then) && ((before >> 10) & 3u) == 0u; float near_ = 0.0;
+		for (int x = -3; x <= 3; x += 2) { ivec2 q = was_at + ivec2(x, 0); if (all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size))) near_ = max(near_, texelFetch(sheen_before, q, 0).b); }
+		stir = max(known && !poured ? 1.0 : 0.0, mix(old.b, near_, 0.45) * 0.985 - more.how.z * 0.55);
+		// Falling or running thin: open air beside it or under it, and no basin to hold it.
+		int left = 7, right = 7; for (int r = 1; r < 7; ++r) { if (left == 7 && !pours(play_at(p - ivec2(r, 0)))) left = r; if (right == 7 && !pours(play_at(p + ivec2(r, 0)))) right = r; }
+		float open_ = float(left < 7 && kind_of(play_at(p - ivec2(left, 0))) < 0.45) + float(right < 7 && kind_of(play_at(p + ivec2(right, 0))) < 0.45); int under = play_at(p + ivec2(0, 2)); bool deep = above > 4.0 || above == 0.0;
+		float falls = open_ > 0.0 && left + right < 11 && deep ? 1.0 : kind_of(under) < 0.45 ? 1.0 : 0.0; last = mix(min(old.a, 1.0), falls, 0.25);
+		// How high it is open over the water: nothing past that can be seen in it.
+		if (above > 0.5) { float room = 100.0; for (int r = 1; r < 100; r += r < 12 ? 1 : 3) if (kind_of(play_at(p - ivec2(0, int(above) + r - 1))) > 0.9) { room = float(r); break; } wet = 1.0 + room; }
+	} else if (stone) {
+		// Something solid that stood beside this a moment ago and does not now: the gap says so for one frame.
+		last = min(old.a, 1.0); if (!whole) for (int d = 0; d < 4; ++d) for (int r = 1; r <= 2; ++r) { ivec2 q = was_at + STEP[d] * r; if (r == 2 && kind_of(play_at(p + STEP[d])) > 0.6) break; if (all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size)) && texelFetch(sheen_before, q, 0).a > 1.5) last = 1.0; }
+	} else {
+		if (known && ((before >> 10) & 3u) == 0u && kind_of(int(before & 1023u)) > 0.9) last = 2.0;
+		if (more.weather.x > 0.0 && kind_of(m) < 0.45) { ivec2 q = was_at - ivec2(0, 1); above = kind_of(play_at(p - ivec2(0, 1))) > 0.6 ? -1.0 : all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size)) ? min(texelFetch(sheen_before, q, 0).g, 0.0) - 1.0 : 0.0; if (above < -90.0) above = 0.0; }
+	}
+	imageStore(sheen, at, vec4(wet, above, clamp(stir, 0.0, 1.0), last)); return (!pool && wet > 0.0 ? DAMP : 0u) | (!stone && !pool && last > 1.5 ? GAP : 0u);
+}
 // Each 8x8 workgroup sits inside one 16x16 World tile (the window is
 // tile-aligned). Test the neighbourhood once, preserving the original
 // row-major order of accumulation for every pixel in the group.
 shared uint nearby[6]; // ceil(13 * 13 / 32)
-shared uint fixtures;
+uint fixtures = 0u, reasons = 0u;                            // lamps that reach this block, and why it is worked out: see light_awake.compute.txt
+const uint LIQUID = 1u, AFRESH = 2u, RIPPLES = 4u;
 shared uint group_mask;
+shared uint about;                                         // the same of the blocks round this one, a frame ago
+shared uint alive;                                         // lamps that some of this block may see some of
 void find_sources() {
 	uint lane = gl_LocalInvocationIndex;
 	if (lane < 6u) nearby[lane] = 0u;
-	if (lane == 0u) { fixtures = 0u; group_mask = 0u; }
+	if (lane == 0u) { group_mask = 0u; alive = 0u; }
+	if (lane < 2u) { clear_[lane] = 0u; manned[lane] = 0u; dark_[lane] = 0u; }
+	nearest[lane] = 0.0;
 	barrier();
-	ivec2 corner = push.origin + ivec2(gl_WorkGroupID.xy) * 8;
-	ivec2 home = corner / TILE;
-	// The wall and haze kernels reach up to eleven cells in any direction.
-	if (lane < 25u) {
-		ivec2 base = (ivec2(gl_WorkGroupID.xy) + ivec2(int(lane) % 5, int(lane) / 5) - 2) * 8;
-		// Kernels crossing the computed window use the full offscreen lookup.
-		uint flags = GROUP;
-		if (all(greaterThanEqual(base, ivec2(0))) && all(lessThanEqual(base + 8, push.size))) flags = imageLoad(seen, base).r & GROUP;
-		if (flags != 0u) atomicOr(group_mask, flags);
-	}
-	for (int n = int(lane); n < 169; n += 64) {
+	ivec2 corner = push.origin + block * 8, home = corner / TILE;
+	if (push.turn.z == 0) for (int n = int(lane); n < 169; n += 64) {
 		ivec2 delta = ivec2(n % 13, n / 13) - 6;
 		ivec2 tile = home + delta;
 		if (any(greaterThan(abs(delta), ivec2(reach_tiles()))) ||
@@ -550,16 +850,135 @@ void find_sources() {
 		float r2 = dot(d, d), reach = float(reach_tiles() * TILE), rim = max(1.0 - r2 / (reach * reach), 0.0);
 		if (rim * rim >= 0.00399 * (1.0 + r2 / 520.0)) atomicOr(nearby[n / 32], 1u << (n & 31));
 	}
-	if (lane < 24u && (uint(lights.count.z) & (1u << lane)) != 0u) {
-		vec4 a = lights.row[lane * 4u];
-		vec2 nearest = max(abs(a.xy - (vec2(corner) + 4.0)) - 4.0, vec2(0.0));
-		if (a.w > 0.5 || dot(nearest, nearest) <= a.z * a.z) atomicOr(fixtures, 1u << lane);
+	if (lane < 32u && (fixtures & (1u << lane)) != 0u) { float kind = lights.lamp[lane * 6u].w; if ((kind > 0.5 && kind < 1.5) || (int(lights.lamp[lane * 6u + 2u].a + 0.5) & 1) == 0 || (reasons & LIQUID) != 0u) atomicOr(alive, 1u << lane); }      // no ray map says where this one ends, or a pool asks for what its surface sees, and that may lie in another block
+}
+// How wide half of a section is, for the shade it throws.
+float breadth(int i, float half_) { vec4 a = lights.lamp[i * 6]; float soft = lights.lamp[i * 6 + 5].x; return a.w < 1.5 ? min(soft * push.area.y, 1.6) * 26.0 : (half_ + lights.lamp[i * 6 + 4].y) * push.area.y + soft * 2.5; }
+// Does an actor stand between the two? Is its box within the strip that runs from one to the other?
+bool between(vec2 from, vec2 to, float wide) {
+	vec2 way_ = to - from;
+	for (uint n = 0u; n < more.crowd.x; ++n) { vec4 box = bodies.body[n]; vec2 c = (box.xy + box.zw) * 0.5 - from; float t = clamp(dot(c, way_) / max(dot(way_, way_), 1.0), 0.0, 1.0); if (length(c - way_ * t) < mix(wide, 6.6, t) + length(box.zw - box.xy) * 0.5 + 1.0) return true; }
+	return false;
+}
+// Does all of this block see all of a section, or none of it? The hull of the two, looked at from the section's middle.
+void sights() {
+	uint lane = gl_LocalInvocationIndex; vec2 mid = vec2(push.origin + block * 8) + 4.0;
+	// The wall and haze kernels reach up to eleven cells in any direction.
+	if (lane < 25u) {
+		ivec2 base = (block + ivec2(int(lane) % 5, int(lane) / 5) - 2) * 8;
+		// Kernels crossing the computed window use the full offscreen lookup.
+		uint flags = GROUP;
+		if (all(greaterThanEqual(base, ivec2(0))) && all(lessThanEqual(base + 8, push.size))) flags = imageLoad(seen, base).r & GROUP;
+		if (flags != 0u) atomicOr(group_mask, flags);
+	}
+	if (lane < lights.head.y) {
+		vec4 st = lights.station[lane]; int i = int(st.w) & 31;
+		if (st.w >= 0.0 && (fixtures & (1u << i)) != 0u) {
+			vec4 a = lights.lamp[i * 6]; bool shade = (int(lights.lamp[i * 6 + 2].a + 0.5) & 1) != 0, yes = !shade;
+			if (shade && (a.w < 0.5 || a.w > 1.5)) {
+				vec2 d = mid - st.xy; float r = length(d), half_ = breadth(i, st.z), n = float(textureSize(reach_map, 0).x), a_bin = 6.2831853 / n, bin = (atan(d.y, d.x) / 6.2831853 + 0.5) * n;
+				bool man = met(i) && between(st.xy, mid, half_), pane = false, dark = false; float o = FARTHEST; vec2 side = a.w > 1.5 ? near_side(i, bin, d, n) : bin + vec2(-0.25, 0.25) * n;
+				if (r <= 14.0) o = 0.0;
+				else {
+					// Often nothing stands in the whole of it. If something does, in shells: what stands close to the lamp matters over
+					// a wide angle, what stands far from it only when it is nearly in line.
+					float wide = min((half_ * (1.0 - 3.0 / r) + 19.8 / r) / 3.0, 1.5) / a_bin + 2.0; vec3 b = brief_of(reach_brief, int(lane), max(bin - wide, side.x), min(bin + wide, side.y), false);
+					if (b.x <= r + 6.0 || b.z <= r + 6.0) {
+						for (float near_ = 3.0; near_ < r; near_ *= 2.7) {
+							float far_ = near_ * 2.7 < r ? near_ * 2.7 : r + 6.0; wide = min((half_ * (1.0 - near_ / r) + 6.6 * near_ / r) / near_, 1.5) / a_bin + 2.0; b = brief_of(reach_brief, int(lane), max(bin - wide, side.x), min(bin + wide, side.y), true);
+							if (b.x <= far_) { o = min(o, b.x); break; } pane = pane || b.z <= far_;
+						}
+						// Every ray that could bring some of it ends well before: behind a wall a lamp is not asked about cell by cell.
+						if (o < r - 22.0) { wide = clamp(half_ * (r - o) / (max(o, 1.5) * r) + 6.6 / r, 0.0, 1.5) / a_bin + 2.0; dark = brief_of(reach_brief, int(lane), max(bin - wide, side.x), min(bin + wide, side.y), true).y < r - 22.0; }
+					}
+				}
+				yes = o > r + 6.0 && !pane && !man; nearest[lane] = o; if (!dark) atomicOr(alive, 1u << i); else if ((reasons & LIQUID) == 0u) atomicOr(dark_[lane >> 5u], 1u << (lane & 31u)); if (man) atomicOr(manned[lane >> 5u], 1u << (lane & 31u));
+			}
+			if (yes) atomicOr(clear_[lane >> 5u], 1u << (lane & 31u));
+		}
 	}
 	barrier();
 }
+// ---- how the surface here answers. bend: which way it faces, as a slope. rough: how far its grain scatters a highlight, along
+// and across. film: water lying on it. down: cells below the open top of a liquid.
+struct Face { bool on; vec2 bend; vec2 rough; float shine; float metal; float film; float down; bool pool; float stir; float fall; };
+vec4 surface_row(int id, int look, int row) { return look != 0 && look != id ? texelFetch(surfaces, ivec2(look, row + 2), 0) : texelFetch(surfaces, ivec2(id, row), 0); }
+// Rain that an author asked for: it stands on whatever looks up, runs down in streaks and leaves what is sheltered dry.
+float rained(ivec2 p, float above) { float run = value_noise(vec2(float(p.x) / 3.1, float(p.y) / 41.0 - more.weather.y * 0.02)) * 0.6 + value_noise(vec2(float(p.x) / 11.0, float(p.y) / 23.0)) * 0.4; return clamp(more.weather.x * (above > 0.5 && above < 3.5 ? 1.0 : smoothstep(0.72 - 0.5 * more.weather.x, 0.95 - 0.3 * more.weather.x, run + 0.25 * more.weather.x)), 0.0, 1.0); }
+Face face_at(ivec2 p, ivec2 at, ivec4 f) {
+	Face o = Face(false, vec2(0.0), vec2(0.6), 0.0, 0.0, 0.0, 0.0, false, 0.0, 0.0); if (more.how.x <= 0.0) return o;
+	int id = f.x, look = f.z; vec2 slope; float kind; vec4 wet = imageLoad(sheen, at); bool wall_ = f.y == 2;
+	if (wall_) {
+		ivec2 q = ivec2(floor(vec2(p) + 0.5 - more.shift.xy)), w = q - push.wall_origin; if (!on(8) || any(lessThan(w, ivec2(0))) || any(greaterThanEqual(w, imageSize(wall)))) return o;
+		vec4 v = imageLoad(wall, w); id = int(v.z); if (id == 0) return o; kind = mod(v.w, 2.0); slope = v.xy; look = behind(q).z;
+	} else { vec4 v = imageLoad(cue, at); kind = v.w; slope = v.xy; if (kind > 0.4 && kind < 0.6) { o.on = true; o.pool = true; o.down = v.z; o.stir = wet.b; o.fall = wet.a; o.bend = -slope; vec4 a = surface_row(id, 0, 0); o.shine = a.y; o.metal = a.z; o.rough = vec2(a.x * a.x); return o; } }
+	if (kind < 0.55) return o;
+	vec4 a = surface_row(id, look, 0), b = surface_row(id, look, 1);
+	// On the roughest faces a highlight is spread so thin that it cannot be told from the light itself. They go without, unless wet.
+	float broken = wall_ ? 0.0 : wet.a, rough = mix(a.x, max(a.x, 0.62), broken); o.shine = a.y * smoothstep(0.90, 0.74, rough);
+	o.film = max(min(wet.r, 1.0), more.weather.x > 0.0 ? rained(p, wall_ ? 9.0 : wet.g) : 0.0) * b.y * more.how.y; o.on = o.shine > 0.0 || o.film > 0.004; if (!o.on) return o;
+	// Sheets are never quite flat, and plates and tiles never quite in line. Only a smooth face shows it.
+	vec2 q_ = vec2(wall_ ? ivec2(floor(vec2(p) + 0.5 - more.shift.xy)) : p - (f.y == 1 ? push.dress : ivec2(0))), plate = vec2(0.0); if (look != 0) { vec4 l = texelFetch(look_lut, ivec2(3, look), 0); int k = int(l.x + 0.5); if (l.y > 2.5 && (k == 3 || k == 5 || k == 13 || (k > 22 && k < 26) || k == 28)) plate = vec2(l.y * 1.5, l.y); }
+	o.bend = -slope * more.eye.w * b.z; o.metal = a.z;
+	if (a.x < 0.75) { vec2 which = floor(q_ / max(plate, vec2(1.0))), lie = (plate.x > 0.0 ? (vec2(cheap_hash(which + vec2(3.0, 8.0)), cheap_hash(which + vec2(41.0, 5.0))) - 0.5) * 0.16 : vec2(0.0)) + (vec2(value_noise(q_ / 23.0), value_noise(q_ / 19.0 + vec2(31.0, 7.0))) - 0.5) * 0.30; o.bend += lie * smoothstep(0.75, 0.2, a.x); }
+	rough *= rough; o.rough = max(vec2(rough) * (a.w > 0.0 ? vec2(1.0 - 0.55 * a.w, 1.0 + 2.4 * a.w) : vec2(1.0 - 2.4 * a.w, 1.0 + 0.55 * a.w)), vec2(0.012)); return o;
+}
+vec3 gloss_sum = vec3(0.0), film_sum = vec3(0.0);
+// One highlight, from a part of a lamp as big as size, seen from here at to. Never brighter than the lamp itself: a rough face
+// spreads the same light over more of the surface.
+void highlight(Face f, vec3 view, vec3 colour, vec3 to, float size) {
+	vec3 l = normalize(to), h = normalize(l + view); vec2 half_ = h.xy / max(h.z, 0.05); float far2 = dot(to, to);
+	if (f.shine > 0.0) { vec2 q = (half_ - f.bend) / f.rough; float lobe = 1.0 / (1.0 + dot(q, q)), r2 = f.rough.x * f.rough.y; gloss_sum += colour * lobe * lobe * size * size / (size * size + 1.6 * r2 * far2) * smoothstep(-0.02, 0.25, dot(normalize(vec3(f.bend, 1.0)), l)); }
+	if (f.film > 0.0) { const float SKIN = 0.045; vec2 q = (half_ - f.bend * 0.45) / SKIN; float lobe = 1.0 / (1.0 + dot(q, q)); film_sum += colour * f.film * lobe * size * size / (size * size + 1.6 * SKIN * SKIN * far2); }
+}
+// A lamp seen in water. A pool is looked at from a little above, so what stands over it lies in it upside down and pressed
+// together: one cell further down shows a place several cells higher. Ripples draw the picture out and break it.
+float height_seen(float down) { return down * (1.0 + 0.085 * down); }
+vec3 in_water(Face f, ivec2 p, vec2 to, vec3 seen, vec2 size) {
+	float high = height_seen(f.down), up = -(to.y + f.down), slow = push.clock, x = float(p.x), y = float(p.y);
+	float sway = (sin(x * 0.19 + slow * 1.7 + y * 0.9) + sin(x * 0.083 - slow * 1.1 + y * 1.7)) * (0.5 + 0.05 * high) * (0.55 + 2.2 * f.stir), smear = 2.0 + 0.30 * high + 9.0 * f.stir, wide = size.x + 0.8 + 0.035 * high * (1.0 + 2.0 * f.stir);
+	float dx = max(abs(to.x + sway) - wide, 0.0), dy = max(abs(up - high) - size.y, 0.0), lit_ = exp(-dx * dx / (1.5 + 0.02 * high * high * (0.2 + f.stir)) - dy * dy / (smear * smear));
+	// Between the crests the water shows its own depth.
+	float crest = 0.55 + 0.45 * sin(y * 2.3 + sin(x * 0.31 + slow * 1.3) * 2.0 - slow * 2.4); return seen * lit_ * mix(1.0, crest, 0.75);
+}
+vec3 sum = vec3(0.0), from = vec3(0.0), rise = vec3(0.0); float weight = 0.0; vec2 lean_r = vec2(0.0), lean_g = vec2(0.0), lean_bl = vec2(0.0);
+// Light c from that way. Each colour keeps its own account of where it comes from, so two lamps of different colours on either
+// side of a groove light its two sides in their own colours instead of both in the mixture.
+void arrives(vec3 c, vec3 toward) { float w = max(c.r, max(c.g, c.b)); sum += c; from += toward * w; weight += w; lean_r += c.r * toward.xy; lean_g += c.g * toward.xy; lean_bl += c.b * toward.xy; rise += c * toward.z; }
+// How much of Play stands right in front of a piece of dressing, or beside it, a little up and to the left more than elsewhere.
+float close_by(ivec2 p) {
+	if ((group_mask & FRONT) == 0u || more.how.w <= 0.0) return 0.0; float sum_ = 0.0;
+	for (int r = 1; r <= 5; ++r) sum_ += float(kind_of(play_at(p - ivec2(r, r))) > 0.6) * (1.0 - float(r) / 6.0) * 0.28;
+	for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; sum_ += float(kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * 4.0)))) > 0.6) * 0.07; } return clamp(sum_, 0.0, 1.0);
+}
+// What glowing surfaces give to a highlight. Coming from all round it is a broad sheen and never a false point.
+void around(Face f, vec3 view, vec3 c, vec2 t) { float one = clamp(length(t), 0.0, 1.0); f.rough += 0.10 + 0.5 * (1.0 - one); f.film *= one * 0.4; highlight(f, view, c * (0.35 + 0.65 * one), vec3(t, 0.40) * 26.0, 8.0); }
+// One colour of the light of glowing surfaces: how much of it, and from where by weight.
+vec3 of_field(Face f, vec3 view, float e, vec2 way_, float up, vec2 all_, float apart, vec3 colour, inout vec2 lean, inout float high) {
+	if (e < 1e-5) return vec3(0.0); vec2 t = way_ / e; vec3 v = normalize(vec3(t, up)) * e; lean += v.xy; high += v.z;
+	if (apart > 0.0) around(f, view, colour * e, mix(all_, t, apart));
+	return v;
+}
+// Play or dressing there?
+bool fore(ivec2 p) { ivec2 q = p - push.origin; return all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size)) ? ((imageLoad(seen, q).r >> 10) & 3u) < 2u : front(p).y < 2; }
 void light_stage(ivec2 at) {
-	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE; vec3 sum = vec3(0.0), from = vec3(0.0); float weight = 0.0;
-	int REACH = reach_tiles();
+	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE;
+	int REACH = reach_tiles(); ivec4 f = front(p); if ((reasons & RIPPLES) != 0u && !(f.y == 0 && pours(f.x))) return; bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6; Face face = face_at(p, at, f); vec3 view = normalize(vec3((more.eye.xy - here) * more.eye.z, 1.0));
+	// Where a look at this surface, mirrored in it, meets the height the lamps hang at.
+	vec2 glance = vec2(0.0); if (face.on && !face.pool) { vec3 n = normalize(vec3(face.bend * (face.film > 0.3 ? 0.6 : 1.0), 1.0)), r = 2.0 * dot(n, view) * n - view; glance = r.xy / max(r.z, 0.15) * HIGH; if (dot(glance, glance) > 90000.0) glance *= 300.0 / length(glance); }
+	else if (face.pool && face.down > 0.5) glance = vec2(0.0, -face.down - height_seen(face.down));
+	if (push.turn.z > 0) {
+		for (int side = 0; side < (push.mood.z > 0.0 ? 2 : 1); ++side) {
+			Lean l; float k = push.area.x * GAIN, up = side == 0 || !stops ? 0.42 : 0.10; vec3 c = (side == 0 ? gather(vec2(at) + 0.5, stops, l) : from_behind(vec2(at) + 0.5, stops, l)) * k; float w = max(c.r, max(c.g, c.b)); if (w <= 0.0) continue;
+			bool sheen_ = face.on && !face.pool && (side == 0 || !stops) && w > 0.01;
+			// Where all colours come from one side, one highlight stands for the three. Between that and three of their own it is gradual.
+			vec2 all_ = (l.r + l.g + l.b) * k / (c.r + c.g + c.b); float apart = sheen_ && push.quality > 0 ? smoothstep(0.04, 0.16, (length(l.r * k - all_ * c.r) + length(l.g * k - all_ * c.g) + length(l.b * k - all_ * c.b)) / w) : 0.0;
+			vec3 mean = of_field(face, view, c.r, l.r * k, up, all_, apart, vec3(1.0, 0.0, 0.0), lean_r, rise.r)
+				+ of_field(face, view, c.g, l.g * k, up, all_, apart, vec3(0.0, 1.0, 0.0), lean_g, rise.g) + of_field(face, view, c.b, l.b * k, up, all_, apart, vec3(0.0, 0.0, 1.0), lean_bl, rise.b);
+			if (sheen_ && apart <= 0.0) around(face, view, c, all_);
+			sum += c; from += normalize(mean) * w; weight += w;
+		}
+	}
 	for (int word = 0; word < 6; ++word) for (uint bits = nearby[word]; bits != 0u; bits &= bits - 1u) {
 		int n = word * 32 + findLSB(bits);
 		ivec2 tile = home + ivec2(n % 13, n / 13) - 6;
@@ -571,39 +990,65 @@ void light_stage(ivec2 at) {
 		vec3 c = imageLoad(tile_colour, tile).rgb / (5.0 + place.z * 0.34) * fall;      // a big source is wider, not blinding
 		if (push.shadow > 0.0) c *= mix(vec3(1.0), open_path(here, source), push.shadow);
 		// Lamps hang a little in front of the wall. Each keeps its own direction, so two of them do not add up to a false middle one.
-		float w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 17.0)) * w; weight += w;
+		arrives(c, normalize(vec3(d, 17.0)));
 	}
 	if (push.torch_on > 0.0) {
-		vec2 d = push.torch - here; float r2 = dot(d, d); vec3 c = vec3(1.0, 0.86, 0.66) * push.torch_on / (1.0 + r2 / 900.0) * clamp(1.0 - r2 / 22500.0, 0.0, 1.0);
-		if (push.shadow > 0.0 && c.r > 0.004) c *= mix(vec3(1.0), open_path(here, push.torch), push.shadow);
-		sum += c; from += normalize(vec3(d, 22.0)) * c.r; weight += c.r;
+		vec2 d = push.torch - here; float r2 = dot(d, d); vec3 c = vec3(1.0, 0.86, 0.66) * push.torch_on / (1.0 + r2 / 900.0) * clamp(1.0 - r2 / 22500.0, 0.0, 1.0), pass = vec3(1.0);
+		if (push.shadow > 0.0 && c.r > 0.004) { pass = mix(vec3(1.0), open_path(here, push.torch), push.shadow); c *= pass; }
+		arrives(c, normalize(vec3(d, 22.0)));
+		if (face.on && c.r > 0.004) { vec3 shown = vec3(1.0, 0.86, 0.66) * push.torch_on * pass * clamp(1.0 - r2 / 22500.0, 0.0, 1.0); if (!face.pool) highlight(face, view, shown, vec3(d, HIGH), 4.0); else if (face.down > 0.5) film_sum += in_water(face, p, d, shown, vec2(1.5)); }
 	}
 	for (int i = 0; i < int(lamps.count.x); ++i) {
 		vec4 a = lamps.row[i * 3], b = lamps.row[i * 3 + 1]; vec2 d = a.xy - here; float r2 = dot(d, d); if (r2 >= a.z * a.z) continue;
 		float rim = 1.0 - r2 / (a.z * a.z), beam = a.w < -1.0 ? 1.0 : smoothstep(a.w, a.w + b.z, dot(-d, b.xy) / max(sqrt(r2), 0.5)); beam = max(beam, 0.5 * clamp(1.0 - r2 / 130.0, 0.0, 1.0));
 		vec3 c = lamps.row[i * 3 + 2].rgb * rim * rim / (1.0 + r2 / 1500.0) * beam; float w = max(c.r, max(c.g, c.b)); if (w < 0.004) continue;
 		if (push.shadow > 0.0) c *= mix(vec3(1.0), open_path(here, a.xy), push.shadow);
-		w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 15.0)) * w; weight += w;
+		arrives(c, normalize(vec3(d, 15.0)));
 	}
-	vec3 air = vec3(0.0); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6;
-	for (uint active_rows = fixtures; active_rows != 0u; active_rows &= active_rows - 1u) {
-		int i = findLSB(active_rows);
-		vec3 toward; vec3 c = placed_light(i, here, stops, toward); float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
-		sum += c; air += c; from += toward * w; weight += w;
+	vec3 air = vec3(0.0);
+	for (uint active_rows = fixtures & alive; active_rows != 0u; active_rows &= active_rows - 1u) {
+		int i = findLSB(active_rows); vec4 a = lights.lamp[i * 6], b = lights.lamp[i * 6 + 1], k = lights.lamp[i * 6 + 2]; bool shaped = a.w > 1.5;
+		vec3 toward, c = vec3(0.0); bool behind_ = stops && k.a > 1.5;
+		// A pool shows a lamp only where its surface, straight above this cell, sees that lamp. So that is asked as well, first.
+		for (int turn = face.pool && face.down > 0.5 && !behind_ && (a.w < 0.5 || shaped) ? 1 : 0; turn >= 0; --turn) {
+			vec2 spot = turn == 1 ? here - vec2(0.0, face.down) : here, mirrored = a.xy - spot; vec3 seen = vec3(0.0); bool shows = turn == 1 || (face.on && !face.pool && !behind_);
+			if (shaped) c = finite_light(i, spot, turn == 0 && stops, turn == 1 ? vec2(0.0, -height_seen(face.down)) : glance, shows, toward, mirrored, seen); else c = placed_light(i, spot, turn == 0 && stops, toward);
+			if (!shows) continue; float size = min(lights.lamp[i * 6 + 5].x, 1.0);
+			if (turn == 1) {
+				if (!shaped) seen = clamp(c / max(k.rgb, vec3(1e-3)) * 3.0, vec3(0.0), vec3(1.0));
+				film_sum += in_water(face, p, mirrored - vec2(0.0, face.down), k.rgb * seen, vec2(1.2 + 2.0 * size)); continue;
+			}
+			if (max(c.r, max(c.g, c.b)) <= 0.003) continue;
+			if (!shaped) {
+				// What of the lamp shows from here: what arrives, without the loss over the way.
+				float r = length(mirrored); seen = c / max(k.rgb, vec3(1e-3)); float way_ = a.w > 0.5 ? 1.0 : 1.0 - r * r / (a.z * a.z); way_ = way_ * way_ / (1.0 + lights.lamp[i * 6 + 3].w * r * r / (a.z * a.z * 0.06)); seen = min(seen / max(way_, 0.02), vec3(1.0)) * clamp(1.0 - r / a.z, 0.0, 1.0);
+				if (a.w > 0.5) { seen = c / max(k.rgb, vec3(1e-3)); mirrored = -b.xy * 24.0; }
+			}
+			highlight(face, view, k.rgb * seen, a.w > 0.5 && a.w < 1.5 ? vec3(-b.xy * 26.0, 24.0) : vec3(mirrored, HIGH), 4.5 + 8.0 * size + (a.w > 2.5 ? 2.0 : 0.0));
+		}
+		float w = max(c.r, max(c.g, c.b));
+		if (behind_) { c *= 0.42; w *= 0.42; toward = normalize(vec3(toward.xy, toward.z * 0.15)); }      // it hangs on the wall behind: only edges catch it
+		if (w < 0.003) continue;
+		air += c; arrives(c, toward);
 	}
 	float haze = 0.0;
-	if ((group_mask & HAZE) != 0u && weight > 0.0 && lights.count.x > 0.5) { for (int k = 0; k < 12; ++k) { float t = float(k) * 2.4, r = 1.5 + float(k) * 0.9; float q = kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * r)))); haze += float((q > 0.25 && q < 0.4) || (q > 0.6 && q < 0.8)); } haze /= 12.0; }
+	if ((group_mask & HAZE) != 0u && weight > 0.0 && lights.head.x > 0u) { for (int k = 0; k < 12; ++k) { float t = float(k) * 2.4, r = 1.5 + float(k) * 0.9; float q = kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * r)))); haze += float((q > 0.25 && q < 0.4) || (q > 0.6 && q < 0.8)); } haze /= 12.0; }
 	imageStore(beam, at, vec4(air / (1.0 + 0.8 * max(air.r, max(air.g, air.b))), haze));
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
-	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
-	ivec4 f = front(p); vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
+	float held = 1.0 / (1.0 + 1.35 * max(sum.r, max(sum.g, sum.b))), flat_ = (rise.r + rise.g + rise.b) / max(sum.r + sum.g + sum.b, 1e-4); sum *= held;
+	imageStore(lean_a, at, vec4(lean_r, lean_g) * held); imageStore(lean_b, at, vec4(lean_bl * held, flat_, face.on && !face.pool && f.y == 0 ? smoothstep(0.30, 0.02, max(face.rough.x, face.rough.y)) * min(0.35 + face.shine, 1.0) : f.y == 1 ? close_by(p) : 0.0));
+	// The gain stands for how much brighter a lamp is than what it lights. Then the same kind of shoulder.
+	gloss_sum *= face.shine * more.how.x * 15.0; gloss_sum /= 1.0 + 0.75 * max(gloss_sum.r, max(gloss_sum.g, gloss_sum.b)); film_sum *= (face.pool ? 1.5 : 1.1) * more.how.x; film_sum /= 1.0 + 0.75 * max(film_sum.r, max(film_sum.g, film_sum.b));
+	imageStore(gloss, at, vec4(gloss_sum, face.metal)); imageStore(film, at, vec4(film_sum, face.film));
+	vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
 	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y == 1 ? flicker((p - push.dress) / TILE) : f.y == 0 ? flicker(home) : 1.0);
 	if (f.y == 2) {
 		// The back wall is a little way off: what stands in front throws a soft shadow down and to the right of it.
 		float cast_ = 0.0;
-		if ((group_mask & FRONT) != 0u) {
-			for (int r = 1; r <= 7; ++r) cast_ += float(front(p - ivec2(r, r)).y < 2) * (1.0 - float(r) / 8.0) * 0.2;
-			for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; cast_ += float(front(p + ivec2(round(vec2(cos(t), sin(t)) * 5.0))).y < 2) * 0.05 + float(front(p + ivec2(round(vec2(cos(t + 0.4), sin(t + 0.4)) * 11.0))).y < 2) * 0.03; }
+		if ((group_mask & FRONT) != 0u && (reasons & AFRESH) == 0u) cast_ = imageLoad(lit, at).a;
+		else if ((group_mask & FRONT) != 0u) {
+			for (int r = 1; r <= 7; ++r) cast_ += float(fore(p - ivec2(r, r))) * (1.0 - float(r) / 8.0) * 0.2;
+			for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; cast_ += float(fore(p + ivec2(round(vec2(cos(t), sin(t)) * 5.0)))) * 0.05 + float(fore(p + ivec2(round(vec2(cos(t + 0.4), sin(t + 0.4)) * 11.0)))) * 0.03; }
 		}
 		imageStore(lit, at, vec4(sum, clamp(cast_, 0.0, 1.0))); imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), 0.0)); return;
 	}
@@ -612,13 +1057,15 @@ void light_stage(ivec2 at) {
 }
 // Most of a picture is the same as one frame ago. A block of 8 x 8 cells is worked out again when a cell in it or close
 // around it became something else, when its own surface moves, and one block in sixteen in turn, for what lies further off.
+// Which of so many frames a block is due in, scattered: see light_awake.compute.txt.
+uint lot(ivec2 g) { uint h = uint(g.x) * 0x9E3779B1u ^ uint(g.y) * 0x85EBCA77u; h ^= h >> 15; h *= 0x2C1B3C6Du; return (h >> 12) + uint(push.turn.y); }
 shared uint changed;
 uint key_of(ivec4 f, bool back) { return 0x80000000u | uint(f.x) | uint(f.y) << 10 | uint(f.z & 1023) << 12 | (back ? uint(f.w) << 22 : 0u); }
 bool settled(ivec2 at, bool back) {
 	if (gl_LocalInvocationIndex == 0u) changed = 0u;
 	barrier(); memoryBarrierShared();
 	ivec2 g = ivec2(gl_WorkGroupID.xy), room = push.size - 1, near_ = clamp(g * 8 - 4 + ivec2(gl_LocalInvocationID.xy) * 2 + 1, ivec2(0), room), base = back ? push.wall_origin : push.origin;
-	if (push.turn.x != 0 || ((g.x + g.y * 5) & 15) == (push.turn.y & 15)) atomicOr(changed, 1u);
+	if (push.turn.x != 0 || (lot(g) & 15u) == 0u) atomicOr(changed, 1u);
 	else {
 		ivec2 own = min(at, room); ivec4 f = cell_of(base + own, back); uint k = key_of(f, back), m = key_of(cell_of(base + near_, back), back);
 		uint was = back ? imageLoad(wall_seen, own).r : (imageLoad(seen, own).r & ~FLAGS), then = back ? imageLoad(wall_seen, near_).r : (imageLoad(seen, near_).r & ~FLAGS);
@@ -628,30 +1075,41 @@ bool settled(ivec2 at, bool back) {
 	return changed == 0u;
 }
 void main() {
-	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
-	if (push.stage == 0 || push.stage == 3) { if (settled(at, push.stage == 3)) return; }
-	bool resting = push.turn.x == 0 && ((gl_WorkGroupID.x + gl_WorkGroupID.y + uint(push.turn.y)) & 1u) != 0u;
-	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
-	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
-	if (push.stage == 2) find_sources();
-	if (push.stage == 4) {
-		if (gl_LocalInvocationIndex == 0u) group_mask = 0u;
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy); block = ivec2(gl_WorkGroupID.xy);
+	if (ONLY == 2) {
+		uint n = gl_WorkGroupID.x + gl_WorkGroupID.y * 64u; if (n >= list.count) return; uvec2 own = list.block[n];
+		block = ivec2(own.x & 4095u, (own.x >> 12) & 4095u); reasons = own.x >> 24; fixtures = own.y; at = block * 8 + ivec2(gl_LocalInvocationID.xy);
+	}
+	if (ONLY == 0 || ONLY == 3) { if (settled(at, ONLY == 3)) return; }
+	bool resting = push.turn.x == 0 && (lot(ivec2(gl_WorkGroupID.xy)) & 1u) != 0u;
+	if (resting && ONLY == 1) return;      // every other block, by turns
+	if (ONLY == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
+	if (ONLY == 5) { if (all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) medium_stage(at); return; }
+	if (ONLY == 6) { if (all(lessThan(at, (push.size + 2 * PAD) / FAR_GRAIN))) far_stage(at); return; }
+	if (ONLY == 7) { if (all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) rear_stage(at); return; }
+	if (ONLY == 2) { find_sources(); sights(); }
+	if (ONLY == 4) {
+		uint lane = gl_LocalInvocationIndex; if (lane == 0u) { group_mask = 0u; about = 0u; }
 		barrier();
-		ivec4 f = front(push.origin + at); float kind = kind_of(f.x);
+		bool in_ = all(lessThan(at, push.size)); ivec4 f = front(push.origin + at); float kind = kind_of(f.x); uint before = in_ ? imageLoad(seen, at).r : 0u; bool loose_ = piece_at(push.origin + at), restless = loose_ || (f.x >= 77 && f.x <= 80);
 		if (f.y < 2) {
-			bool hazy = f.y == 0 && ((kind > 0.25 && kind < 0.4) || (kind > 0.6 && kind < 0.8));
-			atomicOr(group_mask, hazy ? GROUP : FRONT);
+			bool hazy = f.y == 0 && ((kind > 0.25 && kind < 0.4) || (kind > 0.6 && kind < 0.8)), pool = f.y == 0 && kind > 0.4 && kind < 0.6;
+			atomicOr(group_mask, (hazy ? GROUP : FRONT) | (pool ? POOL : 0u));
 		}
+		if (lane < 9u) { ivec2 base = (ivec2(gl_WorkGroupID.xy) + ivec2(int(lane) % 3, int(lane) / 3) - 1) * 8; if (all(greaterThanEqual(base, ivec2(0))) && all(lessThan(base, push.size))) atomicOr(about, imageLoad(seen, base).r & BLOCK); }
 		barrier();
-		if (any(greaterThanEqual(at, push.size))) return;
+		// What the blocks noted a frame ago holds only while the window stands.
+		bool held = push.turn.x == 0, dry = held && ((group_mask | about) & (POOL | DAMP)) == 0u; uint noted = 0u;
 		// The cheap preset keeps its previous key on skipped groups.
-		uint key = resting && push.quality == 0 ? imageLoad(seen, at).r & ~FLAGS : key_of(f, false);
-		uint flags = (piece_at(push.origin + at) ? PIECE : 0u) | (f.y != 0 || kind < 0.45 ? AIR : 0u);
-		imageStore(seen, at, uvec4(key | group_mask | flags));
-		aux_stage(at, f, kind); return;
+		uint key = resting && push.quality == 0 ? before & ~FLAGS : key_of(f, false);
+		if (in_) { noted = sheen_stage(at, f, kind, before, dry, held && (about & (GAP | LATE)) == 0u) | (restless || key != (before & ~FLAGS) ? STIR : 0u) | ((before & GAP) != 0u && held ? LATE : 0u); if (noted != 0u) atomicOr(group_mask, noted); }
+		barrier();
+		if (!in_) return;
+		imageStore(seen, at, uvec4(key | group_mask | (loose_ ? PIECE : 0u) | (f.y != 0 || kind < 0.45 ? AIR : 0u)));
+		aux_stage(at, f, kind, dry); return;
 	}
 	if (any(greaterThanEqual(at, push.size))) return;
-	if (push.stage == 0) surface_stage(at, false);
-	else if (push.stage == 3) { surface_stage(at, true); imageStore(wall_seen, at, uvec4(key_of(behind(push.wall_origin + at), true))); }
+	if (ONLY == 0) surface_stage(at, false);
+	else if (ONLY == 3) { surface_stage(at, true); imageStore(wall_seen, at, uvec4(key_of(behind(push.wall_origin + at), true))); }
 	else light_stage(at);
 }

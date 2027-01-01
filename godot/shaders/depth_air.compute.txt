@@ -1,0 +1,64 @@
+#version 450
+// The air between the layers, and how near solid ground is. RenderingDevice only; read by depth_air.gd as plain text.
+// Stage 0 lays published colliders, loose pieces and passages out at the air's own coarse grid. 1 and 2 blur them, near and
+// wide. 3 works out what light hangs in the air and how thick it is. The full-size picture reads these back smoothly.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D ground;      // World cells, 1 where a published collider stands
+layout(set = 0, binding = 1) uniform sampler2D pieces;      // World cells, outlines of loose pieces
+layout(set = 0, binding = 2) uniform sampler2D passage;     // World cells, one-way lips and ladders
+layout(set = 0, binding = 3) uniform sampler2D from_;       // the stage before; in stage 3 the finished sight
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D to_;
+layout(set = 0, binding = 5) uniform sampler2D beam;        // window cells: placed light in the air, and smoke, steam or dust beside it
+layout(set = 0, binding = 6) uniform sampler2D glow;        // the light pass's medium, a: share that is solid body
+layout(set = 0, binding = 7) uniform sampler2D field;       // light of glowing things, times openness
+layout(set = 0, binding = 8) uniform sampler2D before;      // stage 3: the air one frame ago
+layout(set = 0, binding = 9) uniform sampler2D rear;        // the same of rear layers
+layout(push_constant, std430) uniform Push {
+	ivec2 origin; ivec2 size; ivec2 world; int stage; int grain;      // window in cells; cells a texel
+	ivec2 moved; int loose; int medium; int probe; float clock; float keep; float aim;
+	float noise; float settle; float lit; float rear_probe;            // how ragged the air is, how much it lies on floors, strength of glowing things
+} push;
+float hash(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
+float value(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y); }
+void main() {
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy), n = (push.size + push.grain - 1) / push.grain; if (any(greaterThanEqual(at, n))) return;
+	if (push.stage == 0) {
+		float stands = 0.0, way = 0.0; int g = push.grain;
+		for (int y = 0; y < g; ++y) for (int x = 0; x < g; ++x) {
+			ivec2 p = push.origin + at * g + ivec2(x, y); if (any(greaterThanEqual(p, push.world))) { stands += 1.0; continue; }
+			float s = texelFetch(ground, p, 0).r; if (push.loose != 0) s = max(s, step(0.02, texelFetch(pieces, p, 0).r)); stands += s; way = max(way, texelFetch(passage, p, 0).r);
+		}
+		stands /= float(g * g); imageStore(to_, at, vec4(stands, stands, stands, way)); return;
+	}
+	if (push.stage < 3) {
+		ivec2 along = push.stage == 1 ? ivec2(1, 0) : ivec2(0, 1); vec4 c = texelFetch(from_, at, 0); float near = 0.0, wide = 0.0, sum = 0.0;
+		int far = max(8 / push.grain, 1);                            // both reach the same number of cells whatever the grain
+		for (int k = -4; k <= 4; ++k) {
+			float w = exp(-float(k * k) * 0.14); sum += w;
+			near += w * texelFetch(from_, clamp(at + along * (k * max(far / 4, 1)), ivec2(0), n - 1), 0).g;
+			wide += w * texelFetch(from_, clamp(at + along * (k * far), ivec2(0), n - 1), 0).b;
+		}
+		imageStore(to_, at, vec4(c.r, near / sum, wide / sum, c.a)); return;
+	}
+	// Light in the air, from open cells alone: what lies on a wall's face is not in the air before it.
+	vec3 direct = vec3(0.0); float dust = 0.0, open = 0.0; float cells = float(push.grain);
+	for (int y = -1; y <= 1; ++y) for (int x = -1; x <= 1; ++x) {
+		ivec2 q = clamp(at + ivec2(x, y), ivec2(0), n - 1); vec2 middle = (vec2(q) + 0.5) * cells;
+		float body = texelFetch(glow, clamp(ivec2(middle) / push.medium, ivec2(0), textureSize(glow, 0) - 1), 0).a, w = (x == 0 && y == 0 ? 2.0 : x == 0 || y == 0 ? 1.0 : 0.6) * (1.0 - body) + 1e-4;
+		vec4 b = textureLod(beam, middle / vec2(textureSize(beam, 0)), 0.0); direct += b.rgb * w; dust += b.a * w; open += w;
+	}
+	direct /= open; dust /= open;
+	vec2 here = (vec2(at) + 0.5) * cells, world = vec2(push.origin) + here;
+	vec4 f = textureLod(field, here / float(push.probe) / vec2(textureSize(field, 0)), 0.0); vec3 around = f.a > 0.02 ? f.rgb / f.a : vec3(0.0);
+	if (push.rear_probe > 0.5) { vec4 b = textureLod(rear, here / push.rear_probe / vec2(textureSize(rear, 0)), 0.0); around += b.a > 0.02 ? b.rgb / b.a : vec3(0.0); }
+	around *= push.lit * 6.0; around /= 1.0 + 0.9 * max(around.r, max(around.g, around.b));
+	// A narrow beam is seen from the side by what it scatters; the rest of the light has been round the room first.
+	vec3 hangs = direct * mix(0.7, 2.3, push.aim) + around * mix(1.4, 0.7, push.aim);
+	float drift = value(world / vec2(148.0, 62.0) + vec2(push.clock * 0.021, 0.0)) * 0.62 + value(world / vec2(47.0, 23.0) - vec2(push.clock * 0.048, push.clock * 0.011)) * 0.38;
+	ivec2 below = clamp(at + ivec2(0, 14 / push.grain), ivec2(0), n - 1), above = clamp(at - ivec2(0, 14 / push.grain), ivec2(0), n - 1);
+	float floor_ = clamp(texelFetch(from_, below, 0).b - texelFetch(from_, above, 0).b, 0.0, 1.0);
+	float thick = max(mix(1.0, 0.25 + 1.5 * drift, push.noise) * (1.0 + push.settle * 1.6 * floor_) + dust * 2.5, 0.0);
+	vec4 now = vec4(hangs, thick); ivec2 was = at + push.moved;
+	if (push.keep > 0.0 && all(greaterThanEqual(was, ivec2(0))) && all(lessThan(was, n))) now = mix(now, texelFetch(before, was, 0), push.keep);
+	imageStore(to_, at, now);
+}

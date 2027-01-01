@@ -19,8 +19,13 @@ const AT := """{
 const TAIL := """
 uniform sampler2D start_cells : filter_nearest, repeat_disable;    // RGBA8, same layout as the authored World
 uniform sampler2D shading : filter_nearest, repeat_disable;        // CyberMaterialShading, seven texels a material
+uniform sampler2D optics : filter_nearest, repeat_disable;         // CyberMaterialOptics, one texel a material
 uniform sampler2D piece_lit : filter_nearest, repeat_disable;
 uniform sampler2D piece_way : filter_nearest, repeat_disable;
+uniform sampler2D piece_lean_a : filter_nearest, repeat_disable;   // for each colour by itself, how much of it comes from where
+uniform sampler2D piece_lean_b : filter_nearest, repeat_disable;
+uniform sampler2D surfaces : filter_nearest, repeat_disable;       // material_surface.gd
+uniform float piece_gloss = 0.0;                  // 0: one direction and one highlight for all light, as before
 uniform bool piece_placed = false;          // false: the origin is not known. No looks and no fresh faces
 uniform vec2 pose_origin = vec2(0.0);       // World cells, this frame's drawn pose
 uniform vec2 pose_axis = vec2(1.0, 0.0);
@@ -33,6 +38,9 @@ uniform float piece_shadow = 0.0;
 uniform float piece_light = 0.0;
 uniform float piece_ambient = 1.0;
 uniform float piece_fresh_strength = 1.0;
+uniform float piece_rim = 0.0;                    // edge light, as on the World it broke from
+uniform int piece_mark = 0;                       // the lighting panel's marking: 1 and 4 say that this body blocks, 5 that it is a deck or ladder
+uniform float piece_select = 0.0;
 vec2 turned(vec2 v) { return v.x * pose_axis + v.y * vec2(-pose_axis.y, pose_axis.x); }
 // Only a break through a continuous substrate strips the finish. A gap in
 // the drawing, a painted outer edge or a support of another material is a seam.
@@ -76,6 +84,16 @@ vec4 broken_edge(vec4 bare, int id, vec2 cell) {
 		bare.rgb *= 0.92 + grit * 0.62;
 	}
 	return bare;
+}
+// What a smooth part shows of the light that arrives: each colour by itself, from the side most of it comes from, so that a red
+// lamp and a blue one on either side make two highlights and never one between them. Light from all round is only a sheen.
+vec3 sheen_of(vec3 n, vec3 came, vec4 la, vec4 lb, float rough, float shine) {
+	vec3 sum = vec3(0.0);
+	for (int k = 0; k < 3; k++) {
+		float e = came[k]; if (e < 0.01) continue; vec2 t = (k == 0 ? la.xy : k == 1 ? la.zw : lb.xy) / e; float one = clamp(length(t), 0.0, 1.0), a = rough * rough + 0.05 + 0.45 * (1.0 - one);
+		vec3 h = normalize(normalize(vec3(t, 0.5)) + vec3(0.0, 0.0, 1.0)); vec2 q = (h.xy / h.z - n.xy / max(n.z, 0.2)) / a; float lobe = 1.0 / (1.0 + dot(q, q)); sum[k] = e * lobe * lobe * (0.35 + 0.65 * one) * 0.30 / (0.30 + a * a * 4.0);
+	}
+	sum *= shine * 15.0; return sum / (1.0 + 0.75 * max(sum.r, max(sum.g, sum.b)));
 }
 // The four surfaces a coherent material can have, from skin_at in material_relief.compute.txt.
 vec2 piece_skin(int k, vec2 p, float s) {
@@ -138,10 +156,25 @@ vec4 dressed_face(ivec2 local, vec4 own, int id) {
 			ivec2 q = ivec2(clamp(pose_origin + turned(vec2(local) + vec2(0.5)) - piece_window_origin, vec2(1.0), piece_window_size - vec2(2.0)));
 			vec3 arriving = texelFetch(piece_lit, q, 0).rgb, direction = texelFetch(piece_way, q, 0).xyz;
 			vec3 add = base * 2.3 * arriving * max(dot(normal, direction), 0.0) * 1.45;
+			if (piece_gloss > 0.0) {
+				// The piece keeps the finish it had in the wall, and it turns with the piece. A raw break is rough and has none.
+				vec4 la = texelFetch(piece_lean_a, q, 0), lb = texelFetch(piece_lean_b, q, 0), s0 = look != 0 && look != id ? texelFetch(surfaces, ivec2(look, 2), 0) : texelFetch(surfaces, ivec2(id, 0), 0);
+				float metal = s0.z * (1.0 - 0.5 * raw); vec3 falls = max(vec3(dot(normal.xy, la.xy), dot(normal.xy, la.zw), dot(normal.xy, lb.xy)) + normal.z * lb.z * arriving, vec3(0.0)), own_ = base / max(max(base.r, max(base.g, base.b)), 0.02);
+				add = base * 2.3 * falls * 1.45 * (1.0 - 0.38 * metal) + sheen_of(normal, arriving, la, lb, mix(s0.x, 0.72, raw), s0.y * piece_gloss * (1.0 - 0.6 * raw)) * mix(vec3(1.0), mix(mix(tint.rgb, own_, 0.6), vec3(1.0), 0.12), metal);
+			} else {
 			float glint = pow(max(dot(normal, normalize(normalize(direction + vec3(0.0, 0.0, 0.0001)) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
 			add += arriving * mix(vec3(1.0), tint.rgb, body.w) * glint * body.y * 0.75;
+			}
 			if (tint.a > 0.0) add += arriving * tint.rgb * tint.a * 0.22;
 			result += add * piece_light * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
+		}
+		if (piece_rim > 0.0 || piece_mark > 0) {
+			// Loose matter in Play is as solid as the wall it left, so it keeps that wall's tone and outline. Rear debris has neither.
+			float face = 0.0; for (int k = 1; k <= 3; k++) for (int d = 0; d < 4; d++) { vec2 q = d == 0 ? vec2(1.0, 0.0) : d == 1 ? vec2(-1.0, 0.0) : d == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0); if (sampled_material_id(cell + q * float(k), false) == 0) face = max(face, k == 1 ? 1.0 : k == 2 ? 0.45 : 0.2); }
+			vec3 near_light = piece_lamps ? texelFetch(piece_lit, ivec2(clamp(pose_origin + turned(vec2(local) + vec2(0.5)) - piece_window_origin, vec2(1.0), piece_window_size - vec2(2.0))), 0).rgb : vec3(0.0);
+			result += (near_light * (0.30 + base) + vec3(0.035, 0.045, 0.05) * smoothstep(0.0, 0.35, piece_ambient)) * face * piece_rim * (1.0 - 0.6 * clamp(result, 0.0, 1.0));
+			if (piece_mark == 1) result = mix(result, (vec3(0.26, 0.42, 0.50) + near_light * 0.8) * (0.5 + 0.5 * face), clamp(piece_select * (0.13 + 0.45 * face), 0.0, 0.85));
+			if (piece_mark >= 4) { float grey = dot(result, vec3(0.30, 0.59, 0.11)); result = mix(vec3(grey), piece_mark == 5 ? vec3(0.30, 0.95, 0.45) : vec3(1.0, 0.52, 0.22), 0.72) * (0.70 + 0.75 * grey); }
 		}
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
 		base = result;
@@ -175,7 +208,8 @@ void fragment() {
 			coverage = 0.30;
 		}
 		if (caster == 0) discard;
-		if (caster == 35 || caster == 55 || caster == 71 || caster == 72 || caster == 260) coverage *= 0.44;
+		float stops = caster < textureSize(optics, 0).x ? texelFetch(optics, ivec2(caster, 0), 0).r : 1.0;
+		if (stops > 0.05) coverage *= stops;
 		COLOR = vec4(0.01, 0.022, 0.032, coverage * min(1.0,piece_shadow));
 	}
 }
