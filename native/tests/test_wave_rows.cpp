@@ -148,6 +148,8 @@ std::vector<Rect> make_scene(Rng& rng, const Case& c) {
     return scene;
 }
 
+int worlds_stopped = 0;
+
 void run_seed(std::uint64_t seed, int ticks) {
     Rng rng(seed);
     const auto c = make_case(rng);
@@ -198,7 +200,13 @@ void run_seed(std::uint64_t seed, int ticks) {
                 }
             });
         }
-        both([](World& w) { (void)w.tick(); });
+        // A World may refuse to go on (a mass its carrier cannot hold). Both must, or neither.
+        std::string stopped[2];
+        int which = 0;
+        both([&](World& w) { try { (void)w.tick(); } catch (const std::exception& error) { stopped[which] = error.what(); } ++which; });
+        require(stopped[0] == stopped[1], "seed " + std::to_string(seed) + " tick " + std::to_string(tick) + ": one World stopped (" +
+                                              stopped[0] + "), the other did not (" + stopped[1] + ")");
+        if (!stopped[0].empty()) { ++worlds_stopped; return; }
         bool pushes = true;
         for (std::uint16_t id = 1; id <= c.bodies; ++id)
             pushes = pushes && quick.transient_contact_impulse_x(id) == full.transient_contact_impulse_x(id) &&
@@ -238,6 +246,6 @@ int main(int argc, char** argv) {
         try { run_seed(static_cast<std::uint64_t>(seed), static_cast<int>(ticks)); }
         catch (const std::exception& e) { std::printf("FAIL %s\n", e.what()); if (++failures > 12) break; }
     }
-    std::printf("WAVE_ROWS: seeds %lld..%lld of %lld ticks; %d failures\n", first, first + seeds - 1, ticks, failures);
+    std::printf("WAVE_ROWS: seeds %lld..%lld of %lld ticks; %d failures; %d stopped alike\n", first, first + seeds - 1, ticks, failures, worlds_stopped);
     return failures == 0 ? 0 : 1;
 }

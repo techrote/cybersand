@@ -243,10 +243,10 @@ struct WaveFlowConfig {
     std::int32_t body_push_by_mass = 0;
     // Quiet rest (0: off, exactly the law without it). The lively damping that lets
     // waves travel also lets ripples nobody can see run for ever, and every one of
-    // them is solved. Where no column of faces in a chunk or beside it has passed more
-    // than `rest_ripple` units in a round for `rest_ripple_ticks`, the settling damping
-    // of set_wave_settling applies until something moves more. A wave one cell high
-    // passes about 127 units, so a value of 32 lets waves under a quarter cell end.
+    // them is solved. Where the columns of faces in a chunk and beside it have passed no
+    // more than `rest_ripple` units in a round (the mean of any sixteen neighbours) for
+    // `rest_ripple_ticks`, the settling damping of set_wave_settling applies until
+    // something moves more. A wave one cell high passes about 127 units.
     std::int32_t rest_ripple = 0;         // 0..1024 mass units per column and round
     std::int32_t rest_ripple_ticks = 120; // 1..3600
     [[nodiscard]] bool operator==(const WaveFlowConfig&) const = default;
@@ -300,6 +300,7 @@ struct WaveFlowDiagnostics {
     // Pool columns settled as one packed run, and their rows (in column_rows too).
     std::uint64_t pool_columns = 0, pool_rows = 0;
     std::uint32_t last_hushed_chunks = 0; // solved under the settling damping of rest_ripple
+    std::uint64_t last_column_flow = 0;   // the largest flow rest_ripple was compared with
 };
 
 }  // namespace cybersand

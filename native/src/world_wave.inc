@@ -15,7 +15,7 @@
 struct World::WaveHalf {
     std::int32_t min_x = 0, min_y = 0, max_x = -1, max_y = -1;
     std::int32_t peak = 0;
-    std::int64_t flow = 0; // most units through one column of faces in one round, with rest_ripple
+    std::int64_t flow = 0; // most units a round through a column of faces, over any sixteen columns; rest_ripple only
     std::int32_t non_empty_delta = 0;
     std::uint64_t moved = 0;
     struct Work {
@@ -2091,7 +2091,6 @@ void World::wave_column_task_impl(std::size_t task_index, const WaveStep& step) 
             if (now) {
                 if (const auto fresh = live & ~claimed; fresh != 0U) {
                     each(fresh, [&](std::int32_t k) { wave.deep_base[static_cast<std::size_t>(first_x + k)] = base[k] + maximum * (r - ly); });
-                    wave.deep_rise = maximum;
                     claimed |= fresh;
                     moved &= ~fresh;
                 }
@@ -3186,7 +3185,10 @@ void World::wave_apply_task(std::size_t task_index, const WaveStep& step) noexce
             if (state.time_tasks && end_x == size)
                 half.work.boundary_transfers += static_cast<std::uint64_t>(std::abs(incoming));
         }
-        if (measured) half.flow = std::max(half.flow, *std::max_element(std::begin(through), std::end(through)));
+        // The mean over sixteen columns: one surface cell jitters by more than a small
+        // wave carries, and a narrow stream still counts.
+        if (measured) for (std::size_t k = 0; k < 64U; k += 16U)
+            half.flow = std::max(half.flow, std::accumulate(through + k, through + k + 16U, std::int64_t{0}) / 16);
     }
 }
 
@@ -3712,6 +3714,7 @@ void World::advance_wave_flow(TickStats& stats) {
             wave.right_paused = right_core.x > selected_core_region_->max_x;
         }
         wave.half = {};
+        wave.deep_rise = state.maximum; // both halves read it; only the owner writes it
         wave.hushed = false;
         if (config_.wave_flow.rest_ripple != 0) {
             std::uint64_t latest = 0;
@@ -3724,6 +3727,7 @@ void World::advance_wave_flow(TickStats& stats) {
         hushed += wave.hushed ? 1U : 0U;
     }
     diagnostics.last_hushed_chunks = hushed;
+    diagnostics.last_column_flow = 0;
     // Slots in order of x; a task's neighbours are the slots one half to either side.
     state.slots.clear();
     state.beside.clear();
@@ -3977,7 +3981,10 @@ void World::advance_wave_flow(TickStats& stats) {
         bool pending_flux = false, still = true;
         WaveHalf bounds;
         for (const auto& half : wave.half) {
-            if (config_.wave_flow.rest_ripple != 0 && half.flow > config_.wave_flow.rest_ripple) wave.lively = tick_index_;
+            if (config_.wave_flow.rest_ripple != 0) {
+                if (half.flow > config_.wave_flow.rest_ripple) wave.lively = tick_index_;
+                diagnostics.last_column_flow = std::max(diagnostics.last_column_flow, static_cast<std::uint64_t>(half.flow));
+            }
             peak = std::max(peak, half.peak);
             delta += half.non_empty_delta;
             diagnostics.moved_units += half.moved;

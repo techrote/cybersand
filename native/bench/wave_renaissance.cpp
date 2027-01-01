@@ -184,6 +184,7 @@ double pct(std::vector<double> v, double p) {
 }
 // Counters newer than the baseline this bench is also built against.
 template <class T> double pool_rows(const T& d) { if constexpr (requires { d.pool_rows; }) return static_cast<double>(d.pool_rows); else return 0; }
+template <class T> double column_flow(const T& d) { if constexpr (requires { d.last_column_flow; }) return static_cast<double>(d.last_column_flow); else return 0; }
 template <class T> double pool_columns(const T& d) { if constexpr (requires { d.pool_columns; }) return static_cast<double>(d.pool_columns); else return 0; }
 double mean(const std::vector<double>& v) {
     double sum = 0; for (const auto x : v) sum += x;
@@ -238,8 +239,8 @@ void run_once(const Scene& s, const std::string& profile, int workers, long long
             std::printf("hash tick=%lld workers=%d %016llx\n", t + 1, workers, static_cast<unsigned long long>(w.physical_state_hash()));
         if (num("trace", 0) > 0 && (t + 1) % num("trace", 0) == 0) {
             const auto d = w.wave_flow_diagnostics();
-            std::printf("trace tick=%lld ms=%.3f solved=%u moved=%llu parcels=%zu\n", t + 1, std::chrono::duration<double, std::milli>(t2 - t1).count(),
-                        d.last_solved_chunks, static_cast<unsigned long long>(d.moved_units - before.moved_units), w.ballistic_parcel_count());
+            std::printf("trace tick=%lld ms=%.3f solved=%u moved=%llu parcels=%zu flow=%.0f\n", t + 1, std::chrono::duration<double, std::milli>(t2 - t1).count(),
+                        d.last_solved_chunks, static_cast<unsigned long long>(d.moved_units - before.moved_units), w.ballistic_parcel_count(), column_flow(d));
         }
         if (t < warm) continue;
         const auto d = w.wave_flow_diagnostics();
