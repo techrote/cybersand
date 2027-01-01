@@ -132,10 +132,10 @@ patch the picture on the processor, 0.4 to pack and 0.1 to submit, for 1.1 MiB.
 Two costs now stand out, and neither is the Wave solver:
 
 - **Water pushed aside by a falling slab.** On 46 turns of Flood (81 to 126) the
-  owner's `mechanical_segment_commit` takes 11 ms on average and up to 18. Nearly
-  all of it is the search for room for displaced Water (`destination_ns`,
-  `object_shard_coordinator.cpp`): 8.5 million probes for 55,000 cells. These are
-  now Flood's slowest turns.
+  owner's `mechanical_segment_commit` takes 11 ms on average and up to 21. About
+  three quarters of it is the search for room for displaced Water
+  (`destination_ns`, `object_shard_coordinator.cpp`): 8.5 million probes for
+  55,000 cells in turns 101 to 180. These are now Flood's slowest turns.
 - **`head_flow` got slower**, by half a millisecond or more a turn in every Flood
   and Shelter pair. Its own code did not change. A likely cause, not tested: the
   old solver had just read every cell of the pool into the caches, and the new one
