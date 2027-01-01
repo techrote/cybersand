@@ -95,6 +95,8 @@ jobs:
               -- "$out/desktop.json" 2>&1 | tee "$out/$case.log"
           done
           test -s "$out/desktop.json"
+          timeout 120s "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_web_material_corpus.gd \
+            -- "$out/habitats.json" 2>&1 | tee "$out/habitats.log"
           npm ci --prefix tools/web
           tools/web/node_modules/.bin/playwright install chromium
           python3 tools/serve_web.py --directory "$EXPORT_DIR" --port 8180 --duration 600 --ready-file "$RUNNER_TEMP/ready.json" &
@@ -105,6 +107,7 @@ jobs:
           export CYBERSAND_WEB_SOFTWARE_GL=1
           node tools/web/test_runtime_lifetime.mjs chromium http://127.0.0.1:8180/ "$out/handover" handover
           node tools/web/test_play_native.mjs chromium http://127.0.0.1:8180/ "$out/desktop.json" "$out/native"
+          node tools/web/test_play_native.mjs chromium http://127.0.0.1:8180/ "$out/habitats.json" "$out/growth" growth
           node tools/web/test_play_strata.mjs chromium http://127.0.0.1:8180/ "$out/strata" balanced
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

@@ -343,3 +343,64 @@ transfer, 6146 ms second launcher. The startup watchdog remains 180 s.
 The corrected start menu passed 28 checks. The [draft record](https://github.com/techrote/cybersand/pull/1099)
 will retain the final full-source build and artifact links without
 changing the application commit after qualification.
+
+## 04:54–05:05 UTC · independent operation of the packaged game
+
+f705af85f84d374a19a942d264e761af4de93881, tree
+5d870fd1b5d0811163a7f0e2ca19d57227342cfb. Clean WSL exports validated the
+unchanged 931f9e44 native input inventory. Local import used the retained
+Linux editor adapter. [Source rebuild](https://github.com/techrote/cybersand/actions/runs/53091113701)
+recompiles the editor adapter too. Application inventory SHA-256 follows.
+
+- Compatibility dcd601ee0dacc22b2a53f4e224b0cdccb3b4b4acc3a4203ab5da46528ffa6cbb
+- Threaded ce10b8c5461033c61fe12b2bd825a8d87594c4b77ed58f8b14e2384c7732f40d
+
+Godot Linux staged tests 23/23. Windows Playwright 1.56.1 Chromium
+141.0.7390.37 TITAN RTX D3D11 at 1280×800 Balanced via play_workbench.mjs.
+Timings include starting the browser and choosing the map, with overlapping
+workloads. FPS is a sample during action. Pause held in every case.
+
+| Start | Workers | Ready s | FPS | Observed |
+|---|---:|---:|---:|---|
+| Cableworks | 1 | 27.59 | 59 | Rope tension 161.63, keyboard x146→154, pad x159→155 |
+| Matterworks | 1 | 30.15 | 43 | 272 plate and 250 flue cells, one loose body, five broken supports |
+| Deckwalker | 6 | 36.63 | 41 | Six Water Lance uses and jump |
+| Industry | 6 | 34.38 | 27 | Cement selected and jump |
+| Pressure | 6 | 39.37 | 16 | Midge 3 launched, climbed y548.50→545.87, runner resumed |
+
+The first Matterworks test waited for incorrectly encoded punctuation in two
+blast readbacks. Correcting the assertions passed on the unchanged export.
+Chromium Compatibility and Firefox 142.0.1 Threaded matched all six desktop
+native samples in 8.142 and 30.213 s. Chromium Threaded Fast and Firefox
+Compatibility Balanced STRATA passed in 30.219 and 79.792 s respectively.
+2016 changed rear cells, 1105 sampled pixels, no other layer changed,
+1572864 upload bytes avoided, undo, redo, export and confirmed import.
+1982 B SHA-256 7cab19cf465225725960a185545a42f13f07fc52cd379b155cade01becc5498e.
+
+Chromium Compatibility persistent profiles 26/26 in 84.735 s, seed 16.189 s,
+three transactions, 49010052 bytes. Transfer recovered tick 33. Corruption
+refused, import and bookmark passed. 19605276 B checkpoint SHA-256
+4f058510efdee01ccce0dc5bf94ba4e08fd9708b147d33b4dd55123ac3630776.
+Firefox authored files 16/16 in 119.443 s, revision 2→199, save and reopen,
+corrupt rejection and confirmed import, three identical 714 B downloads
+3a7db28e7a3fddfa69fa79923e055fd69ce3b308d1555d3543fc70a0cc9a7116.
+
+Both Windows launch choices served the extracted distribution. Three Threaded
+Cableworks starts retired 11 active pthreads to four each time. Linear capacity
+plateaued at 723386368 B, reload 173670400 B. Compatibility memory probe six
+cases through 2048×1024 peaked at 300154880 B. Verified real lock handover,
+WebGL context loss and reload, ordinary fullscreen, Escape and focus at
+1024×640. Local paired ZIP 65139302 B SHA-256
+ff9e65f17aa87248d0ee0cfed8e432cc77ef0fec8230eb76ff90c410f4f392bd.
+Keep this rollback build. Earlier [7bb70119](https://github.com/techrote/cybersand/actions/runs/53089991067)
+also passed both hosted jobs.
+
+Additional private habitat qualification failed at 512² after 10.458 s.
+Neither the donor nor main implements diagnostic_botanical_census. The
+demo inspector also assumes a fixed 1024 boundary. Use the current native
+ledger, stored state readback and Water quantity in this private test.
+Check raw finite nutrient potential against the original limit and full
+RGBA publication. The corrected Linux desktop trial on f705af85 plus
+probe da951a19173b4a0d0a5f9023ad26af618946229e52f84ccf0f127fed69c03966
+passed 576/320/320/320 ticks, eight oak cells removed per damage operation.
+Require the same 28 completed native checkpoints in both browser profiles.

@@ -111,9 +111,9 @@ async function matterworks() {
   // The orange hopper plate releases grains alone. The foundry flue is a
   // separate vertical support which releases a real body when severed.
   await blast(216,219);
-  await wait(()=>window.cybersand.workbench.message.startsWith('Blast Â· '));
+  await wait(()=>window.cybersand.workbench.message.startsWith('Blast · '));
   const plate = await frame('hopper');
-  assert.match(plate.workbench.message,/^Blast Â· [1-9]\d* cells/);
+  assert.match(plate.workbench.message,/^Blast · [1-9]\d* cells/);
   assert.deepEqual(structures(plate),structures(ready),'Released grain is not a rigid body');
   await blast(1397,244);
   await wait(()=>window.cybersand.controls.some(c=>/^[1-9]\d* loose/.test(c.text)));
