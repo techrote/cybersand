@@ -1,0 +1,120 @@
+Main   flood      25.6 s
+Cand   flood      22.7 s
+  Main  w6    53.5 turns/s  p95  29.2  p99  36.4  worst s  35.3   54.2 fps  tick 361  465d97c8e9849e18
+  Cand  w8    57.2 turns/s  p95  21.8  p99  27.6  worst s  45.5   58.7 fps  tick 361  465d97c8e9849e18
+  SAME flood 004820-fwd
+Main   shutter    21.1 s
+Cand   shutter    24.5 s
+  Main  w6    59.6 turns/s  p95  17.5  p99  25.4  worst s  58.3   60.2 fps  tick 161  588a32e716798894
+  Cand  w8    59.6 turns/s  p95  17.7  p99  19.0  worst s  57.8   60.5 fps  tick 161  588a32e716798894
+  SAME shutter 004908-fwd
+Main   shelter    29.6 s
+Cand   shelter    28.9 s
+  Main  w6    27.2 turns/s  p95  44.1  p99  57.1  worst s  18.4   47.0 fps  tick 281  18ea1473d83f73b5
+  Cand  w8    30.9 turns/s  p95  42.9  p99  59.1  worst s  21.3   43.0 fps  tick 281  18ea1473d83f73b5
+  SAME shelter 004954-fwd
+Cand   flood      23.3 s
+Main   flood      22.7 s
+  Cand  w8    57.3 turns/s  p95  22.8  p99  27.0  worst s  45.4   59.1 fps   34.3 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    54.3 turns/s  p95  27.9  p99  32.7  worst s  37.0   55.6 fps   38.1 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 005208-rev
+Cand   shutter    21.8 s
+Main   shutter    22.2 s
+  Cand  w8    60.2 turns/s  p95  17.3  p99  19.1  worst s  59.0   60.4 fps   23.5 pictures/s  tick 161  588a32e716798894
+  Main  w6    59.6 turns/s  p95  17.1  p99  25.9  worst s  58.2   60.2 fps   23.1 pictures/s  tick 161  588a32e716798894
+  SAME shutter 005254-rev
+Cand   shelter    28.1 s
+Main   shelter    28.6 s
+  Cand  w8    32.2 turns/s  p95  42.0  p99  55.7  worst s  22.1   44.3 fps   29.7 pictures/s  tick 281  18ea1473d83f73b5
+  Main  w6    27.4 turns/s  p95  44.5  p99  60.3  worst s  20.3   47.3 fps   27.0 pictures/s  tick 281  18ea1473d83f73b5
+  SAME shelter 005338-rev
+Main   silly      26.2 s
+Cand   silly      21.4 s
+  Main  w6   218.9 turns/s  p95  17.4  p99  18.5  worst s 200.9   60.0 fps   53.4 pictures/s  tick 2440  426fa25db40f9f65
+  Cand  w8   370.6 turns/s  p95  17.4  p99  17.9  worst s 244.7   60.0 fps   55.2 pictures/s  tick 2440  426fa25db40f9f65
+  SAME silly 005535-fwd-hz1000
+Main   adv2       27.6 s
+Cand   adv2       19.4 s
+  Main  w6   185.6 turns/s  p95  17.5  p99  17.8  worst s 164.8   60.0 fps   51.4 pictures/s  tick 2440  574be836bb0967dc
+  Cand  w8   466.0 turns/s  p95  17.5  p99  18.0  worst s 376.6   60.0 fps   56.5 pictures/s  tick 2440  574be836bb0967dc
+  SAME adv2 005623-fwd-hz1000
+Cand   silly      20.3 s
+Main   silly      26.9 s
+  Cand  w8   455.3 turns/s  p95  17.3  p99  17.7  worst s 405.3   59.9 fps   56.5 pictures/s  tick 2440  426fa25db40f9f65
+  Main  w6   212.1 turns/s  p95  17.8  p99  18.3  worst s 193.8   60.0 fps   52.6 pictures/s  tick 2440  426fa25db40f9f65
+  SAME silly 005821-rev-hz1000
+Cand   adv2       20.8 s
+Main   adv2       29.1 s
+  Cand  w8   426.7 turns/s  p95  17.7  p99  19.0  worst s 398.5   59.9 fps   56.2 pictures/s  tick 2440  574be836bb0967dc
+  Main  w6   167.8 turns/s  p95  17.9  p99  19.0  worst s 148.6   60.0 fps   52.6 pictures/s  tick 2440  574be836bb0967dc
+  SAME adv2 005908-rev-hz1000
+Main   flood      22.0 s
+Cand   flood      19.5 s
+  Main  w6    55.5 turns/s  p95  28.3  p99  34.0  worst s  36.0   55.6 fps   41.4 pictures/s  tick 361  465d97c8e9849e18
+  Cand  w8   102.3 turns/s  p95  21.7  p99  26.7  worst s  52.8  102.3 fps   47.3 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 010115-fwd-uncapped
+Main   shutter    19.6 s
+Cand   shutter    20.9 s
+  Main  w6   140.8 turns/s  p95   8.2  p99  21.4  worst s 136.7  155.6 fps   33.3 pictures/s  tick 161  588a32e716798894
+  Cand  w8   165.9 turns/s  p95   8.4  p99  12.2  worst s   0.0  166.1 fps   35.5 pictures/s  tick 161  588a32e716798894
+  SAME shutter 010157-fwd-uncapped
+Cand   flood      20.1 s
+Main   flood      22.8 s
+  Cand  w8   101.9 turns/s  p95  20.8  p99  26.7  worst s  51.9  101.9 fps   47.4 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    54.4 turns/s  p95  27.0  p99  31.9  worst s  38.7   54.4 fps   44.5 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 010311-rev-uncapped
+Cand   shutter    18.9 s
+Main   shutter    18.7 s
+  Cand  w8   187.2 turns/s  p95   7.4  p99  12.4  worst s   0.0  186.8 fps   37.6 pictures/s  tick 161  588a32e716798894
+  Main  w6   152.4 turns/s  p95   8.8  p99  18.8  worst s 150.9  171.2 fps   35.2 pictures/s  tick 161  588a32e716798894
+  SAME shutter 010354-rev-uncapped
+Main   flood      22.1 s
+Cand   flood      21.6 s
+  Main  w6    54.2 turns/s  p95  27.2  p99  32.6  worst s  38.0   55.7 fps   42.4 pictures/s  tick 361  465d97c8e9849e18
+  Cand  w8    58.3 turns/s  p95  21.3  p99  25.9  worst s  50.3   59.3 fps   33.8 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 010605-fwd-ledger
+Main   shelter    27.0 s
+Cand   shelter    27.0 s
+  Main  w6    29.6 turns/s  p95  42.8  p99  57.9  worst s  21.3   43.4 fps   28.4 pictures/s  tick 281  18ea1473d83f73b5
+  Cand  w8    33.5 turns/s  p95  42.0  p99  51.2  worst s  21.2   42.8 fps   30.4 pictures/s  tick 281  18ea1473d83f73b5
+  SAME shelter 010649-fwd-ledger
+Main   shutter    20.1 s
+Cand   shutter    20.6 s
+  Main  w6    59.3 turns/s  p95  17.6  p99  19.3  worst s  57.9   60.4 fps   23.8 pictures/s  tick 161  588a32e716798894
+  Cand  w8    60.4 turns/s  p95  17.6  p99  17.8  worst s  59.9   60.3 fps   23.6 pictures/s  tick 161  588a32e716798894
+  SAME shutter 010743-fwd-ledger
+Cand   flood      22.4 s
+Main   flood      21.8 s
+  Cand  w8    58.5 turns/s  p95  20.5  p99  27.0  worst s  51.1   59.6 fps   33.6 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    54.5 turns/s  p95  27.1  p99  33.7  worst s  38.4   56.3 fps   40.5 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 010952-rev-ledger
+Cand   shelter    28.3 s
+Main   shelter    28.1 s
+  Cand  w8    32.1 turns/s  p95  44.7  p99  56.2  worst s  22.0   43.7 fps   29.5 pictures/s  tick 281  18ea1473d83f73b5
+  Main  w6    27.7 turns/s  p95  45.1  p99  56.1  worst s  18.9   45.7 fps   27.1 pictures/s  tick 281  18ea1473d83f73b5
+  SAME shelter 011036-rev-ledger
+Cand   shutter    22.0 s
+Main   shutter    20.5 s
+  Cand  w8    60.2 turns/s  p95  17.6  p99  18.2  worst s  59.0   60.4 fps   25.4 pictures/s  tick 161  588a32e716798894
+  Main  w6    59.2 turns/s  p95  17.5  p99  24.5  worst s  57.8   60.4 fps   23.7 pictures/s  tick 161  588a32e716798894
+  SAME shutter 011133-rev-ledger
+Main   flood      22.5 s
+Cand   flood      22.9 s
+  Main  w6    51.2 turns/s  p95  32.4  p99  38.3  worst s  30.2   52.3 fps   42.6 pictures/s  tick 361  465d97c8e9849e18
+  Cand  w6    58.0 turns/s  p95  21.5  p99  26.9  worst s  48.1   59.3 fps   34.2 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 011848-fwd-w6
+Main   silly      33.4 s
+Cand   silly      35.2 s
+  Main  w6    60.0 turns/s  p95  17.0  p99  17.5  worst s  58.9   60.0 fps   40.4 pictures/s  tick 940  c75a45b406924f7b
+  Cand  w8    60.0 turns/s  p95  17.1  p99  17.5  worst s  59.8   60.0 fps   39.3 pictures/s  tick 940  c75a45b406924f7b
+  SAME silly 013334-fwd-hz60
+Main   adv2       29.6 s
+Cand   adv2       30.0 s
+  Main  w6    60.0 turns/s  p95  17.0  p99  17.6  worst s  58.9   60.0 fps   38.9 pictures/s  tick 940  0449280f5b51239d
+  Cand  w8    60.0 turns/s  p95  17.3  p99  17.8  worst s  58.9   60.0 fps   38.2 pictures/s  tick 940  0449280f5b51239d
+  SAME adv2 013443-fwd-hz60
+Cand   flood      22.9 s
+Main   flood      21.4 s
+  Cand  w6    58.2 turns/s  p95  20.9  p99  27.2  worst s  50.5   59.5 fps   34.5 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    53.7 turns/s  p95  30.3  p99  40.3  worst s  33.4   54.8 fps   36.2 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 013542-rev-w6

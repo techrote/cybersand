@@ -4,6 +4,7 @@ extends "res://tests/test_workbench_wave_render.gd"
 # native owner execute every mutation. Mouse/key events exercise the delivered
 # controls. Graphical evidence is never replaced by headless success.
 const Profiles = preload("res://scripts/workbench_water_spray_panel.gd")
+const SceneInventory = preload("res://scripts/workbench_water_comparison_scenes.gd")
 var witnesses: Dictionary = {}
 var initial_defaults: Dictionary = {}
 
@@ -149,7 +150,21 @@ func paint_rectangle(area: Rect2i, material: int, label: String) -> bool:
 func control_inventory() -> bool:
 	if not await open_lab(0): return false
 	var spray: RefCounted = bench.water_spray
-	expect(spray._scene_picker.item_count == 17,"eleven selected, four legacy, authentic owner and Wave Hybrid Water starts")
+	# Existing starts retain their exact positions; Renaissance II's six
+	# character scenes are required additions, not a reason to relax inventory.
+	var expected_ids := ["interference","impacts","sparse","cascade","lip-006","gorge-006","reservoir-006",
+		"spillway-006","floodplain-006","coast-006","river-006","cavern-006","oil-006","mountain-006","canal-006",
+		"claude-922-original","wave-hybrid-eval","glug-007","stacked-007","flooding-007","shower-007","obstacles-007","vast-007"]
+	var scene_ids: Array[String] = []
+	var scene_labels: Array[String] = []
+	for entry: Dictionary in SceneInventory.SCENES:
+		scene_ids.append(str(entry.id))
+		scene_labels.append(str(entry.label))
+	var picker_labels: Array[String] = []
+	for index: int in spray._scene_picker.item_count:
+		picker_labels.append(spray._scene_picker.get_item_text(index))
+	expect(spray._scene_picker.item_count == 23,"eleven selected, four legacy, authentic owner, Wave Hybrid and six character Water starts")
+	expect(scene_ids == expected_ids and picker_labels == scene_labels,"all 23 ordered Water scene identities and actual picker labels match")
 	expect(spray._profile_picker.item_count == 14,"all eleven original profiles plus appended raw Wave, Wave Hybrid and smooth-drain Hybrid controls")
 	expect(spray._studio_solver.item_count == 7,"original law selector and advanced route retained")
 	for index: int in 5:
@@ -192,7 +207,8 @@ func control_inventory() -> bool:
 	root.size = Vector2i(1920,1080)
 	for frame: int in 4: await process_frame
 	if not await open_lab(0): return false
-	witnesses.E_inventory = {"tabs":5,"new_scenes":11,"legacy_scenes":4,"owner_scenes":1,"profiles":13,
+	witnesses.E_inventory = {"tabs":5,"new_scenes":11,"legacy_scenes":4,"owner_scenes":1,"hybrid_scenes":1,
+		"character_scenes":6,"total_scenes":23,"profiles":14,
 		"wave_parameters":spray._wave_fields.size(),"spill_parameters":spray._spill_fields.size(),
 		"requested_workers":spray._worker_threads.value,"native":native().duplicate(true),
 		"persistence_scope":bench.water_lab.persistence_note.text,"compact_persistence_scope":compact_scope}

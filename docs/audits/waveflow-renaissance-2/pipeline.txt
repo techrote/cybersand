@@ -1,0 +1,256 @@
+Fri Jan  1 05:55:38 GMT 2027
+-rwxr-xr-x 1 i i 1934552 Jan  1 05:57 build/ren
+-rwxr-xr-x 1 i i 2049312 Jan  1 06:01 build/ren
+-rwxr-xr-x 1 i i 2054176 Jan  1 06:03 build/ren
+-rwxrwxrwx 1 i i  886272 Jan  1  2027 POOL/win/oldp_cost.exe
+-rwxrwxrwx 1 i i 3530240 Jan  1 06:05 POOL/win/oldp_paced.exe
+-rwxrwxrwx 1 i i 3514880 Jan  1 06:05 POOL/win/oldp_ren.exe
+-rwxrwxrwx 1 i i  893952 Jan  1 06:07 POOL/win/cand_cost.exe
+-rwxrwxrwx 1 i i 3538944 Jan  1 06:07 POOL/win/cand_paced.exe
+-rwxrwxrwx 1 i i 3522560 Jan  1 06:07 POOL/win/cand_ren.exe
+Fri Jan  1 06:07:32 GMT 2027
+== cost win oldp
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    29.7    44.6    50.3 |       9      6 |     54.4       9 |  1.8
+  6    3      3   2000 |    36.7    39.7    63.8 |       9      3 |     91.8       9 |  2.0
+ 12    3      3   2000 |    53.9   117.5   113.8 |       9      3 |    144.7       9 |  1.9
+ 24    3      3   2000 |    83.5    86.0   114.7 |       9      3 |    246.5       9 |  2.0
+  2   24      3   2000 |    62.2    66.4    84.6 |      72     36 |    118.2      72 |  2.0
+  6   24      3   2000 |    44.6    48.9    82.5 |      72     12 |    158.8      72 |  5.5
+ 12   24      3   2000 |    49.8    55.7    79.9 |      72      6 |    211.5      72 |  6.3
+ 24   24      3   2000 |    80.4    88.1   116.0 |      72      3 |    325.6      72 |  5.9
+  2    3     40   2000 |   103.1   107.2   117.6 |     120     80 |    163.7     120 |  2.0
+  6    3     40   2000 |    68.5    79.1    80.7 |     120     40 |    207.3     120 |  3.0
+ 12    3     40   2000 |    66.7    68.6    82.1 |     120     40 |    242.3     120 |  3.0
+ 24    3     40   2000 |    72.4    76.1   105.4 |     120     40 |    326.2     120 |  3.0
+  2   24     40   2000 |   506.6   526.0   575.3 |     960    480 |    997.0     960 |  2.0
+  6   24     40   2000 |   197.2   206.0   264.3 |     960    160 |   1023.2     960 |  6.0
+ 12   24     40   2000 |   149.1   160.3   217.5 |     960     80 |   1054.2     960 | 10.2
+ 24   24     40   2000 |   159.0   168.2   212.3 |     960     40 |   1147.6     960 | 10.0
+== cost win cand
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    15.7    17.8    33.2 |       9      6 |     83.4       9 |  1.5
+  6    3      3   2000 |    14.7    18.7    25.6 |       9      3 |     80.2       9 |  1.6
+ 12    3      3   2000 |    14.0    14.7    21.7 |       9      3 |     78.5       9 |  1.8
+ 24    3      3   2000 |    14.4    15.0    21.9 |       9      3 |     77.8       9 |  1.6
+  2   24      3   2000 |    47.3   171.2   176.9 |      72     36 |    153.4      72 |  1.9
+  6   24      3   2000 |    36.7    43.1    67.3 |      72     12 |    311.5      72 |  4.6
+ 12   24      3   2000 |    40.5    56.3   108.9 |      72      6 |    353.2      72 |  4.3
+ 24   24      3   2000 |    41.1    48.4    88.5 |      72      3 |    309.1      72 |  4.1
+  2    3     40   2000 |    86.9    88.7    96.9 |     120     80 |    192.1     120 |  2.0
+  6    3     40   2000 |    55.7    57.5    72.0 |     120     40 |    251.6     120 |  3.0
+ 12    3     40   2000 |    58.0    60.7    78.7 |     120     40 |    256.7     120 |  3.0
+ 24    3     40   2000 |    59.2    64.5    91.3 |     120     40 |    260.0     120 |  2.9
+  2   24     40   2000 |   507.9   511.7   528.8 |     960    480 |   1102.8     960 |  2.0
+  6   24     40   2000 |   199.4   206.8   240.1 |     960    160 |   1337.6     960 |  6.0
+ 12   24     40   2000 |   169.4   177.6   219.7 |     960     80 |   1671.0     960 | 10.2
+ 24   24     40   2000 |   169.0   179.9   227.8 |     960     40 |   1671.9     960 | 10.2
+== cost win cand
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    16.4    17.1    25.1 |       9      6 |     83.3       9 |  1.5
+  6    3      3   2000 |    16.4    17.0    22.9 |       9      3 |     82.5       9 |  1.5
+ 12    3      3   2000 |    16.7    17.9    27.6 |       9      3 |     83.1       9 |  1.5
+ 24    3      3   2000 |    16.7    18.9    28.2 |       9      3 |     83.4       9 |  1.5
+  2   24      3   2000 |    48.7    50.8    65.7 |      72     36 |    151.0      72 |  2.0
+  6   24      3   2000 |    38.9    42.4    66.0 |      72     12 |    295.6      72 |  4.2
+ 12   24      3   2000 |    40.7    52.3    97.1 |      72      6 |    368.1      72 |  4.6
+ 24   24      3   2000 |    42.5    61.9   110.7 |      72      3 |    484.4      72 |  5.7
+  2    3     40   2000 |    87.7    90.2    97.9 |     120     80 |    196.6     120 |  2.0
+  6    3     40   2000 |    58.6    68.2   109.6 |     120     40 |    261.8     120 |  3.0
+ 12    3     40   2000 |    59.1    64.3   108.2 |     120     40 |    260.7     120 |  2.9
+ 24    3     40   2000 |    59.5    64.9    92.6 |     120     40 |    261.2     120 |  3.0
+  2   24     40   2000 |   507.8   513.9   546.9 |     960    480 |   1101.8     960 |  2.0
+  6   24     40   2000 |   202.5   284.5   326.5 |     960    160 |   1334.3     960 |  5.9
+ 12   24     40   2000 |   171.8   188.9   259.8 |     960     80 |   1671.7     960 | 10.0
+ 24   24     40   2000 |   177.1   195.0   268.4 |     960     40 |   1671.9     960 |  9.8
+== cost win oldp
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    29.3    31.9    44.3 |       9      6 |     53.9       9 |  1.9
+  6    3      3   2000 |    36.7    57.3    55.8 |       9      3 |     92.5       9 |  2.0
+ 12    3      3   2000 |    51.1    52.2    70.3 |       9      3 |    143.7       9 |  1.9
+ 24    3      3   2000 |    85.8    86.0   110.2 |       9      3 |    249.5       9 |  2.0
+  2   24      3   2000 |    60.3    61.8    71.5 |      72     36 |    116.2      72 |  2.0
+  6   24      3   2000 |    42.2    45.4    63.3 |      72     12 |    158.0      72 |  5.7
+ 12   24      3   2000 |    53.3    56.9    87.8 |      72      6 |    211.7      72 |  6.0
+ 24   24      3   2000 |    78.8    82.4   107.9 |      72      3 |    311.6      72 |  6.0
+  2    3     40   2000 |   102.5   103.6   112.4 |     120     80 |    163.0     120 |  2.0
+  6    3     40   2000 |    68.6    69.6    81.3 |     120     40 |    203.0     120 |  3.0
+ 12    3     40   2000 |    68.7    70.0    82.7 |     120     40 |    253.1     120 |  3.0
+ 24    3     40   2000 |    81.2    84.5   114.2 |     120     40 |    351.5     120 |  3.0
+  2   24     40   2000 |   506.0   507.9   524.0 |     960    480 |   1000.1     960 |  2.0
+  6   24     40   2000 |   198.0   201.9   225.7 |     960    160 |   1032.4     960 |  6.0
+ 12   24     40   2000 |   150.9   163.1   221.9 |     960     80 |   1074.9     960 | 10.3
+ 24   24     40   2000 |   150.4   160.5   227.1 |     960     40 |   1150.0     960 | 10.7
+== cost wsl oldp
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    56.4    59.5    75.2 |       9      6 |     78.3       9 |  1.2
+  6    3      3   2000 |    81.9    84.2   110.2 |       9      3 |    136.1       9 |  1.2
+ 12    3      3   2000 |   128.0   132.1   180.0 |       9      3 |    221.6       9 |  1.4
+ 24    3      3   2000 |   221.2   221.8   276.5 |       9      3 |    376.2       9 |  1.2
+  2   24      3   2000 |    87.6    89.3   103.7 |      72     36 |    139.8      72 |  2.0
+  6   24      3   2000 |    90.1    92.1   111.5 |      72     12 |    212.4      72 |  4.2
+ 12   24      3   2000 |   144.2   147.7   188.0 |      72      6 |    317.4      72 |  4.1
+ 24   24      3   2000 |   233.2   231.0   287.2 |      72      3 |    461.2      72 |  4.1
+  2    3     40   2000 |   125.9   127.6   141.0 |     120     80 |    186.9     120 |  2.0
+  6    3     40   2000 |   102.4   104.7   121.7 |     120     40 |    255.4     120 |  3.0
+ 12    3     40   2000 |   138.8   141.8   172.8 |     120     40 |    352.9     120 |  3.0
+ 24    3     40   2000 |   236.0   234.1   283.9 |     120     40 |    509.1     120 |  3.0
+  2   24     40   2000 |   538.2   542.4   569.5 |     960    480 |   1035.4     960 |  2.0
+  6   24     40   2000 |   250.4   253.9   277.2 |     960    160 |   1108.9     960 |  6.0
+ 12   24     40   2000 |   202.4   204.8   231.9 |     960     80 |   1204.4     960 | 10.9
+ 24   24     40   2000 |   205.4   207.3   243.0 |     960     40 |   1252.8     960 | 12.8
+== cost wsl cand
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    21.8    22.3    26.7 |       9      6 |     91.2       9 |  1.0
+  6    3      3   2000 |    21.8    22.3    25.9 |       9      3 |     91.2       9 |  1.0
+ 12    3      3   2000 |    21.7    22.1    27.1 |       9      3 |     90.9       9 |  1.0
+ 24    3      3   2000 |    24.7    25.0    31.0 |       9      3 |     96.9       9 |  1.0
+  2   24      3   2000 |    58.3    58.9    65.8 |      72     36 |    159.1      72 |  2.0
+  6   24      3   2000 |    56.8    58.5    71.1 |      72     12 |    434.5      72 |  5.3
+ 12   24      3   2000 |    58.2    60.6    70.9 |      72      6 |    511.6      72 |  5.9
+ 24   24      3   2000 |    58.6    60.6    73.2 |      72      3 |    525.8      72 |  5.9
+  2    3     40   2000 |    92.7    93.2    97.7 |     120     80 |    203.1     120 |  2.0
+  6    3     40   2000 |    75.4    76.1    86.0 |     120     40 |    283.6     120 |  3.0
+ 12    3     40   2000 |    74.9    75.5    86.1 |     120     40 |    283.0     120 |  3.0
+ 24    3     40   2000 |    74.1    75.2    86.7 |     120     40 |    282.7     120 |  3.0
+  2   24     40   2000 |   539.7   543.8   572.5 |     960    480 |   1137.5     960 |  2.0
+  6   24     40   2000 |   243.3   245.8   270.3 |     960    160 |   1411.0     960 |  6.0
+ 12   24     40   2000 |   215.2   224.6   273.5 |     960     80 |   1834.7     960 | 11.5
+ 24   24     40   2000 |   217.8   229.5   277.6 |     960     40 |   1836.3     960 | 11.5
+== cost wsl cand
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    21.5    22.3    26.0 |       9      6 |     90.9       9 |  1.0
+  6    3      3   2000 |    21.2    21.6    25.2 |       9      3 |     89.7       9 |  1.0
+ 12    3      3   2000 |    22.3    22.8    28.0 |       9      3 |     92.2       9 |  1.0
+ 24    3      3   2000 |    22.6    23.0    27.3 |       9      3 |     92.7       9 |  1.0
+  2   24      3   2000 |    60.3    61.2    70.5 |      72     36 |    163.7      72 |  2.0
+  6   24      3   2000 |    57.1    58.4    71.9 |      72     12 |    434.0      72 |  5.3
+ 12   24      3   2000 |    59.0    60.2    71.9 |      72      6 |    517.7      72 |  5.9
+ 24   24      3   2000 |    58.6    59.6    70.1 |      72      3 |    513.6      72 |  5.9
+  2    3     40   2000 |    92.4    93.4    98.0 |     120     80 |    202.1     120 |  2.0
+  6    3     40   2000 |    75.4    76.5    89.5 |     120     40 |    285.5     120 |  3.0
+ 12    3     40   2000 |    75.4    75.7    86.8 |     120     40 |    283.3     120 |  3.0
+ 24    3     40   2000 |    75.1    76.1    87.1 |     120     40 |    285.4     120 |  3.0
+  2   24     40   2000 |   540.0   543.8   575.8 |     960    480 |   1137.4     960 |  2.0
+  6   24     40   2000 |   245.1   248.0   273.6 |     960    160 |   1416.4     960 |  6.0
+ 12   24     40   2000 |   217.2   227.5   279.2 |     960     80 |   1838.5     960 | 11.5
+ 24   24     40   2000 |   216.8   226.7   276.3 |     960     40 |   1839.6     960 | 11.5
+== cost wsl oldp
+workers tasks task_us pause_us | wall p50 mean p95 | serial ideal | cpu per dispatch, work | mean participants
+  2    3      3   2000 |    56.0    57.4    72.1 |       9      6 |     75.8       9 |  1.2
+  6    3      3   2000 |    83.8    85.5   107.1 |       9      3 |    138.5       9 |  1.3
+ 12    3      3   2000 |   128.8   130.6   164.1 |       9      3 |    219.0       9 |  1.3
+ 24    3      3   2000 |   219.8   220.3   275.9 |       9      3 |    374.0       9 |  1.3
+  2   24      3   2000 |    88.1    90.3   106.8 |      72     36 |    141.1      72 |  2.0
+  6   24      3   2000 |    92.9    95.8   117.3 |      72     12 |    218.4      72 |  4.1
+ 12   24      3   2000 |   144.4   145.4   176.5 |      72      6 |    316.6      72 |  4.2
+ 24   24      3   2000 |   234.6   237.1   299.2 |      72      3 |    467.9      72 |  4.1
+  2    3     40   2000 |   128.1   130.6   145.6 |     120     80 |    189.7     120 |  2.0
+  6    3     40   2000 |   102.2   106.2   132.5 |     120     40 |    255.6     120 |  3.0
+ 12    3     40   2000 |   140.6   141.9   174.0 |     120     40 |    350.9     120 |  3.0
+ 24    3     40   2000 |   233.5   233.4   283.8 |     120     40 |    507.4     120 |  3.0
+  2   24     40   2000 |   537.6   539.8   558.0 |     960    480 |   1031.4     960 |  2.0
+  6   24     40   2000 |   247.5   249.8   267.9 |     960    160 |   1101.2     960 |  6.0
+ 12   24     40   2000 |   200.3   205.8   232.3 |     960     80 |   1205.9     960 | 11.0
+ 24   24     40   2000 |   206.5   211.6   246.4 |     960     40 |   1254.1     960 | 12.8
+Fri Jan  1 06:20:57 GMT 2027
+== paced win oldp
+rooms    w=1  used=1  tick mean= 28.126 p95= 35.325 p99= 36.942 late=120 | frame work mean= 4.126 p95= 4.280 p99= 4.363 | cpu per tick=  36.08 ms hash=604b549793cdfbbf
+rooms    w=2  used=2  tick mean= 14.076 p95= 16.397 p99= 18.106 late=6 | frame work mean= 4.122 p95= 4.322 p99= 4.418 | cpu per tick=  38.49 ms hash=604b549793cdfbbf
+rooms    w=4  used=4  tick mean=  7.881 p95=  8.963 p99=  9.231 late=0 | frame work mean= 4.177 p95= 4.389 p99= 4.507 | cpu per tick=  40.19 ms hash=604b549793cdfbbf
+rooms    w=6  used=6  tick mean=  6.311 p95=  7.675 p99=  8.049 late=0 | frame work mean= 4.377 p95= 5.036 p99= 6.996 | cpu per tick=  43.95 ms hash=604b549793cdfbbf
+rooms    w=8  used=8  tick mean=  6.933 p95= 12.457 p99= 27.789 late=9 | frame work mean= 5.412 p95= 9.433 p99=14.290 | cpu per tick=  46.57 ms hash=604b549793cdfbbf
+rooms    w=10 used=10 tick mean=  5.768 p95=  7.318 p99=  8.284 late=0 | frame work mean= 6.241 p95= 9.511 p99=10.654 | cpu per tick=  52.40 ms hash=604b549793cdfbbf
+rooms    w=12 used=12 tick mean=  5.164 p95=  6.202 p99=  7.230 late=0 | frame work mean= 6.699 p95= 9.181 p99=10.177 | cpu per tick=  54.06 ms hash=604b549793cdfbbf
+== paced win oldp
+glug     w=1  used=1  tick mean=  6.128 p95=  8.176 p99=  9.514 late=7 | frame work mean= 4.273 p95= 4.365 p99= 9.499 | cpu per tick=  16.54 ms hash=dd4d45acfd3b3674
+glug     w=2  used=2  tick mean=  3.401 p95=  4.402 p99=  4.808 late=0 | frame work mean= 4.150 p95= 4.369 p99= 4.431 | cpu per tick=  17.19 ms hash=dd4d45acfd3b3674
+glug     w=4  used=4  tick mean=  2.523 p95=  3.381 p99=  4.295 late=0 | frame work mean= 4.210 p95= 4.617 p99= 5.104 | cpu per tick=  18.96 ms hash=dd4d45acfd3b3674
+glug     w=6  used=6  tick mean=  6.739 p95= 17.669 p99= 53.404 late=25 | frame work mean= 6.686 p95=13.545 p99=22.530 | cpu per tick=  19.51 ms hash=dd4d45acfd3b3674
+glug     w=8  used=8  tick mean=  2.076 p95=  2.454 p99=  2.562 late=0 | frame work mean= 4.187 p95= 4.437 p99= 4.710 | cpu per tick=  22.60 ms hash=dd4d45acfd3b3674
+glug     w=10 used=10 tick mean=  2.186 p95=  2.969 p99=  4.815 late=1 | frame work mean= 4.207 p95= 4.682 p99= 5.594 | cpu per tick=  23.82 ms hash=dd4d45acfd3b3674
+glug     w=12 used=12 tick mean=  2.018 p95=  2.369 p99=  2.576 late=0 | frame work mean= 4.235 p95= 4.492 p99= 4.604 | cpu per tick=  24.33 ms hash=dd4d45acfd3b3674
+== paced win oldp
+slosh    w=1  used=1  tick mean=  0.727 p95=  1.824 p99=  2.094 late=1 | frame work mean= 4.074 p95= 4.244 p99= 4.487 | cpu per tick=  11.58 ms hash=26612870f1e9bcf5
+slosh    w=2  used=2  tick mean=  0.488 p95=  0.574 p99=  0.638 late=0 | frame work mean= 4.070 p95= 4.290 p99= 4.392 | cpu per tick=  11.80 ms hash=26612870f1e9bcf5
+slosh    w=4  used=4  tick mean=  0.304 p95=  0.365 p99=  0.385 late=0 | frame work mean= 4.048 p95= 4.230 p99= 4.369 | cpu per tick=  12.21 ms hash=26612870f1e9bcf5
+slosh    w=6  used=6  tick mean=  0.271 p95=  0.353 p99=  0.372 late=0 | frame work mean= 4.078 p95= 4.259 p99= 4.418 | cpu per tick=  12.12 ms hash=26612870f1e9bcf5
+slosh    w=8  used=8  tick mean=  0.479 p95=  0.708 p99=  5.757 late=0 | frame work mean= 4.216 p95= 4.753 p99= 8.191 | cpu per tick=  12.52 ms hash=26612870f1e9bcf5
+slosh    w=10 used=10 tick mean=  0.308 p95=  0.378 p99=  0.414 late=0 | frame work mean= 4.092 p95= 4.280 p99= 4.349 | cpu per tick=  13.13 ms hash=26612870f1e9bcf5
+slosh    w=12 used=12 tick mean=  0.320 p95=  0.412 p99=  0.514 late=0 | frame work mean= 4.140 p95= 4.380 p99= 4.492 | cpu per tick=  13.16 ms hash=26612870f1e9bcf5
+== paced win cand
+rooms    w=1  used=1  tick mean= 22.460 p95= 27.808 p99= 30.160 late=120 | frame work mean= 4.073 p95= 4.303 p99= 4.558 | cpu per tick=  31.88 ms hash=604b549793cdfbbf
+rooms    w=2  used=2  tick mean= 13.453 p95= 18.511 p99= 20.643 late=22 | frame work mean= 4.212 p95= 4.494 p99= 7.598 | cpu per tick=  36.75 ms hash=604b549793cdfbbf
+rooms    w=4  used=4  tick mean=  8.982 p95= 11.826 p99= 17.398 late=34 | frame work mean= 4.347 p95= 5.189 p99= 7.085 | cpu per tick=  39.60 ms hash=604b549793cdfbbf
+rooms    w=6  used=6  tick mean=  6.208 p95=  7.645 p99= 10.926 late=17 | frame work mean= 4.363 p95= 4.653 p99= 7.747 | cpu per tick=  40.72 ms hash=604b549793cdfbbf
+rooms    w=8  used=8  tick mean=  5.307 p95=  6.314 p99=  6.977 late=9 | frame work mean= 4.561 p95= 6.012 p99= 6.890 | cpu per tick=  43.81 ms hash=604b549793cdfbbf
+rooms    w=10 used=10 tick mean=  5.000 p95=  6.242 p99=  7.154 late=15 | frame work mean= 5.094 p95= 6.949 p99= 8.009 | cpu per tick=  49.45 ms hash=604b549793cdfbbf
+rooms    w=12 used=12 tick mean=  4.940 p95=  6.080 p99=  6.721 late=9 | frame work mean= 5.066 p95= 7.306 p99= 7.734 | cpu per tick=  48.02 ms hash=604b549793cdfbbf
+== paced win cand
+glug     w=1  used=1  tick mean=  5.537 p95=  6.990 p99=  8.054 late=1 | frame work mean= 4.107 p95= 4.252 p99= 4.401 | cpu per tick=  16.52 ms hash=dd4d45acfd3b3674
+glug     w=2  used=2  tick mean=  3.012 p95=  3.929 p99=  4.160 late=0 | frame work mean= 4.095 p95= 4.219 p99= 4.322 | cpu per tick=  16.83 ms hash=dd4d45acfd3b3674
+glug     w=4  used=4  tick mean=  2.249 p95=  2.891 p99=  3.078 late=0 | frame work mean= 4.088 p95= 4.213 p99= 4.474 | cpu per tick=  18.81 ms hash=dd4d45acfd3b3674
+glug     w=6  used=6  tick mean=  2.038 p95=  2.436 p99=  2.571 late=0 | frame work mean= 4.107 p95= 4.241 p99= 4.387 | cpu per tick=  20.68 ms hash=dd4d45acfd3b3674
+glug     w=8  used=7  tick mean=  1.982 p95=  2.318 p99=  2.512 late=0 | frame work mean= 4.123 p95= 4.323 p99= 4.453 | cpu per tick=  20.45 ms hash=dd4d45acfd3b3674
+glug     w=10 used=10 tick mean=  2.187 p95=  2.587 p99=  2.647 late=0 | frame work mean= 4.100 p95= 4.259 p99= 4.390 | cpu per tick=  23.50 ms hash=dd4d45acfd3b3674
+glug     w=12 used=7  tick mean=  2.692 p95=  4.338 p99= 21.825 late=5 | frame work mean= 4.470 p95= 5.524 p99=13.719 | cpu per tick=  21.15 ms hash=dd4d45acfd3b3674
+== paced win cand
+slosh    w=1  used=1  tick mean=  0.801 p95=  1.065 p99=  1.154 late=1 | frame work mean= 4.080 p95= 4.242 p99= 4.379 | cpu per tick=  11.89 ms hash=26612870f1e9bcf5
+slosh    w=2  used=2  tick mean=  0.517 p95=  0.706 p99=  0.816 late=0 | frame work mean= 4.064 p95= 4.147 p99= 4.283 | cpu per tick=  11.91 ms hash=26612870f1e9bcf5
+slosh    w=4  used=4  tick mean=  0.347 p95=  0.413 p99=  0.446 late=0 | frame work mean= 4.072 p95= 4.194 p99= 4.276 | cpu per tick=  12.28 ms hash=26612870f1e9bcf5
+slosh    w=6  used=6  tick mean=  0.368 p95=  0.474 p99=  0.499 late=0 | frame work mean= 4.115 p95= 4.327 p99= 4.431 | cpu per tick=  12.70 ms hash=26612870f1e9bcf5
+slosh    w=8  used=6  tick mean=  0.336 p95=  0.445 p99=  0.462 late=0 | frame work mean= 4.076 p95= 4.220 p99= 4.341 | cpu per tick=  12.72 ms hash=26612870f1e9bcf5
+slosh    w=10 used=7  tick mean=  0.332 p95=  0.391 p99=  0.432 late=0 | frame work mean= 4.088 p95= 4.208 p99= 4.277 | cpu per tick=  12.96 ms hash=26612870f1e9bcf5
+slosh    w=12 used=8  tick mean=  0.344 p95=  0.440 p99=  0.507 late=0 | frame work mean= 4.107 p95= 4.259 p99= 4.427 | cpu per tick=  12.30 ms hash=26612870f1e9bcf5
+== paced win cand
+rooms    w=1  used=1  tick mean= 23.029 p95= 28.778 p99= 32.310 late=120 | frame work mean= 4.098 p95= 4.243 p99= 4.340 | cpu per tick=  32.65 ms hash=604b549793cdfbbf
+rooms    w=2  used=2  tick mean= 14.054 p95= 17.776 p99= 18.935 late=35 | frame work mean= 4.114 p95= 4.301 p99= 4.510 | cpu per tick=  38.05 ms hash=604b549793cdfbbf
+rooms    w=4  used=4  tick mean=  7.843 p95=  9.003 p99= 10.891 late=0 | frame work mean= 4.114 p95= 4.284 p99= 4.378 | cpu per tick=  39.89 ms hash=604b549793cdfbbf
+rooms    w=6  used=6  tick mean=  5.762 p95=  6.689 p99=  6.839 late=0 | frame work mean= 4.157 p95= 4.360 p99= 4.450 | cpu per tick=  41.50 ms hash=604b549793cdfbbf
+rooms    w=8  used=8  tick mean=  5.884 p95=  7.482 p99=  8.536 late=0 | frame work mean= 4.974 p95= 6.738 p99= 7.696 | cpu per tick=  50.04 ms hash=604b549793cdfbbf
+rooms    w=10 used=10 tick mean=  4.917 p95=  6.025 p99=  6.486 late=0 | frame work mean= 4.556 p95= 5.992 p99= 7.541 | cpu per tick=  48.63 ms hash=604b549793cdfbbf
+rooms    w=12 used=12 tick mean=  5.318 p95=  6.283 p99=  6.958 late=0 | frame work mean= 5.702 p95= 7.413 p99= 7.782 | cpu per tick=  56.56 ms hash=604b549793cdfbbf
+== paced win cand
+glug     w=1  used=1  tick mean=  5.488 p95=  7.257 p99=  7.766 late=1 | frame work mean= 4.101 p95= 4.257 p99= 4.338 | cpu per tick=  16.76 ms hash=dd4d45acfd3b3674
+glug     w=2  used=2  tick mean=  2.974 p95=  3.967 p99=  4.293 late=0 | frame work mean= 4.088 p95= 4.199 p99= 4.349 | cpu per tick=  16.92 ms hash=dd4d45acfd3b3674
+glug     w=4  used=4  tick mean=  2.242 p95=  2.780 p99=  2.866 late=0 | frame work mean= 4.097 p95= 4.239 p99= 4.304 | cpu per tick=  18.56 ms hash=dd4d45acfd3b3674
+glug     w=6  used=6  tick mean=  2.073 p95=  2.518 p99=  2.717 late=0 | frame work mean= 4.096 p95= 4.236 p99= 4.349 | cpu per tick=  20.74 ms hash=dd4d45acfd3b3674
+glug     w=8  used=8  tick mean=  2.073 p95=  2.453 p99=  2.600 late=0 | frame work mean= 4.098 p95= 4.285 p99= 4.385 | cpu per tick=  22.74 ms hash=dd4d45acfd3b3674
+glug     w=10 used=7  tick mean=  1.986 p95=  2.445 p99=  2.656 late=0 | frame work mean= 4.093 p95= 4.228 p99= 4.348 | cpu per tick=  20.84 ms hash=dd4d45acfd3b3674
+glug     w=12 used=10 tick mean=  3.097 p95=  4.524 p99= 24.833 late=4 | frame work mean= 4.824 p95= 6.584 p99=14.863 | cpu per tick=  22.53 ms hash=dd4d45acfd3b3674
+== paced win cand
+slosh    w=1  used=1  tick mean=  0.792 p95=  1.069 p99=  1.154 late=1 | frame work mean= 4.073 p95= 4.220 p99= 4.301 | cpu per tick=  12.06 ms hash=26612870f1e9bcf5
+slosh    w=2  used=2  tick mean=  0.516 p95=  0.664 p99=  0.764 late=0 | frame work mean= 4.074 p95= 4.220 p99= 4.306 | cpu per tick=  12.01 ms hash=26612870f1e9bcf5
+slosh    w=4  used=4  tick mean=  0.380 p95=  0.477 p99=  0.546 late=0 | frame work mean= 4.093 p95= 4.319 p99= 4.484 | cpu per tick=  11.77 ms hash=26612870f1e9bcf5
+slosh    w=6  used=6  tick mean=  0.361 p95=  0.428 p99=  0.474 late=0 | frame work mean= 4.149 p95= 4.515 p99= 4.714 | cpu per tick=  12.13 ms hash=26612870f1e9bcf5
+slosh    w=8  used=5  tick mean=  0.463 p95=  0.609 p99=  2.207 late=1 | frame work mean= 4.243 p95= 4.878 p99= 6.979 | cpu per tick=  12.47 ms hash=26612870f1e9bcf5
+slosh    w=10 used=6  tick mean=  0.362 p95=  0.564 p99=  0.633 late=0 | frame work mean= 4.109 p95= 4.376 p99= 4.645 | cpu per tick=  12.49 ms hash=26612870f1e9bcf5
+slosh    w=12 used=6  tick mean=  0.399 p95=  0.613 p99=  0.959 late=1 | frame work mean= 4.139 p95= 4.497 p99= 5.971 | cpu per tick=  12.49 ms hash=26612870f1e9bcf5
+== paced win oldp
+rooms    w=1  used=1  tick mean= 24.657 p95= 32.468 p99= 36.950 late=120 | frame work mean= 4.094 p95= 4.175 p99= 4.281 | cpu per tick=  33.83 ms hash=604b549793cdfbbf
+rooms    w=2  used=2  tick mean= 15.226 p95= 20.108 p99= 22.917 late=47 | frame work mean= 4.183 p95= 4.250 p99= 7.742 | cpu per tick=  40.11 ms hash=604b549793cdfbbf
+rooms    w=4  used=4  tick mean=  8.232 p95=  9.567 p99= 10.038 late=0 | frame work mean= 4.129 p95= 4.345 p99= 4.442 | cpu per tick=  41.19 ms hash=604b549793cdfbbf
+rooms    w=6  used=6  tick mean=  5.831 p95=  6.850 p99=  6.927 late=0 | frame work mean= 4.253 p95= 4.733 p99= 4.998 | cpu per tick=  41.68 ms hash=604b549793cdfbbf
+rooms    w=8  used=8  tick mean=  5.610 p95=  7.152 p99=  7.670 late=0 | frame work mean= 4.798 p95= 6.101 p99= 7.590 | cpu per tick=  48.15 ms hash=604b549793cdfbbf
+rooms    w=10 used=10 tick mean=  5.854 p95=  7.288 p99=  8.402 late=0 | frame work mean= 5.741 p95= 7.585 p99= 9.230 | cpu per tick=  56.24 ms hash=604b549793cdfbbf
+rooms    w=12 used=12 tick mean=  5.216 p95=  5.902 p99=  6.060 late=0 | frame work mean= 5.622 p95= 7.220 p99= 8.028 | cpu per tick=  54.11 ms hash=604b549793cdfbbf
+== paced win oldp
+glug     w=1  used=1  tick mean=  5.557 p95=  6.984 p99=  7.464 late=1 | frame work mean= 4.128 p95= 4.306 p99= 4.417 | cpu per tick=  16.43 ms hash=dd4d45acfd3b3674
+glug     w=2  used=2  tick mean=  3.206 p95=  4.258 p99=  4.654 late=0 | frame work mean= 4.141 p95= 4.325 p99= 4.475 | cpu per tick=  16.76 ms hash=dd4d45acfd3b3674
+glug     w=4  used=4  tick mean=  2.289 p95=  2.663 p99=  2.834 late=0 | frame work mean= 4.100 p95= 4.256 p99= 4.380 | cpu per tick=  18.29 ms hash=dd4d45acfd3b3674
+glug     w=6  used=6  tick mean=  2.233 p95=  2.704 p99=  2.840 late=0 | frame work mean= 4.086 p95= 4.184 p99= 4.278 | cpu per tick=  21.07 ms hash=dd4d45acfd3b3674
+glug     w=8  used=8  tick mean=  2.063 p95=  2.424 p99=  2.643 late=0 | frame work mean= 4.105 p95= 4.242 p99= 4.417 | cpu per tick=  22.97 ms hash=dd4d45acfd3b3674
+glug     w=10 used=10 tick mean=  2.236 p95=  2.588 p99=  2.702 late=0 | frame work mean= 4.246 p95= 4.646 p99= 4.870 | cpu per tick=  23.72 ms hash=dd4d45acfd3b3674
+glug     w=12 used=12 tick mean=  2.136 p95=  2.570 p99=  2.693 late=0 | frame work mean= 4.239 p95= 4.543 p99= 4.627 | cpu per tick=  24.50 ms hash=dd4d45acfd3b3674
+== paced win oldp
+slosh    w=1  used=1  tick mean=  0.738 p95=  0.959 p99=  1.006 late=1 | frame work mean= 4.079 p95= 4.255 p99= 4.333 | cpu per tick=  11.81 ms hash=26612870f1e9bcf5
+slosh    w=2  used=2  tick mean=  0.524 p95=  0.710 p99=  0.757 late=0 | frame work mean= 4.076 p95= 4.211 p99= 4.289 | cpu per tick=  11.72 ms hash=26612870f1e9bcf5
+slosh    w=4  used=4  tick mean=  0.346 p95=  0.428 p99=  0.475 late=0 | frame work mean= 4.101 p95= 4.285 p99= 4.447 | cpu per tick=  11.68 ms hash=26612870f1e9bcf5
+slosh    w=6  used=6  tick mean=  0.309 p95=  0.404 p99=  0.422 late=0 | frame work mean= 4.077 p95= 4.238 p99= 4.290 | cpu per tick=  12.61 ms hash=26612870f1e9bcf5
+slosh    w=8  used=8  tick mean=  0.316 p95=  0.404 p99=  0.438 late=0 | frame work mean= 4.072 p95= 4.191 p99= 4.242 | cpu per tick=  12.91 ms hash=26612870f1e9bcf5
+slosh    w=10 used=10 tick mean=  0.314 p95=  0.405 p99=  0.429 late=0 | frame work mean= 4.081 p95= 4.239 p99= 4.289 | cpu per tick=  13.27 ms hash=26612870f1e9bcf5
+slosh    w=12 used=12 tick mean=  0.342 p95=  0.420 p99=  0.463 late=0 | frame work mean= 4.101 p95= 4.275 p99= 4.336 | cpu per tick=  13.11 ms hash=26612870f1e9bcf5
+Fri Jan  1 06:33:40 GMT 2027
+Fri Jan  1 06:54:52 GMT 2027
+Fri Jan  1 07:05:05 GMT 2027
+PIPELINE DONE

@@ -10,6 +10,12 @@ var tabs: TabContainer
 var pages: Dictionary = {}
 var _workbench: Control
 var persistence_note: Label
+# The Character page is for watching Water while it changes, so the window gives up its
+# general text there and lies along the lower edge of the canvas.
+const FULL := Vector2i(1120,730)
+const SLIM := Vector2i(1180,282)
+var _general: Array[Control] = []
+var _slim := false
 
 # Setup v2 stores the applied material policy, not this session's construction
 # controls. Keep the same boundary visible in the Lab and ordinary Save/Load.
@@ -21,6 +27,7 @@ const GROUPS := [
 	["transport","Transport & spray","Ballistic Water, inertial motion, face release, gas and fine scheduling are law-specific. Spray and jets are separate live effects."],
 	["equipment","Equipment","Operate valves, drains and nozzles, or create a reusable equipment start. These devices are saved with the authored canvas."],
 	["advanced","Advanced policy","Per-material liquid assignments, normalization and comparison policy. These are construction requests, not a second simulation."],
+	["character","Character",""],
 ]
 
 func build(workbench: Control) -> void:
@@ -81,6 +88,9 @@ func build(workbench: Control) -> void:
 		body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		body.add_theme_constant_override("separation",8)
 		inset.add_child(body)
+		if str(group[2]).is_empty():
+			pages[str(group[0])] = body
+			continue
 		var explanation := Label.new()
 		explanation.text = str(group[2])
 		explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -94,6 +104,7 @@ func build(workbench: Control) -> void:
 	var status := VBoxContainer.new()
 	root.add_child(status)
 	pages["status"] = status
+	_general = [heading,guidance,separator,status]
 
 	var actions := HFlowContainer.new()
 	actions.add_theme_constant_override("h_separation",10)
@@ -106,6 +117,8 @@ func build(workbench: Control) -> void:
 	persistence_note.text = "Apply may rebuild the native World. Comparison Load replaces the authored canvas; save it first. Wave reconfiguration resets face momentum.\n" + AUTHORED_WATER_SCOPE
 	persistence_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(persistence_note)
+	_general.append_array([actions,persistence_note])
+	tabs.tab_changed.connect(func(_tab: int) -> void: _fit())
 
 func _button(parent: Control, label: String, action: Callable) -> Button:
 	var control := Button.new()
@@ -124,4 +137,18 @@ func select_tab(index: int) -> void:
 func open() -> void:
 	if window == null: return
 	if _workbench != null: _workbench._cancel()
-	window.popup_centered_clamped(Vector2i(1120,730),0.92)
+	window.popup_centered_clamped(FULL,0.92)
+	_slim = false
+	_fit()
+
+func on_character() -> bool:
+	return tabs != null and tabs.get_current_tab_control() != null and tabs.get_current_tab_control().name == "Character"
+
+func _fit() -> void:
+	for control: Control in _general: control.visible = not on_character()
+	if window == null or not window.visible or _slim == on_character(): return
+	_slim = on_character()
+	var room := Vector2i(_workbench.get_viewport().get_visible_rect().size)
+	window.min_size = Vector2i(740,200) if _slim else Vector2i(740,470)
+	window.size = (SLIM if _slim else FULL).min(Vector2i(Vector2(room)*(0.98 if _slim else 0.92)))
+	window.position = Vector2i((room.x-window.size.x)/2,room.y-window.size.y-8 if _slim else (room.y-window.size.y)/2)

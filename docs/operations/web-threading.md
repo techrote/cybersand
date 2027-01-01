@@ -44,8 +44,9 @@ resolves worker policy at world construction.
 | Compatibility, default | Forced 1 | `source/build/web` | Synchronous Godot callback |
 | Threaded | Auto or explicit request | `source/build/web-threaded` | Same callback; phased jobs may run concurrently |
 
-Auto chooses 2/4/6 at reported logical-thread thresholds 4 and 12, including two
-when only one logical thread is reported. Exact settings, clamps, and the
+Threaded Web Auto chooses 2, 4 or 6 at reported logical-thread thresholds 4 and
+12, including two when only one logical thread is reported. It does not follow
+native Auto above six: Worlds that are alive together share the prewarmed threads. Exact settings, clamps, and the
 32-prewarmed-pthread/two-Godot-worker distinction belong to
 [configuration](../reference/configuration-reference.md#adapter-worker-policy).
 Prewarmed spare threads support overlapping current/replacement/test worlds;

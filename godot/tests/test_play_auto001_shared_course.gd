@@ -82,9 +82,10 @@ func run() -> void:
 	var logical: int = int(ClassDB.class_call_static(
 		&"CyberNativeCellWorld", &"logical_processor_count"))
 	var expected_auto: int = int(ClassDB.class_call_static(
-		&"CyberNativeCellWorld", &"auto_worker_threads", logical))
+		&"CyberNativeCellWorld", &"auto_worker_threads", logical,
+		int(ClassDB.class_call_static(&"CyberNativeCellWorld", &"physical_core_count"))))
 	expect(requested == 0, "ordinary desktop native workers must default to Auto (0)")
-	expect(logical >= 1 and expected_auto in [2, 4, 6],
+	expect(logical >= 1 and expected_auto >= 2 and expected_auto <= 24,
 		"native Auto policy must report a supported construction count")
 	if requested != 0 or logical < 1:
 		await finish({"requested_setting":requested, "logical_processors":logical})

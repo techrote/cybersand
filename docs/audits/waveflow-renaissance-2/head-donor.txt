@@ -1,0 +1,49 @@
+-rwxr-xr-x 1 i i 2058496 Jan  1 06:35 build/ren
+WAVE_ROWS: seeds 121..160 of 60 ticks; 0 failures; 0 stopped alike
+WAVE_ROWS: seeds 41..80 of 60 ticks; 0 failures; 0 stopped alike
+WAVE_ROWS: seeds 81..120 of 60 ticks; 0 failures; 0 stopped alike
+WAVE_ROWS: seeds 161..200 of 60 ticks; 0 failures; 0 stopped alike
+WAVE_ROWS: seeds 1..40 of 60 ticks; 0 failures; 0 stopped alike
+ok   unsupported pairs are refused
+ok   character directions are valid laws
+ok   retuning refuses cleanly
+ok   crumbs are booked and bounded
+ok   retuning keeps Water and motion
+ok   tiers follow distance and reason
+ok   quiet rest ends small waves only
+ok   a ramp is the same for any worker count
+ok   all near is the exact law
+ok   saves carry the options
+FAIL strong flow stays coarse: far Water is still solved long after the breach
+42 same
+44 s
+error: Water quantity drifted
+error: Water quantity drifted
+stress.hyb.3.0:
+40
+stress.hyb.1.0:
+40
+stress.hyb.3.1:
+40
+game:
+  40 /tmp/d.base.stress.game.2.0
+  40 /tmp/d.base.stress.hyb.2.0
+  80 total
+flood levelled headold mean=  3.638 p50=  3.600 p95=  4.048 p99=  4.059 | other= 2.010 hash=2f37953f165758dc
+flood levelled cand mean=  2.282 p50=  2.227 p95=  2.611 p99=  2.623 | other= 0.687 hash=2f37953f165758dc
+flood levelled cand mean=  2.294 p50=  2.236 p95=  2.620 p99=  2.921 | other= 0.669 hash=2f37953f165758dc
+flood levelled headold mean=  3.712 p50=  3.667 p95=  4.070 p99=  4.107 | other= 2.039 hash=2f37953f165758dc
+rooms levelled headold mean= 14.344 p50= 14.382 p95= 16.618 p99= 17.587 | other= 8.793 hash=34b7efb0c4118f80
+rooms levelled cand mean=  8.285 p50=  8.299 p95=  9.123 p99=  9.661 | other= 2.957 hash=34b7efb0c4118f80
+rooms levelled cand mean=  7.903 p50=  7.898 p95=  8.783 p99=  9.013 | other= 2.805 hash=34b7efb0c4118f80
+rooms levelled headold mean= 14.026 p50= 13.632 p95= 16.814 p99= 18.074 | other= 8.627 hash=34b7efb0c4118f80
+mixed levelled headold mean= 21.053 p50= 21.022 p95= 25.519 p99= 25.969 | other=10.801 hash=e2734f66259c767f
+mixed levelled cand mean= 14.472 p50= 14.416 p95= 17.241 p99= 17.458 | other= 3.829 hash=e2734f66259c767f
+mixed levelled cand mean= 14.407 p50= 14.413 p95= 16.045 p99= 16.293 | other= 3.859 hash=e2734f66259c767f
+mixed levelled headold mean= 22.337 p50= 22.387 p95= 26.588 p99= 26.921 | other=11.602 hash=e2734f66259c767f
+vast w.lod=0 mean=  4.156 p50=  4.013 p95=  5.336 p99=  5.869 | other= 0.533 hash=9369e301a67a995f
+vast w.lod=1 mean=  3.525 p50=  3.489 p95=  4.251 p99=  4.418 | other= 0.474 hash=7d02a2c0596790a4
+vast w.lod=1 mean=  3.581 p50=  3.512 p95=  4.231 p99=  6.067 | other= 0.481 hash=7d02a2c0596790a4
+vast w.lod=0 mean=  5.280 p50=  4.924 p95=  7.859 p99= 10.793 | other= 0.610 hash=9369e301a67a995f
+
+[exited with code 0]

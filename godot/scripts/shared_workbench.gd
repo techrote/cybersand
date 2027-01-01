@@ -205,6 +205,7 @@ var foreground: Control
 
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
+var water_character := preload("res://scripts/workbench_water_character.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
 var pixelboats := preload("res://scripts/pixelboats_panel.gd").new()
 var paint_editor: Control
@@ -499,6 +500,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	# Only a single entry point remains in the Workbench toolbar.
 	water_lab.build(self)
 	water_spray.build(host,self,_row,entered_position,water_lab.pages)
+	water_character.build(host,self,_row,water_lab.pages["character"])
 	equipment.build(host,self,_row,entered_position,water_lab.pages["equipment"])
 	_details_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_details_scroll.custom_minimum_size.y = DETAILS_MAX_HEIGHT
@@ -3603,6 +3605,7 @@ func _process(_delta: float) -> void:
 
 	pixel_flight.poll()
 	holds.poll()
+	water_character.poll()
 	cableworks.refresh()
 	deckwalker.refresh()
 	# Restoring the ordinary shelf also restores canvas editing.

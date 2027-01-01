@@ -156,6 +156,7 @@ var _scope_reply := {}
 var _scope_selected := Rect2i()
 var _scope_selected_generation := -1
 const Scope = preload("res://scripts/workbench_simulation_scope.gd")
+const WaveLaw = preload("res://scripts/workbench_wave_law.gd")
 
 var _cadence_lod_enabled: bool = true
 var _liquid_surface_adhesion_enabled: bool = true
@@ -636,6 +637,12 @@ var _water_spray_receipt: Dictionary = {}
 var _water_driver_requests: Array[Dictionary] = []
 var _water_driver_receipt: Dictionary = {}
 var _water_driver_request_serial: int = 0
+# One change of the running Wave law at a time; a later one replaces it unread.
+var _wave_law_request: Dictionary = {}
+var _wave_law_receipt: Dictionary = {}
+var _wave_law_serial: int = 0
+var _wave_camera: Rect2i = Rect2i() # what distance detail is measured from, besides actors
+var _wave_tiers_wanted: bool = false
 var _workbench_step_serial: int = 0
 var _completed_workbench_step_publication: bool = false # Worker-exclusive, consumed once.
 var _workbench_completed_sample: int = -1
@@ -847,7 +854,7 @@ func _paused_step_inputs_idle_locked() -> bool:
 		and not _legacy_edits_pending_locked() and not _material_capture_holds_slot_locked() \
 		and not _material_audition.enabled and _workbench_source_commands.is_empty() \
 		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
-		and _water_driver_requests.is_empty() \
+		and _water_driver_requests.is_empty() and _wave_law_request.is_empty() \
 		and _workbench_emitters.is_empty() and _rigid_body_states.is_empty() \
 		and _pending_physical_effects.is_empty() and _pending_physical_usables.is_empty() \
 		and _physical_usable_frame.is_empty() and states is PackedFloat64Array and states.is_empty() \
@@ -1113,6 +1120,8 @@ func _retire_workbench_world_locked() -> void:
 	_pixelflyers_cancelled_instances.clear()
 	_water_driver_requests.clear()
 	_water_driver_receipt = {}
+	_wave_law_request = {}
+	_wave_law_receipt = {}
 	_published_physics_snapshot = null
 	_workbench_result = {}
 	_workbench_consumed_sample = {}
@@ -2127,12 +2136,12 @@ func _mechanical_admission_error_locked(expected_generation: int) -> String:
 			or (not _workbench_source_commands.is_empty() and (_workbench_source_commands.size()!=1 \
 				or _workbench_source_commands[0].command!="stop")) \
 			or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
-			or not _water_driver_requests.is_empty() \
+			or not _water_driver_requests.is_empty() or not _wave_law_request.is_empty() \
 			or not _pending_player_environment_profile.is_empty():
 		return "Wait for pending commands (effects %d, uses %d, emitters %d, sources %d, equipment %d, spray %d, waves %d, profile %d)." % [
 			_pending_physical_effects.size(), _pending_physical_usables.size(), _workbench_emitters.size(),
 			_workbench_source_commands.size(), _workbench_equipment_commands.size(), _water_spray_requests.size(),
-			_water_driver_requests.size(), _pending_player_environment_profile.size()]
+			_water_driver_requests.size()+int(not _wave_law_request.is_empty()), _pending_player_environment_profile.size()]
 	return ""
 
 
@@ -2884,7 +2893,7 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 			or not _pending_emissions.is_empty() or not _pending_cell_emissions.is_empty()
 			or not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty()
 			or not _workbench_source_commands.is_empty() or not _workbench_equipment_commands.is_empty()
-			or not _water_spray_requests.is_empty() or not _water_driver_requests.is_empty() \
+			or not _water_spray_requests.is_empty() or not _water_driver_requests.is_empty() or not _wave_law_request.is_empty() \
 			or not _paint_pending.is_empty() or not _art_pending.is_empty()
 			or (not _material_capture_request.is_empty() and _material_capture_result.is_empty())
 			or _render_full_refresh_requested or not _engine_lab_sample_wake
@@ -3115,6 +3124,32 @@ func queue_water_driver(settings: Dictionary, expected_generation: int = -1) -> 
 	_mutex.unlock()
 	return request_id
 
+# Change the Wave law of the running World, at once or over some of its ticks. The
+# receipt in the next snapshot says whether native took it. 0: nothing was queued.
+func queue_wave_law(request: Dictionary, expected_generation: int = -1) -> int:
+	if not WaveLaw.valid(request): return 0
+	_mutex.lock()
+	var admitted := _running and not _simulation_failed and not _persistent_lease \
+		and not _mechanical_lease_active and not _mechanical_replacement_required \
+		and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+		and _prepared_physical_publication.is_empty() and _lab_request.is_empty() \
+		and (expected_generation < 0 or expected_generation == _world_generation)
+	var id := 0
+	if admitted:
+		_wave_law_serial += 1
+		id = _wave_law_serial
+		_wave_law_request = request.duplicate(true)
+		_wave_law_request["world_generation"] = _world_generation
+	_mutex.unlock()
+	return id
+
+
+func set_wave_view(camera: Rect2i, tiers: bool) -> void:
+	_mutex.lock()
+	_wave_camera = camera
+	_wave_tiers_wanted = tiers
+	_mutex.unlock()
+
 func queue_workbench_source(origin: Vector2i, material: int, command: String) -> bool:
 	_mutex.lock()
 	var ok := not _mechanical_lease_active and not _persistent_lease and _workbench_extent != Vector2i.ZERO and _prepared_physical_publication.is_empty() and _lab_request.is_empty() and _workbench_source_commands.size() < 8
@@ -3256,7 +3291,7 @@ func _interstitial_workbench_response(sample: int) -> bool:
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
 		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
-		and _water_driver_requests.is_empty() \
+		and _water_driver_requests.is_empty() and _wave_law_request.is_empty() \
 		and not _pixelflyers_payloads.pending(_workbench_consumed_sample,not _pixelflyers_payload_cancelled)
 	_mutex.unlock()
 	return clear
@@ -3297,7 +3332,14 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 		receipt["world_generation"] = int(request.world_generation)
 		_water_driver_receipt = receipt.duplicate(true)
 	_water_driver_requests.clear()
+	if not _wave_law_request.is_empty():
+		var law := _wave_law_request
+		_wave_law_request = {}
+		_wave_law_receipt = WaveLaw.apply(_world,law) if int(law.world_generation) == _world_generation \
+			else {"accepted":false,"refusal":"The World this law was meant for has been replaced."}
+		_wave_law_receipt.merge({"request_id":_wave_law_serial,"world_generation":int(law.world_generation)})
 	if not paused:
+		WaveLaw.look(_world,_wave_camera,sample.get("states",PackedFloat64Array()),CyberRigidBodyCoupling.GCR_INPUT_STRIDE)
 		_workbench_source.before_tick(_world,sample)
 		_workbench_equipment.before_tick(_world)
 		if _world.has_method(&"water_spray_before_tick"): _world.water_spray_before_tick()
@@ -3886,7 +3928,7 @@ func persistent_request(request: Dictionary) -> Dictionary:
 		elif not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 				or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 				or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
-				or not _water_driver_requests.is_empty() \
+				or not _water_driver_requests.is_empty() or not _wave_law_request.is_empty() \
 				or not _pending_player_environment_profile.is_empty():
 			reason = "Wait for admitted host commands to reach their native boundary."
 			retryable = true
@@ -3963,7 +4005,7 @@ func _persistent_capture_refusal() -> String:
 	var queued := not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 		or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 		or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
-		or not _water_driver_requests.is_empty() \
+		or not _water_driver_requests.is_empty() or not _wave_law_request.is_empty() \
 		or not _pending_player_environment_profile.is_empty() or _legacy_edits_pending_locked() \
 		or _paint_holds_slot_locked() or _art_holds_slot_locked() or _material_capture_holds_slot_locked()
 	_mutex.unlock()
@@ -5860,6 +5902,14 @@ func _run_owner_loop(single_turn: bool) -> void:
 			next_tick_usec = now_usec - retained_overrun_usec(-wait_usec, local_pixel_interval_usec, running_canvas)
 
 
+# When the picture just published was due, rather than when it came. World turns arrive a
+# little early or late around the same 60 Hz. Measured from its arrival, every early turn
+# would leave the picture a turn old. At most one interval is owed, so pictures still
+# average no more than the chosen rate.
+static func render_beat(last_usec: int, now_usec: int, interval_usec: int) -> int:
+	return clampi(last_usec+interval_usec,now_usec-interval_usec,now_usec)
+
+
 # Preserve the usual three-tick catch-up bound across short scheduler stalls.
 # Each catch-up turn still samples commands and earns its own tick normally.
 static func retained_overrun_usec(late_usec: int, interval_usec: int, running_canvas: bool) -> int:
@@ -6228,7 +6278,7 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 			_pending_render_patch_cells = _snapshot_cells
 			_pending_render_payload_generation += 1
 		_last_attempted_render_revision = _world.revision
-		_last_render_snapshot_usec = now_usec
+		_last_render_snapshot_usec = render_beat(_last_render_snapshot_usec,now_usec,render_snapshot_interval_usec)
 		if _pending_render_snapshot_serial > render_serial_before:
 			_snapshot_world_revision = _world.revision
 			_pending_render_world_generation = _world_generation
@@ -6474,6 +6524,9 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 			snapshot.lab_context["water_driver"] = driver
 		if _world.has_method(&"get_wave_flow_status"):
 			snapshot.lab_context["wave_flow"] = _world.get_wave_flow_status()
+			snapshot.lab_context["wave_law"] = _wave_law_receipt
+			if _wave_tiers_wanted and _world.has_method(&"get_wave_tiers"):
+				snapshot.lab_context["wave_tiers"] = _world.get_wave_tiers()
 	var completion_cell_only: bool = false
 	if paused or completed_step_publication:
 		var cell_only: bool = _paused_step_cell_only()

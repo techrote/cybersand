@@ -171,7 +171,10 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 					"workbench_wave_sleep_after","workbench_wave_wake_peak","workbench_wave_rest_head","workbench_wave_stick",
 					"workbench_wave_calm","workbench_wave_calm_damp_shift","workbench_wave_maximum_mass",
 					"workbench_wave_empty_pour_shift","workbench_wave_flow_share_shift","workbench_wave_adhesion_shift",
-					"workbench_wave_body_push","workbench_wave_body_push_by_mass","workbench_wave_spill","workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_spill_fall","workbench_wave_spill_draw",
+					"workbench_wave_body_push","workbench_wave_body_push_by_mass",
+					"workbench_wave_rest_ripple","workbench_wave_rest_ripple_ticks","workbench_wave_lod","workbench_wave_lod_near","workbench_wave_lod_far","workbench_wave_lod_band",
+					"workbench_wave_lod_hold","workbench_wave_lod_lively","workbench_wave_lod_far_period","workbench_wave_lod_crumb","workbench_wave_lod_crumb_limit",
+					"workbench_wave_spill_launch_min","workbench_wave_spill_stream","workbench_wave_spill_share_shift","workbench_wave_spill","workbench_wave_spill_parcels","workbench_wave_spill_full_face","workbench_wave_spill_fall","workbench_wave_spill_draw",
 					"workbench_wave_spill_deep_draw","workbench_wave_spill_draw_head","workbench_wave_spill_sheet_rate","workbench_wave_spill_coyote_ticks","workbench_wave_spill_launch_speed","workbench_wave_spill_launch_budget",
 					"workbench_wave_spill_stream_share","workbench_wave_spill_blobs","workbench_wave_spill_stream_draw","workbench_wave_hybrid",
 					"workbench_wave_hybrid_coast","workbench_wave_hybrid_face_shift","workbench_wave_hybrid_gravity","workbench_wave_hybrid_launch","workbench_wave_hybrid_vmax","workbench_wave_hybrid_carry","workbench_wave_hybrid_drag","workbench_wave_hybrid_receive_shift","workbench_wave_hybrid_compress","workbench_wave_hybrid_compress_deep","workbench_wave_hybrid_share_shift","workbench_wave_hybrid_deep_flow","workbench_wave_hybrid_carry_depth","workbench_wave_hybrid_slot"]:

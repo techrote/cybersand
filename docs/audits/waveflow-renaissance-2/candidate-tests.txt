@@ -1,0 +1,39 @@
+e789fa9719b39c3af6b3bacb9994656f22acc39c827cbf3787d3f428a42cdedc  wave_witness.exe
+3df3a394737f8b85b19cf59d00a49fcb4bb1f3d3dadec8e02e867ad278ce4809  test_wave_options.exe
+f5f9ad5aa255851f0e84c0aaa3ee3cb87f21fe50fda94ccc832e3d7547c4af83  cybersand_native.windows.x86_64.dll
+
+safe-options.txt
+ok   retuning keeps Water and motion
+ok   a ramp is the same for any worker count
+ok   retuning refuses cleanly
+ok   quiet rest ends small waves only
+ok   all near is the exact law
+ok   tiers follow distance and reason
+ok   strong flow stays coarse
+ok   crumbs are booked and bounded
+ok   saves carry the options
+ok   unsupported pairs are refused
+ok   character directions are valid laws
+WAVE_OPTIONS: 11 tests; 0 failures
+
+wit4.txt
+EXACT PASS: 7 runs identical, 0 differ
+
+safe-game-results.txt
+Main   flood      20.0 s
+Cand   flood      19.5 s
+  Main  w6    56.1 turns/s  p95  25.5  p99  30.1  worst s  40.2   57.4 fps   35.7 pictures/s  tick 361  465d97c8e9849e18
+  Cand  w6    59.8 turns/s  p95  17.2  p99  17.4  worst s  58.2   60.4 fps   59.6 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 083439-fwd-w6
+
+safe-game-reverse.txt
+Cand   flood      19.4 s
+Main   flood      19.7 s
+  Cand  w6    59.9 turns/s  p95  17.3  p99  17.6  worst s  58.4   60.4 fps   59.6 pictures/s  tick 361  465d97c8e9849e18
+  Main  w6    56.3 turns/s  p95  25.2  p99  30.1  worst s  40.9   57.3 fps   36.8 pictures/s  tick 361  465d97c8e9849e18
+  SAME flood 083518-rev-w6
+
+WSL GCC 13 make wave-rows-sanitize
+UBSAN_OPTIONS=halt_on_error=1 ./build/test_wave_rows_sanitized seeds=60 ticks=40
+kernels: 40000 random rows agree
+WAVE_ROWS: seeds 1..60 of 40 ticks; 0 failures; 0 stopped alike

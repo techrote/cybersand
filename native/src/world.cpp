@@ -23,6 +23,7 @@
 
 #include "render_snapshot_internal.hpp"
 #include "persistent_worker_pool.hpp"
+#include "wave_rows.hpp"
 
 #include <algorithm>
 #include <functional>
@@ -37,6 +38,7 @@
 #include <cstring>
 #include <limits>
 #include <mutex>
+#include <numeric>
 #include <stdexcept>
 #include <thread>
 #include <type_traits>
@@ -2569,7 +2571,7 @@ void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t loc
             static_cast<std::size_t>(local_x);
         object_shard_mutations_->observe(x, y, chunk.cells[at].material_value());
     }
-    if (chunk.wave != nullptr) { chunk.wave->wake(); chunk.wave->written(local_x, local_y, local_x, local_y); }
+    if (chunk.wave != nullptr) { chunk.wave->wake_cells(local_x, local_y, local_x, local_y, false); chunk.wave->written(local_x, local_y, local_x, local_y); }
     if (chunk.pressure != nullptr)
         invalidate_pressure_input(chunk.pressure->coordinate, local_x, local_y, local_x, local_y, false);
     const auto block_x = local_x / config_.activity_block_size;
@@ -4480,7 +4482,7 @@ void World::clear() {
     ++hard_surface_revision_;
     hard_surface_full_refresh_required_ = true;
     if (pressure_ != nullptr) pressure_->reset();
-    if (wave_ != nullptr) { wave_->round = 0; wave_->diagnostics = {}; wave_->launch_backoff = false; }
+    if (wave_ != nullptr) { wave_->round = 0; wave_->crumb_units = 0; wave_->diagnostics = {}; wave_->launch_backoff = false; }
     inertial_ledger_ = {};
     initialize_settled_discovery();
 }
@@ -5379,10 +5381,17 @@ void World::begin_tick(TickStats& stats) {
 #endif
     ++tick_index_;
     // Whether a cell of each material could have a rule to run, whatever its state is.
+    bool same_rules = true;
     for (std::size_t m = 0; m < may_run_.size(); ++m) {
         const auto material = static_cast<Material>(m);
-        may_run_[m] = rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U;
+        const auto runs = static_cast<std::uint8_t>(rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U);
+        same_rules = same_rules && may_run_[m] == runs;
+        may_run_[m] = runs;
     }
+    // Wave Worlds remember which rows hold nothing that could run (WaveChunk::plain_rows).
+    plain_rows_kept_ = wave_ != nullptr && !wave_->full_solve && config_.chunk_size == 128 && config_.scheduling_core_size == 64 &&
+        may_run_[static_cast<std::size_t>(Material::Water)] == 0U && may_run_[static_cast<std::size_t>(Material::Empty)] == 0U;
+    if (wave_ != nullptr && !same_rules) for (auto& entry : chunks_) entry.second->wave->plain_rows = {};
     renew_rest_tables();
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     const bool epoch_wrapped = update_epoch_ == 0;
@@ -5749,6 +5758,7 @@ void World::scan_head_runs(HeadScan& scan) const {
     }
     scan.runs.clear();
     scan.awake = scan.chunk->active;
+    if (head_water_rows_) { scan_head_rows(scan); return; }
     const auto size = config_.chunk_size;
     const auto stride = static_cast<std::size_t>(size);
     const auto origin_x = scan.coord.x * size, origin_y = scan.coord.y * size;
@@ -5775,6 +5785,87 @@ void World::scan_head_runs(HeadScan& scan) const {
     }
 }
 
+// The same where Water is the only such liquid and Wave Flow keeps its row facts: half a
+// row at a time, and without reading the cells of rows Wave knows to be untouched.
+void World::scan_head_rows(HeadScan& scan) const {
+    struct Row { std::uint64_t water = 0, empty = 0; bool bodies = false; };
+    constexpr std::int32_t size = 128;
+    const auto& kernels = wave_->kernels;
+    const auto& masks = *transient_obstacles_;
+    const bool any_bodies = !masks.occupied_indices.empty();
+    const auto* const below = find_chunk({scan.coord.x, scan.coord.y + 1});
+    const auto origin_x = scan.coord.x * size, origin_y = scan.coord.y * size;
+    const auto read = [&](const Chunk& chunk, std::size_t half, std::int32_t ly) -> Row {
+        const auto& wave = *chunk.wave;
+        const auto solid = [&] { return wave.rest_solid[half * size + static_cast<std::size_t>(ly)]; };
+        if (WaveChunk::has(wave.calm_rows, half, ly)) return {~solid(), 0U, false};
+        if (wave.row_rests(half, ly)) return {0U, ~solid(), false};
+        const auto found = kernels.contents(chunk.cells.data() + static_cast<std::size_t>(ly) * size + half * 64U, static_cast<std::uint32_t>(Material::Water));
+        return {found.water, found.empty, any_bodies};
+    };
+    // The cells of half a row that bodies cover.
+    const auto covered = [&](std::size_t half, std::int64_t y) -> std::uint64_t {
+        const auto x = origin_x + static_cast<std::int64_t>(half) * 64;
+        if (x >= masks.region.x && y >= masks.region.y && x - masks.region.x <= masks.region.width - 64 && y - masks.region.y < masks.region.height)
+            return kernels.covered(masks.body_ids.data() + static_cast<std::size_t>(y - masks.region.y) * static_cast<std::size_t>(masks.region.width) +
+                                   static_cast<std::size_t>(x - masks.region.x));
+        std::uint64_t bits = 0;
+        for (std::int32_t k = 0; k < 64; ++k) bits |= static_cast<std::uint64_t>(obstacle_at(x + k, y) != 0U) << k;
+        return bits;
+    };
+    std::array<Row, 2> next{};
+    std::array<std::int32_t, 2> next_row{-1, -1};
+    for (std::int32_t ly = 0; ly < size; ++ly) {
+        const auto y = origin_y + ly;
+        bool open = false; // the last run reaches this half
+        for (std::size_t half = 0; half < 2U; ++half) {
+            const auto row = next_row[half] == ly ? next[half] : read(*scan.chunk, half, ly);
+            auto rests = row.water;
+            if (rests != 0U && ly + 1 == size && below == nullptr) rests = 0U;
+            if (rests != 0U) {
+                const auto under = ly + 1 < size ? read(*scan.chunk, half, ly + 1) : read(*below, half, 0);
+                if (ly + 1 < size) { next[half] = under; next_row[half] = ly + 1; }
+                // What is falling presses on nothing, so it neither feeds nor fills.
+                if (const auto gaps = rests & under.empty; gaps != 0U) rests &= ~(gaps & ~(under.bodies ? covered(half, y + 1) : 0U));
+                if (rests != 0U && row.bodies) rests &= ~covered(half, y);
+            }
+            const auto first_x = origin_x + static_cast<std::int64_t>(half) * 64;
+            if (open && (rests & 1U) != 0U) {
+                const auto count = std::countr_one(rests);
+                scan.runs.back().x1 += count;
+                open = count == 64;
+                rests = open ? 0U : rests & (rests + 1U);
+            } else open = false;
+            while (rests != 0U) {
+                const auto start = std::countr_zero(rests);
+                const auto count = std::countr_one(rests >> start);
+                scan.runs.push_back({y, first_x + start, first_x + start + count - 1, 0U, Material::Water});
+                open = start + count == 64;
+                rests &= rests + (std::uint64_t{1} << start);
+            }
+        }
+    }
+}
+
+// Hints only: nothing is read, and a cell that is not there is left out.
+inline void World::fetch_cell(std::int64_t x, std::int64_t y) const noexcept {
+    const auto at = address(x, y);
+    if (const auto* chunk = find_chunk(at.chunk); chunk != nullptr) CYBERSAND_PREFETCH(chunk->cells.data() + at.index);
+}
+
+inline void World::fetch_head_end(const HeadEnd& end) const noexcept {
+    const auto at = address(end.x, end.y);
+    const auto* chunk = find_chunk(at.chunk);
+    if (chunk == nullptr) return;
+    CYBERSAND_PREFETCH(chunk->cells.data() + at.index);
+    if (chunk->temperatures != nullptr) CYBERSAND_PREFETCH(chunk->temperatures->data() + at.index);
+    if (chunk->granular_arrivals) CYBERSAND_PREFETCH(chunk->granular_arrivals->data() + at.index);
+    if (chunk->wave == nullptr) return;
+    CYBERSAND_PREFETCH(chunk->wave->flux.data() + at.index);
+    CYBERSAND_PREFETCH(chunk->wave->weight.data() + at.index);
+    CYBERSAND_PREFETCH(chunk->wave->meta.data() + at.index);
+}
+
 // Within one liquid the parcels are interchangeable, so what flows through a body
 // need not be moved through it: a cell off its highest surface goes straight to its
 // lowest opening. Bodies are found afresh each tick, from runs of cells joined row
@@ -5784,6 +5875,9 @@ void World::advance_head_flow() {
     bool present = false;
     for (std::size_t m = 1; m < head_flow_.size(); ++m) present = present || (head_flow_[m] != 0U && quantity_.material_cells[m] != 0U);
     if (!present) return;
+    head_water_rows_ = plain_rows_kept_;
+    for (std::size_t m = 1; m < head_flow_.size(); ++m)
+        head_water_rows_ = head_water_rows_ && (m == static_cast<std::size_t>(Material::Water) || head_flow_[m] == 0U || quantity_.material_cells[m] == 0U);
     const auto area = *simulation_region_;
     const auto size = static_cast<std::int64_t>(config_.chunk_size);
     // Nothing was written in a chunk that sleeps, so what it held last tick it still holds.
@@ -5848,6 +5942,13 @@ void World::advance_head_flow() {
     for (std::uint32_t i = 0; i < runs.size(); ++i) {
         const auto& run = runs[i];
         const auto body = root(i);
+        // These cells lie all over the World: ask for them a few runs ahead.
+        if (i + 8U < runs.size()) {
+            const auto& later = runs[i + 8U];
+            fetch_cell(later.x0, later.y - 1);
+            fetch_cell(later.x0 - 1, later.y);
+            fetch_cell(later.x1 + 1, later.y);
+        }
         for (auto x = run.x0; x <= run.x1;) {
             while (above < i && (runs[above].y < run.y - 1 ||
                    (runs[above].y == run.y - 1 && runs[above].x1 < x))) ++above;
@@ -5863,8 +5964,29 @@ void World::advance_head_flow() {
         }
         for (const auto x : {run.x0 - 1, run.x1 + 1}) if (inside(x, run.y) && get(x, run.y) == Material::Empty) head_outlets_.push_back({body, run.y, x});
     }
-    std::sort(head_sources_.begin(), head_sources_.end(), [](const auto& a, const auto& b) { return a.body != b.body ? a.body < b.body : a.y != b.y ? a.y < b.y : a.x < b.x; });
-    std::sort(head_outlets_.begin(), head_outlets_.end(), [](const auto& a, const auto& b) { return a.body != b.body ? a.body < b.body : a.y != b.y ? a.y > b.y : a.x < b.x; });
+    // By body, sources from the top and outlets from the bottom, each row from the left.
+    // Counting keeps the order within a key, and sources were found in theirs.
+    const auto order = [&](std::vector<HeadEnd>& ends, std::size_t keys, const auto& key) {
+        head_counts_.assign(keys + 1U, 0U);
+        for (const auto& end : ends) ++head_counts_[key(end) + 1U];
+        for (std::size_t k = 1; k <= keys; ++k) head_counts_[k] += head_counts_[k - 1U];
+        head_sorted_.resize(ends.size());
+        for (const auto& end : ends) head_sorted_[head_counts_[key(end)]++] = end;
+        ends.swap(head_sorted_);
+    };
+    std::int64_t x0 = 0, x1 = -1, y0 = 0, y1 = -1; // what the outlets span
+    if (!head_outlets_.empty()) { x0 = x1 = head_outlets_[0].x; y0 = y1 = head_outlets_[0].y; }
+    for (const auto& end : head_outlets_) {
+        x0 = std::min(x0, end.x); x1 = std::max(x1, end.x);
+        y0 = std::min(y0, end.y); y1 = std::max(y1, end.y);
+    }
+    constexpr std::int64_t kCounted = 1 << 16; // a World may be sparse and far wider than what it holds
+    if (x1 - x0 < kCounted && y1 - y0 < kCounted) {
+        order(head_outlets_, static_cast<std::size_t>(x1 - x0 + 1), [&](const HeadEnd& end) { return static_cast<std::size_t>(end.x - x0); });
+        order(head_outlets_, static_cast<std::size_t>(y1 - y0 + 1), [&](const HeadEnd& end) { return static_cast<std::size_t>(y1 - end.y); });
+        order(head_outlets_, runs.size(), [](const HeadEnd& end) { return static_cast<std::size_t>(end.body); });
+    } else std::sort(head_outlets_.begin(), head_outlets_.end(), [](const auto& a, const auto& b) { return a.body != b.body ? a.body < b.body : a.y != b.y ? a.y > b.y : a.x < b.x; });
+    order(head_sources_, runs.size(), [](const HeadEnd& end) { return static_cast<std::size_t>(end.body); });
     std::size_t s = 0;
     for (std::size_t o = 0; o < head_outlets_.size(); ++o) {
         const auto& to = head_outlets_[o];
@@ -5872,7 +5994,14 @@ void World::advance_head_flow() {
         if (s == head_sources_.size()) break;
         const auto& from = head_sources_[s];
         const auto drop = to.y - from.y;
-        if (from.body != to.body || drop < 2) continue;
+        if (from.body != to.body) continue;
+        if (drop < 2) { // and so for every outlet above this one
+            while (o + 1U < head_outlets_.size() && head_outlets_[o + 1U].body == to.body) ++o;
+            continue;
+        }
+        // What the next moves touch is scattered as well.
+        if (o + 6U < head_outlets_.size()) fetch_head_end(head_outlets_[o + 6U]);
+        if (s + 4U < head_sources_.size()) fetch_head_end(head_sources_[s + 4U]);
         const auto material = runs[from.body].material;
         keep_cell_active(from.x, from.y, nullptr);
         // As from a hole in a tank, the speed goes with the root of the drop.
@@ -6339,7 +6468,21 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
     if (first_address.chunk == last_address.chunk) {
         auto* chunk = find_chunk(first_address.chunk);
         if (chunk == nullptr || !chunk->active) return;
+        // One job owns the 64 rows of one half, so it owns this word. What it writes
+        // itself is published at the barrier; until then its own rows are read again.
+        auto* const plain = plain_rows_kept_ && effects != nullptr && rect.width == 64 && rect.height == 64 &&
+                first_address.local_x % 64 == 0 && first_address.local_y % 64 == 0
+            ? &chunk->wave->plain_rows[static_cast<std::size_t>(first_address.local_x / 64)][static_cast<std::size_t>(first_address.local_y / 64)] : nullptr;
         for (auto local_y = last_address.local_y + 1; local_y-- > first_address.local_y;) {
+            const auto row_bit = std::uint64_t{1} << (local_y & 63);
+#if !defined(CYBERSAND_WORLD_VERIFY_REST)
+            if (plain != nullptr && (*plain & row_bit) != 0U && effects->chunk_count == 0U) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
+#endif
+                continue;
+            }
+#endif
             const auto world_y = first_address.chunk.y * config_.chunk_size + local_y;
             const bool left_to_right =
                 ((static_cast<std::uint64_t>(world_y) + tick_index_) & 1ULL) == 0;
@@ -6347,6 +6490,10 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             const auto* const row = chunk->cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size);
             std::uint8_t any = 0;
             for (auto x = first_address.local_x; x <= last_address.local_x; ++x) any |= may_run_[static_cast<std::uint16_t>(row[x].material_value())];
+#if defined(CYBERSAND_WORLD_VERIFY_REST)
+            if (plain != nullptr && (*plain & row_bit) != 0U && effects->chunk_count == 0U && any != 0U) std::terminate();
+#endif
+            if (plain != nullptr) *plain = any == 0U ? *plain | row_bit : *plain & ~row_bit;
             if (any == 0U) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
@@ -6571,7 +6718,7 @@ void World::merge_job_effects(const JobEffects& effects) {
             }
         }
         if (chunk->wave != nullptr) {
-            chunk->wave->wake(effect.minimum_x, effect.maximum_x);
+            chunk->wave->wake_cells(effect.minimum_x, effect.minimum_y, effect.maximum_x, effect.maximum_y, true);
             chunk->wave->written(effect.minimum_x, effect.minimum_y, effect.maximum_x, effect.maximum_y);
         }
         if (!hard_surface_full_refresh_required_) {
@@ -6816,7 +6963,6 @@ TickStats World::tick_phased() {
         for (std::size_t core_index = 0; core_index < active_core_scratch_.size(); ++core_index) {
             const auto core = active_core_scratch_[core_index];
             if (scheduler_geometry_.phase(core) != phase) continue;
-            parallel_->phase_job_indices.push_back(core_index);
             prepare_write_domain(scheduler_geometry_.core_rect(core));
             auto& result = parallel_->results[core_index];
             result.stats = {};
@@ -6824,8 +6970,19 @@ TickStats World::tick_phased() {
             result.effects.reset();
             result.effects.swift.clear();
             if (swift_enabled_ && result.effects.swift.capacity() == 0U) result.effects.swift.reserve(kSwiftStepsPerJob);
-            result.effects.prepare_activity(scheduler_geometry_.core_rect(core), config_);
             ++stats.phase_jobs[phase];
+#if !defined(CYBERSAND_WORLD_VERIFY_REST)
+            // A core known to hold nothing that could run needs no worker.
+            if (plain_rows_kept_) {
+                const auto rect = scheduler_geometry_.core_rect(core);
+                const auto at = address(rect.x, rect.y);
+                const auto* chunk = find_chunk(at.chunk);
+                if (rect.width == 64 && rect.height == 64 && at.local_x % 64 == 0 && at.local_y % 64 == 0 && chunk != nullptr &&
+                    chunk->wave->plain_rows[static_cast<std::size_t>(at.local_x / 64)][static_cast<std::size_t>(at.local_y / 64)] == ~std::uint64_t{0}) continue;
+            }
+#endif
+            parallel_->phase_job_indices.push_back(core_index);
+            result.effects.prepare_activity(scheduler_geometry_.core_rect(core), config_);
         }
 
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)

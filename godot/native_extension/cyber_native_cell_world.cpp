@@ -1,5 +1,8 @@
 #include "cyber_native_cell_world.hpp"
 #include "../../native/experiments/terramechanics/fleet.hpp"
+#include "worker_policy.hpp"
+#include "wave_options.hpp"
+#include "cybersand/wave_character.hpp"
 #include "worker_poll_wait.hpp"
 #include "presentation_particle_bounds.hpp"
 #include "presentation_material_domain.hpp"
@@ -43,7 +46,6 @@
 
 namespace godot {
 #include "material_span_pack.inc"
-#include "wave_hybrid_options.hpp"
 #include "pixeltanks_water_configuration.inc"
 namespace {
 
@@ -252,6 +254,15 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_water_experiment_policy);
     ClassDB::bind_method(D_METHOD("get_wave_flow_status"), &CyberNativeCellWorld::get_wave_flow_status);
     ClassDB::bind_method(D_METHOD("inspect_wave_flow_cell", "point"), &CyberNativeCellWorld::inspect_wave_flow_cell);
+    ClassDB::bind_method(D_METHOD("retune_wave", "options"), &CyberNativeCellWorld::retune_wave);
+    ClassDB::bind_method(D_METHOD("ramp_wave", "options", "ticks"), &CyberNativeCellWorld::ramp_wave);
+    ClassDB::bind_method(D_METHOD("set_wave_view", "rects"), &CyberNativeCellWorld::set_wave_view);
+    ClassDB::bind_method(D_METHOD("wave_detail"), &CyberNativeCellWorld::wave_detail);
+    ClassDB::bind_method(D_METHOD("get_wave_tiers"), &CyberNativeCellWorld::get_wave_tiers);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("shape_wave_options", "base", "character"),
+                                &CyberNativeCellWorld::shape_wave_options);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("blend_wave_options", "from", "to", "thousandths"),
+                                &CyberNativeCellWorld::blend_wave_options);
     ClassDB::bind_method(D_METHOD("set_water_driver", "settings"), &CyberNativeCellWorld::set_water_driver);
     ClassDB::bind_method(D_METHOD("get_water_driver"), &CyberNativeCellWorld::get_water_driver);
     ClassDB::bind_method(D_METHOD("capture_pixelboats_checkpoint"), &CyberNativeCellWorld::capture_pixelboats_checkpoint);
@@ -285,8 +296,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_liquid_run_receipt", "setup"), &CyberNativeCellWorld::get_liquid_run_receipt);
     ClassDB::bind_method(D_METHOD("get_applied_liquid_construction_receipt"), &CyberNativeCellWorld::get_applied_liquid_construction_receipt);
     ClassDB::bind_method(D_METHOD("get_liquid_construction_attempt"), &CyberNativeCellWorld::get_liquid_construction_attempt);
-    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads"), &CyberNativeCellWorld::auto_worker_threads);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("auto_worker_threads", "logical_threads", "physical_cores"), &CyberNativeCellWorld::auto_worker_threads, DEFVAL(0));
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("logical_processor_count"), &CyberNativeCellWorld::logical_processor_count);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("physical_core_count"), &CyberNativeCellWorld::physical_core_count);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("precise_delay_usec", "usec"),
                                 &CyberNativeCellWorld::precise_delay_usec);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("create_gameplay_world"),
@@ -576,9 +588,18 @@ void CyberNativeCellWorld::_bind_methods() {
                  "get_simulation_time_ms");
 }
 
-std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_threads) {
-    return logical_threads < 4 ? 2 : logical_threads < 12 ? 4 : 6;
+std::int64_t CyberNativeCellWorld::auto_worker_threads(std::int64_t logical_threads, std::int64_t physical_cores) {
+    const auto count = [](std::int64_t value) { return static_cast<std::uint32_t>(std::clamp<std::int64_t>(value, 0, 4096)); };
+    const auto workers = cybersand::host::auto_worker_threads(count(logical_threads), count(physical_cores));
+#if defined(__EMSCRIPTEN__)
+    // The threaded Web export prewarms 32 threads for every World alive at once.
+    return std::min<std::int64_t>(workers, 6);
+#else
+    return workers;
+#endif
 }
+
+std::int64_t CyberNativeCellWorld::physical_core_count() { return cybersand::host::physical_core_count(); }
 
 std::int64_t CyberNativeCellWorld::logical_processor_count() {
     return std::max(1U, std::thread::hardware_concurrency());
@@ -610,7 +631,8 @@ void CyberNativeCellWorld::create_world() {
             throw std::invalid_argument("PUBPRES task completion barrier setting must be boolean");
         pubpres_task_completion_barrier_ = static_cast<bool>(task_completion);
         const auto processors = std::max(1U, std::thread::hardware_concurrency());
-        const auto automatic_threads = static_cast<std::uint32_t>(auto_worker_threads(processors));
+        const auto automatic_threads = static_cast<std::uint32_t>(
+            auto_worker_threads(processors, physical_core_count()));
         const auto requested_threads = static_cast<std::int64_t>(
             ProjectSettings::get_singleton()->get_setting(
                 "cybersand/native_worker_threads", 0));
@@ -2337,6 +2359,7 @@ bool CyberNativeCellWorld::simulation_tick() {
         std::chrono::steady_clock::time_point m5_native_started{};
         if(measure_m5_native)m5_native_started=std::chrono::steady_clock::now();
         pixelboat_flooding_before_tick();
+        wave_law_before_tick();
         last_stats_ = world_->tick();
         const auto m5_native_elapsed=measure_m5_native
             ? static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
@@ -5137,28 +5160,8 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     out["version"] = static_cast<std::int64_t>(cybersand::WaveFlowParameters::kVersion);
     out["substeps"] = static_cast<std::int64_t>(config.wave_flow.substeps);
     Dictionary parameters;
-    parameters["active_rows"] = config.wave_flow.active_rows;
-    parameters["gain"] = config.wave_flow.gain;
-    parameters["deep_gain"] = config.wave_flow.deep_gain;
-    parameters["floor_gain"] = config.wave_flow.floor_gain;
-    parameters["flux_smoothing"] = config.wave_flow.flux_smoothing;
-    parameters["gain_confined"] = config.wave_flow.gain_confined;
-    parameters["stiffness"] = config.wave_flow.stiffness;
-    parameters["damp_shift"] = config.wave_flow.damp_shift;
-    parameters["coast"] = config.wave_flow.coast;
-    parameters["level_shift"] = config.wave_flow.level_shift;
-    parameters["sleep_after"] = config.wave_flow.sleep_after;
-    parameters["wake_peak"] = config.wave_flow.wake_peak;
-    parameters["rest_head"] = config.wave_flow.rest_head;
-    parameters["stick"] = config.wave_flow.stick;
-    parameters["calm"] = config.wave_flow.calm;
-    parameters["calm_damp_shift"] = config.wave_flow.calm_damp_shift;
-    parameters["maximum_mass"] = config.wave_flow.maximum_mass;
-    parameters["empty_pour_shift"] = config.wave_flow.empty_pour_shift;
-    parameters["flow_share_shift"] = config.wave_flow.flow_share_shift;
-    parameters["adhesion_shift"] = config.wave_flow.adhesion_shift;
-    parameters["body_push"] = config.wave_flow.body_push;
-    parameters["body_push_by_mass"] = config.wave_flow.body_push_by_mass;
+    for (const auto& knob : kWaveOptions)
+        parameters[knob.key + std::string_view("workbench_wave_").size()] = config.wave_flow.*(knob.member);
     out["parameters"] = parameters;
     // #1015 hybrid transport: actual applied values (enabled 0 = preceding law).
     {
@@ -5214,12 +5217,16 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         spill["parcel_advance_ms"] = static_cast<double>(flight.last_advance_nanoseconds) / 1.0e6;
         out["spill"] = spill;
     }
+    wave_law_status(out);
     out["workers_requested"] = static_cast<std::int64_t>(config.worker_threads);
     out["workers_observed"] = static_cast<std::int64_t>(last_stats_.worker_threads_observed);
     const auto pool = world_->worker_pool_diagnostics();
     Dictionary completion;
     completion["schema"] = "PUBPRES-TASK-COMPLETION-V1";
     completion["mode"] = pool.task_completion_barrier ? "actual_tasks" : "all_workers";
+    // "all_workers" is the setting's old name. Since 31 December 2026 the
+    // default calls only the workers a dispatch is worth; this names what runs.
+    completion["dispatch"] = pool.task_completion_barrier ? "claimed_tasks" : "called_workers";
     completion["completed_dispatches"] = static_cast<std::int64_t>(pool.completed_dispatches);
     completion["completed_tasks"] = static_cast<std::int64_t>(pool.completed_tasks);
     out["task_completion"] = completion;
@@ -5542,6 +5549,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pixeltanks_terramechanics_adapter.inc"
 #include "water_spray_coupling.inc"
 #include "water_driver_coupling.inc"
+#include "wave_character_adapter.inc"
 #include "pixelboats_checkpoint.inc"
 #include "material_audition_adapter.inc"
 #include "mechanical_native_interval.inc"

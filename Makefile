@@ -45,6 +45,32 @@ $(OBJECTSHARD_SANITIZED): $(BUILD_DIR)/test_object_shard_%_sanitized: native/tes
 objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
 	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized || status=1; done; exit $$status
 
+# The search for room for displaced material against the plain one it replaced, over random
+# scenes. The hook only adds the plain search, so the coordinator is the one compiled apart.
+OBJECTSHARD_ROOM_HOOK := -DCYBERSAND_OBJECT_SHARD_VERIFY_ROOM
+OBJECTSHARD_ROOM_REST := $(filter-out %/object_shard_coordinator.o,$(OBJECTSHARD_OBJECTS))
+OBJECTSHARD_ROOM_SAN_REST := $(filter-out %/object_shard_coordinator.o,$(OBJECTSHARD_SAN_OBJECTS))
+$(BUILD_DIR)/test_object_shard_room: native/tests/test_object_shard_room.cpp native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_REST) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(OBJECTSHARD_ROOM_HOOK) $< native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_REST) -o $@
+
+$(BUILD_DIR)/test_object_shard_room_sanitized: native/tests/test_object_shard_room.cpp native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_SAN_REST) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer $(OBJECTSHARD_ROOM_HOOK) $< native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_SAN_REST) -o $@
+
+# What that search costs when slabs sink through a deep pool.
+$(BUILD_DIR)/displaced_room: $(OBJECTSHARD_SOURCES) $(CORE_HEADERS) native/bench/displaced_room.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(OBJECTSHARD_SOURCES) native/bench/displaced_room.cpp -o $@
+
+.PHONY: objectshard-room-test objectshard-room-sanitize displaced-room-benchmark
+objectshard-room-test: $(BUILD_DIR)/test_object_shard_room
+	./$(BUILD_DIR)/test_object_shard_room 1 400
+
+objectshard-room-sanitize: $(BUILD_DIR)/test_object_shard_room_sanitized
+	./$(BUILD_DIR)/test_object_shard_room_sanitized 1 120
+
+displaced-room-benchmark: $(BUILD_DIR)/displaced_room
+	./$(BUILD_DIR)/displaced_room
+	./$(BUILD_DIR)/displaced_room --deep --vent --turns 90 --drop 3.7
+
 TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
 # WB800-06A: the main native test binaries compare every production physical
@@ -179,7 +205,7 @@ native-work-profile-test: $(BUILD_DIR)/test_native_work_profile
 # WAVE-MT-001 wave_flow_v1: standalone regressions (own main; not part of TEST_SOURCES).
 # PUBPRES actual-task context retirement uses the production private pool class.
 # Test-only delayed-worker hooks are absent from native application builds.
-.PHONY: worker-pool-test worker-pool-sanitize worker-pool-thread-sanitize
+.PHONY: worker-pool-test worker-pool-sanitize worker-pool-thread-sanitize worker-policy-test worker-pool-cost worker-paced
 
 $(BUILD_DIR)/test_persistent_worker_pool: native/src/persistent_worker_pool.hpp native/tests/test_persistent_worker_pool.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread native/tests/test_persistent_worker_pool.cpp -o $@
@@ -198,6 +224,22 @@ worker-pool-sanitize: $(BUILD_DIR)/test_persistent_worker_pool_sanitized
 
 worker-pool-thread-sanitize: $(BUILD_DIR)/test_persistent_worker_pool_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_worker_pool_tsan
+
+$(BUILD_DIR)/test_worker_policy: godot/native_extension/worker_policy.hpp native/tests/test_worker_policy.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread native/tests/test_worker_policy.cpp -o $@
+
+worker-policy-test: $(BUILD_DIR)/test_worker_policy
+	./$(BUILD_DIR)/test_worker_policy
+
+$(BUILD_DIR)/worker_pool_cost: native/src/persistent_worker_pool.hpp native/bench/worker_pool_cost.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread native/bench/worker_pool_cost.cpp -o $@
+
+worker-pool-cost: $(BUILD_DIR)/worker_pool_cost
+
+$(BUILD_DIR)/worker_paced: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/worker_paced.cpp native/bench/wave_renaissance.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/worker_paced.cpp -o $@
+
+worker-paced: $(BUILD_DIR)/worker_paced
 
 .PHONY: task-completion-world-test task-completion-world-sanitize
 $(BUILD_DIR)/test_task_completion_world: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_task_completion_world.cpp | $(BUILD_DIR)
@@ -297,6 +339,12 @@ $(BUILD_DIR)/wave_hybrid: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wav
 
 wave-hybrid-bench: $(BUILD_DIR)/wave_hybrid
 
+$(BUILD_DIR)/wave_witness: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wave_witness.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/wave_witness.cpp -o $@
+
+.PHONY: wave-witness
+wave-witness: $(BUILD_DIR)/wave_witness
+
 wave-spill-test: $(BUILD_DIR)/test_wave_spill
 	./$(BUILD_DIR)/test_wave_spill
 
@@ -305,6 +353,51 @@ wave-spill-sanitize: $(BUILD_DIR)/test_wave_spill_sanitized
 
 wave-spill-thread-sanitize: $(BUILD_DIR)/test_wave_spill_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_spill_tsan
+
+# WaveFlow Renaissance II. rows: what the fast solver skips, on random Worlds against the
+# full solve, cell for cell. options: live changes, quiet rest, distance detail and saves.
+.PHONY: wave-rows-test wave-rows-sanitize wave-rows-thread-sanitize wave-options-test wave-options-sanitize wave-options-thread-sanitize wave-renaissance
+
+$(BUILD_DIR)/test_wave_rows: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_rows.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_wave_rows.cpp -o $@
+
+$(BUILD_DIR)/test_wave_rows_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_rows.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_wave_rows.cpp -o $@
+
+$(BUILD_DIR)/test_wave_rows_tsan: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_rows.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) native/tests/test_wave_rows.cpp -o $@
+
+$(BUILD_DIR)/test_wave_options: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_options.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_wave_options.cpp -o $@
+
+$(BUILD_DIR)/test_wave_options_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_options.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_wave_options.cpp -o $@
+
+$(BUILD_DIR)/test_wave_options_tsan: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_wave_options.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(CORE_SOURCES) native/tests/test_wave_options.cpp -o $@
+
+wave-rows-test: $(BUILD_DIR)/test_wave_rows
+	./$(BUILD_DIR)/test_wave_rows
+
+wave-rows-sanitize: $(BUILD_DIR)/test_wave_rows_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_rows_sanitized seeds=60 ticks=40
+
+wave-rows-thread-sanitize: $(BUILD_DIR)/test_wave_rows_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_rows_tsan seeds=24 ticks=25
+
+wave-options-test: $(BUILD_DIR)/test_wave_options
+	./$(BUILD_DIR)/test_wave_options
+
+wave-options-sanitize: $(BUILD_DIR)/test_wave_options_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_options_sanitized
+
+wave-options-thread-sanitize: $(BUILD_DIR)/test_wave_options_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_options_tsan
+
+$(BUILD_DIR)/wave_renaissance: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/wave_renaissance.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/wave_renaissance.cpp -o $@
+
+wave-renaissance: $(BUILD_DIR)/wave_renaissance
 
 # Body-occupancy boundary stress combines moving masks, external displacement,
 # Wave overfill, ballistic saturation, paused cores and exact worker parity.
@@ -719,12 +812,16 @@ clean:
 	rm -f $(addprefix $(BUILD_DIR)/, \
 		render_copy_benchmark physics_characterisation physics_characterisation_sanitized \
 		test_persistent_worker_pool test_persistent_worker_pool_sanitized test_persistent_worker_pool_tsan \
+		test_worker_policy worker_pool_cost worker_paced \
 		test_task_completion_world test_task_completion_world_sanitized \
 		test_wave_flow test_wave_flow_sanitized test_wave_flow_tsan wave_mt_matrix \
 		test_wave_empty_derived test_wave_empty_derived_sanitized \
 		test_wave_spill test_wave_spill_sanitized test_wave_spill_tsan wave_waterwall \
 		test_wave_hybrid test_wave_hybrid_sanitized test_wave_hybrid_tsan wave_hybrid \
+		test_wave_rows test_wave_rows_sanitized test_wave_rows_tsan wave_renaissance \
+		test_wave_options test_wave_options_sanitized test_wave_options_tsan \
 		test_wave_body_boundary test_wave_body_boundary_sanitized test_wave_body_boundary_tsan \
+		wave_witness displaced_room test_object_shard_room test_object_shard_room_sanitized \
 		test_persistent_area_continuation test_persistent_area_continuation_sanitized \
 		test_persistent_area_residency_lifetime test_persistent_area_residency_lifetime_sanitized \
 		test_material_audition test_material_audition_sanitized test_material_audition_tsan \

@@ -6,9 +6,10 @@ extends RefCounted
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Renaissance = preload("res://scripts/workbench_water_renaissance_scenes.gd")
 const Original = preload("res://scripts/workbench_water_original_fixture.gd")
+const Character = preload("res://scripts/workbench_water_character_scenes.gd")
 const HYBRID_ID := "wave-hybrid-eval"
 const HYBRID_FIXTURE := "res://fixtures/water_fidelity/setup-wave-hybrid-eval.json"
-const SCENES := [
+const AUTHORED := [
 	{"id":"interference","label":"Two crests · 512²","help":"Watch the raised patches spread and meet. Paint Water or erase a patch to make new disturbances."},
 	{"id":"impacts","label":"Repeated impacts · 512²","help":"Four real barrels hit the pool at different times. Select a barrel and press R to drop it again into the evolving Water."},
 	{"id":"sparse","label":"Sparse basins · 1024²","help":"Separated pools expose wake/sleep and sparse cost. Paint Water into one basin and inspect native solved chunks and tasks."},
@@ -27,6 +28,8 @@ const SCENES := [
 	{"id":"claude-922-original","label":"Claude #922 owner canvas · 1280×1024","help":"The exact 1,530 original Water and wall stamps. Stage a complete Water profile, then Load / reset scene and confirm native settings. The current cumulative runtime remains in use."},
 	{"id":HYBRID_ID,"label":"Wave Hybrid showcase · 1024²","help":"Exact authored reservoir, plughole, wave tank and receiving pools. Stage any Water profile, then Load / reset scene for a matched start."},
 ]
+# Appended, so every earlier scene keeps its place in the picker.
+const SCENES := AUTHORED + Character.SCENES
 
 static func description(id: String) -> Dictionary:
 	for scene: Dictionary in SCENES:
@@ -47,6 +50,7 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 			showcase.edits.append(Array(PackedInt32Array(stamp)))
 		return showcase
 	if Renaissance.STARTS.has(id): return Renaissance.create(id,policy)
+	if Character.STARTS.has(id): return Character.create(id,policy)
 	if id == Original.ID:
 		var start := Original.read_start()
 		if start.is_empty(): return {}

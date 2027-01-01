@@ -1,0 +1,10 @@
+== test_persistent_worker_pool
+exit 0 races 0
+PUBPRES_POOL_LIFETIME_RESULT {"checks":393080,"failures":[]}
+== test_task_completion_world
+exit 0 races 0
+PUBPRES_TASK_COMPLETION_WORLD_RESULT {"checks":124055,"failures":[]}
+== test_wave_flow
+exit 0 races 0
+WAVE_FLOW: 39 tests; 0 failures (39 registered)
+== test_wave_spill

@@ -547,6 +547,19 @@ public:
     // Water at exact rest is left out of the solve. True solves it all the same, which
     // costs time and changes nothing: it is what the tests hold the ordinary way against.
     bool set_wave_full_solve(bool on);
+    // Change the Wave law of a running World between ticks and keep everything else:
+    // Water, retained motion, parcels, clock. Refused, with nothing changed and the
+    // reason in `refusal`, when the new law is invalid or needs storage this World was
+    // built without (turning Wave or Hybrid on or off). Every chunk is solved again.
+    // Deterministic: the same change before the same tick gives the same future.
+    [[nodiscard]] bool retune_wave(const WaveFlowConfig& next, std::string* refusal = nullptr);
+    // What distance detail measures from: the camera's view, players, whatever matters.
+    // Set between ticks; the last set stays until replaced. With none, all Water is near.
+    static constexpr std::size_t kMaximumWaveInterests = 32;
+    bool set_wave_interests(std::span<const RectI64> interests);
+    // The law a chunk of Water is under: 0 near, 1 coarse, 2 far; -1 without Water or
+    // asleep. For displays; changes nothing.
+    [[nodiscard]] int wave_tier(std::int64_t x, std::int64_t y) const noexcept;
     // Owner-only, before dispatch. Per-strip clocks are off in ordinary play.
     void set_wave_task_timings(bool enabled) noexcept;
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
@@ -953,6 +966,7 @@ private:
     struct PressureChunk;
     struct WaveChunk;
     struct WaveHalf;
+    struct WaveStep;
     struct WaveState;
     struct PressureState;
     struct PressureCache;
@@ -1022,25 +1036,33 @@ private:
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     [[nodiscard]] bool rest_wave_columns();
+    void choose_wave_tiers();
+    void list_body_columns();
+    [[nodiscard]] std::uint64_t wave_crumb_limit() const noexcept;
+    void drop_wave_crumbs();
+    void mark_water_moved(Chunk& chunk, std::int32_t local_x, std::int32_t local_y);
     void advance_floating_oil();
-    void wave_column_task(std::size_t task_index) noexcept;
+    void wave_column_task(std::size_t task_index, const WaveStep& step) noexcept;
     template <bool WithEmptyDerived>
-    void wave_column_task_impl(std::size_t task_index) noexcept;
-    void wave_flux_task(std::size_t task_index) noexcept;
-    void wave_apply_task(std::size_t task_index) noexcept;
-    void wave_reconcile_task(std::size_t task_index) noexcept;
+    void wave_column_task_impl(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_flux_task(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_apply_task(std::size_t task_index, const WaveStep& step) noexcept;
+    void wave_reconcile_task(std::size_t task_index, const WaveStep& step) noexcept;
     // DISCHARGE-005: whether the open run beyond a pour's receiver ends within
     // `hybrid.slot` cells (a drain rather than a brink over open air).
     [[nodiscard]] bool wave_hybrid_slot_confined(const Chunk& receiver, std::int32_t x, std::int32_t ly,
                                                  bool rightward) const noexcept;
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
-                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
+                               std::int32_t end_x, std::int64_t origin_x, std::int64_t y, std::uint32_t round,
+                               std::int64_t* through) noexcept;
+    void wake_wave_cell(Chunk& chunk, std::int32_t local_x, std::int32_t local_y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
     void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
     void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
     void hash_wave_state(std::uint64_t& hash) const;
+    template <class Sink> void hash_wave_options(Sink& hash) const;
     void wave_write_mass(Chunk& chunk, std::size_t at, std::int32_t before, std::int32_t after,
                          WaveHalf& half) noexcept;
     bool inertial_enabled_ = false;
@@ -1191,18 +1213,25 @@ private:
     std::array<std::uint8_t, kMaterialCapacity> head_flow_{};
     std::vector<HeadScan> head_scans_;
     std::vector<HeadRun> head_runs_;
-    std::vector<HeadEnd> head_sources_, head_outlets_;
+    std::vector<HeadEnd> head_sources_, head_outlets_, head_sorted_;
+    std::vector<std::size_t> head_counts_;
     std::vector<std::size_t> head_cursor_;
     std::uint64_t head_moves_ = 0, head_scan_tick_ = 0;
     bool head_flow_enabled_ = false;
     void advance_head_flow();
     void scan_head_runs(HeadScan& scan) const;
+    void scan_head_rows(HeadScan& scan) const;
+    void fetch_cell(std::int64_t x, std::int64_t y) const noexcept;
+    void fetch_head_end(const HeadEnd& end) const noexcept;
+    bool head_water_rows_ = false; // this tick Water is the only liquid to level, and has row facts
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
+    std::vector<RectI64> wave_interests_;
     static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
     // These inline tick tables are indexed only by admitted cell IDs. Unassigned
     // capacity needs neither stack space in each World nor a per-tick probe.
     std::array<std::uint8_t, kMaterialDefinitions.size()> may_run_{}; // By material, renewed every tick.
+    bool plain_rows_kept_ = false; // Wave Worlds with ordinary geometry; see WaveChunk::plain_rows.
     // Most loose cells find nothing to do when they are visited. For the materials whose rule
     // is only to fall, rise, spread and answer what touches them, that can be read off the
     // cells around: see at_rest(). One table for each such material the World holds, renewed
