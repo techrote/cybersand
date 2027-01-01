@@ -1,0 +1,9 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"after_native_tick":28,"arm":"open","charge":99.15,"deposited":28,"far_count":12,"mask_count":9,"max_x":116,"result":"applied","writes":28}
+{"after_native_tick":28,"arm":"open-exact-repeat","charge":99.15,"deposited":28,"far_count":12,"mask_count":9,"max_x":116,"result":"applied","writes":28}
+{"after_native_tick":14,"arm":"mid-wall","charge":99.15,"deposited":14,"far_count":0,"mask_count":7,"max_x":98,"result":"applied","writes":14}
+{"after_native_tick":0,"arm":"muzzle-wall","charge":100.0,"deposited":0,"far_count":0,"mask_count":0,"max_x":0,"result":"blocked","writes":0}
+{"after_native_tick":19,"arm":"actor-mask","charge":99.15,"deposited":19,"far_count":12,"mask_count":0,"max_x":116,"result":"applied","writes":19}
+{"after_native_tick":0,"arm":"cancelled","charge":100.0,"deposited":0,"far_count":0,"mask_count":0,"max_x":0,"result":"equipped","writes":0}
+EL029 checks=209 failures=0 actual_native_turns=6

@@ -182,3 +182,7 @@
 
 - Research-only owner/native evidence, exact current-main ordinary runtime and retained native World in isolated DevRig. Three no-condition/outside-square/wrong-material arms hold all 12 source slots with no native writes; same positive owner initially outside-only, then blocked, live condition/outlet recovery and retained-product backpressure.
 - Exactly 12 actual discrete emitted Water material slots: eleven explicitly removed in the fixture after observation, last retained on ordinary depletion retirement; unused second outlet remains Stone. Ten subsequent demanded turns after depletion never emit another slot. 1,041/1,041 native checks, 119 World turns, exit0, empty stderr. Source is fictional game object allowance, not conserved material or collected inventory. Explicitly authored condition per sample avoids claiming native fire dynamics or real suppression capability. No production changes, GPU/UI/full-host qualification.
+
+## 2027-01-01 08:45 UTC — EL-029 virtual fan source placement
+
+- Exact ordinary current-main owner and retained native World; open and exact-repeat 28 discrete Foam slots, mid-wall 14, immediate Wall and cancellation zero. The protected actor target mask rejects nine occupied candidates, retains 19 (12 beyond mask), unlike physical Wall occlusion; no claimed locomotion or actual coverage. Ordinary partial/full pulses both cost 0.85 charge; blocked/cancelled no cost. All receipts equal actual native occupied slots; no sinks, no inventory. 209/209 checks and 6 World turns; no production, UI or real device claim.

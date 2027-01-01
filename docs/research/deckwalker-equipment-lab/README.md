@@ -55,5 +55,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-028](EL-028.md) | Native virtual Firewarden finite demand, retained outlet and retirement | 1041 actual checks, 119 World turns; 12 source slots exactly, no 13th pulse or inventory claim. |
 
+| [EL-029](EL-029.md) | Native virtual Foam Sprayer: wall occlusion versus actor placement clearance | 209 native checks, 6 World turns; 28/14/0 wall arms, 19 masked, no inventory or actor-motion claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
