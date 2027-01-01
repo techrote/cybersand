@@ -266,6 +266,15 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		if hauler and not grounded and bool(landing.get("drop_clear",false)) and delta.y > 10.0 and absf(velocity.x) < 45.0:
 			action.move = Vector2(clampf((delta.x-0.40*velocity.x)/14.0,-0.8,0.8),0)
 			return {"action":action,"reason":"hauler lowers through observed shaft","target":target}
+		# Once Pure Rope has actually released into an observed lower pocket,
+		# do not immediately re-catch merely because lateral drift exceeds
+		# the initial narrow release envelope. Keep the same live goal and
+		# brake via the ordinary air motor for this bounded descent window.
+		if profile=="cw_pure" and target==goal and not attached and not grounded and not landing.has("alternate") and delta.y>=-4.0 and landing_height>3.0 and landing_height<=76.0 and absf(delta.x)<=22.0:
+			var prior:String=view.get("previous_reason","")
+			if prior=="release into observed landing" or (prior=="pure commits to observed descent" and int(view.get("reason_age",0))<72):
+				action.move=Vector2(clampf((delta.x-0.55*velocity.x)/12.0,-1.0,1.0),0)
+				return {"action":action,"reason":"pure commits to observed descent","target":goal}
 		# Descend into the observed pocket instead of immediately recasting.
 		# Require slow lateral motion; if the estimate misses, the normal
 		# live-support recovery resumes outside this small capture envelope.
