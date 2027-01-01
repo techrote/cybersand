@@ -71,7 +71,7 @@ Two faults of the new code were found this way. The rail checked its own half-fi
 
 ## 8. Neighbours
 
-Run on this branch and green: paint editor, edit ordering, recovery, deferred paint, agent undo, Flatten, GEN, combined authoring, art layers and donors, layer stamps, Strata document and layers, patterns, Studio, Structures panel and authoring, Breakable, lamps, lit start, the lighting panel, Test Play and Playbook. The lighting panel and Playbook suites stop without their launch arguments. So does the lighting panel on the untouched baseline.
+Run on this branch and green: paint editor, edit ordering, recovery, deferred paint, agent undo, Flatten, GEN, combined authoring, art layers and donors, layer stamps, Strata document and layers, patterns, Studio, Structures panel and authoring, Breakable, lamps, lit start, the lighting panel, Test Play, Playbook, Fieldwork, the scene composer, material studies and every suite that reads the map list. One of those failed first: the map roster expects machines unless a map is listed as starting without them. Both new maps are now on that list, where the check is the stricter one. The lighting panel and Playbook suites stop without their launch arguments. So does the lighting panel on the untouched baseline.
 
 ## Not claimed
 
