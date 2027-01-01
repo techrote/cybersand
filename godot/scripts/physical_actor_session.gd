@@ -1824,9 +1824,16 @@ func advance(delta: float) -> void:
 						view.air_stage=stage
 					elif stage.phase=="drop": view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_drop_clear(stage)
 					else: view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_approach_clear(cable_goal.goal)
-				elif stage.is_empty() and CableNpc.hauler_side_drop_needed(view,cable_goal.goal):
-					view["stage_opportunity"]=_rigs[index].cable_npc_hauler_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
-					if view.stage_opportunity.is_empty(): view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column"}
+				elif CableNpc.hauler_side_drop_needed(view,cable_goal.goal):
+					# A rejected lane was never used. Retry the same bounded live
+					# observation only after 24 ticks, never a spent real drop.
+					var retry:bool=stage.get("kind","")=="hauler_side_drop" and stage.get("outcome","")=="no_clear_column" and tick-int(stage.get("probe_tick",tick))>=24
+					if stage.is_empty() or retry:
+						view["stage_opportunity"]=_rigs[index].cable_npc_hauler_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
+						if view.stage_opportunity.is_empty():
+							view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column","probe_tick":tick}
+						else:
+							view.air_stage={}
 			var peer_bodies: Array[RID] = []
 			for peer: int in range(_rigs.size()):
 				if peer == index: continue
