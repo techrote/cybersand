@@ -323,6 +323,21 @@ static func decide(view: Dictionary, goal: Vector2, anchors: PackedVector2Array)
 		if near_bottom and enough_speed and (transfer or clear_runout):
 			action.erase("cw_jet")
 			return {"action":action,"reason":"release on forward momentum","anchor":hook,"target":target}
+		# A short live Pure Rope catch may have been appropriate before a
+		# retarget, but can pin the actor above a distant lower deck. Feed
+		# line through its existing motor; no invented release trajectory.
+		# The ordinary forward-momentum release above retains precedence.
+		if profile=="cw_pure" and not bool(view.get("moving_hook",false)) and not grounded and not landing.is_empty() and not landing.has("alternate"):
+			var age:int=view.get("reason_age",0)
+			var lowering:bool=view.get("previous_reason","")=="pure pays out toward lower deck"
+			var caught_short:bool=not lowering and delta.y>42.0 and absf(delta.x)>20.0 and float(cable.get("payout",INF))<=10.0 and velocity.length()<8.0 and age>=36
+			var stay_lowering:bool=lowering and age<150 and delta.y>12.0 and absf(delta.x)>9.0 and float(landing.get("floor_y",0.0))-position.y>20.0
+			if caught_short or stay_lowering:
+				action.primary=true
+				action.aim=position.direction_to(hook)
+				action.reel=-1.0
+				return {"action":action,"reason":"pure pays out toward lower deck","anchor":hook,"target":target}
+
 		action.primary = true
 		action.aim = position.direction_to(hook)
 		action.reel = 0.85 if delta.y < -6.0 or velocity.y > 24.0 else 0.18
