@@ -3,6 +3,7 @@
   "reviewed": "2026-12-31",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "operations/web-renaissance-iii.md",
     "research/canvas-computing/README.md",
     "research/canvas-computing/foundry3.md",
     "research/canvas-computing/foundry3-control.md",

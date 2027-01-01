@@ -10,6 +10,8 @@ related-documents: [github-development-and-release.md, rapier-2d-migration-runbo
 
 # Web worker profiles and reference tests
 
+Use [Web Renaissance III](web-renaissance-iii.md) for the experimental Workbench export, tooling, limitations and evidence. The older Web demo below is retained for reference.
+
 **Current:** compatibility Web uses one native cellular worker; optional threaded
 Web uses the existing phased pool. Both synchronously finish a cellular tick in
 Godot's `_physics_process`; Rapier stays on Godot main. Pthreads do not create

@@ -196,6 +196,8 @@ static func _swap(code: String, signature: String, body: String) -> String:
 static func code() -> String:
 	var source: Shader = load(PALETTE)
 	var text: String = source.get_meta(&"cyber_palette_source",source).code
+	if OS.has_feature("web") and ProjectSettings.get_setting("cybersand/web_presentation_route","web-balanced") == "web-balanced":
+		text = preload("res://scripts/web_palette.gd").program(text)
 	# Breakable can detach the building families too. Only the cell sampler changes.
 	text = _swap(text,"int sampled_material_id(vec2 pixel, bool previous_snapshot)",AT)
 	if text.is_empty(): return ""

@@ -268,7 +268,13 @@ func open() -> bool:
 
 
 static func _maps() -> Array[String]:
-	var ids: Array[String] = ["lockflight"]
+	var ids: Array[String] = []
+	if OS.has_feature("web"):
+		for row: Array in Exemplars.available(): ids.append(row[0])
+		if CyberWebCapabilities.physics().ok:
+			for id: String in Yard.Maps: ids.append(id)
+		return ids
+	ids.append("lockflight")
 	if Panorama.enabled():
 		ids.append("meridian")
 		ids.insert(1,"overdue")
@@ -298,6 +304,8 @@ static func _map(id: String) -> Array:
 	var row := _exemplar(id)
 	if not row.is_empty():
 		if id in MATERIAL_MAPS: return [row[1],MATERIAL_MAPS[id][2]]
+		if OS.has_feature("web"):
+			return [row[1],"Use P to play or pause. Again rebuilds the authored start. Switch between Play view and Workbench to edit this same world."]
 		return [row[1],"Starting ride is #1. Pause to place more in Scene, choose Pilot + start by number, then Test copy."]
 	return TOURS[id] if TOURS.has(id) else Yard.Maps[id]
 
@@ -446,7 +454,7 @@ func _select(index: int) -> void:
 		_tag.add_theme_color_override("font_color",MINT)
 		_heading.text = selected
 		_objective.text = "Reopen the authored map, material edits, actors and course. Live motion and course progress start over."
-		_instructions.text = "Use Studio to edit or Drive to play. Test Play leaves this document in place."
+		_instructions.text = "Use P to play and pause in this world. Save your authored changes before opening another." if OS.has_feature("web") else "Use Studio to edit or Drive to play. Test Play leaves this document in place."
 		_detail.scroll_vertical = 0
 		_hint("↑ ↓  Browse     ·     Enter  Open     ·     Ctrl+F  Find")
 		return
@@ -458,7 +466,8 @@ func _select(index: int) -> void:
 	_objective.text = guide[1]
 	_instructions.text = entry[1]
 	_tag.text += "    /    " + ("Wave Flow · temporary" if selected == "kettle" else "Session Water")
-	preview.visible = selected in MATERIAL_MAPS or selected in ["lastlift","skyjack"] or _exemplar(selected).is_empty()
+	preview.visible = OS.has_feature("web") or selected in MATERIAL_MAPS or selected in ["lastlift","skyjack"] or _exemplar(selected).is_empty()
+	_related.visible = guide[2] in _maps()
 	_related.text = "Try next   →   " + str(_map(guide[2])[0])
 	_related.tooltip_text = "Preview the next challenge without loading it."
 	_detail.scroll_vertical = 0

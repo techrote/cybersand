@@ -189,6 +189,7 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	var mark := _button(controls,"Finish",_action.bind("goal.set"))
 	play_button = _button(controls,"Test play",func() -> void:
 		_action("play.return" if wb.test_play.child else "play.test"))
+	play_button.visible = not OS.has_feature("web")
 	play_button.tooltip_text = "Try a disposable copy of the paused authored start. Close it to resume editing."
 	compare = _button(controls,"Play only",_action.bind("studio.isolate"))
 	compare.toggle_mode = true

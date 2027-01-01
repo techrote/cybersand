@@ -260,6 +260,7 @@ func rebind(key: Key, to: Key) -> bool:
 	return true
 
 func held(key: Key) -> bool:
+	if OS.has_feature("web") and wb.host._web_pilot_held(key): return true
 	var pressed: bool = wb.host._workbench_key(bindings.get(key,key))
 	if key not in KEYS: return pressed
 	if not pressed:

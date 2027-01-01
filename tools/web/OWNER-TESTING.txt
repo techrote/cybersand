@@ -1,0 +1,55 @@
+CYBERSAND WEB — RENAISSANCE III
+Profile: @PROFILE@
+Application source: @SOURCE@
+Disposition: Experimental / Draft / HOLD
+
+START
+Extract the entire ZIP into a writable local folder.
+On Windows, double-click "Open CyberSand.cmd". It starts the included localhost
+PowerShell preview and opens the application. Keep that preview window open.
+Python, Node, Godot and a compiler are not required for the Windows launcher.
+On Linux/macOS with Python 3.10 or newer, run: python3 serve_web.py --open
+Do not open index.html as a file:// page.
+
+PROFILES AND HOSTING
+Compatibility uses one native simulation worker and is the starting profile.
+Threaded can use native pthread workers. It needs HTTPS or localhost, WebAssembly,
+SharedArrayBuffer and cross-origin isolation (COOP same-origin; COEP require-corp).
+The supplied previews set the required headers. The application reports missing
+capabilities instead of silently pretending a threaded engine started.
+Compatibility is a separate complete evaluator; it is not a hidden runtime swap.
+
+
+PLAY
+Choose Cableworks or a Deckwalker start and select Open map. Press P to play.
+The launch card gives map controls. A/D moves the pilot. On Cableworks aim at
+a gantry and hold Space to cast, X/Z adjusts length and C lets go. Deckwalker
+uses Space to jump and M for the active tool. Play view hides editing tools.
+Use P to pause and Workbench to edit the same world. F2 returns to the launcher.
+Browser tools provides fullscreen, focus, storage and diagnostics. Escape exits
+browser fullscreen. Keep Balanced selected for lighter procedural finishes.
+Desktop ANGLE and Reference can stall the graphics driver for several minutes.
+
+CREATE AND BACK UP
+New Workbench opens paused. Select a material and drag across the canvas.
+Use Undo or Step, or press P to watch it evolve. Layers selects STRATA planes.
+Save start and Load start use this browser, hostname and port. Only one tab
+can mount the local file store. Other tabs must download their work.
+Download start exports an authored layout. Import start validates the chosen
+file before you replace the current layout. Neither captures evolved physics.
+Persistent areas uses its own profile and checkpoint backup. Wait for the
+acknowledged save before leaving. Browser eviction protection is separate.
+Back up before changing builds, clearing data or switching browser profiles.
+
+LIMITS
+Maximum 2048 per side, 2,097,152 cells total. Only selected examples ship.
+Rapier2D runs a manual-step probe. See the launcher for actual availability.
+WebGL lights preview fixtures without Vulkan shadows or relief. No desktop
+model services. Firefox Threaded allows one running tab per origin.
+Close that tab before retrying. A stalled browser cannot display recovery
+until it can run JavaScript again. Never clear site data to troubleshoot.
+
+IDENTITY
+build-info.json, web-application-source.json and SHA256SUMS identify the
+application, WASM and dependencies. Preview checks the extracted files.
+This is a local experimental build. No public deployment.

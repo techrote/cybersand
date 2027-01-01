@@ -36,6 +36,18 @@ int main() {
         const auto result = material_domain(pixel, 1, 1, 1);
         expect(result.valid && contains(result.present, id), "every R8 identity including 255");
     }
+    // RGBA8 uses R + 256 * B. G and A include deliberate false matches for
+    // all five shader families. Test every low and high byte combination.
+    for (unsigned id = 0; id < 65536; ++id) {
+        const std::array<std::uint8_t, 4> pixel{
+            static_cast<std::uint8_t>(id), 132, static_cast<std::uint8_t>(id >> 8), 167};
+        const auto result = material_domain(pixel, 1, 1, 4);
+        const auto bucket = std::min(255U, id);
+        unsigned members = 0;
+        for (unsigned bit = 0; bit < 256; ++bit) members += contains(result.present, bit);
+        expect(result.valid && members == 1 && contains(result.present, bucket),
+            "all wide IDs saturate exactly without aliasing a low family");
+    }
     std::mt19937 rng(0x96600302U);
     for (int trial = 0; trial < 512; ++trial) {
         const int width = 1 + static_cast<int>(rng() % 127);
@@ -72,6 +84,17 @@ int main() {
     expect(material_domain_within_budget(4'194'304, 1, 1), "exact R8 pixel cap admitted");
     expect(!material_domain_within_budget(2048, 2049, 2), "over pixel budget rejected");
     expect(!material_domain_within_budget(4'194'305, 1, 1), "over single dimension budget rejected");
+    expect(material_domain_within_budget(2048, 2048, 4), "exact wide byte cap admitted");
+    expect(!material_domain_within_budget(2048, 2049, 4), "over wide byte cap refused");
+    const std::array<std::uint8_t, 20> mixed{
+        81, 132, 1, 255, 150, 1, 0, 0, 167, 4, 0, 0, 161, 255, 1, 4, 132, 0, 0, 0};
+    const auto wide = material_domain(mixed, 5, 1, 4);
+    expect(wide.valid && contains(wide.present, 150) && contains(wide.present, 167) &&
+        contains(wide.present, 132) && contains(wide.present, 255) &&
+        !contains(wide.present, 81) && !contains(wide.present, 161),
+        "four-way scan and final pixel include low families and exclude high aliases");
+    expect(!material_domain(mixed, 4, 1, 4).valid && !material_domain(mixed, 6, 1, 4).valid,
+        "short and excess wide planes refused before reading");
     std::vector<std::uint8_t> maximum(8'388'608, 22);
     for (std::size_t i = 0; i < maximum.size(); i += 2) maximum[i] = 0;
     maximum.front() = 198;

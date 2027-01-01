@@ -54,6 +54,8 @@ func mount(bench: Control) -> void:
 
 ## Asks for it, or lets go of it. Off restores the map as it was drawn.
 func want(on: bool) -> bool:
+	if on and OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+		return wb.refuse("Breakable requires Rapier2D. "+str(CyberWebCapabilities.physics().reason))
 	wanted = on
 	wb.get_tree().set_meta(META,on)
 	_tries = 0
@@ -212,6 +214,7 @@ func _dress() -> void:
 	if _button == null and is_instance_valid(wb.workspace_layout) and is_instance_valid(wb.workspace_layout.quick_actions):
 		_button = CheckButton.new()
 		_button.name = "Breakable"
+		_button.visible = not OS.has_feature("web") or CyberWebCapabilities.physics().ok
 		_button.text = "Breakable"
 		_button.focus_mode = Control.FOCUS_NONE
 		_button.tooltip_text = "Everything solid carries its load and can break, on any map. Each curated map offers its own default or your current mode. Off restores this map as drawn."

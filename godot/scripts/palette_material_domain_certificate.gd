@@ -10,8 +10,8 @@ const CompanionScript = preload("res://scripts/vapour_source_certificate.gd")
 const ExactUpload = preload("res://scripts/exact_material_upload.gd")
 const MAX_PIXELS := 4194304
 const MAX_BYTES := 8388608
-# Only the ANGLE opening proof reads a full RGBA8 plane (at most 16 MiB).
-# It counts zero bytes in the queued payload without a second decoded buffer.
+# The ANGLE blank-opening proof and Web family classifier share the
+# existing 16 MiB RGBA8 cap. Neither creates a decoded ID plane.
 const MAX_OPENING_BYTES := MAX_PIXELS * 4
 const MAX_TEXTURES := 2
 const MAX_REGION_EXTENT := Vector2i(1040, 528)
@@ -22,6 +22,9 @@ const OWNED_FRAME_CALLBACKS := ["_guard_palette_material_domain", "_launcher_fir
 signal revoked
 signal region_invalidated
 
+# Wide Web proofs apply only to the five hash-qualified palette families.
+# Desktop's opening proof and region/particle contracts are unchanged.
+var _wide_families := OS.has_feature("web")
 var _records: Dictionary = {}
 var _active_id := 0
 var _active_epoch := 0
@@ -37,6 +40,7 @@ var _bound_variant: WeakRef
 var _bound_source: WeakRef
 var _bound_variant_code := ""
 var _bound_driver := ""
+var _bound_strata_opacity := false
 var reason := "uninitialized"
 var classification_usec := 0
 var publication_count := 0
@@ -108,11 +112,11 @@ static func _opening_domain(plane: Image) -> PackedByteArray:
 	return empty
 
 
-static func classify(plane: Image) -> PackedByteArray:
-	if not valid_plane(plane) or not ClassDB.class_exists("CyberNativeCellWorld") \
+static func classify(plane: Image, wide_families: bool = false) -> PackedByteArray:
+	if not valid_plane(plane, wide_families) or not ClassDB.class_exists("CyberNativeCellWorld") \
 			or not ClassDB.class_has_method("CyberNativeCellWorld", "presentation_material_domain"):
 		return PackedByteArray()
-	var channels := 1 if plane.get_format() == Image.FORMAT_R8 else 2
+	var channels := 4 if plane.get_format() == Image.FORMAT_RGBA8 else 1 if plane.get_format() == Image.FORMAT_R8 else 2
 	var result: Variant = ClassDB.class_call_static("CyberNativeCellWorld", "presentation_material_domain",
 		plane.get_data(), plane.get_size(), channels)
 	return result if result is PackedByteArray and result.size() == VariantSource.MASK_BYTES else PackedByteArray()
@@ -198,7 +202,13 @@ func _restore(why: String) -> void:
 	# its own resource and must not be overwritten with the global palette.
 	if material != null and variant != null and material.shader == variant and source != null \
 			and variant.code == _bound_variant_code:
-		material.shader = Selector.palette_for_driver(source, _bound_driver)
+		var fallback := Selector.palette_for_driver(source, _bound_driver)
+		if _bound_strata_opacity:
+			var wrapped := Selector.strata_opacity_for_shader(fallback)
+			# Unknown edited source may no longer expose the opacity seam. Never
+			# retain a family-eliding program over unproved material bytes.
+			if wrapped != null: fallback = wrapped
+		material.shader = fallback
 	_bound_material = null
 	_bound_drawable = null
 	_bound_policy = ""
@@ -206,6 +216,7 @@ func _restore(why: String) -> void:
 	_bound_variant = null
 	_bound_source = null
 	_bound_variant_code = ""
+	_bound_strata_opacity = false
 	# Refusing an experiment that never owned this material must not disable the
 	# caller's ordinary cache or explicit full-history side passes before draw.
 	if had_binding: revoked.emit()
@@ -257,7 +268,7 @@ func _valid_record(value: Texture2D) -> Dictionary:
 
 
 func create_texture(source: Image, companion: RefCounted = null, opening: bool = false) -> ImageTexture:
-	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not valid_plane(source, opening) \
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not valid_plane(source, opening or _wide_families) \
 			or _records.size() >= MAX_TEXTURES or _active_id != 0 or _restoring: return null
 	var value := ImageTexture.new()
 	var id := value.get_instance_id()
@@ -308,14 +319,14 @@ func _can_retain_publication(value: ImageTexture, domain: PackedByteArray, compa
 	if value != current and value != previous: return false
 	# bind refuses foreign aliases, source/code edits, missing observers, custom
 	# callbacks, policy changes and invalid records before any new bytes queue.
-	if not bind(material, drawable, current, previous, _bound_driver, _bound_policy) or material.shader != selected:
+	if not bind(material, drawable, current, previous, _bound_driver, _bound_policy, _bound_strata_opacity) or material.shader != selected:
 		return false
 	var a := _valid_record(current)
 	var b := _valid_record(previous)
 	if a.is_empty() or b.is_empty(): return false
 	var next := VariantSource.union(domain if current == value else a.domain,
 		domain if previous == value else b.domain)
-	var identity := Selector.material_domain_identity(selected)
+	var identity := Selector.material_domain_identity(Selector.strata_opacity_base(selected) if _bound_strata_opacity else selected)
 	var exact_absent := VariantSource.absent_families(next)
 	var program_absent := VariantSource.program_absent_families(_bound_policy, exact_absent)
 	return not identity.is_empty() and program_absent > 0 and (program_absent & exact_absent) == program_absent \
@@ -333,10 +344,10 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 	var record := _known(value)
 	# A refused update normally falls through to a direct upload. Invalidate
 	# the opening proof before that write, even if signals will be blocked.
-	if not initializing and not opening and record.get("format") == Image.FORMAT_RGBA8:
+	if not initializing and not opening and not _wide_families and record.get("format") == Image.FORMAT_RGBA8:
 		record.valid = false
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or _active_id != 0 or _restoring \
-			or record.is_empty() or not valid_plane(source, opening) \
+			or record.is_empty() or not valid_plane(source, opening or _wide_families) \
 			or (companion != null and companion.get_script() != CompanionScript) \
 			or source.get_size() != record.extent or source.get_format() != record.format:
 		if _active_id != 0: _active_poisoned = true
@@ -370,7 +381,7 @@ func _publish(value: ImageTexture, source: Image, initializing: bool, companion:
 		profile["exact_upload_precheck_usec"] = Time.get_ticks_usec() - profile_mark
 	var started := Time.get_ticks_usec()
 	var domain: PackedByteArray = record.domain if identical else (
-		_opening_domain(payload) if payload.get_format() == Image.FORMAT_RGBA8 else classify(payload))
+		_opening_domain(payload) if not _wide_families and payload.get_format() == Image.FORMAT_RGBA8 else classify(payload, _wide_families))
 	classification_usec = Time.get_ticks_usec() - started
 	if not identical: classified_bytes += payload.get_data_size()
 	var region_started := Time.get_ticks_usec()
@@ -608,7 +619,7 @@ func _exact_prefix_pair(current: Texture2D, previous: Texture2D, a: Dictionary, 
 
 
 func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
-		previous: Texture2D, driver: String, policy: String = "all") -> bool:
+		previous: Texture2D, driver: String, policy: String = "all", strata_opacity: bool = false) -> bool:
 	if _active_id != 0 or _restoring: return false
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or material == null \
 			or material.get_class() != "ShaderMaterial" or material.get_script() != null \
@@ -646,14 +657,18 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 			or shader.code.begins_with(Selector.BOUNDED_CROSSFADE_DEFINE + Selector.FULL_HISTORY_TRANSPORT_DEFINE):
 		_restore("shader_contract_refused")
 		return false
-	var source := Selector.source_shader(shader)
+	var base: Shader = Selector.strata_opacity_base(shader) if strata_opacity else shader
+	if base == null or base.get_script() != null:
+		_restore("strata_opacity_seam_refused")
+		return false
+	var source := Selector.source_shader(base)
 	if source.get_script() != null:
 		_restore("custom_or_changed_shader")
 		return false
 	if material.get_shader_parameter("world_size_px") != Vector2(current.get_size()):
 		_restore("world_extent_alias_refused")
 		return false
-	var domain_identity := Selector.material_domain_identity(shader)
+	var domain_identity := Selector.material_domain_identity(base)
 	# The selector retains the exact hash-qualified source and generated bytes.
 	# Reuse only our still-observed binding after rechecking both live texture
 	# domains, aliases, policy and extent above. Resource changes synchronously
@@ -664,7 +679,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 			and _bound_material != null and _bound_material.get_ref() == material \
 			and _bound_variant != null and _bound_variant.get_ref() == shader \
 			and _bound_source != null and _bound_source.get_ref() == source \
-			and _bound_driver == driver and shader.code == _bound_variant_code \
+			and _bound_driver == driver and _bound_strata_opacity == strata_opacity and shader.code == _bound_variant_code \
 			and shader.changed.is_connected(_selected_shader_changed) \
 			and source.changed.is_connected(_source_shader_changed):
 		if _bound_drawable == null or _bound_drawable.get_ref() != drawable:
@@ -676,7 +691,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	# Editing the selected resource transfers it out of our managed programme.
 	# Preserve those actual custom bytes and disable specialization/cache instead
 	# of silently recreating a canonical-derived Shader over the caller's edit.
-	if shader.code != source.code and shader.code != Selector.code_for_driver(source, driver) \
+	if base.code != source.code and base.code != Selector.code_for_driver(source, driver) \
 			and domain_identity.is_empty():
 		_restore("custom_selected_shader")
 		return false
@@ -687,6 +702,11 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	if Selector.material_domain_identity(selected).is_empty():
 		_restore("variant_source_refused")
 		return false
+	if strata_opacity:
+		selected = Selector.strata_opacity_for_shader(selected)
+		if selected == null:
+			_restore("strata_opacity_seam_refused")
+			return false
 	var old_variant: Shader = _bound_variant.get_ref() as Shader if _bound_variant != null else null
 	var old_source: Shader = _bound_source.get_ref() as Shader if _bound_source != null else null
 	if old_variant != null and old_variant != selected and old_variant.changed.is_connected(_selected_shader_changed):
@@ -702,6 +722,7 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 	_bound_source = weakref(source)
 	_bound_variant_code = selected.code
 	_bound_driver = driver
+	_bound_strata_opacity = strata_opacity
 	if not selected.changed.is_connected(_selected_shader_changed): selected.changed.connect(_selected_shader_changed)
 	if not source.changed.is_connected(_source_shader_changed): source.changed.connect(_source_shader_changed)
 	reason = "exact_current_previous_domain"
@@ -710,10 +731,10 @@ func bind(material: ShaderMaterial, drawable: TextureRect, current: Texture2D,
 
 func status() -> Dictionary:
 	var variant: Shader = _bound_variant.get_ref() as Shader if _bound_variant != null else null
-	var identity := Selector.material_domain_identity(variant)
+	var identity := Selector.material_domain_identity(Selector.strata_opacity_base(variant) if _bound_strata_opacity else variant)
 	var result := {"reason":reason, "active":not identity.is_empty(),
 		"absent_families":identity.get("absent_families", 0), "publication_count":publication_count,
-		"exact_absent_families":_bound_exact_absent,
+		"exact_absent_families":_bound_exact_absent, "strata_opacity":_bound_strata_opacity,
 		"retained_publications":retained_publications,
 		"classification_usec":classification_usec, "classified_bytes":classified_bytes,
 		"captured_region":_capture_region, "region_capture_usec":region_capture_usec, "region_revision":_region_revision,

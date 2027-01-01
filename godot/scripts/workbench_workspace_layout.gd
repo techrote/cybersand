@@ -125,6 +125,7 @@ func mount(workbench: Control) -> void:
 	compose_button = _button(quick_actions,"Compose",open_scene,"Browse, place, inspect and pilot actors on this canvas.")
 
 	canvas_button.toggle_mode = true
+	if OS.has_feature("web"): canvas_button.text = "Play view"
 
 	var popup: PopupMenu = workspace_menu.get_popup()
 	_add_preference_menus(popup)
@@ -165,6 +166,8 @@ func mount(workbench: Control) -> void:
 	_move(wb._name, row)
 	_move_button("Save start [Ctrl+S]", row)
 	_move_button("Load start", row)
+	if OS.has_feature("web"):
+		preload("res://scripts/workbench_browser_files.gd").mount(wb,row)
 	_move(wb._flatten_button, row)
 	row = _flow(actors_page)
 	_label(row, "Pilot")
@@ -675,6 +678,7 @@ func _sync_groups() -> void:
 	if is_instance_valid(_paint_row): _paint_row.visible = not canvas_only
 	canvas_button.set_pressed_no_signal(canvas_only)
 	canvas_button.text = "Restore layout" if canvas_only else "Canvas"
+	if OS.has_feature("web"): canvas_button.text = "Workbench" if canvas_only else "Play view"
 	_sync_preference_menu()
 	_fit_shelf.call_deferred()
 

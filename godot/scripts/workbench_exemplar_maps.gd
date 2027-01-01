@@ -257,17 +257,53 @@ static func hand_over(actor: Dictionary) -> void:
 	control.source = "human"
 	actor["control"] = control
 
+# A Web package contains a selection of stock pairs. All four Deckwalker
+# starts reuse Greenglass. Cableworks districts are recipes, not static files.
+const WEB_BASES := {"deckwalker":"greenglass","industry":"greenglass",
+	"equipment-lab":"greenglass","pressure":"greenglass"}
+const WEB_CELLULAR := ["kiln","stockworks","foundry"]
+const WEB_PHYSICAL := ["glasshouse","skyjack","lastlift","greenglass","matterworks"]
+
+
+static func available() -> Array:
+	if not OS.has_feature("web"): return MAPS
+	return browser_maps(CyberWebCapabilities.physics().ok,FileAccess.file_exists)
+
+
+static func browser_maps(physics: bool, exists: Callable) -> Array:
+	var rows := []
+	for row: Array in MAPS:
+		var id: String = row[0]
+		if id in DISTRICTS:
+			if physics and Setup.CanvasLimits.fits(DISTRICTS[id][0].EXTENT,true): rows.append(row)
+			continue
+		if id not in WEB_CELLULAR and (not physics or (id not in WEB_BASES and id not in WEB_PHYSICAL)): continue
+		var base := FOLDER.path_join(str(WEB_BASES.get(id,id)))
+		if exists.call(base+".json") and exists.call(base+".play"): rows.append(row)
+	return rows
+
+
+static func offered(id: String) -> bool:
+	return available().any(func(row: Array) -> bool: return row[0] == id)
+
+
 ## The map a launcher named with --map=ID, once: a World made anew later is the player's own choice.
 static func asked(tree: SceneTree) -> String:
+	if tree.has_meta(&"cybersand_web_map"):
+		var selection := str(tree.get_meta(&"cybersand_web_map"))
+		tree.remove_meta(&"cybersand_web_map")
+		tree.set_meta(&"cybersand_map_opened",true)
+		return selection if offered(selection) else ""
 	if tree.has_meta(&"cybersand_map_opened"): return ""
 	tree.set_meta(&"cybersand_map_opened",true)
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--map="):
 			var id := argument.trim_prefix("--map=")
-			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id) or (id.begins_with("sheet-") and id.is_valid_filename() and FileAccess.file_exists(FOLDER.path_join(id+".json"))): return id      # a sample sheet put there by hand
+			if offered(id) or (not OS.has_feature("web") and id.begins_with("sheet-") and id.is_valid_filename() and FileAccess.file_exists(FOLDER.path_join(id+".json"))): return id      # a sample sheet put there by hand
 	return ""
 
 static func open(wb: Control, id: String) -> bool:
+	if OS.has_feature("web") and not offered(id): return wb.refuse("This start is unavailable in the current browser package.")
 	if wb.applied.is_empty():
 		var ride := ""
 		if id in DISTRICTS:
@@ -292,7 +328,8 @@ static func open(wb: Control, id: String) -> bool:
 	mode.name = "StartingPhysics"
 	var intended := id in DEMOLITION
 	var previous: bool = wb.breakable.wanted
-	for active: bool in [intended,not intended]:
+	var choices := [intended,not intended] if not OS.has_feature("web") or CyberWebCapabilities.physics().ok else [false]
+	for active: bool in choices:
 		var caption := "Breakable · structural collapse" if active else "Reactions · fixed supports"
 		mode.add_item(caption + ("  (map default)" if active == intended else "  (keep current)" if active == previous else ""),int(active))
 	mode.tooltip_text = "Choose the starting mode for this map. Change it later with Breakable."

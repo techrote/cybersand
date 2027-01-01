@@ -1,7 +1,7 @@
 extends PopupPanel
 
 ## Compact control for the opt-in relief and local light. Every slider changes the live picture at once.
-## Nothing here touches the World, a save or the Compatibility renderer.
+## The WebGL preview uses only the authored fixtures, camera and three visible controls.
 const FILE := "user://workbench/lighting.json"
 const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"lamps":1.0,"torch":0.0,"flame":1.0,"placed":1.0,"shafts":0.6,"haze":0.15,"bloom":0.35,"exposure":1.0,"contrast":1.0,"colour":1.0}
 # What each level costs is set in material_relief.gd: reach of local light, rays and taps of placed lights, bloom levels.
@@ -17,6 +17,8 @@ const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built
 	["bloom","Bloom",1.6,"Light spilling from the brightest parts"],["exposure","Exposure",1.6,"Never changes by itself"],
 	["contrast","Contrast",1.6,"1 leaves the picture as painted"],["colour","Colour",1.6,"0 is grey, 1 as painted"]]
 const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
+const PREVIEW := "WebGL preview · No shadows, mount damage, material relief or automatic lights."
+const PREVIEW_KEYS := ["ambient", "placed", "torch"]
 var wb: Control
 var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0})
 var _on := CheckButton.new()
@@ -31,7 +33,7 @@ var notice: HBoxContainer
 func mount(bench: Control) -> void:
 	wb = bench
 	# A saved choice wins. Explicit fallback launches keep their plain path.
-	var asked: bool = "--lighting" in OS.get_cmdline_user_args() or wb._default_desk
+	var asked: bool = "--lighting" in OS.get_cmdline_user_args() or (wb._default_desk and not OS.has_feature("web"))
 	asked = asked or (OS.get_name() in ["Windows","Linux","macOS"] and RenderingServer.get_current_rendering_driver_name() == "vulkan")
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
@@ -42,7 +44,7 @@ func mount(bench: Control) -> void:
 	add_child(box)
 	var top := HBoxContainer.new()
 	box.add_child(top)
-	_on.text = "Relief and local light"
+	_on.text = "WebGL light preview" if OS.has_feature("web") else "Relief and local light"
 	_on.toggled.connect(func(on: bool) -> void: change("on",on))
 	top.add_child(_on)
 	var reset := Button.new()
@@ -57,6 +59,7 @@ func mount(bench: Control) -> void:
 	_level.tooltip_text = "Performance shortens local light and halves the rays of placed lights. The materials and the lights themselves stay."
 	_level.item_selected.connect(func(i: int) -> void: change("quality",float(i)))
 	top.add_child(_level)
+	_level.visible = not OS.has_feature("web")
 	var bare := Button.new()
 	bare.text = "Effects off"
 	bare.tooltip_text = "No bloom, haze, beams or grade. Relief, light and shadow stay."
@@ -64,6 +67,7 @@ func mount(bench: Control) -> void:
 		values.merge({"bloom":0.0,"haze":0.0,"shafts":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0},true)
 		apply())
 	top.add_child(bare)
+	bare.visible = not OS.has_feature("web")
 	var place := Button.new()
 	place.text = "Lights and backdrops…"
 	place.pressed.connect(func() -> void:
@@ -75,6 +79,7 @@ func mount(bench: Control) -> void:
 	grid.add_theme_constant_override("h_separation",18)
 	box.add_child(grid)
 	for row: Array in ROWS:
+		if OS.has_feature("web") and row[0] not in PREVIEW_KEYS: continue
 		var line := HBoxContainer.new()
 		var label := Label.new()
 		label.text = row[1]
@@ -105,6 +110,7 @@ func mount(bench: Control) -> void:
 	apply(false)
 	# Godot changes driver by itself when Vulkan is missing. Say which one is running and what that means.
 	var driver := RenderingServer.get_current_rendering_driver_name()
+	if OS.has_feature("web"): return
 	if asked and not CyberMaterialRelief.available().is_empty():
 		_fallback_notice("No Vulkan here, so lighting is off. This is the plain %s picture." % driver)
 	elif asked and driver != "vulkan":
@@ -157,6 +163,8 @@ func apply(keep: bool = true) -> void:
 		_sliders[key][1].text = "%.2f" % values[key]
 	_state.text = reason if not reason.is_empty() else "Running on %s." % RenderingServer.get_video_adapter_name() if values.on else "Off. The ordinary picture is unchanged."
 	if not values.on and not CyberMaterialRelief.available().is_empty(): _state.text = CyberMaterialRelief.available()
+	if OS.has_feature("web") and reason.is_empty():
+		_state.text = ("On · " if values.on else "Off · ") + PREVIEW
 	if not keep: return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILE.get_base_dir()))
 	var file := FileAccess.open(FILE,FileAccess.WRITE)
@@ -164,8 +172,12 @@ func apply(keep: bool = true) -> void:
 
 func _process(_delta: float) -> void:
 	if not visible or not values.on or wb.host.material_relief == null: return
+	if OS.has_feature("web"):
+		_state.text = "%d visible light points · %s" % [wb.host.material_relief.preview_points, PREVIEW]
+		return
 	_state.text = "%s · light and shadow %.2f ms of GPU time a frame, before the drawing itself" % [RenderingServer.get_video_adapter_name(),wb.host.material_relief.pass_ms]
 
 func open() -> bool:
-	popup_centered(Vector2i(760,300))
+	if OS.has_feature("web"): popup_centered_clamped(Vector2i(760,190))
+	else: popup_centered(Vector2i(760,300))
 	return true
