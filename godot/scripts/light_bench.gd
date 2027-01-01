@@ -57,7 +57,7 @@ static func map() -> Dictionary:
 	for row: int in SWATCHES.size(): for column: int in 8:
 		var box := swatch(row,column)
 		kit.rear(int(box.position.x),int(box.position.y),SWATCH,SWATCH,SWATCHES[row][column],"effects")
-	# Wet and dry twins under the swatches: water runs down the left half of each pair from a slot in the shelf.
+	# Twins under the swatches. Water runs down the left half of the first from a pipe under the shelf, and across to the pool.
 	kit.play(ROOM[0],316,ROOM[2]-88,5,STEEL,44)
 	for row: Array in [[582,58],[686,57],[790,62 | (33 << 16)],[894,40 | (16 << 16)]]: kit.rear(row[0],324,88,86,row[1],"effects")
 	# The pool and the floor beside it, polished and wet.
@@ -66,6 +66,8 @@ static func map() -> Dictionary:
 	kit.play(694,FLOOR,6,38,STEEL,44)
 	kit.play(870,FLOOR,6,38,STEEL,44)
 	kit.play(566,FLOOR,128,8,60)
+	kit.play(569,FLOOR-7,5,7,STEEL,44)                     # keeps the water on this side
+	kit.rear(596,316,10,12,68)
 	kit.play(876,FLOOR,128,8,98)
 	var out := kit.start("light-bench","Light Bench",Vector2(548,FLOOR-14),"acrobat")
 	out.about = "Left: a point, a cone, a tube, a panel and a slanted tube over the same bar and pillar. Right: forty surfaces between a warm and a cold lamp. L is the torch."
@@ -80,6 +82,8 @@ static func map() -> Dictionary:
 	out.structures = Structures.fresh()
 	out.structures.regions = [{"id":"roof","box":[0,0,1024,28],"fixed":true},{"id":"ground","box":[0,FLOOR,1024,EXTENT.y-FLOOR],"fixed":true},
 		{"id":"west","box":[0,0,20,512],"fixed":true},{"id":"east","box":[1004,0,20,512],"fixed":true}]
+	out.equipment = {"version":1,"valves":[],"drain":[848,466,16,4,8],"nozzle":[601,330,90.0,0.5,8],"supply":300,"pump":true,"pipe_capacity":1600,
+		"links":[{"when":"wet","at":[760,456,16,4],"do":"drain"},{"when":"wet","at":[760,456,16,4],"do":"nozzle"}]}
 	out.lighting = {"relief":1.0,"light":1.0,"shadow":1.0,"ambient":0.5,"mirror":0.9,"foliage":1.0,"surface":1.0,"bloom":0.1,"haze":0.0,"shafts":0.0,"exposure":1.0}
 	out.lights = _lights()
 	out.air = CyberAirPresets.fresh("clear")
@@ -107,4 +111,8 @@ static func _lights() -> Array:
 	var moved := Light.fresh("panel",Vector2(785,40))
 	moved.merge({"name":"One to move","length":60.0,"width":6.0,"spread":120.0,"reach":380.0,"strength":1.3,"soft":0.2,"colour":"f4f6ff","on":false},true)
 	out.append(moved)
+	# Over the twins and the pool, the length of the shelf.
+	var low := Light.fresh("strip",Vector2(730,324))
+	low.merge({"name":"Under the shelf","length":310.0,"spread":176.0,"reach":220.0,"strength":0.75,"soft":0.15,"colour":"ffe9cf","profile":"diffuse"},true)
+	out.append(low)
 	return out

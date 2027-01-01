@@ -783,6 +783,10 @@ void sheen_stage(ivec2 at, ivec4 f, float kind, uint before) {
 	if (wets(m)) wet = 1.0;
 	else for (int r = 1; r <= 3 && wet == 0.0; ++r) for (int d = 0; d < 4; ++d) if (wets(play_at(p + STEP[d] * r))) { wet = 1.15 - float(r) * 0.28; break; }
 	wet = max(min(wet, 1.0), min(old.r, 1.0) - more.how.z * mix(0.16, 0.05, texelFetch(surfaces, ivec2(m, 1), 0).x));
+	if (!pool && more.how.z > 0.0) {
+		// On an upright face it runs down far and creeps to the sides a little. Each step has less, so it ends by itself.
+		for (int k = 0; k < 3; ++k) { ivec2 by = k == 0 ? ivec2(0, -1) : ivec2(k * 2 - 3, 0), q = was_at + by; if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, push.size)) || (kind_of(play_at(p + by)) > 0.6) != stone) continue; wet = max(wet, min(texelFetch(sheen_before, q, 0).r, 1.0) - (k == 0 ? 0.006 : 0.085) * (stone ? 3.0 : 1.0)); }
+	}
 	if (pool) above = imageLoad(cue, at).z;                 // found already, for the surface itself
 	else if (stone) for (int r = 1; r <= 26; ++r) if (kind_of(play_at(p - ivec2(0, r))) < 0.45) { above = float(r); break; }
 	if (pool) {

@@ -24,6 +24,7 @@ uniform bool cells_known = false;
 uniform bool lamps = false;
 uniform float lamp_colour = 1.0;             // how much lamp colour a machine may take
 uniform float daylight = 1.0;
+uniform float open_day = 1.0;                // the same without the floor that keeps a machine readable in the dark: water has no such floor
 uniform float clock = 0.0;
 uniform bool air_on = false;
 uniform sampler2D air : filter_linear, repeat_disable;         // light hanging in the air of the lit window, a: how thick it is
@@ -121,13 +122,25 @@ void fragment() {
 	if (under > -1e3) {
 		vec3 tint = liquid > 0 ? texelFetch(shading, ivec2(liquid, 3), 0).rgb : vec3(0.32, 0.65, 1.0);
 		float line = under + sin(place.x * 0.8 + clock * 2.2) * 0.22 + sin(place.x * 0.31 - clock * 1.3) * 0.25;
+		// What light there is here, of the day and of the lamps. Water has none of its own: in the dark it is as dark as all else.
+		vec3 came = lamps ? arriving(lit, place).rgb * lamp_colour : vec3(0.0);
 		if (line > 0.0) {
 			// Below: the liquid's colour closes in with depth, light arrives in slow bands.
 			float deep = 1.0 - exp(-line * 0.085); float net = 0.5 + 0.5 * sin(place.x * 0.7 + sin(place.y * 0.6 + clock) * 1.9 + clock * 0.8);
-			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result * 1.15, tint * (0.17 + 0.10 * daylight), 0.26 + 0.36 * deep) + tint * net * net * 0.08 * (1.0 - 0.7 * deep);
+			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result * 1.15, tint * (0.27 * open_day + 0.34 * came), 0.26 + 0.36 * deep) + tint * net * net * (0.08 * open_day + 0.20 * came) * (1.0 - 0.7 * deep);
 		} else if (line > -3.2) result *= mix(vec3(0.70, 0.76, 0.86), vec3(1.0), clamp(-line / 3.2, 0.0, 1.0));                  // a wet band just above
 		float broken = 0.5 + 0.5 * sin(floor(place.x * 1.5) * 2.3 + floor(clock * 5.0) * 1.7);
-		if (abs(line) < 0.34 + 0.30 * broken) result = mix(result, mix(tint, vec3(1.0), 0.72) * (0.55 + 0.45 * daylight), 0.82);
+		float high = 0.34 + 0.30 * broken;
+		if (abs(line) < high) {
+			if (!lamps) result = mix(result, mix(tint, vec3(1.0), 0.72), 0.82);
+			else {
+				// A lip of water drawn up against the body. It is clear, so the body shows through it, darker for being wet. It faces up
+				// along its crest and toward the viewer at its foot, and shines with the lamps that stand over it and nothing else.
+				float rise = -line / high; vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour;
+				vec3 lip = normalize(vec3(cos(place.x * 0.8 + clock * 2.2) * 0.30, -0.35 - 0.60 * rise, 0.75)), falls = max(vec3(dot(lip.xy, la.xy), dot(lip.xy, la.zw), dot(lip.xy, lb.xy)) + lip.z * lb.z * came, vec3(0.0));
+				result = mix(result * mix(vec3(0.58, 0.68, 0.80), tint, 0.35), mix(tint, vec3(1.0), 0.38) * (0.36 * open_day + 1.25 * falls), 0.50) + sheen_of(lip, came, la, lb, 0.24, 0.24) * mix(tint, vec3(1.0), 0.75);
+			}
+		}
 	}
 	result = mix(result, paint * (0.75 + 0.55 * glow) + vec3(0.10) * glow, clamp(glow, 0.0, 1.0) * (under > 0.0 ? 0.75 : 1.0));
 	float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.3, 0.0, 0.45));
