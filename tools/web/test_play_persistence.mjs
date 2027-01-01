@@ -113,9 +113,18 @@ async function exercise(original) {
     !refused.persistent_areas.session_id&&refused.persistent_areas.profile===checkpoint.persistent_areas.profile);
   check('Original remains owner',await original.evaluate(id=>
     cybersand.persistent_areas.ready&&cybersand.persistent_areas.session_id===id,checkpoint.persistent_areas.session_id));
+  // Optional deterministic overlap. Keep the real native owner alive until
+  // the contender is visibly queued, then close it and compare all states.
+  const overlap=process.env.CYBERSAND_WEB_OVERLAP_RETRY==='1';
+  if(overlap) {
+    await click('Retry safely');
+    await page.waitForFunction(async()=>(await navigator.locks.query()).pending.some(
+      entry=>entry.name.startsWith('cybersand-native-profile:')),null,{polling:10,timeout:3000});
+    check('Queued retry has no live native profile',await page.evaluate(()=>!cybersand.persistent_areas.ready));
+  }
   log('Retire original tab');
   await original.close();
-  await click('Retry safely');
+  if(!overlap)await click('Retry safely');
   const transfer=await ready('transfer');
   continuation('After exclusive transfer',transfer,checkpoint,false);
   await reload('reloaded');

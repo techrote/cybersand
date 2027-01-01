@@ -48,6 +48,23 @@ try{
   const second=await makePage();
   const locked=await second.evaluate(()=>{bindOwner('second');CyberSandPersistent.open('second',1,'fixture');return result('second',1);});
   check('concurrent-tab-refused',!locked.ok&&locked.error.includes('another browser tab'),locked);
+  const busy=await second.evaluate(async()=>{
+    const t=performance.now();
+    CyberSandPersistent.open('second',2,'fixture',true);
+    const reply=await result('second',2);
+    const queue=await navigator.locks.query();
+    return {reply,elapsed_ms:performance.now()-t,queued:queue.pending.length};
+  });
+  check('explicit-retry-refuses-live-owner-and-cancels-queue',
+    !busy.reply.ok&&busy.reply.error.includes('another browser tab')&&busy.queued===0,busy);
+  const closed=await second.evaluate(async()=>{
+    bindOwner('cancel');
+    CyberSandPersistent.open('cancel',1,'fixture',true);
+    CyberSandPersistent.close('cancel');
+    const state=await navigator.locks.query();
+    return {queued:state.pending.length,late:replies.has('cancel:1')};
+  });
+  check('closing-a-queued-retry-never-starts-a-world',!closed.late&&!closed.queued,closed);
   const committed=await first.evaluate(()=>{
     CyberSandPersistent.begin('first');CyberSandPersistent.stage('first','current.cypm',btoa('manifest-exact-bytes'));
     CyberSandPersistent.stage('first','area-a.cypa',btoa('native-opaque-checkpoint'));
@@ -63,7 +80,20 @@ try{
   });
   check('delta-publication-retains-unchanged-opaque-bytes-and-deletes-staging',delta.ok&&delta.generation===2&&
     delta.retained==='native-opaque-checkpoint'&&delta.deleted,delta);
+  await second.evaluate(()=>{CyberSandPersistent.open('second',3,'fixture',true);});
+  await second.waitForFunction(async()=>(await navigator.locks.query()).pending.some(
+    entry=>entry.name==='cybersand-native-profile:fixture'),null,{polling:10,timeout:2000});
   await first.close();
+  const transfer=await second.evaluate(async()=>{
+    const reply=await result('second',3);
+    return {...reply,manifest:readText('second','current.cypm'),late:replies.has('cancel:1')};
+  });
+  check('explicit-retry-hands-off-only-after-owner-closes',
+    transfer.ok&&transfer.generation===2&&!transfer.late&&transfer.manifest==='manifest-updated-exact-bytes',transfer);
+  await second.evaluate(async()=>{
+    CyberSandPersistent.close('second');
+    await navigator.locks.request('cybersand-native-profile:fixture',()=>{});
+  });
   const reopened=await makePage();
   const durable=await reopened.evaluate(async()=>{bindOwner('reopen');CyberSandPersistent.open('reopen',1,'fixture');
     const reply=await result('reopen',1);return {...reply,manifest:readText('reopen','current.cypm'),area:readText('reopen','area-a.cypa')};});

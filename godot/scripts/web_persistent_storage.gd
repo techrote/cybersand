@@ -43,7 +43,7 @@ const JAVASCRIPT := """
   const api = {
     bind(id,callback){sessions.set(id,{callback,db:null,key:null,generation:0,release:null,held:false,
       files:new Map(),staged:null,closed:false,committing:false});},
-    async open(id,token,key){
+    async open(id,token,key,retry=false){
       const s=sessions.get(id);
       if(!s)return;
       if(window.CyberSandGoblinBootstrap?.isolated_memfs === true){
@@ -52,11 +52,20 @@ const JAVASCRIPT := """
       if(!window.isSecureContext||!navigator.locks||typeof indexedDB==='undefined'){
         reply(s,token,{ok:false,error:'Persistent areas need a secure origin, IndexedDB and exclusive Web Locks.'});return;
       }
-      if(s.held){reply(s,token,{ok:false,error:'This profile owner is already open.'});return;}
+      if(s.held||s.pending){reply(s,token,{ok:false,error:'This profile owner is already open.'});return;}
+      // Cold opens never queue. Explicit Retry may overlap the departing tab's
+      // final transaction. Cancel the actual request, never just its waiter.
+      const busy='This persistent profile is open in another browser tab.';
+      const controller=retry ? new AbortController() : null;
+      const options=retry ? {mode:'exclusive',signal:controller.signal} : {mode:'exclusive',ifAvailable:true};
+      const timer=retry ? setTimeout(()=>controller.abort(),1000) : null;
+      s.pending=controller;
       let answered=false;
-      navigator.locks.request('cybersand-native-profile:'+key,{mode:'exclusive',ifAvailable:true},async lock=>{
+      navigator.locks.request('cybersand-native-profile:'+key,options,async lock=>{
+        clearTimeout(timer);
+        s.pending=null;
         if(s.closed)return;
-        if(!lock){answered=true;reply(s,token,{ok:false,error:'This persistent profile is open in another browser tab.'});return;}
+        if(!lock||controller?.signal.aborted){answered=true;reply(s,token,{ok:false,error:busy});return;}
         s.held=true;s.key=key;
         try {
           s.db=await openDatabase();
@@ -80,7 +89,11 @@ const JAVASCRIPT := """
           await hold;
         } catch(error){if(!answered){answered=true;reply(s,token,{ok:false,error:String(error),quarantined:true});}}
         finally{if(s.db)s.db.close();s.db=null;s.release=null;s.held=false;s.staged=null;s.files.clear();}
-      }).catch(error=>{if(!answered)reply(s,token,{ok:false,error:String(error)});});
+      }).catch(error=>{
+        clearTimeout(timer);
+        s.pending=null;
+        if(!s.closed&&!answered)reply(s,token,{ok:false,error:controller?.signal.aborted?busy:String(error)});
+      });
     },
     readBuffer(id,name){const s=sessions.get(id);return s?.held?s.files.get(name)||null:null;},
     begin(id){const s=sessions.get(id);if(!s?.held||!s.db||s.committing)return false;s.staged=new Map(s.files);return true;},
@@ -123,7 +136,7 @@ const JAVASCRIPT := """
         tx.onerror=()=>{};
       }catch(error){finish({ok:false,error:String(error),publication_uncertain:false});}
     },
-    close(id){const s=sessions.get(id);if(!s)return;s.closed=true;s.callback=null;if(!s.committing&&s.release)s.release();sessions.delete(id);}
+    close(id){const s=sessions.get(id);if(!s)return;s.closed=true;s.callback=null;s.pending?.abort();if(!s.committing&&s.release)s.release();sessions.delete(id);}
   };
   window.CyberSandPersistent=api;
 })();
@@ -174,7 +187,7 @@ static func _digest(data: PackedByteArray) -> String:
 	return hash.finish().hex_encode()
 
 
-func prepare_open(absolute_path: String) -> Dictionary:
+func prepare_open(absolute_path: String, retry: bool = false) -> Dictionary:
 	if not OS.has_feature("web"): return _fail("Browser storage requires a Web runtime")
 	if bool(JavaScriptBridge.eval("window.CyberSandGoblinBootstrap?.isolated_memfs === true",true)):
 		return _fail("Persistent profiles are unavailable in the isolated developer evaluator.")
@@ -187,7 +200,7 @@ func prepare_open(absolute_path: String) -> Dictionary:
 	_callback = JavaScriptBridge.create_callback(_received)
 	_bridge.bind(_session,_callback)
 	_sequence += 1
-	_bridge.open(_session,_sequence,_digest(absolute_path.to_utf8_buffer()))
+	_bridge.open(_session,_sequence,_digest(absolute_path.to_utf8_buffer()),retry)
 	var loaded: Dictionary = await _wait(_sequence)
 	if not loaded.get("ok",false):
 		close_profile()

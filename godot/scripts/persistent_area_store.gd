@@ -366,11 +366,11 @@ func close_profile() -> void:
 	_quarantined = false
 
 
-func prepare_web_profile(absolute_path: String) -> Dictionary:
+func prepare_web_profile(absolute_path: String, retry: bool = false) -> Dictionary:
 	if not OS.has_feature("web"): return _fail("Browser profile preparation requires the Web runtime")
 	if _io != null or _web_io != null: return _fail("A persistent profile owner is already present")
 	_web_io = preload("res://scripts/web_persistent_storage.gd").new()
-	var result: Dictionary = await _web_io.prepare_open(absolute_path)
+	var result: Dictionary = await _web_io.prepare_open(absolute_path,retry)
 	if not result.get("ok",false): _web_io = null
 	return result
 

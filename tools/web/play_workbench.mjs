@@ -310,6 +310,8 @@ try {
   }
   await page.goto(String(url));
   await wait(()=>window.CyberSandStartup?.snapshot().terminal,undefined,60000);
+  report.startup = await page.evaluate(()=>window.CyberSandStartup.snapshot());
+  assert.equal(report.startup.phase,'ready',JSON.stringify(report.startup));
   const start = await frame('launcher');
   report.capabilities = start.capabilities;
   report.renderer = start.presentation_route;
@@ -329,7 +331,7 @@ try {
   log(report.failure);
   process.exitCode=1;
   save();
-  if(!page.isClosed()) {
+  if(!page.isClosed() && report.startup?.phase==='ready') {
     await frame('failure').catch(()=>{});
     await read().then(s=>writeFileSync(join(directory,'failure-state.json'),JSON.stringify(s,null,2))).catch(()=>{});
   }

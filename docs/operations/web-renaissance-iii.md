@@ -404,3 +404,69 @@ RGBA publication. The corrected Linux desktop trial on f705af85 plus
 probe da951a19173b4a0d0a5f9023ad26af618946229e52f84ccf0f127fed69c03966
 passed 576/320/320/320 ticks, eight oak cells removed per damage operation.
 Require the same 28 completed native checkpoints in both browser profiles.
+
+## 05:06–05:17 UTC · completed habitats and independent profile locks
+
+c9672a13acd14f30b7282d1eea7c874755e3daa5 tree
+b6ec1548b69eed673d8b7890d00d339f1204ef3b. Staged changes since f705af85
+limited to runtime provenance, web_material_corpus.gd and its new test.
+Both hosted f705af85 jobs passed. Downloaded and verified
+[Compatibility](https://github.com/techrote/cybersand/actions/runs/53091113701/artifacts/18383310253)
+and [Threaded](https://github.com/techrote/cybersand/actions/runs/53091113701/artifacts/18383345027).
+Keep [c9672a13](https://github.com/techrote/cybersand/actions/runs/53092303932)
+and its local 65152709 B paired rollback ZIP SHA-256
+f4ab6d4f467cb53eebcc47494d2778a8ef82b8eaddb93f1bda7e1483f807559a.
+Windows localhost:8781 Threaded and :8782 Compatibility application inputs
+
+- Threaded aa90af444d55b37977572f5078b7e6e39dc1b739ff7bbcd19c671c53a360c776
+- Compatibility ffd268f2445b79f8d580bdbdabea57ecbf2b99afca337b7e3587d6a09f067df1
+
+24 Linux headless Web scripts passed within 120 s each. Authored test first
+rejected a JSON path then passed 27 checks with its required --workbench.
+Windows Chromium 141 compared Linux desktop histories with
+`test_play_native.mjs chromium URL habitats.json OUT growth` (440 s watchdog).
+Threaded 29.821 s, Compatibility 23.758 s. Identical 66 paint IDs, 32 ticks,
+wide probes, Water, growth and damage. 28 checkpoints for all 31 populations,
+physical hashes, material copies and closed Water. Largest extent at tick 256
+held 15525 oak, 26293 grass, 6513 Myco Network and 1561 lily cells.
+Eight oak cells removed, then 64 further ticks. Firefox Threaded and Chromium
+Compatibility matched all desktop spot samples in 39.146 and 9.406 s.
+
+Chromium Balanced 1280×800 under load passed all five gameplay cases.
+Threaded Deckwalker, Industry and Pressure 24/24/14 sampled FPS, five Water
+Lance uses, Cement and Midge y548.5→541.84. Compatibility Matterworks 35
+and Cableworks 58–60. 18 touch emulation checks passed. Three launches
+retired 11 active pthreads to four, 723320832 B steady, reload 173670400 B.
+Both browsers refused Threaded without isolation headers before invoking
+the engine. Loss, reload, fullscreen, focus and exclusive handoff passed.
+One Firefox Compatibility run reported no WebGL2. Fresh unchanged run passed
+Cableworks in 67.965 s at 23–24 sampled FPS. Pause held at tick 242.
+
+Chromium Threaded Fast and Firefox Compatibility Balanced STRATA passed in
+34.4 and 98.6 s. Same pixels and bytes as f705af85. Chromium Compatibility
+added a Spot at (232,139), strength 2.9 with breakable mount. Deleting,
+disabling or globally hiding changed 3315/3315 sampled pixels. Reopening
+and restoring returned exact RGB values. Three identical 2426 B CYSSTRAT
+downloads e3427c379752bef24666ae30bc11889bdd398cc52156db93e2a6a7eadcfeedff.
+Mount damage and Vulkan shadow rendering are outside this result.
+
+Stockworks, bounded queue peak two, six-second samples under load, two-tab
+startup and verified transfer. Same 240 s limit.
+
+| Renderer | Dimensions | Submissions/s | Native ticks/s | Second launcher ms | Shared capture ms |
+|---|---|---:|---:|---:|---:|
+| TITAN RTX Threaded Balanced | 1920×1080 | 49.95 | 54.10 | 7087 | 465 |
+| TITAN RTX Threaded Fast | 1920×1080 | 48.27 | 54.09 | 6551 | 509 |
+| SwiftShader Compatibility Fast | 1280×720 | 3.16 | 5.99 | 6611 | 2305 |
+
+Firefox Compatibility 16/16 authored in 116.417 s. First Chromium profile
+Retry 42 ms after close received another busy refusal and timed out at 60 s.
+No conflicting write or new World. Fresh unchanged run passed 26/26 in
+88.572 s, exact tick 33. Revision 4 SHA-256
+aaf1bc5fbf9bdea0628dcb5eea44acfcd7c5cb2e1c22daa4185df9dc27920f30.
+Give retiring owners a cancellable one-second Web Lock queue on explicit
+Retry only. Chromium and Firefox storage_probe.mjs with this change passed
+18/18 each, including cancellation and handoff. Live-owner refusal at
+1027 and 1011 ms. Verify real overlap with CYBERSAND_WEB_OVERLAP_RETRY=1.
+New tools/web/pair_windows.py reproduced the same 62 profile files and
+launcher from the verified packages, adding receipts. Six tests passed.

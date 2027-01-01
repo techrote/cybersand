@@ -2422,7 +2422,7 @@ func _run_web_io(method: String, arguments: Array) -> Dictionary:
 	# no busy wait, OS file lock, MEMFS fsync or native owner lease is substituted
 	# for the original transaction-complete acknowledgement.
 	if method == "_open_with_identity":
-		var prepared: Dictionary = await _store.prepare_web_profile(str(arguments[0]))
+		var prepared: Dictionary = await _store.prepare_web_profile(str(arguments[0]),operation.get("kind","")=="retry")
 		if not prepared.get("ok",false): return prepared
 	# Closing releases the owner and discards unacknowledged staging, as the
 	# desktop Store does. Save/exit already awaited its durable publication.
