@@ -75,7 +75,7 @@ STRUCTURES_CHANGED = {
 }
 WAVEFLOW_MISSION = "WAVEFLOW-RENAISSANCE-II"
 WAVEFLOW_PREDECESSOR = "e05f658fb41845a35e2cb6573b4443c8fce071ca"
-WAVEFLOW_COMMIT = "62ed3032283f57ec8116d5fc71a7f5db856f30d8"
+WAVEFLOW_COMMIT = "d6fc3dbbf81f36da1f3d7ce706d86577f8697f65"
 WAVEFLOW_RECORD = "docs/audits/2027-01-01-waveflow-ii-source-transition.md"
 WAVEFLOW_CHANGED = {
     "native/include/cybersand/world.hpp":
@@ -85,7 +85,7 @@ WAVEFLOW_CHANGED = {
     "native/src/world_pressure.inc":
         "ebd66e77faeb93e091d093dbd804611864598fb3bf6e918b3fb3e1e5e227eccc",
     "native/src/world_wave.inc":
-        "53ddf153c26a361d541f24d1aec6ffe845632ee2c06be7defa59efb6bd8e6532",
+        "320371b08d75bef9a06eb9012769d1f01e68af26087b08e090c81f2df9c87289",
 }
 RETAINED = 318
 ALLOCATED = 329

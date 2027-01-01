@@ -729,11 +729,11 @@ not report count as half the logical processors. The
 more workers than cores helped and where they hurt.
 
 Auto is a capacity. A dispatch calls only the workers it can use, so a small World
-can use fewer workers than requested. See see
+can use fewer workers than requested. See
 [who runs a dispatch](../architecture/simulation-tick-and-threading.md#who-runs-a-dispatch).
 The standalone native benches also allow oversubscription to test scheduling.
 
-A positive explicit request is clamped to 1 through
+The desktop project setting clamps a positive explicit request to 1 through
 `min(32, reported logical processors)`; the adapter clamps its processor input
 to at least 1. A Workbench request of 1 to 32 is taken as it is. Nonpositive
 requests take Auto. Auto can intentionally choose two on a one-processor report.
