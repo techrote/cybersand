@@ -11,6 +11,16 @@ uniform sampler2D skin : filter_nearest, repeat_disable;
 uniform sampler2D wall_skin : filter_nearest, repeat_disable;
 uniform sampler2D shading : filter_nearest, repeat_disable;
 uniform sampler2D aux : filter_nearest, repeat_disable;   // flame here, how well it is fed, wetness (in air: thickness of the cloud), condition (in air: soot, plus twice the share of steam in 31sts)
+// The same light once more, each colour with its own direction, and the highlights worked out lamp by lamp. See light_stage().
+uniform sampler2D lean_a : filter_nearest, repeat_disable;
+uniform sampler2D lean_b : filter_nearest, repeat_disable;
+uniform sampler2D gloss : filter_nearest, repeat_disable;
+uniform sampler2D film : filter_nearest, repeat_disable;
+uniform sampler2D sheen : filter_nearest, repeat_disable;     // water on it, cells below an open top, stirred, falling or freshly broken
+uniform sampler2D surfaces : filter_nearest, repeat_disable;  // material_surface.gd
+uniform float how_gloss = 0.0;               // 0: one direction for all light and one highlight from it, as before
+uniform float how_reflect = 0.0;             // above 0 the finish draws what water and wet floors reflect, from the lit picture
+uniform float how_contact = 0.0;
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
 uniform vec2 view_cells = vec2(480.0, 270.0);
@@ -104,7 +114,7 @@ void fragment() {
 			if (of_dress(at)) { slip = dress_shift; cell = vec2(at) + window_origin - whole; }
 		}
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
-		float covered = 0.0;
+		float covered = 0.0; vec4 la = texelFetch(lean_a, at, 0), lb = texelFetch(lean_b, at, 0); ivec2 shown = at; vec2 drawn = vec2(0.0);
 		int id = stock_id(from.a); bool back = c.w < -0.5;
 		if (back) {
 			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
@@ -115,13 +125,13 @@ void fragment() {
 				c = vec4(w.xy, fract(w.z) * 2.0, w.w - shone * 2.0);
 				// One light for the whole wall cell, read at its centre, so the two grids do not beat against each other.
 				if (id != 0) {
-					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0); vec3 turn = vec3(0.0); float shade = 0.0;
+					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0), sa = vec4(0.0), sb = vec4(0.0); vec3 turn = vec3(0.0); float shade = 0.0; shown = ivec2(floor(middle + vec2(0.5)));
 					for (int k = 0; k < 4; k++) {
 						ivec2 q = corner + ivec2(k % 2, k / 2); if (texelFetch(cue, q, 0).w > -0.5) continue;
 						float share = (k % 2 == 1 ? part.x : 1.0 - part.x) * (k / 2 == 1 ? part.y : 1.0 - part.y) + 0.0001;
-						vec4 there = texelFetch(lit, q, 0); sum += vec4(there.rgb, 1.0) * share; shade += there.a * share; turn += texelFetch(way, q, 0).xyz * share;
+						vec4 there = texelFetch(lit, q, 0); sum += vec4(there.rgb, 1.0) * share; shade += there.a * share; turn += texelFetch(way, q, 0).xyz * share; if (how_gloss > 0.0) { sa += texelFetch(lean_a, q, 0) * share; sb += texelFetch(lean_b, q, 0) * share; }
 					}
-					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; covered = shade / sum.a; }
+					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; covered = shade / sum.a; la = sa / sum.a; lb = sb / sum.a; }
 					arriving.a = abs(shone / 200.0 - 0.5) < 0.004 ? 0.51 : shone / 200.0;
 				}
 			}
@@ -134,7 +144,7 @@ void fragment() {
 			for (int k = 1; k <= 2; k++) { float w = k == 1 ? 0.7 : 0.3;
 				tilt.x += w * (float(texelFetch(rear_map, q - ivec2(k, 0), 0).r < 0.2) - float(texelFetch(rear_map, q + ivec2(k, 0), 0).r < 0.2));
 				tilt.y += w * (float(texelFetch(rear_map, q - ivec2(0, k), 0).r < 0.2) - float(texelFetch(rear_map, q + ivec2(0, k), 0).r < 0.2)); }
-			c = vec4(tilt, 1.0, 0.999); id = 0; covered *= 0.5; arriving = vec4(texelFetch(lit, q, 0).rgb, 0.0); from = vec4(texelFetch(way, q, 0).xyz, 0.0);
+			c = vec4(tilt, 1.0, 0.999); id = 0; covered *= 0.5; arriving = vec4(texelFetch(lit, q, 0).rgb, 0.0); from = vec4(texelFetch(way, q, 0).xyz, 0.0); la = texelFetch(lean_a, q, 0); lb = texelFetch(lean_b, q, 0); shown = ivec2(-1);
 		}
 		float kind = c.w; ivec2 over = ivec2(floor(point) - window_origin);
 		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
@@ -162,12 +172,12 @@ void fragment() {
 			if (id_at(at - ivec2(1, 0), back) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
 			if (id_at(at + ivec2(0, 1), back) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);
 			if (id_at(at - ivec2(0, 1), back) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
-			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x * (1.0 - max(coat.z, 0.0));
+			drawn = clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x * (1.0 - max(coat.z, 0.0)); slope += drawn;
 		} else if (solid) { slope *= mix(1.0, body.x, 0.5); polish = max(polish, c.z * 0.55); }
 		// What has been done to it: soaked, eaten by acid, or a crust with the melt still showing through.
 		vec4 state = back ? vec4(0.0) : texelFetch(aux, at, 0); float cracks = 0.0;
 		if (!back && surface > 0.0) {
-			if (solid && state.z > 0.0) { base *= mix(vec3(1.0), vec3(0.66, 0.70, 0.76), state.z * 0.8); polish = max(polish, state.z * 0.55); body.z = max(body.z, 0.62 * state.z); }
+			if (solid && state.z > 0.0 && how_gloss <= 0.0) { base *= mix(vec3(1.0), vec3(0.66, 0.70, 0.76), state.z * 0.8); polish = max(polish, state.z * 0.55); body.z = max(body.z, 0.62 * state.z); }
 			if (extra.z > 0.5 && state.w > 0.04) {
 				float eaten = clamp(state.w / 0.75, 0.0, 1.0), n = smooth_noise(cell / 2.4) * 0.65 + noise(cell) * 0.35, lip = smooth_noise((cell + vec2(0.0, 1.0)) / 2.4) * 0.65 + noise(cell + vec2(0.0, 1.0)) * 0.35, edge = 1.0 - 0.62 * eaten;
 				if (n > edge) { base *= 0.34; polish *= 0.3; slope.y += 0.7; } else if (lip > edge) { base = min(base * 1.35 + vec3(0.05, 0.06, 0.02), vec3(1.0)); slope.y -= 0.6; }
@@ -189,6 +199,16 @@ void fragment() {
 			base = n > 0.5 ? all_ / n : seen * 0.35; gas = false; arriving.a = 0.0;
 		}
 		vec3 normal = normalize(vec3(-slope * relief, 1.0));
+		vec4 bright = vec4(0.0), wet = vec4(0.0), stay = vec4(0.0);
+		if (how_gloss > 0.0 && shown.x >= 0) {
+			bright = texelFetch(gloss, shown, 0); wet = texelFetch(film, shown, 0); stay = texelFetch(sheen, shown, 0);
+			if (solid || grain || leaf) {
+				// Water sinks into what is porous and darkens it; on what is not it only lies.
+				float soaks = texelFetch(surfaces, ivec2(id, 1), 0).x, grey = tone(base); base = mix(base, mix(vec3(grey), base, 1.0 + 0.35 * soaks) * mix(vec3(0.88), vec3(0.46, 0.50, 0.56), soaks), clamp(wet.a, 0.0, 1.0));
+				// Where a neighbour broke away the matter itself shows: paler, without paint, soot or shine.
+				if (!back && solid && stay.a > 0.5) base = mix(base, mix(vec3(tone(base)), base, 0.45) * 1.25 + vec3(0.045), 0.62 * min(stay.a, 1.0) * (0.55 + 0.45 * noise(cell)));
+			}
+		}
 		float gust = 0.0;
 		if (leaf && foliage > 0.0) {
 			// A gust is a slow wave over the whole canvas. It slides colour one cell along inside the
@@ -199,13 +219,13 @@ void fragment() {
 			if (beside > 0.9 && beside < 0.955) base = texture(picture, SCREEN_UV + vec2(float(slide) * pixel.x, 0.0)).rgb;
 			base *= 1.0 + gust * 0.10 * foliage;
 		}
-		if (liquid && mirror > 0.0 && c.z > 0.5) {
+		if (liquid && mirror > 0.0 && c.z > 0.5 && how_reflect <= 0.0) {
 			// The picture above the surface, folded down, in whole cells and broken by slow ripples.
 			float down = c.z, ripple = floor(sin(cell.y * 0.9 + clock * 2.1) * (0.6 + down * 0.10) + 0.5), high = uv.y - (2.0 * down - 1.0) / view_cells.y;
 			if (high > 0.0) base = mix(base, texture(picture, SCREEN_UV + vec2(ripple, -(2.0 * down - 1.0)) * pixel).rgb * mix(vec3(0.72, 0.9, 1.0), tint.rgb, body.w), mirror * extra.y * 0.8 * (1.0 - down / 31.0));
 			if (id == 16 && down < 3.0) base += (0.5 + 0.5 * cos(cell.x * 0.11 + clock * 0.5 + vec3(0.0, 2.1, 4.2))) * arriving.rgb * 0.35;      // a thin film on Oil
 		}
-		if (show == 2 || show == 4) arriving.rgb = vec3(0.0);
+		if (show == 2 || show == 4) { arriving.rgb = vec3(0.0); la = vec4(0.0); lb = vec4(0.0); bright.rgb = vec3(0.0); wet.rgb = vec3(0.0); }
 		float self = arriving.a > 0.755 ? 1.0 : arriving.a == 0.5 ? sky : arriving.a / 0.74;
 		if (arriving.a > 0.755) base *= 0.35 + 0.65 * (arriving.a - 0.76) / 0.24;
 		if (show == 1) { base = vec3(0.45) * (0.6 + 0.4 * clamp(tone(base) * 2.0, 0.0, 1.0)); self = 0.0; } else if (show == 4) self = 0.0;
@@ -217,13 +237,34 @@ void fragment() {
 			vec3 direction = from.xyz; float strength = max(arriving.r, max(arriving.g, arriving.b));
 			vec3 add;
 			if (gas) add = arriving.rgb * (base * 1.2 + vec3(0.16)) * (0.35 + 0.65 * c.z) * tint.a;                       // a cloud takes the colour of its lamp
+			else if (how_gloss > 0.0 && (solid || leaf || grain)) {
+				// Each colour falls on the side it comes from. What a metal throws back as a highlight it does not scatter as well.
+				vec3 falls = max(vec3(dot(normal.xy, la.xy), dot(normal.xy, la.zw), dot(normal.xy, lb.xy)) + normal.z * lb.z * arriving.rgb, vec3(0.0)); add = base * 2.3 * falls * 1.45 * (1.0 - 0.38 * bright.a * min(how_gloss, 1.0));
+			}
 			else if (solid || leaf || grain) add = base * 2.3 * arriving.rgb * max(dot(normal, direction), 0.0) * 1.45;
 			else add = (base * 2.3 * 0.72 + vec3(arriving.a == 0.5 ? 0.045 : 0.02)) * arriving.rgb * (back && id == 0 ? 0.32 : 1.0);         // the far vista takes a haze of it, not a pool: it is kilometres off
-			// Highlight: tight on glass, broad on worn metal, in the metal's own colour.
-			float glint = pow(max(dot(normal, normalize(normalize(direction) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
-			if (solid || grain) add += arriving.rgb * mix(vec3(1.0), tint.rgb, body.w) * glint * polish * 0.75;
+			if (how_gloss > 0.0) {
+				// Highlights of every lamp by itself. The grain the palette draws leans them a little, where no finish has a depth of its own.
+				vec3 own = base / max(max(base.r, max(base.g, base.b)), 0.02), metal_ = mix(mix(tint.rgb, own, 0.6), vec3(1.0), 0.12); float turned = clamp(1.0 - dot(drawn * relief, from.xy) * 1.7, 0.25, 2.1);
+				add += bright.rgb * mix(vec3(1.0), metal_, bright.a) * turned * (leaf ? 0.6 : 1.0) * (coat.w > 0.0 ? 1.0 - 0.5 * coat.w : 1.0) + wet.rgb * (liquid ? 0.0 : 1.0);
+			} else {
+				// Highlight: tight on glass, broad on worn metal, in the metal's own colour.
+				float glint = pow(max(dot(normal, normalize(normalize(direction) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
+				if (solid || grain) add += arriving.rgb * mix(vec3(1.0), tint.rgb, body.w) * glint * polish * 0.75;
+			}
 			if (extra.x > 0.0) add += arriving.rgb * step(1.0 - 0.10 * extra.x, noise(cell + floor(clock * 1.5 + noise(cell) * 9.0))) * extra.x * 1.4;
-			if (liquid) {
+			if (liquid && how_gloss > 0.0) {
+				// Still water shows lamps and depth. Stirred water breaks them up, and falling water is white with the light in it.
+				float deep = c.z == 0.0 ? 30.0 : c.z, clear_ = tint.a, stir = stay.b, falls = clamp(stay.a, 0.0, 1.0);
+				float crest = sin(cell.x * 0.37 + clock * 1.9 + sin(cell.x * 0.11 - clock * 0.7) * 2.0) * 0.5 + 0.5, net = sin(cell.x * 0.21 + sin(cell.y * 0.17 + clock * 0.9) * 2.2 + clock * 0.6) * sin(cell.x * 0.13 - cell.y * 0.19 + clock * 0.7);
+				net = pow(1.0 - abs(net), 6.0); add = add * mix(1.0, 0.72, clear_ * (1.0 - falls)) + arriving.rgb * tint.rgb * net * (0.10 + 0.22 * stir) * clear_ * exp(-deep * 0.05);
+				if (deep < 2.5) add += arriving.rgb * mix(tint.rgb, vec3(1.0), 0.6) * (deep < 1.5 ? 0.30 + 0.75 * crest * crest + 0.5 * stir : 0.12 + 0.25 * crest) * polish;
+				float run = smooth_noise(vec2(cell.x * 0.85, cell.y * 0.16 - clock * 5.5)) * 0.65 + smooth_noise(vec2(cell.x * 1.9 + 7.0, cell.y * 0.34 - clock * 8.0)) * 0.35; add += arriving.rgb * mix(tint.rgb, vec3(1.0), 0.7) * falls * (0.10 + 1.5 * run * run * run);
+				float fleck = step(0.80 - 0.30 * stir, smooth_noise(cell * vec2(0.55, 0.9) + vec2(clock * 1.3, -clock * 0.4))) * stir * (1.0 - smoothstep(1.0, 7.0, deep)); add += arriving.rgb * fleck * 0.45;
+				add += wet.rgb * mix(mix(tint.rgb, vec3(1.0), 0.72), tint.rgb, body.w) * (1.0 - 0.75 * falls);
+				// Oil and Mercury have almost no colour of their own: they show the light, in slow folds.
+				float fold = 0.5 + 0.5 * sin(cell.y * 0.23 + sin(cell.x * 0.09 + clock * 0.35) * 2.4); add += arriving.rgb * polish * (1.0 - clear_) * (body.w * (0.25 + 0.55 * fold * fold) + 0.34 * fold * fold);
+			} else if (liquid) {
 				float net = 0.5 + 0.5 * sin(cell.x * 0.21 + sin(cell.y * 0.17 + clock * 0.9) * 2.2 + clock * 0.6);
 				add += arriving.rgb * (c.z > 0.5 && c.z < 1.5 ? 0.6 * polish : 0.0) + arriving.rgb * tint.rgb * net * net * 0.16 * tint.a;
 				// Oil and Mercury have almost no colour of their own: they show the light, in slow folds.

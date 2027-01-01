@@ -135,7 +135,7 @@ func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	set_meta("cybersand_feature","shared_workbench")
-	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] == "key")
+	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] in ["key","torch","walk"])
 	root.unfocusable = not keys                  # a window that cannot have the focus is not sent any keys
 	root.mouse_passthrough = not keys
 	host = load("res://main.tscn").instantiate()
@@ -176,6 +176,45 @@ func run() -> void:
 				hold(code,true)
 				if not await advance(int(step[2])): fail("key"); return
 				hold(code,false)
+			"torch":                             # the key a player presses for it, sent as the system would send it
+				if not await pause(false): fail("torch"); return      # paused, the key belongs to the editor
+				await wait(12)
+				hold(OS.find_keycode_from_string(relief().pilot_light.key),true)
+				hold(OS.find_keycode_from_string(relief().pilot_light.key),false)
+				if not await pause(true): fail("torch"); return
+				info["torch"] = relief().pilot_light.lit
+			"point":                             # the mouse, over a cell of the first view
+				look(job.views[0])
+				await wait(3)
+				var area: Rect2 = host.view_content_rect()
+				var spot: Vector2 = host._world_view_screen_transform()*(area.position+(Vector2(step[1],step[2])-Vector2(host.camera_origin))/Vector2(host.current_view_size)*area.size)
+				var inside: Vector2 = host._world_view_screen_transform().affine_inverse()*spot
+				relief().pilot_light.pointer = func() -> Vector2: return inside
+				if step.size() > 3: continue           # the torch alone: an open brush would lay its preview there
+				var moved := InputEventMouseMotion.new()
+				moved.position = spot
+				moved.global_position = spot
+				Input.parse_input_event(moved)
+				Input.flush_buffered_events()
+				await wait(3)
+			"walk":                              # to the left or right until the pilot stands within two cells of x
+				wb.set_camera(1)
+				if not await pause(false): fail("walk"); return
+				var began_ := turn()
+				await until(func() -> bool: return turn() >= began_+8)
+				var limit := Time.get_ticks_msec()+25000
+				var side := 0
+				while Time.get_ticks_msec() < limit:
+					var x: float = host.physical_actor_overlay.presentation_bounds(1)[0].get_center().x
+					var want := 0 if absf(x-float(step[1])) < 2.5 else 1 if x < float(step[1]) else -1
+					if want != side:
+						if side != 0: hold(KEY_D if side > 0 else KEY_A,false)
+						if want != 0: hold(KEY_D if want > 0 else KEY_A,true)
+						side = want
+					if want == 0: break
+					await process_frame
+				if side != 0: hold(KEY_D if side > 0 else KEY_A,false)
+				if not await advance(20): fail("walk"); return
 			"blast":
 				wb.breakable.radius = int(step[3])
 				if not wb.breakable.blast(Vector2i(int(step[1]),int(step[2]))): fail("blast"); return

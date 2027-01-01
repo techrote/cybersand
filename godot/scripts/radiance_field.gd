@@ -14,7 +14,7 @@ var medium := 2
 var levels := 4
 var runs := 0                        # fields worked out, for tests and the panel
 var held := 0                        # frames that kept the last one
-var textures := {}                   # glow, veil and their halves, c1.., field0 and way0 with last frame's copies
+var textures := {}                   # glow, veil and their halves, c1.., field0, way0 and blue0 with last frame's copies
 var _device: RenderingDevice
 var _field: RID
 var _field_pipeline: RID
@@ -51,6 +51,7 @@ func build(device: RenderingDevice, nearest: RID) -> bool:
 func linear() -> RID: return _linear
 func field() -> RID: return textures.get("field0",RID())
 func way() -> RID: return textures.get("way0",RID())
+func blue() -> RID: return textures.get("blue0",RID())
 
 
 ## Makes room for a window of this size. True when the textures are new, so that views and sets must be bound again.
@@ -70,6 +71,7 @@ func fit(size_: Vector2i, tier: int) -> bool:
 	for i: int in 2:
 		textures["field%d" % i] = _new(_count(_size,0))
 		textures["way%d" % i] = _new(_count(_size,0))
+		textures["blue%d" % i] = _new(_count(_size,0))
 	_fresh = true
 	return true
 
@@ -129,7 +131,7 @@ func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bo
 		var out_ := "field0" if level == 0 else "c%d" % level
 		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_field,0,bind([[0,textures["glow%d" % half],_nearest],[1,textures["veil%d" % half],_nearest],
 			[2,textures["c%d" % mini(level+1,levels-1)] if level < levels-1 else textures.veil0,_linear],[3,textures[out_]],[4,textures.way0],
-			[5,textures.field1,_nearest],[6,textures.way1,_nearest],[7,round_glow,_nearest],[8,round_veil,_nearest]])),0)
+			[5,textures.field1,_nearest],[6,textures.way1,_nearest],[7,round_glow,_nearest],[8,round_veil,_nearest],[9,textures.blue0],[10,textures.blue1,_nearest]])),0)
 		var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,level,levels-1,probe,medium << half,moved.x,moved.y]).to_byte_array()
 		push.append_array(PackedFloat32Array([1.0/maxf(reach,8.0),0.0 if reset or _fresh else keep,near,far,step_]).to_byte_array())
 		push.append_array(PackedInt32Array([int(level >= 1)]).to_byte_array())
@@ -141,7 +143,7 @@ func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bo
 			list = _device.compute_list_begin()
 			_device.compute_list_bind_compute_pipeline(list,_field_pipeline)
 	_device.compute_list_end()
-	for name_: String in ["field","way"]:
+	for name_: String in ["field","way","blue"]:
 		var n := Vector3(_count(size_,0).x,_count(size_,0).y,1)
 		_device.texture_copy(textures[name_+"0"],textures[name_+"1"],Vector3.ZERO,Vector3.ZERO,n,0,0,0,0)
 	_fresh = false

@@ -98,7 +98,7 @@ func casters(window: Rect2) -> Array:
 	var found := {}
 	for part: Dictionary in _parts:
 		var id := int(part.actor_id)
-		if not found.has(id): found[id] = {"id":id,"box":Rect2(),"rows":PackedFloat32Array(),"painted":_painted_by_art(part)}
+		if not found.has(id): found[id] = {"id":id,"box":Rect2(),"rows":PackedFloat32Array(),"painted":_painted_by_art(part),"body":true,"shines":false}
 		var entry: Dictionary = found[id]
 		if entry.painted: continue
 		var pose: Transform2D = part.transform
@@ -113,13 +113,17 @@ func casters(window: Rect2) -> Array:
 	for id: int in found:
 		var entry: Dictionary = found[id]
 		if entry.painted:
-			entry.rows = art.casters.get(id,PackedFloat32Array())
-			for i: int in range(0,entry.rows.size(),CyberActorShadows.ROW):
-				# Inverse axes back to the sprite's half extents, as a box round it.
-				var back := Transform2D(Vector2(entry.rows[i],entry.rows[i+2]),Vector2(entry.rows[i+1],entry.rows[i+3]),Vector2.ZERO)
-				var ahead := back.affine_inverse()
-				ahead.origin = Vector2(entry.rows[i+4],entry.rows[i+5])
-				_grow(entry,ahead,Vector2(0.5,0.5))
+			entry.rows = (art.casters.get(id,PackedFloat32Array()) as PackedFloat32Array).duplicate()
+			_surround(entry)
+			entry.reach = entry.box
+			var flames: PackedFloat32Array = art.flames.get(id,PackedFloat32Array())
+			if not flames.is_empty():
+				# Flames light the room from outside the body. They need drawing, and no ray has to look for them.
+				var fire := {"box":entry.box,"rows":flames}
+				_surround(fire)
+				entry.reach = fire.box
+				entry.rows.append_array(flames)
+			entry.shines = range(7,entry.rows.size(),CyberActorShadows.ROW).any(func(i: int) -> bool: return entry.rows[i] > 0.0)
 		entry.count = entry.rows.size()/CyberActorShadows.ROW
 		if entry.count > 0 and entry.box.grow(1.0).intersects(window): out.append(entry)
 	var middle := window.get_center()
@@ -131,6 +135,20 @@ func casters(window: Rect2) -> Array:
 		left -= entry.count
 		some.append(entry)
 	return some
+
+
+## Light that this frame's tools and aims give: see CyberActorShadows.streak().
+func cue_light() -> Array:
+	return []
+
+
+# Inverse axes back to each sprite's half extents, as one box round them all.
+func _surround(entry: Dictionary) -> void:
+	for i: int in range(0,entry.rows.size(),CyberActorShadows.ROW):
+		var back := Transform2D(Vector2(entry.rows[i],entry.rows[i+2]),Vector2(entry.rows[i+1],entry.rows[i+3]),Vector2.ZERO)
+		var ahead := back.affine_inverse()
+		ahead.origin = Vector2(entry.rows[i+4],entry.rows[i+5])
+		_grow(entry,ahead,Vector2(0.5,0.5))
 
 
 func _grow(entry: Dictionary, pose: Transform2D, half: Vector2) -> void:

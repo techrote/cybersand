@@ -9,11 +9,13 @@ layout(set = 0, binding = 0) uniform sampler2D glow;       // rgb light given of
 layout(set = 0, binding = 1) uniform sampler2D veil;       // rgb light lost in a cell of it
 layout(set = 0, binding = 2) uniform sampler2D farther;    // the next cascade: one tile of probes for each direction
 layout(set = 0, binding = 3, rgba16f) uniform image2D cascade;
-layout(set = 0, binding = 4, rgba16f) uniform image2D way; // last step: where it comes from, weighted by openness
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D way; // last step: where red and green come from, as much of it as there is
 layout(set = 0, binding = 5) uniform sampler2D before;     // last step: this field one frame ago
 layout(set = 0, binding = 6) uniform sampler2D way_before;
 layout(set = 0, binding = 7) uniform sampler2D round_glow; // the medium round the window, eight cells a texel
 layout(set = 0, binding = 8) uniform sampler2D round_veil;
+layout(set = 0, binding = 9, rgba16f) uniform writeonly image2D way_b;   // blue, and openness
+layout(set = 0, binding = 10) uniform sampler2D way_b_before;
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size;              // the window, in World cells
 	int level; int last; int probe; int medium;     // probe: cells between probes of cascade 0; medium: cells a texel of glow and veil
@@ -69,17 +71,16 @@ void main() {
 	vec2 at = (from - vec2(push.origin)) / float(push.medium); float body = 0.0; int r = max(s / push.medium, 1);
 	for (int y = 0; y < r; ++y) for (int x = 0; x < r; ++x) body += texelFetch(glow, clamp(ivec2(floor(at - float(r) * 0.5 + vec2(x, y) + 0.5)), ivec2(0), textureSize(glow, 0) - 1), 0).a;
 	float open = clamp(1.0 - body / float(r * r), 0.0, 1.0); open *= open;
-	if (open < 0.002) { imageStore(cascade, here, vec4(0.0)); imageStore(way, here, vec4(0.0)); return; }
-	vec3 sum = vec3(0.0); vec2 lean = vec2(0.0); float weight = 0.0;
+	if (open < 0.002) { imageStore(cascade, here, vec4(0.0)); imageStore(way, here, vec4(0.0)); imageStore(way_b, here, vec4(0.0)); return; }
+	vec3 sum = vec3(0.0); vec4 lean = vec4(0.0); vec2 blue = vec2(0.0);
 	for (int dir = 0; dir < 16; ++dir) {
 		float angle = (float(dir) + 0.5) / 16.0 * TURN; vec2 to = vec2(cos(angle), sin(angle)); vec3 through, light = walk(from, to, push.near, push.far, push.stride, through);
-		light += through * beyond(from, dir); sum += light; float w = max(light.r, max(light.g, light.b)); lean += to * w; weight += w;
+		light += through * beyond(from, dir); sum += light; lean += vec4(to * light.r, to * light.g); blue += to * light.b;
 	}
-	sum /= 16.0; lean = weight > 1e-5 ? lean / weight : vec2(0.0);
-	vec4 now = vec4(sum * open, open), turn = vec4(lean * open, open, 1.0); ivec2 was = here + push.moved;
+	sum /= 16.0; vec4 now = vec4(sum * open, open), turn = lean * open / 16.0, turn_b = vec4(blue * open / 16.0, open, 1.0); ivec2 was = here + push.moved;
 	if (push.keep > 0.0 && all(greaterThanEqual(was, ivec2(0))) && all(lessThan(was, n))) {
 		// A cell that opened or closed starts afresh.
-		vec4 old = texelFetch(before, was, 0); if (abs(old.a - open) < 0.3) { now = mix(now, old, push.keep); turn = mix(turn, texelFetch(way_before, was, 0), push.keep); }
+		vec4 old = texelFetch(before, was, 0); if (abs(old.a - open) < 0.3) { now = mix(now, old, push.keep); turn = mix(turn, texelFetch(way_before, was, 0), push.keep); turn_b = mix(turn_b, texelFetch(way_b_before, was, 0), push.keep); }
 	}
-	imageStore(cascade, here, now); imageStore(way, here, turn);
+	imageStore(cascade, here, now); imageStore(way, here, turn); imageStore(way_b, here, turn_b);
 }

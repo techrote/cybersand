@@ -21,6 +21,8 @@ func show_frame(relief: Control, cells: Vector2, beams: bool) -> void:
 	var how: Dictionary = relief.settings
 	var bloom := float(how.bloom)
 	var plain := bloom <= 0.0 and float(how.haze) <= 0.0 and (not beams or float(how.shafts) <= 0.0) and is_equal_approx(how.exposure,1.0) and is_equal_approx(how.contrast,1.0) and is_equal_approx(how.colour,1.0)
+	var mirrors := float(how.reflect)*float(how.mirror)
+	plain = plain and mirrors <= 0.0
 	plain = plain or int(how.show) > 0      # a view into the light is never graded or bloomed
 	visible = not plain              # no copy of the picture and no pass when every slider is at rest
 	if plain: return
@@ -29,6 +31,7 @@ func show_frame(relief: Control, cells: Vector2, beams: bool) -> void:
 	for key: String in ["view_rect_uv","camera","view_cells","window_origin","window_size","native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel","clock"]:
 		material_.set_shader_parameter(key,relief.material.get_shader_parameter(key))
 	for key: String in ["bloom","haze","exposure","contrast","colour"]: material_.set_shader_parameter(key,float(how[key]))
+	material_.set_shader_parameter("reflect_",mirrors)
 	material_.set_shader_parameter("dusk",smoothstep(0.0,0.35,float(how.ambient)))
 	material_.set_shader_parameter("shafts",float(how.shafts) if beams else 0.0)
 	material_.set_shader_parameter("levels",[2,4,5][clampi(int(how.quality),0,2)])

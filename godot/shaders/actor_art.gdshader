@@ -28,6 +28,7 @@ uniform vec2 air_cells = vec2(1.0);          // cells that texture spans
 uniform float air_thick = 0.0;
 uniform float rim = 0.0;
 uniform bool mirrored = false;               // the reflection under the machine, drawn only on open liquid
+uniform float squeeze = 0.0;                 // above 0 the water shows its surroundings pressed together, see picture_finish.gdshader
 varying flat vec3 state;                     // glow, wheel blur, coverage
 varying vec2 place;
 varying float under;                         // cells below the liquid surface at this machine; negative in air
@@ -58,7 +59,7 @@ void vertex() {
 		if (a.y + b.y > 0.0) {
 			float l = a.y > 0.0 ? a.x / a.y : b.x / b.y, r = b.y > 0.0 ? b.x / b.y : l;
 			float line = mix(l, r, clamp((place.x - float(left)) / max(float(right - left), 1.0), 0.0, 1.0)); under = place.y - line;
-			if (mirrored) { place.y = line - under; VERTEX.y = (place.y - world_origin.y) * overlay_size.y / view_size.y; }
+			if (mirrored) { place.y = squeeze > 0.0 && under < 0.0 ? line + (sqrt(1.0 - 0.34 * under) - 1.0) / 0.17 : line - under; VERTEX.y = (place.y - world_origin.y) * overlay_size.y / view_size.y; }
 		}
 	}
 	COLOR = vec4(1.0);

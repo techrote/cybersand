@@ -6,11 +6,14 @@ extends RefCounted
 const OUTLINE := "res://shaders/actor_outline.compute.txt"
 const SHADOW := "res://shaders/actor_shadow.compute.txt"
 const MOST := 16                     # actors that cast at once, the nearest to the middle of the view first
-const PARTS := 640
+const PARTS := 1024
+const STREAKS := 24                 # lines of light from tools and cues, beside the actors
 const ROW := 12
 var error := ""
 var casting := 0                     # actors in the last frame, for tests and the panel
 var drawn := 0
+var shining := 0                     # actors and streaks that gave off light in the last frame
+var _lit := false
 var textures := {}                   # outline, map
 var _device: RenderingDevice
 var _outline: RID
@@ -58,62 +61,80 @@ func fit(window: Vector2i, bins: int, slots: int) -> void:
 		if textures.has("outline"): _device.free_rid(textures.outline)
 		_size = window.max(_size)
 		textures.outline = _new(_size*2,RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM)
-		_device.texture_clear(textures.outline,Color(0,0,0,0),0,1,0,1)
+		if textures.has("glow"): _device.free_rid(textures.glow)
+		textures.glow = _new(_size*2,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+		for key: String in ["outline","glow"]: _device.texture_clear(textures[key],Color(0,0,0,0),0,1,0,1)
 		drawn = 0
+		_lit = false
 	if bins != _bins:
 		if textures.has("map"): _device.free_rid(textures.map)
 		_bins = bins
+		if textures.has("brief"): _device.free_rid(textures.brief)
 		textures.map = _new(Vector2i(bins,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
-		_device.texture_clear(textures.map,Color(1e6,1e6,0,0),0,1,0,1)
+		textures.brief = _new(Vector2i(bins/16+bins/64,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
+		for key: String in ["map","brief"]: _device.texture_clear(textures[key],Color(1e6,1e6,0,0),0,1,0,1)
 
 
-## casters: [{box, rows, count}], rows as actor_outline.compute.txt reads them. Render thread.
-func run(casters: Array, sheet: RID, origin: Vector2i, lights: RID, points: int, sampler: RID) -> void:
-	casting = casters.size()
-	if casting == 0 and drawn == 0: return          # the empty outline and the open rays still stand
-	drawn = casting
+## casters: [{box, reach, rows, count, body}], rows as actor_outline.compute.txt reads them, bodies first. box is what stands in
+## the way of light, reach what has to be drawn, flames included. Render thread.
+func run(casters: Array, sheet: RID, detail: RID, origin: Vector2i, lights: RID, points: int, sampler: RID) -> void:
+	var bodies := casters.filter(func(c: Dictionary) -> bool: return c.get("body",true)).size()
+	casting = bodies
+	shining = casters.filter(func(c: Dictionary) -> bool: return c.get("shines",false)).size()
+	if _lit: _device.texture_clear(textures.glow,Color(0,0,0,0),0,1,0,1)
+	_lit = shining > 0
+	if casters.is_empty() and drawn == 0: return    # the empty outline and the open rays still stand
+	drawn = casters.size()
 	_device.texture_clear(textures.outline,Color(0,0,0,0),0,1,0,1)
-	if casting == 0:
-		_device.texture_clear(textures.map,Color(1e6,1e6,0,0),0,1,0,1)
-		return
+	if casting == 0: for key: String in ["map","brief"]: _device.texture_clear(textures[key],Color(1e6,1e6,0,0),0,1,0,1)
+	if casters.is_empty(): return
 	var rows := PackedFloat32Array()
 	var boxes := PackedFloat32Array()
 	for caster: Dictionary in casters:
 		rows.append_array(caster.rows)
 		var box: Rect2 = caster.box
-		boxes.append_array([box.position.x,box.position.y,box.end.x,box.end.y])
+		if caster.get("body",true): boxes.append_array([box.position.x,box.position.y,box.end.x,box.end.y])
 	var bytes := rows.to_byte_array()
 	_device.buffer_update(_parts,0,bytes.size(),bytes)
 	bytes = boxes.to_byte_array()
-	_device.buffer_update(_boxes,0,bytes.size(),bytes)
+	if not bytes.is_empty(): _device.buffer_update(_boxes,0,bytes.size(),bytes)
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_outline_pipeline)
-	var set_ := CyberRadianceField.bind([[0,sheet,sampler],[2,textures.outline]])
+	var set_ := CyberRadianceField.bind([[0,sheet,sampler],[2,textures.outline],[3,detail,sampler],[4,textures.glow]])
 	set_.append(_buffer(1,_parts))
 	_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_outline,0,set_),0)
 	var first := 0
-	for i: int in casting:
-		var box: Rect2 = casters[i].box
+	for i: int in casters.size():
+		var box: Rect2 = casters[i].get("reach",casters[i].box)
 		var corner := Vector2i(((box.position-Vector2(origin))*2.0).floor())
 		var size_ := Vector2i((box.size*2.0).ceil())+Vector2i.ONE*2
-		var push := PackedInt32Array([corner.x,corner.y,size_.x,size_.y]).to_byte_array()
-		push.append_array(PackedFloat32Array([origin.x,origin.y]).to_byte_array())
-		push.append_array(PackedInt32Array([first,casters[i].count]).to_byte_array())
-		push.append_array(PackedFloat32Array([float(i+1)/255.0,0,0,0]).to_byte_array())
-		_device.compute_list_set_push_constant(list,push,push.size())
-		_device.compute_list_dispatch(list,(size_.x+7)/8,(size_.y+7)/8,1)
+		# Nothing outside the window is stored, so nothing outside it is asked for.
+		var end := (corner+size_).min(_size*2)
+		var start := corner.max(Vector2i.ZERO)
+		if end.x > start.x and end.y > start.y:
+			var push := PackedInt32Array([start.x,start.y,end.x-start.x,end.y-start.y]).to_byte_array()
+			push.append_array(PackedFloat32Array([origin.x,origin.y]).to_byte_array())
+			push.append_array(PackedInt32Array([first,casters[i].count]).to_byte_array())
+			push.append_array(PackedFloat32Array([float(mini(i+1,255))/255.0,0,0,0]).to_byte_array())
+			_device.compute_list_set_push_constant(list,push,push.size())
+			_device.compute_list_dispatch(list,(end.x-start.x+7)/8,(end.y-start.y+7)/8,1)
 		first += casters[i].count
 	_device.compute_list_end()
+	if casting == 0: return
 	if points == 0: return
 	list = _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_shadow_pipeline)
-	set_ = CyberRadianceField.bind([[0,textures.outline,sampler],[3,textures.map]])
+	set_ = CyberRadianceField.bind([[0,textures.outline,sampler],[3,textures.map],[4,textures.brief]])
 	set_.append(_buffer(1,lights))
 	set_.append(_buffer(2,_boxes))
 	_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_shadow,0,set_),0)
 	var reach := PackedInt32Array([origin.x,origin.y,_bins,casting,points,0,0,0]).to_byte_array()
 	_device.compute_list_set_push_constant(list,reach,reach.size())
 	_device.compute_list_dispatch(list,(_bins+63)/64,points,1)
+	_device.compute_list_add_barrier(list)
+	reach = PackedInt32Array([origin.x,origin.y,_bins,casting,points,1,0,0]).to_byte_array()
+	_device.compute_list_set_push_constant(list,reach,reach.size())
+	_device.compute_list_dispatch(list,(_bins/16+_bins/64+63)/64,points,1)
 	_device.compute_list_end()
 
 
@@ -126,11 +147,23 @@ func _buffer(binding: int, rid: RID) -> RDUniform:
 
 
 ## The three rows of one sprite, box or disc. size_ may be mirrored, as a sprite that faces left is.
-static func part(rows: PackedFloat32Array, pose: Transform2D, size_: Vector2, kind: int, region: Rect2 = Rect2()) -> void:
+static func part(rows: PackedFloat32Array, pose: Transform2D, size_: Vector2, kind: int, region: Rect2 = Rect2(), shines: float = 0.0) -> void:
 	if absf(size_.x) < 0.01 or absf(size_.y) < 0.01: return
 	var back := Transform2D(pose.x*size_.x,pose.y*size_.y,pose.origin).affine_inverse()
-	rows.append_array([back.x.x,back.y.x,back.x.y,back.y.y,pose.origin.x,pose.origin.y,float(kind),0.0,
+	rows.append_array([back.x.x,back.y.x,back.x.y,back.y.y,pose.origin.x,pose.origin.y,float(kind),shines,
 		region.position.x,region.position.y,region.size.x,region.size.y])
+
+
+## A line of light, soft at its edges: an engine's glow, a beam, the mark at the end of an aim. It hides nothing.
+static func streak(from: Vector2, to: Vector2, width: float, colour: Color, strength: float) -> Dictionary:
+	var along := to-from
+	var size_ := Vector2(along.length()+width,width*1.6)
+	var pose := Transform2D(along.angle(),(from+to)*0.5)
+	var rows := PackedFloat32Array()
+	part(rows,pose,size_,4,Rect2(colour.r,colour.g,colour.b,0.0),strength)
+	var half := pose.x.abs()*size_.x*0.5+pose.y.abs()*size_.y*0.5
+	var box := Rect2(pose.origin-half,half*2.0)
+	return {"id":-1,"box":box,"reach":box,"rows":rows,"count":1,"body":false,"shines":true}
 
 
 func free_all() -> void:

@@ -1,18 +1,24 @@
 #version 450
-// The shape an actor has this frame, from the very sprites and parts it is drawn with, at half-cell steps on the lit window.
-// Dispatched once an actor over its own box. RenderingDevice only; read by actor_shadows.gd as plain text.
+// The shape an actor has this frame, from the very sprites and parts it is drawn with, at half-cell steps on the lit window,
+// and what on it shines. Dispatched once an actor over its own box, and once for each streak of light a tool or a cue draws.
+// RenderingDevice only; read by actor_shadows.gd as plain text.
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 layout(set = 0, binding = 0) uniform sampler2D sheet;
-layout(set = 0, binding = 1, std430) readonly buffer Parts { vec4 row[]; } parts;      // three rows each: inverse axes | place, kind (0 sprite, 1 box, 2 disc) | sheet rectangle
+layout(set = 0, binding = 1, std430) readonly buffer Parts { vec4 row[]; } parts;      // three rows each: inverse axes | place, kind (0 sprite, 1 box, 2 disc, 3 a sprite of flame that hides nothing, 4 a streak of light), how brightly it shines | sheet rectangle, or the colour of a streak
 layout(set = 0, binding = 2, rgba8) uniform writeonly image2D outline;
+layout(set = 0, binding = 3) uniform sampler2D detail;     // a: where the painting glows
+layout(set = 0, binding = 4, rgba16f) uniform writeonly image2D glow;
 layout(push_constant, std430) uniform Push { ivec2 corner; ivec2 size; vec2 origin; int first; int count; float who; float a; float b; float c; } push;
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy); if (any(greaterThanEqual(at, push.size))) return; at += push.corner; if (any(lessThan(at, ivec2(0))) || any(greaterThanEqual(at, imageSize(outline)))) return;
-	vec2 here = push.origin + (vec2(at) + 0.5) * 0.5; vec2 sheet_size = vec2(textureSize(sheet, 0));
+	vec2 here = push.origin + (vec2(at) + 0.5) * 0.5; vec2 sheet_size = vec2(textureSize(sheet, 0)); bool body = false; vec3 shines = vec3(0.0);
 	for (int i = push.first; i < push.first + push.count; ++i) {
-		vec4 axes = parts.row[i * 3], place = parts.row[i * 3 + 1]; vec2 d = here - place.xy, l = vec2(dot(axes.xy, d), dot(axes.zw, d)); if (any(greaterThan(abs(l), vec2(0.5)))) continue;
-		if (place.z > 1.5) { if (length(l) > 0.5) continue; }
-		else if (place.z < 0.5) { vec4 r = parts.row[i * 3 + 2]; if (textureLod(sheet, (r.xy + (l + 0.5) * r.zw) / sheet_size, 0.0).a < 0.45) continue; }
-		imageStore(outline, at, vec4(1.0, push.who, 0.0, 1.0)); return;
+		vec4 axes = parts.row[i * 3], place = parts.row[i * 3 + 1]; if (body && place.z < 2.5 && place.w <= 0.0) continue; vec2 d = here - place.xy, l = vec2(dot(axes.xy, d), dot(axes.zw, d)); if (any(greaterThan(abs(l), vec2(0.5)))) continue;
+		vec4 r = parts.row[i * 3 + 2];
+		if (place.z > 3.5) { vec2 q = 1.0 - smoothstep(vec2(0.30, 0.20), vec2(0.5), abs(l)); shines = max(shines, r.rgb * place.w * q.x * q.y); continue; }
+		if (place.z > 0.5 && place.z < 2.5) { if (place.z < 1.5 || length(l) <= 0.5) body = true; continue; }
+		vec2 uv = (r.xy + (l + 0.5) * r.zw) / sheet_size; vec4 paint = textureLod(sheet, uv, 0.0); if (paint.a < 0.45 && place.z < 2.5) continue;
+		if (place.z < 2.5) body = true; if (place.w > 0.0) shines = max(shines, paint.rgb * paint.a * clamp(textureLod(detail, uv, 0.0).a * place.w, 0.0, 1.5));
 	}
+	if (body) imageStore(outline, at, vec4(1.0, push.who, 0.0, 1.0)); if (shines.r + shines.g + shines.b > 0.01) imageStore(glow, at, vec4(shines, 1.0));
 }

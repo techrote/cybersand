@@ -10,6 +10,8 @@ SCENES = {
     'night-works:runner': dict(breakable=True, views=[[16, 302, 288, 162, 'runner']], steps=[['run', 60], ['still', 'stands'], ['key', 'D', 30], ['still', 'walks'], ['key', 'D', 24], ['still', 'further']]),
     'night-garden:runner': dict(breakable=True, views=[[16, 302, 288, 162, 'runner']], steps=[['run', 60], ['key', 'D', 20], ['still', '']]),
     'pressure:runner': dict(breakable=True, views=[[930, 440, 256, 144, 'runner']], steps=[['run', 40], ['key', 'A', 24], ['still', '']]),
+    'light-bench': dict(breakable=True, views=[[20, 28, 546, 307, 'lamps'], [566, 28, 438, 246, 'surfaces'], [566, 230, 438, 246, 'twins']], steps=[['run', 30], ['still', '']]),
+    'light-bench:torch': dict(breakable=True, views=[[566, 262, 372, 209, 'pool']], steps=[['run', 30], ['walk', 640], ['point', 760, 392, 1], ['torch'], ['still', 'level'], ['point', 760, 446, 1], ['still', 'down'], ['point', 690, 350, 1], ['still', 'up']]),
     'night-works': dict(breakable=True, views=[[200, 182, 480, 270, 'door'], [540, 20, 480, 270, 'roof']], steps=[['run', 40], ['still', 'shut'], ['blast', 434, 370, 5], ['run', 110], ['still', 'open']]),
     'night-garden': dict(breakable=True, views=[[430, 180, 480, 270, 'hall'], [200, 182, 480, 270, 'door']]),
     'depth-lab': dict(breakable=True, views=[[20, 180, 480, 270, 'twins'], [500, 176, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 616, 118, 8], ['run', 42], ['still', 'falling'], ['run', 200], ['still', 'settled']]),
