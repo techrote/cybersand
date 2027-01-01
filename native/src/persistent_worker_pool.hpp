@@ -75,15 +75,23 @@ public:
     // The team for the next dispatch, at most `most`.
     [[nodiscard]] std::uint32_t next(std::uint32_t most) noexcept {
         most = std::max(most, 1U);
-        // Never the whole of a large pool before it has shown that it helps.
-        if (team_ == 0U) team_ = std::min(most, std::max(kFirstTeam, most / 2U));
+        // Never the whole of a large pool before it has shown that it helps. Also
+        // where a small limit held the team down until now: a pool that bursts
+        // should not climb from two.
+        if (team_ == 0U || (team_ == most_ && most > most_)) {
+            team_ = std::max(team_, std::min(most, std::max(kFirstTeam, most / 2U)));
+            stop();
+        }
+        most_ = most;
         if (team_ > most) { team_ = most; stop(); }
         if (other_ > most) stop();
-        if (other_ == 0U && rest_ == 0U && most > 1U) {
+        if (other_ == 0U && rest_ == 0U && most > kLeastTeam) {
             other_ = step(most);
-            if (other_ == team_) { grow_ = !grow_; other_ = step(most); }
+            // At the end of the range there is only one way to go.
+            if (other_ == team_) { grow_ = !grow_; other_ = step(most); ++refused_; }
             taken_ = 0U;
             sum_ = squares_ = 0.0;
+            least_ = 1.0;
         }
         return other_ != 0U && others_turn(taken_) ? other_ : team_;
     }
@@ -104,12 +112,16 @@ public:
         const double longer = std::clamp(2.0 * (b - a) / std::max(a + b, 1.0), -0.5, 0.5);
         sum_ += longer;
         squares_ += longer * longer;
+        least_ = std::min(least_, longer);
         const auto pairs = taken_ / 2U;
-        if (pairs < kFewestPairs) return;
+        // A team that loses every pair by far is not tried to the end.
+        const bool hopeless = pairs >= 2U && least_ > kFarLonger;
+        if (pairs < kFewestPairs && !hopeless) return;
         const double mean = sum_ / pairs;
         const double spread = std::sqrt(std::max(squares_ / pairs - mean * mean, 0.0) / (pairs - 1U));
         const double worth = other_ > team_ ? -kGain : kLoss;
-        const bool clearly = mean + kSure * spread < worth, clearly_not = mean - kSure * spread > worth;
+        const bool clearly = !hopeless && mean + kSure * spread < worth;
+        const bool clearly_not = hopeless || mean - kSure * spread > worth;
         if (!clearly && !clearly_not && pairs < kMostPairs) return;
         if (clearly) {
             team_ = other_;
@@ -128,16 +140,17 @@ public:
     [[nodiscard]] std::uint32_t expected_ns() const noexcept { return expected_; }
 
 private:
-    static constexpr std::uint32_t kFirstTeam = 8, kFewestPairs = 6, kMostPairs = 32, kShortRest = 32, kLongRest = 1024;
+    // Two workers always share the work: trying one costs more than it can save.
+    static constexpr std::uint32_t kLeastTeam = 2, kFirstTeam = 8, kFewestPairs = 6, kMostPairs = 32, kShortRest = 32, kLongRest = 1024;
     // More workers must save this share of the time, fewer may cost this much.
-    static constexpr double kGain = 0.03, kLoss = 0.01, kSure = 1.5;
+    static constexpr double kGain = 0.03, kLoss = 0.01, kSure = 1.5, kFarLonger = 0.1;
 
     // One of each in every pair, but in the order ABBA BAAB: strict alternation
     // would compare the odd phases of a tick with the even ones.
     static bool others_turn(std::uint32_t turn) noexcept { return (std::popcount(turn) & 1) != 0; }
     [[nodiscard]] std::uint32_t step(std::uint32_t most) const noexcept {
         const auto by = std::max(1U, team_ / 4U);
-        return grow_ ? std::min(team_ + by, most) : team_ > by ? team_ - by : 1U;
+        return grow_ ? std::min(team_ + by, most) : std::max(team_ - by, std::min(team_, kLeastTeam));
     }
     void stop() noexcept { other_ = 0U; rest_ = 0U; }
 
@@ -153,9 +166,9 @@ private:
         rest_ = 0U;
     }
 
-    std::uint32_t team_ = 0, other_ = 0, taken_ = 0, rest_ = 0, patience_ = kShortRest, refused_ = 0;
+    std::uint32_t most_ = 0, team_ = 0, other_ = 0, taken_ = 0, rest_ = 0, patience_ = kShortRest, refused_ = 0;
     std::uint32_t expected_ = 0, judged_ = 0, pair_team_ = 0, pair_other_ = 0;
-    double sum_ = 0.0, squares_ = 0.0;
+    double sum_ = 0.0, squares_ = 0.0, least_ = 1.0;
     bool grow_ = false;
 };
 
