@@ -193,6 +193,15 @@ func emitters() -> void:
 	var worn := {"at":Vector2(50,50),"aim":Vector2.RIGHT,"reach":200.0,"cone":0.9,"edge":0.5,"source":0.1,"colour":Color.WHITE,"falloff":0.6,"profile":2.0,"owner":3}
 	now = CyberLightEmitters.pack([spot],[worn],window,0.0,1.0,2048,1,true)
 	check(now.carried == 1 and now.lamps[CyberLightEmitters.ROWS*4+22] == 3.0 and now.count() == 2,"a worn lamp follows the placed ones and names its wearer")
+	# Which lamps changed enough for the light around them to be worked out at once.
+	var breathing := worn.duplicate()
+	breathing.at += Vector2(0.01,-0.01)
+	var moving := worn.duplicate()
+	moving.at += Vector2(0.5,0.0)
+	check(CyberLightEmitters.stirred(now,now) == 0 and CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[breathing],window,0.0,1.0,2048,1,true)) == 0,"a lamp that breathes with its bearer holds still")
+	check(CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[moving],window,0.0,1.0,2048,1,true)) == 2,"one that moves does not, and no other with it")
+	check(CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[worn],window,0.0,0.9,2048,1,true)) == 1,"nor one that dims")
+	check(CyberLightEmitters.stirred(null,now) == 0xFFFFFFFF and CyberLightEmitters.stirred(now,CyberLightEmitters.pack([spot],[],window,0.0,1.0,2048,1,true)) == 0xFFFFFFFF,"and with a lamp more or fewer all of them count")
 	# A failing tube is one or near it most of the time, never brighter, and the same at the same moment.
 	tube.flicker = 0.6
 	var steady := 0

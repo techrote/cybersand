@@ -9,9 +9,9 @@ layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
 layout(set = 0, binding = 0) uniform sampler2D cells;       // material, condition
 layout(set = 0, binding = 1) uniform sampler2D shading;     // texels of each material, see material_shading.gd
 layout(set = 0, binding = 2) uniform sampler2D pieces;      // silhouettes of loose pieces, on the World's own grid
-layout(set = 0, binding = 3, rgba32f) uniform image2D map;  // distance to the first blocker, to the first pane, the pane's colour
+layout(set = 0, binding = 3, rgba32f) uniform image2D map;  // distance to the first blocker, to the first pane, the pane's colour, 1 when any of it is new
 layout(set = 0, binding = 4, std430) buffer Lights { uvec4 head; vec4 lamp[192]; vec4 station[64]; uint dirty[64]; } lights;   // see light_emitters.gd
-layout(set = 0, binding = 5, rgba32f) uniform writeonly image2D brief;   // nearest stop, farthest stop, nearest pane
+layout(set = 0, binding = 5, rgba32f) uniform writeonly image2D brief;   // nearest stop, farthest stop, nearest pane, 1 when any of these rays is new
 layout(push_constant, std430) uniform Push { ivec2 world; int bins; int loose; ivec4 work; } push;      // work.x: 0 look for mounts, 1 trace, 2 sum up
 const float FAR = 1.0e6;
 float coat(vec3 colour) { return uintBitsToFloat(packUnorm4x8(vec4(colour, 0.5))); }           // the half keeps it an ordinary number
@@ -41,6 +41,13 @@ void check_mount(int slot) {
 	}
 	lights.station[slot].w = -1.0 - lights.station[slot].w;                 // this part of the lamp has lost its hold, and is out
 }
+// Much of what makes a map be traced again turns out to change nothing in it. Each ray says whether it did, for the light stage.
+void keep(ivec2 at, float stop, float pane, float colour) {
+	// Where a pane begins matters only when it colours the light: running water hardly does.
+	vec4 was = imageLoad(map, at); vec3 a = unpackUnorm4x8(floatBitsToUint(was.z)).rgb, b = unpackUnorm4x8(floatBitsToUint(colour)).rgb, off = abs(a - b), least = min(a, b);
+	bool same = abs(was.x - stop) < 0.3 && max(off.r, max(off.g, off.b)) < 0.03 && (abs(was.y - pane) < 0.3 || min(least.r, min(least.g, least.b)) > 0.9);
+	imageStore(map, at, vec4(stop, pane, colour, same ? 0.0 : 1.0));
+}
 void main() {
 	int bin = int(gl_GlobalInvocationID.x);
 	if (push.work.x == 0) { check_mount(bin); return; }
@@ -48,9 +55,9 @@ void main() {
 	int slot = int(lights.dirty[gl_WorkGroupID.y]);
 	if (push.work.x == 2) {
 		int a_ = push.bins / 16, b_ = a_ + push.bins / 64, all_ = b_ + push.bins / 256; if (bin >= all_) return;
-		int grain = bin < a_ ? 16 : bin < b_ ? 64 : 256, first = (bin < a_ ? bin : bin < b_ ? bin - a_ : bin - b_) * grain; vec3 sum = vec3(FAR, 0.0, FAR);
-		for (int k = 0; k < grain; ++k) { vec4 v = imageLoad(map, ivec2(first + k, slot)); sum = vec3(min(sum.x, v.x), max(sum.y, v.x), min(sum.z, v.y)); }
-		imageStore(brief, ivec2(bin, slot), vec4(sum, 0.0)); return;
+		int grain = bin < a_ ? 16 : bin < b_ ? 64 : 256, first = (bin < a_ ? bin : bin < b_ ? bin - a_ : bin - b_) * grain; vec4 sum = vec4(FAR, 0.0, FAR, 0.0);
+		for (int k = 0; k < grain; ++k) { vec4 v = imageLoad(map, ivec2(first + k, slot)); sum = vec4(min(sum.x, v.x), max(sum.y, v.x), min(sum.z, v.y), max(sum.w, v.w)); }
+		imageStore(brief, ivec2(bin, slot), sum); return;
 	}
 	if (slot >= int(lights.head.y) || bin >= push.bins) return;
 	float held = lights.station[slot].w; int i = int(held < 0.0 ? -1.0 - held : held) & 31; vec4 a = lights.lamp[i * 6], b = lights.lamp[i * 6 + 1]; bool key = a.w > 0.5 && a.w < 1.5;
@@ -60,12 +67,12 @@ void main() {
 		// Where this ray enters and leaves the World.
 		vec2 inv = 1.0 / vec2(abs(way.x) < 1.0e-5 ? 1.0e-5 : way.x, abs(way.y) < 1.0e-5 ? 1.0e-5 : way.y);
 		vec2 t0 = -from * inv, t1 = (vec2(push.world) - from) * inv; start = max(min(t0.x, t1.x), min(t0.y, t1.y)); reach = min(max(t0.x, t1.x), max(t0.y, t1.y));
-		if (reach <= start) { imageStore(map, ivec2(bin, slot), vec4(FAR, FAR, 0.0, 0.0)); return; }
+		if (reach <= start) { keep(ivec2(bin, slot), FAR, FAR, 0.0); return; }
 	} else {
 		float angle = ((float(bin) + 0.5) / float(push.bins) - 0.5) * 6.2831853; way = vec2(cos(angle), sin(angle)); from = lights.station[slot].xy; reach = a.z + 2.0 * lights.lamp[i * 6 + 4].x;
 		// Outside its cone. A lamp of some length is asked a little past its edge, for the soft shade of what stands there.
-		if (b.z > -1.5 && a.w < 1.5 && dot(way, b.xy) < b.z - 0.12) { imageStore(map, ivec2(bin, slot), vec4(0.0, FAR, 0.0, 0.0)); return; }
-		if (b.z > -1.5 && a.w > 1.5 && acos(clamp(dot(way, b.xy), -1.0, 1.0)) > acos(b.z) + 0.8) { imageStore(map, ivec2(bin, slot), vec4(FAR, FAR, 0.0, 0.0)); return; }
+		if (b.z > -1.5 && a.w < 1.5 && dot(way, b.xy) < b.z - 0.12) { keep(ivec2(bin, slot), 0.0, FAR, 0.0); return; }
+		if (b.z > -1.5 && a.w > 1.5 && acos(clamp(dot(way, b.xy), -1.0, 1.0)) > acos(b.z) + 0.8) { keep(ivec2(bin, slot), FAR, FAR, 0.0); return; }
 	}
 	// A lamp may sit in its own housing, and a sky behind the canvas frame: neither blocks it.
 	bool housed = true; float housing = start + (key ? 26.0 : 7.0), pane = FAR; vec3 through = vec3(1.0); ivec2 last = ivec2(-1); bool in_pane = false;
@@ -80,8 +87,8 @@ void main() {
 		// A pane costs its colour once, however thick it is drawn, and a little more with depth.
 		through *= in_pane || let_on.a >= 0.999 ? mix(vec3(1.0), let_on.rgb, 0.05) : mix(vec3(0.0), let_on.rgb, clamp(let_on.a * 1.15, 0.0, 1.0));
 		in_pane = let_on.a < 0.999;
-		if (let_on.a < 0.08 || max(through.r, max(through.g, through.b)) < 0.05) { imageStore(map, ivec2(bin, slot), vec4(t, min(before, t), coat(clear), 0.0)); return; }
+		if (let_on.a < 0.08 || max(through.r, max(through.g, through.b)) < 0.05) { keep(ivec2(bin, slot), t, min(before, t), coat(clear)); return; }
 		clear = through; before = pane;
 	}
-	imageStore(map, ivec2(bin, slot), vec4(FAR, pane, coat(through), 0.0));
+	keep(ivec2(bin, slot), FAR, pane, coat(through));
 }

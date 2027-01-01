@@ -37,6 +37,19 @@ For shade a lamp is cut into sections of about 16 cells at Balanced, at most 64 
 - Each block of 8 × 8 cells settles once which sections it sees in full. Most cells then need no shadow test.
 - A lamp bolted to its mount goes out section by section, as its support goes.
 
+## When is light worked out again?
+
+`light_awake.compute.txt` lists the blocks that need it in this frame, and the light stage runs for those alone. A block is on the list when
+
+- a cell in it changed,
+- a lamp that reaches it, or reached it a frame ago, changed by more than a breath,
+- a ray that leads to it was traced again and came out different,
+- an actor moved between it and a lamp,
+- the glow around it differs by 3 % from when it was last worked out,
+- it is its turn: one block in four, one in eight at Coarse.
+
+Water surfaces move every frame, and only their cells are done then. A move of the window does every block. `verify_rainworks_render.gd` freezes a moving scene and compares what was kept with the same picture worked out afresh.
+
 ## How does a surface answer?
 
 `tools/material_render/surfaces.py` gives every stock and finish a roughness, a strength, a metal share, a brushed direction, how much water it drinks and how well a film lies on it. It reads the catalogue's names and the older shading table, so a new material gets a row by itself. `--check` fails when the file is stale.
@@ -70,7 +83,7 @@ Read from the World's own cells, now and one frame ago, and kept while the place
 
 Wet and polished floors show a little of the same under their edge. Water throws light back up in moving bands.
 
-Where a body crosses the surface there is a clear lip of water. It has no light of its own.
+Where a body crosses the surface there is a lip of water, clear at its foot and white along its crest. It has only the light that falls on it.
 
 ## What does the panel offer?
 
@@ -78,7 +91,7 @@ Where a body crosses the surface there is a clear lip of water. It has no light 
 
 **Atmosphere off means none.** Screen mist and Screen beams are older and work by themselves, but the one switch holds them off too. Every value is kept, and the rows say **off** until it returns.
 
-The torch is on **L**, or a click of the right stick. It gets the key only when the pilot, a tool and the editor do not want it. Paused, L is still Line. **Light at cursor** is the older editing light and follows the mouse.
+The torch is on **L**, or a click of the right stick. It gets the key only when the pilot, a tool and the editor do not want it. Paused, L is still Line. Its strength, width and key are kept. Whether it is lit is not: each map opens with it out, unless the map asks for it. **Light at cursor** is the older editing light and follows the mouse.
 
 ## What is saved?
 
@@ -98,7 +111,7 @@ Measured in the [journal](../audits/2027-01-01-surface-light-journal.md). Coarse
 - Reflections are of the screen: no actor but the mirrored machines, nothing beside the view.
 - Wet, stirred and broken are forgotten when a place leaves the lit window.
 - Panels that shine all round are cut along their longer side only.
-- Six headlamps have rays of their own, those nearest the view.
+- Six headlamps have rays of their own, those nearest the view. Of small lamps, aims and tool marks, 24 shine at once.
 - A highlight on a back wall is worked out a cell at a time.
 
 ## Design choices

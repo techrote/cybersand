@@ -22,6 +22,7 @@ var _shadow: RID
 var _shadow_pipeline: RID
 var _parts: RID
 var _boxes: RID
+var _before := {}                    # the rows of each body a frame ago
 var _size := Vector2i.ZERO
 var _bins := 0
 
@@ -73,6 +74,28 @@ func fit(window: Vector2i, bins: int, slots: int) -> void:
 		textures.map = _new(Vector2i(bins,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		textures.brief = _new(Vector2i(bins/16+bins/64+bins/256,slots),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
 		for key: String in ["map","brief"]: _device.texture_clear(textures[key],Color(1e6,1e6,0,0),0,1,0,1)
+
+
+## Which of them moved since the frame before, a bit each, in their order; -1 when there are more or fewer. An idle body breathes by
+## less than a cell can show.
+func moved(casters: Array) -> int:
+	var out := 0
+	var now := {}
+	for i: int in casters.size():
+		if not casters[i].get("body",true): continue
+		var id: int = casters[i].id
+		now[id] = casters[i].rows
+		if not _before.has(id) or not _alike(_before[id],now[id]): out |= 1 << i
+	if now.size() != _before.size() or not now.has_all(_before.keys()): out = -1
+	_before = now
+	return out
+
+
+static func _alike(was: PackedFloat32Array, now: PackedFloat32Array) -> bool:
+	if was == now: return true
+	if was.size() != now.size(): return false
+	for i: int in was.size(): if absf(was[i]-now[i]) > (0.08 if i%ROW in [4,5] else 0.03 if i%ROW < 4 else 0.0005): return false
+	return true
 
 
 ## casters: [{box, reach, rows, count, body}], rows as actor_outline.compute.txt reads them, bodies first. box is what stands in

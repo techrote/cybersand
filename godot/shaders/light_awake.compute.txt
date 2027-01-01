@@ -1,0 +1,86 @@
+#version 450
+// Which blocks of 8 x 8 cells have their light worked out in this frame, and which placed lamps reach them. RenderingDevice only;
+// read by material_relief.gd as plain text. One thread a block. The light stage of material_relief.compute.txt is then started for
+// the blocks on the list and no others.
+// Most blocks hold still from one frame to the next, and so does the light in them. Such a block keeps what it has, and one in four
+// is worked out again in turn. It is worked out at once when a cell in it changed, when a lamp that reaches it or the shade of that
+// lamp changed, when an actor moves between, one frame after any of these, and when the glow around it is another.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+layout(set = 0, binding = 0, r32ui) uniform readonly uimage2D seen;  // what each cell is, and what its block found in itself
+layout(set = 0, binding = 1, rgba16f) uniform image2D kept;          // the glow at each block when it was last worked out. a: 1, or 2 when something in it moved
+layout(set = 0, binding = 2, std430) readonly buffer Lights { uvec4 head; vec4 lamp[192]; vec4 station[64]; uint dirty[64]; } lights;   // see light_emitters.gd
+layout(set = 0, binding = 3, std430) readonly buffer Bodies { vec4 body[]; } bodies;      // actors that cast, as boxes in World cells
+layout(set = 0, binding = 4) uniform sampler2D reach_brief;          // w: 1 when a ray among these is another than it was
+layout(set = 0, binding = 5) uniform sampler2D area_light;
+layout(set = 0, binding = 6) uniform sampler2D rear_light;
+layout(set = 0, binding = 7, std430) buffer Calls { uint x; uint y; uint z; uint none; } calls;          // for the indirect dispatch: 64 groups a row
+layout(set = 0, binding = 8, std430) buffer List { uint count; uint none[3]; uvec2 block[]; } list;      // place and reasons, lamps
+layout(set = 0, binding = 9, std430) readonly buffer Before { vec4 lamp[192]; } before;                     // the lamps of the last frame, when one of them has changed
+layout(push_constant, std430) uniform Push {
+	ivec2 origin; ivec2 size;
+	ivec4 how;                                                       // frame, 1 everything afresh and 2 nothing holds still, quality, rays a section
+	uvec4 stir;                                                      // lamps that changed, bodies that moved (a bit each), sections traced again (64 bits)
+	vec4 tune;                                                       // softness of shade, strength of actor shadows, cells between probes of the field and of the rear field (0: none)
+} push;
+// The same bits as in material_relief.compute.txt.
+const uint STIR = 1u << 26, POOL = 1u << 27;
+// For the light stage: there is liquid, a cell moved or the block is due, only its liquid has to be worked out.
+const uint LIQUID = 1u, AFRESH = 2u, RIPPLES = 4u;
+const float TURN = 6.2831853;
+
+vec4 row(bool was, uint i) { return was ? before.lamp[i] : lights.lamp[i]; }
+bool reaches(bool was, uint n, vec2 mid) {
+	vec4 a = row(was, n * 6u), b = row(was, n * 6u + 1u); vec2 d = mid - a.xy;
+	if (a.w > 1.5) {
+		// The circle round the block against the rectangle of the lamp, and then against the side it shines to.
+		vec4 g = row(was, n * 6u + 4u); vec2 l = vec2(dot(d, vec2(-b.y, b.x)), dot(d, b.xy)); if (length(max(abs(l) - g.xy, vec2(0.0))) - 6.0 >= a.z) return false;
+		if (b.z <= 0.0) return true; float side = acos(clamp(b.z, 0.0, 1.0)) + 0.06 + b.w * 0.24;
+		return (side > 1.5 || abs(l.x) - g.x - 6.0 / cos(side) < max(l.y + g.y + 6.0, 0.0) * tan(side) + 1.0) && l.y > -g.y - 7.0;
+	}
+	vec2 nearest = max(abs(d) - 4.0, vec2(0.0)); if (a.w > 0.5) return true; if (dot(nearest, nearest) > a.z * a.z) return false;
+	// A block wholly outside the cone never asks for its shadow. The circle round the block stands for the block.
+	float r = length(d); return b.z <= -1.5 || r <= 12.0 || acos(clamp(dot(d, b.xy) / r, -1.0, 1.0)) - asin(clamp(6.4 / r, 0.0, 1.0)) < acos(clamp(b.z - (0.015 + b.w * 0.22) * 0.5, -1.0, 1.0));
+}
+// How wide half of a section is, for the shade it throws.
+float breadth(int i, float half_) { vec4 a = lights.lamp[i * 6]; float soft = lights.lamp[i * 6 + 5].x; return a.w < 1.5 ? min(soft * push.tune.x, 1.6) * 26.0 : (half_ + lights.lamp[i * 6 + 4].y) * push.tune.x + soft * 2.5; }
+// Is any of these rays another than it was?
+bool anew(int row, float lo, float hi) {
+	int n = push.how.w, grain = hi - lo < 64.0 ? 16 : hi - lo < 320.0 ? 64 : 256, blocks = n / grain, base = grain == 16 ? 0 : grain == 64 ? n / 16 : n / 16 + n / 64, a = int(floor(lo / float(grain))), z = min(int(floor(hi / float(grain))), a + blocks - 1);
+	for (int k = a; k <= z; ++k) if (texelFetch(reach_brief, ivec2(base + ((k % blocks) + blocks) % blocks, row), 0).w > 0.5) return true;
+	return false;
+}
+// Has the shade of this section on this block moved, or may it be moving now?
+bool shifts(int s, uint reach, vec2 mid) {
+	vec4 st = lights.station[s]; int i = int(st.w < 0.0 ? -1.0 - st.w : st.w) & 31; if ((reach & (1u << i)) == 0u) return false;
+	vec4 a = lights.lamp[i * 6], b = lights.lamp[i * 6 + 1]; bool key = a.w > 0.5 && a.w < 1.5;
+	if (((s < 32 ? push.stir.z : push.stir.w) & (1u << (s & 31))) != 0u) {
+		vec2 d = mid - st.xy; float r = max(length(d), 4.0), a_bin = TURN / float(push.how.w), bin = (atan(d.y, d.x) / TURN + 0.5) * float(push.how.w), wide = min((breadth(i, st.z) * (1.0 - 3.0 / r) + 19.8 / r) / 3.0, 1.5) / a_bin + 2.0;
+		if (key) { bin = (dot(mid, vec2(-b.y, b.x)) - a.x) / a.y; wide = 34.0 / a.y; }
+		if (anew(s, bin - wide, bin + wide)) return true;
+	}
+	if (st.w < 0.0 || push.tune.y <= 0.0 || (lights.head.w & (1u << i)) == 0u) return false;
+	// An actor on the move between the two: is its box within the strip that runs from the section to the block?
+	vec2 from = key ? mid - b.xy * 4000.0 : st.xy, way = mid - from; float wide = key ? 26.0 : breadth(i, st.z);
+	for (uint left = push.stir.y; left != 0u; left &= left - 1u) { vec4 box = bodies.body[findLSB(left)]; vec2 c = (box.xy + box.zw) * 0.5 - from; float t = clamp(dot(c, way) / max(dot(way, way), 1.0), 0.0, 1.0); if (length(c - way * t) < mix(wide, key ? 32.0 : 6.6, t) + length(box.zw - box.xy) * 0.5 + 1.0) return true; }
+	return false;
+}
+// Which of so many frames a block is due in. Scattered: picked in a pattern, the blocks of one frame would all go to the same few
+// processors of the GPU, and the rest of them would wait.
+uint lot(ivec2 g) { uint h = uint(g.x) * 0x9E3779B1u ^ uint(g.y) * 0x85EBCA77u; h ^= h >> 15; h *= 0x2C1B3C6Du; return (h >> 12) + uint(push.how.x); }
+vec3 glow(sampler2D field, float probe, vec2 at) { if (probe <= 0.0) return vec3(0.0); vec4 v = textureLod(field, at / (vec2(textureSize(field, 0)) * probe), 0.0); return v.rgb / max(v.a, 0.05); }
+void main() {
+	ivec2 g = ivec2(gl_GlobalInvocationID.xy); if (any(greaterThanEqual(g * 8, push.size))) return;
+	vec2 here = vec2(g * 8) + 4.0, mid = vec2(push.origin) + here; uint own = imageLoad(seen, g * 8).r, reach = 0u;
+	for (uint left = lights.head.z; left != 0u; left &= left - 1u) { uint n = uint(findLSB(left)); if (reaches(false, n, mid)) reach |= 1u << n; }
+	// Where a lamp shone a moment ago it has to go out.
+	bool left_ = false; for (uint left = push.stir.x & ~reach; left != 0u && !left_ && push.how.y != 1; left &= left - 1u) left_ = reaches(true, uint(findLSB(left)), mid);
+	vec4 was = imageLoad(kept, g); vec3 now = glow(area_light, push.tune.z, here) + glow(rear_light, push.tune.w, here), off = abs(now - was.rgb);
+	bool moved = (own & STIR) != 0u, pool = (own & POOL) != 0u, coarse = push.how.z == 0, rests = coarse && push.how.y != 1 && (lot(g) & 1u) != 0u, due = push.how.y == 1 || (lot(g) & (coarse ? 7u : 3u)) == 0u;
+	bool stirred = moved || left_ || (reach & push.stir.x) != 0u || push.how.y == 2 || max(off.r, max(off.g, off.b)) > 0.03 * max(was.r, max(was.g, was.b)) + 0.002;
+	if (!stirred && !(due && was.a != 1.0)) for (int s = 0; s < int(lights.head.y) && !stirred; ++s) stirred = shifts(s, reach, mid);
+	bool go = due || (!rests && (stirred || was.a != 1.0)), ripples = !go && pool && !rests;      // ripples never rest
+	if (go || stirred) imageStore(kept, g, vec4(go ? now : was.rgb, stirred ? 2.0 : 1.0));
+	if (!go && !ripples) return;
+	uint n = atomicAdd(list.count, 1u); atomicMax(calls.y, n / 64u + 1u);
+	list.block[n] = uvec2(uint(g.x) | uint(g.y) << 12 | ((pool ? LIQUID : 0u) | (moved || due ? AFRESH : 0u) | (ripples ? RIPPLES : 0u)) << 24, reach);
+}

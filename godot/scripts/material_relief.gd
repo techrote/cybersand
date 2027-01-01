@@ -19,13 +19,16 @@ var preview_points := 0
 var _preview_rows := PackedVector4Array()
 # Extra GPU timestamps need separate compute lists. Keep normal captures on one list.
 var _profile_pass := OS.get_environment("LEDGER") == "1"
+# A large GPU waits for the longest thread of a small dispatch, and its time then hides how much there was to do. The same dispatch
+# so many times over, side by side, shows the work itself. For measuring only: depth.py work.
+var _again := maxi(int(OS.get_environment("LEDGER_REPEAT")),1) if _profile_pass else 1
 var pass_breakdown := {}
 var frames := 0
 var _tile_world := -1 # render thread, identity of the submitted light field
 var _tile_preview := 0
 var _device: RenderingDevice
 var _shader: RID
-var _pipeline: RID
+var _pipelines: Array[RID] = []            # one a stage, see ONLY in the shader
 var _sampler: RID
 var _kinds: RID
 var _blank: RID
@@ -35,12 +38,20 @@ const MOST_BEAMS := 6                      # headlamps with rays of their own
 const Fixtures = preload("res://scripts/light_fixtures.gd")
 const Emitters = preload("res://scripts/light_emitters.gd")
 const RAYS := "res://shaders/fixture_shadow.compute.txt"
+const AWAKE := "res://shaders/light_awake.compute.txt"
+const NO_CALLS := [64,0,1,0]
+const STAGES := 8
 const BINS := [1024,2048,4096]             # rays round each placed light, by quality
 const PICTURES := ["cue","lit","way","wall","skin","wall_skin","beam","aux","lean_a","lean_b","gloss","film","sheen"]
 var loose_pieces: Control                  # who draws the loose pieces, and knows their outlines
 var fixtures: Variant = null               # a list of lights to use instead of the map's own, for photographs and tests
 var _rays: RID
 var _rays_pipeline: RID
+var _awake: RID                            # lists the blocks that the light stage is started for
+var _awake_pipeline: RID
+var _calls: RID                            # how many groups of them, as an indirect dispatch wants it
+var _list: RID
+var _gone: RID                             # the lamps of the frame before
 var _placed: RID                           # storage buffer: the placed lights
 var _more: RID                             # storage buffer: what the push constant has no room for
 var _surfaces: RID                         # how rough, bright and metallic each stock and finish is
@@ -218,7 +229,11 @@ func _build() -> void:
 		push_error(error)
 		return
 	_shader = _device.shader_create_from_spirv(spirv)
-	_pipeline = _device.compute_pipeline_create(_shader)
+	for stage: int in STAGES:
+		var only := RDPipelineSpecializationConstant.new()
+		only.constant_id = 0
+		only.value = stage
+		_pipelines.append(_device.compute_pipeline_create(_shader,[only]))
 	source.source_compute = FileAccess.get_file_as_string(RAYS)
 	spirv = _device.shader_compile_spirv_from_source(source)
 	if not spirv.compile_error_compute.is_empty():
@@ -226,6 +241,16 @@ func _build() -> void:
 		push_error(error)
 		return
 	_rays = _device.shader_create_from_spirv(spirv)
+	source.source_compute = FileAccess.get_file_as_string(AWAKE)
+	spirv = _device.shader_compile_spirv_from_source(source)
+	if not spirv.compile_error_compute.is_empty():
+		error = "Light list shader: "+spirv.compile_error_compute
+		push_error(error)
+		return
+	_awake = _device.shader_create_from_spirv(spirv)
+	_awake_pipeline = _device.compute_pipeline_create(_awake)
+	_gone = _device.storage_buffer_create(Emitters.LAMPS*Emitters.ROWS*16)
+	_calls = _device.storage_buffer_create(16,PackedInt32Array(NO_CALLS).to_byte_array(),RenderingDevice.STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT)
 	if not _air.build(_device):
 		error = _air.error
 		return
@@ -249,7 +274,7 @@ func _build() -> void:
 	table = CyberMaterialSurface.create_image(_tuned)
 	_surfaces = _texture(table.get_size(),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,table.get_data())
 	var nothing := PackedByteArray()
-	nothing.resize(64)
+	nothing.resize(80)
 	_more = _device.storage_buffer_create(nothing.size(),nothing)
 	var none := PackedByteArray()
 	none.resize(1)
@@ -274,7 +299,7 @@ func _exit_tree() -> void:
 	RenderingServer.call_on_render_thread(actors.free_all)
 	RenderingServer.call_on_render_thread(func() -> void: for rid: RID in _round.values(): _device.free_rid(rid))
 	RenderingServer.call_on_render_thread(_air.free_all)
-	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_surfaces,_more,_blank,_clear,_carried,_placed,_sampler,_pipeline,_shader,_rays_pipeline,_rays]))
+	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_surfaces,_more,_blank,_clear,_carried,_placed,_sampler]+_pipelines+[_shader,_rays_pipeline,_rays,_awake_pipeline,_awake,_calls,_list,_gone]))
 
 func _placed_lights() -> Array:
 	if fixtures is Array: return fixtures
@@ -467,7 +492,7 @@ func _process(delta: float) -> void:
 	frames += 1
 
 func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: CyberLightEmitters, outlines: RID, level: int, changes: Array[Rect2i], motion: Array[Rect2i], play_preview: int, passage: RID, ground_serial: int, casters: Array, sheet: RID, detail: RID, extra: PackedFloat32Array) -> void:
-	if not _pipeline.is_valid() or not _rays_pipeline.is_valid(): return
+	if _pipelines.size() < STAGES or not _rays_pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
 		_standing = []
@@ -482,6 +507,11 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
 			_post.material_.set_shader_parameter(key,_views[key])
+		if _targets.has("kept"): _device.free_rid(_targets.kept)
+		_targets.kept = _texture(need/8+Vector2i.ONE,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+		_device.texture_clear(_targets.kept,Color(0,0,0,0),0,1,0,1)
+		if _list.is_valid(): _device.free_rid(_list)
+		_list = _device.storage_buffer_create(16+need.x/8*(need.y/8)*8)
 		_window = need
 	if not _tiles_ready:
 		for key: String in ["tile_colour","tile_place"]:
@@ -562,11 +592,20 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	shadow_rows = dirty.size()
 	for slot: int in dirty: shadow_counts[slot] += 1
 	shadow_total += shadow_rows
+	var stirred := Emitters.stirred(_shadow_before,placed)
+	if stirred != 0 and stirred != Emitters.ALL:
+		var was: PackedByteArray = _shadow_before.lamps.to_byte_array()
+		_device.buffer_update(_gone,0,was.size(),was)
 	_shadow_before = placed
 	var lights := placed.bytes(dirty,casters if float(how.cast) > 0.0 else [])
 	_device.buffer_update(_placed,0,lights.size(),lights)
 	lights = extra.to_byte_array()
+	var bodies := casters.filter(func(c: Dictionary) -> bool: return c.get("body",true)).size() if float(how.cast) > 0.0 else 0
+	lights.append_array(PackedInt32Array([bodies,0,0,0]).to_byte_array())
+	var moving := actors.moved(casters if float(how.cast) > 0.0 else [])
 	_device.buffer_update(_more,0,lights.size(),lights)
+	_device.buffer_update(_calls,0,16,PackedInt32Array(NO_CALLS).to_byte_array())
+	_device.buffer_update(_list,0,16,PackedInt32Array([0,0,0,0]).to_byte_array())
 	for row: Array in [[17,_targets.rays],[21,shapes]]:
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = row[0]
@@ -594,6 +633,8 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	told.add_id(_more); set_.append(told)
 	set_.append_array(CyberRadianceField.bind([[37,_targets.rays_brief,_sampler],[38,actors.textures.brief,_sampler],[39,_field.blue(),_field.linear()],[40,_rear_field.blue(),_rear_field.linear()],
 		[41,_targets.lean_a],[42,_targets.lean_b],[43,_targets.gloss],[44,_targets.film],[46,_surfaces,_sampler],[47,actors.textures.glow,_sampler],[48,_targets.sheen],[49,_targets.sheen_before,_sampler]]))
+	set_.append(actors._buffer(50,actors._boxes))
+	set_.append(actors._buffer(51,_list))
 	set_.append_array(CyberRadianceField.bind([[24,_field.textures.glow0],[25,_field.textures.veil0],[26,_field.field(),_field.linear()],[27,_field.way(),_field.linear()],
 		[28,actors.textures.outline,_sampler],[29,actors.textures.map,_sampler],[30,_rear_field.textures.glow0],[31,_rear_field.textures.veil0],
 		[32,_rear_field.field(),_rear_field.linear()],[33,_rear_field.way(),_rear_field.linear()],[34,_round.glow],[35,_round.veil],[36,_round.rear]]))
@@ -650,11 +691,9 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 			if work_rear: _rear_field.run(origin,size_,0.0 if reset else clampf(float(how.steady),0.0,1.0)*0.85,40.0+260.0*float(how.carry),reset,_round.rear,_blank)
 			if _profile_pass: _device.capture_timestamp("light area")
 			list = _device.compute_list_begin()
-			_device.compute_list_bind_compute_pipeline(list,_pipeline)
-			_device.compute_list_bind_uniform_set(list,bound,0)
-		if stage == 0 or (_profile_pass and stage != 3):
-			_device.compute_list_bind_compute_pipeline(list,_pipeline)
-			_device.compute_list_bind_uniform_set(list,bound,0)
+		if stage == 2: _who_is_awake(list,origin,size_,fresh or stirred == Emitters.ALL or moving < 0,level,stirred,moving,how,area_on,layered,carried)
+		_device.compute_list_bind_compute_pipeline(list,_pipelines[stage])
+		_device.compute_list_bind_uniform_set(list,bound,0)
 		var area := size_+Vector2i.ONE*19 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
@@ -666,7 +705,9 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		if stage == 2: _lit_origin = origin
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else (size_+Vector2i.ONE*(_field.medium-1))/_field.medium if stage == 5 else (size_+Vector2i.ONE*512)/8 if stage == 6 else (size_+Vector2i.ONE*(_rear_field.medium-1))/_rear_field.medium if stage == 7 else area
-		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
+		for again: int in (_again if stage in [2,4] else 1):
+			if stage == 2: _device.compute_list_dispatch_indirect(list,_calls,0)
+			else: _device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
 		if _profile_pass and stage not in [2,5,6,7] and (stage != 0 or not layers & 8):
 			_device.compute_list_end()
@@ -688,6 +729,22 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 			_look_key = key
 		_air.breathe(seen_by_air,air_push)
 	_device.capture_timestamp("light end")
+
+
+# The blocks whose light is worked out in this frame, see light_awake.compute.txt.
+func _who_is_awake(list: int, origin: Vector2i, size_: Vector2i, fresh: bool, level: int, stirred: int, moving: int, how: Dictionary, area_on: bool, layered: bool, worn: PackedFloat32Array) -> void:
+	var set_ := CyberRadianceField.bind([[0,_targets.seen],[1,_targets.kept],[4,_targets.rays_brief,_sampler],[5,_field.field(),_field.linear()],[6,_rear_field.field(),_rear_field.linear()]])
+	for row: Array in [[2,_placed],[3,actors._boxes],[7,_calls],[8,_list],[9,_gone]]: set_.append(actors._buffer(row[0],row[1]))
+	_device.compute_list_bind_compute_pipeline(list,_awake_pipeline)
+	_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_awake,0,set_),0)
+	# Glowing things as separate lamps, lamps that machines carry and the light at the cursor say nothing of when they move.
+	var restless := not area_on or float(how.torch) > 0.0 or (worn.size() > 0 and worn[0] > 0.0)
+	var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,frames,1 if fresh else 2 if restless else 0,level,_bins,stirred,moving,shadow_mask & 0xFFFFFFFF,(shadow_mask >> 32) & 0xFFFFFFFF]).to_byte_array()
+	push.append_array(PackedFloat32Array([float(how.soft),float(how.cast),float(_field.probe) if area_on else 0.0,float(_rear_field.probe) if layered else 0.0]).to_byte_array())
+	_device.compute_list_set_push_constant(list,push,push.size())
+	var across := size_/8
+	_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
+	_device.compute_list_add_barrier(list)
 
 
 static func uses_air(how: Dictionary) -> bool:

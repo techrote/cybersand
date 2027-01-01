@@ -166,6 +166,8 @@ func run() -> void:
 	await wait(20)
 	if not is_instance_valid(relief()) or not relief().error.is_empty(): fail("no lit renderer"); return
 	relief().settings.still = float(job.get("still",1.0))
+	# The torch points ahead, wherever the cursor of this desktop happens to be. "point" aims it.
+	if relief().get("pilot_light") != null: relief().pilot_light.pointer = func() -> Vector2: return Vector2(-1e6,-1e6)
 	info.merge({"map":args,"device":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),
 		"window":[root.size.x,root.size.y],"extent":[host.world_extent.x,host.world_extent.y],"lights":relief()._placed_lights().size()})
 	for step: Array in job.steps:

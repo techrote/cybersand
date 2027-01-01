@@ -16,6 +16,7 @@ const SPOT := 0.0
 const KEY := 1.0
 const TUBE := 2.0
 const PANEL := 3.0
+const ALL := 0xFFFFFFFF
 var lamps := PackedFloat32Array()      # ROWS*4 floats a lamp: place, reach, kind | aim, cosine, edge | colour, shadow | pattern, scale, turn, falloff | half length, half width, first section, sections | source size, profile, owner, half spread
 var stations := PackedFloat32Array()   # 4 floats a section: place, half its length, lamp (and 64 when bolted to what it hangs on)
 var traced := PackedFloat32Array()     # 8 floats a section, as Lights._touches() reads them
@@ -183,6 +184,28 @@ static func changed(before: CyberLightEmitters, now: CyberLightEmitters, changes
 				dirty |= bit
 				break
 	return dirty
+
+
+# How much each number of a lamp may differ from one frame to the next before it counts: a torch breathes with its bearer, a
+# beam's pattern creeps. What adds up all the same is seen to in turn, see awake() in the shader.
+const STEADY := [0.04,0.04,0.5,0.0,0.0015,0.0015,0.0015,0.0, 0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.0, 0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]
+
+
+## Lamps that are not what they were a frame ago. All of them when the frame before is not known. Whether their shade is another,
+## the rays know.
+static func stirred(before: CyberLightEmitters, now: CyberLightEmitters) -> int:
+	if before == null or before.lamp_count() != now.lamp_count(): return ALL
+	var out := 0
+	if now.lamps != before.lamps:
+		for i: int in now.lamp_count(): if not _same(before.lamps.slice(i*ROWS*4,(i+1)*ROWS*4),now.lamps.slice(i*ROWS*4,(i+1)*ROWS*4)): out |= 1 << i
+	return out
+
+
+static func _same(was: PackedFloat32Array, now: PackedFloat32Array) -> bool:
+	if was == now: return true
+	var faint := 0.02*maxf(was[8],maxf(was[9],was[10]))+0.001
+	for i: int in was.size(): if absf(was[i]-now[i]) > (faint if i in [8,9,10] else STEADY[i]): return false
+	return true
 
 
 static func places(mask: int) -> PackedInt32Array:

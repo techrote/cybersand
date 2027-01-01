@@ -69,7 +69,72 @@ func run() -> void:
 	var free := await with({"cast":0.0})
 	print("LEE of the pilot %.3f, without casting %.3f" % [mean(cast,lee),mean(free,lee)])
 	check(mean(free,lee) > 0.05 and mean(cast,lee) < mean(free,lee)*0.6,"and throws a shadow on the wall behind: %.3f of %.3f" % [mean(cast,lee),mean(free,lee)])
+	await held_light(panel)
 	finish()
+
+
+# A block keeps its light while nothing in it or in its lamps moves. What is kept the very next frame after a torch was swung, a pilot
+# ran and a lamp went out must be what would be worked out afresh. Three frames later every block has had its turn anyway.
+func held_light(panel: Array) -> void:
+	relief().take({"flash":true,"area":0.001},true)
+	relief().fixtures = [lamp("Substation",{"strength":4.0}),lamp("Gantry strip")]
+	await frames(8)
+	var eye := pilot_box().get_center()
+	var at := [0.0]
+	relief().pilot_light.pointer = func() -> Vector2:
+		var spot := eye+Vector2.from_angle(at[0])*60.0
+		var area: Rect2 = host.view_content_rect()
+		return area.position+(spot-Vector2(host.camera_origin))/Vector2(host.current_view_size)*area.size
+	for swing: Array in [[0.35,9],[1.3,3],[-2.2,1]]:
+		for i: int in int(swing[1]):
+			at[0] += float(swing[0])
+			await frames(1)
+		await same_afresh("a torch swung by %.1f a frame" % swing[0],0.004)
+	wb.set_camera(1)
+	if host.paused: wb.toggle_pause()
+	var from := turn()
+	await until(func() -> bool: return turn() >= from+8)
+	press(KEY_A,true)
+	from = turn()
+	await until(func() -> bool: return turn() >= from+24)
+	relief().settings.still = 1.0
+	wb.toggle_pause()
+	press(KEY_A,false)
+	await same_afresh("a pilot on the run",0.02)
+	relief().fixtures = panel
+	relief().take({"flash":false},true)
+	await frames(1)
+	await same_afresh("a lamp that went out",0.002)
+
+
+func same_afresh(why: String, most_: float) -> void:
+	var held := await now_()
+	relief()._standing = []                  # as if the window had moved
+	await frames(2)
+	var off := apart(held,await now_())
+	print("HELD after %s: share of the picture over 12 levels from what is worked out afresh %.4f" % [why,off])
+	check(off < most_,"blocks at rest keep the right light after %s: %.4f" % [why,off])
+
+
+func turn() -> int: return host.workbench_mechanics.completed_intervals
+
+
+func now_() -> Image:
+	await RenderingServer.frame_post_draw
+	return root.get_texture().get_image()
+
+
+# Share of the World view where the two are more than 12 of 255 apart.
+func apart(a: Image, b: Image) -> float:
+	var view: Rect2 = host._world_view_screen_transform()*host.view_content_rect()
+	var n := 0
+	var over := 0
+	for y: int in range(int(view.position.y)+90,int(view.end.y)-4,5): for x: int in range(int(view.position.x)+4,int(view.end.x)-4,5):
+		var p := a.get_pixel(x,y)
+		var q := b.get_pixel(x,y)
+		n += 1
+		over += int(maxf(absf(p.r-q.r),maxf(absf(p.g-q.g),absf(p.b-q.b))) > 12.0/255.0)
+	return float(over)/n
 
 
 # The pilot stands in a puddle. Where the water climbs the body it is water: black without light, and lit by a lamp above it.
