@@ -160,3 +160,9 @@
 - Exact parent `444248f4264d668620a9143ad6649afa3830bc6a`; three exact production script Git blobs and unchanged native DLL verified in isolated DevRig headless copy, no new production IDs or engine changes.
 - Ordinary U28 square sensor sees Water at (+3,+3) through support enclosure; (+4,0) and wrong-ID negatives retain original feed. Condition cell is retained rather than consumed. Actual independent jam and condition removal, restore, same-station second batch after five cooldown turns. Two genuine slot conversions at stock16→15→14, native retained identities and explicit accounting.
 - 93/93 actual native checks, 16 World turns, exit0, empty stderr. This is material identity only, not exact liquid quantity, physical mount/Industry or GUI qualification. Next distinct actual mask or owner-adapter condition interaction rather than duplicate square test.
+
+## 2027-01-01 04:45 UTC - EL-025 shared virtual port and finite allowance
+
+- Same current-main legacy runtime raw blob abaa993d, retained native World, isolated DevRig. Shared simultaneous placement of two paid independent virtual U24 entities; native input/output is a single location, unlike disjoint control.
+- Shared first owner 16 then second 16, 33rd feed retained; separate both 16, 17th both feeds retained. No duplicate writes or stock mint, actual pocket readback and six cooldown/retirement turns per round.
+- 1174/1174 checks, 352 real native ticks, exit0, empty stderr. Diagnostic overlap is an authoring caveat, not a design recommendation; separate visible ports recommended. No physical frame, native host UI, full build, or production edits. Next distinct installed equipment interaction or ordinary finite construction flow, not another overlap test.

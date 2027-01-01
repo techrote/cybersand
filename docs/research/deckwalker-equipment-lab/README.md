@@ -47,5 +47,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-024](EL-024.md) | Native virtual finishing station: sealed condition pocket, square sampling and live jam/condition recovery | 93 actual native checks, 16 World turns; two paid-allowance batches, no production changes or exact liquid-quantity claim. |
 
+| [EL-025](EL-025.md) | Native shared virtual U24 port vs separate owner ports; stock exhaustion | 1174 checks, 352 native turns; exact 32 slots per arm, extra feed retained. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
