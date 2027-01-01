@@ -556,6 +556,7 @@ func installed() -> void:
 		_finish_deferred(_operation.get("job",{}), {"status":"invalidated","reason":"World replaced before human edit completion."})
 		_retired_operation = int(_operation.operation_id)
 		_retired_history_job = _operation.get("job",{})
+		if _retired_history_job.has("parts"): _retired_history_job.parts.revert()
 		host.simulation_worker.paint_stop()
 	if _planner != null or _inline_plan != null: _planning_cancelled = true
 	_operation.clear()
@@ -925,6 +926,63 @@ func commit_proposal(cells: PackedInt32Array, expected: PackedInt32Array, metada
 		"metadata":meta,"cells_completion_token":completion_token},label)
 
 
+## A Worldsmith placement: these Play cells and the parts other owners hold, as one action with
+## one Undo. `parts` is a worldsmith/transaction.gd. Cells may be empty.
+func commit_assembly(parts: RefCounted, cells: PackedInt32Array, expected: PackedInt32Array, label: String, completion_token: int = 0) -> bool:
+	if expected.size()*3 != cells.size(): return false
+	if cells.is_empty():
+		if not _ready_to_author(): return false
+		finish_agent_history()
+		var why: String = parts.apply(true)
+		if why.is_empty(): _record_parts(parts,label)
+		_say(label+" placed." if why.is_empty() else why)
+		_finish_deferred({"cells_completion_token":completion_token},{"status":"completed" if why.is_empty() else "refused","applied":0,"reason":why,"recorded":why.is_empty()})
+		return why.is_empty()
+	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"expected_before":expected.duplicate(),
+		"parts":parts,"cells_completion_token":completion_token},label)
+
+
+## An accepted lamp or structure edit takes its turn in Undo. While the World runs there is no
+## turn to take: the next tick retires Play's history, as it always has.
+func record_owner_edit(parts: RefCounted) -> bool:
+	if host == null or not host.paused or busy() or _save_hold: return false
+	var state := _current()
+	if bool(state.get("busy",true)) or bool(state.get("legacy_busy",false)) or bool(state.get("art_busy",false)) or not bool(state.get("paused",false)): return false
+	finish_agent_history()
+	_record_parts(parts,parts.label)
+	return true
+
+
+func _record_parts(parts: RefCounted, label: String) -> void:
+	var now := _source(_current())
+	if not _history_fence.is_empty() and _history_fence != now: invalidate_history("The source changed")
+	_history_fence = now
+	_redo_stack.clear()
+	_undo_stack.append({"label":label,"cells":PackedInt32Array(),"before":PackedInt32Array(),"after":PackedInt32Array(),
+		"before_edits":[],"after_edits":[],"recover_only":false,"parts":parts})
+	parts.settle()
+	completed_actions += 1
+	_trim_history()
+
+
+func assembly_is_next(token: String) -> bool:
+	return not _undo_stack.is_empty() and _undo_stack.back().has("parts") and _undo_stack.back().parts.token == token
+
+
+# A record without Play cells is over when its owners answer.
+func _reverse_parts(action: String, record: Dictionary) -> bool:
+	var why: String = record.parts.apply(action == "redo")
+	if why.is_empty():
+		record.parts.settle()
+		(_undo_stack if action == "undo" else _redo_stack).pop_back()
+		(_redo_stack if action == "undo" else _undo_stack).append(record)
+		completed_actions += 1
+	_say("%s %s." % [action.capitalize(),record.label] if why.is_empty() else why)
+	_notify_history({"history_action":action,"history_record":record,"label":action.capitalize()+" "+str(record.label)},
+		{"status":"completed" if why.is_empty() else "refused","reason":why,"recorded":true},false)
+	return why.is_empty()
+
+
 static func _set_metadata(setup: Dictionary, metadata: Dictionary, reverse: bool) -> void:
 	var values: Array = metadata.before if reverse else metadata.after
 	if values.is_empty(): setup.erase(metadata.key)
@@ -972,6 +1030,7 @@ func _begin_plan(job: Dictionary, label: String) -> bool:
 	if not _ready_to_author(): return false
 	finish_agent_history()
 	job.setup = bench.applied.duplicate(true)
+	if job.has("parts"): job.parts.dress(job.setup,true)
 	job.generated = bench._generated_active.duplicate(true)
 	job.material_baseline = bench._material_baseline.duplicate(false)
 	job.extent = extent()
@@ -1169,8 +1228,18 @@ func _admit_plan(planned: Variant) -> void:
 	if str(job.tool)=="Replace Material":
 		request.expected_before=planned.expected_before
 		request.source_allowed=PackedInt32Array([CyberMaterialFinish.material_of(job.source_material)])
+	# The other owners of a placement go first and can be taken back at once. Play goes last.
+	if job.has("parts"):
+		var why: String = job.parts.apply(str(job.get("history_action","")) != "undo")
+		if not why.is_empty():
+			_history_replay.clear()
+			_say(why)
+			_finish_deferred(job,{"status":"refused","applied":0,"reason":_message})
+			_notify_history(job,{"status":"refused","reason":_message},false)
+			return
 	var admitted: Dictionary = host.simulation_worker.paint_queue(request)
 	if admitted.get("status","") != "queued":
+		if job.has("parts"): job.parts.revert()
 		_history_replay.clear()
 		_say(str(admitted.get("reason","Native paint refused.")))
 		_finish_deferred(job,{"status":"refused","applied":0,"reason":_message})
@@ -1248,6 +1317,7 @@ func _receive(receipt: Dictionary) -> void:
 		return
 	if int(receipt.generation) != int(current.get("generation",-1)) \
 			or int(receipt.get("observed_generation",-1)) != int(receipt.generation):
+		if operation.get("job",{}).has("parts"): operation.job.parts.revert()
 		invalidate_history("Old World result retired")
 		_say("Paint result belongs to the previous World; current start is unchanged.")
 		var retired := receipt.duplicate(true)
@@ -1300,11 +1370,66 @@ func _receive(receipt: Dictionary) -> void:
 		var phase: Dictionary = operation.get("planned",{}).get("phase_profile",{}).duplicate(true)
 		if str(operation.job.get("tool",""))=="Fill": phase.merge(_fill_phase_accum,true)
 		last_receipt.creative_phase_profile=phase
+	if operation.job.has("parts") and (int(receipt.get("applied",0))*3 != operation.planned.cells.size() or str(receipt.status) != "completed"):
+		_unwind(operation,receipt)
+		return
+	if operation.job.has("unwinding"):
+		_unwound(operation,receipt)
+		return
 	_receive_edit(operation,receipt,current)
+	if operation.job.has("parts"):
+		if _save_hold: operation.job.parts.revert()
+		else: operation.job.parts.settle()
 	var completed := receipt.duplicate(true)
 	completed.recorded = not _save_hold
 	if _save_hold: completed.reason = _message
 	_finish_deferred(operation.job,completed)
+
+# A placement is whole or it is not there. Play refused, or stopped part way: the other owners go
+# back now, and any cells that did land are painted back to what they were.
+func _unwind(operation: Dictionary, receipt: Dictionary) -> void:
+	var job: Dictionary = operation.job
+	_history_replay.clear()
+	var whole: bool = job.parts.revert()
+	var reason := str(receipt.get("reason","")).strip_edges()
+	if reason.is_empty(): reason = "The edit was stopped."
+	var landed := int(receipt.get("applied",0))
+	if landed > 0:
+		var cells: PackedInt32Array = receipt.cells.duplicate()
+		for i: int in landed: cells[i*3+2] = receipt.before[i]
+		var request := _request("edit",_source(_current()))
+		request.cells = cells
+		request.expected_before = receipt.after
+		var admitted: Dictionary = host.simulation_worker.paint_queue(request)
+		if admitted.get("status","") == "queued":
+			_operation = {"kind":"edit","operation_id":admitted.operation_id,"planned":{"cells":cells},
+				"job":{"label":job.label,"unwinding":job,"reason":reason,"whole":whole}}
+			_say("Taking %s back…" % job.label)
+			return
+		whole = false
+	_rest(job,reason,whole,receipt)
+
+
+func _unwound(operation: Dictionary, receipt: Dictionary) -> void:
+	var complete: bool = str(receipt.status) == "completed" and int(receipt.applied)*3 == operation.planned.cells.size()
+	_rest(operation.job.unwinding,operation.job.reason,complete and operation.job.whole,receipt)
+
+
+func _rest(job: Dictionary, reason: String, whole: bool, receipt: Dictionary) -> void:
+	# Both stacks still describe the same cells; only the native revision has moved on.
+	if whole:
+		if not _history_fence.is_empty(): _history_fence = _source(_current())
+		_say("Nothing was changed. "+reason)
+	else:
+		_save_hold = true
+		invalidate_history("A placement could not be taken back")
+		_say("Could not take the piece back completely. Restore start before saving. "+reason)
+	completed_actions += 1
+	var answer := receipt.duplicate(true)
+	answer.merge({"status":"refused","applied":0,"reason":_message,"recorded":whole},true)
+	_finish_deferred(job,answer)
+	_notify_history(job,answer,false)
+
 
 func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictionary) -> void:
 	var job: Dictionary = operation.job
@@ -1362,6 +1487,7 @@ func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictiona
 				"before_edits":before_edits,"after_edits":bench.applied.edits.duplicate(true),
 				"recover_only":not prepared.accepted}
 			if complete and prepared.accepted and job.has("metadata"): record.metadata = job.metadata
+			if complete and prepared.accepted and job.has("parts"): record.parts = job.parts
 			_undo_stack.append(record)
 			_trim_history()
 			_history_fence = _source(receipt)
@@ -1453,6 +1579,7 @@ func _start_reverse(action: String, continuing_history: bool = false) -> bool:
 	if stack.is_empty():
 		if continuing_history: _notify_history(notification,{"status":"invalidated","reason":"No further recorded history part."},false)
 		return false
+	if record.has("parts") and record.cells.is_empty(): return _reverse_parts(action,record)
 	var group := int(record.get("agent_group",0))
 	_history_replay = {"action":action,"group":group} if group > 0 else {}
 	var target: PackedInt32Array = record.before if action == "undo" else record.after
@@ -1466,6 +1593,9 @@ func _start_reverse(action: String, continuing_history: bool = false) -> bool:
 		"material_baseline":bench._material_baseline.duplicate(false),
 		"fence":_source(_current()),"label":action.capitalize()+" "+str(record.label)}
 	if record.has("metadata"): job.metadata = record.metadata
+	if record.has("parts"):
+		job.parts = record.parts
+		job.parts.dress(job.setup,action == "redo")
 	return _start_planner(job)
 
 func local_to_cell(position: Vector2) -> Vector2i:

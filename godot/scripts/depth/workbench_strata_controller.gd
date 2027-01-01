@@ -698,6 +698,21 @@ func _publish(id: String) -> bool:
 	return true
 
 
+## The layers of a placed piece, shown together once all of it stands.
+func publish_assembly(ids: Array) -> bool:
+	_document = layer_owner.document()
+	for id: String in ids:
+		var packet: Dictionary = layer_owner.snapshot_layer(id,true)
+		_sources[id] = {"owner_id":packet.get("owner_id",-1),"reset_generation":packet.get("reset_generation",-1),"revision":packet.get("revision",-1)}
+		if packet.get("failed",false) or not presenter.expect_sources(_sources) or not presenter.apply_layer_packet(id,packet):
+			_publication_errors[id] = "Current publication refused"
+			return _refuse("The piece is in, but %s shows old pixels. Save and reopen the map." % id)
+		_publication_errors.erase(id)
+	presenter.apply_document(_document)
+	_refresh_panel()
+	return true
+
+
 func apply_material_proof(id: String, cells: PackedInt32Array, expected: Dictionary) -> bool:
 	if id != active_layer() or id not in NONPLAY or not wb.host.paused or not _edit_ready(id): return false
 	if not expected.get("before") is PackedInt32Array or expected.before.size()*3 != cells.size():
@@ -744,6 +759,11 @@ func _history(action: String) -> bool:
 	var id := active_layer()
 	if not _edit_ready(id): return false
 	cancel_gesture()
+	if action == "undo" and not layer_owner.assembly_on_top(id).is_empty():
+		# Part of a placed piece. It goes back whole, from where the whole of it is recorded.
+		if not wb.paint_editor.assembly_is_next(layer_owner.assembly_on_top(id)): return _refuse("This belongs to a placed piece with later edits on Play. Undo those on Play first.")
+		if not select_layer("play"): return false
+		return wb.paint_editor.undo()
 	var receipt: Dictionary = layer_owner.undo(id) if action == "undo" else layer_owner.redo(id)
 	last_edit_receipt = receipt.duplicate(true)
 	if not receipt.get("ok",false): return _refuse(str(receipt.get("error",receipt.get("reason","No retained history."))))

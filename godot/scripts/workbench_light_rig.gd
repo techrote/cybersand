@@ -279,10 +279,12 @@ func commit() -> void:
 	if [rows.lights,rows.backdrops] == _signature(): return
 	var patch := {"lights":rows.lights.duplicate(true)}
 	if rows.backdrops != _signature()[1]: patch.backdrops = rows.backdrops.duplicate(true)
+	var was: Array = _signature()[0].duplicate(true)
 	if not wb.ensure_strata().set_scenery(patch):
 		_say(str(wb.message))
 		pull()
 		return
+	if was != _signature()[0]: wb.paint_editor.record_owner_edit(preload("res://scripts/worldsmith/transaction.gd").done(wb,"Lamp edit","lights",was,_signature()[0]))
 	_seen = _signature().duplicate(true)
 
 func undo() -> void:

@@ -178,6 +178,7 @@ var test_play: Node
 var run_desk: Control
 var navigator: Control
 var patterns: Control
+var worldsmith: Control
 
 var layouts: Node
 
@@ -680,6 +681,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	layouts.mount(self)
 	navigator = preload("res://scripts/workbench_navigator.gd").new()
 	navigator.mount(self,recovery_sources.get("compact",_default_desk or "--desk" in OS.get_cmdline_user_args()))
+	actions.register_action("studio.worldsmith","Worldsmith · build with pieces","Save part of a map as a working piece. Place it, fit it, test it and use it again anywhere.",open_worldsmith)
 	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
 
 
@@ -834,6 +836,30 @@ func open_patterns() -> bool:
 		studio.left.add_child(patterns)
 		patterns.mount(studio,self)
 	return patterns.open()
+
+
+## The authored structures of a World that nothing runs yet. The one way in for a document made
+## outside the Structures panel. "" when it is the map's now; otherwise why it is not.
+func adopt_structures(doc: Dictionary) -> String:
+	if applied.is_empty(): return "Open a map first."
+	if host.workbench_mechanical_active() or _mechanical_owner_retired(): return "Switch Breakable or Structures off before editing the start."
+	var error := Setup.Structures.problem(doc,Setup.extent_of(applied),Setup._stamp_material)
+	if not error.is_empty(): return error
+	if doc == Setup.Structures.fresh(): applied.erase("structures")
+	else: applied.structures = doc.duplicate(true)
+	if is_instance_valid(foreground): foreground.install(doc.foreground)
+	return ""
+
+
+func open_worldsmith() -> bool:
+	if applied.is_empty(): return refuse("Open a map first.")
+	if not navigator.goto("paint"): return false
+	var studio: Control = workspace_layout.studio
+	if not is_instance_valid(worldsmith):
+		worldsmith = load("res://scripts/worldsmith/worldsmith.gd").new()
+		studio.left.add_child(worldsmith)
+		worldsmith.mount(studio,self)
+	return worldsmith.open()
 
 
 func register_actor_interpolation() -> void:
@@ -3355,6 +3381,9 @@ func _input(event: InputEvent) -> void:
 	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if is_instance_valid(worldsmith) and worldsmith.active() and worldsmith.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if scene_composer != null and scene_composer.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3495,6 +3524,7 @@ func _world_input(event: InputEvent) -> void:
 	if reciprocal_panel != null and reciprocal_panel.world_input(event): return
 	if scene_composer != null and scene_composer.world_input(event): return
 	if is_instance_valid(patterns) and patterns.active() and patterns.world_input(event): return
+	if is_instance_valid(worldsmith) and worldsmith.active() and worldsmith.world_input(event): return
 
 
 	if is_instance_valid(strata) and strata.world_input(event): return

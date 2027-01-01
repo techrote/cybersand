@@ -1,0 +1,184 @@
+extends RefCounted
+
+## Makes an assembly out of a part of the authored start. Everything that touches the selection is
+## accounted for: it is inside and comes along, it holds on from outside and becomes a socket, the
+## author left it out, or it cannot be carried and the capture says so before anything is saved.
+const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Structures = preload("res://scripts/workbench_structures_document.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Foundry = preload("res://scripts/workbench_art_foundry.gd")
+const CastKit = preload("res://scripts/workbench_cast_kit.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
+
+enum Kind { INSIDE, SOCKET, LEFT_OUT, BLOCKED }
+
+
+static func _facing(from: Vector2i, area: Rect2i) -> String:
+	if from.y < area.position.y: return "up"
+	if from.y >= area.end.y: return "down"
+	return "left" if from.x < area.position.x else "right"
+
+
+## `mask` is one byte a cell of `area`, zero where the author left a cell out; empty takes all.
+## `skip` names whole owners to leave out. Returns {"asset","relations","blocked"} or {"error"}.
+static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String) -> Dictionary:
+	if wb.applied.is_empty(): return {"error":"Open a map first."}
+	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
+	if not area.has_area() or not canvas.encloses(area): return {"error":"Draw a selection on the map first."}
+	if area.size.x > Assembly.SIDE or area.size.y > Assembly.SIDE or area.get_area() > Assembly.AREA: return {"error":"Select up to %d cells in all." % Assembly.AREA}
+	if not mask.is_empty() and mask.size() != area.get_area(): return {"error":"The selection changed. Draw it again."}
+	var asset := Assembly.fresh(title,area.size)
+	var relations: Array[Dictionary] = []
+	var say := func(kind: Kind, owner: String, id: String, why: String) -> void: relations.append({"kind":kind,"owner":owner,"id":id.left(200),"why":why.left(200)})
+	var taken := func(cell: Vector2i) -> bool:
+		return area.has_point(cell) and (mask.is_empty() or mask[(cell.y-area.position.y)*area.size.x+cell.x-area.position.x] != 0)
+	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),mask,area.size)
+	else: say.call(Kind.LEFT_OUT,"play","Play material","Left out by you.")
+	if is_instance_valid(wb.strata) and wb.strata.has_document():
+		var document: Dictionary = wb.strata._document
+		for id: String in Assembly.REAR:
+			if id in skip: say.call(Kind.LEFT_OUT,id,Assembly.OWNER_NAMES[id],"Left out by you."); continue
+			var rows := _cells(planes.bytes(id,area),mask,area.size)
+			if rows.is_empty(): continue
+			var plane := Document.plane(document,id)
+			asset.rear[id] = {"cells":rows,"carve":[],"depth":float(plane.depth),"opacity":float(plane.opacity)}
+		_lamps(asset,wb.strata.placed_lights(),area,taken,"lights" in skip,say)
+	var doc: Dictionary = wb.applied.get("structures",{})
+	if not doc.is_empty(): _ties(asset,doc,area,taken,"structures" in skip or "play" in skip,say)
+	_cast(asset,wb,area,"cast" in skip,say)
+	_neighbours(wb,area,say)
+	var surfaces: Dictionary = wb.strata.surfaces() if is_instance_valid(wb.strata) else {}
+	if not surfaces.is_empty() and "surfaces" not in skip: _surfaces(asset,surfaces)
+	if Assembly.owners(asset).is_empty(): return {"error":"Nothing authored lies in this selection."}
+	# Where it was made, for people. Nothing is looked up from it again.
+	asset.provenance = {"map":str(wb._name.text).left(64),"extent":[canvas.size.x,canvas.size.y],"region":[area.position.x,area.position.y,area.size.x,area.size.y],
+		"captured":Time.get_datetime_string_from_system(true)}
+	asset.origin = [area.size.x/2,area.size.y/2]
+	for row: Dictionary in relations:
+		if row.kind == Kind.LEFT_OUT and asset.left_out.size() < 64: asset.left_out.append({"owner":row.owner,"id":row.id,"why":row.why})
+	var blocked: Array = relations.filter(func(row: Dictionary) -> bool: return row.kind == Kind.BLOCKED)
+	if not blocked.is_empty(): return {"asset":asset,"relations":relations,"blocked":blocked}
+	var error := Assembly.problem(asset)
+	if not error.is_empty(): return {"error":error,"relations":relations}
+	return {"asset":Assembly.canonical(asset),"relations":relations,"blocked":[]}
+
+
+static func _cells(raw: PackedByteArray, mask: PackedByteArray, size: Vector2i) -> Array:
+	var values := Planes.values(raw)
+	if not mask.is_empty():
+		for i: int in values.size(): if mask[i] == 0: values[i] = 0
+	return Foundry.pack(values,size)
+
+
+static func _lamps(asset: Dictionary, lights: Array, area: Rect2i, taken: Callable, skip: bool, say: Callable) -> void:
+	for light: Dictionary in lights:
+		var at := Vector2i(int(light.at[0]),int(light.at[1]))
+		if not taken.call(at): continue
+		if skip: say.call(Kind.LEFT_OUT,"lights",light.name,"Left out by you."); continue
+		if light.kind == "key": say.call(Kind.LEFT_OUT,"lights",light.name,"A sky key lights the whole map and stays with it."); continue
+		var copy := light.duplicate(true)
+		copy.at = [at.x-area.position.x,at.y-area.position.y]
+		asset.lights.append(copy)
+		say.call(Kind.INSIDE,"lights",light.name,"")
+
+
+## Ties, hung pieces and support zones. A zone is cut to the selection, since holding part of a
+## wall is still holding it. A tie keeps what it was worth here, whatever presets its next map has.
+static func _ties(asset: Dictionary, doc: Dictionary, area: Rect2i, taken: Callable, skip: bool, say: Callable) -> void:
+	var shift := func(p: Vector2i) -> Array: return [p.x-area.position.x,p.y-area.position.y]
+	var fronts := []
+	var wanted := {}
+	for front: Dictionary in doc.foreground:
+		var box := Structures.rect(front)
+		if not box.intersects(area): continue
+		var whole := area.encloses(box)
+		if whole:
+			for corner: Vector2i in [box.position,box.end-Vector2i.ONE,Vector2i(box.end.x-1,box.position.y),Vector2i(box.position.x,box.end.y-1)]: whole = whole and taken.call(corner)
+		if skip: say.call(Kind.LEFT_OUT,"structures",front.id,"Left out by you."); continue
+		if not whole: say.call(Kind.BLOCKED,"structures",front.id,"Hung piece is cut by the selection. Take all of it, or leave ties out."); continue
+		fronts.append(front)
+		for id: String in front.joins: wanted[id] = front.id
+	var joins := {}
+	for join: Dictionary in doc.joins:
+		var a := Structures.point(join.a)
+		var b := Structures.point(join.b)
+		var has_a: bool = taken.call(a)
+		var has_b: bool = taken.call(b)
+		if not has_a and not has_b and not wanted.has(join.id): continue
+		if skip: say.call(Kind.LEFT_OUT,"structures",join.id,"Left out by you."); continue
+		if not has_b:
+			if wanted.has(join.id): say.call(Kind.BLOCKED,"structures",join.id,"Holds %s, but its load end lies outside. Select the whole tie." % wanted[join.id])
+			else: say.call(Kind.LEFT_OUT,"structures",join.id,"Holds something outside the selection.")
+			continue
+		var copy := join.duplicate(true)
+		copy.a = shift.call(a)
+		copy.b = shift.call(b)
+		# What it was worth where it stood: map, material and zone presets, then its own.
+		var held := Structures.effective(doc,b,int(join.mb),join)
+		for key: String in Structures.LOCAL_FIELDS.joins: copy[key] = held[key]
+		joins[join.id] = true
+		asset.structures.joins.append(copy)
+		if has_a: say.call(Kind.INSIDE,"structures",join.id,""); continue
+		if area.has_point(a): say.call(Kind.BLOCKED,"structures",join.id,"Its support is inside but not selected. Add it, or move the edge."); continue
+		asset.sockets.append({"id":"support "+str(asset.sockets.size()+1),"at":shift.call(a),"facing":_facing(a,area),"kind":"support","join":join.id,"material":int(join.ma)})
+		say.call(Kind.SOCKET,"structures",join.id,"Hangs from outside. Needs its support wherever it goes.")
+	for front: Dictionary in fronts:
+		var copy := front.duplicate(true)
+		copy.box = shift.call(Structures.rect(front).position)+[int(front.box[2]),int(front.box[3])]
+		var gone: Array = front.joins.filter(func(id: String) -> bool: return not joins.has(id))
+		if not gone.is_empty(): say.call(Kind.BLOCKED,"structures",front.id,"Needs tie %s, which is not in the piece." % gone[0]); continue
+		asset.structures.foreground.append(copy)
+		say.call(Kind.INSIDE,"structures",front.id,"")
+	for region: Dictionary in doc.regions:
+		var cut := Structures.rect(region).intersection(area)
+		if not cut.has_area(): continue
+		if skip: say.call(Kind.LEFT_OUT,"structures",region.id,"Left out by you."); continue
+		var copy := region.duplicate(true)
+		copy.box = shift.call(cut.position)+[cut.size.x,cut.size.y]
+		asset.structures.regions.append(copy)
+		say.call(Kind.INSIDE,"structures",region.id,"" if area.encloses(Structures.rect(region)) else "Cut to the selection.")
+	if skip: return
+	var stocks := {}
+	for row: Array in asset.play.cells: stocks[CyberMaterialFinish.material_of(int(row[4]))] = true
+	for rule: Dictionary in doc.materials:
+		if stocks.has(int(rule.material)): asset.structures.materials.append(rule.duplicate(true))
+
+
+static func _cast(asset: Dictionary, wb: Control, area: Rect2i, skip: bool, say: Callable) -> void:
+	var ids := []
+	for actor: Dictionary in wb.applied.get("actors",[]):
+		if not area.has_point(Vector2i(Setup.point(actor.spawn))): continue
+		if skip: say.call(Kind.LEFT_OUT,"cast","#%d" % actor.id,"Left out by you.")
+		else: ids.append(int(actor.id))
+	if ids.is_empty(): return
+	var built := CastKit.build(wb.applied,ids,ids[0])
+	if not built.ok: say.call(Kind.BLOCKED,"cast","%d machines" % ids.size(),built.error); return
+	asset.cast = built.kit
+	for id: int in ids: say.call(Kind.INSIDE,"cast","#%d" % id,"")
+
+
+# What lies here and has no portable form yet. Said, never approximated.
+static func _neighbours(wb: Control, area: Rect2i, say: Callable) -> void:
+	var gear: Dictionary = wb.applied.get(Setup.EQUIPMENT_KEY,{})
+	for valve: Array in gear.get("valves",[]): if Assembly.rect(valve).intersects(area): say.call(Kind.LEFT_OUT,"equipment","Valve","Liquid devices belong to the map's one circuit. Add a valve there.")
+	for key: String in ["drain","nozzle"]:
+		if gear.get(key,[]).size() >= 2 and area.has_point(Vector2i(int(gear[key][0]),int(gear[key][1]))): say.call(Kind.LEFT_OUT,"equipment",key.capitalize(),"A map has one. It stays with this map.")
+	for event: Dictionary in wb.applied.get(Setup.ROUTE_EVENTS,[]): if Assembly.rect(event.region).intersects(area): say.call(Kind.LEFT_OUT,"course",event.label,"Course steps belong to the map.")
+	for survey: Dictionary in wb.applied.get(Setup.SURVEYS,[]): if Assembly.rect(survey.region).intersects(area): say.call(Kind.LEFT_OUT,"fieldwork",survey.label,"Surveys belong to the map.")
+	if wb.applied.get("source",[]).size() == 3 and Rect2i(int(wb.applied.source[0]),int(wb.applied.source[1]),4,24).intersects(area): say.call(Kind.LEFT_OUT,"source","Powder source","A map has one. It stays with this map.")
+
+
+static func _surfaces(asset: Dictionary, surfaces: Dictionary) -> void:
+	# Tuning is map-wide. Carry only the looks this piece shows, and let placement decide.
+	var used := {}
+	for layer: Dictionary in [asset.play]+asset.rear.values():
+		for row: Array in layer.cells:
+			var stock := CyberMaterialFinish.material_of(int(row[4]))
+			var look := CyberMaterialFinish.finish_of(int(row[4]))
+			used["stock:%d" % stock] = true
+			if look: used["look:%d" % look] = true
+			used["family:"+CyberMaterialSurface.family_of(stock,look)] = true
+	var kept := {}
+	for key: String in surfaces: if used.has(key): kept[key] = surfaces[key].duplicate(true)
+	if not kept.is_empty(): asset.surfaces = kept
