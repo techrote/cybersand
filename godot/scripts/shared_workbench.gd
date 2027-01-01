@@ -180,6 +180,12 @@ var run_desk: Control
 var navigator: Control
 var patterns: Control
 var worldsmith: Control
+# Which authored document this is, for whatever is kept beside it. It lasts through edits, Undo,
+# Save under any name, Flatten, Restore start and Breakable. Every other start is another document,
+# and so is the same file opened again: nothing in a file says it is the one that was open.
+var document_id := ""
+var _same_document_serial := 0
+var _carried_versions := {}
 
 var layouts: Node
 
@@ -783,6 +789,8 @@ func _carried(play_on: bool = false) -> Dictionary:
 	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
 	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
+	kept["document_id"] = document_id
+	kept["versions"] = worldsmith.variants.slots if is_instance_valid(worldsmith) else _carried_versions
 	if breakable != null: kept["breakable"] = breakable.choices()
 	if camera_navigation != null: kept["map_views"] = camera_navigation.map_views()
 	return kept
@@ -798,6 +806,10 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
 	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
+	if not str(carried.get("document_id","")).is_empty():
+		document_id = carried.document_id
+		_same_document_serial = _pending_request_serial
+		_carried_versions = carried.get("versions",{})
 	_pending_generator_install = carried.get("generator_install","")
 	_generated_save_name = carried.get("generated_save_name","")
 	_pending_places_save_path = carried.get("places_save_path","")
@@ -870,6 +882,8 @@ func open_worldsmith() -> bool:
 		worldsmith = load("res://scripts/worldsmith/worldsmith.gd").new()
 		studio.left.add_child(worldsmith)
 		worldsmith.mount(studio,self)
+		if not _carried_versions.is_empty(): worldsmith.variants.slots = _carried_versions
+		_carried_versions = {}
 	return worldsmith.open()
 
 
@@ -1930,6 +1944,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_places_save_path = ""
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
 	_test_replacement_serial = _pending_request_serial if not preserve and not applied.is_empty() else 0
+	if preserve or retain_layers: _same_document_serial = _pending_request_serial
 	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
@@ -2097,6 +2112,10 @@ func installed(candidate: Dictionary) -> void:
 	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
 	applied.erase(PaintContext.KEY)
+	if document_id.is_empty() or installed_request_serial <= 0 or installed_request_serial != _same_document_serial:
+		document_id = Crypto.new().generate_random_bytes(16).hex_encode()
+		_carried_versions = {}
+	_same_document_serial = 0
 	if is_instance_valid(foreground):
 		foreground.install(applied.get("structures",{}).get("foreground",[]),true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)

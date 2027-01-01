@@ -41,6 +41,7 @@ var skip: Array = []
 var behind := {}                      # stock left behind, "layer:value"
 # The piece in hand.
 var source := {}                    # as it came from the shelf
+var lifted := {}                    # when it is being moved: {asset, area, fence}. It still stands there.
 var piece := {}                     # as it would go in
 var turns := 0
 var mirror := false
@@ -54,6 +55,8 @@ var snap := 1
 var again := false
 var found := {}                     # the last survey
 var meeting := {}
+var _refusal := ""                  # the map's last no, and the place it was said about
+var _refused_at := NOWHERE
 var sockets: Array = []             # of pieces placed since this map was opened
 var last := {}                      # the last placed piece and where
 var _serial := 7001
@@ -182,6 +185,9 @@ func close() -> void:
 	drag = {}
 	overlay.hide()
 	corner = NOWHERE
+	if not lifted.is_empty():
+		_let_go()
+		page = "select"
 	if selection.area.has_area(): wb.paint_editor.selection = selection.area
 	if not _tool_before.is_empty() and wb.paint_editor.tool_name() == "Select": wb.paint_editor.select_tool(_tool_before)
 	if not studio.is_queued_for_deletion():
@@ -193,7 +199,7 @@ func close() -> void:
 func cancel() -> void:
 	drag = {}
 	mark = ""
-	if page == "place": show_page("shelf" if not source.is_empty() else "select")
+	if page == "place": show_page("shelf" if not source.is_empty() and lifted.is_empty() else "select")
 	_sync()
 
 
@@ -221,19 +227,25 @@ func _follow_world() -> void:
 	sockets.clear()
 	last = {}
 	corner = NOWHERE
+	if not lifted.is_empty():
+		_let_go()
+	if opened: show_page(page if page in ["select","shelf","try"] else "select")
 
 
 func _process(delta: float) -> void:
 	if studio.scene_mode: close(); return
 	_follow_world()
-	if page == "place" and corner != NOWHERE:
+	if page == "place" and corner != NOWHERE and not wb.busy():
 		_rest += delta
+		_hold_on()
 		if found.get("corner",NOWHERE) != corner or found.get("fence",{}) != placement.fence(): _look()
 	if page == "try": variants.refresh()
 
 
 func show_page(id: String) -> void:
 	if id == "piece" and not pick_up(): id = "select"
+	# Turning to another page lets go of a piece being moved. It is still where it was.
+	if id != "place" and not lifted.is_empty(): _let_go()
 	if id == "place" and piece.is_empty():
 		say("Pick a piece from the shelf first.",true)
 		id = "shelf"
@@ -244,6 +256,14 @@ func show_page(id: String) -> void:
 	if id == "shelf": fill_shelf()
 	if id == "place" and wb.strata_play_edit_reason() != "" and is_instance_valid(wb.strata) and wb.strata.active_layer() != "play": wb.strata.select_layer("play")
 	_sync()
+
+
+func _let_go() -> void:
+	lifted = {}
+	source = {}
+	piece = {}
+	corner = NOWHERE
+	placement.lift({},Rect2i())
 
 
 func _sync() -> void:
@@ -271,7 +291,7 @@ func _build_select(box: VBoxContainer) -> void:
 	_ui.hand = _button(line,"Place a copy",copy_in_hand,"Take a copy in hand without keeping it. Ctrl+D")
 	line = _row(box)
 	_ui.wipe = _button(line,"Clear it",clear_selected,"Take this part out of the map, its lamps and ties too. Delete")
-	_ui.move = _button(line,"Move it",move_selected,"Clear it here and take it in hand. Two steps in Undo.")
+	_ui.move = _button(line,"Move it",move_selected,"Take it in hand. It stays here until you put it down, and then goes in one step. Esc leaves it. G")
 	line = _row(box)
 	_button(line,"Last placed",select_last,"Select the piece you placed last, to change it or keep a version")
 	_button(line,"None",func() -> void:
@@ -361,10 +381,37 @@ func _clear() -> bool:
 func clear_selected() -> void: _clear()
 
 
+## The selection in hand, and still on the map. Only an accepted place clears where it stood.
 func move_selected() -> void:
 	if not pick_up(): return
-	var held := draft.duplicate(true)
-	if _clear(): _waiting.hand = held
+	var why := _tethered()
+	if not why.is_empty(): say(why,true); return
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false}
+	corner = selection.area.position
+	take_in_hand(draft,true)
+
+
+# What holds the selection to the rest of the map, or the rest to it. A copy can name such a thing
+# and leave it; moving the piece would have to cut it.
+func _tethered() -> String:
+	for row: Dictionary in blocked: return "%s: %s" % [row.id,row.why]
+	for row: Dictionary in relations:
+		if row.kind == Capture.Kind.SOCKET: return "%s hangs from outside the selection. Select its support too, or place a copy." % row.id
+		if row.kind != Capture.Kind.LEFT_OUT or row.why == "Left out by you.": continue
+		if row.owner == "structures": return "%s holds something outside the selection. Select that too, or place a copy." % row.id
+		if row.id == "Valve": return "A valve here belongs to the map's liquid circuit and cannot move with the piece."
+	return ""
+
+
+# Edits elsewhere do not matter to a piece in hand. An edit to the piece itself does.
+func _hold_on() -> void:
+	# While an edit is under way its owners are not all done. Ask when they are.
+	if lifted.is_empty() or lifted.gone or wb.busy() or lifted.fence == placement.fence(): return
+	var got := Capture.take(wb,planes,lifted.area,selection.mask,skip,"Untitled piece",selection.rear,behind)
+	lifted.fence = placement.fence()
+	lifted.gone = selection.area != lifted.area or got.has("error") or not got.blocked.is_empty() \
+		or ["play","rear","lights","structures"].any(func(key: String) -> bool: return got.asset[key] != lifted.asset[key])
+	_stale()
 
 
 # ---- piece -----------------------------------------------------------------------------------
@@ -800,7 +847,8 @@ func _build_place(box: VBoxContainer) -> void:
 	_button(line,"Let go",cancel,"Esc")
 
 
-func take_in_hand(asset: Dictionary) -> void:
+func take_in_hand(asset: Dictionary, moving := false) -> void:
+	if not moving: lifted = {}
 	source = asset.duplicate(true)
 	turns = 0
 	mirror = false
@@ -822,6 +870,7 @@ func _make() -> bool:
 		say(made.error,true)
 		return false
 	piece = made.asset
+	placement.lift(Assembly.without(lifted.asset,left_out) if not lifted.is_empty() else {},lifted.get("area",Rect2i()))
 	placement.use(piece)
 	if not was.is_empty() and corner != NOWHERE: corner += Assembly.origin_of(was)-Assembly.origin_of(piece)
 	_stale()
@@ -842,6 +891,7 @@ func turn(by: int) -> void:
 
 
 func fit(by: int) -> void:
+	if not lifted.is_empty(): say("A piece being moved keeps its length. Place a copy to change it.",true); return
 	var was := modules
 	modules = maxi(1,modules+by)
 	if not _make(): modules = was
@@ -857,9 +907,10 @@ func drop() -> void:
 
 
 func _sync_place() -> void:
-	_ui.hand_name.text = str(source.title).to_upper()
+	_ui.hand_name.text = ("" if lifted.is_empty() else "Moving ").to_upper()+str(source.title).to_upper()
+	_ui.go.text = "Place" if lifted.is_empty() else "Move here"
 	_ui.flip.set_pressed_no_signal(mirror)
-	_ui.fit_row.visible = source.has("fit")
+	_ui.fit_row.visible = source.has("fit") and lifted.is_empty()
 	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
 	for child: Node in _ui.hold.get_children():
 		_ui.hold.remove_child(child)
@@ -889,6 +940,7 @@ func _sync_place() -> void:
 	_ui.any.set_pressed_no_signal(policy.any_support)
 	_ui.any.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join"))
 	_ui.again.set_pressed_no_signal(again)
+	_ui.again.visible = lifted.is_empty()
 	_ui.layers.visible = (not source.rear.is_empty() or not source.lights.is_empty()) and not (is_instance_valid(wb.strata) and wb.strata.enabled())
 	_report()
 
@@ -897,6 +949,7 @@ func _look() -> void:
 	found = placement.survey(corner,policy)
 	found.fence = placement.fence()
 	var stop := placement.obstacle()
+	if stop.is_empty() and lifted.get("gone",false): stop = "What you took in hand has changed where it stands. Let go and take it again."
 	if not stop.is_empty(): found.conflicts.push_front({"owner":"","why":stop,"box":Rect2i()})
 	_report()
 
@@ -906,7 +959,7 @@ func _report() -> void:
 		_ui.counts.text = ""
 		_ui.trouble.text = ""
 		_ui.go.disabled = true
-		say("Move over the map. Click places it. Arrows nudge.")
+		say("Move over the map. Click places it. Arrows nudge." if lifted.is_empty() else "It stays where it is until you put it down. Esc leaves it there.")
 		return
 	var sums := {"added":0,"replaced":0,"kept":0,"cleared":0}
 	for id: String in found.counts: for key: String in sums: sums[key] += found.counts[id][key]
@@ -916,20 +969,29 @@ func _report() -> void:
 	for line: String in found.notes.slice(0,3): told.append("· "+line)
 	_ui.trouble.text = "\n".join(told)
 	_ui.go.disabled = not found.conflicts.is_empty() or wb.busy()
+	# What an owner said last stays to be read until the piece is moved.
+	if not _refusal.is_empty() and corner == _refused_at and found.conflicts.is_empty(): say(_refusal,true); return
+	_refusal = ""
 	say("Ready. Click places it." if found.conflicts.is_empty() else "It cannot go here yet.",not found.conflicts.is_empty())
 
 
 func place_now() -> bool:
-	if corner == NOWHERE: return say("Move over the map first.",true)
+	if corner == NOWHERE or piece.is_empty(): return say("Take a piece in hand and move over the map first.",true)
 	if is_instance_valid(wb.light_rig) and not wb.light_rig._commit.is_stopped(): wb.light_rig.commit()
+	_hold_on()
+	if lifted.get("gone",false):
+		_look()
+		return false
 	var plan := placement.prepare(corner,policy)
 	if not plan.ok:
 		found = plan
 		_report()
 		return false
 	_serial += 1
-	_waiting = {"what":"place","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
-	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence)
+	_refusal = ""
+	_waiting = {"what":"place" if lifted.is_empty() else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
+	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
+		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area},placement.going(),placement.fence)
 	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
 		_waiting = {}
 		return say(str(wb.paint_editor._message),true)
@@ -942,24 +1004,28 @@ func _answered(token: int, receipt: Dictionary) -> void:
 	_waiting = {}
 	_stale()
 	if receipt.get("status") != "completed" or not receipt.get("recorded",true):
-		say(str(receipt.get("reason","The map refused it.")),true)
+		_refusal = str(receipt.get("reason","The map refused it."))
+		_refused_at = corner
+		say(_refusal,true)
 		return
 	if job.what == "clear":
 		draft = {}
-		if job.has("hand"): take_in_hand(job.hand)
-		else:
-			selection.clear()
-			if page != "select": show_page("select")
-			else: _sync()
-			say("Cleared. Ctrl+Z brings all of it back.")
+		selection.clear()
+		if page != "select": show_page("select")
+		else: _sync()
+		say("Cleared. Ctrl+Z brings all of it back.")
 		return
+	if job.what == "move":
+		# Sockets that stood there have gone along.
+		sockets = sockets.filter(func(s: Dictionary) -> bool: return not lifted.area.has_point(s.cell))
+		_let_go()
 	last = {"area":Rect2i(job.corner,Assembly.size_of(job.piece)),"piece":job.piece,"digest":job.digest}
 	for socket: Dictionary in job.piece.sockets:
 		if not socket.has("join"): sockets.append({"id":socket.id,"kind":socket.kind,"facing":socket.facing,"cell":job.corner+Vector2i(socket.at[0],socket.at[1]),"edition":wb.paint_editor.completed_actions})
 	nudge = Vector2i.ZERO
-	if not again: select_last()
+	if not again or job.what == "move": select_last()
 	else: _sync()
-	say("Placed “%s”. Ctrl+Z takes all of it back." % job.piece.title)
+	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
 
 
 ## The finished picture stands in for the drawn ghost once the pointer rests and nothing is wrong.
@@ -1104,6 +1170,9 @@ func key_input(event: InputEvent) -> bool:
 		KEY_DELETE:
 			if page not in ["select","piece"] or not selection.area.has_area(): return false
 			clear_selected()
+		KEY_G:
+			if page != "select" or not selection.area.has_area(): return false
+			move_selected()
 		KEY_R:
 			if page != "place": return false
 			turn(-1 if event.shift_pressed else 1)

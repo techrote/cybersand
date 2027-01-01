@@ -121,6 +121,11 @@ func _ghost() -> void:
 		_sheets.clear()
 		for id: String in asset.rear: _sheets[id] = sheet(asset.rear[id],size_,asset.play.cells)
 		if not asset.play.cells.is_empty(): _sheets.play = sheet(asset.play,size_)
+	if not smith.lifted.is_empty():
+		var home := _box(smith.lifted.area)
+		draw_rect(home,Color(0.03,0.05,0.07,0.45))
+		_frame(home,GOLD)
+		_label(Vector2(home.position.x,home.end.y+14.0),"stands here until you put it down",GOLD)
 	var area := Rect2i(smith.corner,size_)
 	var wb: Control = smith.wb
 	var layered: bool = is_instance_valid(wb.strata) and wb.strata.enabled()

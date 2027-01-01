@@ -22,6 +22,7 @@ var fence := {}
 var check: Callable               # asked for the fence once, at the first commit
 var applied := false
 var refused := ""
+var refusal := ""                # known before the first commit: answered there, like any other
 var _undo: Array[Callable] = []
 var _forward := true
 
@@ -60,6 +61,56 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> 
 	if not plan.surfaces.is_empty():
 		var before: Dictionary = bench.strata.surfaces().duplicate(true)
 		out.surfaces = {"before":before,"after":before.merged(plan.surfaces,true)}
+	return out
+
+
+## Takes a part of this map from one place to another. Its ties, hung pieces, whole support zones
+## and lamps stay the same ones, under the same names and in the same order, somewhere else. A
+## zone that reaches past the piece stays, and the part that came along gets a name of its own.
+static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gone: Dictionary, fence_now: Callable) -> RefCounted:
+	var bare := plan.duplicate(false)
+	bare.structures = {}
+	bare.lights = []
+	bare.surfaces = {}
+	var out: RefCounted = from_plan(bench,bare,fence_now)
+	out.label = "Move "+str(plan.title)
+	if not plan.structures.is_empty():
+		var before: Dictionary = bench.applied.structures.duplicate(true)
+		var after := before.duplicate(true)
+		for table: String in ["regions","joins","foreground"]:
+			for row: Dictionary in plan.structures[table]:
+				if not gone.has(row.id):
+					var part := row.duplicate(true)
+					part.id = _fresh_id(row.id)
+					out.identities[row.id] = part.id
+					after[table].append(part)
+					continue
+				out.identities[row.id] = row.id
+				for own: Dictionary in after[table]:
+					if own.id != row.id: continue
+					for key: String in ["a","b","ma","mb","box","material","com_x","com_y"]: if row.has(key): own[key] = row[key].duplicate() if row[key] is Array else row[key]
+		# Worth as much as where it stood, whatever zone it has come into.
+		for i: int in after.joins.size():
+			var own: Dictionary = after.joins[i]
+			if not gone.has(own.id): continue
+			var was := Structures.effective(before,Structures.point(before.joins[i].b),int(before.joins[i].mb),before.joins[i])
+			var now := Structures.effective(after,Structures.point(own.b),int(own.mb),own)
+			for key: String in Structures.LOCAL_FIELDS.joins: if was[key] != now[key]: own[key] = was[key]
+		out.structures = {"before":before,"after":after}
+	if not plan.lights.is_empty():
+		var before: Array = bench.strata.placed_lights().duplicate(true)
+		var after := before.duplicate(true)
+		var used := {}
+		for n: int in plan.lights.size():
+			var there: Dictionary = lifted.asset.lights[n].duplicate(true)
+			there.at = [there.at[0]+lifted.area.position.x,there.at[1]+lifted.area.position.y]
+			for i: int in before.size():
+				if used.has(i) or CyberLightFixtures.canonical([before[i]]) != CyberLightFixtures.canonical([there]): continue
+				used[i] = true
+				after[i] = plan.lights[n]
+				break
+		if used.size() != plan.lights.size(): out.refusal = "A lamp of the piece is no longer where it was. Take it in hand again."
+		out.lights = {"before":before,"after":CyberLightFixtures.canonical(after)}
 	return out
 
 
@@ -125,6 +176,7 @@ func _stands(forward: bool) -> String:
 func apply(forward: bool) -> String:
 	refused = ""
 	_undo.clear()
+	if not refusal.is_empty(): return _back(refusal)
 	if check.is_valid():
 		if check.call() != fence: return _back("The map changed after the preview. Look again and place it.")
 		check = Callable()       # from here on the chronology vouches for it

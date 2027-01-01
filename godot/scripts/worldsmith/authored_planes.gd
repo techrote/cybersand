@@ -89,8 +89,10 @@ func forget() -> void:
 
 
 ## Three bytes a cell, row by row. The part of `area` outside the canvas reads as open.
-func bytes(plane: String, area: Rect2i) -> PackedByteArray:
-	var whole := image(plane)
+func bytes(plane: String, area: Rect2i) -> PackedByteArray: return region(image(plane),area)
+
+
+static func region(whole: Image, area: Rect2i) -> PackedByteArray:
 	if Rect2i(Vector2i.ZERO,whole.get_size()).encloses(area): return whole.get_region(area).get_data()
 	var out := Image.create_empty(area.size.x,area.size.y,false,Image.FORMAT_RGB8)
 	var seen := area.intersection(Rect2i(Vector2i.ZERO,whole.get_size()))
@@ -98,8 +100,10 @@ func bytes(plane: String, area: Rect2i) -> PackedByteArray:
 	return out.get_data()
 
 
-func at(plane: String, cell: Vector2i) -> int:
-	var whole := image(plane)
+func at(plane: String, cell: Vector2i) -> int: return value(image(plane),cell)
+
+
+static func value(whole: Image, cell: Vector2i) -> int:
 	if not Rect2i(Vector2i.ZERO,whole.get_size()).has_point(cell): return 0
 	var c := whole.get_pixelv(cell)
 	return c.r8 | c.g8 << 8 | c.b8 << 16

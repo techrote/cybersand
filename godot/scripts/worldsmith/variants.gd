@@ -16,6 +16,7 @@ var slots := {"A":{},"B":{}}
 var wanted := {}                 # owners to take over
 var _ui := {}
 var _trying := ""
+var _tried := ""                # the document the version being tried belongs to
 var _serial := -1
 var _shown: Window
 
@@ -43,13 +44,23 @@ func build(box: VBoxContainer) -> void:
 ## The authored start, detached. Baselines are never edited in place, so that one is shared.
 func snapshot() -> Dictionary:
 	var wb: Control = smith.wb
-	return {"setup":wb.authored_start().duplicate(true),"generated":wb._generated_active.duplicate(true),"baseline":wb._material_baseline.duplicate(false),
+	return {"origin":wb.document_id,"setup":wb.authored_start().duplicate(true),"generated":wb._generated_active.duplicate(true),"baseline":wb._material_baseline.duplicate(false),
 		"document":wb.strata.layer_owner.document() if is_instance_valid(wb.strata) and wb.strata.has_document() else {},"map":str(wb._name.text),"seen":{},"time":Time.get_time_string_from_system().left(5)}
+
+
+## Kept from the map that is open now. Size and name say nothing about that.
+func ours(slot: String) -> bool: return not slots[slot].is_empty() and slots[slot].get("origin","") == smith.wb.document_id and not smith.wb.document_id.is_empty()
+
+
+func _foreign(slot: String) -> String:
+	return "" if slots[slot].is_empty() or ours(slot) else "Version %s was kept from “%s” before another map was opened. It cannot stand for this one. Keep a new version to compare." % [slot,slots[slot].map]
 
 
 func pin(slot: String) -> void:
 	var stop: String = smith.wb._save_block_reason()
 	if not stop.is_empty(): smith.say(stop,true); return
+	# A first version of this map starts a comparison of its own.
+	for other: String in slots: if not ours(other): slots[other] = {}
 	slots[slot] = snapshot()
 	sync()
 	smith.say("Version %s kept. Change the map and keep the other one." % slot)
@@ -105,6 +116,7 @@ static func _rows(a: Array, b: Array, name: Callable) -> String:
 
 ## owner -> a line in words, for what differs.
 static func differences(a: Dictionary, b: Dictionary) -> Dictionary:
+	if a.get("origin","") != b.get("origin",""): return {"error":"These are versions of different maps."}
 	if Setup.extent_of(a.setup) != Setup.extent_of(b.setup): return {"error":"These are different maps."}
 	var out := {"area":Rect2i()}
 	for id: String in ["play"]+(Assembly.REAR if not a.document.is_empty() and not b.document.is_empty() else []):
@@ -128,6 +140,7 @@ static func differences(a: Dictionary, b: Dictionary) -> Dictionary:
 func _line(slot: String) -> String:
 	var record: Dictionary = slots[slot]
 	if record.is_empty(): return "Nothing kept yet."
+	if not ours(slot): return "From “%s”, which is no longer open. Keep a new one to compare this map." % record.map
 	return "%s · %s\n%s" % [record.map,record.time,told(record.seen)]
 
 
@@ -142,13 +155,13 @@ static func told(seen: Dictionary) -> String:
 func sync() -> void:
 	for slot: String in slots:
 		_ui[slot+"text"].text = _line(slot)
-		_ui[slot+"try"].disabled = slots[slot].is_empty()
-		_ui[slot+"take"].disabled = slots[slot].is_empty()
+		for act: String in ["try","take"]:
+			_ui[slot+act].disabled = not ours(slot)
 	for child: Node in _ui.parts.get_children():
 		_ui.parts.remove_child(child)
 		child.queue_free()
 	var found := {}
-	if not slots.A.is_empty() and not slots.B.is_empty(): found = differences(slots.A,slots.B)
+	if ours("A") and ours("B"): found = differences(slots.A,slots.B)
 	for id: String in OWNERS:
 		if not found.has(id): continue
 		var line := CheckBox.new()
@@ -165,11 +178,13 @@ func sync() -> void:
 func attempt(slot: String) -> void:
 	var record: Dictionary = slots[slot]
 	if record.is_empty(): return
+	if not ours(slot): smith.say(_foreign(slot),true); return
 	var test: Node = smith.wb.test_play
 	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty()):
 		smith.say(str(smith.wb.message),true)
 		return
 	_trying = slot
+	_tried = record.origin
 	_serial = test.result_serial
 	smith.say("Trying version %s. Close the copy to come back." % slot)
 
@@ -178,10 +193,12 @@ func refresh() -> void:
 	if _trying.is_empty() or smith.wb.test_play.result_serial == _serial: return
 	var result: Dictionary = smith.wb.test_play.last_result
 	var seen: Dictionary = result.get("seen",{}).duplicate()
-	seen.ok = bool(result.get("ok",false)) and not result.get("seen",{}).is_empty()
-	slots[_trying].seen = seen
-	smith.say("Version %s: %s" % [_trying,told(seen)])
+	var slot := _trying
 	_trying = ""
+	if not ours(slot) or slots[slot].origin != _tried: return
+	seen.ok = bool(result.get("ok",false)) and not result.get("seen",{}).is_empty()
+	slots[slot].seen = seen
+	smith.say("Version %s: %s" % [slot,told(seen)])
 	sync()
 
 
@@ -189,6 +206,7 @@ func refresh() -> void:
 func adoption(slot: String) -> Dictionary:
 	var now := snapshot()
 	var record: Dictionary = slots[slot]
+	if not ours(slot): return {"error":_foreign(slot)}
 	if Setup.extent_of(now.setup) != Setup.extent_of(record.setup): return {"error":"That version belongs to another map."}
 	var stop: String = smith.placement.obstacle()
 	if not stop.is_empty(): return {"error":stop}
@@ -224,7 +242,7 @@ func adopt(slot: String) -> void:
 
 
 func show_both() -> void:
-	if slots.A.is_empty() or slots.B.is_empty(): smith.say("Keep two versions first.",true); return
+	if not ours("A") or not ours("B"): smith.say("Keep two versions of this map first.",true); return
 	var found := differences(slots.A,slots.B)
 	if found.has("error"): smith.say(found.error,true); return
 	if not is_instance_valid(_shown):
