@@ -166,3 +166,9 @@
 - Same current-main legacy runtime raw blob abaa993d, retained native World, isolated DevRig. Shared simultaneous placement of two paid independent virtual U24 entities; native input/output is a single location, unlike disjoint control.
 - Shared first owner 16 then second 16, 33rd feed retained; separate both 16, 17th both feeds retained. No duplicate writes or stock mint, actual pocket readback and six cooldown/retirement turns per round.
 - 1174/1174 checks, 352 real native ticks, exit0, empty stderr. Diagnostic overlap is an authoring caveat, not a design recommendation; separate visible ports recommended. No physical frame, native host UI, full build, or production edits. Next distinct installed equipment interaction or ordinary finite construction flow, not another overlap test.
+
+## 2027-01-01 05:45 UTC - EL-026 virtual dual-port preflight
+
+- Exact current-main legacy runtime blob abaa993d and retained native World verified in isolated DevRig. Four arms with absent/wrong input and separately obstructed products, exact same paid virtual U25 identity.
+- Missing input takes priority; fixing only it leaves both inputs retained and blocked-output. Clear the obstruction for one accepted cycle, then deliberately leave one product from it while feeding both new input slots. Cooldown expiry still leaves both inputs and previous product untouched until clearing the remaining output; second native cycle accepted, stock 14 and two cycles.
+- 956/956 actual checks, 72 World turns, exit0 and empty stderr. Explicit discrete authored feed and removed products, no inventory or exact liquid-mass claim; no broad late-refusal atomicity, no production changes or full host/UI qualification. Next distinct equipment investigation, not repeat of paired port or shared stock.

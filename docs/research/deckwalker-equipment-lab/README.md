@@ -49,5 +49,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-025](EL-025.md) | Native shared virtual U24 port vs separate owner ports; stock exhaustion | 1174 checks, 352 native turns; exact 32 slots per arm, extra feed retained. |
 
+| [EL-026](EL-026.md) | Native virtual U25 dual-port preflight, live feed/obstruction recovery and retained product backpressure | 956 checks, 72 actual native turns; two independently accepted batches per arm; no general late-refusal atomicity. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
