@@ -1,0 +1,7 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"open","before_enable_bins":[0,1,255,0],"native_before":[0,0],"stored":[1,1]}
+{"after_bins":[0,1,255,0],"arm":"open","cycles":[1,1],"native":[255,1],"states":["empty","empty"],"stored":[0,0]}
+{"arm":"sand-blocked","before_enable_bins":[0,1,255,0],"native_before":[0,0],"stored":[1,1]}
+{"after_bins":[0,1,255,0],"arm":"sand-blocked","cycles":[1,0],"native":[255,0],"states":["empty","blocked_output"],"stored":[0,1]}
+EL033 checks=384 failures=0 actual_native_turns=46

@@ -198,3 +198,8 @@
 ## 2027-01-01 11:45 UTC - EL-032 ordinary tool budget
 
 - Exact #1096 native ordinary runtime f5781ce2 with retained DevRig Windows DLL 4986bf6b; eight independent unobstructed fictional Foam bays. One owner alone 28; concurrent 28/28/28/28/16/0/0/0, lane assignment reversed follows owner order, deterministic repeat. Same 128 writes/2048 reads, source count matches native slots, partial accepted charges full 0.85/cooldown while zero blocked free. Ordinary next-turn retry from the previously blocked last owner gives 28 with no refusals, partially accepted owner still cooling down. 159/159 checks, five native World turns, exit0, empty stderr. No fairness, native physical owner, full host/UI or production changes.
+
+## 2027-01-01 14:45 UTC — EL-033 independent finite storage bins
+
+- Exact #1096 parent b0cdd954a48c5e10e4e89fab667eb064edd53a56; #1095 admitted merge 5e48a46470f156cd2e1b8aa67a73dcd24f253c81 and four raw Industry script blobs checked. Retained native Windows DLL 4986bf6b, isolated one-worker headless World; no production changes.
+- Full matching Water/Sand bins reject ordinary unloads while separate material bins accept. Each owner holds one of each; after two matching loads back to machines, repeated loads fail even with the other bin/owner full. Native open both discharges 255 Water plus one Sand; matched Sand-blocked arm retains Sand in the machine, while Water discharges independently. Actor bins unchanged, exact whole-world material custody throughout. 384/384 checks, 46 World turns, exit0, empty stderr. No UI, actual player movement, physical process or full-host qualification claim.

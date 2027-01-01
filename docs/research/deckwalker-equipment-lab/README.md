@@ -63,5 +63,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-032](EL-032.md) | Native shared per-update material budget: partial pulse and explicit retry | 159/159 native checks, 5 World turns; 128 writes/2048 reads, owner-order allocation, partial full-cost versus zero free, next-turn real retry. No physical owner/UI claim. |
 
+| [EL-033](EL-033.md) | Finite independent Water and Sand actor bins, matching stock refusals and native storage discharge | 384/384 actual native checks, 46 World turns; both bins can fill independently, opposite-bin/other-owner stock never supplies matching load; blocked Sand retains one slot, independent Water emits 255. No UI or production change. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
