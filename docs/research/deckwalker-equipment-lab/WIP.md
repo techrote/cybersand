@@ -194,3 +194,7 @@
 ## 2027-01-01 10:45 UTC - EL-031 virtual station bay admission
 
 - Exact #1096 ordinary runtime f5781ce2, retained Linux native artifact d204cc30 (WaveFlow producer, not fresh branch build). Per-owner four-slot refusal leaves charge/cooldown unaffected beyond ordinary recharge; second owner deploys with global spare. At sixteen global slots, lower-index release admits later claimant in same turn; reverse order refuses charge-free then accepts next-turn retry. New identity processes authored Stone to retained Sand, exactly one source/one sink/two writes, stock 15/16. 282/282 native checks, 104 World turns, exit0, empty stderr. No physical ownership/GUI, fair-arbitration, or production changes.
+
+## 2027-01-01 11:45 UTC - EL-032 ordinary tool budget
+
+- Exact #1096 native ordinary runtime f5781ce2 with retained DevRig Windows DLL 4986bf6b; eight independent unobstructed fictional Foam bays. One owner alone 28; concurrent 28/28/28/28/16/0/0/0, lane assignment reversed follows owner order, deterministic repeat. Same 128 writes/2048 reads, source count matches native slots, partial accepted charges full 0.85/cooldown while zero blocked free. Ordinary next-turn retry from the previously blocked last owner gives 28 with no refusals, partially accepted owner still cooling down. 159/159 checks, five native World turns, exit0, empty stderr. No fairness, native physical owner, full host/UI or production changes.

@@ -1,0 +1,8 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"arm":"single-late-owner","lane_count":[0,0,0,0,0,0,0,28],"owner_charge":[100.0,100.0,100.0,100.0,100.0,100.0,100.0,99.15],"owner_results":["none","none","none","none","none","none","none","applied"],"reads":379,"refused_reads":0,"refused_writes":0,"total":28,"writes":28}
+{"arm":"all-eight-forward","lane_count":[28,28,28,28,16,0,0,0],"owner_charge":[99.15,99.15,99.15,99.15,99.15,100.0,100.0,100.0],"owner_results":["applied","applied","applied","applied","applied","blocked","blocked","blocked"],"reads":2048,"refused_reads":17,"refused_writes":28,"total":128,"writes":128}
+{"arm":"next-turn-retry","late_charge":99.15,"late_lane":28,"partial_charge":99.55,"partial_cooldown":0.0133333333333333,"read_refusals":0,"write_refusals":0,"writes":28}
+{"arm":"all-eight-reverse","lane_count":[0,0,0,16,28,28,28,28],"owner_charge":[99.15,99.15,99.15,99.15,99.15,100.0,100.0,100.0],"owner_results":["applied","applied","applied","applied","applied","blocked","blocked","blocked"],"reads":2048,"refused_reads":18,"refused_writes":26,"total":128,"writes":128}
+{"arm":"all-eight-repeat","lane_count":[28,28,28,28,16,0,0,0],"owner_charge":[99.15,99.15,99.15,99.15,99.15,100.0,100.0,100.0],"owner_results":["applied","applied","applied","applied","applied","blocked","blocked","blocked"],"reads":2048,"refused_reads":17,"refused_writes":28,"total":128,"writes":128}
+EL032 checks=159 failures=0 actual_native_turns=5

@@ -61,5 +61,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-031](EL-031.md) | Virtual station bay capacity and same-turn release/claim ordering | 282/282 native checks, 104 World turns; per-owner/global limits, ordered release/retry, recovered slot performs one retained Stone-to-Sand cycle. No physical owner/UI claim. |
 
+| [EL-032](EL-032.md) | Native shared per-update material budget: partial pulse and explicit retry | 159/159 native checks, 5 World turns; 128 writes/2048 reads, owner-order allocation, partial full-cost versus zero free, next-turn real retry. No physical owner/UI claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 
