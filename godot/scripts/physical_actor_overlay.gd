@@ -91,6 +91,54 @@ func receive_light(light: Dictionary) -> void:
 	if art != null and art.visible: art.receive_light(light)
 
 
+## What this frame's actors cast: the painted sprites where there are any, otherwise the real part shapes. Nearest the middle
+## of the window first. Poses are the drawn ones, interpolation included.
+func casters(window: Rect2) -> Array:
+	if not visible: return []
+	var found := {}
+	for part: Dictionary in _parts:
+		var id := int(part.actor_id)
+		if not found.has(id): found[id] = {"id":id,"box":Rect2(),"rows":PackedFloat32Array(),"painted":_painted_by_art(part)}
+		var entry: Dictionary = found[id]
+		if entry.painted: continue
+		var pose: Transform2D = part.transform
+		var disc := str(part.get("shape","rectangle")) == "circle"
+		CyberActorShadows.part(entry.rows,pose,Vector2(part.size),2 if disc else 1)
+		_grow(entry,pose,Vector2(part.size)*0.5)
+		if part.get("markings","") == "pixeltank_scout":
+			for roller: Vector2 in part.rollers:
+				CyberActorShadows.part(entry.rows,Transform2D(0.0,pose*roller),Vector2.ONE*2.0*float(part.radius),2)
+				_grow(entry,Transform2D(0.0,pose*roller),Vector2.ONE*float(part.radius))
+	var out := []
+	for id: int in found:
+		var entry: Dictionary = found[id]
+		if entry.painted:
+			entry.rows = art.casters.get(id,PackedFloat32Array())
+			for i: int in range(0,entry.rows.size(),CyberActorShadows.ROW):
+				# Inverse axes back to the sprite's half extents, as a box round it.
+				var back := Transform2D(Vector2(entry.rows[i],entry.rows[i+2]),Vector2(entry.rows[i+1],entry.rows[i+3]),Vector2.ZERO)
+				var ahead := back.affine_inverse()
+				ahead.origin = Vector2(entry.rows[i+4],entry.rows[i+5])
+				_grow(entry,ahead,Vector2(0.5,0.5))
+		entry.count = entry.rows.size()/CyberActorShadows.ROW
+		if entry.count > 0 and entry.box.grow(1.0).intersects(window): out.append(entry)
+	var middle := window.get_center()
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.box.get_center().distance_squared_to(middle) < b.box.get_center().distance_squared_to(middle))
+	var left := CyberActorShadows.PARTS
+	var some := []
+	for entry: Dictionary in out:
+		if some.size() >= CyberActorShadows.MOST or entry.count > left: break
+		left -= entry.count
+		some.append(entry)
+	return some
+
+
+func _grow(entry: Dictionary, pose: Transform2D, half: Vector2) -> void:
+	var reach := pose.x.abs()*half.x+pose.y.abs()*half.y
+	var box := Rect2(pose.origin-reach,reach*2.0).grow(0.5)
+	entry.box = box if not entry.box.has_area() else entry.box.merge(box)
+
+
 func _painted_by_art(part: Dictionary) -> bool:
 	return art != null and art.visible and art.drawn.has(int(part.actor_id))
 

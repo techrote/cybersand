@@ -7,10 +7,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENGINE = os.environ.get('GODOT_BIN') or r'C:\Godot47\Godot_v4.7-stable_win64_console.exe'
 SCENES = {
+    'night-works:runner': dict(breakable=True, views=[[16, 302, 288, 162, 'runner']], steps=[['run', 60], ['still', 'stands'], ['key', 'D', 30], ['still', 'walks'], ['key', 'D', 24], ['still', 'further']]),
+    'night-garden:runner': dict(breakable=True, views=[[16, 302, 288, 162, 'runner']], steps=[['run', 60], ['key', 'D', 20], ['still', '']]),
+    'pressure:runner': dict(breakable=True, views=[[930, 440, 256, 144, 'runner']], steps=[['run', 40], ['key', 'A', 24], ['still', '']]),
     'night-works': dict(breakable=True, views=[[200, 182, 480, 270, 'door'], [540, 20, 480, 270, 'roof']], steps=[['still', 'shut'], ['blast', 434, 370, 5], ['run', 110], ['still', 'open'], ['light', 0, 'aim', -9.0], ['still', 'moved']]),
     'night-garden': dict(breakable=True, views=[[430, 180, 480, 270, 'hall'], [200, 182, 480, 270, 'door']]),
     'depth-lab': dict(breakable=True, views=[[20, 180, 480, 270, 'twins'], [500, 176, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 616, 118, 8], ['run', 42], ['still', 'falling'], ['run', 200], ['still', 'settled']]),
     'pressure': dict(views=[[700, 420, 480, 270, 'decks'], [1380, 600, 480, 270, 'mill']]),
+    'night-garden:hall': dict(breakable=True, views=[[430, 180, 480, 270, 'hall']]),
     'industry': dict(views=[[500, 300, 480, 270, 'machines']]),
     'acidfall': dict(views=[[2600, 445, 1460, 882, 'city']]),
     'greenglass': dict(breakable=True, views=[[1120, 250, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 1318, 357, 8], ['run', 45], ['still', 'falling'], ['run', 240], ['still', 'settled']]),
@@ -21,13 +25,13 @@ SCENES = {
 ARMS = {'default': {}}
 
 def run(out, scene, mode, arms, project, seconds):
-    p = out/scene; shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); shutil.copy(HERE/'depth.gd', p/'depth.gd')
+    p = out/scene.replace(':', '-'); shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); shutil.copy(HERE/'depth.gd', p/'depth.gd')
     job = dict(SCENES[scene], arms=arms)
     job['steps'] = [['time', seconds, '']] if mode == 'times' else job.get('steps', [['still', '']])
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME'): (p/'profile').mkdir(exist_ok=True); env[q] = str(p/'profile')
     env.update(DEPTH=json.dumps(job), OUT=str(p), LEDGER='1' if mode == 'times' else '0', GODOT_SILENCE_ROOT_WARNING='1')
-    t = time.time(); cmd = [ENGINE, '--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--audio-driver', 'Dummy', '--windowed', '--resolution', os.environ.get('DEPTH_SIZE', '1600x900'), '--path', str(project), '--script', str(p/'depth.gd'), '--', f'--map={scene}', '--desk', '--pilot-by-instance', '--lighting', '--picture='+os.environ.get('DEPTH_TIER', 'balanced')]
+    t = time.time(); cmd = [ENGINE, '--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--audio-driver', 'Dummy', '--windowed', '--resolution', os.environ.get('DEPTH_SIZE', '1600x900'), '--path', str(project), '--script', str(p/'depth.gd'), '--', f"--map={scene.split(':')[0]}", '--desk', '--pilot-by-instance', '--lighting', '--picture='+os.environ.get('DEPTH_TIER', 'balanced')]
     try: r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding='utf8', errors='replace', timeout=int(os.environ.get('BENCH_SECONDS', 240))); s = r.stdout+r.stderr
     except subprocess.TimeoutExpired as e: s = (e.stdout or b'').decode('utf8', 'replace')+'\nDEPTH FAIL timeout'
     (p/'console.log').write_text(s, encoding='utf8'); shutil.rmtree(p/'profile', ignore_errors=True)

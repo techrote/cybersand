@@ -57,7 +57,13 @@ func clear_desk(node: Node) -> void:
 
 func set_arm(name_: String) -> void:
 	# A setting an older build does not know is carried and ignored, so one job runs on both.
-	if relief().has_method("take"): relief().take(job.arms[name_].merged({"follow":false}).merged(job.arms[name_],true),true)
+	if relief().has_method("take"):
+		var arm: Dictionary = job.arms[name_]
+		if arm.get("follow",false) and arm.size() > 1 and not relief().map_air().is_empty():
+			# Single values over the map's own look, as it is in the middle of this view.
+			arm = CyberAirPresets.at(relief().map_air(),relief().middle(),float(relief().settings.ambient)).merged(arm,true)
+			arm.follow = false
+		relief().take(arm.merged({"follow":false}),true)
 	else: relief().settings.merge(job.arms[name_],true)
 
 func look(view: Array) -> void:
@@ -110,12 +116,28 @@ func timed(seconds: float, tag: String) -> bool:
 		info.times[arm+("-"+tag if not tag.is_empty() else "")] = table
 	return await pause(true)
 
+func hold(code: Key, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.physical_keycode = code
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func turn() -> int:
+	return host.workbench_mechanics.completed_intervals if is_instance_valid(host.workbench_mechanics) else int(host.latest_snapshot.tick_index)
+
+func advance(count: int) -> bool:
+	var from := turn()
+	return await pause(false) and await until(func() -> bool: return turn() >= from+count) and await pause(true)
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	set_meta("cybersand_feature","shared_workbench")
-	root.unfocusable = true
-	root.mouse_passthrough = true
+	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] == "key")
+	root.unfocusable = not keys                  # a window that cannot have the focus is not sent any keys
+	root.mouse_passthrough = not keys
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
 	root.add_child(host)
@@ -145,18 +167,24 @@ func run() -> void:
 				var lamps: Array = relief()._placed_lights().duplicate(true)
 				lamps[int(step[1])][str(step[2])] = step[3]
 				relief().fixtures = lamps
+			"key":                               # hold a key for so many turns, as a player would
+				var began := turn()
+				var code: Key = OS.find_keycode_from_string(str(step[1]))
+				wb.set_camera(1)                 # the free camera takes the walking keys for itself
+				if not await pause(false): fail("key"); return
+				await until(func() -> bool: return turn() >= began+8)      # keys held across a pause are not taken
+				hold(code,true)
+				if not await advance(int(step[2])): fail("key"); return
+				hold(code,false)
 			"blast":
 				wb.breakable.radius = int(step[3])
 				if not wb.breakable.blast(Vector2i(int(step[1]),int(step[2]))): fail("blast"); return
 			"run":
-				var ctl: Node = host.workbench_mechanics
-				var from: int = ctl.completed_intervals if is_instance_valid(ctl) else int(host.latest_snapshot.tick_index)
-				if not await pause(false): fail("run"); return
-				if not await until(func() -> bool: return (ctl.completed_intervals if is_instance_valid(ctl) else int(host.latest_snapshot.tick_index)) >= from+int(step[1])): fail("turns"); return
-				if not await pause(true): fail("stop"); return
+				if not await advance(int(step[1])): fail("turns"); return
 	info["view_cells"] = [host.current_view_size.x,host.current_view_size.y]
 	info["points_in_range"] = relief().shadow_slots
 	info["vram_mb"] = snappedf(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)/1048576.0,0.1)
 	info["healthy"] = not host.simulation_worker.has_failed()
+	info["pilot"] = str(host.physical_actor_session.observe_position(0)) if is_instance_valid(host.physical_actor_session) and host.physical_actor_session.has_method("observe_position") else ""
 	print("DEPTH ",JSON.stringify(info))
 	quit(0)

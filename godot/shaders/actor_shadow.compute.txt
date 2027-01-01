@@ -1,0 +1,33 @@
+#version 450
+// For every ray of every placed light: where it enters an actor and where it has left it. The World's own ray map is not
+// touched, so a runner costs a few short walks through the boxes it stands in and nothing else is traced again.
+// A cell is in an actor's shadow when the ray has left the body before reaching it. The body itself never is, so a limb
+// throws no hard mark on the trunk behind it and nothing shadows itself.
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D outline;
+layout(set = 0, binding = 1, std430) readonly buffer Lights { vec4 count; vec4 row[]; } lights;
+layout(set = 0, binding = 2, std430) readonly buffer Boxes { vec4 box[]; } boxes;                    // World cells: least, most
+layout(set = 0, binding = 3, rgba32f) uniform writeonly image2D map;
+layout(push_constant, std430) uniform Push { ivec2 origin; int bins; int many; int slots; int a; int b; int c; } push;
+const float FAR = 1.0e6;
+float body(vec2 p) { ivec2 q = ivec2(floor((p - vec2(push.origin)) * 2.0)); return any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, textureSize(outline, 0))) ? 0.0 : texelFetch(outline, q, 0).r; }
+void main() {
+	int bin = int(gl_GlobalInvocationID.x), slot = int(gl_GlobalInvocationID.y); if (bin >= push.bins || slot >= push.slots) return;
+	vec4 found = vec4(FAR, FAR, 0.0, 0.0); vec4 a = lights.row[slot * 4], b = lights.row[slot * 4 + 1], c = lights.row[slot * 4 + 2];
+	if ((uint(lights.count.z) & (1u << slot)) != 0u && (int(c.a + 0.5) & 1) != 0) {
+		vec2 way, from; float reach = FAR; bool key = a.w > 0.5;
+		if (key) { way = b.xy; from = vec2(-way.y, way.x) * (a.x + (float(bin) + 0.5) * a.y); }
+		else { float angle = ((float(bin) + 0.5) / float(push.bins) - 0.5) * 6.2831853; way = vec2(cos(angle), sin(angle)); from = a.xy; reach = a.z; }
+		if (key || b.z < -1.5 || dot(way, b.xy) > b.z - 0.12) {
+			vec2 inv = 1.0 / vec2(abs(way.x) < 1.0e-5 ? 1.0e-5 : way.x, abs(way.y) < 1.0e-5 ? 1.0e-5 : way.y);
+			for (int i = 0; i < push.many; ++i) {
+				vec2 t0 = (boxes.box[i].xy - from) * inv, t1 = (boxes.box[i].zw - from) * inv; float near = max(min(t0.x, t1.x), min(t0.y, t1.y)), far = min(min(max(t0.x, t1.x), max(t0.y, t1.y)), reach);
+				if (!key) near = max(near, 0.0); if (far <= near || near >= found.x) continue;
+				float enter = FAR, leave = FAR; bool inside = !key && body(from + way * near) > 0.5;      // a lamp worn on the body shines out of it
+				for (float t = near + 0.2; t < far; t += 0.48) { bool hit = body(from + way * t) > 0.5; if (inside) { inside = hit; continue; } if (hit) { if (enter == FAR) enter = t; leave = t; } }
+				if (enter < found.x) found = vec4(enter, leave + 0.35, float(i + 1), 0.0);
+			}
+		}
+	}
+	imageStore(map, ivec2(bin, slot), found);
+}

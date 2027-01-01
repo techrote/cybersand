@@ -32,12 +32,22 @@ layout(set = 0, binding = 24, rgba16f) uniform writeonly image2D medium_glow;  /
 layout(set = 0, binding = 25, rgba16f) uniform writeonly image2D medium_veil;  // light lost a cell, by colour
 layout(set = 0, binding = 26) uniform sampler2D area_light;  // its result, times how open the place is; a: that openness
 layout(set = 0, binding = 27) uniform sampler2D area_way;
+layout(set = 0, binding = 28) uniform sampler2D actors;      // outlines of actors, two texels a cell of the window
+layout(set = 0, binding = 29) uniform sampler2D actor_map;   // where each ray enters an actor and has left it, see actor_shadow.compute.txt
+layout(set = 0, binding = 30, rgba16f) uniform writeonly image2D rear_glow;   // the same medium for lamps on the rear layers, which shine past what stands in front of them
+layout(set = 0, binding = 31, rgba16f) uniform writeonly image2D rear_veil;
+layout(set = 0, binding = 32) uniform sampler2D rear_light;
+layout(set = 0, binding = 33) uniform sampler2D rear_way;
+layout(set = 0, binding = 34, rgba16f) uniform writeonly image2D far_glow;    // the coarse medium round the window, for light from off screen
+layout(set = 0, binding = 35, rgba16f) uniform writeonly image2D far_veil;
+layout(set = 0, binding = 36, rgba16f) uniform writeonly image2D far_rear;
+const int PAD = 256, FAR_GRAIN = 8;                          // cells beyond the window, cells a texel
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
 	ivec4 turn;                                                                  // work everything out afresh, frame number, cells a texel of the medium (0: glowing things are separate lamps), cells between probes
 	vec4 area;                                                                   // strength of glowing surfaces, softness of placed shadows, cells the window moved since light was last worked out
-	vec4 mood;                                                                   // colour a lit surface gives back, strength of living light
+	vec4 mood;                                                                   // colour a lit surface gives back, strength of living light, how much rear lamps keep to their layer, strength of actor shadows
 	ivec2 dress; int quality; int loose;                                         // whole cells the dressing sits from the Play grid; the rest of a cell is for the last step
 } push;
 const int TILE = 16;
@@ -457,6 +467,7 @@ void medium_stage(ivec2 at) {
 		if (piece_at(p)) { lost += vec3(3.0 * push.shadow); body += 1.0; continue; }
 		ivec4 f = front(p); if (f.y > 1) continue; vec3 glow = shine(f); float sum = 0.35;
 		if (f.x >= 77 && f.x <= 80) glow *= flicker(f.y == 1 ? (p - push.dress) / TILE : p / TILE);
+		if (f.y == 1) glow *= 1.0 - push.mood.z;                // the rest of it is in the rear field
 		if (f.y == 0) {
 			float k = kind_of(f.x); vec4 t = trait(f.x, 3);
 			float stops = is_leaf(k) ? 0.16 : k > 0.6 ? (t.a > 0.05 ? mix(0.34, 0.05, t.a) : 3.2) : k > 0.4 ? 0.035 : k > 0.25 ? 0.05 : 0.02;
@@ -468,12 +479,54 @@ void medium_stage(ivec2 at) {
 		}
 		given += glow * sum;
 	}
-	float share = 1.0 / float(s * s); imageStore(medium_glow, at, vec4(given, body) * share); imageStore(medium_veil, at, vec4(lost * share, 1.0));
+	float share = 1.0 / float(s * s), man = 0.0;
+	if (push.mood.w > 0.0) { for (int k = 0; k < 4; ++k) man += texelFetch(actors, ivec2((vec2(at) + 0.25 + 0.5 * vec2(k & 1, k >> 1)) * float(s) * 2.0), 0).r * 0.25; man *= push.mood.w; }
+	imageStore(medium_glow, at, vec4(given, body) * share); imageStore(medium_veil, at, vec4(lost * share, man));
+}
+// What a rear layer gives off at a place, whatever stands before it: a tube behind a girder still lights the wall round it.
+vec3 rear_shine(ivec2 p) {
+	ivec2 q = p - push.dress; vec3 glow = vec3(0.0);
+	if (on(2) && all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.world))) {
+		vec3 c = texelFetch(dress_cells, q, 0).rgb; int m = byte_of(c.r) | (byte_of(c.b) << 8), look = 0;
+		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, q, 0).r); glow = shine(ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g))); if (m >= 77 && m <= 80) glow *= flicker(q / TILE); }
+	}
+	return glow * push.mood.z;
+}
+void rear_stage(ivec2 at) {
+	int s = push.turn.z; vec3 given = vec3(0.0), lost = vec3(0.0); float body = 0.0;
+	for (int y = 0; y < s; ++y) for (int x = 0; x < s; ++x) {
+		ivec2 p = push.origin + at * s + ivec2(x, y); if (any(greaterThanEqual(p, push.world))) continue;
+		given += rear_shine(p) * 0.35;
+		// Play stands in front of these lamps. Where the wall runs on behind it there is a gap for light to pass, and it takes a
+		// little. Where nothing is drawn behind, it is the end of the room, and closed.
+		float k = kind_of(play_at(p)); if (k > 0.6 && !is_leaf(k)) lost += vec3((on(8) && behind(p).x != 0 ? 0.085 : 3.2) * push.shadow);
+		if (piece_at(p)) lost += vec3(0.055 * push.shadow);
+	}
+	float share = 1.0 / float(s * s); float man = push.mood.w > 0.0 ? texelFetch(actors, ivec2((vec2(at) + 0.5) * float(s) * 2.0), 0).r * 0.12 * push.mood.w : 0.0;
+	imageStore(rear_glow, at, vec4(given * share, 0.0)); imageStore(rear_veil, at, vec4(lost * share, man));
+}
+// Sixteen looks a texel are enough for lamps nobody can see.
+void far_stage(ivec2 at) {
+	vec3 given = vec3(0.0), lost = vec3(0.0), rear = vec3(0.0);
+	for (int k = 0; k < 16; ++k) {
+		ivec2 p = push.origin - PAD + at * FAR_GRAIN + ivec2(k & 3, k >> 2) * 2 + ((k >> 2) & 1); if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, push.world))) continue;
+		rear += rear_shine(p) * 0.35; ivec4 f = front(p); if (f.y > 1) continue; vec3 glow = shine(f); float sum = 0.35;
+		if (f.y == 1) glow *= 1.0 - push.mood.z;
+		else { float kind = kind_of(f.x); vec4 t = trait(f.x, 3); float stops = is_leaf(kind) ? 0.16 : kind > 0.6 ? (t.a > 0.05 ? mix(0.34, 0.05, t.a) : 3.2) : 0.03; sum = max(sum, stops); lost += vec3(stops * push.shadow); if (kind < 0.6 || (kind > 0.97 && stops < 1.0)) glow *= smoothstep(0.10, 0.55, max(glow.r, max(glow.g, glow.b))) * 0.5; }
+		given += glow * sum;
+	}
+	imageStore(far_glow, at, vec4(given / 16.0, 0.0)); imageStore(far_veil, at, vec4(lost / 16.0, 0.0)); imageStore(far_rear, at, vec4(rear / 16.0, 0.0));
 }
 // The area light at a place. A solid face takes it from the open air nearest to it, and it soaks in from there.
-vec4 area_at(vec2 at) { return textureLod(area_light, at / float(push.turn.w) / vec2(textureSize(area_light, 0)), 0.0); }
+int near_probe() { return push.turn.w & 255; }
+vec4 area_at(vec2 at) { return textureLod(area_light, at / float(near_probe()) / vec2(textureSize(area_light, 0)), 0.0); }
+// Light of the rear layers at a place on them, or catching the edges of Play from behind.
+vec3 from_behind(vec2 at, bool solid, out vec3 toward) {
+	vec2 size = vec2(textureSize(rear_light, 0)) * float(push.turn.w >> 8); vec4 v = textureLod(rear_light, at / size, 0.0); toward = normalize(vec3(textureLod(rear_way, at / size, 0.0).xy / max(v.a, 0.02), solid ? 0.10 : 0.42));
+	return v.a < 0.02 ? vec3(0.0) : v.rgb / v.a * (solid ? 0.42 : 1.0);
+}
 vec3 gather(vec2 at, bool solid, out vec3 toward) {
-	vec2 size = vec2(textureSize(area_way, 0)) * float(push.turn.w); vec4 sum = area_at(at); vec4 way_ = textureLod(area_way, at / size, 0.0); float soak = 1.0;
+	vec2 size = vec2(textureSize(area_way, 0)) * float(near_probe()); vec4 sum = area_at(at); vec4 way_ = textureLod(area_way, at / size, 0.0); float soak = 1.0;
 	if (solid && sum.a < 0.35) {
 		for (int ring = 0; ring < 2 && sum.a < 0.35; ++ring) {
 			float r = ring == 0 ? 3.5 : 8.0; sum = vec4(0.0); way_ = vec4(0.0); soak = ring == 0 ? 0.92 : 0.38;
@@ -526,6 +579,7 @@ vec3 one_ray(int i, float bin, float r, bool solid, bool wraps) {
 	float seen = over < 0.9 ? 1.0 : solid ? exp(-(over - 0.9) / 2.6) : 0.0; if (seen < 0.01) return vec3(0.0);
 	return r > m.y + 0.5 ? unpackUnorm4x8(floatBitsToUint(m.z)).rgb * seen : vec3(seen);
 }
+const float FARTHEST = 1.0e6;
 vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 	vec4 a = lights.row[i * 4], b = lights.row[i * 4 + 1], c = lights.row[i * 4 + 2], e = lights.row[i * 4 + 3]; float r, bin, cells_a_bin, fall = 1.0, across = 0.0; bool key = a.w > 0.5; int n = textureSize(reach_map, 0).x;
 	if (key) {
@@ -538,7 +592,16 @@ vec3 placed_light(int i, vec2 here, bool solid, out vec3 toward) {
 	}
 	vec3 colour = c.rgb * fall; if (e.x > 0.5) colour *= pattern_of(int(e.x + 0.5), across, key ? mod(r, 4096.0) : r, e.y, e.z);
 	if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
-	if (c.a < 0.5) return colour;
+	if (push.mood.w > 0.0) {
+		// An actor in the way. Near the body the edge is sharp; it opens with distance and with the size of the lamp.
+		float leave = FARTHEST, enter = FARTHEST; for (int k = -1; k <= 1; ++k) { int q = int(floor(bin + float(k) * 3.0)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; vec4 m = texelFetch(actor_map, ivec2(q, i), 0); leave = min(leave, m.y); enter = min(enter, m.x); }
+		if (r > enter && r > leave - 3.0) {
+			float away = max(r - leave, 0.0), lobe = clamp(b.w * min(push.area.y, 1.6) * (key ? away * 0.20 : away * 22.0 / max(leave, 14.0)), 0.0, 26.0) / cells_a_bin; lobe = max(lobe, 0.6 / cells_a_bin); int looks = push.quality == 0 ? 5 : push.quality == 1 ? 9 : 15; float hidden = 0.0;
+			for (int k = 0; k < looks; ++k) { float at_ = bin + ((float(k) + 0.5) / float(looks) - 0.5) * 2.0 * lobe; int q = int(floor(at_)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; vec4 m = texelFetch(actor_map, ivec2(q, i), 0); hidden += m.x < FARTHEST ? smoothstep(m.y - 0.3, m.y + 0.7, r) : 0.0; }
+			colour *= 1.0 - hidden / float(looks) * 0.96 * push.mood.w; if (max(colour.r, max(colour.g, colour.b)) < 0.003) return vec3(0.0);
+		}
+	}
+	if (int(c.a + 0.5) % 2 == 0) return colour;
 	// The penumbra widens with the distance from whatever casts it.
 	b.w = min(b.w * push.area.y, 1.6); int taps = push.quality == 0 ? 3 : push.quality == 1 ? 5 : 9; float gap = 0.0, wide = 0.0;
 	for (int k = -1; k <= 1; ++k) { float probe = bin + float(k) * (1.0 + b.w * 14.0 / cells_a_bin); int q = int(floor(probe)); q = key ? clamp(q, 0, n - 1) : ((q % n) + n) % n; gap = max(gap, r - texelFetch(reach_map, ivec2(q, i), 0).x); }
@@ -626,6 +689,7 @@ void light_stage(ivec2 at) {
 	if (push.turn.z > 0) {
 		vec3 toward; vec3 c = gather(vec2(at) + 0.5, piece_at(p) || kind_of(play_at(p)) > 0.6, toward) * push.area.x * GAIN; float w = max(c.r, max(c.g, c.b));
 		sum += c; from += toward * w; weight += w;
+		if (push.mood.z > 0.0) { c = from_behind(vec2(at) + 0.5, piece_at(p) || kind_of(play_at(p)) > 0.6, toward) * push.area.x * GAIN; w = max(c.r, max(c.g, c.b)); sum += c; from += toward * w; weight += w; }
 	}
 	for (int word = 0; word < 6; ++word) for (uint bits = nearby[word]; bits != 0u; bits &= bits - 1u) {
 		int n = word * 32 + findLSB(bits);
@@ -655,7 +719,9 @@ void light_stage(ivec2 at) {
 	vec3 air = vec3(0.0); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6;
 	for (uint active_rows = fixtures; active_rows != 0u; active_rows &= active_rows - 1u) {
 		int i = findLSB(active_rows);
-		vec3 toward; vec3 c = placed_light(i, here, stops, toward); float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
+		vec3 toward; vec3 c = placed_light(i, here, stops, toward);
+		if (stops && lights.row[i * 4 + 2].a > 1.5) { c *= 0.42; toward = normalize(vec3(toward.xy, toward.z * 0.15)); }      // it hangs on the wall behind: only edges catch it
+		float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
 		sum += c; air += c; from += toward * w; weight += w;
 	}
 	float haze = 0.0;
@@ -701,6 +767,8 @@ void main() {
 	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
 	if (push.stage == 5) { if (all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) medium_stage(at); return; }
+	if (push.stage == 6) { if (all(lessThan(at, (push.size + 2 * PAD) / FAR_GRAIN))) far_stage(at); return; }
+	if (push.stage == 7) { if (all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) rear_stage(at); return; }
 	if (push.stage == 2) find_sources();
 	if (push.stage == 4) {
 		if (gl_LocalInvocationIndex == 0u) group_mask = 0u;

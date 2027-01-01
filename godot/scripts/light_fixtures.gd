@@ -15,6 +15,9 @@ const BINS := 2048                 # rays round a light, or across a key light
 const RANGES := {"aim":[-360.0,360.0,90.0],"spread":[4.0,360.0,50.0],"reach":[24.0,2400.0,360.0],"falloff":[0.0,2.0,0.8],
 	"soft":[0.0,1.0,0.25],"strength":[0.0,4.0,1.4],"scale":[0.25,4.0,1.0],"drift":[-2.0,2.0,0.0],"length":[4.0,512.0,64.0]}
 const KEYS := ["kind","name","on","at","aim","spread","reach","falloff","soft","strength","colour","pattern","scale","drift","length","shadows","mounted"]
+# Optional, and absent from lamps that stand in Play: it hangs on the wall behind. It lights that wall past whatever stands in
+# front, and Play takes only an edge of it.
+const REAR := "rear"
 
 
 static func fresh(kind: String, at: Vector2) -> Dictionary:
@@ -30,7 +33,7 @@ static func fresh(kind: String, at: Vector2) -> Dictionary:
 static func valid(value: Variant, extent: Vector2i) -> bool:
 	if not value is Array or value.size() > MOST: return false
 	for light: Variant in value:
-		if not light is Dictionary or light.size() != KEYS.size() or not light.has_all(KEYS): return false
+		if not light is Dictionary or light.size() != KEYS.size()+int(light.has(REAR)) or not light.has_all(KEYS) or (light.has(REAR) and not light[REAR] is bool): return false
 		if not light.kind is String or light.kind not in KINDS or not light.pattern is String or light.pattern not in PATTERNS: return false
 		if not light.name is String or light.name.length() > 40: return false
 		if not light.colour is String or light.colour.length() != 6 or not light.colour.is_valid_hex_number(false): return false
@@ -50,6 +53,7 @@ static func canonical(lights: Array) -> Array:
 		var row := {}
 		for key: String in KEYS: row[key] = float(light[key]) if RANGES.has(key) else light[key]
 		row.at = [int(light.at[0]),int(light.at[1])]
+		if light.get(REAR,false): row[REAR] = true
 		out.append(row)
 	return out
 
@@ -88,7 +92,7 @@ static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0,
 		var aim := Vector2.from_angle(angle)
 		var at := Vector2(light.at[0],light.at[1])+Vector2(0.5,0.5)
 		var colour := Color.html(light.colour).srgb_to_linear()*float(light.strength)*power
-		var end := [colour.r,colour.g,colour.b,1.0 if light.shadows else 0.0,
+		var end := [colour.r,colour.g,colour.b,2.0 if light.get(REAR,false) else 1.0 if light.shadows else 0.0,
 			PATTERNS.find(light.pattern),float(light.scale),fmod(clock*float(light.drift),TAU*64.0),float(light.falloff)]
 		if light.kind == "key":
 			var across := Vector2(-aim.y,aim.x)
@@ -103,7 +107,10 @@ static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0,
 			var place := at+Vector2(-aim.y,aim.x)*float(light.length)*(float(part)-1.0)/3.0 if parts == 3 else at
 			var half := deg_to_rad(float(light.spread))*0.5
 			rows.append_array([place.x,place.y,float(light.reach),-1.0 if light.mounted else 0.0,aim.x,aim.y,-2.0 if light.spread >= 359.0 else cos(half),float(light.soft)]+end)
-			if light.kind == "strip": for i: int in 3: rows[rows.size()-8+i] *= 0.42 if parts == 3 else 1.26      # as bright either way
+			if light.kind == "strip":
+				for i: int in 3: rows[rows.size()-8+i] *= 0.42 if parts == 3 else 1.26      # as bright either way
+				# Each point stands for its share of the tube, so its edge of shade is at least that wide and three never show as three.
+				rows[rows.size()-9] = maxf(float(light.soft),minf(float(light.length)/(130.0 if parts == 3 else 52.0),1.6))
 			_record(rows,light,_touches(rows,rows.size()-16,window,bins))
 	return rows
 
@@ -114,7 +121,7 @@ static func _record(rows: PackedFloat32Array, light: Dictionary, visible: bool) 
 	if not visible: return
 	if light.mounted: rows[1] += bit
 	rows[2] += bit
-	if light.shadows: rows[3] += bit
+	if light.shadows and not light.get(REAR,false): rows[3] += bit
 
 
 # Reject only rectangles wholly outside the traced rays, including cone padding

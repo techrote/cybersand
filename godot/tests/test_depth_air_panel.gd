@@ -18,6 +18,39 @@ func run() -> void:
 	panel.take({"mode":0.0,"follow":true})
 	panel.apply(false)
 	check(panel._preset.selected == ids.size()+1,"the map's own air is followed")
+	check(CyberAirPresets.LIGHT.size()+CyberAirPresets.ATMOSPHERE.size() == CyberAirPresets.RANGES.size(),"every value is light or atmosphere")
+	# The map's own look after another choice: the sliders say what the picture has, and looking takes nothing over.
+	var garden := CyberAirPresets.at(wb.strata.air(),Vector2(512,256),0.5)
+	panel._pick_preset(ids.find("steam"))
+	check(is_equal_approx(panel._air_rows.air[0].value,snappedf(CyberAirPresets.values("steam").air,0.05)),"a mood shows its own values")
+	panel._pick_preset(ids.size()+1)
+	check(panel.values.follow and is_equal_approx(panel.values.air,CyberAirPresets.values("steam").air),"the map is followed and the player's own choice is kept aside")
+	if is_instance_valid(host.material_relief):
+		for key: String in ["air","bounce","living","motes"]: check(absf(panel._air_rows[key][0].value-float(garden[key])) < 0.026,"%s reads %.2f, the map has %.2f" % [key,panel._air_rows[key][0].value,garden[key]])
+		check(panel._air_rows.living[1].text == "%.2f" % garden.living and absf(panel._sliders.ambient[0].value-float(garden.ambient)) < 0.026,"figures and daylight too")
+		# Across a zone, with nobody touching anything.
+		var kept_air: Dictionary = wb.strata.air().duplicate(true)
+		var zoned := kept_air.duplicate(true)
+		zoned.zones = [{"box":[0,0,300,512],"edge":10.0,"preset":"clear","values":{"air":0.3}}]
+		check(wb.strata.set_scenery({"air":zoned}),"a zone in the west")
+		wb.set_camera(0)
+		for place: Array in [[10,0.3],[700,garden.air]]:
+			wb._set_view(Vector2(place[0],200),Vector2i(160,90))
+			for i: int in 5: await process_frame
+			panel._show_air()
+			check(absf(panel._air_rows.air[0].value-float(place[1])) < 0.026 and panel.values.follow,"at %d the slider reads %.2f" % [place[0],panel._air_rows.air[0].value])
+		# A hand on a slider takes over from where the picture stands, not from the old choice.
+		panel._own()
+		check(not panel.values.follow and absf(float(panel.values.living)-float(garden.living)) < 0.002 and absf(float(panel.values.air)-float(garden.air)) < 0.002,"taken over as shown")
+		check(wb.strata.set_scenery({"air":kept_air}),"the zone is gone")
+		panel.change("atmosphere",false)
+		for i: int in 3: await process_frame
+		check(host.material_relief.settings.area > 0.0 and panel.values.air > 0.0,"without atmosphere the light stays and the choice is remembered")
+		panel.change("atmosphere",true)
+	panel.values.ambient = 0.5
+	panel._before.clear()
+	panel.values.follow = true
+	panel.apply(false)
 	# A mood brings its daylight and gives the former back.
 	var daylight: float = panel.values.ambient
 	panel._pick_preset(ids.find("night"))

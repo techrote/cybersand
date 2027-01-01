@@ -122,7 +122,7 @@ static func map(garden: bool) -> Dictionary:
 	for x: int in range(696,798,11): kit.rear(x,155,2,20+x*5%46,VINE)
 	for x: int in range(452,800,39): kit.rear(x,176+x*3%30,4,4,BLOOM)
 	# Small fixed lamps: a few cells each, and long where a tube is long.
-	kit.rear(24,392,3,12,WHITE)
+	kit.rear(23,428,4,7,WHITE)
 	kit.rear(66,246,7,3,AMBER)
 	kit.rear(908,384,26,2,AMBER)
 	kit.rear(848,338,3,14,MAGENTA)
@@ -154,7 +154,7 @@ static func map(garden: bool) -> Dictionary:
 
 static func _lights(garden: bool) -> Array:
 	var rows := [
-		["Corridor lamp","spot",30,398,"ffd6a0",1.0,24.0,820.0,2.6,0.10,0.25,"none"],
+		["Corridor lamp","spot",27,432,"ffd6a0",-9.0,30.0,820.0,2.6,0.10,0.25,"none"],
 		["Shaft","projector",846,34,"9cc8ff",92.0,34.0,460.0,2.4,0.08,0.6,"none"],
 		["Bench","spot",921,388,"ffb867",98.0,96.0,90.0,1.9,0.3,0.9,"none"]]
 	if garden: rows = [

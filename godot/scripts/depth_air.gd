@@ -30,6 +30,7 @@ func build(device: RenderingDevice) -> bool:
 	return true
 
 
+func size() -> Vector2i: return (_size+Vector2i.ONE*(grain-1))/grain
 func air() -> RID: return textures.get("air0",RID())
 func sight() -> RID: return textures.get("sight0",RID())
 
@@ -61,10 +62,10 @@ func fit(size_: Vector2i, tier: int) -> bool:
 func _dispatch(stage: int, from_: RID, to_: RID, before: RID, inputs: Dictionary, push: Dictionary) -> void:
 	var near: RID = inputs.nearest
 	var set_ := CyberRadianceField.bind([[0,inputs.ground,near],[1,inputs.pieces,near],[2,inputs.passage,near],[3,from_,near],[4,to_],
-		[5,inputs.beam,inputs.linear],[6,inputs.glow,near],[7,inputs.field,inputs.linear],[8,before,near]])
+		[5,inputs.beam,inputs.linear],[6,inputs.glow,near],[7,inputs.field,inputs.linear],[8,before,near],[9,inputs.rear,inputs.linear]])
 	var bytes := PackedInt32Array([push.origin.x,push.origin.y,push.size.x,push.size.y,push.world.x,push.world.y,stage,grain,
 		push.moved.x,push.moved.y,push.loose,push.medium,push.probe]).to_byte_array()
-	bytes.append_array(PackedFloat32Array([push.clock,0.0 if _fresh else push.keep,push.aim,push.noise,push.settle,push.lit,0.0]).to_byte_array())
+	bytes.append_array(PackedFloat32Array([push.clock,0.0 if _fresh else push.keep,push.aim,push.noise,push.settle,push.lit,float(inputs.rear_probe)*inputs.layered]).to_byte_array())
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)
 	_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_shader,0,set_),0)

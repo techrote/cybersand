@@ -58,9 +58,12 @@ uniform float how_ground = 0.0;               // shade that solid ground throws 
 uniform float how_rim = 0.0;
 uniform int how_mode = 0;                     // 1 haze gathers on what blocks, 2 on what does not, 3 by distance alone, 4 shows the facts as colours
 uniform float how_select = 0.0;
+uniform int how_style = 0;                    // what the marking is made of: 0 haze, 1 plasma, 2 cold mist
 uniform vec4 pilot = vec4(0.0);
 uniform sampler2D rear_map : filter_nearest, repeat_disable;    // window cells: loose parts of the dressing (half) and the wall (full)
 uniform bool rear_on = false;
+uniform sampler2D actor_map : filter_linear, repeat_disable;    // outlines of actors, two texels a cell of the window
+uniform float how_cast = 0.0;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float smooth_noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(noise(i), noise(i + vec2(1.0, 0.0)), f.x), mix(noise(i + vec2(0.0, 1.0)), noise(i + vec2(1.0)), f.x), f.y); }
 // Tongues of flame at this cell. rgb the flame, a how much of what lies behind it still shows through is 1 - a.
@@ -261,6 +264,19 @@ void fragment() {
 				float hides = 0.0; for (int k = 1; k <= 3; k++) hides += step(0.2, texelFetch(rear_map, clamp(home - ivec2(window_origin) - ivec2(k, k * 2), ivec2(0), ivec2(window_size) - 1), 0).r) / 3.0;
 				result *= 1.0 - 0.5 * hides;
 			}
+			if (how_cast > 0.0) {
+				// Where a body stands close before something, or on it, hardly any light gets in between.
+				vec2 small = vec2(2.0) / vec2(textureSize(actor_map, 0)), spot = (grid - window_origin) * small; float near_body = 0.0;
+				if (play) { for (int k = 1; k <= 3; k++) near_body += (texture(actor_map, spot - vec2(0.0, float(k)) * small).r + 0.5 * texture(actor_map, spot - vec2(1.5, float(k)) * small).r + 0.5 * texture(actor_map, spot + vec2(1.5, -float(k)) * small).r) * (0.34 - 0.09 * float(k)); }
+				else {
+					// The wall is a little way behind, so the shape falls on it turned away from where most light comes from, and the
+					// further back the softer. Light from all round leaves only a breath of it.
+					vec2 lean = from.xy / max(from.z, 0.30); float one_way = clamp(length(lean) * 0.8, 0.0, 1.0); lean *= 5.0 + 9.0 * min(away, 1.0) ; if (length(lean) > 15.0) lean *= 15.0 / length(lean);
+					vec2 side = vec2(-lean.y, lean.x) / max(length(lean), 0.01) * (0.8 + 2.2 * away);
+					for (int k = 0; k < 5; k++) { float w = float(k) - 2.0; near_body += texture(actor_map, spot + (lean * (1.0 + w * 0.07) + side * w * 0.5) * small).r * 0.14 * (0.25 + 0.75 * one_way); }
+				}
+				result *= 1.0 - clamp(near_body, 0.0, 0.62) * how_cast * (1.0 - 0.8 * shines);
+			}
 			if (away > 0.0) {
 				float shade = smoothstep(0.02, 0.80, near.g) * 0.80 + near.b * 0.20;
 				result *= 1.0 - clamp(how_ground * shade * (0.45 + 0.5 * min(away, 1.0)), 0.0, 0.88) * (1.0 - 0.7 * shines);
@@ -281,7 +297,17 @@ void fragment() {
 			if (how_select > 0.0 && how_mode == 1 && ground_known) {
 				// Haze lies on whatever would stop a walker, thickest along its face, and leaves the rest of the picture alone.
 				float curl = smooth_noise(grid / vec2(11.0, 7.0) + vec2(clock * 0.34, -clock * 0.12)) * 0.6 + smooth_noise(grid / vec2(4.3, 3.1) - vec2(clock * 0.5, clock * 0.21)) * 0.4;
-				if (block) { float face = 1.0 - smoothstep(0.45, 0.98, near.g); extra = how_select * (0.17 + 0.55 * face * (0.55 + 0.9 * curl)) * (1.0 - 0.8 * shines); extra_light = (vec3(0.27, 0.45, 0.54) + vec3(tone(lit_air)) * vec3(0.5, 0.8, 0.95)) * (0.55 + 0.55 * face); }
+				if (block && how_style < 2) { float face = 1.0 - smoothstep(0.45, 0.98, near.g); extra = how_select * (how_style == 1 ? 0.10 + 0.20 * face : 0.17 + 0.55 * face * (0.55 + 0.9 * curl)) * (1.0 - 0.8 * shines); extra_light = (vec3(0.27, 0.45, 0.54) + vec3(tone(lit_air)) * vec3(0.5, 0.8, 0.95)) * (0.55 + 0.55 * face); }
+				if (how_style == 1 && !block && near.g > 0.015) {
+					// Plasma: thin arcs that crawl along whatever blocks, and leave open air between them.
+					float hug = smoothstep(0.02, 0.30, near.g) * (1.0 - smoothstep(0.42, 0.62, near.g)), n = smooth_noise(grid / vec2(9.0, 7.0) + vec2(clock * 0.9, -clock * 0.5)) + 0.5 * smooth_noise(grid / vec2(3.7, 3.1) - vec2(clock * 1.7, clock * 1.2));
+					float arc = pow(clamp(1.0 - abs(n - 0.75) * 7.0, 0.0, 1.0), 3.0); result += (vec3(0.16, 0.55, 0.95) + lit_air * 0.6) * arc * hug * how_select * 1.7 * (0.75 + 0.25 * sin(clock * 11.0 + grid.x * 0.3));
+				} else if (how_style == 2 && !block) {
+					// Mist: lies on top of what one can stand on and spills over its edges.
+					float lies = clamp(texture(sight_map, on_air + vec2(0.0, 5.0 / air_grain) / vec2(textureSize(sight_map, 0))).g - texture(sight_map, on_air - vec2(0.0, 5.0 / air_grain) / vec2(textureSize(sight_map, 0))).g, 0.0, 1.0);
+					float roll_ = smooth_noise(grid / vec2(19.0, 6.0) + vec2(clock * 0.25, clock * 0.05)) * 0.65 + smooth_noise(grid / vec2(6.0, 3.0) - vec2(clock * 0.4, 0.0)) * 0.35; result = mix(result, vec3(0.20, 0.27, 0.31) * max(dusk, 0.25) + lit_air * 0.9, clamp(lies * 1.5 * (0.3 + 1.0 * roll_) * how_select, 0.0, 0.7));
+				}
+				if (block) { }
 				else if (away > 0.0) result *= 1.0 - 0.30 * min(how_select, 1.0) * (1.0 - 0.6 * shines);
 				else if (away == 0.0 && !block) result *= 1.0 - 0.06 * min(how_select, 1.0);
 			} else if (how_select > 0.0 && how_mode == 2 && ground_known) {

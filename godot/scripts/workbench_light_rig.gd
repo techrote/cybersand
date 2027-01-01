@@ -114,12 +114,12 @@ func _page(list: String, title: String, kinds: Array) -> void:
 	if list == "lights":
 		var switches := HBoxContainer.new()
 		page.add_child(switches)
-		for row: Array in [["shadows","Casts shadows","Cells, doors and falling pieces stand in its way"],["mounted","Goes out if its mount breaks","The lamp dies when nothing firm is left beside it"]]:
+		for row: Array in [["shadows","Casts shadows","Cells, doors and falling pieces stand in its way"],["mounted","Goes out if its mount breaks","The lamp dies when nothing firm is left beside it"],["rear","Hangs on the wall behind","It lights that wall past whatever stands in front. Play takes only an edge of it, and throws no shadow from it"]]:
 			ui[row[0]] = CheckBox.new()
 			ui[row[0]].text = row[1]
 			ui[row[0]].tooltip_text = row[2]
 			if OS.has_feature("web"):
-				ui[row[0]].text = "Shadows" if row[0] == "shadows" else "Breakable mount"
+				ui[row[0]].text = {"shadows":"Shadows","mounted":"Breakable mount","rear":"On rear wall"}[row[0]]
 				ui[row[0]].tooltip_text = row[2] + ". Saved for Vulkan. No effect in WebGL preview."
 			ui[row[0]].add_theme_font_size_override("font_size",12)
 			ui[row[0]].toggled.connect(func(on: bool) -> void: change(list,row[0],on))
@@ -223,7 +223,7 @@ func refresh() -> void:
 		ui.colour.color = Color.html(row.colour)
 		ui.select.select(Lights.PATTERNS.find(row.pattern) if list == "lights" else Sheets.FRONT_OF.find(row.front_of))
 		if list == "lights":
-			for key: String in ["shadows","mounted"]: ui[key].set_pressed_no_signal(row[key])
+			for key: String in ["shadows","mounted","rear"]: ui[key].set_pressed_no_signal(row.get(key,false))
 			if row.kind == "strip" and shared[chosen.lights] == 1: _say("This strip is drawn from its middle alone. A scene has %d ray maps, a whole strip takes three, and earlier strips come first." % Lights.SLOTS)
 		else:
 			ui.source.visible = row.kind == "picture"
@@ -242,7 +242,7 @@ func refresh() -> void:
 
 func change(list: String, key: String, value: Variant) -> void:
 	var row := _row(list)
-	if _busy or row.is_empty() or row[key] == value: return
+	if _busy or row.is_empty() or row.get(key) == value: return
 	_remember()
 	row[key] = value
 	refresh()

@@ -1,7 +1,7 @@
 extends SceneTree
 # What blocks a player, checked cell by cell against the solver itself, in the ordinary Workbench: -- --map=depth-lab --desk
 # --pilot-by-instance. Lookalikes, material numbers above 255, loose and liquid matter, a one-way deck, a ladder, a slab that
-# leaves its place, and what a saved start keeps. No renderer is needed; test_depth_air_render.gd looks at the pictures.
+# leaves its place, and what a saved start keeps. No renderer is needed; verify_depth_air_render.gd looks at the pictures.
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 const Lab = preload("res://scripts/depth_laboratory.gd")
@@ -20,7 +20,7 @@ func check(ok: bool, what: String) -> bool:
 	if not ok: failures.append(what); push_error(what)
 	return ok
 
-func until(condition: Callable, seconds: float = 400.0) -> bool:
+func until(condition: Callable, seconds: float = 120.0) -> bool:
 	var limit := Time.get_ticks_msec()+int(seconds*1000)
 	while not condition.call():
 		if Time.get_ticks_msec() > limit: return false
@@ -78,7 +78,7 @@ func turns(count: int) -> void:
 	var now := func() -> int: return host.workbench_mechanics.completed_intervals if host.workbench_mechanics != null and host.workbench_mechanics.owns_world() else host.physical_actor_session.tick
 	if host.paused: wb.toggle_pause()
 	var from: int = now.call()
-	check(await until(func() -> bool: return now.call() >= from+count,400.0),"%d turns" % count)
+	check(await until(func() -> bool: return now.call() >= from+count,120.0 if DisplayServer.get_name() == "headless" else 400.0),"%d turns" % count)
 	if not host.paused: wb.toggle_pause()
 	if host.workbench_mechanics != null and host.workbench_mechanics.owns_world(): host.workbench_mechanics.settle_for_pause()
 	await physics_frame

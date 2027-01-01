@@ -12,10 +12,11 @@ layout(set = 0, binding = 5) uniform sampler2D beam;        // window cells: pla
 layout(set = 0, binding = 6) uniform sampler2D glow;        // the light pass's medium, a: share that is solid body
 layout(set = 0, binding = 7) uniform sampler2D field;       // light of glowing things, times openness
 layout(set = 0, binding = 8) uniform sampler2D before;      // stage 3: the air one frame ago
+layout(set = 0, binding = 9) uniform sampler2D rear;        // the same of rear layers
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int grain;      // window in cells; cells a texel
 	ivec2 moved; int loose; int medium; int probe; float clock; float keep; float aim;
-	float noise; float settle; float lit; float spare;                 // how ragged the air is, how much it lies on floors, strength of glowing things
+	float noise; float settle; float lit; float rear_probe;            // how ragged the air is, how much it lies on floors, strength of glowing things
 } push;
 float hash(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float value(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y); }
@@ -49,6 +50,7 @@ void main() {
 	direct /= open; dust /= open;
 	vec2 here = (vec2(at) + 0.5) * cells, world = vec2(push.origin) + here;
 	vec4 f = textureLod(field, here / float(push.probe) / vec2(textureSize(field, 0)), 0.0); vec3 around = f.a > 0.02 ? f.rgb / f.a : vec3(0.0);
+	if (push.rear_probe > 0.5) { vec4 b = textureLod(rear, here / push.rear_probe / vec2(textureSize(rear, 0)), 0.0); around += b.a > 0.02 ? b.rgb / b.a : vec3(0.0); }
 	around *= push.lit * 6.0; around /= 1.0 + 0.9 * max(around.r, max(around.g, around.b));
 	// A narrow beam is seen from the side by what it scatters; the rest of the light has been round the room first.
 	vec3 hangs = direct * mix(0.7, 2.3, push.aim) + around * mix(1.4, 0.7, push.aim);

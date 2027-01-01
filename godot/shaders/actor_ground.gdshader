@@ -9,6 +9,7 @@ uniform vec2 view_size = vec2(1.0);
 uniform vec2 overlay_size = vec2(1.0);
 uniform vec2 world_size = vec2(1.0);
 uniform float strength = 1.0;
+uniform float blobs = 1.0;                   // 0 once an actor casts the shadow of its own shape
 varying vec2 place;
 varying flat vec4 shape;                     // half size, 1 round / 0 box / 2 landing mark, turn or height above the floor
 varying flat vec2 centre;
@@ -36,6 +37,7 @@ void fragment() {
 		float gap = shape.z > 0.5 ? max(length(q) - shape.x, 0.0) : length(max(abs(q) - shape.xy, vec2(0.0)));
 		dark = solid ? 0.58 * pow(clamp(1.0 - gap / 4.2, 0.0, 1.0), 1.6) : 0.34 * (1.0 - smoothstep(0.0, 4.6, gap));
 	}
+	if (shape.z <= 1.5) dark *= blobs;
 	if (dark < 0.01) discard;
 	COLOR = vec4(0.012, 0.016, 0.03, dark * strength);
 }

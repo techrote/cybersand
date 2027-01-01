@@ -4,16 +4,20 @@ extends RefCounted
 ## Every preset sets the same values of one renderer, so any two can be mixed in any share: that is how zones meet and how a
 ## choice fades in. Nothing here says what blocks a player.
 const VERSION := 1
+# Two things, one list. LIGHT is how lamps, glowing surfaces and shade work and is always there. ATMOSPHERE is what hangs
+# between the layers, and can be taken away whole without touching the light.
+const LIGHT := ["area","carry","soft","bounce","living","layers","cast","ground","rim"]
+const ATMOSPHERE := ["air","aim","drift","settle","depth","motes","sky","tint_r","tint_g","tint_b"]
 const MOST_ZONES := 12
 # value: least, most, the default of a map that says nothing
 const RANGES := {"area":[0.0,1.6,1.0],"carry":[0.0,1.6,1.0],"soft":[0.0,2.0,1.0],"air":[0.0,1.6,0.55],"aim":[0.0,1.0,0.65],"depth":[0.0,1.6,0.6],
-	"ground":[0.0,1.6,0.6],"rim":[0.0,1.6,0.6],"bounce":[0.0,1.6,0.6],"living":[0.0,1.6,1.0],"motes":[0.0,1.6,0.2],"sky":[0.0,1.0,0.5],"drift":[0.0,1.0,0.6],"settle":[0.0,1.6,0.5],"tint_r":[0.0,1.0,0.10],"tint_g":[0.0,1.0,0.15],"tint_b":[0.0,1.0,0.19]}
+	"ground":[0.0,1.6,0.6],"rim":[0.0,1.6,0.6],"bounce":[0.0,1.6,0.6],"layers":[0.0,1.0,0.7],"cast":[0.0,1.0,1.0],"living":[0.0,1.6,1.0],"motes":[0.0,1.6,0.2],"sky":[0.0,1.0,0.5],"drift":[0.0,1.0,0.6],"settle":[0.0,1.6,0.5],"tint_r":[0.0,1.0,0.10],"tint_g":[0.0,1.0,0.15],"tint_b":[0.0,1.0,0.19]}
 # A mood may also set the daylight, as "day". One that does not leaves it to the map and the player.
 const DAY := "day"
-const NAMES := {"before":"As before","night":"Oppressive dark","garden":"Luminous night","industrial":"Neutral industrial","containment":"Containment · high contrast","steam":"Dust and steam","recess":"Deep recess","clear":"Clear air"}
+const NAMES := {"before":"As before · legacy","night":"Oppressive dark","garden":"Luminous night","industrial":"Neutral industrial","containment":"Containment · high contrast","steam":"Dust and steam","recess":"Deep recess","clear":"Clear air"}
 const PRESETS := {
-	# The picture this renderer drew before it had any of this. What a map without air of its own gets until someone chooses.
-	"before":{"area":0.0,"air":0.0,"depth":0.0,"ground":0.0,"rim":0.0,"bounce":0.0,"motes":0.0},
+	# The picture this renderer drew before it had any of this, kept to compare with.
+	"before":{"area":0.0,"air":0.0,"depth":0.0,"ground":0.0,"rim":0.0,"bounce":0.0,"motes":0.0,"layers":0.0,"cast":0.0},
 	"industrial":{},
 	"containment":{"area":0.95,"carry":0.75,"soft":0.45,"air":0.5,"aim":0.95,"depth":0.9,"ground":0.95,"rim":1.1,"drift":0.35,"settle":0.3,"tint_r":0.05,"tint_g":0.12,"tint_b":0.14},
 	"steam":{"area":1.1,"carry":0.8,"soft":1.6,"air":1.2,"aim":0.75,"depth":0.45,"ground":0.5,"rim":0.6,"drift":1.0,"settle":1.1,"tint_r":0.20,"tint_g":0.175,"tint_b":0.15},
@@ -27,6 +31,11 @@ static func values(id: String) -> Dictionary:
 	var out := {}
 	for key: String in RANGES: out[key] = float(PRESETS.get(id,{}).get(key,RANGES[key][2]))
 	return out
+
+
+## The same look with nothing in the air: no haze, no dust, no fading with distance. The light stays as it is.
+static func without_atmosphere(some: Dictionary) -> Dictionary:
+	return some.merged({"air":0.0,"depth":0.0,"motes":0.0},true)
 
 
 static func mix(a: Dictionary, b: Dictionary, share: float) -> Dictionary:

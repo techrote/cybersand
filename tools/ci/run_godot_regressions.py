@@ -335,6 +335,8 @@ WORKBENCH_LAUNCH = {
     "test_deckwalker_play": ("--map=deckwalker", *_DECKWALKER),
     "test_deckwalker_rope": ("--map=deckwalker", *_DECKWALKER),
     "test_deckwalker_rules": _DECKWALKER,
+    "test_depth_field": ("--map=depth-lab", *_DECKWALKER),
+    "test_depth_air_panel": ("--map=night-garden", *_DECKWALKER),
     "test_deckwalker_workbench_traversal": _DECKWALKER,
     # Cableworks fixtures use the ordinary Main launch, not a substitute
     # map loader. Select the documented district, ride and encounter so

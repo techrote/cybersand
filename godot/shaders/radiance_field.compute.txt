@@ -12,11 +12,13 @@ layout(set = 0, binding = 3, rgba16f) uniform image2D cascade;
 layout(set = 0, binding = 4, rgba16f) uniform image2D way; // last step: where it comes from, weighted by openness
 layout(set = 0, binding = 5) uniform sampler2D before;     // last step: this field one frame ago
 layout(set = 0, binding = 6) uniform sampler2D way_before;
+layout(set = 0, binding = 7) uniform sampler2D round_glow; // the medium round the window, eight cells a texel
+layout(set = 0, binding = 8) uniform sampler2D round_veil;
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size;              // the window, in World cells
 	int level; int last; int probe; int medium;     // probe: cells between probes of cascade 0; medium: cells a texel of glow and veil
 	ivec2 moved; float reach; float keep;  // probes the window moved since the last frame, light lost to clear air a cell, share of the last frame kept
-	float near; float far; float stride; int tall;  // this cascade's stretch of each ray and its step, in cells; rows of probes in the next cascade
+	float near; float far; float stride; int round_;  // this cascade's stretch of each ray and its step, in cells; 1 when rays may leave the window
 } push;
 const float TURN = 6.2831853;
 int side(int level) { return 2 << level; }                     // directions of a cascade are laid out in a square this wide
@@ -25,9 +27,18 @@ ivec2 count(int level) { int s = push.probe << level; return (push.size + s - 1)
 // Light arriving along this stretch of a ray, and what share of anything farther still gets through.
 vec3 walk(vec2 from, vec2 dir, float near, float far, float stride, out vec3 through) {
 	vec3 sum = vec3(0.0); through = vec3(1.0); vec2 size = vec2(textureSize(glow, 0)); float scale = 1.0 / float(push.medium);
+	bool worn = push.level < 2;                                 // still inside the actor this ray began in, whose own body does not hide it
 	for (float t = near + stride * 0.5; t < far; t += stride) {
-		vec2 at = (from + dir * t - vec2(push.origin)) * scale; if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, vec2(push.size) * scale))) break;
-		vec3 lost = texelFetch(veil, ivec2(at), 0).rgb * stride, kept = exp(-lost), given = texelFetch(glow, ivec2(at), 0).rgb * stride;
+		vec2 at = (from + dir * t - vec2(push.origin)) * scale; vec3 lost, given; float step_ = stride;
+		if (any(lessThan(at, vec2(0.0))) || any(greaterThanEqual(at, vec2(push.size) * scale))) {
+			if (push.round_ == 0) break;
+			ivec2 q = ivec2(floor((at / scale + 256.0) / 8.0)); if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, (push.size + 512) / 8))) break;
+			step_ = max(stride, 8.0); lost = texelFetch(round_veil, q, 0).rgb * step_; given = texelFetch(round_glow, q, 0).rgb * step_; t += step_ - stride;
+		} else {
+			vec4 v = texelFetch(veil, ivec2(at), 0); if (worn && v.a < 0.05) worn = false;
+			lost = (v.rgb + (worn ? 0.0 : v.a * 1.1)) * stride; given = texelFetch(glow, ivec2(at), 0).rgb * stride;
+		}
+		vec3 kept = exp(-lost);
 		// Light given off inside a step is partly lost in that same step.
 		sum += through * given * mix(vec3(1.0), (vec3(1.0) - kept) / max(lost, vec3(1e-4)), step(vec3(1e-3), lost));
 		through *= kept; if (max(through.r, max(through.g, through.b)) < 0.012) { through = vec3(0.0); break; }

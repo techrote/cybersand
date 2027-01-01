@@ -103,7 +103,8 @@ static func bind(rows: Array) -> Array[RDUniform]:
 
 
 ## keep: how much of the last frame stays, 0 to 1. reach: cells over which clear air takes two thirds of the light.
-func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bool) -> void:
+## round_glow, round_veil: the coarse medium about the window, or nothing when light from off screen is not wanted.
+func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bool, round_glow: RID, round_veil: RID) -> void:
 	runs += 1
 	var moved := (origin-_origin)/probe
 	_origin = origin
@@ -124,13 +125,14 @@ func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bo
 		var far := float(probe)*((1 << (2*level+2))-1)/3.0
 		# A little overlap hides the seam where the next cascade's probes stand between these.
 		if level < levels-1: far += float(probe << level)*0.5
+		var step_ := float(medium << half)*(2.0 if level > 3 else 1.0)
 		var out_ := "field0" if level == 0 else "c%d" % level
 		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_field,0,bind([[0,textures["glow%d" % half],_nearest],[1,textures["veil%d" % half],_nearest],
 			[2,textures["c%d" % mini(level+1,levels-1)] if level < levels-1 else textures.veil0,_linear],[3,textures[out_]],[4,textures.way0],
-			[5,textures.field1,_nearest],[6,textures.way1,_nearest]])),0)
+			[5,textures.field1,_nearest],[6,textures.way1,_nearest],[7,round_glow,_nearest],[8,round_veil,_nearest]])),0)
 		var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,level,levels-1,probe,medium << half,moved.x,moved.y]).to_byte_array()
-		push.append_array(PackedFloat32Array([1.0/maxf(reach,8.0),0.0 if reset or _fresh else keep,near,far,float(medium << half)]).to_byte_array())
-		push.append_array(PackedInt32Array([0]).to_byte_array())
+		push.append_array(PackedFloat32Array([1.0/maxf(reach,8.0),0.0 if reset or _fresh else keep,near,far,step_]).to_byte_array())
+		push.append_array(PackedInt32Array([int(level >= 1)]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := _count(size_,level)*(1 if level == 0 else 2 << level)
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)

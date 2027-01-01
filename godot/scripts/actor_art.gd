@@ -32,6 +32,8 @@ var _trail := {}
 var _clock := 0.0
 var lamps: Array[Dictionary] = []     # what this frame's machines shine on the World
 var drawn := {}                       # actor ids painted this frame
+var casters := {}                     # actor id -> rows for actor_shadows.gd, of what is solid in the painting: no flame, no after-image
+var _casting: Variant = null
 
 static func ready_art() -> bool:
 	if _loaded: return not _data.is_empty()
@@ -89,6 +91,7 @@ func _ready() -> void:
 ## World pictures this frame: {cells, world_size} and, with the lighting pass on, {lit, way, window_origin, window_size, ambient}.
 func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene: Dictionary) -> void:
 	drawn.clear()
+	casters.clear()
 	lamps.clear()
 	_points.clear(); _uvs.clear(); _colours.clear(); _indices.clear()
 	_ground_points.clear(); _ground_uvs.clear(); _ground_colours.clear(); _ground_indices.clear()
@@ -140,6 +143,11 @@ func receive_light(light: Dictionary) -> void:
 		paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45*clampf(float(light.get("actor",1.0)),0.0,1.0) if lamps else 1.0)
 		if lamps:
 			for key: String in ["lit","way","window_origin","window_size"]: paint.set_shader_parameter(key,light[key])
+		# The air in front of an actor and the light behind it, as on everything else that stands in Play.
+		paint.set_shader_parameter("air_on",lamps and light.get("air") is Texture2D)
+		if light.get("air") is Texture2D: for key: String in ["air","air_cells","air_thick","rim"]: paint.set_shader_parameter(key,light[key])
+	# A body with a shadow of its own needs no dark blob under each part. The landing mark below a falling one stays.
+	(_ground.material as ShaderMaterial).set_shader_parameter("blobs",1.0-clampf(float(light.get("cast",0.0)),0.0,1.0))
 
 func _flush(area: Vector2) -> void:
 	for row: Array in [[self,_points,_uvs,_colours,_indices],[_mirror,_points,_uvs,_colours,_indices],[_ground,_ground_points,_ground_uvs,_ground_colours,_ground_indices]]:
@@ -158,6 +166,7 @@ func _sprite(region: Array, pose: Transform2D, size_: Vector2, light: float) -> 
 	for corner: Vector2 in [Vector2(-half.x,-half.y),Vector2(half.x,-half.y),half,Vector2(-half.x,half.y)]:
 		_points.append((pose*corner-_origin)*_scale)
 		_colours.append(Color(light,_tone.g,_tone.b,1.0))
+	if _casting != null: CyberActorShadows.part(_casting,pose,size_,0,Rect2(region[0],region[1],region[2],region[3]))
 	var w := Vector2(_data.size[0],_data.size[1])
 	var a := Vector2(region[0],region[1])/w
 	var b := Vector2(region[0]+region[2],region[1]+region[3])/w
@@ -205,6 +214,7 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 	stack.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var start := _points.size()
 	_plumes(look,pose,thrust,charge,live)
+	_casting = PackedFloat32Array()
 	for row: Array in stack:
 		match int(row[1]):
 			0:
@@ -234,6 +244,8 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 		var body: Transform2D = pose[lamp[0]]
 		lamps.append({"at":body*Vector2(float(lamp[1])*(turn if lamp[9] else 1.0),lamp[2]),"aim":body.basis_xform(Vector2(float(lamp[3])*(turn if lamp[9] else 1.0),lamp[4])).normalized(),
 			"reach":float(lamp[5]),"cone":float(lamp[6]),"soft":0.22,"colour":Color(str(lamp[7])),"power":follow*float(lamp[10])})
+	casters[id] = _casting
+	_casting = null
 	if look.has("ring"):                 # charge lamps round the flywheel port light one after another
 		var ring: Array = look.ring
 		for i: int in 9:

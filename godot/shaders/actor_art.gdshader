@@ -22,6 +22,11 @@ uniform bool lamps = false;
 uniform float lamp_colour = 1.0;             // how much lamp colour a machine may take
 uniform float daylight = 1.0;
 uniform float clock = 0.0;
+uniform bool air_on = false;
+uniform sampler2D air : filter_linear, repeat_disable;         // light hanging in the air of the lit window, a: how thick it is
+uniform vec2 air_cells = vec2(1.0);          // cells that texture spans
+uniform float air_thick = 0.0;
+uniform float rim = 0.0;
 uniform bool mirrored = false;               // the reflection under the machine, drawn only on open liquid
 varying flat vec3 state;                     // glow, wheel blur, coverage
 varying vec2 place;
@@ -87,6 +92,12 @@ void fragment() {
 		in_ = mix(vec3(peak), in_, 0.72); float face = max(dot(n, from), 0.0);
 		vec3 add = paint * in_ * (0.45 + 2.3 * face) + in_ * pow(max(dot(n, normalize(from + vec3(0.0, 0.0, 1.0))), 0.0), 8.0 + 40.0 * fine.b) * fine.b * 0.55;
 		result += add * (vec3(1.0) - 0.55 * clamp(result, 0.0, 1.0));
+	}
+	if (air_on && !mirrored) {
+		// Light from behind catches whatever turns away from the viewer, on the side it comes from. And there is air in front.
+		vec4 hung = texture(air, (place - window_origin) / air_cells); vec2 out_ = n.xy; float steep = smoothstep(0.35, 0.95, length(out_));
+		vec3 behind = texture(air, (place + out_ * 7.0 - window_origin) / air_cells).rgb; result += behind * (0.30 + paint * 1.1) * steep * rim * (1.0 - 0.6 * clamp(max(result.r, max(result.g, result.b)), 0.0, 1.0));
+		result += hung.rgb * (1.0 - exp(-hung.a * air_thick * 0.14));
 	}
 	if (under > -1e3) {
 		vec3 tint = liquid > 0 ? texelFetch(shading, ivec2(liquid, 3), 0).rgb : vec3(0.32, 0.65, 1.0);

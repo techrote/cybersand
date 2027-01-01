@@ -11,7 +11,7 @@ const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each o
 const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0,
-	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"mode":0.0,"select":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
+	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"layers":0.0,"cast":0.0,"mode":0.0,"select":0.0,"style":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
 var _preview := false
@@ -65,6 +65,11 @@ var _light := {}
 var depth := CyberDepthField.new()
 var _field := CyberRadianceField.new()
 var _air := CyberDepthAir.new()
+var _rear_field := CyberRadianceField.new()   # lamps of the rear layers, one step coarser
+var actors := CyberActorShadows.new()
+var _outline_view := Texture2DRD.new()
+var _round := {}                           # render thread: the coarse medium about the window
+var _round_size := Vector2i.ZERO
 var _air_view := Texture2DRD.new()
 var _sight_view := Texture2DRD.new()
 var _look_key := []                        # render thread: what the picture of solid ground was last worked out for
@@ -75,6 +80,7 @@ var _rear: SubViewport                     # outlines of loose parts of the rear
 # Air fades to what was asked for instead of jumping. The map may keep its own, with zones; the player may prefer theirs.
 const FADE := 0.55                         # seconds to go two thirds of the way
 var follow := true
+var atmosphere := true                     # false takes haze, dust and distance away and leaves the light
 var _goal := {}
 var _snap := true
 
@@ -83,9 +89,22 @@ var _snap := true
 func take(values: Dictionary, at_once: bool = false) -> void:
 	for key: String in values:
 		if key == "follow": follow = bool(values[key])
+		elif key == "atmosphere": atmosphere = bool(values[key])
 		elif key == "ambient" or CyberAirPresets.RANGES.has(key): _goal[key] = float(values[key])
 		else: settings[key] = values[key]
 	_snap = _snap or at_once or frames < 2 or float(settings.still) > 0.0
+
+
+## The cell in the middle of the view: where a map's zones are asked.
+func middle() -> Vector2:
+	var world: ShaderMaterial = host.world_shader
+	return Vector2(world.get_shader_parameter("camera_origin_px"))+Vector2(world.get_shader_parameter("view_size_px"))*0.5
+
+
+## The look asked for here, before the atmosphere switch: the map's own while it is followed, otherwise the player's.
+func wanted() -> Dictionary:
+	var own := map_air() if follow else {}
+	return CyberAirPresets.at(own,middle(),float(_goal.get("ambient",settings.ambient))) if not own.is_empty() else _goal
 
 
 func map_air() -> Dictionary:
@@ -96,6 +115,7 @@ func map_air() -> Dictionary:
 func _fade_air(delta: float, middle: Vector2) -> void:
 	var own := map_air() if follow else {}
 	var goal := CyberAirPresets.at(own,middle,float(_goal.get("ambient",settings.ambient))) if not own.is_empty() else _goal
+	if not atmosphere: goal = CyberAirPresets.without_atmosphere(goal)
 	var share := 1.0 if _snap else 1.0-exp(-delta/FADE)
 	_snap = false
 	for key: String in goal:
@@ -172,6 +192,9 @@ func _build() -> void:
 	if not _air.build(_device):
 		error = _air.error
 		return
+	if not actors.build(_device):
+		error = actors.error
+		return
 	_rays_pipeline = _device.compute_pipeline_create(_rays)
 	var unlit := PackedByteArray()
 	unlit.resize(16+Fixtures.SLOTS*64)
@@ -183,6 +206,7 @@ func _build() -> void:
 	if not _field.build(_device,_sampler):
 		error = _field.error
 		return
+	_rear_field.build(_device,_sampler)
 	var table := CyberMaterialShading.create_image()
 	_kinds = _texture(table.get_size(),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,table.get_data())
 	var none := PackedByteArray()
@@ -201,9 +225,12 @@ func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
 
 func _exit_tree() -> void:
 	if _preview: return
-	for view: Texture2DRD in _views.values()+[_air_view,_sight_view]: view.texture_rd_rid = RID()
+	for view: Texture2DRD in _views.values()+[_air_view,_sight_view,_outline_view]: view.texture_rd_rid = RID()
 	depth.retire()
 	RenderingServer.call_on_render_thread(_field.free_all)
+	RenderingServer.call_on_render_thread(_rear_field.free_all)
+	RenderingServer.call_on_render_thread(actors.free_all)
+	RenderingServer.call_on_render_thread(func() -> void: for rid: RID in _round.values(): _device.free_rid(rid))
 	RenderingServer.call_on_render_thread(_air.free_all)
 	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_clear,_carried,_placed,_sampler,_pipeline,_shader,_rays_pipeline,_rays]))
 
@@ -211,6 +238,11 @@ func _placed_lights() -> Array:
 	if fixtures is Array: return fixtures
 	var bench: Variant = host.shared_workbench
 	return bench.strata.placed_lights() if bench != null and is_instance_valid(bench.strata) else []
+
+func _casters(window: Rect2) -> Array:
+	var overlay: Control = host.physical_actor_overlay
+	return overlay.casters(window) if float(settings.cast) > 0.0 and is_instance_valid(overlay) else []
+
 
 func _clock() -> float:
 	return 1.0 if float(settings.still) > 0.0 else fmod(Time.get_ticks_msec()/1000.0,3600.0)
@@ -320,7 +352,9 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
-	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"actor":float(settings.actor),"seen":float(int(settings.show) not in [2,4]),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
+	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"actor":float(settings.actor),"seen":float(int(settings.show) not in [2,4]),"cast":float(settings.cast),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
+	if not _light.is_empty() and uses_air(settings) and int(settings.show) not in [2,4]:
+		_light.merge({"air":_air_view,"air_cells":Vector2(_air.size())*_air.grain,"air_thick":float(settings.air),"rim":float(settings.rim)})
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	_fade_air(delta,camera+cells*0.5)
 	var level := clampi(int(settings.quality),0,2)
@@ -343,10 +377,10 @@ func _process(delta: float) -> void:
 		falling = _rear.follow(torn,origin,size_)
 	material.set_shader_parameter("rear_on",falling)
 	_post.show_frame(self,cells,placed[0] > 0)
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level,changes,motion,play_preview,depth.passage_texture().get_rid(),depth.serial))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level,changes,motion,play_preview,depth.passage_texture().get_rid(),depth.serial,_casters(Rect2(origin,size_)),CyberActorArt._sheet.get_rid() if CyberActorArt._sheet != null else RID()))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: PackedFloat32Array, outlines: RID, level: int, changes: Array[Rect2i], motion: Array[Rect2i], play_preview: int, passage: RID, ground_serial: int) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: PackedFloat32Array, outlines: RID, level: int, changes: Array[Rect2i], motion: Array[Rect2i], play_preview: int, passage: RID, ground_serial: int, casters: Array, sheet: RID) -> void:
 	if not _pipeline.is_valid() or not _rays_pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
@@ -385,6 +419,17 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		_air_view.texture_rd_rid = _air.air()
 		_sight_view.texture_rd_rid = _air.sight()
 		_look_key = []
+	var layered := area_on and float(how.layers) > 0.0
+	_rear_field.fit(_window,maxi(tier-1,0))
+	if actors.outgrown(_window) or actors._bins != BINS[level]:
+		if actors.outgrown(_window): _outline_view.texture_rd_rid = RID()
+		actors.fit(_window,BINS[level],Fixtures.SLOTS)
+		_outline_view.texture_rd_rid = actors.textures.outline
+	var about := (_window+Vector2i.ONE*512)/8
+	if about != _round_size:
+		for rid: RID in _round.values(): _device.free_rid(rid)
+		for name_: String in ["glow","veil","rear"]: _round[name_] = _rear_field._new(about)
+		_round_size = about
 	var set_: Array[RDUniform] = []
 	var inputs := [RenderingServer.texture_get_rd_texture(source),RenderingServer.texture_get_rd_texture(looks) if layers & 1 else _blank,RenderingServer.texture_get_rd_texture(lut),_kinds]
 	for rid: RID in rear: inputs.append(RenderingServer.texture_get_rd_texture(rid) if rid.is_valid() else _blank)
@@ -455,11 +500,16 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	var held := RDUniform.new()
 	held.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; held.binding = 16
 	held.add_id(_carried); set_.append(held)
-	set_.append_array(CyberRadianceField.bind([[24,_field.textures.glow0],[25,_field.textures.veil0],[26,_field.field(),_field.linear()],[27,_field.way(),_field.linear()]]))
+	set_.append_array(CyberRadianceField.bind([[24,_field.textures.glow0],[25,_field.textures.veil0],[26,_field.field(),_field.linear()],[27,_field.way(),_field.linear()],
+		[28,actors.textures.outline,_sampler],[29,actors.textures.map,_sampler],[30,_rear_field.textures.glow0],[31,_rear_field.textures.veil0],
+		[32,_rear_field.field(),_rear_field.linear()],[33,_rear_field.way(),_rear_field.linear()],[34,_round.glow],[35,_round.veil],[36,_round.rear]]))
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	# What this pass costs, from the frames the GPU has finished. Read by the Lighting panel.
 	_read_pass_times()
 	_device.capture_timestamp("light begin")
+	var plain_sheet: RID = RenderingServer.texture_get_rd_texture(sheet) if sheet.is_valid() else _blank
+	actors.run(casters if float(how.cast) > 0.0 else [],plain_sheet,origin,_placed,int(placed[0]),_sampler)
+	if _profile_pass: _device.capture_timestamp("light actor")
 	var list := _device.compute_list_begin()
 	if shadow_rows > 0 or placed[1] > 0:
 		var ray_set: Array[RDUniform] = []
@@ -493,11 +543,14 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	# The field is worked out every other frame while the window stands and nothing loose moves, and the steadying below bridges
 	# the one between. Fine air follows every frame.
 	var work_field := area_on and (fresh or tier > 1 or not motion.is_empty() or frames % 2 == 0)
-	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4]+([5] if work_field else [])+[2]):
-		if stage == 2 and work_field:
+	# The rear field takes the frames between, so neither frame carries both.
+	var work_rear := layered and (fresh or frames % 2 == 1)
+	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4]+([5] if work_field else [])+([6] if work_field or work_rear else [])+([7] if work_rear else [])+[2]):
+		if stage == 2 and (work_field or work_rear):
 			_device.compute_list_end()
 			if _profile_pass: _device.capture_timestamp("light medium")
-			_field.run(origin,size_,0.0 if reset else clampf(float(how.steady),0.0,1.0)*0.85,40.0+260.0*float(how.carry),reset)
+			if work_field: _field.run(origin,size_,0.0 if reset else clampf(float(how.steady),0.0,1.0)*(0.85 if casters.is_empty() else 0.55),40.0+260.0*float(how.carry),reset,_round.glow,_round.veil)
+			if work_rear: _rear_field.run(origin,size_,0.0 if reset else clampf(float(how.steady),0.0,1.0)*0.85,40.0+260.0*float(how.carry),reset,_round.rear,_blank)
 			if _profile_pass: _device.capture_timestamp("light area")
 			list = _device.compute_list_begin()
 			_device.compute_list_bind_compute_pipeline(list,_pipeline)
@@ -510,15 +563,15 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
 		push.append_array(PackedFloat32Array([0.22 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
-		push.append_array(PackedInt32Array([2 if reset and stage == 5 else int(fresh or (stage == 3 and wall_moved)),frames,_field.medium if area_on else 0,_field.probe]).to_byte_array())
-		push.append_array(PackedFloat32Array([float(how.area),float(how.soft),origin.x-_lit_origin.x,origin.y-_lit_origin.y,float(how.bounce),float(how.living),0.0,0.0]).to_byte_array())
+		push.append_array(PackedInt32Array([2 if reset and stage == 5 else int(fresh or (stage == 3 and wall_moved)),frames,(_rear_field.medium if stage == 7 else _field.medium) if area_on else 0,_field.probe | _rear_field.probe << 8]).to_byte_array())
+		push.append_array(PackedFloat32Array([float(how.area),float(how.soft),origin.x-_lit_origin.x,origin.y-_lit_origin.y,float(how.bounce),float(how.living),float(how.layers) if area_on else 0.0,float(how.cast)]).to_byte_array())
 		push.append_array(PackedInt32Array([dress.x,dress.y,level,loose]).to_byte_array())
 		if stage == 2: _lit_origin = origin
 		_device.compute_list_set_push_constant(list,push,push.size())
-		var across := size_/16+Vector2i.ONE*2 if stage == 1 else (size_+Vector2i.ONE*(_field.medium-1))/_field.medium if stage == 5 else area
+		var across := size_/16+Vector2i.ONE*2 if stage == 1 else (size_+Vector2i.ONE*(_field.medium-1))/_field.medium if stage == 5 else (size_+Vector2i.ONE*512)/8 if stage == 6 else (size_+Vector2i.ONE*(_rear_field.medium-1))/_rear_field.medium if stage == 7 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
-		if _profile_pass and stage not in [2,5] and (stage != 0 or not layers & 8):
+		if _profile_pass and stage not in [2,5,6,7] and (stage != 0 or not layers & 8):
 			_device.compute_list_end()
 			_device.capture_timestamp("light tile" if stage == 1 else "light gas" if stage == 4 else "light surface")
 			list = _device.compute_list_begin()
@@ -526,7 +579,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	if _profile_pass: _device.capture_timestamp("light light")
 	if uses_air(how) and depth.solid_rid().is_valid():
 		var seen_by_air := {"ground":depth.solid_rid(),"pieces":shapes,"passage":RenderingServer.texture_get_rd_texture(passage),"beam":_targets.beam,
-			"glow":_field.textures.glow0,"field":_field.field(),"nearest":_sampler,"linear":_field.linear()}
+			"glow":_field.textures.glow0,"field":_field.field(),"rear":_rear_field.field(),"rear_probe":_rear_field.probe,"layered":float(layered),"nearest":_sampler,"linear":_field.linear()}
 		var air_push := {"origin":origin,"size":size_,"world":extent,"loose":loose,"medium":_field.medium,"probe":_field.probe,"clock":_clock(),
 			"keep":0.0 if reset else clampf(float(how.steady),0.0,1.0)*0.9,"aim":clampf(float(how.aim),0.0,1.0),"noise":minf(float(how.drift),1.0),
 			"settle":float(how.settle),"lit":float(how.area),"moved":Vector2i.ZERO}
@@ -549,6 +602,8 @@ func _show_depth(planes: Dictionary) -> void:
 	material.set_shader_parameter("air_on",on)
 	if not on: return
 	material.set_shader_parameter("air_map",_air_view)
+	material.set_shader_parameter("actor_map",_outline_view)
+	material.set_shader_parameter("how_cast",float(settings.cast) if _outline_view.texture_rd_rid.is_valid() else 0.0)
 	material.set_shader_parameter("sight_map",_sight_view)
 	material.set_shader_parameter("ground_map",depth.solid_texture())
 	material.set_shader_parameter("passage_map",depth.passage_texture())
@@ -556,6 +611,7 @@ func _show_depth(planes: Dictionary) -> void:
 	material.set_shader_parameter("air_grain",float(_air.grain))
 	for key: String in ["air","depth","ground","rim","select"]: material.set_shader_parameter("how_"+key,float(settings[key]))
 	material.set_shader_parameter("how_mode",int(settings.mode))
+	material.set_shader_parameter("how_style",int(settings.style))
 	material.set_shader_parameter("air_tint",Vector3(settings.tint_r,settings.tint_g,settings.tint_b))
 	var back := Vector3(0.22,0.5,1.0)
 	if planes.has("scripted"): back.x = clampf(0.10+float(planes.scripted.get("depth",0.15))*0.9,0.10,1.0)
@@ -586,7 +642,7 @@ func _read_pass_times() -> void:
 			if _profile_pass:
 				times.air_ms = (end-last)/1000000.0
 				times.total_ms = pass_ms
-				if times.size() >= 8: pass_breakdown = times
+				if times.size() >= 9: pass_breakdown = times
 			start = -1
 		elif start >= 0 and _profile_pass and label.begins_with("light "):
 			var next := _device.get_captured_timestamp_gpu_time(i)
