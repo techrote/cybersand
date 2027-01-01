@@ -1,0 +1,137 @@
+---
+title: Worldsmith, building with pieces of a map
+status: Current
+document-kind: contract
+scope: Portable assemblies, their capture, fitting and placement, the transaction across Play, rear layers, lamps and structures, its place in Undo, the shelf, kept versions, and the file others may read
+canonical-for: [worldsmith, workbench-assemblies, assembly-exchange]
+last-reviewed: 2027-01-01
+related-documents: [workbench-direct-art-batches.md, paint-editor-bounded-shapes.md, strata-authoring.md, ../architecture/shared-workbench-authoring-data.md, ../architecture/workbench-interoperability.md, ../operations/worldsmith-evaluation.md]
+---
+
+# Worldsmith
+
+**Studio → Worldsmith…** takes a working part of a map, with its layers, lamps, ties and hung
+pieces, and puts it into any other map as one action with one Undo. It adds no painter, no
+renderer, no physics and no second document. A placed piece is ordinary map content from the
+moment it lands, and saves in the map's own format.
+
+## Who owns what
+
+| Part | Owner | The way in | Its answer | Undo |
+| --- | --- | --- | --- | --- |
+| Play cells and finishes | PAINT, then the native World | `commit_assembly` → `paint_queue` with the cells expected there | The worker's receipt, later | PAINT's stack |
+| Rear layers | `workbench_layer_owner.gd` | `assembly_apply`, whole planes at once | At once | One entry in each plane, tied to the piece |
+| Lamps, surface tuning | The Strata scene document | `set_scenery` | At once | PAINT's stack, while paused |
+| Ties, hung pieces, support zones | The start's `structures` | `adopt_structures` | At once | PAINT's stack, while paused |
+| Machines | The physical session | Kits, as before | A new session | Not grouped. See Limits |
+
+`worldsmith/transaction.gd` joins them. Nothing in Worldsmith writes to a World, a layer image or
+a runtime table itself.
+
+## What a piece is
+
+`worldsmith/assembly.gd` owns `cybersand-assembly`, version 1: one JSON document, up to 4 MiB,
+2,048 cells a side and 262,144 cells a layer. It uses the native forms: rectangles
+`[x, y, w, h, id | finish << 16]`, lamp rows and Structures rows, each checked by the validator
+that already owns it. Coordinates count from the piece's top left corner.
+
+Three things are kept apart:
+
+* **What was drawn, and where.** `cells`. Empty is never content.
+* **What is meant to be open.** `carve`. Only this clears a destination, and only with **Cut openings** on.
+* **What gives way.** The placement policy. It is chosen at the moment of placing and never stored.
+
+`protect` marks cells a piece never writes. `clearance` marks Play that has to be open for it to
+work. `sockets` say where another piece joins: a kind, a place and a direction out. A tie that
+holds on outside the piece becomes a `support` socket, with the stock it was made for. `left_out`
+lists what the capture could not or was told not to take. `provenance` is for people; nothing is
+looked up from it.
+
+## Taking a piece
+
+Capture reads the authored start, composed from the accepted documents. It does not read the
+running World, so what has fallen, flowed or broken since is never part of a piece. Flatten stays
+its own separate operation.
+
+Everything that touches the selection is named on the **Piece** page: it comes along, it becomes a
+support socket, it is left out with a reason, or it blocks. A hung piece cut by the selection, or
+one whose tie is not in it, blocks. A tie is given the strength, bending and transfer it had
+where it stood, after every preset of that map, so that its next map cannot change what it is
+worth. Support zones are cut to the selection. Liquid devices, course steps, surveys, the powder
+source and a sky key stay with their map.
+
+## Turning, mirroring, lengthening
+
+| | Move | Mirror | Quarter turn | Repeat |
+| --- | --- | --- | --- | --- |
+| Cells and finishes, all layers | Yes | Yes | Yes | By module |
+| Lamps | Yes | Aim and drift follow | Aim follows | One for each module |
+| Ties, zones, hung pieces | Yes | Ends and balance follow | Yes, but no deck or ladder | Whole, never stretched |
+| Machines | Kits | No | Kits | No |
+
+Nothing is ever scaled. A piece that may grow says so in `fit`: which cells along one axis are a
+module, and how often it may stand. `step` takes that many cells from one edge of each further
+module, for roots and branches. A module that would cut a tie or a hung piece is refused when it
+is drawn. Liquids and powders turn like anything else, and then run out.
+
+## Placing
+
+`worldsmith/placement.gd` works a placement out in full without changing anything and without
+using up a name. **Play** and **Rear** each choose: only into open space, keep what is there, or
+replace it. Any of these refuses the whole piece: taken cells under the first policy, a protected area of the
+map, lost clearance, a support that is missing, of another stock or not fixed to the hull, a hung
+piece inside something solid, more than 20 lamps, a hidden or locked layer, or Breakable running.
+**Any support** allows a hanging tie another solid, and is off.
+
+Let go and, in this order:
+
+1. The map is compared with what the preview saw. Any edit since refuses.
+2. PAINT plans the cells and the save budget, as for a stroke.
+3. Rear layers, structures and lamps go in through their owners.
+4. Play is written last, with the cells expected there. The native World checks all of them before
+   it writes one.
+
+If any owner refuses, the ones before it are put back exactly: content, layer histories and
+revisions. If Play is stopped with some cells already written, those are painted back and the piece
+is gone. Should even that fail, the map asks for Restore start and will not save, as after any
+partial edit.
+
+## Undo
+
+One Undo takes back a whole piece, one Redo puts it in again with the same names. Lamp edits and
+applied Structures edits now take their turn in the same order as painting, while the World is
+paused. Undo on a rear layer still belongs to that layer alone, except that a placed piece goes
+back whole from there too. A later edit on a rear layer has to be undone on that layer first.
+Playing retires this history, as it always has.
+
+## Versions
+
+**Try** keeps two versions of the start, names what differs, and plays either in the ordinary
+disposable copy. The copy reports steps, ties holding, pieces hanging and pieces loose. In
+Breakable, what is drawn stands until something beside it goes, so do something in the copy.
+**Take over** makes the ticked parts of a version the map's, as one Undo. It takes what was drawn.
+Nothing that happened in a copy is ever part of it.
+
+## The shelf
+
+Pieces are in `user://workbench-assemblies`, one `name.assembly.json` each with a picture beside
+it. They are written whole or not at all. Pieces that came with the program are in
+`res://data/assemblies`. Cast kits and lifted art appear on the same shelf and stay in their own
+formats. A placed piece is a copy: changing or removing the one on the shelf reaches into no map. A
+file that cannot be used is shown with its reason.
+
+## For other programs
+
+ACAC, ACRMAPS or anything else may read and write these files. Write `looks` as the finish
+catalogue used, take IDs from the native catalogue, keep rectangles inside `size`, and give every
+tie and hung piece an `id` of its own; placing gives fresh ones. Unknown fields, unknown stock and a
+newer version are refused. A file is data: nothing in it is run. No network is used.
+
+## Limits
+
+* Machines need a new physical session, which ends PAINT's history. A piece may carry a cast, and
+  Worldsmith says to place it from Kits.
+* Sockets snap to pieces placed since the map was opened. The map's format does not keep sockets.
+* The finished picture under the pointer is drawn up to 65,536 cells. Larger pieces show flat colours.
+* Surface tuning is map-wide. The map keeps its own.
+* A preview checks what is drawn. It cannot say how a mechanism will behave once it runs.

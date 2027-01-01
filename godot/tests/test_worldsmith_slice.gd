@@ -55,6 +55,9 @@ func exercise() -> bool:
 	placement.use(piece)
 	var corner := room(Assembly.size_of(piece))
 	if not check(corner.x >= 0,"there is room in the host"): return false
+	var moved_at := Time.get_ticks_usec()
+	for i: int in 20: placement.survey(corner+Vector2i(i%5,-(i%7)),Placement.POLICY)
+	note("20 moves",moved_at)
 	# 3. A drawing before, the piece, a lamp after: then back and forth in that order.
 	var start := state()
 	if not await stroke(Vector2i(corner.x-20,corner.y+4)): return false

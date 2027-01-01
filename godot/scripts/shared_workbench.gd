@@ -161,6 +161,7 @@ var workspace_layout: Node
 var scene_composer: RefCounted
 var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
 var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
+var _start_in_worldsmith := "--worldsmith" in OS.get_cmdline_user_args()
 var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
 var _default_desk := false
 var _start_in_playbook := "--playbook" in OS.get_cmdline_user_args()
@@ -849,6 +850,16 @@ func adopt_structures(doc: Dictionary) -> String:
 	else: applied.structures = doc.duplicate(true)
 	if is_instance_valid(foreground): foreground.install(doc.foreground)
 	return ""
+
+
+# Once the map that was asked for is named and framed, and then only once.
+func _open_worldsmith_when_ready() -> void:
+	_start_in_worldsmith = false
+	await get_tree().process_frame
+	while is_inside_tree() and (presenting or busy() or _pending_request_serial != 0): await get_tree().process_frame
+	if is_inside_tree() and open_worldsmith():
+		if not host.paused: toggle_pause()
+		worldsmith.show_page("shelf")
 
 
 func open_worldsmith() -> bool:
@@ -2282,6 +2293,8 @@ func installed(candidate: Dictionary) -> void:
 	yard.installed(installed_request_serial)
 	# Consume one initial view after the document has been installed. An
 	# explicit art destination takes precedence over the general Scene switch.
+	if _start_in_worldsmith:
+		_open_worldsmith_when_ready()
 	if _start_in_patterns:
 		open_patterns.call_deferred()
 	elif _start_in_paint:

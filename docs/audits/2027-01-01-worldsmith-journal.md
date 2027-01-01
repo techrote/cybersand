@@ -1,0 +1,62 @@
+---
+title: Worldsmith working journal
+status: Historical evidence
+document-kind: audit
+scope: Chronological record of the Worldsmith work on claude/worldsmith-renaissance
+canonical-for: [worldsmith-journal]
+last-reviewed: 2027-01-01
+related-documents: [../systems/worldsmith.md, ../operations/worldsmith-evaluation.md, ../systems/workbench-direct-art-batches.md]
+---
+
+# Worldsmith working journal
+
+Branch `claude/worldsmith-renaissance`, from main `1a0cf79f7` (tree `cba1b4f58`). Draft, on hold for the owner. No native source, Rapier, CI policy or gameplay law changed. Windows, Godot 4.7, native `33043257eca2`, TITAN RTX.
+
+## 1. What was there
+
+Each owner had its own history and its own way of saying no. PAINT answers later, from the worker. The rear layers, lamps and structures answer at once. That decided the order: whatever can be taken back at once goes first, and Play goes last. PAINT already kept the chronology, the source fence and the save hold, so a placement is one more kind of PAINT record and not a second history.
+
+## 2. One real piece, first
+
+The suspended inspection carrier of Hush Vault R18 (techrote/acrmaps, ACR-0013): 1,736 Play cells, two rear layers, a lamp, two ties, a hung carrier and four support zones.
+
+- Captured from the owner's saved start, kept, read back with its map gone, placed in Greenglass, which has no structures.
+- Undo and redo in order around it: a stroke before, a lamp edit after. Every state compared whole.
+- Saved and reopened in the map's own format. In native play its tie held, and when cut the carrier came down as its own body.
+- Refused whole, with content, layer revisions and both histories compared: a plan gone stale, Play refusing last, a lamp refusing after the layers had agreed, a stop while staging.
+- **Stopped with 4,096 cells already written**: painted back, and the native cells read open again.
+- **A barrel standing where the piece would go**: only the native World knows. It said so last, and the layers and lamp went back.
+
+Found on the way: a size bound added up inside a lambda stayed 0, since lambdas copy numbers. The check would have let an unsaveable map through.
+
+## 3. What it costs
+
+| Step | Carrier in Greenglass | 256 × 200 block, 51,200 cells on each of two layers |
+| --- | --- | --- |
+| A pointer move | 5 ms | 13.5 ms |
+| Place, until the receipt | 300 ms | 890 ms |
+| Undo or redo | 290 ms | 860 ms |
+
+The first version took 680 ms for the carrier. Copying and checking the whole scene for a change at the end of two lists was most of that.
+
+## 4. By hand
+
+The rail was driven with pointer and keys in a test, and then looked at. On screen: page names were cut short, the ghost of the layers hid the finished picture of Play, and a carrier was offered a place inside a brick deck. All three are fixed, the last as a refusal.
+
+## 5. Two kits, two maps
+
+- **Industry**, 11 pieces from Hush Vault R18, Silt Crown R20 and Catenary Basilica R07. **Woodland**, 19 from Tempest Spires R02 and Sable Orchard R02, which share bark, moss and stone, and two grown here: a curtain of roots and a creeping root.
+- The repeating run of the railed deck was found by comparing columns. The first one found was a stretch without a rail, which only a picture showed.
+- **Tailrace Yard**, 25 placements, 11 ties, 16 lamps. **Rustleaf Hollow**, 25 placements, 7 lamps. Both were built by `tools/worldsmith`, through the same capture and transaction as the rail. Nothing else writes to them but their host.
+- In native play, `test_worldsmith_showcase.gd`: of two carriers, the one on a single tie fell and the one with its spare linked stayed. Of two slabs, the one at 55 broke (62% left standing) and the one raised to 400 stayed whole. With its gate cut, the hopper went from 247 to 1 water samples and the basin from 0 to 226.
+
+## 6. Versions
+
+Each version ran in the real disposable copy, with its own window. The copy reported 11 of 11 ties, and 10 of 10 with one tie taken out. The first idea, a tie far too weak for its load, showed nothing: in Breakable, what is drawn stands until something beside it goes. That is how the product works, and the guide says so.
+
+## Not claimed
+
+- These were scripted native actions and pictures, not a person playing. No traversal was tried.
+- A preview is checked geometry. It says nothing about how a mechanism will run.
+- Only a TITAN RTX was measured. Linux and the web were not run.
+- Machines still go in through Kits. To group them with drawing, a retained session would have to keep PAINT's history.

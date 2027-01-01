@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "destruction"))
 from package import CONSOLE, ENGINE, PLAYER, game, git, sha
 
 
-def stage(out, engine, industry=False, pressure=False, evidence=None, depth=False):
+def stage(out, engine, industry=False, pressure=False, evidence=None, depth=False, worldsmith=False):
     revision = git("rev-parse", "HEAD").decode().strip()
     out.mkdir(parents=True, exist_ok=False)
     info = game(out / "Play", revision)
@@ -44,6 +44,9 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
                   ("04 Night Works", "--map=night-works"), ("05 Night Garden", "--map=night-garden"), ("06 Pressure District", "--map=pressure"),
                   ("07 Depth Laboratory", "--map=depth-lab"), ("08 Rainworks Coarse", "--map=rainworks --picture=performance"),
                   ("09 Workbench", "--workbench"), ("10 Plain picture", "--map=depth-lab --plain")]
+    if worldsmith:
+        starts = [("01 Tailrace Yard", "--map=tailrace-yard --worldsmith"), ("02 Rustleaf Hollow", "--map=rustleaf-hollow --worldsmith"),
+                  ("03 Workbench", "--workbench --worldsmith")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
@@ -59,11 +62,16 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
             launcher = (launcher.replace(" --plain", "").replace(" --lighting", "")
                         .replace("forward_plus", "gl_compatibility").replace("--rendering-driver vulkan", "--rendering-driver opengl3"))
         (out / (name + ".cmd")).write_bytes(launcher.replace("\n", "\r\n").encode("ascii"))
-    guide_name = "depth-evaluation" if depth else "pressure" if pressure else "industry" if industry else "deckwalker"
+    guide_name = "worldsmith-evaluation" if worldsmith else "depth-evaluation" if depth else "pressure" if pressure else "industry" if industry else "deckwalker"
     guide = git("show", f"{revision}:docs/operations/{guide_name}.md").decode("utf8")
     # Keep the evaluator short and self-contained. Resolve companion
     # references against the same Git revision packaged here.
-    if depth:
+    if worldsmith:
+        text = "# Worldsmith evaluation\n" + guide.split("# Worldsmith evaluation\n", 1)[1]
+        text += f"\nSource commit `{revision}`. See binding.json for all file digests.\n"
+        if evidence is not None:
+            shutil.copytree(evidence, out / "Views")
+    elif depth:
         text = "# Depth and darkness evaluation\n" + guide.split("# Depth and darkness evaluation\n", 1)[1]
         text += f"\nSource commit `{revision}`. See binding.json for all file digests.\n"
         if evidence is not None:
@@ -107,7 +115,8 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
     starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
     starts.add_argument("--depth", action="store_true", help="Include the lighting maps, the two nights, the Depth Laboratory and Pressure District")
+    starts.add_argument("--worldsmith", action="store_true", help="Include the two maps built from Worldsmith pieces, with the Worldsmith open")
     options = parser.parse_args()
-    if options.evidence and not (options.pressure or options.depth):
-        parser.error("--evidence requires --pressure or --depth")
-    stage(options.destination.resolve(), options.engine.resolve(), options.industry, options.pressure, options.evidence, options.depth)
+    if options.evidence and not (options.pressure or options.depth or options.worldsmith):
+        parser.error("--evidence requires --pressure, --depth or --worldsmith")
+    stage(options.destination.resolve(), options.engine.resolve(), options.industry, options.pressure, options.evidence, options.depth, options.worldsmith)
