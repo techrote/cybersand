@@ -243,6 +243,33 @@ static func without(asset: Dictionary, skip: Array) -> Dictionary:
 	return out
 
 
+## What it is made of: [layer, value, cells], most first.
+static func stocks(asset: Dictionary) -> Array:
+	var out := []
+	for id: String in ["play"]+REAR:
+		if id != "play" and not asset.rear.has(id): continue
+		var sums := {}
+		for row: Array in (asset.play if id == "play" else asset.rear[id]).cells: sums[int(row[4])] = sums.get(int(row[4]),0)+int(row[2])*int(row[3])
+		for value: int in sums: out.append([id,value,sums[value]])
+	out.sort_custom(func(a: Array, b: Array) -> bool: return a[2] > b[2])
+	return out
+
+
+## The same piece in other stock. `swaps`: "layer:value" -> value. A tie whose end changes hands
+## is made for the new stock, since that is the author's own choice and not a guess.
+static func repainted(asset: Dictionary, swaps: Dictionary) -> Dictionary:
+	if swaps.is_empty(): return asset
+	var out := asset.duplicate(true)
+	for id: String in ["play"]+out.rear.keys():
+		for row: Array in (out.play if id == "play" else out.rear[id]).cells: row[4] = swaps.get("%s:%d" % [id,int(row[4])],row[4])
+	if swaps.keys().any(func(key: String) -> bool: return key.begins_with("play:")):
+		for join: Dictionary in out.structures.joins:
+			for end: Array in [["a","ma"],["b","mb"]]:
+				for row: Array in out.play.cells:
+					if rect(row).has_point(Structures.point(join[end[0]])): join[end[1]] = CyberMaterialFinish.material_of(int(row[4]))
+	return out
+
+
 # ---- turning it round ------------------------------------------------------------------------
 
 ## What each included part can do, with the reason when it cannot.

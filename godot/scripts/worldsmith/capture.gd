@@ -22,8 +22,8 @@ static func _facing(from: Vector2i, area: Rect2i) -> String:
 
 ## `mask` is one byte a cell of `area`, zero where the author left a Play cell out; empty takes all.
 ## `rear_mask` says the same for everything behind and around Play: layers, lamps and hung pieces.
-## `skip` names whole owners to leave out. Returns {"asset","relations","blocked"} or {"error"}.
-static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String, rear_mask := PackedByteArray()) -> Dictionary:
+## `drop` names stock to leave behind, as "layer:value". `skip` names whole owners to leave out. Returns {"asset","relations","blocked"} or {"error"}.
+static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String, rear_mask := PackedByteArray(), drop := {}) -> Dictionary:
 	if wb.applied.is_empty(): return {"error":"Open a map first."}
 	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
 	if not area.has_area() or not canvas.encloses(area): return {"error":"Draw a selection on the map first."}
@@ -36,13 +36,13 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 		if not area.has_point(cell): return false
 		var i := (cell.y-area.position.y)*area.size.x+cell.x-area.position.x
 		return mask.is_empty() or mask[i] != 0 or rear_mask.is_empty() or rear_mask[i] != 0
-	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),mask,area.size)
+	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),mask,area.size,_dropped(drop,"play"))
 	else: say.call(Kind.LEFT_OUT,"play","Play material","Left out by you.")
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
 		var document: Dictionary = wb.strata._document
 		for id: String in Assembly.REAR:
 			if id in skip: say.call(Kind.LEFT_OUT,id,Assembly.OWNER_NAMES[id],"Left out by you."); continue
-			var rows := _cells(planes.bytes(id,area),rear_mask,area.size)
+			var rows := _cells(planes.bytes(id,area),rear_mask,area.size,_dropped(drop,id))
 			if rows.is_empty(): continue
 			var plane := Document.plane(document,id)
 			asset.rear[id] = {"cells":rows,"carve":[],"depth":float(plane.depth),"opacity":float(plane.opacity)}
@@ -67,8 +67,15 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 	return {"asset":Assembly.canonical(asset),"relations":relations,"blocked":[]}
 
 
-static func _cells(raw: PackedByteArray, mask: PackedByteArray, size: Vector2i) -> Array:
+static func _dropped(drop: Dictionary, layer: String) -> Dictionary:
+	var out := {0:true}
+	for key: String in drop: if key.get_slice(":",0) == layer: out[int(key.get_slice(":",1))] = true
+	return out
+
+
+static func _cells(raw: PackedByteArray, mask: PackedByteArray, size: Vector2i, drop: Dictionary) -> Array:
 	var values := Planes.values(raw)
+	if drop.size() > 1: for i: int in values.size(): if drop.has(values[i]): values[i] = 0
 	if not mask.is_empty():
 		for i: int in values.size(): if mask[i] == 0: values[i] = 0
 	return Foundry.pack(values,size)

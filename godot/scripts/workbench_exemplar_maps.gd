@@ -23,6 +23,8 @@ const DEMOLITION := ["rainworks","lumen-hollow","light-bench","depth-lab","night
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["tailrace-yard","Tailrace Yard","Built from Worldsmith pieces: sluices over basins, carriers on ties, a weight over a slab. Open Worldsmith to take any of it along, or Breakable to cut it."],
+	["rustleaf-hollow","Rustleaf Hollow","A wood built from Worldsmith pieces: trunks, crowns, hanging roots, crags and seedpods. Take it apart and grow another."],
 	["rainworks","Rainworks · Pump Nine","A flooded pumping station on a wet night. Take the torch. Blast the amber pin at 706,372 with radius 5 and the lit room shows in the water."],
 	["lumen-hollow","Lumen Hollow","A cave that lives: pools under crystals, caps the light comes through, and lamps that grew. Nothing here is out to get you."],
 	["light-bench","Light Bench","Five lamps of different shape over the same bar and pillar, and forty surfaces between a warm and a cold lamp. L is the torch."],

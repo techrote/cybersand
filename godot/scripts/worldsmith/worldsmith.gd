@@ -38,6 +38,7 @@ var draft := {}
 var relations: Array = []
 var blocked: Array = []
 var skip: Array = []
+var drop := {}                      # stock left behind, "layer:value"
 # The piece in hand.
 var source := {}                    # as it came from the shelf
 var piece := {}                     # as it would go in
@@ -45,6 +46,7 @@ var turns := 0
 var mirror := false
 var modules := 1
 var left_out: Array = []
+var swaps := {}                     # stock painted over, "layer:value" -> value
 var policy: Dictionary = Placement.POLICY.duplicate()
 var corner := NOWHERE
 var nudge := Vector2i.ZERO
@@ -299,9 +301,9 @@ func _contents(asset: Dictionary) -> String: return "\n".join(Assembly.owners(as
 ## Reads the selection again when it or the map has changed. What the author said about the piece stays.
 func pick_up() -> bool:
 	if not selection.area.has_area(): return say("Select a part of the map first.",true)
-	var key := hash([selection.edition,skip,placement.fence()])
+	var key := hash([selection.edition,skip,drop,placement.fence()])
 	if not draft.is_empty() and key == _seen: return true
-	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear)
+	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear,drop)
 	if got.has("error"):
 		draft = {}
 		return say(got.error,true)
@@ -369,6 +371,13 @@ func move_selected() -> void:
 func _build_piece(box: VBoxContainer) -> void:
 	_ui.parts = VBoxContainer.new()
 	box.add_child(_ui.parts)
+	_ui.stock = _choice(box,["What it is made of"],func(i: int) -> void:
+		var key: String = _ui.stock.get_item_metadata(i) if i > 0 else ""
+		if key.is_empty(): return
+		if drop.has(key): drop.erase(key)
+		else: drop[key] = true
+		if not pick_up(): drop.erase(key)
+		_sync.call_deferred(),"Pick a stock to leave it behind, or to take it along again")
 	_ui.story = _text(box,2)
 	studio._title(box,"How it joins")
 	var bar := GridContainer.new()
@@ -410,6 +419,7 @@ func _sync_piece() -> void:
 			if not pick_up(): skip.erase(id)
 			_sync.call_deferred())
 		_ui.parts.add_child(line)
+	_fill_stock(_ui.stock,"What it is made of",Assembly.stocks(draft),drop,"left behind")
 	var told := PackedStringArray()
 	for row: Dictionary in blocked: told.append("✕ %s: %s" % [row.id,row.why])
 	for row: Dictionary in relations:
@@ -425,6 +435,20 @@ func _sync_piece() -> void:
 	if not _ui.tags.has_focus(): _ui.tags.text = ", ".join(draft.tags)
 	_ui.keep.disabled = not blocked.is_empty()
 	say("%s cannot come along yet. See below." % blocked[0].id if not blocked.is_empty() else MARKS[mark] if not mark.is_empty() else "Untick what should stay behind.",not blocked.is_empty())
+
+
+# A list of stocks with their colours. The ones in `changed` stay listed, with what became of them.
+func _fill_stock(pick: OptionButton, title: String, rows: Array, changed: Dictionary, said: String) -> void:
+	pick.clear()
+	pick.add_item("%s · %d" % [title,rows.size()])
+	var shown: Array = changed.keys().map(func(key: String) -> Array: return [key.get_slice(":",0),int(key.get_slice(":",1)),0])+rows
+	for row: Array in shown.slice(0,40):
+		var key := "%s:%d" % [row[0],row[1]]
+		if row[2] > 0 and changed.has(key): continue
+		var name_: String = studio._name_of(row[1])
+		pick.add_icon_item(studio._swatch(row[1]),"%s · %s%s" % [name_,{"play":"Play","scripted":"Rear","background":"Back","effects":"FX"}[row[0]]," · "+said if changed.has(key) else " · %d" % row[2]])
+		pick.set_item_metadata(pick.item_count-1,key)
+	pick.select(0)
 
 
 func _describe() -> void:
@@ -741,6 +765,14 @@ func _build_place(box: VBoxContainer) -> void:
 	_button(_ui.fit_row,"+",fit.bind(1),"One more. ]")
 	_ui.hold = VBoxContainer.new()
 	box.add_child(_ui.hold)
+	_ui.paint = _choice(box,["Repaint"],func(i: int) -> void:
+		if i < 1: return
+		var key: String = _ui.paint.get_item_metadata(i)
+		if swaps.has(key): swaps.erase(key)
+		else: swaps[key] = wb.paint_editor.paint_value()
+		if not _make():
+			swaps.erase(key)
+			_make(),"Pick a stock of the piece to paint it with material A of the palette. Pick it again to undo that.")
 	_ui.overlap = _choice(box,Placement.OVERLAPS.map(func(k: String) -> String: return "Play: "+Placement.OVERLAP_NAMES[k].to_lower()),func(i: int) -> void:
 		policy.overlap = Placement.OVERLAPS[i]
 		_stale(),"What happens where Play already has something else")
@@ -773,6 +805,7 @@ func take_in_hand(asset: Dictionary) -> void:
 	mirror = false
 	modules = 1
 	left_out = []
+	swaps = {}
 	nudge = Vector2i.ZERO
 	# Machines are placed from Kits. Say so on the page, and do not stop the rest for it.
 	if source.has("cast"): left_out.append("cast")
@@ -782,7 +815,7 @@ func take_in_hand(asset: Dictionary) -> void:
 ## Source, less what is left out, at its length, turned. In that order, so each step can refuse.
 func _make() -> bool:
 	var was := piece
-	var made := Assembly.modules(Assembly.without(source,left_out),modules)
+	var made := Assembly.modules(Assembly.without(Assembly.repainted(source,swaps),left_out),modules)
 	if made.has("asset"): made = Assembly.turned(made.asset,turns,mirror)
 	if made.has("error"):
 		say(made.error,true)
@@ -847,6 +880,7 @@ func _sync_place() -> void:
 			else: left_out.append(id)
 			_make())
 		_ui.hold.add_child(line)
+	_fill_stock(_ui.paint,"Repaint",Assembly.stocks(source),swaps,"repainted")
 	_ui.overlap.select(Placement.OVERLAPS.find(policy.overlap))
 	_ui.rear.select(Placement.OVERLAPS.find(policy.rear))
 	_ui.openings.set_pressed_no_signal(policy.openings)
@@ -1020,6 +1054,7 @@ func _finish_drag(done: Dictionary, box: Rect2i) -> void:
 func _chosen(why: String) -> void:
 	draft = {}
 	skip = []
+	drop = {}
 	_sync()
 	if not why.is_empty(): say(why,true)
 
