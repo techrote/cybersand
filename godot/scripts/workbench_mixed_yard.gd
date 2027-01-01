@@ -37,6 +37,7 @@ var _source := []
 func mount(bench: Control) -> void:
 	wb = bench
 	wb.add_child(self)
+	if OS.has_feature("web") and not CyberWebCapabilities.physics().ok: return
 	for id: String in Maps:
 		wb.actions.register_action("yard."+id,"Mixed yard · "+Maps[id][0],Maps[id][1],request.bind(id))
 

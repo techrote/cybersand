@@ -49,6 +49,17 @@ func mount(bench: Control) -> void:
 	for row: Array in EDGES: _edges.add_item(row[0])
 	_edges.item_selected.connect(func(i: int) -> void: change("edges",i))
 	var box := VBoxContainer.new()
+	if OS.has_feature("web"):
+		# The page owns the browser window, screen and fullscreen state.
+		# Keep the same cell scale control and pixel-aware camera mapping.
+		for child: Control in grid.get_children():
+			if child == _cells or child is Label and child.text == "Cells": continue
+			child.hide()
+		var fullscreen := Button.new()
+		fullscreen.text = "Toggle browser fullscreen"
+		fullscreen.tooltip_text = "Use Escape to leave fullscreen. Browser tools also offers fullscreen."
+		fullscreen.pressed.connect(toggle_fullscreen)
+		box.add_child(fullscreen)
 	box.add_child(grid)
 	# One toolbar button serves both panels: two would wrap the Canvas row on a small window with large text.
 	var light := Button.new()
@@ -69,7 +80,9 @@ func start() -> void:
 	values = DEFAULTS.duplicate(true)
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	if saved is Dictionary: _admit(saved)
-	if saved is Dictionary and DisplayServer.get_name() != "headless": _window()
+	if OS.has_feature("web"):
+		values.mode = "windowed"
+	elif saved is Dictionary and DisplayServer.get_name() != "headless": _window()
 	_edge_quality()
 
 func _row(grid: GridContainer, title_: String, control: Control, hint: String) -> Label:
@@ -105,6 +118,18 @@ func change(key: String, value: Variant) -> void:
 	if file != null: file.store_string(JSON.stringify(values))
 
 func toggle_fullscreen() -> bool:
+	if OS.has_feature("web"):
+		var requested: Variant = JavaScriptBridge.eval("""
+(() => {
+  const control = document.getElementById('cybersand-browser-fullscreen');
+  if (!control || control.disabled || navigator.userActivation?.isActive === false) return false;
+  control.click();
+  return true;
+})()
+""",true)
+		if not requested: return wb.refuse("Use Browser tools to enter fullscreen. Escape leaves fullscreen.")
+		hide()
+		return true
 	change("mode","borderless" if values.mode == "windowed" else "windowed")
 	return true
 

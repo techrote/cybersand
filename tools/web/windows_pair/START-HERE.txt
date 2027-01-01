@@ -1,0 +1,46 @@
+CYBERSAND WEB  |  RENAISSANCE III
+Windows offline evaluator   1 January 2027   Draft #1099
+@SOURCE@
+
+1  Extract the whole folder. Double-click Open CyberSand.cmd.
+2  Choose 1 for Threaded or 2 for Compatibility. Keep the console open.
+   Use a WebGL 2 browser. First launch can take tens of seconds.
+3  Select Cableworks, Open map, then P. Aim up at a gantry and hold Space.
+   A/D swing, X/Z reel, C releases. Try Play view and the touch Pad.
+4  Before leaving, pause and download your changes. F2 returns to the map
+   chooser after confirmation. Close the tab before stopping the console.
+
+OTHER STARTS
+Deckwalker   A/D move, Space jumps, comma changes gear, M uses the tool.
+Industry     Try the Cement tool. Shift to Workbench to edit the scene.
+Pressure     Stay left of pad 3. Press 1 to fly, W for lift, backtick to return.
+Matterworks  Click blasts on the chimney to drop a structure. Blasting a
+             hopper plate alone can release grains without a falling body.
+
+AUTHORING
+New Workbench opens paused. Select a material, paint, undo, step or play.
+For depth, enable Layered presentation and select Rear architecture.
+Save start stores the authored layout locally. Download start backs it up.
+Only one document can mount that store. If a tab has temporary storage,
+download before leaving. Never clear browser data to resolve contention.
+Persistent areas has separate evolved checkpoints. Wait for acknowledgement,
+then download a backup. Use the same browser, hostname and port to reopen.
+
+WHAT TO EXPECT
+Threaded uses the native worker pool. Compatibility runs one cellular worker
+and computes the same structure strain inline. Keep Balanced for ordinary use.
+Try Fast on large canvases. It uses flatter shading, fixed Water coverage and
+omits vapour trails and piece shadows. Simulation and saved IDs are unchanged.
+The Desktop ANGLE and Reference comparison shaders can stall compilation.
+Software WebGL is slow. Firefox Threaded permits one running tab per origin.
+If the launcher refuses startup, keep the diagnostics and try Compatibility.
+
+Selected starts only. Maps up to 2048 cells per side and 2,097,152 cells total.
+Lights are a WebGL preview without Vulkan shadows. No desktop model services.
+See each build's OWNER-TESTING.txt for browser choice and file verification.
+
+QUICK RECOVERY
+Use Browser tools for display, fullscreen, focus, storage and diagnostics.
+The local preview checks the extracted files before opening the browser.
+The browser uses http://localhost:8000/. Opening index.html directly will fail.
+If changing builds, back up first. No public service is required.

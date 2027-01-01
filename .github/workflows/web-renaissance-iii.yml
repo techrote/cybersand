@@ -1,0 +1,146 @@
+name: Web Renaissance III
+
+on:
+  push:
+    branches: [renaissance/web-reconciliation-20270101]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-renaissance-iii-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  evaluator:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      github.ref == 'refs/heads/renaissance/web-reconciliation-20270101' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-build]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    env:
+      WEB_PROFILE: ${{ matrix.profile }}
+      SCONS_JOBS: '3'
+      EMCC_CORES: '3'
+    steps:
+      - name: Check out the draft at its exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Materialize runtime dependencies and verify inputs
+        run: |
+          git lfs pull --include="godot/addons/**"
+          git diff --exit-code
+          python3 -m unittest tools.ci.test_feature_web_staging tools.web.test_browser_shell \
+            tools.web.test_frame_commit_transform tools.web.test_loader_wrapper_batch tools.web.test_toolchain tools.web.test_package_web tools.web.test_pair_windows
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Prepare pinned editor, Web templates, Emscripten and godot-cpp
+        run: |
+          node --test tools/web/test_browser_shell.mjs
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/web-toolchain"
+          python3 -m venv "$RUNNER_TEMP/web-python"
+          "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
+      - name: Build native editor adapter and Web application
+        run: |
+          set -o pipefail
+          mkdir -p build/qualification
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          git clone --local --no-hardlinks "$GODOT_CPP_ROOT" "$RUNNER_TEMP/editor-cpp"
+          git -C "$RUNNER_TEMP/editor-cpp" checkout --detach "$(git -C "$GODOT_CPP_ROOT" rev-parse HEAD)"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE" \
+            --source-matched-editor --native-cpp "$RUNNER_TEMP/editor-cpp" \
+            2>&1 | tee build/qualification/build.log
+          suffix=''
+          if [ "$WEB_PROFILE" = threaded ]; then suffix=-threaded; fi
+          echo "EXPORT_DIR=build/web$suffix" >> "$GITHUB_ENV"
+          echo "PROJECT_DIR=build/web-project$suffix" >> "$GITHUB_ENV"
+      - name: Verify source and seal portable Windows evaluator
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          info = json.loads((pathlib.Path(os.environ['EXPORT_DIR']) / 'build-info.json').read_text())
+          assert info['source_commit'] == os.environ['GITHUB_SHA'] and info['has_local_changes'] is False
+          assert info['profile'] == os.environ['WEB_PROFILE'] and info['rapier']
+          PY
+          python3 tools/package_web.py --check-reproducible --directory "$EXPORT_DIR" \
+            --output "build/evaluators/CyberSand-Web-$WEB_PROFILE.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CyberSand-Web-${{ matrix.profile }}-${{ github.sha }}
+          path: build/evaluators/
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Static-Web-${{ matrix.profile }}-${{ github.sha }}
+          path: ${{ env.EXPORT_DIR }}/
+          retention-days: 60
+          if-no-files-found: error
+      - name: Compare desktop and Web native specimens and exercise the editor on software GL
+        run: |
+          set -o pipefail
+          out="$PWD/build/qualification"
+          for case in test_web_start_menu test_web_synchronous_owner test_web_strata_presentation_contract test_web_presentation_policy test_web_native_probe; do
+            timeout 120s "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script "res://tests/$case.gd" \
+              -- "$out/desktop.json" 2>&1 | tee "$out/$case.log"
+          done
+          test -s "$out/desktop.json"
+          timeout 120s "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_web_material_corpus.gd \
+            -- "$out/habitats.json" 2>&1 | tee "$out/habitats.log"
+          npm ci --prefix tools/web
+          tools/web/node_modules/.bin/playwright install chromium
+          python3 tools/serve_web.py --directory "$EXPORT_DIR" --port 8180 --duration 600 --ready-file "$RUNNER_TEMP/ready.json" &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do if test -s "$RUNNER_TEMP/ready.json"; then break; fi; sleep 1; done
+          test -s "$RUNNER_TEMP/ready.json"
+          export CYBERSAND_WEB_SOFTWARE_GL=1
+          node tools/web/storage_probe.mjs --browser chromium --output "$out/locks.json"
+          node tools/web/test_runtime_lifetime.mjs chromium http://127.0.0.1:8180/ "$out/handover" handover
+          node tools/web/test_play_native.mjs chromium http://127.0.0.1:8180/ "$out/desktop.json" "$out/native"
+          node tools/web/test_play_native.mjs chromium http://127.0.0.1:8180/ "$out/habitats.json" "$out/growth" growth
+          node tools/web/test_play_strata.mjs chromium http://127.0.0.1:8180/ "$out/strata" balanced
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Web-evidence-${{ matrix.profile }}-${{ github.sha }}
+          path: build/qualification/
+          retention-days: 60
+          if-no-files-found: warn
+
+  windows:
+    name: Assemble verified Windows profiles
+    needs: evaluator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: CyberSand-Web-*-${{ github.sha }}
+          path: build/input/
+          merge-multiple: true
+      - name: Check both source receipts and seal a single portable folder
+        run: |
+          mkdir -p build/windows
+          python3 tools/web/pair_windows.py --directory build/input --source-commit "$GITHUB_SHA" \
+            --output "build/windows/CyberSand-Web-Windows-${GITHUB_SHA:0:10}.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Portable-Windows-${{ github.sha }}
+          path: build/windows/
+          compression-level: 0
+          retention-days: 60
+          if-no-files-found: error

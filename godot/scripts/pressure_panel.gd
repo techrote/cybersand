@@ -80,7 +80,8 @@ func mount(owner_game: Control) -> void:
 	line.add_child(_mode)
 	UI.button(line,"Apply + restart",apply_start,"Rebuild from the authored start with the changes on all tabs")
 	UI.button(line,"Save start",_launch.bind(wb.save_setup),"Save the installed document. Apply changes first.")
-	UI.button(line,"Test copy",_launch.bind(wb.test_play.request),"Test installed document in a disposable copy.")
+	if not OS.has_feature("web"):
+		UI.button(line,"Test copy",_launch.bind(wb.test_play.request),"Test installed document in a disposable copy.")
 	UI.button(line,"Done",hide,"Discard unapplied changes")
 	body.add_child(_tabs)
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL

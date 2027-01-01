@@ -303,6 +303,19 @@ schedule, rewards or observation privileges, and does not migrate Web control.
 
 ## Current Web owner: body, player and cellular update order
 
+The [Renaissance III draft](../operations/web-renaissance-iii.md) starts the
+shared feature launcher. [Main](../../godot/scripts/main.gd) calls
+`advance_synchronous_paced` from its physics callback for ordinary scenes.
+The [worker](../../godot/scripts/simulation_worker.gd) retains the shared
+command, pause and publication sequence. No background GDScript thread
+survives the callback on Web. With a mechanical lease, only the Workbench
+mechanical coordinator can advance the World. A held replacement cannot
+resume ordinary stepping. Rapier stays on Main. Compatibility runs ObjectShard
+strain inline while Threaded uses Beside. Both publish at the original
+owner boundary.
+
+### Retained demo order
+
 Source: [web_demo_controller `_physics_process`](../../godot/scripts/web_demo_controller.gd).
 
 1. Return when unavailable, the menu is open or focus is lost. Set the current

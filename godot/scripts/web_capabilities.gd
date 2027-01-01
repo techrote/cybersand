@@ -6,6 +6,11 @@ const REQUIRED: Array[StringName] = [
 	&"space_step", &"space_get_active_bodies", &"space_get_bodies_transform", &"space_flush_queries"
 ]
 
+# The exported font has no system fallback for geometric-symbol glyphs.
+static func menu_label(title: String) -> String:
+	return title + ("…" if OS.has_feature("web") else " ▾")
+
+
 static func native_available() -> bool:
 	return ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_exists(&"CyberDemoBridge")
 
@@ -14,6 +19,20 @@ static func reported_logical_threads() -> int:
 	if OS.has_feature("web"):
 		return maxi(1, int(JavaScriptBridge.eval("navigator.hardwareConcurrency || 1", true)))
 	return int(ClassDB.class_call_static(&"CyberNativeCellWorld", &"logical_processor_count"))
+
+# Check the selected server in an isolated space once per application.
+# Registration alone cannot show that batched manual steps actually move bodies.
+static var _physics: Dictionary = {}
+
+
+static func physics() -> Dictionary:
+	if _physics.is_empty():
+		_physics = rapier_probe()
+		if _physics.ok and (not native_available() or not ClassDB.class_has_method(&"CyberNativeCellWorld",&"mechanical_interval_status")):
+			_physics = {"ok":false,"reason":"Native mechanical intervals unavailable"}
+		_physics.make_read_only()
+	return _physics
+
 
 static func rapier_probe() -> Dictionary:
 	if not ClassDB.class_exists(RAPIER_CLASS):

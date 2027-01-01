@@ -251,7 +251,12 @@ func _prepare(doc: Dictionary) -> bool:
 	var token := int(admitted.token)
 	var candidate: Control = Presentation.new()
 	started = Time.get_ticks_usec()
-	if not candidate.prepare(Document.extent_of(doc)):
+	# Main captures this explicit Web contract before its first draw. Decorative
+	# surfaces share that all-family choice, never its owned domain certificate.
+	var palette_driver := ""
+	if OS.has_feature("web"):
+		palette_driver = str(wb.host.browser_presentation_observation().get("effective_driver", ""))
+	if not candidate.prepare(Document.extent_of(doc), palette_driver):
 		layer_owner.cancel(token)
 		candidate.free()
 		return _refuse("The complete decorative presentation could not be prepared.")
@@ -360,6 +365,7 @@ func set_play_preview(value: bool) -> bool:
 
 
 func set_presentation(patch: Dictionary) -> bool:
+	var web_started: int = Time.get_ticks_usec() if OS.has_feature("web") else -1
 	if enabled() and presenter.play_preview: set_play_preview(false)
 	if wb.busy() or not _pending.is_empty(): return _refuse("Finish the current edit or scene replacement first.")
 	if not _ensure_current(): return false
@@ -371,11 +377,13 @@ func set_presentation(patch: Dictionary) -> bool:
 	presenter.apply_document(_document)
 	presenter.sync_view()
 	set_process(enabled() or authoring_busy())
+	if web_started >= 0:
+		_scene_admission_metrics["presentation_change_cpu_us"] = Time.get_ticks_usec() - web_started
 	return _say("Editing %s · %s. Presentation changes preserve the live play World and actors." % [active_layer(),
 		"ordinary flat play" if not enabled() else ("active-plane inspection" if _document.presentation.mode == "flat" else "four-plane stack")])
 
 
-# Lights an author placed. They show on any map, layered view on or off, wherever the Vulkan lighting runs.
+# Placed lights supply Vulkan lighting and the WebGL preview, layered or flat.
 func placed_lights() -> Array:
 	return _document.get("presentation",{}).get("lights",[])
 
@@ -1374,3 +1382,26 @@ func delete_optics_preset(id: String) -> bool:
 	_optics_catalogue = removed.catalogue
 	_optics_catalogue_error = ""
 	return _say_optics("Removed the named optical preset. The current scene retains its complete optical settings.")
+
+func web_observation() -> Dictionary:
+	# Test-only browser telemetry consumes existing owner metadata. No native
+	# capture, publication, material upload or simulation tick is requested.
+	var planes: Array[Dictionary] = []
+	for plane: Dictionary in _document.get("planes",[]):
+		planes.append({"id":plane.get("id",""),"revision":plane.get("revision",0),
+			"rectangles":plane.get("rectangles",[]).size(),"locked":plane.get("locked",false)})
+	var receipt := {}
+	for key: String in ["status","ok","layer_id","applied","changed","authoring_revision","revision","backend","generation"]:
+		if last_edit_receipt.has(key): receipt[key] = last_edit_receipt[key]
+	var presentation: Dictionary = _document.get("presentation",{}).duplicate()
+	# A saved custom sky may be megabytes of hex. Keep it out of per-frame
+	# browser telemetry and retain only the selected source identity.
+	if presentation.has("far_bitmap"):
+		presentation["far_bitmap"] = {"source":presentation.far_bitmap.get("source","")}
+	return {"enabled":enabled(),"active":active_layer(),"ready":has_document(),
+		"authoring_busy":authoring_busy(),"presentation":presentation.duplicate(true),
+		"extent":_document.get("extent",[]),"planes":planes,"owner":layer_owner.stats(),
+		"last_edit_receipt":receipt,"status":_status,
+		"scene_admission_cpu_us":scene_admission_metrics(),
+		"render_submission":presenter.web_render_observation() if is_instance_valid(presenter) else {},
+		"palette_contract":presenter.palette_contract_observation() if is_instance_valid(presenter) else {}}

@@ -1,0 +1,39 @@
+{
+  "schema": "cybersand-web-toolchain-lock-v1",
+  "scope": "Godot 4.7 Web compatibility and pthread exports; independent of desktop runtime evaluation locks",
+  "godot": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "release_url": "https://github.com/godotengine/godot-builds/releases/download/4.7-stable/",
+    "editor": {
+      "filename": "Godot_v4.7-stable_linux.x86_64.zip",
+      "sha256": "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c",
+      "binary_filename": "Godot_v4.7-stable_linux.x86_64",
+      "binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+    },
+    "templates": {
+      "filename": "Godot_v4.7-stable_export_templates.tpz",
+      "sha512": "1035dfde4edcc2472bb0c0b9610ce3ee9302642c2b9957e9066372f9f6bb759ab250c8887551a66f0bc5f51bbd9a58bb45e33a0f29844e97615a9b1138c1120e",
+      "files": {
+        "web_dlink_debug.zip": "b0550c3919d121c5bd88e198817cdb98c693a97b30d5fe5972d6dbf8ec1d802d",
+        "web_dlink_nothreads_debug.zip": "7405b785bd80958c68649b9a1f3550569d75cbf3fad43f31e234489d9cd61f84",
+        "web_dlink_nothreads_release.zip": "8fece6bd5c1b5ba1cff06f8b05d1b7bdfff35e423c59edd40e178e3ec87c84cd",
+        "web_dlink_release.zip": "3d662d6fc639fb1d5a8538ff0b3792fa3bf03a0c191d87f5be1091be8c79ea71"
+      }
+    }
+  },
+  "emscripten": {
+    "version": "4.0.20",
+    "sdk_revision": "e4fe26ef59168ff44f4c23c466e497bf60b3411e",
+    "toolchain_revision": "c387d7a7e9537d0041d2c3ae71b7538cc978104e",
+    "archive_url": "https://github.com/emscripten-core/emsdk/archive/refs/tags/4.0.20.tar.gz",
+    "archive_sha256": "2a8a70eb1c0a47883272a001feb4c7209db6e9bcc36774dd9770050e7ac64fa0"
+  },
+  "godot_cpp": {
+    "revision": "101ae38034304346a46ea9ea84ae156d3e860496",
+    "repository": "https://github.com/godotengine/godot-cpp.git"
+  },
+  "scons": {
+    "version": "4.10.1",
+    "requirements": "tools/requirements-build.txt"
+  }
+}

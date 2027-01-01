@@ -10,6 +10,8 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+[Web Renaissance III](../operations/web-renaissance-iii.md) brings Shared Workbench and selected editable starts to the browser as an experimental draft. Check the journal before relying on a browser feature or timing.
+
 [Pressure District](../operations/pressure.md) adds an optional Deckwalker III start in this draft. Authors can link salvage, processor work and water levels to the same district's gates. Flight orders, direct piloting and encounters use the existing physical actors. The camera can track an enrolled hull independently. Stock containment in the west bay protects the service deck during idle play and still permits local corrosion after a breach. Again rebuilds the authored start. See [qualification](../operations/pressure.md#qualification) and the [engineering journal](../operations/pressure-journal.md) for the scope of play and performance checks.
 
 [Industry and Improvisation](../operations/industry.md) extends the Deckwalker Windows evaluation in a separate draft. Current source adds configurable physical heads, supplies, grip, anchored automation and Course work in two optional starts. The [journal](../operations/industry-journal.md) separates measured results from pending qualification. Full live inventory and machine persistence, arbitrary moving factories and NPC training are outside this draft.

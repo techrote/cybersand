@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Lights an author places: spots, strips, patterned projectors, and a key light from the sky.
 ## They are part of the layered scene and saved with it. Presentation only: nothing here reaches
-## the simulation, and the Compatibility renderer keeps the list and draws without it.
+## the simulation. Desktop Compatibility stores the list. Web can preview its unshadowed beams.
 const KINDS := ["spot","strip","projector","key"]
 const KIND_NAMES := ["Spot","Strip","Projector","Sky key"]
 const PATTERNS := ["none","bars","grid","fan","dots","hazard","caustic"]
