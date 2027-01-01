@@ -1,0 +1,6 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+{"after":5,"arm":"per-owner-cap","before":4,"charge_after":39.2000000000001,"charge_before":38.8000000000001,"results":["capacity","deployed"]}
+{"arm":"release-before-claim","claim_owner":4,"final_objects":16,"input_final":0,"new_id":33,"output_final":2,"release_owner":0,"remaining":15,"retrieved_id":1,"same_turn_result":"deployed"}
+{"arm":"claim-before-release","claim_owner":0,"final_objects":16,"input_final":0,"new_id":33,"output_final":2,"release_owner":4,"remaining":15,"retrieved_id":7,"same_turn_result":"capacity"}
+EL031 checks=282 failures=0 actual_native_turns=104

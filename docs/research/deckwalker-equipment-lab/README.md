@@ -59,5 +59,7 @@ Research scope: source-backed configuration proposals, isolated receipts and edi
 
 | [EL-030](EL-030.md) | Native incubation garden: machine batch ledger versus actual independent plant proliferation | 1370/1370 native checks, 480 turns; one admitted batch and 29 machine-side Plant, 43 direct Plant all arms, no further equipment sources. |
 
+| [EL-031](EL-031.md) | Virtual station bay capacity and same-turn release/claim ordering | 282/282 native checks, 104 World turns; per-owner/global limits, ordered release/retry, recovered slot performs one retained Stone-to-Sand cycle. No physical owner/UI claim. |
+
 [Dated WIP journal](WIP.md). New evidence must distinguish engine behavior from symbolic contract. Scope initial source to exact #1094 head cca90f792582099047a5809de7c142fdd81883b1; retain original records when advancing.
 

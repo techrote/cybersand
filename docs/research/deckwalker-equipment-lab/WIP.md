@@ -190,3 +190,7 @@
 ## 2027-01-01 09:45 UTC - EL-030 native incubation growth versus equipment production
 
 - Actual ordinary U31 and retained native World; no-machine/dry/blocked/open arms all independent direct Plant gardens 1 to 43, Seed goes to zero. One admitted open batch source1/sink2/write3 and 29 machine-side Plant by t30, finite stock15/16 unchanged thereafter. Negative machine-side Plant remains zero, no additional equipment receipts over 480 native World ticks. 1370/1370 checks, no physical mount/GUI/save/inventory claim or production changes.
+
+## 2027-01-01 10:45 UTC - EL-031 virtual station bay admission
+
+- Exact #1096 ordinary runtime f5781ce2, retained Linux native artifact d204cc30 (WaveFlow producer, not fresh branch build). Per-owner four-slot refusal leaves charge/cooldown unaffected beyond ordinary recharge; second owner deploys with global spare. At sixteen global slots, lower-index release admits later claimant in same turn; reverse order refuses charge-free then accepts next-turn retry. New identity processes authored Stone to retained Sand, exactly one source/one sink/two writes, stock 15/16. 282/282 native checks, 104 World turns, exit0, empty stderr. No physical ownership/GUI, fair-arbitration, or production changes.
