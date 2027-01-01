@@ -338,6 +338,16 @@ def water_persistence_inventory(inventory):
             "Compact Water persistence notice is clipped or outside its admitted window")
 
 
+def water_control_inventory(inventory):
+    # Preserve the original donor population and the exact admitted WaveFlow
+    # extensions independently observed by the graphical control witness.
+    expected = {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "owner_scenes": 1,
+                "hybrid_scenes": 1, "character_scenes": 6, "total_scenes": 23,
+                "profiles": 14}
+    require(all(type(inventory.get(key)) is int and inventory[key] == value
+                for key, value in expected.items()), "Water controls were lost")
+
+
 def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
     require(receipt.get("schema") == "mainline-feature-water-v1" and receipt.get("source") == source["source_commit"]
             and receipt.get("tree") == source["source_tree"] and receipt.get("native_sha256") == runtime["native_sha256"],
@@ -354,8 +364,7 @@ def water_receipt(receipt, footer, arm, source, runtime, evidence) -> dict:
             "Incomplete Water population or inconsistent footer")
     inventory = witnesses["E_inventory"]
     water_persistence_inventory(inventory)
-    require(all(inventory.get(key) == value for key, value in
-                {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "owner_scenes": 1, "profiles": 13}.items()), "Water controls were lost")
+    water_control_inventory(inventory)
     require(witnesses["E_confirmation"].get("cancel_preserved") is True
             and witnesses["E_confirmation"].get("stale_refused") is True, "Missing Water replacement guards")
     for name in ("B_native_water_paint", "C_native_erase", "C_native_terrain"):

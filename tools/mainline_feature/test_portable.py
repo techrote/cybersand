@@ -511,6 +511,22 @@ class PortableControls(unittest.TestCase):
                 "compact_persistence_scope": {"desktop": [1024, 768], "window": "(942, 706)",
                                              "notice": "[P: (12.0, 613.0), S: (918.0, 81.0)]"}}
 
+    def test_water_control_inventory_requires_exact_retained_and_extended_population(self):
+        inventory = {"tabs": 5, "new_scenes": 11, "legacy_scenes": 4, "owner_scenes": 1,
+                     "hybrid_scenes": 1, "character_scenes": 6, "total_scenes": 23,
+                     "profiles": 14}
+        run_interactions.water_control_inventory(inventory)
+        for key, value in inventory.items():
+            for replacement in (None, value - 1, value + 1, float(value), str(value)):
+                altered = dict(inventory)
+                if replacement is None:
+                    del altered[key]
+                else:
+                    altered[key] = replacement
+                with self.subTest(key=key, replacement=replacement), self.assertRaisesRegex(
+                        RuntimeError, "Water controls were lost"):
+                    run_interactions.water_control_inventory(altered)
+
     def test_water_persistence_scope_requires_explicit_session_boundary(self):
         inventory = self.water_inventory_scope()
         run_interactions.water_persistence_inventory(inventory)
