@@ -33,7 +33,10 @@ func run() -> void:
 	var presentation: OptionButton = menu.find_child("BrowserPresentationRoute",true,false)
 	var artwork: Control = menu.find_child("MapIllustration",true,false)
 	expect(is_instance_valid(workers) and workers.item_count>1,"Visible worker request selector")
-	expect(is_instance_valid(presentation) and presentation.item_count==3,"Three render paths")
+	expect(is_instance_valid(presentation) and presentation.item_count==4,"Four presentation choices")
+	for index: int in 4:
+		var name: String = ["Balanced", "Desktop ANGLE", "Reference", "Fast"][index]
+		expect(presentation.get_item_text(index).begins_with(name),"Presentation choice " + name)
 	expect(is_instance_valid(choice) and choice.item_count>0,"Maps selectable")
 	for width: int in [1184,900,680,1184]:
 		menu.column.size = Vector2(width,10)

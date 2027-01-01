@@ -264,7 +264,21 @@ async function play(launcher) {
   }
   if (map==='pressure') {
     const runner = moved.gameplay.pilot;
-    await turns(5);
+    // A running jump can land on the launch envelope above Midge #3.
+    // Walk left of the pad with the same pilot before requesting control.
+    await turns(47);
+    const nearPad = await frame('near-pad');
+    if (pilot(nearPad).position[0]>=1050) {
+      await page.keyboard.down('a');
+      try {
+        await wait(id=>window.cybersand.actors.workbench_bodies.find(b=>b.instance_id===id)?.position[0]<1040,runner,6500);
+      } finally {
+        await page.keyboard.up('a');
+      }
+      await turns(9);
+    }
+    const clear = await frame('clear-of-pad');
+    assert.ok(clear.gameplay.pilot===runner && pilot(clear).position[0]<1050,'Runner clear of the pad');
     await page.keyboard.press('1');
     await wait(id=>window.cybersand?.gameplay?.pilot!==id,runner,5000);
     await turns(5);

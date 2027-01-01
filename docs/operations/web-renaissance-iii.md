@@ -240,3 +240,53 @@ selects an inline implementation only in the non-pthread compiler include path.
 It runs the same strain job. Existing publish order remains owner-controlled.
 The header is bound to the Web compiler receipt. Desktop and Threaded retain
 the admitted executor. Next repeat real releases, including Compatibility.
+
+## 04:42–04:49 UTC · published integrated candidate and handoff race
+
+Integrated draft 7bb70119e98ca9782dc18dfc4e0ac8a6b325984d,
+tree 32a1fde56e7206c1e4e25cec1d74cd0f15fd0112. [Hosted build](https://github.com/techrote/cybersand/actions/runs/53089991067)
+started. Local pinned WSL exports verify the 931f9e44 side-module inputs with
+--export-only. Retained Linux editor 132a5d154c. No public hosting.
+
+| Receipt | Compatibility | Threaded |
+|---|---|---|
+| Application | b0908571a1b93e852a52994b3d06847b7361d8f392f944dad8fc4fd2a441685e | 316bcffa373073d67cfdfed9b0b2d31cf8c375d94af4be7e9f3bcf48355d258f |
+| Native | 7dde277a607378b86497022aa6854b592c2a16405257abd57266a90f7e6cc979 | 1b3712a3ea56cd05667f2b73db5765be97f61837ad0a91ea10c58b11c3d1217a |
+| Windows ZIP | a7ab6ac11b437998a35b4ac6f73b9f5af54d8411112e6b77f3aa464135450c97 | a402345f495c32892016d8c5b8ddc8cb16bfb4fac1c0897e46fbeadf125205f5 |
+| Static ZIP | b0428348b3dc4f4de2cd242e16d23f54160a6449527ab12db6de5d9f5a9b64ac | cf3b38696005a705e227d0d90095ef5af92e7144721d62717f99f9acafae16a0 |
+
+Both evaluators packaged twice and verified with tools/package_web.py.
+Windows extracted Open CyberSand.cmd -NoOpen -Port 8761 and 8762 launched
+verified localhost previews. Keep these builds for rollback. Later results
+continue in [the draft journal](https://github.com/techrote/cybersand/pull/1099).
+
+- Chromium Compatibility passed Cableworks, tension 164.7 and frozen tick 416.
+  Matterworks passed tick 4, released one body and broke five pieces, frozen
+  tick 146. Desktop with --map=matterworks --desk passed 15 checks including
+  body y25→52.03. Flue blast removed 248 desktop cells, 250 at browser
+  1280×800. Chromium touch emulation on Threaded passed 18 checks, x149.66
+  to 153.73, drag out, release, keyboard reversal, DOM focus and zero paint.
+  No physical touchscreen test.
+- Chromium Compatibility and Firefox Threaded repeated the exact native digest.
+  Fast STRATA on Chromium Threaded passed 2016 cells, 1105 pixels and identical
+  1982 B backup in 30.091 s. Fast uses fixed Water coverage, simpler burning
+  and omits neighbour relief, piece shadows, ambient particles and vapour.
+  Balanced remains default.
+- Three-area publication on 1efce195 passed 26/26 in both browsers.
+  49010052 bytes in three seed transactions versus 102922218 in six.
+  Firefox 54.911 s seed, 315.973 s full case, Chromium 11.992 and 77.026 s.
+  On 7bb70119 Compatibility Chromium repeated 26/26 with exact restore at
+  tick 32. Backup SHA-256 bb71ee4864f57eccb9707b2822f74ef4f40d30580fcc3402112035c2b59c958f.
+  Firefox passed 16 authored checks in 116.409 s. The 714 B layout matched
+  05b12. Chromium context loss, explicit reload and mount recovery passed.
+- Threaded Stockworks Fast TITAN RTX 1920×1080 measured 59.86 submissions/s
+  and 55.87 native ticks/s. SwiftShader Compatibility 1280×720 Fast measured
+  3.48 and 6.63. Firefox Threaded 1280×720 Fast measured 6.15 and 11.63
+  under overlapping load, refused the second VM and transferred ownership
+  on reload. Same six-second sampling method.
+- 1920×1080 Chromium Balanced reached a second launcher in 7615 ms but
+  reloaded into a transient mount immediately after closing the first tab.
+  Reload needs to queue behind a departing document. Also 22/23 staged
+  headless tests passed. test_web_start_menu still expected three choices.
+  Verify four labels and ordering. Test handoff with a real lock held
+  across reload and a delayed release. Preserve immediate cold refusal.

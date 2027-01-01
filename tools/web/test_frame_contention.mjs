@@ -33,7 +33,7 @@ async function sample(page,label,capture=false) {
   const s=await page.evaluate(()=>{
     const a=window.CyberSandStartup.snapshot(), c=window.cybersand;
     return {time:performance.now(),visible:document.visibilityState,phase:a.phase,
-      userfs:a.userfs,invoked:a.engine_invoked,queue:a.frame_queue,linear:a.wasm_linear_capacity_bytes,
+      userfs:a.userfs,leases:a.handovers,invoked:a.engine_invoked,queue:a.frame_queue,linear:a.wasm_linear_capacity_bytes,
       pool:a.pthread_metadata,process:c?.process_frames,tick:c?.native?.tick,workers:c?.native?.native_workers,
       failed:c?.native?.failed,paused:c?.native?.paused,profile:a.profile,commit:a.source_commit};
   });

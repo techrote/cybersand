@@ -1,4 +1,4 @@
-// Usage: node tools/web/test_runtime_lifetime.mjs chromium URL DIR memory|play|shell|unsupported|loss
+// Usage: node tools/web/test_runtime_lifetime.mjs chromium URL DIR memory|play|shell|unsupported|loss|handover
 import {chromium, firefox} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -6,13 +6,15 @@ import assert from 'node:assert/strict';
 const [family,base,dir,task='play'] = process.argv.slice(2);
 const url=new URL(base);
 assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
-assert(['memory','play','shell','unsupported','loss'].includes(task));
+assert(['memory','play','shell','unsupported','loss','handover'].includes(task));
 if (['memory','play'].includes(task)) url.searchParams.set('web_test','1');
 if (task==='memory') url.searchParams.set('web_memory_test','1');
 mkdirSync(dir,{recursive:true});
 const browser=await ({chromium,firefox})[family].launch({headless:true,...(family==='chromium'
   ? {channel:'chromium',args:['--enable-webgl','--ignore-gpu-blocklist',
-    ...(process.platform==='win32'?['--use-angle=d3d11']:[])]}
+    ...(process.env.CYBERSAND_WEB_SOFTWARE_GL==='1'
+      ? ['--use-angle=swiftshader','--enable-unsafe-swiftshader']
+      : process.platform==='win32'?['--use-angle=d3d11']:[])]}
   : {firefoxUserPrefs:{'webgl.force-enabled':true}})});
 const page=await browser.newPage({viewport:{width:1280,height:800}});
 const t=Date.now();
@@ -29,7 +31,7 @@ async function sample(label,capture=true){
     const s=window.CyberSandStartup?.snapshot(),c=window.cybersand;
     return {phase:s?.phase,invoked:s?.engine_invoked,commit:s?.source_commit,profile:s?.profile,
       scene:c?.scene,tick:c?.native?.tick,paused:c?.native?.paused,pool:s?.pthread_metadata,
-      capacity:s?.wasm_linear_capacity_bytes,userfs:s?.userfs,frame_queue:s?.frame_queue,
+      capacity:s?.wasm_linear_capacity_bytes,userfs:s?.userfs,handovers:s?.handovers,frame_queue:s?.frame_queue,
       browser:window.CyberSandBrowser?.snapshot(),workbench:c?.workbench?.message};
   });
   console.log(Date.now()-t,label,state.phase,state.tick,state.capacity,state.pool);
@@ -51,6 +53,17 @@ async function click(text){
   await page.mouse.click(x,y);
 }
 try {
+  let owner;
+  if(task==='handover'){
+    // A real browser lock delayed past navigation simulates a departing
+    // renderer. No access to Engine state or the mounted file system.
+    owner=await page.context().newPage();
+    await owner.goto(new URL('build-info.json',url).href);
+    await owner.evaluate(()=>new Promise((resolve,reject)=>{
+      navigator.locks.request('cybersand.userfs.v1',{mode:'exclusive'},()=>
+        new Promise(release=>{window.releaseMount=release;resolve(true);})).catch(reject);
+    }));
+  }
   await page.goto(url.href);
   await wait(()=>window.CyberSandStartup?.snapshot().terminal,null,70000);
   const initial=await sample('initial');
@@ -58,6 +71,31 @@ try {
     assert.equal(initial.phase,'unsupported');
     assert(!initial.invoked);
     assert(await page.getByRole('button',{name:'Reload this evaluator'}).isVisible());
+  } else if(task==='handover'){
+    assert.equal(initial.userfs,'transient');
+    assert.deepEqual(initial.handovers,[]);
+    await page.reload();
+    await wait(()=>window.CyberSandStartup?.snapshot().terminal,null,70000);
+    const blocked=await sample('owner-still-live');
+    assert.equal(blocked.phase,'ready');
+    assert.equal(blocked.userfs,'transient');
+    assert.equal(blocked.handovers.at(-1).granted,false);
+    assert(await owner.evaluate(async()=>{
+      const locks=await navigator.locks.query();
+      return !locks.pending.length && locks.held.some(l=>l.name==='cybersand.userfs.v1');
+    }));
+    await Promise.all([page.reload(),(async()=>{
+      await owner.waitForFunction(async()=> (await navigator.locks.query()).pending
+        .some(l=>l.name==='cybersand.userfs.v1'),null,{timeout:8000,polling:20});
+      await owner.waitForTimeout(175);
+      await owner.evaluate(()=>window.releaseMount());
+    })()]);
+    await wait(()=>window.CyberSandStartup?.snapshot().terminal,null,70000);
+    const transferred=await sample('owner-retired');
+    assert.equal(transferred.phase,'ready');
+    assert.equal(transferred.userfs,'exclusive');
+    assert.equal(transferred.handovers.at(-1).granted,true);
+    assert.deepEqual(report.errors,[]);
   } else {
     assert.equal(initial.phase,'ready');
     assert.equal(initial.userfs,'exclusive');

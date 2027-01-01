@@ -32,7 +32,9 @@ function save() {
 }
 const browser = await ({chromium,firefox})[family].launch({headless:true,...(family === 'chromium'
   ? {channel:'chromium',args:['--enable-webgl','--ignore-gpu-blocklist',
-      ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])]}
+      ...(process.env.CYBERSAND_WEB_SOFTWARE_GL==='1'
+        ? ['--use-angle=swiftshader','--enable-unsafe-swiftshader']
+        : process.platform === 'win32' ? ['--use-angle=d3d11'] : [])]}
   : {firefoxUserPrefs:{'webgl.force-enabled':true}})});
 report.browser = browser.version();
 const watchdog = setTimeout(() => {

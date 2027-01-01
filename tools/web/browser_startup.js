@@ -9,6 +9,8 @@
   let phase = 'checking', detail = '', terminal = false, invoked = false;
   let engineResolved = false, admitted = false, releaseLease = null;
   let userfs = 'pending', releaseUserfs = null;
+  const reload = win.performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const handovers = [];
   let attempt, readyResolve, timer, progress = null, observedError = null;
   const titles = {
     checking:'Checking browser capabilities', admission:'Checking runtime admission',
@@ -63,7 +65,7 @@
       capabilities:{secure_context:win.isSecureContext,cross_origin_isolated:win.crossOriginIsolated,
         shared_array_buffer:typeof win.SharedArrayBuffer==='function',web_locks:!!win.navigator.locks,
         firefox,firefox_threaded_origin_admission:guarded},
-      admitted,userfs,engine_invoked:invoked,engine_start_promise_resolved:engineResolved,progress,
+      admitted,userfs,handovers:handovers.map(h=>({...h})),engine_invoked:invoked,engine_start_promise_resolved:engineResolved,progress,
       observation_error:observedError,wasm_linear_capacity_bytes:linearBytes,pthread_metadata:pool,
       frame_queue:win.CyberSandFrames?.snapshot() ?? null,assets,events:events.map(e=>({...e})),
       scope:'Resource timings and exposed linear capacity, not process RSS, peak allocations or worker participation.'};
@@ -167,6 +169,32 @@
     if (app.capabilities?.native_available===true && app.scene.endsWith(scene))
       finish('ready','Live application scene and native extension acknowledged; this is not a save acknowledgement.');
   }
+  // page.close() or reload may complete before the departing renderer
+  // releases its Web Locks. On explicit reload only, queue one cancellable
+  // request. A normal second tab is still tested immediately. Do not steal
+  // the lock, unmount a live writer, or switch a running MEMFS to IDBFS.
+  function requestLease(name, callback) {
+    const locks = win.navigator.locks;
+    if (!reload || typeof win.AbortController !== 'function')
+      return locks.request(name,{mode:'exclusive',ifAvailable:true},callback);
+    const cancellation = new win.AbortController();
+    const began = win.performance.now();
+    const timer = win.setTimeout(()=>cancellation.abort(),1000);
+    let settled = false;
+    const accept = lock => {
+      settled = true;
+      win.clearTimeout(timer);
+      const granted = !!lock && !cancellation.signal.aborted && !terminal;
+      handovers.push({name,granted,elapsed_ms:Math.round(win.performance.now()-began)});
+      return callback(granted ? lock : null);
+    };
+    return locks.request(name,{mode:'exclusive',signal:cancellation.signal},accept)
+      .catch(error=>{
+        win.clearTimeout(timer);
+        if (!settled && error.name==='AbortError') return accept(null);
+        throw error;
+      });
+  }
   function acquire() {
     if (!guarded) return Promise.resolve(true);
     if (!win.navigator.locks) {
@@ -176,7 +204,7 @@
     move('admission','Checking this browser storage partition and origin before expensive WASM startup.');
     return new Promise(resolve=>{
       try {
-        win.navigator.locks.request(lockName,{mode:'exclusive',ifAvailable:true},lock=>{
+        requestLease(lockName,lock=>{
           if (terminal) { resolve(false); return; }
           if (!lock) {
             finish('busy','Save and close the other Firefox Threaded CyberSand tab, then reload this tab. Independent browser profiles and origins are not locked by this tab.');
@@ -199,7 +227,7 @@
       return Promise.resolve(false);
     return new Promise(resolve=>{
       try {
-        win.navigator.locks.request('cybersand.userfs.v1',{mode:'exclusive',ifAvailable:true},lock=>{
+        requestLease('cybersand.userfs.v1',lock=>{
           if (!lock || terminal) { resolve(false); return; }
           const lifetime=new Promise(release=>{ releaseUserfs=release; });
           resolve(true);

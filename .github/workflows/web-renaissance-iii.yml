@@ -90,7 +90,7 @@ jobs:
         run: |
           set -o pipefail
           out="$PWD/build/qualification"
-          for case in test_web_synchronous_owner test_web_strata_presentation_contract test_web_presentation_policy test_web_native_probe; do
+          for case in test_web_start_menu test_web_synchronous_owner test_web_strata_presentation_contract test_web_presentation_policy test_web_native_probe; do
             timeout 120s "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script "res://tests/$case.gd" \
               -- "$out/desktop.json" 2>&1 | tee "$out/$case.log"
           done
@@ -102,6 +102,8 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do if test -s "$RUNNER_TEMP/ready.json"; then break; fi; sleep 1; done
           test -s "$RUNNER_TEMP/ready.json"
+          export CYBERSAND_WEB_SOFTWARE_GL=1
+          node tools/web/test_runtime_lifetime.mjs chromium http://127.0.0.1:8180/ "$out/handover" handover
           node tools/web/test_play_native.mjs chromium http://127.0.0.1:8180/ "$out/desktop.json" "$out/native"
           node tools/web/test_play_strata.mjs chromium http://127.0.0.1:8180/ "$out/strata" balanced
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
