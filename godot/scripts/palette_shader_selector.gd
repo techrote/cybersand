@@ -103,10 +103,16 @@ static func uses_bounded_crossfade(driver_name: String = "") -> bool:
 
 
 static func for_current_renderer(palette: Shader) -> Shader:
+	# Standalone desktop art tools package this selector without any
+	# browser adapters. Resolve those scripts only on the selected path.
+	if OS.has_feature("web"):
+		return palette_for_driver(palette, load("res://scripts/web_presentation_policy.gd").capture().effective_driver)
 	return palette_for_driver(palette, RenderingServer.get_current_rendering_driver_name())
 
 
 static func palette_for_driver(palette: Shader, driver_name: String) -> Shader:
+	if driver_name in ["web-balanced","web-fast"]:
+		return load("res://scripts/web_palette.gd").select(source_shader(palette),driver_name == "web-fast")
 	return _variant_for_driver(palette, driver_name, false)
 
 
@@ -170,6 +176,10 @@ static func provenance(palette: Shader) -> Dictionary:
 		+ (FULL_HISTORY_TRANSPORT_DEFINE if transport else "") + WATER_NEIGHBOUR_REUSE_DEFINE)
 	var expected: String = code_for_driver(source, ANGLE_DRIVER_NAME, transport) if bounded else source.code
 	var file_hash: String = FileAccess.get_sha256(source.resource_path) if not source.resource_path.is_empty() else ""
+	var balanced := palette.has_meta(&"cyber_web_balanced")
+	var fast := palette.has_meta(&"cyber_web_fast")
+	if balanced: expected = palette.get_meta(&"cyber_web_balanced")
+	if fast: expected = palette.get_meta(&"cyber_web_fast")
 	var result := {
 		"source_path":source.resource_path,
 		"source_sha256":source.code.sha256_text(),
@@ -178,7 +188,7 @@ static func provenance(palette: Shader) -> Dictionary:
 		"variant_sha256":palette.code.sha256_text(),
 		# variant is the rendering contract retained by the original Main oracle.
 		# Program construction is independently identified, including its hash.
-		"variant":"angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
+		"variant":"web-fast" if fast else "web-balanced" if balanced else "angle_full_history_transport" if transport else ("angle_bounded_crossfade" if bounded else "full_crossfade"),
 		"program_specialization":"material_domain" if not domain.is_empty() else "none",
 		"absent_material_families":domain.get("absent_families", 0),
 		"full_history_transport":transport and palette.code == expected,
@@ -187,3 +197,72 @@ static func provenance(palette: Shader) -> Dictionary:
 	}
 	if domain.has("construction"): result["program_construction"] = domain.construction
 	return result
+
+# STRATA wrappers retain the exact selected base resource and validated opacity seam.
+const STRATA_PLAY_SOURCE_META: StringName = &"strata_play_palette_source"
+const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
+static var _strata_opacity_variants: Dictionary = {}
+const MAX_STRATA_OPACITY_VARIANTS := 36
+
+static func strata_opacity_code(source: Shader) -> String:
+	if source == null: return ""
+	var output := "COLOR = colour;"
+	var replacement := "COLOR = vec4(colour.rgb, colour.a * strata_play_opacity);"
+	var code: String = source.code
+	if not code.contains("#ifdef CYBER_RGBA_CACHE_WRITE"):
+		return _opacity_variant_code(source, output, replacement)
+	# The retained 008 shader also writes raw RGBA to an offscreen cache. That
+	# transport output must stay untouched. Admit its exact known writer and
+	# terminal display branch, rather than treating both outputs as display.
+	var writer := "#ifdef CYBER_RGBA_CACHE_WRITE\n" \
+		+ "\t\t// No framebuffer blend premultiplies RGB: one RGBA16F texel carries\n" \
+		+ "\t\t// the same four half-float components as the literal opaque pair.\n" \
+		+ "\t\tCOLOR = colour;\n#else\n" \
+		+ "\t\tCOLOR = int(cache_storage_pixel.x) % 2 == 0\n" \
+		+ "\t\t\t? vec4(colour.rgb, 1.0) : vec4(colour.a, 0.0, 0.0, 1.0);\n#endif\n"
+	var display := "\t} else {\n\t\tCOLOR = colour;\n\t}\n\t}\n}\n"
+	if code.count(output) != 2 or code.count(writer) != 1 or not code.ends_with(display):
+		return ""
+	return _opacity_variant_code(source, display, display.replace(output, replacement))
+
+static func _opacity_variant_code(source: Shader, output: String, replacement: String) -> String:
+	if source == null: return ""
+	var code: String = source.code
+	# This adapter deliberately refuses an unknown future palette seam instead
+	# of editing a global shader or guessing where its final colour is produced.
+	if code.count("shader_type canvas_item;") != 1 or code.count(output) != 1 \
+			or code.contains(String(PLAY_OPACITY_UNIFORM)):
+		return ""
+	return code.replace("shader_type canvas_item;", "shader_type canvas_item;\nuniform float strata_play_opacity : hint_range(0.0, 1.0) = 1.0;").replace(
+		output, replacement)
+
+static func strata_opacity_base(palette: Shader) -> Shader:
+	if palette == null or not palette.has_meta(STRATA_PLAY_SOURCE_META): return null
+	var source: Variant = palette.get_meta(STRATA_PLAY_SOURCE_META)
+	if not source is Shader or source == palette: return null
+	# The publication guard runs before every draw. Validate the same two
+	# strings cheaply instead of rebuilding a full shader for every binding.
+	var entry: Dictionary = _strata_opacity_variants.get(source.get_instance_id(), {})
+	if entry.get("shader") == palette:
+		return source if source.code == entry.base_code and palette.code == entry.code else null
+	# An active material may outlive its entry in the bounded cache.
+	var expected := strata_opacity_code(source)
+	return source if not expected.is_empty() and palette.code == expected else null
+
+
+static func strata_opacity_for_shader(source: Shader) -> Shader:
+	if source == null: return null
+	var key := source.get_instance_id()
+	var entry: Dictionary = _strata_opacity_variants.get(key, {})
+	var selected := entry.get("shader") as Shader
+	if selected != null and strata_opacity_base(selected) == source: return selected
+	var code := strata_opacity_code(source)
+	if code.is_empty(): return null
+	# Bound the cache; live materials retain their own reference on eviction.
+	if not _strata_opacity_variants.has(key) and _strata_opacity_variants.size() >= MAX_STRATA_OPACITY_VARIANTS:
+		_strata_opacity_variants.erase(_strata_opacity_variants.keys()[0])
+	selected = Shader.new()
+	selected.code = code
+	selected.set_meta(STRATA_PLAY_SOURCE_META, source)
+	_strata_opacity_variants[key] = {"shader":selected, "code":code, "base_code":source.code}
+	return selected

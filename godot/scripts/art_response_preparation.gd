@@ -3,6 +3,8 @@ extends RefCounted
 ## native adapter, filesystem writer or mutable provider configuration.
 const Redactor = preload("res://scripts/art_redaction.gd")
 static var _pending: Dictionary = {} # Main-thread registry survives owner free.
+static var _inline_serial: int = 0
+var _inline_preparation := false
 var request_id := 0
 var direction := "response"
 var provider_name := ""
@@ -88,6 +90,22 @@ func is_cancelled() -> bool:
 func start(provider: Node) -> void:
 	owner = weakref(provider)
 	asynchronous = true
+	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+		# Browser preparation still owns copied immutable inputs only. Keep the
+		# job registered until the next ordinary turn so cancellation, serial,
+		# credential and journal ownership checks remain at the existing reaper.
+		_inline_preparation = true
+		_inline_serial += 1
+		task_id = -1 - _inline_serial
+		_pending[task_id] = self
+		var began := Time.get_ticks_usec()
+		_prepare_values()
+		metrics.total_usec = Time.get_ticks_usec() - began
+		metrics.execution_mode = "browser-inline-deferred"
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree != null: tree.process_frame.connect(_reap, CONNECT_ONE_SHOT)
+		else: _reap.call_deferred()
+		return
 	task_id = WorkerThreadPool.add_task(_run,false,"Art "+direction+" preparation")
 	_pending[task_id] = self
 
@@ -249,13 +267,14 @@ func _prepare_conversation_values() -> void:
 		preparation_error = "Conversation edit exceeds the 32 MiB audit record limit; nothing written."
 
 func _reap() -> void:
-	# No GUI-thread wait for CPU work: a notification can overtake the final
-	# worker return, so retry on the next frame until the pool confirms completion.
-	if not WorkerThreadPool.is_task_completed(task_id):
-		var tree := Engine.get_main_loop() as SceneTree
-		if tree != null: tree.process_frame.connect(_reap,CONNECT_ONE_SHOT)
-		return
-	WorkerThreadPool.wait_for_task_completion(task_id)
+	if not _inline_preparation:
+		# No GUI-thread wait for CPU work: a notification can overtake the final
+		# worker return, so retry on the next frame until the pool confirms completion.
+		if not WorkerThreadPool.is_task_completed(task_id):
+			var tree := Engine.get_main_loop() as SceneTree
+			if tree != null: tree.process_frame.connect(_reap,CONNECT_ONE_SHOT)
+			return
+		WorkerThreadPool.wait_for_task_completion(task_id)
 	var keep_alive: RefCounted = self
 	_pending.erase(task_id)
 	reaped = true

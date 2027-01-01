@@ -51,7 +51,11 @@ static func draw(canvas: Control, id: String) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
 	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
 	match id:
-		"caldera":
+		"cableworks","flooded-foundry","hanging-city","expedition","glasshouse":
+			_gantry(canvas,id)
+		"deckwalker","industry","equipment-lab","pressure","greenglass","matterworks":
+			_district(canvas,id)
+		"kiln","caldera":
 			_sky(canvas,[INK,PLUM,RUST,BRONZE,PEACH,HULL],id)
 			for x: int in 168:
 				var y := 18 + mini(35,absi(x-39)) if x < 83 else 21 + mini(32,absi(x-132))
@@ -244,6 +248,92 @@ static func draw(canvas: Control, id: String) -> void:
 					"twins","quay": _quay(canvas,id=="twins")
 					_: _harbour(canvas,id)
 	canvas.draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+
+static func _gantry(c: Control, id: String) -> void:
+	var wet := id == "flooded-foundry"
+	var city := id in ["hanging-city","glasshouse"]
+	_sky(c,[INK,HULL,GULF,GLASS,FOAM,STEEL] if wet else [HULL,DUSK,IRIS,CORAL,PEACH,PLUM],id)
+	for i: int in 22:
+		_r(c,(i*71)%168,1+(i*13)%20,1,1,FOAM if i%2==0 else PEACH)
+	for x: int in [2,23,130,154]:
+		var height := 10+x%9 if city else 5+x%6
+		_r(c,x,44-height,13,height+5,HULL)
+		for y: int in range(46-height,44,4):
+			for dx: int in [2,6,10]: _r(c,x+dx,y,2,2,PEACH if (x+dx+y)%5 else GLASS)
+	_pier(c,0,44,43)
+	_pier(c,128,40,40)
+	for x: int in [9,143]:
+		_r(c,x,11,8,44,INK)
+		_r(c,x+1,13,1,33,STEEL)
+		for y: int in range(13,41,7):
+			_line(c,x+2,y,x+6,y+5,GLASS)
+			_line(c,x+6,y,x+2,y+5,HULL)
+		_r(c,x+2,6,3,4,INK)
+		_r(c,x+2,5,3,2,CORAL)
+	_r(c,5,9,154,3,INK)
+	_r(c,5,18,154,2,INK)
+	for x: int in range(6,151,12):
+		_line(c,x,12,x+6,17,INK)
+		_line(c,x+6,17,x+12,12,INK)
+	for x: int in [34,99]:
+		_r(c,x,19,10,2,PEACH)
+		for dx: int in [1,8]: _r(c,x+dx,21,1,9,INK)
+		_r(c,x-3,30,16,10,INK)
+		_r(c,x-2,31,14,8,GLASS if city else BRONZE)
+		for dx: int in [0,3,6,9]: _r(c,x+dx,32,1,6,FOAM if city else PEACH)
+	# Suspended pilot swinging from the middle truss.
+	_r(c,76,18,5,3,CITRUS)
+	_line(c,78,21,64,38,ICE)
+	_line(c,64,38,60,41,INK,2)
+	_r(c,56,38,6,5,INK)
+	_r(c,57,37,5,3,CITRUS)
+	_r(c,60,39,3,1,ICE)
+	_r(c,57,43,4,5,PEACH)
+	_line(c,58,47,54,50,INK,2)
+	_line(c,60,47,65,45,INK,2)
+	_r(c,0,61,168,3,INK)
+
+
+static func _district(c: Control, id: String) -> void:
+	var amber := id in ["industry","equipment-lab","matterworks"]
+	var accent := CITRUS if amber else FOAM
+	_sky(c,[INK,PLUM,RUST,BRONZE,PEACH,HULL] if amber else [INK,HULL,DUSK,IRIS,PINK,PLUM],id)
+	_r(c,0,0,168,4,INK)
+	for x: int in [0,44,118,154]:
+		var y := 7+x%17
+		_r(c,x,y,24,54-y,INK)
+		for shelf: int in range(y+2,48,8):
+			_r(c,x+2,shelf,19,6,HULL)
+			for j: int in 4: _r(c,x+3+j*5,shelf+1,3,2,accent if (j+shelf)%3 else GLASS)
+		_r(c,x+1,y-5,2,5,INK)
+		_r(c,x+1,y-6,2,2,CORAL)
+	for x: int in [27,102]:
+		_r(c,x,4,3,12,STEEL)
+		_r(c,x-5,15,13,3,INK)
+		_r(c,x-4,17,11,1,accent)
+	for x: int in [4,51,94,149]:
+		_r(c,x,40,4,24,INK)
+		_line(c,x+3,55,x+13,45,INK)
+	_r(c,0,40,168,5,INK)
+	_r(c,0,40,168,1,accent)
+	for i: int in 12: _r(c,i*14,42,6,1,BRONZE)
+	_r(c,68,0,3,26,INK)
+	_r(c,70,0,1,26,CITRUS)
+	_r(c,66,24,10,4,INK)
+	_r(c,72,27,2,4,INK)
+	_r(c,69,30,7,6,INK)
+	_r(c,69,30,7,3,CITRUS)
+	_r(c,74,32,3,1,ICE)
+	_r(c,75,34,9,2,INK)
+	_line(c,71,36,68,39,INK,2)
+	_line(c,73,36,76,39,INK,2)
+	if id == "pressure": _wisp(c,94,24,true)
+	if amber:
+		for x: int in range(83,118,9):
+			_r(c,x,34,7,6,HULL)
+			_r(c,x+1,35,5,4,CITRUS)
+	_r(c,0,60,168,4,INK)
 
 
 ## Night on the left, breakfast on the right, one large kettle in the way.

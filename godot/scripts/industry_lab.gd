@@ -65,6 +65,7 @@ func mount(owner_strip: Control) -> void:
 	Editor.button(top,"Apply + restart",apply_start,"Rebuild the editable start. Discards transient inventory, damage and live motion.")
 	_save = Editor.button(top,"Save start",_launch.bind(wb.save_setup))
 	_test = Editor.button(top,"Test copy",_launch.bind(wb.test_play.request))
+	_test.visible = not OS.has_feature("web")
 	Editor.button(top,"Done",hide,"Discard unapplied changes and return to the World")
 	body.add_child(tabs)
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL

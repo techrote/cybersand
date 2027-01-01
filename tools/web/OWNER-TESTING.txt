@@ -1,0 +1,75 @@
+CYBERSAND WEB — RENAISSANCE III
+@PROFILE@  |  Local experimental evaluator  |  Draft / HOLD
+Application revision @SOURCE@
+
+START ON WINDOWS
+1. Extract the entire ZIP into its own local folder. Leave the manifest and
+   .sha256 files beside the ZIP, outside the extracted folder.
+2. Double-click "Open CyberSand.cmd". Allow time for the file check and first
+   shader compilation. Keep the PowerShell window open while playing.
+3. Keep Balanced selected. Pick a map, choose Open map, then press P to play.
+   For a blank canvas, choose New Workbench.
+4. Download your work before closing. Close the tab, then press Ctrl+C in
+   the preview window. The server listens only on this computer.
+
+The local preview uses Windows PowerShell and an installed WebGL 2 browser.
+It works offline without installing Python, Node, Godot or a compiler.
+Do not open index.html directly. To choose a browser, open Command Prompt in
+the extracted folder and run one of these commands.
+
+    "Open CyberSand.cmd" -Browser Firefox
+    "Open CyberSand.cmd" -Browser Chrome
+    "Open CyberSand.cmd" -Browser Edge
+    "Open CyberSand.cmd" -NoOpen
+
+With -NoOpen, visit http://localhost:8000/ in your preferred browser.
+On Linux or macOS with Python 3.10 or newer, run python3 serve_web.py --open.
+
+CHOOSE A BUILD
+COMPAT uses one native simulation worker. Start here for compatibility.
+THREADED can use a pool of native workers. It requires SharedArrayBuffer
+and cross-origin isolation. The local preview supplies the required headers.
+If the browser refuses Threaded, close the tab and server, then open the
+separate Compatibility package. Keep the two folders separate.
+
+PLAY
+The launch card gives map controls. A/D moves the pilot. In Cableworks aim at
+a gantry and hold Space to cast. X/Z adjusts length and C lets go. Deckwalker
+uses Space to jump and M for the active tool. Play view hides editing tools.
+In Pressure, stay clear of pad 3. Press 1 for the Midge and W to lift it.
+The backtick key returns to the runner. In Matterworks, use Click blasts on the right chimney to release it.
+Use P to pause and Workbench to edit the same world. F2 returns to the launcher
+after confirmation. Save or export any changes you want to keep before leaving.
+Browser tools provides fullscreen, focus, storage and diagnostics. Escape exits
+browser fullscreen. Balanced simplifies procedural material finishes.
+Fast uses flatter finishes, fixed Water coverage and no vapour trails or piece
+shadows. Use it to reduce shader work. Neither choice changes native physics.
+Desktop ANGLE and Reference can stall the graphics driver for several minutes.
+
+CREATE AND BACK UP
+New Workbench opens paused. Select a material and drag across the canvas.
+Use Undo or Step, or press P to watch it evolve. For multilayer painting open
+Tools & settings, then Strata Theatre. Enable Layered presentation and choose
+Rear architecture. Ctrl+Z and Ctrl+Y undo and redo edits to that static layer.
+Save start and Load start use this browser, hostname and port. Only one tab
+can mount the local file store. Other tabs must download their work.
+Download start exports an authored layout. Import start validates the chosen
+file before you replace the current layout. Neither captures evolved physics.
+Persistent areas uses its own profile and checkpoint backup. Wait for the
+verified save before leaving. Changing the browser, profile, host or port
+can make existing local saves unavailable. A downloaded copy is portable.
+Back up before changing builds, clearing data or switching browser profiles.
+
+LIMITS
+Maximum 2048 per side, 2,097,152 cells total. Only selected examples ship.
+Rapier2D runs a manual-step probe. See the launcher for actual availability.
+WebGL lights preview fixtures without Vulkan shadows or relief. No desktop
+model services. Firefox Threaded allows one running tab per origin.
+Close that tab before retrying. A stalled browser cannot display recovery
+until it can run JavaScript again. Never clear site data to troubleshoot.
+
+IDENTITY
+The preview checks SHA256SUMS, build-info.json and web-application-source.json
+before serving. If verification fails, extract a fresh copy into a new folder.
+To check the ZIP itself, run Get-FileHash in PowerShell on the ZIP and compare
+the SHA-256 value to the published receipt. Keep this draft local.

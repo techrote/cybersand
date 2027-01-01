@@ -258,7 +258,12 @@ func _exit_tree() -> void:
 		_writer = null
 		_cleanup()
 		return
-	var until := Time.get_ticks_msec()+4000
+	# A cold desktop helper may still be loading the engine before it can
+	# see CLOSE, particularly on a contended Windows runner. Give only
+	# unacknowledged startup the longer bounded cooperative join; a ready
+	# guest keeps the normal four-second exit budget. Never remove a live profile.
+	var grace_ms := 15000 if _receipt().is_empty() else 4000
+	var until := Time.get_ticks_msec()+grace_ms
 	while OS.is_process_running(_pid) and Time.get_ticks_msec()<until:
 		OS.delay_msec(25)
 	if OS.is_process_running(_pid):

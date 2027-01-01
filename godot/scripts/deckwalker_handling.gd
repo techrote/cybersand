@@ -106,6 +106,7 @@ static func hud(config: Dictionary, movement: Dictionary) -> String:
 # Logical keys and the physical-only fallback for legacy synthetic events
 # share the Workbench sampler. Arrow keys and pad controls remain aliases.
 static func _key(key: Key, config: Dictionary, host) -> bool:
+	if OS.has_feature("web") and host._web_pilot_held(key): return true
 	var direction: Key = ARROWS.get(key,key)
 	if host.workbench_toggle_hold and not host._actor_input_rearm and direction in ARROWS.values():
 		return host._workbench_key(direction)

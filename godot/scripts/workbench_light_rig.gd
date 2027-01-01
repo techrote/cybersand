@@ -40,7 +40,7 @@ func mount(bench: Control) -> void:
 	title.text = "Lights and backdrops"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
-	_button(top,"Picture…","Relief, bloom, haze, exposure and quality",func() -> void: wb.lighting.open())
+	_button(top,"Picture…","WebGL preview, daylight and torch" if OS.has_feature("web") else "Relief, bloom, haze, exposure and quality",func() -> void: wb.lighting.open())
 	_button(top,"Undo","Takes back the last change made here",undo)
 	_button(top,"×","Close. Lights and backdrops stay as they are",close)
 	box.add_child(_tabs)
@@ -118,6 +118,9 @@ func _page(list: String, title: String, kinds: Array) -> void:
 			ui[row[0]] = CheckBox.new()
 			ui[row[0]].text = row[1]
 			ui[row[0]].tooltip_text = row[2]
+			if OS.has_feature("web"):
+				ui[row[0]].text = "Shadows" if row[0] == "shadows" else "Breakable mount"
+				ui[row[0]].tooltip_text = row[2] + ". Saved for Vulkan. No effect in WebGL preview."
 			ui[row[0]].add_theme_font_size_override("font_size",12)
 			ui[row[0]].toggled.connect(func(on: bool) -> void: change(list,row[0],on))
 			switches.add_child(ui[row[0]])
@@ -166,7 +169,10 @@ func open(tab: int = 0) -> bool:
 	_tabs.current_tab = tab
 	dock.show()
 	set_process(true)
-	_say("Vulkan draws these. They are kept with the scene when you save it." if CyberMaterialRelief.available().is_empty() else CyberMaterialRelief.available())
+	if OS.has_feature("web"):
+		_say(("WebGL preview on." if wb.lighting.values.on else "Turn preview on in Picture…") + " Shadows and mount damage are saved for Vulkan.")
+	else:
+		_say("Vulkan draws these. They are kept with the scene when you save it." if CyberMaterialRelief.available().is_empty() else CyberMaterialRelief.available())
 	return true
 
 func close() -> void:

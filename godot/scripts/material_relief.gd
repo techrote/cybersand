@@ -3,7 +3,8 @@ extends ColorRect
 
 ## Opt-in material relief and local light, Vulkan only. It adds one compute pass and one drawable over the
 ## finished World picture. Off by default; turning it off removes it. The Compatibility renderer has no
-## RenderingDevice, so there it reports itself unavailable and changes nothing.
+## RenderingDevice. Web offers a separate opt-in preview of authored fixtures
+## using the same packing and view. Desktop Compatibility remains unchanged.
 const SOURCE := "res://shaders/material_relief.compute.txt"
 const MARGIN := 80                         # cells beyond the view, so light arrives from just off screen
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
@@ -12,6 +13,9 @@ var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
+var _preview := false
+var preview_points := 0
+var _preview_rows := PackedVector4Array()
 # Extra GPU timestamps need separate compute lists. Keep normal captures on one list.
 var _profile_pass := OS.get_environment("LEDGER") == "1"
 var pass_breakdown := {}
@@ -63,12 +67,18 @@ static func available() -> String:
 
 func mount(owner_host: Node) -> bool:
 	host = owner_host
-	error = available()
-	if not error.is_empty(): return false
+	_preview = OS.has_feature("web")
+	if not _preview:
+		error = available()
+		if not error.is_empty(): return false
 	name = "MaterialRelief"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	material = ShaderMaterial.new()
+	if _preview:
+		material.shader = preload("res://shaders/fixture_preview.gdshader")
+		host.world_view.add_child(self)
+		return true
 	material.shader = load("res://shaders/material_relief.gdshader")
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
 	for name_: String in PICTURES: _views[name_] = Texture2DRD.new()
@@ -142,6 +152,7 @@ func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
 	return _device.texture_create(f,RDTextureView.new(),[data] if not data.is_empty() else [])
 
 func _exit_tree() -> void:
+	if _preview: return
 	for view: Texture2DRD in _views.values(): view.texture_rd_rid = RID()
 	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_clear,_carried,_placed,_sampler,_pipeline,_shader,_rays_pipeline,_rays]))
 
@@ -157,6 +168,34 @@ func _free(rids: Array) -> void:
 	for rid: RID in rids:
 		if rid.is_valid(): _device.free_rid(rid)
 
+# Filter only fixtures whose entire beam misses the current camera. The
+# desktop per-point allocation and 24-slot limit still apply before culling.
+static func preview_rows(lights: Array, window: Rect2, clock: float, power: float) -> PackedVector4Array:
+	var packed := Fixtures.pack(lights, window, clock, power)
+	var rows := PackedVector4Array()
+	for i: int in int(packed[0]):
+		if (int(packed[2]) & (1 << i)) == 0: continue
+		for row: int in 4:
+			var j := 4 + i * 16 + row * 4
+			rows.append(Vector4(packed[j],packed[j+1],packed[j+2],packed[j+3]))
+	return rows
+
+
+func _preview_frame(camera: Vector2, cells: Vector2, torch: Vector2) -> void:
+	var rows := preview_rows(_placed_lights(), Rect2(camera,cells), _clock(), float(settings.placed))
+	if rows != _preview_rows:
+		_preview_rows = rows
+		preview_points = rows.size() / 4
+		material.set_shader_parameter("point_count", preview_points)
+		if preview_points > 0:
+			var uniforms := rows.duplicate()
+			uniforms.resize(Fixtures.SLOTS * 4)
+			material.set_shader_parameter("rows", uniforms)
+	material.set_shader_parameter("cursor_light", Vector3(torch.x,torch.y,float(settings.torch)))
+	visible = preview_points > 0 or float(settings.torch) > 0.0 or float(settings.ambient) != 1.0
+	frames += 1
+
+
 func _process(_delta: float) -> void:
 	var world: ShaderMaterial = host.world_shader
 	if world == null or not error.is_empty(): visible = false; return
@@ -164,6 +203,20 @@ func _process(_delta: float) -> void:
 	var cells := Vector2(world.get_shader_parameter("view_size_px"))
 	var camera: Vector2 = world.get_shader_parameter("camera_origin_px")
 	var source: Texture2D = world.get_shader_parameter("current_world_texture")
+	if source == null or cells.x <= 0.0 or cells.y <= 0.0:
+		visible = false
+		return
+	material.set_shader_parameter("view_rect_uv",world.get_shader_parameter("view_rect_uv"))
+	material.set_shader_parameter("camera",camera)
+	material.set_shader_parameter("view_cells",cells)
+	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
+		material.set_shader_parameter(key,world.get_shader_parameter(key))
+	material.set_shader_parameter("ambient",float(settings.ambient))
+	var torch := Vector2.ZERO
+	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
+	if _preview:
+		_preview_frame(camera,cells,torch)
+		return
 	var looks: Texture2D = world.get_shader_parameter("finish_texture")
 	var lut: Texture2D = world.get_shader_parameter("finish_lut")
 	visible = source != null and lut != null and cells.x*cells.y <= MAX_CELLS and maxi(extent.x,extent.y) <= TILES*16
@@ -171,9 +224,6 @@ func _process(_delta: float) -> void:
 	var origin := (Vector2i(camera.floor())-Vector2i.ONE*MARGIN).max(Vector2i.ZERO)/16*16
 	var size_ := (Vector2i(cells.ceil())+Vector2i.ONE*(MARGIN*2+32)).min(extent-origin)
 	var dressed := bool(world.get_shader_parameter("finish_enabled")) and looks != null
-	material.set_shader_parameter("view_rect_uv",world.get_shader_parameter("view_rect_uv"))
-	material.set_shader_parameter("camera",camera)
-	material.set_shader_parameter("view_cells",cells)
 	material.set_shader_parameter("player_origin",world.get_shader_parameter("player_origin_px"))
 	material.set_shader_parameter("player_size",world.get_shader_parameter("player_size_px"))
 	material.set_shader_parameter("window_origin",Vector2(origin))
@@ -181,13 +231,10 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("relief",float(settings.relief))
 	material.set_shader_parameter("surface",float(settings.surface))
 	material.set_shader_parameter("light",float(settings.light))
-	material.set_shader_parameter("ambient",float(settings.ambient))
 	material.set_shader_parameter("mirror",float(settings.mirror))
 	material.set_shader_parameter("foliage",float(settings.foliage))
 	material.set_shader_parameter("clock",_clock())
 	material.set_shader_parameter("flame",float(settings.flame))
-	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
-		material.set_shader_parameter(key,world.get_shader_parameter(key))
 	# The rear planes, when a layered map is open: dressing and walls, each with its own parallax shift.
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
@@ -215,10 +262,8 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
-	var torch := Vector2.ZERO
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
-	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
 	var level := clampi(int(settings.quality),0,2)
 	var placed := Fixtures.pack(_placed_lights(),Rect2(origin,size_),_clock(),float(settings.placed),BINS[level])
 	var outlines: Texture2D = loose_pieces.silhouettes(extent) if is_instance_valid(loose_pieces) and (placed[3] > 0 or float(settings.shadow) > 0.0) else null

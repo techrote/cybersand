@@ -290,6 +290,8 @@ func _refuse(reason: String) -> Dictionary:
 	return last_action.duplicate(true)
 
 func enable() -> Dictionary:
+	if OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+		return _refuse("Structures requires Rapier2D. "+str(CyberWebCapabilities.physics().reason))
 	if owns_world(): return _refuse("Structures already owns this World. Restore start to create another session.")
 	if not host.paused: return _refuse("Pause before enabling Structures.")
 	if bench.applied.is_empty() or bench.busy(): return _refuse("Wait for the installed Workbench and all native edits.")

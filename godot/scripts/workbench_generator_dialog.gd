@@ -8,12 +8,17 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Palette = preload("res://scripts/material_appearance_lut.gd")
 const ArchitecturalProject = preload("res://scripts/architectural_generator_project.gd")
 const ArchitecturalDialog = preload("res://scripts/architectural_generator_dialog.gd")
+const WebPolicy = preload("res://scripts/web_execution_policy.gd")
 # Keep colour conversion bounded, including on slow graphical desktops.
 # A 2048-square proposal has four times the pixels of 1024-square. Give
 # both at most 128 colour turns without skipping cells or blocking cancel.
 const PREVIEW_CELLS_PER_FRAME := 8192
 const LARGE_PREVIEW_CELLS_PER_FRAME := 32768
 const PLANE_CELLS_PER_TURN := 2048
+const WEB_PREVIEW_BUDGET_USEC := 8000
+const WEB_PREVIEW_MAX_STEPS := 32
+const WEB_PREVIEW_MAX_CELLS := 65536
+const WEB_PREVIEW_COLOUR_CELLS := 1024
 const PROFILE_MAX_BYTES := 1024 * 1024
 const PACKAGED_PROFILES := "res://authoring/worldgen"
 const CHECKOUT_PROFILES := "res://../examples/worldgen"
@@ -34,6 +39,7 @@ var _y := SpinBox.new()
 var _extent := OptionButton.new()
 var _preview_button := Button.new()
 var _browse := FileDialog.new()
+var _browser_profile_path := ""
 var _status := Label.new()
 var _composition := Label.new()
 var _preview := TextureRect.new()
@@ -70,6 +76,9 @@ var _restore_button := Button.new()
 # or cancelled replacement. A dirty form cannot silently install old bytes.
 var _accepted_proposal: Dictionary = {}
 var _attempt_serial := 0
+var _pace_attempt := -1
+var _pace_end_usec := -1
+var _slow_gaps := 0
 
 func _reload_profiles() -> void:
 	_profile.clear()
@@ -176,7 +185,7 @@ func mount(workbench: Control) -> void:
 	_field(row, "Size", _extent)
 	for side: int in [512, 1024, 2048]:
 		_extent.add_item("%d × %d" % [side, side], side)
-	_extent.select(1)
+	_extent.select(0 if OS.has_feature("web") else 1)
 	_extent.item_selected.connect(func(_i: int) -> void: _invalidate())
 	row = _row(root)
 	_architecture_button.text = "Architectural Generator…"
@@ -188,7 +197,7 @@ func mount(workbench: Control) -> void:
 	var choose := Button.new()
 	choose.text = "Choose profile file…"
 	row.add_child(choose)
-	choose.pressed.connect(func() -> void: _browse.popup_centered(Vector2i(840,600)))
+	choose.pressed.connect(_choose_profile_file)
 	_browse.access = FileDialog.ACCESS_FILESYSTEM
 	_browse.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	_browse.add_filter("*.json", "GEN-007 recipe JSON")
@@ -645,6 +654,60 @@ func _begin_render() -> void:
 
 func _process(_delta: float) -> void:
 	if not visible or _generator == null: return
+	if OS.has_feature("web") or WebPolicy.inline_jobs():
+		_advance_browser_preview()
+	else:
+		_advance_preview_step(LARGE_PREVIEW_CELLS_PER_FRAME if _cells.size() == 2048 * 2048 else PREVIEW_CELLS_PER_FRAME)
+
+# The browser's software-rendered callback cadence can be much slower than
+# native generation itself. The fixed one-unit-per-frame policy requires at
+# least 160 callbacks for a 512 proposal regardless of unit cost. Repeat the
+# existing private units under both elapsed-time and hard work limits. Native
+# calls and final digest/texture creation remain atomic: the time limit is a
+# scheduling budget, not a promise to preempt a native call at the deadline.
+# Count time outside the callback so expensive native units cannot trigger
+# a larger budget by themselves. Ignore long suspensions and stale attempts.
+func _choose_preview_usec(now: int, attempt: int) -> int:
+	var gap := now - _pace_end_usec
+	if _pace_attempt != attempt or _pace_end_usec < 0 or gap < 100_000 or gap > 5_000_000:
+		_slow_gaps = 0
+	else:
+		_slow_gaps = mini(2, _slow_gaps + 1)
+	_pace_attempt = attempt
+	return 24_000 if _slow_gaps == 2 else WEB_PREVIEW_BUDGET_USEC
+
+func _advance_browser_preview() -> void:
+	var budget := _choose_preview_usec(Time.get_ticks_usec(), _attempt_serial)
+	_advance_paced_units(budget)
+	_pace_end_usec = Time.get_ticks_usec()
+
+func _advance_paced_units(budget: int) -> void:
+	var phase_at_start := _phase
+	if phase_at_start not in ["plane", "chunks", "render"]: return
+	var attempt_at_start := _attempt_serial
+	var deadline_usec := Time.get_ticks_usec() + budget
+	var requested_cells := 0
+	for iteration: int in WEB_PREVIEW_MAX_STEPS:
+		if not visible or _generator == null or _attempt_serial != attempt_at_start or _phase != phase_at_start:
+			return
+		if iteration > 0 and Time.get_ticks_usec() >= deadline_usec: return
+		var next_cells := PLANE_CELLS_PER_TURN
+		if phase_at_start == "render":
+			next_cells = mini(WEB_PREVIEW_COLOUR_CELLS, _cells.size() - _render_at)
+		elif phase_at_start == "chunks":
+			var step: int = int(_recipe.get("chunk_size", 64))
+			next_cells = step * step
+		# Native admission and _start both cap source chunks at256. Keep an
+		# explicit terminal refusal if that invariant ever changes or is broken,
+		# rather than returning forever before an oversized first unit.
+		if next_cells <= 0 or next_cells > WEB_PREVIEW_MAX_CELLS:
+			_fail("Invalid or oversized browser preview work unit; regenerate with a supported source recipe.")
+			return
+		if requested_cells + next_cells > WEB_PREVIEW_MAX_CELLS: return
+		requested_cells += next_cells
+		_advance_preview_step(WEB_PREVIEW_COLOUR_CELLS)
+
+func _advance_preview_step(colour_cells: int) -> void:
 	match _phase:
 		"plane":
 			var attempt := _attempt_serial
@@ -658,8 +721,7 @@ func _process(_delta: float) -> void:
 				_status.text = "Native terrain: %d / %d chunks" % [_next_chunk,_chunks.size()]
 			if _next_chunk == _chunks.size(): _begin_render()
 		"render":
-			var batch := LARGE_PREVIEW_CELLS_PER_FRAME if _cells.size() == 2048 * 2048 else PREVIEW_CELLS_PER_FRAME
-			var last: int = mini(_render_at + batch, _cells.size())
+			var last: int = mini(_render_at + colour_cells, _cells.size())
 			for i: int in range(_render_at,last):
 				var id: int = int(_cells[i])
 				if id == 10 or id >= Palette.MATERIAL_COUNT:
@@ -747,3 +809,29 @@ func _install() -> void:
 		# The owner already made a source-qualified copy for its pending commit.
 		_accepted_proposal.clear()
 		_stop()
+
+func _choose_profile_file() -> void:
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",PROFILE_MAX_BYTES,_browser_profile_selected,_fail)
+		if error != OK: _fail("Could not open the browser file picker: " + error_string(error))
+		return
+	_browse.popup_centered(Vector2i(840,600))
+
+
+func _browser_profile_selected(filename: String, bytes: PackedByteArray) -> void:
+	var staged: Dictionary = preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"):
+		_fail(str(staged.error))
+		return
+	if not _browser_profile_path.is_empty():
+		for index: int in range(_profile.item_count-1,-1,-1):
+			if str(_profile.get_item_metadata(index)) == _browser_profile_path: _profile.remove_item(index)
+		DirAccess.remove_absolute(_browser_profile_path)
+	_browser_profile_path = staged.path
+	_select_profile_file(_browser_profile_path)
+	_profile.set_item_text(_profile.selected,filename)
+	_status.text = "Imported " + filename + ". Generate preview validates it before any installation."
+
+
+func _exit_tree() -> void:
+	if not _browser_profile_path.is_empty(): DirAccess.remove_absolute(_browser_profile_path)

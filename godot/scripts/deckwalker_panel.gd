@@ -87,6 +87,7 @@ func mount(owner_strip: Control) -> void:
 	_disable = wb._button(bar,"Disable",disable)
 	_disable.tooltip_text = "Remove Deckwalker rules and rebuild with the original motor. Keep cast, equipment and Course."
 	_test = wb._button(bar,"Test copy",func() -> void: _launch(wb.test_play.request))
+	_test.visible = not OS.has_feature("web")
 	wb._button(bar,"Done",hide).tooltip_text = "Close. Unapplied start changes are discarded."
 	content.add_child(HSeparator.new())
 	content.add_child(_body)

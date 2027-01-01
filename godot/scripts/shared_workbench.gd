@@ -321,6 +321,13 @@ func _button(row: Control, caption: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.focus_mode = Control.FOCUS_ALL
 	button.text = caption
+	if OS.has_feature("web"):
+		if caption in ["Structures / Mechanics…","Reciprocal assembly…"]:
+			button.disabled = true
+			button.tooltip_text = "This tool requires the desktop owner or external executable. It is unavailable in this browser evaluator."
+		elif not CyberWebCapabilities.physics().ok and caption in ["Boating…","Configuration…","Place at X/Y","Replace with model","Save reset spawn","Use body position","Move to X/Y"]:
+			button.disabled = true
+			button.tooltip_text = "Actor and vehicle physics require a source-built Rapier browser runtime; this evaluator supports native cellular simulation."
 	button.pressed.connect(func() -> void:
 		_commit_field(button.get_viewport())
 		action.call())
@@ -512,13 +519,15 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.MAX_CANVAS_SIDE,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),512,Setup.CanvasLimits.maximum_side(),64,512 if OS.has_feature("web") else 2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
 	row.add_child(_name)
 	var save_start_button := _button(row,"Save start [Ctrl+S]",save_setup)
 	var load_start_button := _button(row,"Load start",load_setup)
+	if OS.has_feature("web"):
+		host.install_browser_pacing_control(_details)
 	save_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	load_start_button.tooltip_text = water_lab.AUTHORED_WATER_SCOPE
 	add_child(_generated_dialog)
@@ -540,6 +549,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	load_start_button.reparent(paint_editor)
 	var import_boat_button := _button(paint_editor,"Import Pixelboats v1 start",import_pixelboats_predecessor)
 	import_boat_button.tooltip_text = "Explicitly import an exact PR #814 authored start under a new name. Preserves the original file; rechecks current five-body geometry and capacity. Does not import live physics snapshots."
+	if OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+		import_boat_button.disabled = true
+		import_boat_button.tooltip_text = "Pixelboats migration requires a source-built Rapier browser runtime. Use Import start… for supported cellular authored layouts."
 	_flatten_button = _button(paint_editor,"Flatten / Bake History…",_flatten_pressed)
 	_flatten_button.tooltip_text = "Make the current stored materials the new baseline and discard earlier construction/Undo history. The live World keeps running. Save remains separate."
 	_flatten_confirmation.title = "Flatten / Bake History"
@@ -547,6 +559,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_flatten_confirmation.ok_button_text = "Flatten history"
 	_flatten_confirmation.confirmed.connect(func() -> void: request_flatten())
 	add_child(_flatten_confirmation)
+	if OS.has_feature("web"): _material.set_meta(&"native_material_picker",true)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
 		if material_id == 132: _material.add_separator("Industrial & energetic")
@@ -603,7 +616,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
-	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	var binary_hash := "" if OS.has_feature("web") else FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	if OS.has_feature("web"):
+		_processor_label = "%d browser-reported logical CPUs" % CyberWebCapabilities.reported_logical_threads()
+		var identity: Dictionary = preload("res://scripts/web_capture_identity.gd").read()
+		binary_hash = str(identity.get("native",{}).get("wasm_sha256","unavailable"))
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	workspace_layout.finish_mount()
 	# Reuse current layout ownership: flight controls join the persistent quick
@@ -683,9 +700,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	holds.mount(self)
 	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
 	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
-	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
+	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Preview authored lights and daylight in WebGL. Shadows and relief need Vulkan." if OS.has_feature("web") else "Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
 	actions.register_action("view.clearance","Clearance · where the selected machine fits","Green is room for the whole machine, amber looks open but is too tight. Paused only; changes nothing.",toggle_clearance)
-	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
+	for map: Array in ExemplarMaps.available(): actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
@@ -1713,6 +1730,8 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	if host.get("physical_actor_session") != null and host.physical_actor_session.has_tracked_cargo():
 		return refuse("Empty the bucket and wait for the material transfer before changing actors or maps.")
 
+	if OS.has_feature("web") and not CyberWebCapabilities.physics().ok and candidate.get("actors",[]) is Array and not candidate.get("actors",[]).is_empty():
+		return refuse("This browser evaluator supports native materials and Water. Actor and vehicle definitions need a qualified Rapier runtime; the current world is retained.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		# A mechanical restart carries Play only. Prepared decorative Worlds
@@ -2170,6 +2189,10 @@ func installed(candidate: Dictionary) -> void:
 	elif _liquid_action:
 		_liquid_action = false
 		message = "Liquid settings applied."
+	elif OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+		message = ("Generated native terrain installed. Paint materials, explore Water Lab and save the authored start."
+			if not _generated_active.is_empty() else
+			"Paint materials, use Play / Pause or Step, and configure Water in Water Lab.")
 	else:
 		message = ("Generated native terrain installed. Place a flyer to explore; save the authored start when ready."
 			if not _generated_active.is_empty() else
@@ -2586,7 +2609,10 @@ func reset_selected() -> bool:
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
 		return host.workbench_restart(authored_start(),{},{},true,_name.text)
-	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
+	if selected_id() == 0:
+		if OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+			return refuse("No actor is selected in this cellular browser runtime. Use Restore start to reload the authored canvas.")
+		return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
 # A course borrows the helm. The inspector and a temporary producer can
@@ -2777,11 +2803,14 @@ func save_setup() -> bool:
 		if not error.is_empty(): return refuse(error)
 	if places: _places_save_path = path
 	if not _generated_active.is_empty(): _generated_save_name = _name.text
-	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
+	if not OS.has_feature("web"):
+		preload("res://scripts/export_path_actions.gd").show_for(_status,path)
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
 		if not evidence_error.is_empty():
 			message = evidence_error + ". " + water_lab.AUTHORED_WATER_SCOPE
+			if OS.has_feature("web"):
+				preload("res://scripts/workbench_browser_files.gd").saved(self,path)
 			return true
 	if not layered:
 		message = ("Saved flattened material start · " if not _material_baseline.is_empty() else "Saved generated starting map · " if not _generated_active.is_empty()
@@ -2795,6 +2824,8 @@ func save_setup() -> bool:
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
 	message = message.trim_suffix(".") + ". " + water_lab.AUTHORED_WATER_SCOPE
+	if OS.has_feature("web"):
+		preload("res://scripts/workbench_browser_files.gd").saved(self,path)
 	return true
 
 func _authored_load_feedback(accepted: bool) -> bool:
@@ -2804,6 +2835,8 @@ func _authored_load_feedback(accepted: bool) -> bool:
 	return true
 
 func import_pixelboats_predecessor() -> bool:
+	if OS.has_feature("web") and not CyberWebCapabilities.physics().ok:
+		return refuse("Pixelboats authored-start migration requires a source-built Rapier browser runtime. Use Import start for supported cellular layouts.")
 	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var result := LegacyPixelboats.read_named(_name.text)
 	if result.has("error"): return refuse(result.error)

@@ -4,11 +4,22 @@ document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
 scope: Compatibility/threaded Web build and hosting, fixed worker policy, synchronous ownership, and reference-test interpretation
-last-reviewed: 2026-09-08
+last-reviewed: 2027-01-01
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
 
 # Web worker profiles and reference tests
+
+Use [Web Renaissance III](web-renaissance-iii.md) for the experimental Workbench export, tooling, limitations and evidence. The draft stages the shared launcher and Main in both builds.
+Compatibility uses one native worker. Threaded offers Auto or 1, 2, 4 and 6
+per World. The two profiles share a synchronous GDScript owner. Web Locks
+control access to the durable file mount and persistent profiles. They do
+not schedule simulation ticks. See the [physics callback and exclusive
+lease](../architecture/simulation-tick-and-threading.md#current-web-owner-body-player-and-cellular-update-order).
+
+### Retained Web demo
+
+The following older demo details are reference material for web_demo_controller.gd.
 
 **Current:** compatibility Web uses one native cellular worker; optional threaded
 Web uses the existing phased pool. Both synchronously finish a cellular tick in

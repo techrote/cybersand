@@ -90,7 +90,7 @@ func _choose(index: int) -> void:
 	_machine = Machines.KINDS[index]
 	wb.host.industry_kind = _machine
 	for i: int in _select.item_count: _select.set_item_checked(i,index==i)
-	menu.text = Machines.name_for(_machine)+"  ▾"
+	menu.text = CyberWebCapabilities.menu_label(Machines.name_for(_machine))
 
 
 func _command(index: int) -> void:

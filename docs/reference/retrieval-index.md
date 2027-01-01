@@ -692,6 +692,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | Who mutates cells; may a worker touch Godot? | [Ownership and lifetime](../architecture/data-ownership-and-lifetimes.md) |
 | How are physical Godot timeouts captured, source-bound stress attempts counted and diagnostic completion separated from repair? | [Timeout procedure](../operations/testing-validation-and-replay.md#physical-regression-timeout-diagnostics), [dated #233 diagnostic evidence](../audits/2026-10-24-issue-233-physical-regression-timeouts.md), [#234 repair qualification and limits](../audits/2026-10-24-issue-234-physical-hang-repair.md) |
 | Desktop/Web order, synchronous ticks, failed-world reset/replacement | [Tick and threading](../architecture/simulation-tick-and-threading.md) |
+| Current browser Workbench, portable Web evaluator and caveats | [Web Renaissance III](../operations/web-renaissance-iii.md) |
 | Web compatibility/threaded Auto and hosting | [Web threading](../operations/web-threading.md) |
 | Body masks, displacement, terrain, Rapier scope | [Rigid-body/cellular coupling](../architecture/rigid-body-and-cellular-coupling.md) |
 | Current powder/player collision and Mercury penetration | [Granular policy](../systems/granular-interaction-policy.md), [version decision](../decisions/ADR-011-granular-interaction-policy.md), [issue #10 evidence](../audits/2026-09-09-issue-10-granular-policy.md); use the [remediation programme](../operations/development-claims-remediation-programme.md) for broad gameplay-acceptance status |

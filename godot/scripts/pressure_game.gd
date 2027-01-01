@@ -61,7 +61,7 @@ func mount(owner_strip: Control) -> void:
 	_button.focus_mode = Control.FOCUS_NONE
 	_button.tooltip_text = "Show the mission log, controls and relay map"
 	wb._button(self,"Rules",open).tooltip_text = "Edit this mission and roster · Ctrl+Shift+Q"
-	_rack.text = "Rack ▾"
+	_rack.text = CyberWebCapabilities.menu_label("Rack")
 	_rack.focus_mode = Control.FOCUS_NONE
 	_rack.tooltip_text = "Choose a held head during play. Pause and use Equipment to edit the loadout."
 	_rack.get_popup().about_to_popup.connect(_heads)
@@ -71,7 +71,7 @@ func mount(owner_strip: Control) -> void:
 	fleet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fleet.order_feedback.connect(_order_feedback)
 	_view.focus_mode = Control.FOCUS_NONE
-	_view.text = "View ▾"
+	_view.text = CyberWebCapabilities.menu_label("View")
 	_view.tooltip_text = "Follow a pilot, runner or flyer without transferring control. Fit shows the whole district."
 	_view.get_popup().about_to_popup.connect(_views)
 	_view.get_popup().index_pressed.connect(_view_pressed)
@@ -314,7 +314,7 @@ func refresh() -> void:
 	if _last_refresh>now: return
 	_last_refresh = now+105
 	var id := watch_id()
-	_view.text = "View #%d" % id if id>0 else "View ▾"
+	_view.text = "View #%d" % id if id>0 else CyberWebCapabilities.menu_label("View")
 	var pilot: int = wb.pilot_id()
 	var who := "Pilot #%d" % pilot if pilot>0 else "Observer"
 	var alert := threats.summary()

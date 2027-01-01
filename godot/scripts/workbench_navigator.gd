@@ -37,6 +37,7 @@ const SYSTEMS := [
 	["Make a map"],["Patterns","studio.patterns"],["Fieldwork","fieldwork.toggle"],["Copperlight","yard.copperlight"],["Creative tools","tools.creative"],["Materials Lab","tools.materials"],
 	["Strata Theatre","tools.strata"],["Architecture","tools.architecture"],["Generator","tools.generator"],
 	["Art batches","tools.art"],["Batch Lab","tools.batch"],["Reciprocal assembly","tools.assembly"]]
+var touch_pad: Control
 var wb: Control
 var layout: Node
 var compact := false
@@ -81,7 +82,7 @@ func mount(bench: Control, open_compact: bool) -> void:
 	add_theme_constant_override("separation",3)
 	var actions: Node = wb.actions
 	layout._button(layout.quick_actions,"Maps",wb.open_playbook,"Open a map or saved start")
-	if not wb.get_tree().has_meta(&"cybersand_test_play"):
+	if not OS.has_feature("web") and not wb.get_tree().has_meta(&"cybersand_test_play"):
 		layout._button(layout.quick_actions,"Test copy",_test,"Pause to try the authored start in a disposable player.")
 	switcher = layout._button(layout.quick_actions,"Desk",func() -> void: set_compact(true),
 		"Compact command bar, context strip, saved layouts and direct access to Studio.")
@@ -95,7 +96,7 @@ func mount(bench: Control, open_compact: bool) -> void:
 		actions.register_action("nav."+key,"Desk · "+MODES[key],PURPOSE[key],goto.bind(key))
 	_build()
 	wb.route.stage_resolved.connect(_update)
-	if open_compact:
+	if open_compact or OS.has_feature("web"):
 		set_compact.call_deferred(true)
 	resized.connect(_resize)
 
@@ -168,6 +169,7 @@ func set_compact(value: bool) -> void:
 		wb.refuse("Finish or cancel the active tool first.")
 		return
 	if value and not _shown: _build()
+	if is_instance_valid(touch_pad) and not value: touch_pad._toggler.button_pressed = false
 	compact = value
 	layout.quick_actions.visible = not value
 	visible = value
@@ -197,7 +199,7 @@ func _button(parent: Control, title: String, fn: Callable, tip: String, ink: Col
 
 func _menu(node: MenuButton, title: String, hint: String, build: Callable) -> void:
 	bar.add_child(node)
-	node.text = title
+	node.text = CyberWebCapabilities.menu_label(title)
 	node.flat = false
 	node.focus_mode = FOCUS_NONE
 	node.tooltip_text = hint
@@ -210,7 +212,7 @@ func _build() -> void:
 	bar.add_theme_constant_override("h_separation",3)
 	bar.add_theme_constant_override("v_separation",2)
 	add_child(bar)
-	_menu(home,"Desk ▾","Current layout, presets and saved layouts",_desk)
+	_menu(home,"Desk","Current layout, presets and saved layouts",_desk)
 	home.add_theme_color_override("font_color",MINT)
 	maps = _button(bar,"Maps",_invoke.bind("yard.playbook"),"Playbook · Browse maps and replay challenges.",MINT)
 	_drive = _button(bar,"Play  P",_invoke.bind("simulation.pause"),"Play or pause [P]",AMBER)
@@ -218,13 +220,13 @@ func _build() -> void:
 	restore_button = _button(bar,"Restore start",_restore_authored,
 		"Discard the live run and return to the paused authored start.",AMBER)
 	_cancel = _button(bar,"Stop",_invoke.bind("tools.stop"),"Cancel the active tool",WARN)
-	_menu(route_menu,"Build ▾","Switch editor or show the controls",_build_menu)
+	_menu(route_menu,"Build","Switch editor or show the controls",_build_menu)
 	for id: String in ["paint","scene","kits","drive","course","layers"]:
 		var b := _button(bar,MODES[id],goto.bind(id),PURPOSE[id])
 		b.toggle_mode = true
 		navigation[id] = b
-	_menu(labs,"Labs ▾","Open a system or inspect the active vessel",_systems)
-	_menu(_more,"View ▾","Camera, panels and instruments",_views)
+	_menu(labs,"Labs","Open a system or inspect the active vessel",_systems)
+	_menu(_more,"View","Camera, panels and instruments",_views)
 	_playtest = _button(bar,"Test",_test,"Try the current start in a fresh disposable Workbench.",BLUE)
 	_break = _button(bar,"Breakable",_invoke.bind("world.breakable"),"Switch on live destruction. Off restores the authored start.",WARN)
 	_break.toggle_mode = true
@@ -232,6 +234,9 @@ func _build() -> void:
 	_find = _button(bar,"Find",wb.actions.open_controls,"Find a tool or parameter. Ctrl+K searches commands.",MINT)
 	_fold = _button(bar,"Rails",_toggle_studio,"Fold or restore both Studio rails without leaving the current tool.")
 	_isolate = _button(bar,"Canvas",layout.toggle_canvas,"Focus and restore with Ctrl+Shift+F1.")
+	if OS.has_feature("web") and CyberWebCapabilities.physics().ok:
+		touch_pad = preload("res://scripts/web_pilot_pad.gd").new()
+		touch_pad.mount(wb,bar)
 	add_child(strip)
 	strip.add_theme_constant_override("separation",3)
 	for row: Array in [
@@ -336,6 +341,7 @@ func _systems(p: PopupMenu) -> void:
 
 func _views(p: PopupMenu) -> void:
 	p.clear()
+	if OS.has_feature("web"): _link(p,"Toggle browser fullscreen",wb.display.toggle_fullscreen)
 	_link(p,"Full controls     Ctrl+F1",layout.toggle_collapsed,"",int(not layout.collapsed))
 	if layout.preset=="Studio":
 		_link(p,"Studio tools",_toggle_studio,"",int(layout.studio.visible))
@@ -400,11 +406,15 @@ func reflow() -> void:
 	route_menu.visible = not wide and not layout.canvas_only
 	for title: String in navigation:
 		navigation[title].visible = (title=="runs" or wide) and not layout.canvas_only
-	_playtest.visible = not layout.canvas_only and not narrow
+	_playtest.visible = not OS.has_feature("web") and not layout.canvas_only and not narrow
 	_step.visible = not layout.canvas_only
 	labs.visible = not layout.canvas_only
 	_more.visible = not layout.canvas_only
 	_isolate.text = "Show tools" if layout.canvas_only else "Canvas"
+	if OS.has_feature("web"):
+		_isolate.text = "Workbench" if layout.canvas_only else "Play view"
+		_isolate.tooltip_text = "Fold or restore editing tools without changing the world. P starts and pauses play."
+		_break.visible = not layout.canvas_only and CyberWebCapabilities.physics().ok
 	restore_button.visible = space >= (500 if layout.canvas_only else 1420)
 	strip.visible = context and not layout.canvas_only
 	var widths := {"plane":81,"brush":141,"actor":166,"water":124,"area":88,"tick":84}
@@ -438,6 +448,9 @@ var _readout_name := ""
 
 func _update() -> void:
 	if not compact or not is_instance_valid(wb.host): return
+	if is_instance_valid(touch_pad):
+		touch_pad._toggler.visible = wb.pilot_slot >= 0
+		if wb.pilot_slot < 0: touch_pad._toggler.button_pressed = false
 	var mode := _current()
 	var host: Control = wb.host
 	var fault: String = wb._held_owner_reason()
@@ -523,7 +536,7 @@ func drive_actions(mode: String) -> void:
 		var b: Button = navigation[id]
 		if id=="runs": continue
 		b.set_pressed_no_signal(mode==id)
-	route_menu.text = mode.capitalize()+" ▾" if not mode.is_empty() else "Build ▾"
+	route_menu.text = CyberWebCapabilities.menu_label(mode.capitalize() if not mode.is_empty() else "Build")
 	var running: bool = wb.test_play.running()
 	_break.text = wb.breakable.caption()
 	_break.set_pressed_no_signal(wb.breakable.wanted)

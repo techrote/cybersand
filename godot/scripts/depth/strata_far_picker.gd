@@ -51,6 +51,11 @@ func _forget() -> void:
 
 
 func _browse() -> void:
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self, ".png,image/png",
+			Plate.Codec.MAX_PNG_BYTES, _receive_png, func(reason: String) -> void: _owner._refuse(reason))
+		if error != OK: _owner._refuse("Sky picker unavailable: " + error_string(error))
+		return
 	if _picker == null:
 		_picker = FileDialog.new()
 		_picker.title = "Choose a distant bitmap"
@@ -68,3 +73,15 @@ func _import(path: String) -> void:
 		_owner._refuse(result.error)
 		return
 	_owner.set_far_bitmap(result)
+
+
+func _receive_png(filename: String, bytes: PackedByteArray) -> void:
+	if filename.get_extension().to_lower() != "png":
+		_owner._refuse("Select one PNG image.")
+		return
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes, ".png")
+	if staged.has("error"):
+		_owner._refuse(staged.error)
+		return
+	_import(staged.path)
+	DirAccess.remove_absolute(staged.path)

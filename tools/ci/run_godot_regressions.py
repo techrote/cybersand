@@ -1259,7 +1259,7 @@ def _run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     log_path = output_dir / (case.name + ".log")
     snapshot_path = output_dir / (case.name + ".timeout-diagnostics.txt")
     command = case_command(godot, case)
-    if case.name == "test_persistent_areas_ordinary_launcher":
+    if case.name in ("test_persistent_areas_ordinary_launcher", "test_web_authored_workbench"):
         command.extend(("--", "--workbench"))
     elif case.name == "test_workbench_presentation_submission":
         # This suite ships the official engine. The custom atomic-engine campaign
