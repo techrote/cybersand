@@ -784,7 +784,10 @@ void sheen_stage(ivec2 at, ivec4 f, float kind, uint before) {
 	} else if (stone) {
 		// Something solid that stood beside this a moment ago and does not now: the gap says so for one frame.
 		last = min(old.a, 1.0); for (int d = 0; d < 4; ++d) for (int r = 1; r <= 2; ++r) { ivec2 q = was_at + STEP[d] * r; if (r == 2 && kind_of(play_at(p + STEP[d])) > 0.6) break; if (all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size)) && texelFetch(sheen_before, q, 0).a > 1.5) last = 1.0; }
-	} else if (known && ((before >> 10) & 3u) == 0u && kind_of(int(before & 1023u)) > 0.9) last = 2.0;
+	} else {
+		if (known && ((before >> 10) & 3u) == 0u && kind_of(int(before & 1023u)) > 0.9) last = 2.0;
+		if (more.weather.x > 0.0 && kind_of(m) < 0.45) { ivec2 q = was_at - ivec2(0, 1); above = kind_of(play_at(p - ivec2(0, 1))) > 0.6 ? -1.0 : all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.size)) ? min(texelFetch(sheen_before, q, 0).g, 0.0) - 1.0 : 0.0; if (above < -90.0) above = 0.0; }
+	}
 	imageStore(sheen, at, vec4(wet, above, clamp(stir, 0.0, 1.0), last));
 }
 // Each 8x8 workgroup sits inside one 16x16 World tile (the window is
@@ -880,6 +883,12 @@ vec3 sum = vec3(0.0), from = vec3(0.0), rise = vec3(0.0); float weight = 0.0; ve
 // Light c from that way. Each colour keeps its own account of where it comes from, so two lamps of different colours on either
 // side of a groove light its two sides in their own colours instead of both in the mixture.
 void arrives(vec3 c, vec3 toward) { float w = max(c.r, max(c.g, c.b)); sum += c; from += toward * w; weight += w; for (int n = 0; n < 3; ++n) { lean[n] += c[n] * toward.xy; rise[n] += c[n] * toward.z; } }
+// How much of Play stands right in front of a piece of dressing, or beside it, a little up and to the left more than elsewhere.
+float close_by(ivec2 p) {
+	if ((group_mask & FRONT) == 0u || more.how.w <= 0.0) return 0.0; float sum_ = 0.0;
+	for (int r = 1; r <= 5; ++r) sum_ += float(kind_of(play_at(p - ivec2(r, r))) > 0.6) * (1.0 - float(r) / 6.0) * 0.28;
+	for (int d = 0; d < 8; ++d) { float t = float(d) * 0.7854; sum_ += float(kind_of(play_at(p + ivec2(round(vec2(cos(t), sin(t)) * 4.0)))) > 0.6) * 0.07; } return clamp(sum_, 0.0, 1.0);
+}
 void light_stage(ivec2 at) {
 	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE;
 	int REACH = reach_tiles(); ivec4 f = front(p); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6; Face face = face_at(p, at, f); vec3 view = normalize(vec3((more.eye.xy - here) * more.eye.z, 1.0));
@@ -951,7 +960,7 @@ void light_stage(ivec2 at) {
 	imageStore(beam, at, vec4(air / (1.0 + 0.8 * max(air.r, max(air.g, air.b))), haze));
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
 	float held = 1.0 / (1.0 + 1.35 * max(sum.r, max(sum.g, sum.b))), flat_ = (rise.r + rise.g + rise.b) / max(sum.r + sum.g + sum.b, 1e-4); sum *= held;
-	imageStore(lean_a, at, vec4(lean[0], lean[1]) * held); imageStore(lean_b, at, vec4(lean[2] * held, flat_, face.on && !face.pool && f.y == 0 ? smoothstep(0.30, 0.02, max(face.rough.x, face.rough.y)) * min(0.35 + face.shine, 1.0) : 0.0));
+	imageStore(lean_a, at, vec4(lean[0], lean[1]) * held); imageStore(lean_b, at, vec4(lean[2] * held, flat_, face.on && !face.pool && f.y == 0 ? smoothstep(0.30, 0.02, max(face.rough.x, face.rough.y)) * min(0.35 + face.shine, 1.0) : f.y == 1 ? close_by(p) : 0.0));
 	// The gain stands for how much brighter a lamp is than what it lights. Then the same kind of shoulder.
 	gloss_sum *= face.shine * more.how.x * 15.0; gloss_sum /= 1.0 + 0.75 * max(gloss_sum.r, max(gloss_sum.g, gloss_sum.b)); film_sum *= (face.pool ? 1.5 : 1.1) * more.how.x; film_sum /= 1.0 + 0.75 * max(film_sum.r, max(film_sum.g, film_sum.b));
 	imageStore(gloss, at, vec4(gloss_sum, face.metal)); imageStore(film, at, vec4(film_sum, face.film));

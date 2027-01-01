@@ -393,6 +393,11 @@ func air() -> Dictionary:
 	return _document.get("presentation",{}).get("air",{})
 
 
+# How an author tuned the surfaces of this map, or nothing. See material_surface.gd.
+func surfaces() -> Dictionary:
+	return _document.get("presentation",{}).get("surfaces",{})
+
+
 func backdrops() -> Array:
 	return _document.get("presentation",{}).get("backdrops",[])
 
@@ -404,7 +409,7 @@ func set_scenery(patch: Dictionary) -> bool:
 	if patch.has("backdrops") and not patch.backdrops.is_empty() and not bool(_document.presentation.enabled) \
 			and not wb.host.workbench_mechanical_active() and not set_presentation({"enabled":true}): return false
 	if not layer_owner.set_scenery(patch): return _refuse(layer_owner.last_error)
-	for key: String in ["lights","backdrops","air"]:
+	for key: String in ["lights","backdrops","air","surfaces"]:
 		if not layer_owner._document.presentation.has(key): _document.presentation.erase(key)
 		else: _document.presentation[key] = layer_owner._document.presentation[key].duplicate(true)
 	presenter.apply_scenery(_document.presentation)

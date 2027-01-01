@@ -74,6 +74,7 @@ func still(tag: String) -> bool:
 	if not await pause(true): return false
 	for view: Array in job.views:
 		look(view)
+		await wait(3)                        # an arm may ask for the map's own look in the middle of this view
 		for arm: String in job.arms:
 			set_arm(arm)
 			await wait(26)                       # eased lamps settle, and every block of the lit window has had its turn
@@ -137,7 +138,7 @@ func run() -> void:
 	set_meta("cybersand_feature","shared_workbench")
 	var keys: bool = job.steps.any(func(step: Array) -> bool: return step[0] in ["key","torch","walk"])
 	root.unfocusable = not keys                  # a window that cannot have the focus is not sent any keys
-	root.mouse_passthrough = not keys
+	root.mouse_passthrough = true                # the desktop's own cursor must not lay a brush preview in the picture
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
 	root.add_child(host)

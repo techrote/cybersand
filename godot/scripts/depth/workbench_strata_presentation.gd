@@ -675,7 +675,7 @@ func _apply_visibility() -> void:
 
 
 func apply_scenery(shown: Dictionary) -> void:
-	for key: String in ["lights","backdrops","air"]:
+	for key: String in ["lights","backdrops","air","surfaces"]:
 		if shown.has(key): _document.presentation[key] = shown[key].duplicate(true)
 		else: _document.presentation.erase(key)
 	_place_sheets()

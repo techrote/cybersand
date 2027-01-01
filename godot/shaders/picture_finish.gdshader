@@ -21,7 +21,9 @@ uniform vec2 content_screen_size = vec2(1.0);
 uniform vec2 world_zero_screen = vec2(0.0);
 uniform vec2 world_units_per_screen_pixel = vec2(1.0);
 uniform float clock = 0.0;
+uniform float water = 1.0;                   // the same for water alone
 uniform float bloom = 0.0;
+uniform float glow_from = 0.42;              // how bright something has to be before it spills any light
 uniform float haze = 0.0;
 uniform float shafts = 0.0;
 uniform float dusk = 1.0;                    // 0 when there is no daylight left for mist to hold
@@ -55,7 +57,7 @@ void fragment() {
 				float sway = (sin(cell.y * 1.9 + cell.x * 0.07 + clock * 2.1) + sin(cell.y * 0.83 - cell.x * 0.13 - clock * 1.4)) * (0.35 + 0.055 * high) * (0.7 + 3.0 * stir);
 				vec3 seen = above(SCREEN_UV, vec2(floor(sway + 0.5), -(down + high - 0.5)) * one, clamp(0.3 + 0.035 * high + 3.0 * stir, 0.0, 5.0));
 				float grazing = mix(0.80, 0.20, smoothstep(0.5, 26.0, down)), crest = 0.62 + 0.38 * sin(cell.y * 2.3 + sin(cell.x * 0.31 + clock * 1.3) * 2.0 - clock * 2.4);
-				float share = clamp(reflect_ * own.y * grazing * (1.0 - 0.65 * stir) * (1.0 - clamp(stay.a, 0.0, 1.0)) * mix(1.0, crest, 0.45) * (1.0 - smoothstep(24.0, 31.0, down)), 0.0, 0.9);
+				float share = clamp(reflect_ * water * own.y * grazing * (1.0 - 0.65 * stir) * (1.0 - clamp(stay.a, 0.0, 1.0)) * mix(1.0, crest, 0.45) * (1.0 - smoothstep(24.0, 31.0, down)), 0.0, 0.9);
 				c = mix(c, seen * mix(vec3(0.92, 0.97, 1.0), tint.rgb, 0.35), share);
 			} else if (!pool && down > 0.5 && down < 13.0) {
 				// The front of a floor, just under its edge, shows what stands on it: clear where it is wet, a breath where it is polished.
@@ -83,7 +85,7 @@ void fragment() {
 			for (int i = 1; i <= levels; ++i) {
 				float w = 1.0 / (0.6 + float(i) * 0.5); vec2 o = SCREEN_PIXEL_SIZE * exp2(float(i)) * 0.5; vec3 s = vec3(0.0);
 				for (int k = 0; k < 4; ++k) s += textureLod(picture, SCREEN_UV + vec2(k % 2 == 0 ? -o.x : o.x, k < 2 ? -o.y : o.y), float(i)).rgb;
-				s *= 0.25; float top = max(s.r, max(s.g, s.b)); sum += s * smoothstep(0.42, 0.95, top) * w; share += w;
+				s *= 0.25; float top = max(s.r, max(s.g, s.b)); sum += s * smoothstep(glow_from, max(0.95, glow_from + 0.05), top) * w; share += w;
 			}
 			vec3 b = sum / share * bloom * 0.85; c = c + b * (vec3(1.0) - 0.75 * clamp(c, 0.0, 1.0));
 		}

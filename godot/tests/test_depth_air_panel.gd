@@ -1,6 +1,34 @@
 extends "res://tests/test_depth_field.gd"
 # The panel's own controls, and what a saved start brings back: -- --map=night-garden --desk --pilot-by-instance --lighting
 # With --panel-picture=FILE the open panel is photographed.
+func surfaces(panel: PopupPanel) -> void:
+	var tuner: VBoxContainer = panel.tuner
+	var relief: CyberMaterialRelief = host.material_relief
+	var was: Image = CyberMaterialSurface.create_image()
+	check(tuner.pick(Vector2i(480,441)) and tuner.stock == 62 and tuner.look == 44 and tuner.scope == "look","the floor is picked with its finish: %d %d" % [tuner.stock,tuner.look])
+	tuner.tune(-0.3,"rough")
+	for i: int in 2: await process_frame
+	var now: Image = relief.material.get_shader_parameter("surfaces").get_image()
+	check(now.get_pixel(44,2).r < was.get_pixel(44,2).r-0.05 and now.get_pixel(62,0) == was.get_pixel(62,0),"tuning a finish changes that finish and not its stock")
+	tuner.scope = "family"
+	tuner.refresh()
+	tuner.tune(0.0,"shine")
+	for i: int in 2: await process_frame
+	now = relief.material.get_shader_parameter("surfaces").get_image()
+	check(now.get_pixel(62,0).g == 0.0 and now.get_pixel(44,2).g == 0.0 and now.get_pixel(57,0) == was.get_pixel(57,0),"tuning a family changes its stocks and finishes and no others")
+	check(tuner.keep_with_map() and panel.values.surfaces.is_empty() and wb.strata.surfaces().size() == 2,"the tuning goes to the map")
+	for i: int in 2: await process_frame
+	check(relief.material.get_shader_parameter("surfaces").get_image().get_pixel(62,0).g == 0.0,"and looks the same from there")
+	var label := "surface-check-%d" % OS.get_process_id()
+	var problem: String = Document.write_named(label,wb.authored_start(),{},wb._material_baseline,wb.strata.document(),false)
+	if check(problem.is_empty(),"saved: "+problem):
+		var back: Dictionary = Document.read_named(label)
+		check(not back.has("error") and back.document.presentation.surfaces == wb.strata.surfaces(),"and reopened as it was")
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(wb.Setup._path(label)))
+	check(not wb.strata.set_scenery({"surfaces":{"stock:9999":{"rough":0.1}}}) and not wb.strata.set_scenery({"surfaces":{"family:steel":{"rough":7.0}}}),"what is not a surface or not in reach is refused")
+	check(wb.strata.set_scenery({"surfaces":{}}) and wb.strata.surfaces().is_empty(),"and none leaves no trace")
+
+
 func run() -> void:
 	set_meta("cybersand_feature","shared_workbench")
 	root.size = Vector2i(1600,900)
@@ -18,7 +46,7 @@ func run() -> void:
 	panel.take({"mode":0.0,"follow":true})
 	panel.apply(false)
 	check(panel._preset.selected == ids.size()+1,"the map's own air is followed")
-	check(CyberAirPresets.LIGHT.size()+CyberAirPresets.ATMOSPHERE.size() == CyberAirPresets.RANGES.size(),"every value is light or atmosphere")
+	check(CyberAirPresets.LIGHT.size()+CyberAirPresets.SURFACE.size()+CyberAirPresets.ATMOSPHERE.size() == CyberAirPresets.RANGES.size(),"every value is light, surface or atmosphere")
 	# The map's own look after another choice: the sliders say what the picture has, and looking takes nothing over.
 	var garden := CyberAirPresets.at(wb.strata.air(),Vector2(512,256),0.5)
 	panel._pick_preset(ids.find("steam"))
@@ -46,7 +74,17 @@ func run() -> void:
 		panel.change("atmosphere",false)
 		for i: int in 3: await process_frame
 		check(host.material_relief.settings.area > 0.0 and panel.values.air > 0.0,"without atmosphere the light stays and the choice is remembered")
+		# The older screen mist and beams hang in the air as well. The one switch holds them off and loses neither.
+		panel.values.merge({"haze":0.7,"shafts":0.9,"bloom":0.0},true)
+		panel.apply(false)
+		for i: int in 3: await process_frame
+		var finish_: ShaderMaterial = host.material_relief._post.material_
+		check(float(finish_.get_shader_parameter("haze")) == 0.0 and float(finish_.get_shader_parameter("shafts")) == 0.0,"no mist or beams are drawn without atmosphere")
+		check(panel.values.haze == 0.7 and panel.values.shafts == 0.9 and panel._sliders.haze[1].text == "off" and not panel._sliders.haze[0].editable,"their values are kept and the rows say they are held off")
 		panel.change("atmosphere",true)
+		for i: int in 3: await process_frame
+		check(is_equal_approx(float(finish_.get_shader_parameter("haze")),0.7) and panel._sliders.haze[1].text == "0.70","and both return")
+		await surfaces(panel)
 	panel.values.ambient = 0.5
 	panel._before.clear()
 	panel.values.follow = true

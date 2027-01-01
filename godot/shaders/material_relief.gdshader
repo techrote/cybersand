@@ -20,7 +20,8 @@ uniform sampler2D sheen : filter_nearest, repeat_disable;     // water on it, ce
 uniform sampler2D surfaces : filter_nearest, repeat_disable;  // material_surface.gd
 uniform float how_gloss = 0.0;               // 0: one direction for all light and one highlight from it, as before
 uniform float how_reflect = 0.0;             // above 0 the finish draws what water and wet floors reflect, from the lit picture
-uniform float how_contact = 0.0;
+uniform float how_contact = 0.0;             // shade where things stand close together. Light from all round loses most, a lamp that shines straight in hardly any
+uniform float how_damp = 0.0;                // it has been raining: ledges drip
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
 uniform vec2 view_cells = vec2(480.0, 270.0);
@@ -276,6 +277,7 @@ void fragment() {
 				float dew = step(0.985, noise(cell + vec2(floor(clock * 0.7 + noise(cell) * 9.0), 3.0))) * c.z;
 				add = add * 0.8 + (arriving.rgb * (base * 1.05 + base.g * vec3(0.06, 0.12, 0.01)) * c.z * (0.75 + 0.25 * gust) + arriving.rgb * dew * 0.6) * foliage;
 			}
+			if (how_contact > 0.0) { float near_ = back ? covered : from.a < 0.0 ? lb.a : 0.0; add *= 1.0 - clamp(how_contact * near_ * mix(0.72, 0.16, smoothstep(0.15, 0.85, length(from.xy))), 0.0, 0.85); }
 			result += add * light * (1.0 - clamp(self, 0.0, 1.0) * step(0.02, abs(arriving.a - 0.5))) * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
 		}
 		if (cracks > 0.0) result = mix(result, mix(vec3(0.85, 0.16, 0.02), vec3(1.0, 0.72, 0.22), state.w), cracks);
@@ -376,6 +378,14 @@ void fragment() {
 				vec3 fact = block ? vec3(0.95, 0.34, 0.16) : play && id != 0 ? vec3(0.95, 0.85, 0.25) : sign_ ? vec3(0.20, 0.62, 0.80) : back && id != 0 ? vec3(0.16, 0.30, 0.62) : vec3(0.05, 0.07, 0.16);
 				float pass_ = texelFetch(passage_map, home, 0).r; if (pass_ > 0.2 && !block) fact = pass_ > 0.7 ? vec3(0.30, 0.95, 0.45) : vec3(0.65, 0.95, 0.45);
 				result = mix(vec3(tone(result)), fact, 0.72) * (0.45 + 0.75 * tone(result) + 0.25);
+			}
+		}
+		if (how_damp > 0.0 && (back || kind < 0.45) && show == 0) {
+			// Drops let go of the ledges over this place, each from its own spot and in its own time, and fall with the light in them.
+			float under_ = -texelFetch(sheen, over, 0).g;
+			if (under_ > 0.5 && under_ < 88.0) {
+				float column = floor(point.x), ledge = floor(point.y) - under_, a = noise(vec2(column, ledge + 3.0)), b = noise(vec2(column + 17.0, ledge));
+				if (a < 0.055 * how_damp) { float gone = mod(clock + b * 31.0, 0.9 + 4.0 * b), fell = 62.0 * gone * gone + 0.5, tail = 0.6 + 2.6 * gone; if (under_ < fell && under_ > fell - tail) result += (texelFetch(lit, over, 0).rgb * 1.1 + vec3(0.05, 0.06, 0.07) * day) * (1.0 - 0.5 * (fell - under_) / tail); }
 			}
 		}
 		if (show == 4) result *= 12.0;

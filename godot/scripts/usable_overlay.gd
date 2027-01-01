@@ -4,6 +4,8 @@ extends Control
 var _context: Dictionary = {}
 var _origin: Vector2 = Vector2.ZERO
 var _view_size: Vector2i = Vector2i(320, 180)
+var aim_light := 0.0           # above 0 a tool draws its own line of light, see cue_light.gd. Set by the lighting pass
+var solid: Image = null        # published colliders, where the line ends
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -37,8 +39,11 @@ func _draw() -> void:
 		if actor.state in ["none", "held"]:
 			var muzzle := world_to_overlay(actor.muzzle)
 			var axis: Vector2 = actor.direction
-			draw_line(muzzle + axis * 2.0, muzzle + axis * 9.0, tint, 1.7)
-			draw_circle(muzzle + axis * 13.0, 1.3, tint)
+			var line := CyberCueLight.line_of(actor,solid) if aim_light > 0.0 else {}
+			if line.is_empty():
+				draw_line(muzzle + axis * 2.0, muzzle + axis * 9.0, tint, 1.7)
+				draw_circle(muzzle + axis * 13.0, 1.3, tint)
+			else: CyberCueLight.draw(self,line,world_to_overlay,size.x/maxf(1.0,float(_view_size.x)),aim_light)
 		elif actor.state != "deployed":
 			draw_arc(at, 7.0, 0, TAU, 16, tint, 1.4)
 		var target: Dictionary = actor.get("interaction", {})

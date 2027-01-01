@@ -138,8 +138,10 @@ func casters(window: Rect2) -> Array:
 
 
 ## Light that this frame's tools and aims give: see CyberActorShadows.streak().
-func cue_light() -> Array:
-	return []
+func cue_light(strength: float, solid: Image) -> Array:
+	if host == null or not visible: return []
+	var usable: Variant = host.get("usable_overlay")
+	return CyberCueLight.streaks(usable._context if is_instance_valid(usable) else {},_parts,solid,strength)
 
 
 # Inverse axes back to each sprite's half extents, as one box round them all.

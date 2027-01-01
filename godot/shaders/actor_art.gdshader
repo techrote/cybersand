@@ -9,6 +9,9 @@ uniform sampler2D cells : filter_nearest, repeat_disable;      // World material
 uniform sampler2D shading : filter_nearest, repeat_disable;    // material_shading.gd: kind and tint of each material
 uniform sampler2D lit : filter_nearest, repeat_disable;        // from the lighting pass: lamp colour arriving at each cell
 uniform sampler2D way : filter_nearest, repeat_disable;        // and the direction it comes from
+uniform sampler2D lean_a : filter_nearest, repeat_disable;     // for each colour by itself, how much of it comes from where
+uniform sampler2D lean_b : filter_nearest, repeat_disable;
+uniform float gloss = 0.0;
 uniform vec2 sheet_size = vec2(1.0);
 uniform float twin = 0.0;                    // rows down to the motion-blurred copy
 uniform vec2 world_origin = vec2(0.0);
@@ -64,6 +67,16 @@ void vertex() {
 	}
 	COLOR = vec4(1.0);
 }
+// What a smooth part shows of the light that arrives: each colour by itself, from the side most of it comes from, so that a red
+// lamp and a blue one on either side make two highlights and never one between them. Light from all round is only a sheen.
+vec3 sheen_of(vec3 n, vec3 came, vec4 la, vec4 lb, float rough, float shine) {
+	vec3 sum = vec3(0.0);
+	for (int k = 0; k < 3; k++) {
+		float e = came[k]; if (e < 0.01) continue; vec2 t = (k == 0 ? la.xy : k == 1 ? la.zw : lb.xy) / e; float one = clamp(length(t), 0.0, 1.0), a = rough * rough + 0.05 + 0.45 * (1.0 - one);
+		vec3 h = normalize(normalize(vec3(t, 0.5)) + vec3(0.0, 0.0, 1.0)); vec2 q = (h.xy / h.z - n.xy / max(n.z, 0.2)) / a; float lobe = 1.0 / (1.0 + dot(q, q)); sum[k] = e * lobe * lobe * (0.35 + 0.65 * one) * 0.30 / (0.30 + a * a * 4.0);
+	}
+	sum *= shine * 15.0; return sum / (1.0 + 0.75 * max(sum.r, max(sum.g, sum.b)));
+}
 vec4 crisp(sampler2D from, vec2 t, vec2 w) { vec2 s = floor(t + 0.5); return textureLod(from, (s + clamp((t - s) / w, vec2(-0.5), vec2(0.5))) / sheet_size, 0.0); }
 vec4 arriving(sampler2D from, vec2 p) {
 	vec2 q = clamp(p - window_origin, vec2(1.0), window_size - vec2(3.0)) - vec2(0.5); ivec2 i = ivec2(floor(q)); vec2 f = fract(q);
@@ -92,6 +105,11 @@ void fragment() {
 		vec3 in_ = arriving(lit, place).rgb * lamp_colour; vec3 from = arriving(way, place).xyz; from /= max(length(from), 1e-3); float peak = max(in_.r, max(in_.g, in_.b));
 		in_ = mix(vec3(peak), in_, 0.72); float face = max(dot(n, from), 0.0);
 		vec3 add = paint * in_ * (0.45 + 2.3 * face) + in_ * pow(max(dot(n, normalize(from + vec3(0.0, 0.0, 1.0))), 0.0), 8.0 + 40.0 * fine.b) * fine.b * 0.55;
+		if (gloss > 0.0) {
+			// Two lamps of two colours give a body two sides. Polished plates on it catch each of them where they face it.
+			vec4 la = arriving(lean_a, place) * lamp_colour, lb = arriving(lean_b, place); lb.xy *= lamp_colour; vec3 came = arriving(lit, place).rgb * lamp_colour, falls = max(vec3(dot(n.xy, la.xy), dot(n.xy, la.zw), dot(n.xy, lb.xy)) + n.z * lb.z * came, vec3(0.0)); falls = mix(vec3(max(falls.r, max(falls.g, falls.b))), falls, 0.85);
+			add = paint * (in_ * 0.38 + falls * 2.55) + sheen_of(n, came, la, lb, mix(0.62, 0.24, fine.b), (0.03 + 0.24 * fine.b * fine.b) * gloss) * mix(vec3(1.0), paint / max(max(paint.r, max(paint.g, paint.b)), 0.05), 0.35);
+		}
 		result += add * (vec3(1.0) - 0.55 * clamp(result, 0.0, 1.0));
 	}
 	if (air_on && !mirrored) {

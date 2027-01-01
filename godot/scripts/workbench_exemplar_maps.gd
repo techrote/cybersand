@@ -138,7 +138,7 @@ static func _variant(row: Dictionary) -> Dictionary:
 	map.baseline.cells = cells
 	map.baseline.sha256 = preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)
 	map.cells = cells
-	for key: String in ["id","title","about","lights","backdrops","air","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
+	for key: String in ["id","title","about","lights","backdrops","air","surfaces","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
 	return map
 
 
@@ -243,7 +243,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.enabled = true
 	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
-	for key: String in ["lights","backdrops","air"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
+	for key: String in ["lights","backdrops","air","surfaces"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
 	document.presentation.fog_strength = float(row.fog)
 	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.

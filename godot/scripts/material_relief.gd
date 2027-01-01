@@ -10,8 +10,8 @@ const MARGIN := 80                         # cells beyond the view, so light arr
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
 const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
-var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0,
-	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"damp":0.0,"reflect":0.0,"contact":0.0,"trails":0.0,"mode":0.0,"select":0.0,"style":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"glow_from":0.42,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0,
+	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"layers":0.0,"cast":0.0,"shape":0.0,"gloss":0.0,"wet":0.0,"damp":0.0,"reflect":0.0,"contact":0.0,"trails":0.0,"cues":0.0,"mode":0.0,"select":0.0,"style":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
 var _preview := false
@@ -96,8 +96,11 @@ func take(values: Dictionary, at_once: bool = false) -> void:
 	for key: String in values:
 		if key == "follow": follow = bool(values[key])
 		elif key == "atmosphere": atmosphere = bool(values[key])
+		elif key == "surfaces": _own_surfaces = values[key]
+		elif key == "flash_key": pass
 		elif key == "ambient" or CyberAirPresets.RANGES.has(key): _goal[key] = float(values[key])
 		else: settings[key] = values[key]
+	pilot_light.take(values)
 	_snap = _snap or at_once or frames < 2 or float(settings.still) > 0.0
 
 
@@ -290,7 +293,7 @@ func _casters(window: Rect2) -> Array:
 			if float(lamp.cone) > -1.0: continue
 			# A small lamp gives about as much light as it did when it had a light of its own: the wider it reached, the more.
 			streaks.append(CyberActorShadows.streak(lamp.at,lamp.at,1.6,lamp.colour,float(lamp.power)*float(settings.lamps)*float(lamp.reach)*0.055))
-	streaks.append_array(overlay.cue_light())
+	streaks.append_array(overlay.cue_light(float(settings.cues),depth.solid if depth.source != "none" else null))
 	var left := CyberActorShadows.STREAKS
 	for row: Dictionary in streaks:
 		if left <= 0: break
@@ -300,6 +303,7 @@ func _casters(window: Rect2) -> Array:
 	return out
 
 
+var _own_surfaces := {}                    # the player's
 var _tuned: Array = []                     # an author's and then the player's own surfaces, see CyberMaterialSurface
 
 ## Other numbers for what highlights find. Shown from the next frame on.
@@ -388,7 +392,7 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("foliage",float(settings.foliage))
 	material.set_shader_parameter("clock",_clock())
 	material.set_shader_parameter("flame",float(settings.flame))
-	for key: String in ["gloss","reflect","contact"]: material.set_shader_parameter("how_"+key,float(settings[key]))
+	for key: String in ["gloss","reflect","contact","damp"]: material.set_shader_parameter("how_"+key,float(settings[key]))
 	# Far out, a cell is hardly a pixel. Fine grain and the densest light samples would be averaged away again.
 	var wide: float = host.view_content_rect().size.x/cells.x
 	settings.fine = float(settings.far) > 1.5 or (float(settings.far) > 0.5 and wide >= 1.5)
@@ -423,6 +427,7 @@ func _process(delta: float) -> void:
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"lean_a":_views.lean_a,"lean_b":_views.lean_b,"gloss":float(settings.gloss),"reflect":float(settings.reflect)*float(settings.mirror),"ambient":float(settings.ambient),"actor":float(settings.actor),"seen":float(int(settings.show) not in [2,4]),"cast":float(settings.cast),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if not _light.is_empty() and uses_air(settings) and int(settings.show) not in [2,4]:
 		_light.merge({"air":_air_view,"air_cells":Vector2(_air.size())*_air.grain,"air_thick":float(settings.air),"rim":float(settings.rim)})
+	if host.physical_actor_overlay != null and host.physical_actor_overlay.art != null: host.physical_actor_overlay.art.trails = float(settings.trails) > 0.0
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	_fade_air(delta,camera+cells*0.5)
 	var level := clampi(int(settings.quality),0,2)
@@ -431,6 +436,11 @@ func _process(delta: float) -> void:
 	var middle := camera+cells*0.5
 	var placed := Emitters.pack(_placed_lights(),_worn(casters,middle),window,_clock(),float(settings.placed),BINS[level],level,float(settings.shape) > 0.0)
 	emitters = placed
+	var bench: Variant = host.shared_workbench
+	tune_surfaces([bench.strata.surfaces() if bench != null and is_instance_valid(bench.strata) else {},_own_surfaces])
+	if is_instance_valid(host.get("usable_overlay")):
+		host.usable_overlay.aim_light = float(settings.cues) if float(settings.shape) > 0.0 else 0.0
+		host.usable_overlay.solid = depth.solid if depth.source != "none" else null
 	var outlines: Texture2D = loose_pieces.silhouettes(extent) if is_instance_valid(loose_pieces) and (placed.rays != 0 or float(settings.shadow) > 0.0) else null
 	var changes: Array[Rect2i] = host.material_shadow_changes()
 	var motion: Array[Rect2i] = []

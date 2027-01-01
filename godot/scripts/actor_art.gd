@@ -146,7 +146,7 @@ func receive_light(light: Dictionary) -> void:
 		paint.set_shader_parameter("lamp_colour",lamp_colour*float(light.get("seen",1.0)))
 		paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45*clampf(float(light.get("actor",1.0)),0.0,1.0) if lamps else 1.0)
 		if lamps:
-			for key: String in ["lit","way","window_origin","window_size"]: paint.set_shader_parameter(key,light[key])
+			for key: String in ["lit","way","lean_a","lean_b","gloss","window_origin","window_size"]: if light.has(key): paint.set_shader_parameter(key,light[key])
 		# The air in front of an actor and the light behind it, as on everything else that stands in Play.
 		paint.set_shader_parameter("air_on",lamps and light.get("air") is Texture2D)
 		if light.get("air") is Texture2D: for key: String in ["air","air_cells","air_thick","rim"]: paint.set_shader_parameter(key,light[key])
