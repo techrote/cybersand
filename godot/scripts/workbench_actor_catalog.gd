@@ -115,7 +115,8 @@ static func proxy_count(model: String, aircraft_state: Dictionary = {}) -> int:
 static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
 	if model == BARREL or model == PixelFlyers.FRAGMENT: return source == "passive"
-	if model in Cableworks.NAMES: return source in ["human","passive"]
+	if model in Cableworks.NAMES:
+		return source in ["human","passive"] or (source == "policy" and model in preload("res://scripts/cableworks_npc_policy.gd").MODELS)
 	if Tracked.has_model(model): return source in ["human","passive"]
 	if PixelFlyers.has_model(model): return source in ["human","passive","policy"]
 	return not definition(model).is_empty()
@@ -168,6 +169,8 @@ static func control_error(model: String, value: Variant) -> String:
 	if not _integer(value.decision_ticks, 1, 12): return "Controller decisions must be spaced 1–12 physical ticks."
 	if not value.policy is String or value.policy not in ["fixture", "external", "ambient"]:
 		return "Unknown external-policy adapter."
+	if model in Cableworks.NAMES and value.source == "policy" and value.policy != "external":
+		return "Cable NPC requires external policy control."
 	if value.policy == "ambient" and not value.has("ambient"):
 		return "Procedural NPC control requires an authored behaviour profile."
 	if value.has("ambient"):

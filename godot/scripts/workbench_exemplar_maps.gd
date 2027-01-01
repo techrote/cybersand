@@ -380,6 +380,29 @@ static func open(wb: Control, id: String) -> bool:
 	dialog.popup_centered()
 	return true
 
+# Opt-in qualification start: mirror every actual authored Play/STRATA cell,
+# actor and light, without adding a new shipped map or mirrored motor law.
+static func cable_npc_mirror(row: Dictionary) -> void:
+	var size := Vector2i(row.extent[0],row.extent[1])
+	var stride := 3
+	var source: PackedByteArray = row.cells
+	var mirrored := PackedByteArray()
+	mirrored.resize(source.size())
+	for y: int in size.y:
+		for x: int in size.x:
+			var a := (y * size.x + x) * stride
+			var b := (y * size.x + size.x - 1 - x) * stride
+			for k: int in stride: mirrored[b+k] = source[a+k]
+	var baseline = preload("res://scripts/workbench_material_baseline.gd")
+	row.cells = mirrored
+	row.baseline = baseline.restore_plane(2,size,mirrored,baseline.GeneratedMaps.digest(mirrored))
+	for rects: Array in row.planes.values():
+		for r: Array in rects: r[0] = size.x - int(r[0]) - int(r[2])
+	for a: Dictionary in row.actors: a.x = size.x - float(a.x)
+	for lamp: Dictionary in row.lights:
+		lamp.at[0] = size.x - float(lamp.at[0])
+		lamp.aim = fposmod(180.0-float(lamp.aim),360.0)
+	row.view[0] = size.x - int(row.view[0]) - int(row.view[2])
 static func _install(wb: Control, id: String, fence: String, model: String = "", start_breakable: Variant = null) -> bool:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return false
 	var layers: Node = wb.ensure_strata()
@@ -397,6 +420,44 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 		row.actors[0].y = 436
 		row.view[0] = 306
 		row.view[1] = 347
+	if id == "cableworks" and model == "cw_trihex" and "--trihex-original-stage" in OS.get_cmdline_user_args():
+		row.actors[0].x = 56
+		row.actors[0].y = 216
+	if id == "cableworks" and model == "cw_winchbug" and "--cable-npc-peer" in OS.get_cmdline_user_args():
+		row.actors.append({"model":"cw_winchbug","x":130,"y":216})
+	if id == "cableworks" and model == "cw_winchbug" and "--cable-npc-mixed-peer" in OS.get_cmdline_user_args():
+		row.actors[0].x = 130
+		row.actors[0].y = 216
+		row.actors.append({"model":"cw_hauler","x":150,"y":216})
+	if id == "cableworks" and model == "cw_trihex" and "--cable-npc-pair" in OS.get_cmdline_user_args():
+		row.actors[0].x = 56
+		row.actors[0].y = 216
+		row.actors.append({"model":"cw_hauler","x":150,"y":216})
+	if id == "cableworks" and model == "cw_trihex" and "--trihex-stage-step" in OS.get_cmdline_user_args():
+		row.actors[0].x = 64
+		row.actors[0].y = 216
+		var cells: PackedByteArray = row.cells
+		for y in range(197,209):
+			for x in range(72,108):
+				var at: int = (y * int(row.extent[0])+x)*3
+				cells.encode_u16(at,62 if x>=88 and y>=202 and y<207 else 0)
+				cells[at+2] = 0
+		var baseline = preload("res://scripts/workbench_material_baseline.gd")
+		row.cells = cells
+		row.baseline = baseline.restore_plane(2,Vector2i(row.extent[0],row.extent[1]),cells,baseline.GeneratedMaps.digest(cells))
+	if id == "cableworks" and "--cable-npc-mirror" in OS.get_cmdline_user_args():
+		cable_npc_mirror(row)
+	if id == "cableworks" and "--missing-landing" in OS.get_cmdline_user_args():
+		var cells: PackedByteArray = row.cells
+		for y in range(284,294):
+			for x in range(219,237):
+				var at: int = (y * int(row.extent[0])+x)*3
+				cells[at] = 0
+				cells[at+1] = 0
+				cells[at+2] = 0
+		var baseline = preload("res://scripts/workbench_material_baseline.gd")
+		row.cells = cells
+		row.baseline = baseline.restore_plane(2,Vector2i(row.extent[0],row.extent[1]),cells,baseline.GeneratedMaps.digest(cells))
 	if id == "hanging-city" and "--signal-box" in OS.get_cmdline_user_args():
 		row.actors[0].x = 322
 		row.view[0] = 201

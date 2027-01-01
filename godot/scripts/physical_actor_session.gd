@@ -39,6 +39,10 @@ const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool",
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const CableTools = preload("res://scripts/cableworks_tools.gd")
+const CableNpc = preload("res://scripts/cableworks_npc_policy.gd")
+# Runtime-only objectives. Epoch + slot identity prevent stale address reuse.
+var _cable_npc_goals := {}
+var _cable_npc_debug := {}
 const CableSettings = preload("res://scripts/cableworks_settings.gd")
 const BoatInput = preload("res://scripts/pixelboats_input.gd")
 const BoatTowing = preload("res://scripts/pixelboat_towing.gd")
@@ -561,6 +565,8 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 		return false
 	if not cancel_input(actor_id, expected_epoch, StringName(str(_definitions[actor_id].producer))):
 		return false
+	if _definitions[actor_id].producer != producer:
+		_retire_cable_npc_goal(actor_id)
 	_definitions[actor_id].producer = producer
 	if bridge is WorkbenchBridge:
 		var control: Dictionary = _workbench_configuration(actor_id)
@@ -568,6 +574,11 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 		_definitions[actor_id]["workbench_control"] = control
 	_fallback_reasons[actor_id] = "takeover"
 	return true
+
+
+func _retire_cable_npc_goal(slot: int) -> void:
+	_cable_npc_goals.erase(slot)
+	_cable_npc_debug.erase(slot)
 
 
 func slot_for_instance(instance_id: int) -> int:
@@ -724,6 +735,10 @@ func set_workbench_controls(configurations: Array, expected_run: String, expecte
 	for item: Dictionary in prepared:
 		var slot: int = item.slot
 		cancel_input(slot, epoch, item.previous_producer, false, false)
+		# Match single-actor takeover: only a changed producer retires its
+		# live Cable goal. Failed preparation and same-source edits keep it.
+		if item.previous_producer != item.producer:
+			_retire_cable_npc_goal(slot)
 		_definitions[slot].producer = item.producer
 		if item.replacement != null: _scripts[slot] = item.replacement
 		_definitions[slot]["workbench_control"] = item.control
@@ -855,6 +870,116 @@ func _ambient_environment(slot: int, view: Dictionary, profile: Dictionary) -> D
 		"simulation_time_seconds":_completed_time_seconds})
 	_ambient_sensor_cost_usec[slot] = Time.get_ticks_usec() - begun
 	return environment
+
+
+# Non-mutating admission is shared by the actual panel before controller
+# handoff and the session setter itself. The live native canvas is authoritative.
+func cable_npc_goal_error(instance_id: int, goal: Vector2) -> String:
+	var slot := slot_for_instance(instance_id)
+	if slot < 0 or str(_definitions[slot].model) not in CableNpc.MODELS:
+		return "Cable NPC goal requires a live Cableworks actor."
+	if not goal.is_finite():
+		return "Cable NPC goal must be finite."
+	var extent: Vector2 = Vector2(_definitions[slot].canvas_extent)
+	if not Rect2(Vector2.ZERO,extent).has_point(goal):
+		return "Cable NPC goal must be inside the current canvas."
+	return ""
+
+
+func set_cable_npc_goal(instance_id: int, goal: Vector2) -> bool:
+	if not cable_npc_goal_error(instance_id,goal).is_empty(): return false
+	var slot := slot_for_instance(instance_id)
+	var control := _workbench_configuration(slot)
+	if not control.enabled or control.source != "policy" or control.policy != "external": return false
+	# Repeated submissions of the same current goal are an observation refresh,
+	# not a new movement journey. Preserve the live stage and its decision cadence.
+	var current: Dictionary = _cable_npc_goals.get(slot,{})
+	if current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id and current.get("goal",Vector2.INF)==goal:
+		return true
+	_cable_npc_goals[slot] = {"goal":goal, "epoch":epoch,"instance":instance_id}
+	_cable_npc_debug.erase(slot)
+	_workbench_decision_ticks[slot] = -1
+	return true
+
+
+# Cancel the authored destination without changing controller configuration
+# or taking another actor's pilot. This is a live game-only input retirement,
+# not an instantaneous physical stop or pose change.
+func has_cable_npc_goal(instance_id: int) -> bool:
+	var slot:=slot_for_instance(instance_id)
+	if slot<0 or str(_definitions[slot].model) not in CableNpc.MODELS:return false
+	var control:=_workbench_configuration(slot)
+	var current:Dictionary=_cable_npc_goals.get(slot,{})
+	# A stopped external controller retains its destination for deliberate
+	# resume. It must still be cancellable without re-enabling decisions.
+	return control.source=="policy" and control.policy=="external" and StringName(str(_definitions[slot].producer))==&"policy" and current.get("epoch",-1)==epoch and current.get("instance",-1)==instance_id
+
+
+func cable_npc_goal_state(instance_id: int) -> Dictionary:
+	if not has_cable_npc_goal(instance_id):return {}
+	var slot:=slot_for_instance(instance_id)
+	return {"goal":_cable_npc_goals[slot].goal,"enabled":bool(_workbench_configuration(slot).enabled)}
+
+
+func clear_cable_npc_goal(instance_id: int) -> bool:
+	if _workbench_group_applying or not has_cable_npc_goal(instance_id):return false
+	var slot:=slot_for_instance(instance_id)
+	if slot==_manipulated_actor:return false
+	# Fence the input before observers can see the retired goal; publish the
+	# existing cancellation notification only when both changes are visible.
+	if not cancel_input(slot,epoch,&"policy",false,false):return false
+	_retire_cable_npc_goal(slot)
+	input_cancelled.emit(slot,epoch)
+	return true
+
+
+# A Winchbug meeting another heavy Cableworks rig on a local deck should not cast onto a
+# parked peer. Observe actual occupancy, never reserve or move the peer.
+# One bounded alternate static pocket on the approach side, revalidated at
+# decision cadence; once occupancy clears the original objective resumes.
+func _cable_npc_peer_wait(index: int, view: Dictionary, goal: Vector2) -> Dictionary:
+	if str(_definitions[index].model)!="cw_winchbug" or not bool(view.get("grounded",false)): return {}
+	var p:Vector2=view.position
+	if p.distance_to(goal)>32.0:return {}
+	var blocked: Dictionary={}
+	for peer:int in range(_rigs.size()):
+		if peer==index or str(_definitions[peer].model) not in ["cw_winchbug","cw_hauler"] or not str(_rigs[peer].fault).is_empty():continue
+		var other:Dictionary=_rigs[peer].observation()
+		if not bool(other.get("grounded",false)) or Vector2(other.position).distance_to(goal)>13.0:continue
+		# Mixed wait is acquired only for an already resting Hauler without
+		# its own goal. Do not interrupt two actively competing policies.
+		# Once acquired, follow that exact peer while it leaves normally.
+		var mixed:bool=str(_definitions[peer].model)=="cw_hauler"
+		var peer_id:int=int(_definitions[peer].instance_id)
+		var retained:bool=int(_cable_npc_debug.get(index,{}).get("peer_wait_instance",-1))==peer_id
+		var parked:bool=retained or (not _cable_npc_goals.has(peer) and not bool(other.get("rope_attached",false)) and Vector2(other.velocity).length()<=4.0)
+		if mixed and not retained:
+			if _cable_npc_goals.has(peer) or bool(other.get("rope_attached",false)) or Vector2(other.velocity).length()>4.0:continue
+		var side:=signf(p.x-goal.x)
+		if side==0:side=-1.0 if index>peer else 1.0
+		var waiting:=goal+Vector2(side*20.0,0)
+		var local:Dictionary={}
+		if Vector2(other.position).distance_to(waiting)>=16.0:
+			local=_rigs[index].cable_npc_wait_landing(waiting)
+		if local.is_empty() or not bool(local.walkable):
+			# Occupancy is still real when the nominal wait pocket is
+			# blocked, unsupported, or too close to the parked actor.
+			# Preserve one observation only until the next live decision.
+			# Do not add a permanent hold between two simultaneously
+			# competing same-model policies; preserve their existing route.
+			if (mixed or parked) and blocked.is_empty():
+				blocked={"peer_wait_blocked":true,"peer_wait_instance":peer_id}
+			continue
+		local["alternate"]=waiting
+		local["peer_wait"]=true
+		if mixed or parked:local["peer_wait_instance"]=peer_id
+		return local
+	return blocked
+
+func get_cable_npc_decision(instance_id: int) -> Dictionary:
+	var slot := slot_for_instance(instance_id)
+	if slot < 0 or str(_definitions[slot].producer) != "policy": return {}
+	return _cable_npc_debug.get(slot, {}).duplicate(true)
 
 
 func workbench_policy_observation(instance_id: int) -> Dictionary:
@@ -1703,10 +1828,15 @@ func advance(delta: float) -> void:
 		var producer: String = str(_definitions[index].producer)
 		var period: int = DECISION_TICKS
 		var ambient_profile: Dictionary = {}
+		var cable_goal: Dictionary = {}
 		if bridge is WorkbenchBridge:
 			var control: Dictionary = _workbench_configuration(index)
 			if not bool(control.enabled): continue
-			if producer != "demo" and not (producer == "policy" and control.policy in ["fixture", "ambient"]): continue
+			if producer == "policy" and control.policy == "external" and str(_definitions[index].model) in CableNpc.MODELS:
+				var entry: Dictionary = _cable_npc_goals.get(index,{})
+				if entry.get("epoch",-1) == epoch and entry.get("instance",-1) == _definitions[index].instance_id:
+					cable_goal = entry
+			if cable_goal.is_empty() and producer != "demo" and not (producer == "policy" and control.policy in ["fixture", "ambient"]): continue
 			if producer == "policy" and control.policy == "ambient": ambient_profile = control.ambient
 			period = int(control.decision_ticks)
 			if _workbench_decision_ticks[index] >= 0 and tick - _workbench_decision_ticks[index] < period: continue
@@ -1715,7 +1845,104 @@ func advance(delta: float) -> void:
 		var view: Dictionary = workbench_policy_observation(int(_definitions[index].instance_id)) if bridge is WorkbenchBridge and producer == "policy" else observation(index)
 		if not ambient_profile.is_empty(): view["ambient_environment"] = _ambient_environment(index, view, ambient_profile)
 		var begin_usec := Time.get_ticks_usec()
-		var action: Dictionary = _scripts[index].next_action(view, delta * period)
+		var action: Dictionary
+		if not cable_goal.is_empty():
+			view["primary_held"] = bool(_accepted_buttons[index].get("primary",false))
+			view["previous_move"] = _commands[index].get("move",Vector2.ZERO)
+			var prior: Dictionary = _cable_npc_debug.get(index,{})
+			view["previous_reason"] = prior.get("reason", "")
+			view["reason_age"] = tick - int(prior.get("since",tick))
+			view["landing"] = _rigs[index].cable_npc_landing(cable_goal.goal)
+			var wait:Dictionary=_cable_npc_peer_wait(index,view,cable_goal.goal)
+			if bool(wait.get("peer_wait_blocked",false)):view["peer_wait_blocked"]=true
+			elif not wait.is_empty():view["landing"]=wait
+			view["air_stage"] = prior.get("air_stage",{})
+			if str(_definitions[index].model)=="cw_sidejet":
+				var shelf_stage: Dictionary=view.air_stage
+				if shelf_stage.get("kind","")!="sidejet_shelf": shelf_stage={}
+				view["sidejet_shelf"]=_rigs[index].cable_npc_sidejet_shelf(cable_goal.goal,view.landing,shelf_stage)
+			if str(_definitions[index].model) in ["cw_winchbug","cw_sidejet"]:
+				var continuing: bool = prior.get("reason","") in ["winchbug clears stalled catch on observed deck","sidejet follows observed deck","sidejet resumes clear deck"]
+				var stalled: bool = bool(view.get("rope_attached",false)) and float(view.get("cable",{}).get("payout",INF))<=10.0 and Vector2(view.velocity).length()<(8.0 if str(_definitions[index].model)=="cw_sidejet" else 5.0) and view.reason_age>=36
+				if stalled or continuing or (view.air_stage.get("kind","")=="sidejet_shelf" and not bool(view.get("sidejet_shelf",{}).get("occupied",false))):
+					view["local_advance"]=_rigs[index].cable_npc_local_advance(cable_goal.goal,view.landing)
+			if str(_definitions[index].model)=="cw_pure" and CableNpc.pure_ground_approach_due(view,cable_goal.goal):
+				view["local_advance"]=_rigs[index].cable_npc_local_advance(cable_goal.goal,view.landing)
+
+			if str(_definitions[index].model)=="cw_pure":
+				var stage:Dictionary=view.air_stage
+				if stage.get("kind","")=="pure_hanger" and stage.get("phase","")=="drop":
+					view["pure_drop_clear"]=_rigs[index].cable_npc_pure_hanger_clear(cable_goal.goal,view.landing,stage)
+				elif stage.is_empty() and CableNpc.pure_hanger_due(view,cable_goal.goal):
+					view["stage_opportunity"]=_rigs[index].cable_npc_pure_hanger_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
+			if str(_definitions[index].model) == "cw_trihex" and view.air_stage.is_empty():
+				var movement: Dictionary = view.get("player_movement",{})
+				if int(movement.get("feet",0)) >= 2 and float(movement.get("reserve",0.0)) >= 2.0:
+					view["stage_opportunity"] = _rigs[index].cable_npc_trihex_stage(cable_goal.goal,view.landing)
+			if str(_definitions[index].model) == "cw_trihex" and CableNpc.trihex_transfer_due(view,view.air_stage):
+				view["transfer_clear"]=_rigs[index].cable_npc_trihex_transfer_clear(cable_goal.goal,view.air_stage)
+			if str(_definitions[index].model) == "cw_hauler":
+				var stage: Dictionary=view.air_stage
+				if stage.get("kind","")=="hauler_side_drop" and stage.get("phase","") in ["drop","approach"]:
+					var landing: Dictionary=view.landing
+					var support_valid: bool=not landing.is_empty() and not landing.has("alternate") and absf(float(landing.floor_y)-float(stage.floor_y))<=1.0
+					if support_valid and stage.phase=="drop" and Vector2(view.position).y>=Vector2(stage.waypoint).y:
+						stage=stage.duplicate()
+						stage.phase="approach"
+						view.air_stage=stage
+					if support_valid and stage.phase=="approach" and Vector2(view.position).y>=Vector2(cable_goal.goal).y-4.0:
+						stage=stage.duplicate()
+						stage.phase="spent"
+						stage.outcome="cleared"
+						view.air_stage=stage
+					elif stage.phase=="drop": view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_drop_clear(stage)
+					else: view["drop_stage_clear"]=support_valid and _rigs[index].cable_npc_hauler_approach_clear(cable_goal.goal)
+				elif CableNpc.hauler_side_drop_needed(view,cable_goal.goal):
+					# A rejected lane was never used. Retry the same bounded live
+					# observation only after 24 ticks, never a spent real drop.
+					var retry:bool=stage.get("kind","")=="hauler_side_drop" and stage.get("outcome","")=="no_clear_column" and tick-int(stage.get("probe_tick",tick))>=24
+					if stage.is_empty() or retry:
+						view["stage_opportunity"]=_rigs[index].cable_npc_hauler_drop(cable_goal.goal,view.landing,view.get("anchor",Vector2.INF))
+						if view.stage_opportunity.is_empty():
+							view.air_stage={"kind":"hauler_side_drop","phase":"spent","outcome":"no_clear_column","probe_tick":tick}
+						else:
+							view.air_stage={}
+			var peer_bodies: Array[RID] = []
+			for peer: int in range(_rigs.size()):
+				if peer == index: continue
+				for body: RigidBody2D in _rigs[peer].bodies():
+					if is_instance_valid(body): peer_bodies.append(body.get_rid())
+			var held: RigidBody2D = _rigs[index].held_body()
+			view["peer_hook"] = bool(view.get("rope_attached",false)) and is_instance_valid(held) and held.get_rid() in peer_bodies
+			var debris: bool = str(_definitions[index].model)=="cw_winchbug" and is_instance_valid(held) and str(held.name).begins_with("CoherentMaterial_") and not view.peer_hook
+			view["debris_hook"]=debris
+			view["moving_hook"]=bool(view.get("rope_attached",false)) and is_instance_valid(held)
+			view["cable_policy_tick"]=tick
+			var recovering: bool = view.air_stage.get("kind","")=="winchbug_debris" and view.air_stage.get("phase","")!="spent"
+			var dynamic_stall: bool = debris and Vector2(view.get("anchor",Vector2.INF)).y>Vector2(view.position).y-6.0 and Vector2(view.velocity).length()<5.0 and view.reason_age>=36 and not view.landing.is_empty() and not view.landing.has("alternate")
+			if dynamic_stall:
+				var p: Vector2=view.position
+				var floor_gap: float=float(view.landing.floor_y)-p.y
+				dynamic_stall=view.air_stage.is_empty() and absf(cable_goal.goal.x-p.x)>24.0 and floor_gap>=3.0 and floor_gap<=30.0
+			var blocked_stall: bool = dynamic_stall and _rigs[index].cable_npc_debris_blocks(cable_goal.goal,held)
+			dynamic_stall = blocked_stall
+			var debris_since: int = int(prior.get("debris_stall_since",tick)) if dynamic_stall else tick
+			dynamic_stall = dynamic_stall and tick-debris_since>=12
+			view["debris_stall"]=dynamic_stall
+			var anchors: PackedVector2Array = _rigs[index].cable_npc_anchors(peer_bodies,recovering or dynamic_stall)
+			var target:Vector2=view.landing.get("alternate",cable_goal.goal)
+			if str(_definitions[index].model)=="cw_winchbug" and CableNpc.winchbug_gap_probe_due(view,target,anchors):
+				view["winchbug_ledge"]=_rigs[index].ambient_ledge_observation(12.0,20.0)
+			var result := CableNpc.decide(view,cable_goal.goal,anchors)
+			_cable_npc_debug[index] = {"tick":tick,"reason":result.reason,"since":prior.get("since",tick) if prior.get("reason","") == result.reason else tick,"anchor":result.get("anchor",Vector2.INF),"requested_goal":cable_goal.goal,"target":result.get("target",cable_goal.goal)}
+			if blocked_stall:
+				_cable_npc_debug[index]["debris_stall_since"]=debris_since
+			if wait.has("peer_wait_instance"):_cable_npc_debug[index]["peer_wait_instance"]=wait.peer_wait_instance
+			var air_stage: Dictionary = result.get("air_stage",view.air_stage)
+			if not air_stage.is_empty(): _cable_npc_debug[index]["air_stage"] = air_stage
+			action = result.action
+		else:
+			action = _scripts[index].next_action(view, delta * period)
 		_decision_cost_usec[index] = Time.get_ticks_usec() - begin_usec
 		_decision_total_usec[index] += _decision_cost_usec[index]
 		_workbench_decision_ticks[index] = tick

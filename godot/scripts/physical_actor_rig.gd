@@ -1812,10 +1812,328 @@ func _ray(from: Vector2, to: Vector2) -> Dictionary:
 	return get_world_2d().direct_space_state.intersect_ray(query)
 
 
-# AMBIENT-001: two optional owner-mediated terrain probes. They have a separate
-# fixed budget and do not consume or retune the motor's existing ray allowance.
-# Only copied values leave this rig; RIDs, bodies and the direct-space state do
-# not cross into a procedural behaviour. UI inspection never calls this method.
+# Read-only, complete before command processing; separate from motor budget.
+func cable_npc_anchors(peer_bodies: Array[RID] = [], static_only: bool = false) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	if not configured or not fault.is_empty() or _parts.is_empty(): return points
+	var origin := centre()
+	var reach := float(_observation.get("cable", {}).get("reach", 0.0))
+	if reach <= 4.0: return points
+	var state := get_world_2d().direct_space_state
+	for x: float in preload("res://scripts/cableworks_npc_policy.gd").PROBE_X:
+		var direction := Vector2(x, -sqrt(1.0 - x*x))
+		var query := PhysicsRayQueryParameters2D.create(origin, origin + direction * (reach - 1.0), TERRAIN_MASK, _exclusions)
+		var hit := state.intersect_ray(query)
+		# A peer remains a real occluder; never raycast through it to a remote catch.
+		if _holds(hit) and not hit.rid in peer_bodies and (not static_only or _static_hit(hit)): points.append(hit.position)
+	return points
+
+
+# Read-only local forward obstruction. The held detached body must be
+# the actual first obstacle, not an arbitrary moving anchor elsewhere.
+# Sidejet-only game debris cue on the nearby deck. The rectangle observes
+# actual collision shapes from this physics world, not future map events.
+func cable_npc_sidejet_shelf(goal: Vector2, landing: Dictionary, stage: Dictionary) -> Dictionary:
+	if rig_id != &"cw_sidejet" or not configured or not fault.is_empty() or landing.is_empty() or landing.has("alternate"): return {}
+	var pos := centre()
+	var side := signf(goal.x-pos.x)
+	var floor_y := float(landing.floor_y)
+	if absf(goal.y-pos.y)>14.0 or floor_y-pos.y<3.0 or floor_y-pos.y>22.0 or absf(goal.x-pos.x)<24.0: return {}
+	var origin: Vector2=stage.get("origin",pos)
+	if absf(origin.x-pos.x)>32.0: return {}
+	var shape := RectangleShape2D.new()
+	shape.size=Vector2(48,52)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape=shape
+	query.transform=Transform2D(0.0,origin+Vector2(side*10,-22))
+	query.collision_mask=TERRAIN_MASK
+	query.exclude=_exclusions
+	var occupied := false
+	var falling := false
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(query,32):
+		var body: Variant=hit.get("collider")
+		if body is RigidBody2D and not body.freeze and str(body.name).begins_with("CoherentMaterial_"):
+			occupied=true
+			falling=falling or body.linear_velocity.y>5.0
+	if not occupied and stage.is_empty(): return {}
+	var retreat: Vector2=stage.get("retreat",Vector2(origin.x-side*16.0,floor_y-11.0))
+	var support := _cable_npc_landing_at(retreat,get_world_2d().direct_space_state,pos,false,true)
+	return {"falling":falling,"occupied":occupied,"retreat":retreat,"supported":not support.is_empty() and bool(support.walkable) and absf(float(support.floor_y)-floor_y)<=3.0}
+
+
+func cable_npc_debris_blocks(goal: Vector2, body: RigidBody2D) -> bool:
+	if not is_instance_valid(body) or rig_id != &"cw_winchbug": return false
+	var from := centre()
+	var side := signf(goal.x-from.x)
+	if side == 0.0: return false
+	var state := get_world_2d().direct_space_state
+	for y: float in [0.0,-4.0,4.0]:
+		var origin := from + Vector2(0,y)
+		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin,origin + Vector2(22.0*side,0),TERRAIN_MASK,_exclusions))
+		if hit.get("collider") == body: return true
+	return false
+
+# Only copied live terrain facts, not a route. Sample the requested landing
+# pocket and a short adjacent floor corridor. Never spend motor cast rays.
+func cable_npc_landing(goal: Vector2) -> Dictionary:
+	if not configured or not fault.is_empty() or _parts.is_empty() or not goal.is_finite(): return {}
+	var state := get_world_2d().direct_space_state
+	var from := centre()
+	# Keep established close-deck contact tolerances; a distant Hauler
+	# needs a broader footing before committing to a descent.
+	var landing := _cable_npc_landing_at(goal,state,from,absf(goal.x-from.x)>12.0 or absf(goal.y-from.y)>10.0)
+	if not landing.is_empty(): return landing
+	# Only probe nearby alternatives after a real missing/occupied landing,
+	# and only when close enough to observe the immediate destination.
+	if absf(goal.x-from.x) > 48.0 or absf(goal.y-from.y) > (120.0 if rig_id == &"cw_hauler" else 82.0): return {}
+	var side := -1.0 if from.x < goal.x else 1.0
+	var pockets := [14.0*side,-14.0*side,28.0*side,-28.0*side]
+	if rig_id == &"cw_hauler": pockets.append_array([42.0*side,-42.0*side])
+	for offset: float in pockets:
+		var alternative := goal + Vector2(offset,0)
+		landing = _cable_npc_landing_at(alternative,state,from,false)
+		if not landing.is_empty():
+			landing["alternate"] = alternative
+			return landing
+	return {}
+
+
+# Trihex's supported goal stays a landing. A separate bounded airborne
+# staging witness proves an open launch column and an obstructed direct
+# lower-hull approach. It never retargets the public goal to empty air.
+func cable_npc_trihex_stage(goal: Vector2, landing: Dictionary) -> Dictionary:
+	if rig_id != &"cw_trihex" or landing.is_empty() or landing.has("alternate") or not bool(landing.get("stage_static",false)): return {}
+	var from := centre()
+	var delta := goal-from
+	if absf(delta.x)<18.0 or absf(delta.x)>42.0 or delta.y > -14.0 or delta.y < -36.0: return {}
+	var floor_y := float(landing.floor_y)
+	var side := signf(delta.x)
+	var state := get_world_2d().direct_space_state
+	var lower_hull := Vector2(0,6)
+	var direct := state.intersect_ray(PhysicsRayQueryParameters2D.create(from+lower_hull,goal+lower_hull,TERRAIN_MASK,_exclusions))
+	if direct.is_empty(): return {}
+	var clearance_y := floor_y-4.0
+	for x:float in [-5.0,0.0,5.0,8.0*side,13.0*side]:
+		var origin := from+Vector2(x,0)
+		var query := PhysicsRayQueryParameters2D.create(origin,Vector2(origin.x,clearance_y),TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty():return {}
+	# One further forward shoulder sample distinguishes a tight lip from the
+	# normal open lift. Bias the first burst vertically rather than touching
+	# the lip before the second dose without loosening the clear-column test.
+	var shoulder := from+Vector2(18.0*side,0)
+	var shoulder_query := PhysicsRayQueryParameters2D.create(shoulder,Vector2(shoulder.x,clearance_y),TERRAIN_MASK,_exclusions)
+	shoulder_query.hit_from_inside=true
+	var lift_drive := 0.30 if state.intersect_ray(shoulder_query).is_empty() else 0.12
+	return {"kind":"airborne_waypoint","phase":"lift","side":side,"lift_drive":lift_drive,"floor_y":floor_y,"waypoint":Vector2(from.x+side*8,clearance_y)}
+
+# Re-observe the actual current centre-to-landing transfer before spending
+# the second Trihex dose. Both the torso and upper hull lanes must be open;
+# any new static or moving collider is an obstruction. This is bounded
+# sampled local perception, not a full swept-body path guarantee.
+func cable_npc_trihex_transfer_clear(goal: Vector2, stage: Dictionary) -> bool:
+	if rig_id != &"cw_trihex" or stage.get("kind","")!="airborne_waypoint" or stage.get("phase","")!="lift" or not goal.is_finite(): return false
+	var from := centre()
+	var delta := goal-from
+	if delta.x*float(stage.get("side",0.0))<=3.0 or absf(delta.x)>42.0 or absf(delta.y)>20.0: return false
+	var state := get_world_2d().direct_space_state
+	for offset: Vector2 in [Vector2.ZERO,Vector2(0,-4)]:
+		var query := PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty(): return false
+	return true
+
+
+# A short outward descent bypasses a hanger whose direct lower-goal ray
+# remains blocked. These are copied local terrain observations, not a route
+# or an extra motor. Only the policy may select and hold the temporary lane.
+func cable_npc_hauler_drop(goal: Vector2, landing: Dictionary, anchor: Vector2) -> Dictionary:
+	if rig_id != &"cw_hauler" or landing.is_empty() or landing.has("alternate"): return {}
+	var from := centre()
+	var floor_y := float(landing.get("floor_y",INF))
+	if floor_y-from.y <= 82.0 or floor_y-from.y > 120.0 or goal.y-from.y <= 20.0 or absf(goal.x-from.x)>24.0: return {}
+	var side := signf(from.x-anchor.x) if anchor.is_finite() else signf(from.x-goal.x)
+	if side == 0.0: side=1.0
+	# Four nearby columns on each side; each tests the actual vertical
+	# center and shoulders and the horizontal entrance. At most 32 rays,
+	# only on a stalled short catch, not a per-frame ray budget increase.
+	for direction: float in [side,-side]:
+		for offset: float in [8.0,12.0,16.0,20.0]:
+			var waypoint := Vector2(from.x+direction*offset,from.y+40.0)
+			if _cable_npc_drop_column_clear(waypoint):
+				return {"kind":"hauler_side_drop","phase":"drop","waypoint":waypoint,"floor_y":floor_y}
+	return {}
+
+
+func cable_npc_hauler_drop_clear(stage: Dictionary) -> bool:
+	if rig_id != &"cw_hauler" or stage.get("kind","") != "hauler_side_drop": return false
+	var waypoint: Vector2=stage.get("waypoint",Vector2.INF)
+	return _cable_npc_drop_column_clear(waypoint)
+
+
+func cable_npc_hauler_approach_clear(goal: Vector2) -> bool:
+	if rig_id != &"cw_hauler" or not goal.is_finite(): return false
+	var from:=centre()
+	var delta:=goal-from
+	if delta.y<0.0 or delta.y>100.0 or absf(delta.x)>36.0: return false
+	var state:=get_world_2d().direct_space_state
+	var clear:=0
+	var centre_clear:=false
+	for dx:float in [0.0,-5.0,5.0]:
+		var offset:=Vector2(dx,0)
+		var query:=PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if state.intersect_ray(query).is_empty():
+			clear+=1
+			if dx==0.0: centre_clear=true
+	return centre_clear and clear>=2
+
+func _cable_npc_drop_column_clear(waypoint: Vector2) -> bool:
+	if not waypoint.is_finite(): return false
+	var from := centre()
+	if absf(from.x-waypoint.x)>36.0 or waypoint.y<from.y or waypoint.y-from.y>56.0: return false
+	var state := get_world_2d().direct_space_state
+	if absf(from.x-waypoint.x)>0.1:
+		var entry:=PhysicsRayQueryParameters2D.create(from,Vector2(waypoint.x,from.y),TERRAIN_MASK,_exclusions)
+		entry.hit_from_inside=true
+		if not state.intersect_ray(entry).is_empty(): return false
+	# The eight-cell hull needs one spare cell on each shoulder; a bare
+	# center-plus-four lane allowed physical foot contact to wedge it.
+	for dx: float in [-5.0,0.0,5.0]:
+		var q:=PhysicsRayQueryParameters2D.create(Vector2(waypoint.x+dx,from.y),waypoint+Vector2(dx,0),TERRAIN_MASK,_exclusions)
+		q.hit_from_inside=true
+		if not state.intersect_ray(q).is_empty(): return false
+	return true
+
+# A short local deck advance, not a route or a replacement goal. Check
+# torso space, floor support and the next corridor on each decision.
+func cable_npc_winchbug_advance(goal: Vector2, landing: Dictionary) -> bool:
+	return rig_id == &"cw_winchbug" and cable_npc_local_advance(goal,landing)
+
+
+func cable_npc_local_advance(goal: Vector2, landing: Dictionary) -> bool:
+	if rig_id not in [&"cw_winchbug",&"cw_sidejet",&"cw_pure"] or landing.is_empty() or landing.has("alternate"): return false
+	var pos := centre()
+	var dx := goal.x-pos.x
+	var floor_y := float(landing.get("floor_y", INF))
+	if absf(dx)<8.0 or absf(goal.y-pos.y)>14.0 or floor_y-pos.y<3.0 or floor_y-pos.y>22.0: return false
+	var local := Vector2(pos.x+signf(dx)*minf(absf(dx),12.0),floor_y-11.0)
+	var state := get_world_2d().direct_space_state
+	var probe := _cable_npc_landing_at(local,state,pos,false,true)
+	if probe.is_empty() or not bool(probe.walkable) or absf(float(probe.floor_y)-floor_y)>3.0: return false
+	# Pure Rope can approach an intact distant goal on foot without a
+	# needless cast, but only on live local floor and with headroom.
+	# The existing Sidejet and Winchbug short-catch paths are unchanged.
+	if rig_id == &"cw_pure":
+		var head := Vector2(0,-5)
+		var query := PhysicsRayQueryParameters2D.create(pos+head,local+head,TERRAIN_MASK,_exclusions)
+		query.hit_from_inside=true
+		if not state.intersect_ray(query).is_empty(): return false
+	return true
+
+
+# An observed local release column on the actual lower static deck.
+# The endpoint is a transient drop waypoint, never an NPC goal.
+func cable_npc_pure_hanger_drop(goal:Vector2,landing:Dictionary,anchor:Vector2)->Dictionary:
+	if rig_id!=&"cw_pure" or landing.is_empty() or landing.has("alternate") or not anchor.is_finite():return {}
+	var p:=centre()
+	var outward:=signf(p.x-anchor.x)
+	if outward==0.0:outward=signf(p.x-goal.x)
+	if outward==0.0:return {}
+	var floor_y:=float(landing.floor_y)
+	var stage:Dictionary={"kind":"pure_hanger","phase":"drop","waypoint":Vector2(p.x+outward*12.0,floor_y-11.0),"floor_y":floor_y,"outward":outward}
+	return stage if cable_npc_pure_hanger_clear(goal,landing,stage) else {}
+
+
+func cable_npc_pure_hanger_clear(goal:Vector2,landing:Dictionary,stage:Dictionary)->bool:
+	if rig_id!=&"cw_pure" or landing.is_empty() or landing.has("alternate") or absf(float(landing.floor_y)-float(stage.floor_y))>1.0:return false
+	var p:=centre()
+	var end:Vector2=stage.waypoint
+	if end.y<p.y-3.0 or absf(end.x-p.x)>22.0:return false
+	var state:=get_world_2d().direct_space_state
+	var local:=_cable_npc_landing_at(end,state,p,false,true)
+	if local.is_empty() or absf(float(local.floor_y)-float(stage.floor_y))>1.0:return false
+	# Center and outward shoulder must both have unobstructed descent.
+	# A touched hanger-side shoulder does not veto an outward release.
+	for offset:float in [0.0,float(stage.outward)*4.0]:
+		var q:=PhysicsRayQueryParameters2D.create(p+Vector2(offset,0),end+Vector2(offset,0),TERRAIN_MASK,_exclusions)
+		q.hit_from_inside=true
+		if not state.intersect_ray(q).is_empty():return false
+	return true
+
+
+# Local waiting place only: an actual flat static deck, not another body.
+func cable_npc_wait_landing(goal: Vector2) -> Dictionary:
+	return _cable_npc_landing_at(goal,get_world_2d().direct_space_state,centre(),false,true)
+
+
+func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: Vector2,wide: bool = true, static_only: bool = false) -> Dictionary:
+	# A ray beginning inside rock can miss it. Reject occupied head/torso
+	# sample points first, before accepting a floor beneath that pocket.
+	for offset: Vector2 in [Vector2(-4,-5),Vector2(0,-5),Vector2(4,-5),Vector2.ZERO]:
+		var point := PhysicsPointQueryParameters2D.new()
+		point.position = goal + offset
+		point.collision_mask = TERRAIN_MASK
+		point.exclude = _exclusions
+		if not state.intersect_point(point,1).is_empty(): return {}
+	var supports := []
+	var stage_static := true
+	var wide_hauler := rig_id == &"cw_hauler" and wide
+	var footprint := [-7.0,-4.0,0.0,4.0,7.0] if wide_hauler else [-4.0,0.0,4.0]
+	for x: float in footprint:
+		var origin := goal + Vector2(x, 0)
+		var floor_query := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions)
+		# A blocked shoulder can contain a footprint ray's start, even while
+		# the four head/centre point samples are clear. Keep that collision
+		# (zero inside-hit normal), rather than seeing through it to the floor.
+		floor_query.hit_from_inside = true
+		var hit := state.intersect_ray(floor_query)
+		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
+		if (rig_id == &"cw_hauler" or static_only) and not _static_hit(hit): return {}
+		if rig_id == &"cw_trihex" and not _static_hit(hit): stage_static=false
+		supports.append(float(hit.position.y))
+	if wide_hauler:
+		if float(supports.max())-float(supports.min()) > 4.0: return {}
+	elif absf(supports[0]-supports[2]) > 4.0: return {}
+	var floor_y: float = supports[2] if wide_hauler else supports[1]
+	var walkable := absf(goal.y-from.y) <= 10.0 and absf(goal.x-from.x) <= 32.0
+	if walkable:
+		var obstruction := state.intersect_ray(PhysicsRayQueryParameters2D.create(from, goal, TERRAIN_MASK, _exclusions))
+		walkable = obstruction.is_empty()
+		for fraction: float in [0.25,0.5,0.75]:
+			var sample := from.lerp(goal,fraction)
+			var floor_hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(sample,sample+Vector2(0,23),TERRAIN_MASK,_exclusions))
+			# Static-only local movement requires the whole sampled corridor,
+			# not just its endpoint footprint. An equal-height detached shard
+			# can otherwise impersonate the deck between static supports.
+			if floor_hit.is_empty() or absf(float(floor_hit.position.y)-floor_y) > 5.0 \
+				or (static_only and (not _static_hit(floor_hit) or Vector2(floor_hit.normal).y > -0.6)):
+				walkable = false
+				break
+	var result := {"floor_y":floor_y,"walkable":walkable}
+	# The ordinary motor can call a rotated foot's contact grounded even
+	# when the contact is above the hull. Keep the true copied height for
+	# this policy's lower-shaft decision; no new body query or motor edit.
+	if rig_id == &"cw_hauler" and not _support.is_empty(): result["contact_y"] = float(Vector2(_support.position).y)
+	if rig_id == &"cw_trihex": result["stage_static"] = stage_static
+	# Hauler can lower through a short, locally observed open shaft instead
+	# of repeatedly casting back to the hanger. One shoulder may brush a lip;
+	# the centre and at least one shoulder must have a clear approach.
+	if rig_id == &"cw_hauler" and goal.y-from.y >= 10.0 and goal.y-from.y <= 82.0 and absf(goal.x-from.x) <= 18.0:
+		var clear := 0
+		var centre_clear := false
+		for x: float in [0.0,-5.0,5.0]:
+			var offset := Vector2(x,0)
+			var query := PhysicsRayQueryParameters2D.create(from+offset,goal+offset,TERRAIN_MASK,_exclusions)
+			query.hit_from_inside = true
+			if state.intersect_ray(query).is_empty():
+				clear += 1
+				if x == 0.0: centre_clear = true
+		result["drop_clear"] = centre_clear and clear >= 2
+	return result
+
+
+# Ambient ledge probes have a separate fixed budget and return only copied values.
 func ambient_ledge_observation(lookahead_cells: float, max_drop_cells: float,
 		canvas_extent: Vector2i = Vector2i.ZERO) -> Dictionary:
 	var unavailable := {"available":false, "reason":"physical terrain probe unavailable"}

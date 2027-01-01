@@ -9,6 +9,7 @@ signal tuning_requested(instance_id: int, options: Dictionary)
 
 # A lazy inspector over the ordinary Workbench's existing actor/session owner.
 # Visibility has no effect on controller scheduling or physics lifetime.
+const CableNpc = preload("res://scripts/cableworks_npc_policy.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Usables = preload("res://scripts/usable_catalog.gd")
@@ -90,6 +91,11 @@ var _apply_requests: Dictionary = {}
 var _edit_versions := {"settings":0,"capacity":0,"tuning":0,"placement":0}
 var _last_apply_kind := ""
 var _ambient_examples := OptionButton.new()
+var _cable_goal_x := SpinBox.new()
+var _cable_goal_y := SpinBox.new()
+var _cable_goal_controls: Control
+var _cable_goal_note: Label
+var _cable_cancel_button: Button
 
 
 func mount(workbench: Control) -> void:
@@ -155,7 +161,7 @@ func _release_inspector_field(include_capacity: bool) -> void:
 	var focus := gui_get_focus_owner()
 	if focus is LineEdit and focus.get_parent() is SpinBox:
 		var field := focus.get_parent() as SpinBox
-		if field in [cadence,placement_x,placement_y,placement_angle,support_friction] \
+		if field in [cadence,placement_x,placement_y,placement_angle,support_friction,_cable_goal_x,_cable_goal_y] \
 				or field in tuning.values() or (include_capacity and field in [logical_limit,body_limit,proxy_limit]):
 			focus.text = str(field.value)
 			focus.release_focus()
@@ -347,6 +353,12 @@ func _build_controllers(column: Control) -> void:
 	_note(column,"Live source changes preserve bodies and equipment. A grabbed actor temporarily stops its drive; release resumes its compatible source. External Policy is an adapter, not a running model or network service.")
 	wb._button(row, "Behaviour profile…", func() -> void:
 		if _inspection_current(): wb.open_ambient_profile(wb.selected_id()))
+	_cable_goal_controls = wb._row(column)
+	wb._spin(_cable_goal_controls,"Goal X",_cable_goal_x,0,65535,1,150)
+	wb._spin(_cable_goal_controls,"Goal Y",_cable_goal_y,0,65535,1,216)
+	wb._button(_cable_goal_controls,"Send Cable NPC",_send_cable_goal)
+	_cable_cancel_button = wb._button(_cable_goal_controls,"Cancel Cable goal",_clear_cable_goal)
+	_cable_goal_note = _note(column,"Active run only. Pilot inspected takes over.")
 	row = wb._row(column)
 	wb._button(row,"Advanced observations and policy…",func() -> void: details.visible = not details.visible)
 	column.add_child(details)
@@ -841,6 +853,44 @@ func _show_inspection(actor: Dictionary) -> void:
 		_equipment_note.text = "M / Alt to use, N to drop, U to attach. A released body still occupies its allocated slot."
 
 
+func _send_cable_goal() -> void:
+	if not _inspection_current() or wb.host.physical_actor_session == null: return
+	var id: int = wb.selected_id()
+	var actor: Dictionary = wb.actor(wb.applied,id)
+	if str(actor.get("model","")) not in CableNpc.MODELS: return
+	# Repeated goal clicks (including a deliberate new destination) are not
+	# ownership edits when this exact actor already has the live goal source.
+	# A redundant controller handoff cancels input and invalidates generations.
+	if not wb._editable(): return
+	var session: Variant = wb.host.physical_actor_session
+	var live: Dictionary = session.workbench_control(id)
+	if live.is_empty(): return
+	var goal := Vector2(_cable_goal_x.value,_cable_goal_y.value)
+	var goal_error: String = session.cable_npc_goal_error(id,goal)
+	if not goal_error.is_empty():
+		wb.refuse(goal_error)
+		return
+	var config := Catalog.control_for(actor)
+	var already_external: bool = config.source == "policy" and config.policy == "external" and config.enabled \
+		and live.source == "policy" and live.policy == "external" and live.enabled and live.producer == "policy"
+	if not already_external:
+		config.source = "policy"
+		config.policy = "external"
+		config.enabled = true
+		if not wb.set_actor_control(id,config): return
+	if session != wb.host.physical_actor_session or not session.set_cable_npc_goal(id,goal):
+		wb.refuse("Cable NPC goal was refused.")
+	refresh(true)
+
+
+func _clear_cable_goal() -> void:
+	if not _inspection_current() or not wb._editable() or wb.host.physical_actor_session==null:return
+	var session:Variant=wb.host.physical_actor_session
+	if not session.clear_cable_npc_goal(wb.selected_id()):
+		wb.refuse("No cancellable live Cable NPC goal.")
+	refresh(true)
+
+
 func _apply_control() -> void:
 	if not _inspection_current(): return
 	var a: Dictionary = wb.actor(wb.applied,wb.selected_id())
@@ -851,6 +901,7 @@ func _apply_control() -> void:
 	config.enabled = enabled.button_pressed
 	config.decision_ticks = int(cadence.value)
 	config.policy = "ambient" if choice == "ambient" else ("fixture" if policy.selected == 0 else "external")
+	if choice == "policy" and str(a.model) in CableNpc.MODELS: config.policy = "external"
 	if choice == "ambient" and not config.has("ambient"):
 		config["ambient"] = Catalog.AmbientProfile.preset("drifting_flyer" if bool(Catalog.AmbientActuator.capabilities(str(a.model)).vertical) else "oil_moth")
 	wb.set_actor_control(int(a.id),config)
@@ -944,12 +995,31 @@ func refresh(force: bool = false) -> void:
 				if config.source == "policy" and config.policy == "ambient": source.select(source.item_count - 1)
 			enabled.set_pressed_no_signal(config.enabled)
 			policy.select(0 if config.policy == "fixture" else 1)
-			policy.visible = config.source == "policy" and config.policy != "ambient"
+			policy.visible = config.source == "policy" and config.policy != "ambient" and str(a.model) not in CableNpc.MODELS
 			if not keep_drafts:
 				cadence.set_value_no_signal(config.decision_ticks)
 				usable.select(int(config.usable_index)+1)
 	pilot_info.text = "Pilot: %s · Inspecting: %s" % [wb.pilot_description(),"none" if a.is_empty() else "#%d %s" % [inspected,a.model]]
 	status.text = wb.message
+	var cable_capable := not a.is_empty() and str(a.get("model","")) in CableNpc.MODELS
+	_cable_goal_controls.visible = cable_capable
+	_cable_goal_note.visible = cable_capable
+	if cable_capable:
+		if changed:
+			_cable_goal_x.set_value_no_signal(float(a.spawn[0]))
+			_cable_goal_y.set_value_no_signal(float(a.spawn[1]))
+		var cable_session: Variant = wb.host.physical_actor_session
+		var goal_state: Dictionary = cable_session.cable_npc_goal_state(inspected) if cable_session!=null else {}
+		_cable_cancel_button.disabled = goal_state.is_empty()
+		var decision: Dictionary = cable_session.get_cable_npc_decision(inspected) if cable_session != null else {}
+		if not goal_state.is_empty() and not bool(goal_state.enabled):
+			_cable_goal_note.text = "Controller stopped | retained goal: %s. Re-enable to resume or Cancel Cable goal to discard." % str(goal_state.goal)
+		elif decision.is_empty():
+			_cable_goal_note.text = "No live goal receipt. Send a destination; Pilot inspected takes over."
+		else:
+			var requested: Vector2 = decision.get("requested_goal",decision.target)
+			var target_note := str(decision.target) if requested==decision.target else "%s | goal: %s" % [str(decision.target),str(requested)]
+			_cable_goal_note.text = "%s | target: %s | anchor: %s" % [decision.reason,target_note,str(decision.anchor) if decision.anchor.is_finite() else "none"]
 	if not a.is_empty() and wb.host.physical_actor_session != null:
 		var control: Dictionary = wb.host.physical_actor_session.workbench_control(inspected)
 		status.text = "#%d %s · %s · decisions %d ticks · lease %d ticks\nAccepted %d / refused %d · %s\n%s" % [inspected,a.model,

@@ -383,6 +383,114 @@
   ],
   "excluded": [
     {
+      "path": "operations/cableworks-npc-wip-20261231-0442.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-0542.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1242.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1342.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1442.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1542.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1642.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1742.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1842.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-1942.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-2042.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20261231-2142.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-2027-01-01-0642.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0042.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0142.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0242.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0342.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0442.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0742.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0842.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-0942.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-1142.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-1642.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-1842.md",
+      "reason": "Dated experimental Cableworks NPC locomotion research observation; inspect directly from the relevant draft and exact source receipt. Not current production controls, owner play acceptance or reusable native authority."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-2042.md",
+      "reason": "Dated experimental Cableworks authored goal cancellation native evidence; inspect directly from the relevant draft and exact receipt. Not current production controls or human play acceptance."
+    },
+    {
+      "path": "operations/cableworks-npc-wip-20270101-2242.md",
+      "reason": "Dated experimental Cableworks stopped-controller destination retirement native evidence; inspect directly from the relevant draft and exact receipt. Not current production controls or human play acceptance."
+    },
+    {
+      "path": "operations/cableworks-npc-wip.md",
+      "reason": "Opt-in Cableworks NPC prototype WIP and source-bound native progress witnesses on the stacked draft; retrieve explicitly through that work, not as canonical current player or NPC behavior."
+    },
+    {
       "path": "operations/wave-hybrid-anti-spike-trial.md",
       "reason": "Opt-in Workbench trial with exploratory flooded-canvas evidence; use the Wave Flow and DISCHARGE-005 guides for canonical behavior."
     },
