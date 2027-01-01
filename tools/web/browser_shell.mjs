@@ -95,6 +95,7 @@ export function browserDetails(identity, state, environment) {
       fullscreen: !!environment.fullscreen, pixel_filter: environment.pixel_filter,
       visibility: environment.visibility, isolated_session: !!environment.isolated_session},
     display: environment.display,
+    runtime: runtimeSummary(state, environment.startup),
     storage: {status: storageSummary(state?.capabilities, environment.isolated_session).status,
       persistent_profile_status: profile.status,
       acknowledged_generation: profile.durable_generation ?? null,
@@ -107,6 +108,18 @@ export function browserDetails(identity, state, environment) {
       paused: typeof state.main_paused === 'boolean' ? state.main_paused : null,
     } : null,
     observation_scope: 'Browser/display context and the latest application observation, which may lag while busy. This is not an Engine Lab timing capture, native checkpoint or proof of owner performance.'};
+}
+
+export function runtimeSummary(state, startup) {
+  const number = n => Number.isSafeInteger(n) && n >= 0 ? n : null;
+  const queue = startup?.frame_queue;
+  return { native_workers:number(state?.native?.native_workers),
+    wasm_capacity_bytes:number(startup?.wasm_linear_capacity_bytes),
+    running_pthreads:number(startup?.pthread_metadata?.running),
+    idle_pthreads:number(startup?.pthread_metadata?.unused),
+    gpu_queue:['stock','bounded'].includes(queue?.mode) ? queue.mode : null,
+    deferred_frames:number(queue?.deferred), submitted_frames:number(queue?.submitted),
+    userfs:['pending','exclusive','transient'].includes(startup?.userfs) ? startup.userfs : null };
 }
 
 function element(parent, selector) { return parent.querySelector(selector); }
@@ -137,7 +150,7 @@ export function installBrowserPanel(win = window, doc = document) {
         <option value="smooth">Browser filtering</option>
       </select>
       <p id="cybersand-browser-display" class="cybersand-browser-muted"></p>
-      <p class="cybersand-browser-muted">Adaptive viewport sizing stays with CyberSand. World zoom and UI scale remain application controls.</p>
+      <p id="cybersand-browser-runtime" class="cybersand-browser-muted"></p>
       <h3>Local saves</h3>
       <p id="cybersand-browser-save-heading"></p>
       <p id="cybersand-browser-save-detail" class="cybersand-browser-muted"></p>
@@ -219,10 +232,19 @@ export function installBrowserPanel(win = window, doc = document) {
     reported_logical_threads: win.navigator.hardwareConcurrency,
     fullscreen: !!doc.fullscreenElement, pixel_filter: filter,
     visibility: doc.visibilityState, isolated_session: isolated, display: display(),
+    startup: win.CyberSandStartup?.snapshot(),
   });
   let protectionBusy = false;
   function update() {
     const state = observedState();
+    const live = runtimeSummary(state, win.CyberSandStartup?.snapshot());
+    const metrics = [];
+    if (live.native_workers !== null) metrics.push(live.native_workers + ' native worker capacity');
+    if (live.running_pthreads !== null) metrics.push(live.running_pthreads + ' active pthreads');
+    if (live.wasm_capacity_bytes !== null)
+      metrics.push(Math.ceil(live.wasm_capacity_bytes/1048576) + ' MiB WASM capacity');
+    if (live.gpu_queue) metrics.push(live.gpu_queue === 'bounded' ? 'GPU queue ≤ 2 frames' : 'Stock GL queries');
+    element(panel, '#cybersand-browser-runtime').textContent = metrics.join(' · ') || 'Waiting for runtime details.';
     const storage = storageSummary(state.capabilities, isolated);
     const capabilities = state.capabilities || {};
     element(panel, '#cybersand-browser-capabilities').textContent = capabilities.native_available === undefined

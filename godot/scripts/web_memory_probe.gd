@@ -20,22 +20,23 @@ static func _memory() -> Dictionary:
 
 
 static func _sample(tree: SceneTree, side: int, wave: bool, workers: int) -> Dictionary:
-	var result := {"extent":[side,side],"wave":wave,"workers":workers,"before":_memory(),"ok":false}
+	var height := mini(side, 1024)
+	var result := {"extent":[side,height],"wave":wave,"workers":workers,"before":_memory(),"ok":false}
 	var started: int = Time.get_ticks_usec()
 	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	result["default_1024_constructor_usec"] = Time.get_ticks_usec()-started
 	result["after_default_constructor"] = _memory()
 	var definition: Dictionary = Fixture.definition()
-	definition.extent = [side,side]
-	definition.interest.region = [0,0,side,side]
+	definition.extent = [side,height]
+	definition.interest.region = [0,0,side,height]
 	var checked: Dictionary = Contract.validate(definition)
 	if not checked.get("ok",false):
 		result["error"] = "Envelope definition refused: "+str(checked.get("error",""))
 		return result
-	var options: Dictionary = {"workbench_extent":Vector2i(side,side),"workbench_response":"LA-SELECTIVE",
+	var options: Dictionary = {"workbench_extent":Vector2i(side,height),"workbench_response":"LA-SELECTIVE",
 		"workbench_sample":{"session":1,"epoch":1,"states":PackedFloat64Array(),
-			"geometry":PackedFloat64Array(),"bodies":[]},"region":PackedInt32Array([0,0,side,side]),
+			"geometry":PackedFloat64Array(),"bodies":[]},"region":PackedInt32Array([0,0,side,height]),
 		"intent":"controlled","pacing":"fixed_steps","definition_hash":checked.hash,
 		"initial_bodies":PackedFloat32Array(),"simulation_window_enabled":true,
 		"cadence_lod_enabled":false,"liquid_surface_adhesion_enabled":true,"workbench_worker_threads":workers}
@@ -58,7 +59,7 @@ static func _sample(tree: SceneTree, side: int, wave: bool, workers: int) -> Dic
 			result["error"] = "Native envelope tick refused: "+str(world.get_last_tick_error())
 			return result
 		moved += int(world.get_moves_last_tick())
-	var packet: Dictionary = world.take_render_snapshot(true)
+	var packet: Dictionary = world.take_render_snapshot(true, true)
 	var pixels: PackedByteArray = packet.get("cells",PackedByteArray())
 	result["full_render_bytes"] = pixels.size()
 	result["render_channels"] = packet.get("channels",0)
@@ -67,7 +68,8 @@ static func _sample(tree: SceneTree, side: int, wave: bool, workers: int) -> Dic
 	result["completed_ticks"] = int(world.get_tick_index())
 	result["moves"] = moved
 	result["after_native_render_copy"] = _memory()
-	result.ok = not bool(packet.get("failed",false)) and pixels.size()==side*side*2 \
+	result.ok = not bool(packet.get("failed",false)) and packet.get("full_refresh",false) and result.render_channels == 4 \
+		and pixels.size() == side * height * 4 \
 		and result.completed_ticks==3 and moved>0 and bool(result.wave_status.enabled)==wave
 	if not result.ok: result["error"] = "Native extent/law/render packet did not match its admitted request"
 	pixels = PackedByteArray()
@@ -82,7 +84,7 @@ static func _sample(tree: SceneTree, side: int, wave: bool, workers: int) -> Dic
 static func run(tree: SceneTree) -> Dictionary:
 	var report := {"schema":"cybersand-web-memory-envelope-v1","terminal":false,"ok":false,
 		"web":OS.has_feature("web"),"threaded":OS.has_feature("threads"),"samples":[],"failures":[],
-		"scope":"private 512/1024/2048 native Current and Wave Worlds; copied native render packets, no browser GPU or ordinary scene performance claim",
+		"scope":"private 512x512, 1024x1024 and 2048x1024 FreeMass and WaveFlow Worlds; copied native render packets, no browser GPU or ordinary scene performance claim",
 		"before":_memory()}
 	var resolution: Dictionary = Benchmark.worker_resolution(0)
 	report["worker_resolution"] = resolution

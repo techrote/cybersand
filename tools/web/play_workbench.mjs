@@ -10,7 +10,7 @@ assert.ok(['chromium','firefox'].includes(engine));
 const url = new URL(target);
 assert.ok(['127.0.0.1','localhost','[::1]'].includes(url.hostname));
 url.searchParams.set('web_test','1');
-assert.ok(['launcher','cableworks','deckwalker','industry','pressure'].includes(map));
+assert.ok(['launcher','cableworks','deckwalker','industry','pressure','stockworks'].includes(map));
 mkdirSync(directory,{recursive:true});
 const started = Date.now();
 const report = {engine,url:String(url),map,started:new Date(started).toISOString(),steps:[],errors:[],ok:false};
@@ -22,7 +22,8 @@ const browser = await ({chromium,firefox})[engine].launch({
     : {firefoxUserPrefs:{'webgl.force-enabled':true}})
 });
 report.version = browser.version();
-const page = await browser.newPage({viewport:{width:1280,height:800}});
+report.viewport = {width:1280,height:800};
+const page = await browser.newPage({viewport:report.viewport});
 const log = (...args) => console.log(Date.now()-started,...args);
 page.on('pageerror',error => {if(report.errors.length < 32) report.errors.push(String(error));});
 page.on('console',line => {
@@ -43,13 +44,13 @@ const pilot = s => s.actors?.workbench_bodies?.find(b => b.instance_id === s.gam
 const frame = async (label, screenshot=true) => {
   const s = await read();
   const observed = {label,ms:Date.now()-started,frames:s.process_frames,fps:s.fps,feature:s.feature,
-    native:s.native,gameplay:s.gameplay,mechanicalTick:s.actors?.physical_tick,pilot:pilot(s),
+    native:s.native,extent:s.extent,gameplay:s.gameplay,mechanicalTick:s.actors?.physical_tick,pilot:pilot(s),
     accepted:s.actors?.accepted_commands,actorError:s.actors?.last_error,workbench:s.workbench,input:s.input_focus,
     capacity:await page.evaluate(() => window.CyberSandStartup?.snapshot().wasm_linear_capacity_bytes)};
   report.steps.push(observed);
   save();
   log(label,observed.frames,observed.fps,observed.native?.tick,observed.mechanicalTick,
-      observed.pilot?.position,observed.gameplay?.cable,observed.workbench?.message);
+      observed.pilot?.position,observed.gameplay?.cable ?? observed.gameplay?.equipment,observed.workbench?.message);
   if (screenshot) await page.screenshot({path:join(directory,label+'.png'),timeout:10000});
   return s;
 };
@@ -86,17 +87,50 @@ async function play(launcher) {
   const picker = control(launcher,'BrowserMap');
   const index = picker.options.findIndex(o=>o.toLowerCase().startsWith(map));
   assert.notEqual(index,-1,'Missing packaged start');
-  if (index !== picker.selected) {
+  // Godot may open the popup with no keyboard focus on its current row.
+  // Verify the highlighted start and its authored spawn before exercising it.
+  for (let attempt=0;attempt<2 && index !== control(await read(),"BrowserMap").selected;attempt++) {
     await click('BrowserMap');
     await page.waitForTimeout(350);
     await page.keyboard.press('Home');
-    for (let i=0;i<index;i++) await page.keyboard.press('ArrowDown');
+    for (let i=0;i<index+1-attempt;i++) await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
-    await wait(i=>window.cybersand.controls.find(c=>c.path.endsWith('/BrowserMap'))?.selected===i,index);
+    await page.waitForTimeout(600);
   }
+  const confirmed = control(await read(),"BrowserMap");
+  report.selected = confirmed.options[confirmed.selected];
+  assert.equal(confirmed.selected,index,'Failed to select '+map+', got '+report.selected);
+  log('Selected',report.selected);
   await click('Open map');
+  if (map==='stockworks') {
+    await wait(()=>{
+      const s = window.cybersand;
+      return s?.workbench?.ready && s.extent[0]===1536 && s.extent[1]===896 && s.native.paused && s.main_paused;
+    },undefined,60000);
+    const ready = await frame('ready');
+    assert.ok(!ready.gameplay?.mechanical && !ready.gameplay?.breakable && !ready.native.failed);
+    if (!ready.capabilities.rapier_available) {
+      assert.ok(!picker.options.some(o=>o.startsWith('Cableworks') || o.startsWith('Deckwalker')));
+      assert.equal(ready.native.worker_capacity,1);
+    }
+    await page.keyboard.press('p');
+    await wait(t=>window.cybersand.native.tick>t+8,ready.native.tick,10000);
+    const running = await frame('running');
+    assert.ok(!running.native.failed && !running.native.paused);
+    await page.keyboard.press('p');
+    await wait(()=>window.cybersand.main_paused && window.cybersand.native.paused);
+    const paused = await frame('paused',false);
+    await wait(n=>window.cybersand.process_frames>n+5,paused.process_frames);
+    const frozen = await frame('frozen',false);
+    assert.equal(frozen.native.tick,paused.native.tick);
+    assert.equal(frozen.native.generation,ready.native.generation);
+    return;
+  }
   await wait(()=>window.cybersand?.workbench?.ready && window.cybersand?.gameplay?.breakable,undefined,60000);
+  await wait(()=>window.cybersand?.actors?.workbench_bodies?.length>0);
   const ready = await frame('ready');
+  const startX = {cableworks:150,deckwalker:1310,industry:1178,pressure:1030}[map];
+  assert.ok(Math.abs(pilot(ready)?.position?.[0]-startX)<3,'Verify authored spawn for '+map);
   assert.ok(ready.main_paused && ready.native.paused && ready.gameplay.mechanical);
   assert.ok(pilot(ready) && !ready.native.failed);
   const generation = ready.native.generation;
@@ -119,20 +153,85 @@ async function play(launcher) {
     await page.keyboard.up('x');
     await page.keyboard.up('Space');
     await wait(()=>window.cybersand.gameplay.cable.length===0);
+    // A reeled pilot can still be rising. The ground motor cannot walk until landing.
+    await wait(()=>{
+      const s = window.cybersand;
+      const actor = s.actors.workbench_bodies.find(b=>b.instance_id===s.gameplay.pilot);
+      return actor.position[1]>=220 && Math.abs(actor.linear_velocity[1])<4;
+    });
   } else {
     const prior = idle.gameplay.equipment;
-    await page.keyboard.press(',');
+    await page.keyboard.press(',',{delay:90});
     await wait(index=>window.cybersand.gameplay.equipment.usable_index!==index,prior.usable_index);
     const switched = await frame('gear',false);
     assert.ok(switched.gameplay.equipment.equipment_epoch>prior.equipment_epoch);
+    if (map==='deckwalker') {
+      assert.equal(switched.gameplay.equipment.usable_id,'water_lance');
+      const [px,py] = pilot(switched).position;
+      await aim(px+38,py-18);
+      await turns(8);
+      await page.keyboard.down('m');
+      await turns(9);
+      await page.keyboard.up('m');
+      await turns(4);
+      const tool = await frame('water-lance');
+      assert.ok(tool.gameplay.equipment.accepted_uses>prior.accepted_uses,'Water lance admitted');
+    }
   }
   const before = await frame('before-move',false);
   await page.keyboard.down('d');
-  await turns(15);
+  if (map!=='cableworks') await page.keyboard.down('Space');
+  await wait(({x,y,jump})=>{
+    const s = window.cybersand;
+    const body = s.actors.workbench_bodies.find(b=>b.instance_id===s.gameplay.pilot);
+    return body.position[0]>x+1 && (!jump || body.position[1]<y-2);
+  },{x:pilot(before).position[0],y:pilot(before).position[1],jump:map!=='cableworks'},4500);
+  if (map!=='cableworks') await page.keyboard.up('Space');
   await page.keyboard.up('d');
   const moved = await frame('moved');
   assert.ok(pilot(moved).position[0]>pilot(before).position[0]+1,'Right input must move the physical body');
   assert.ok(moved.actors.accepted_commands > before.actors.accepted_commands);
+  if (map!=='cableworks') assert.ok(pilot(moved).position[1]<pilot(before).position[1]-2,'Jump');
+  if (map==='cableworks') {
+    await click('Play view');
+    await wait(()=>window.cybersand.controls.some(c=>c.text==='Workbench'));
+    await click('Pad');
+    await wait(()=>window.cybersand.controls.some(c=>c.path.includes('/WebPilotPad/') && c.text==='Left' && !c.disabled));
+    const shown = await frame('pad');
+    const [x,y,w,h] = control(shown,'Left').rect;
+    await page.mouse.move(...await point(shown,x+w/2,y+h/2));
+    await page.mouse.down();
+    await wait(x=>window.cybersand.actors.workbench_bodies[0].position[0]<x-1,pilot(shown).position[0],4500);
+    await page.mouse.up();
+    const back = await frame('left');
+    assert.ok(pilot(back).position[0]<pilot(shown).position[0]-1,'Pad moves left');
+    assert.equal(back.workbench.paint_actions,shown.workbench.paint_actions,'Pad does not paint');
+    await click('Pad');
+    await wait(()=>!window.cybersand.controls.some(c=>c.path.includes('/WebPilotPad/')));
+    await click('Workbench');
+    await wait(()=>window.cybersand.controls.some(c=>c.text==='Play view'));
+  }
+  if (map==='pressure') {
+    const runner = moved.gameplay.pilot;
+    await turns(5);
+    await page.keyboard.press('1');
+    await wait(id=>window.cybersand?.gameplay?.pilot!==id,runner,5000);
+    await turns(5);
+    const handoff = await frame('flyer');
+    assert.equal(pilot(handoff).model,'midge');
+    await page.keyboard.down('w');
+    await wait(y=>{
+      const s = window.cybersand;
+      return s.actors.workbench_bodies.find(b=>b.instance_id===s.gameplay.pilot).position[1]<y-2;
+    },pilot(handoff).position[1],5000);
+    await page.keyboard.up('w');
+    const flight = await frame('flight');
+    assert.ok(pilot(flight).position[1]<pilot(handoff).position[1]-2,'Flyer climbs');
+    await page.keyboard.press('Backquote');
+    await wait(id=>window.cybersand?.gameplay?.pilot===id,runner,5000);
+    await turns(4);
+    await frame('returned');
+  }
   await page.keyboard.press('p');
   await wait(()=>window.cybersand.main_paused && window.cybersand.native.paused);
   const paused = await frame('paused',false);
@@ -157,6 +256,11 @@ try {
   const start = await frame('launcher');
   report.capabilities = start.capabilities;
   report.renderer = start.presentation_route;
+  report.gpu = await page.evaluate(()=>{
+    const gl = document.getElementById('canvas')?.getContext('webgl2');
+    const extension = gl?.getExtension('WEBGL_debug_renderer_info');
+    return extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER);
+  });
   assert.equal(start.feature,'launcher');
   control(start,'BrowserWorkers');
   control(start,'BrowserPresentationRoute');

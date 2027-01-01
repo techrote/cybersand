@@ -2433,6 +2433,13 @@ func _run_web_io(method: String, arguments: Array) -> Dictionary:
 	if not result is Dictionary:
 		return _error("Browser profile operation returned no result: " + method)
 	if not result.get("ok",false): return result
+	# The browser database replaces one complete profile per transaction.
+	# Keep prepare's immutable envelopes and temporary manifest private until
+	# the native fence is checked again. A tab closed during the first prepare
+	# must leave an absent profile, never retained files without current.cypm.
+	# Commit, recovery and open-time cleanup still await transaction completion.
+	if method in ["prepare_commit","abort_prepared","read_area","export_profile_files","_qualification_inventory"]:
+		return result
 	var committed: Dictionary = await _store.flush_web_storage()
 	if not committed.get("ok",false):
 		committed["quarantined"] = true

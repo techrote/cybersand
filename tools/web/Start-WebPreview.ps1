@@ -1,4 +1,9 @@
-param([int]$Port = 8000, [switch]$NoOpen, [string]$Root = $PSScriptRoot)
+param(
+    [int]$Port = 8000,
+    [switch]$NoOpen,
+    [string]$Root = $PSScriptRoot,
+    [ValidateSet('Default','Edge','Chrome','Firefox')][string]$Browser = 'Default'
+)
 $ErrorActionPreference = 'Stop'
 # An external corrected transport can serve an unchanged sealed evaluator.
 # The default remains this script's directory; all payload validation follows.
@@ -37,6 +42,9 @@ function Read-PayloadObject([string]$Name) {
 }
 function Quote-CanonicalJson([string]$Value) {
     # Match Python json.dumps(ensure_ascii=True) for source-inventory path keys.
+    # Plain printable ASCII paths dominate the inventory. Avoid thousands
+    # of per-character PowerShell switch operations in the common case.
+    if ($Value -cnotmatch '[^ -~]|["\\]') { return '"' + $Value + '"' }
     $quoted = [Text.StringBuilder]::new()
     [void]$quoted.Append('"')
     foreach ($character in $Value.ToCharArray()) {
@@ -107,7 +115,7 @@ try {
     $pairs = foreach ($key in $keys) {
         $hash = $application.inputs.$key
         if ($hash -isnot [string] -or $hash -cnotmatch '^[0-9a-f]{64}$') { throw "Invalid application input digest: $key" }
-        (Quote-CanonicalJson $key) + ':' + (Quote-CanonicalJson $hash)
+        (Quote-CanonicalJson $key) + ':"' + $hash + '"'
     }
     $hasher = [Security.Cryptography.SHA256]::Create()
     try { $inputHash = [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes('{' + ($pairs -join ',') + '}'))).Replace('-','').ToLowerInvariant() }
@@ -138,6 +146,22 @@ try {
             $null -eq $shell.inputs -or $shell.inputs -isnot [PSCustomObject]) { throw 'Invalid browser shell identity' }
         foreach ($pair in @(@('browser_shell.mjs','cybersand-browser.js'),@('browser_shell.css','cybersand-browser.css'))) {
             if ($shell.inputs.($pair[0]) -isnot [string] -or -not $sealed.ContainsKey($pair[1]) -or $shell.inputs.($pair[0]) -cne $sealed[$pair[1]]) { throw "Browser shell asset differs from declared source: $($pair[1])" }
+        }
+        if ($null -ne $shell.inputs.'browser_startup.js') {
+            $html = [IO.File]::ReadAllText((Get-PayloadFile 'index.html')).Replace("`r`n","`n").Replace("`r","`n")
+            $begin = "/* CYBERSAND_STARTUP_BEGIN */`n"
+            $end = "`n/* CYBERSAND_STARTUP_END */"
+            $first = $html.IndexOf($begin,[StringComparison]::Ordinal)
+            $last = $html.IndexOf($end,[StringComparison]::Ordinal)
+            if ($first -lt 0 -or $last -lt $first + $begin.Length -or
+                $first -ne $html.LastIndexOf($begin,[StringComparison]::Ordinal) -or
+                $last -ne $html.LastIndexOf($end,[StringComparison]::Ordinal)) { throw 'Invalid browser startup script boundary' }
+            $scriptText = $html.Substring($first + $begin.Length,$last - $first - $begin.Length)
+            $hasher = [Security.Cryptography.SHA256]::Create()
+            try {
+                $actual = [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($scriptText))).Replace('-','').ToLowerInvariant()
+            } finally { $hasher.Dispose() }
+            if ($actual -cne $shell.inputs.'browser_startup.js') { throw 'Browser startup script differs from declared source' }
         }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
@@ -506,10 +530,33 @@ catch {
     $reason = $_.Exception.GetBaseException().Message
     throw "Cannot bind the loopback preview at $url. Close another preview on this port, or check local socket restrictions. No administrator token or URLACL change is required. Changing hostname or port changes the browser storage origin. $reason"
 }
+function Open-PreviewBrowser([string]$Choice, [string]$Address) {
+    if ($Choice -eq 'Default') {
+        Start-Process -FilePath $Address
+        return
+    }
+    $relative = @{
+        Firefox = 'Mozilla Firefox\firefox.exe'
+        Chrome = 'Google\Chrome\Application\chrome.exe'
+        Edge = 'Microsoft\Edge\Application\msedge.exe'
+    }[$Choice]
+    foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+        if ([string]::IsNullOrEmpty($base)) { continue }
+        $exe = Join-Path $base $relative
+        if ([IO.File]::Exists($exe)) {
+            Start-Process -FilePath $exe -ArgumentList $Address
+            return
+        }
+    }
+    Write-Warning "Could not locate $Choice. Open $Address in your preferred browser."
+}
 Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
-Write-Host 'This preview listens only on this computer. Leave this window open; press Ctrl+C to stop.'
+Write-Host 'This preview listens only on this computer. Leave this window open. Press Ctrl+C to stop.'
 try {
-    if (-not $NoOpen) { Start-Process $url }
+    if (-not $NoOpen) {
+        try { Open-PreviewBrowser $Browser $url }
+        catch { Write-Warning "Could not start $Browser. Open $url in a browser. $($_.Exception.Message)" }
+    }
     while ($server.IsRunning) { Start-Sleep -Milliseconds 200 }
     if ($server.Failure) { throw "Loopback listener stopped: $($server.Failure)" }
 } finally { $server.Stop() }

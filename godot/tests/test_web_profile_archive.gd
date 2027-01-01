@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Controller = preload("res://scripts/persistent_areas_controller.gd")
+const Storage = preload("res://scripts/web_persistent_storage.gd")
 const Archive = preload("res://scripts/web_profile_archive.gd")
 const Store = preload("res://scripts/persistent_area_store.gd")
 const Clock = preload("res://scripts/persistent_area_clock.gd")
@@ -9,6 +11,24 @@ var checks := 0
 var failures := 0
 var fixture: Dictionary
 var compatibility := Archive.DOMAIN_ID+":"+"a".repeat(64)
+
+
+# Exercise real browser staging, native envelopes and controller dispatch. Only
+# the asynchronous IndexedDB boundary is substituted in this headless test.
+class ObservedStore extends Store:
+	var attempts := 0
+	var completed := 0
+	var durable := {}
+	var refuse := false
+
+	func flush_web_storage() -> Dictionary:
+		attempts += 1
+		var pending: Dictionary = _io._files.duplicate()
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		if refuse: return {"ok":false,"error":"Injected transaction failure"}
+		durable = pending
+		completed += 1
+		return {"ok":true,"generation":completed}
 
 
 func _initialize() -> void:
@@ -47,6 +67,48 @@ func commit(store: RefCounted, state: Dictionary, updates: Dictionary, revision:
 	return store.commit_prepared(prepared.receipt,owner)
 
 
+func check_browser_publication(fresh: Dictionary, updates: Dictionary) -> void:
+	var controller := Controller.new()
+	var storage := Storage.new()
+	storage._prepared = true
+	storage._root = "/qualification"
+	check(storage.acquire(storage._root).ok,"isolated browser staging owner acquired")
+	var store := ObservedStore.new()
+	store._io = storage
+	store._profile_id = Archive.PROFILE_ID
+	store._compatibility = compatibility
+	store._manifest = fresh.duplicate(true)
+	controller._store = store
+	var state := {"active_area":"a","clock":Clock.fresh()}
+	var owner := fence()
+	var stage := await controller._run_web_io("prepare_commit",[state,updates,0,Store.new_nonce(),owner])
+	check(stage.ok and storage._files.size()==4 and not storage._files.has(Store.CURRENT),
+		"three area envelopes and temporary manifest staged in memory")
+	check(store.attempts==0 and store.durable.is_empty(),"interruption before the owner fence cannot orphan a newly seeded profile")
+	var stale := await controller._run_web_io("commit_prepared",[stage.receipt,fence()])
+	check(not stale.ok and store.attempts==0,"stale owner fence cannot publish any files")
+	var aborted := await controller._run_web_io("abort_prepared",[stage.receipt])
+	check(aborted.ok and store.attempts==0 and storage._files.is_empty(),"aborted first seed leaves the database untouched")
+	stage = await controller._run_web_io("prepare_commit",[state,updates,0,Store.new_nonce(),owner])
+	var committed := await controller._run_web_io("commit_prepared",[stage.receipt,owner])
+	check(committed.ok and store.attempts==1 and store.completed==1 and committed.browser_storage.generation==1,
+		"controller awaited one completed publication for the entire seed")
+	var checked := Store.inspect_profile_files(store.durable,Archive.PROFILE_ID,compatibility)
+	check(checked.ok and checked.manifest==committed.manifest,"only exact current manifest and referenced native bytes published")
+	var saved: PackedByteArray = store.durable[Store.CURRENT]
+	stage = await controller._run_web_io("prepare_commit",[state,{},1,Store.new_nonce(),owner])
+	check(stage.ok and store.attempts==1 and store.durable[Store.CURRENT]==saved,
+		"prepared metadata cannot replace an existing durable current")
+	store.refuse = true
+	var failed := await controller._run_web_io("commit_prepared",[stage.receipt,owner])
+	check(not failed.ok and failed.quarantined and failed.publication_uncertain and store.completed==1,
+		"transaction failure never acknowledges the in-memory manifest")
+	check(store.durable[Store.CURRENT]==saved and storage._files[Store.PREVIOUS]==saved,
+		"failed replacement retains the acknowledged profile and stages previous before current")
+	store.close_profile()
+	controller.free()
+
+
 func rewrite_header(archive: PackedByteArray, header: Dictionary) -> PackedByteArray:
 	var old_size := archive.decode_u32(12)
 	var encoded := JSON.stringify(header).to_utf8_buffer()
@@ -70,6 +132,7 @@ func run() -> void:
 	var updates := {}
 	for id: String in Clock.AREA_IDS:
 		updates[id] = {"capture":first,"authoring":authoring(),"incarnation":Store.new_nonce(),"mutation_generation":1}
+	await check_browser_publication(opened.manifest,updates)
 	var seeded := commit(store,{"active_area":"a","clock":Clock.fresh()},updates,0)
 	check(seeded.get("ok",false),"original three-area native profile published")
 	if not seeded.get("ok",false): print(seeded); store.close_profile(); quit(1); return

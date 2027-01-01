@@ -22,7 +22,7 @@ def shard_case_command(godot: str, case: runner.Case, platform: str, project: st
     if case.name == "test_workbench_presentation_submission":
         return [*command, "--", "--stock-held-limb-placement",
                 "--submission-evidence=" + str(source_evidence / "receipt.json")]
-    if case.name == "test_persistent_areas_ordinary_launcher":
+    if case.name in ("test_persistent_areas_ordinary_launcher", "test_web_authored_workbench"):
         return [*command, "--", "--workbench"]
     if case.name not in runner.PERSISTENT_PROFILE_CASES:
         return command

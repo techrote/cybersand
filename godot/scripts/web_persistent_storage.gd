@@ -342,6 +342,13 @@ func flush() -> Dictionary:
 	if not _failed.is_empty(): return _fail(_failed,{"quarantined":true,"publication_uncertain":true})
 	if not _acquired or _waiting: return _fail("Browser profile is closed or another I/O operation is pending")
 	if not _dirty: return {"ok":true,"generation":_generation,"unchanged":true}
+	# An interrupted first publication must never strand a manifest-less
+	# database row. Later prepares also remain private until the Store's CAS.
+	if not _files.has("current.cypm"):
+		return _fail("Browser profile publication requires a current manifest")
+	for name: String in _files:
+		if name.ends_with(".tmp"):
+			return _fail("Browser profile publication still contains staged files")
 	if not bool(_bridge.begin(_session)): return _fail("Browser profile lost its exclusive storage owner")
 	var transfer_started := Time.get_ticks_usec()
 	for name: String in _deleted:

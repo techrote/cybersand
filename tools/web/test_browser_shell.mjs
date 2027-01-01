@@ -65,3 +65,13 @@ test('owner browser details retain source/native identity but exclude private ob
     assert.equal(JSON.stringify(report).includes(secret), false);
   assert.match(report.observation_scope, /not an Engine Lab timing capture/);
 });
+
+test('runtime details distinguish unknown capacity from idle workers and omit unrelated data', async () => {
+  const {runtimeSummary} = await import('./browser_shell.mjs');
+  assert.equal(runtimeSummary({},null).native_workers,null);
+  const live = runtimeSummary({native:{native_workers:6}}, {pthread_metadata:{running:0,unused:32},
+    wasm_linear_capacity_bytes:300154880, frame_queue:{mode:'bounded',submitted:117,deferred:3},
+    userfs:'transient', private_data:'secret'});
+  assert.deepEqual(live,{native_workers:6,wasm_capacity_bytes:300154880,running_pthreads:0,
+    idle_pthreads:32,gpu_queue:'bounded',deferred_frames:3,submitted_frames:117,userfs:'transient'});
+});

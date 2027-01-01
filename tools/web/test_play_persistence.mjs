@@ -73,6 +73,12 @@ async function exercise(original) {
     await page.evaluate(()=>CyberSandStartup.snapshot().userfs==='exclusive'));
   await click('Persistent areas');
   const c=await ready('seeded');
+  const storage=c.persistent_storage;
+  check('One completed transaction per durable seed revision',
+    storage.acquired&&storage.web_indexeddb&&!storage.pending_durable_publication&&
+    storage.indexeddb_commits>0&&storage.indexeddb_commits===c.persistent_areas.durable_generation,
+    {commits:storage.indexeddb_commits,revision:c.persistent_areas.durable_generation,
+      bytes:storage.indexeddb_bytes,bridge_us:storage.bridge_send_us,transaction_ms:storage.transaction_ms});
   await wait('actual native progress',()=>cybersand.persistent_areas.game_tick>0);
   if(!c.main_paused) await page.keyboard.press('p');
   await wait('paused',()=>cybersand.main_paused);
@@ -132,8 +138,12 @@ async function exercise(original) {
   const resumed=await ready('resumed');
   check('Reopened the bookmarked copy',resumed.persistent_areas.profile===restored.persistent_areas.profile);
   continuation('Bookmarked copy',resumed,restored,true);
-  const unexpected=report.errors.filter(message=>!message.startsWith(
-    'WARNING: PERSISTENT_AREAS_REFUSED: This persistent profile is open in another browser tab.'));
+  // Godot prints push_warning's location as its own console error. Allow
+  // only the specific expected refusal and its immediately adjacent location.
+  const warning='WARNING: PERSISTENT_AREAS_REFUSED: This persistent profile is open in another browser tab.';
+  const index=report.errors.indexOf(warning);
+  const unexpected=report.errors.filter((message,i)=>!(index>=0&&
+    (i===index||i===index+1&&/^\s+at: push_warning \(core\/variant\/variant_utility\.cpp:\d+\)$/.test(message))));
   check('No unexpected browser errors',!unexpected.length,{unexpected});
 }
 
