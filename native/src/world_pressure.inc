@@ -2673,7 +2673,7 @@ void read_wave_options(StateReader& in, WaveFlowConfig& config) {
     for (std::uint16_t n = 0; n < count; ++n) {
         const auto tag = in.get<std::uint16_t>();
         const auto value = in.get<std::int32_t>();
-        const auto* const option = std::find_if(kWaveOptions.begin(), kWaveOptions.end(), [tag](const auto& known) { return known.tag == tag; });
+        const auto option = std::find_if(kWaveOptions.begin(), kWaveOptions.end(), [tag](const auto& known) { return known.tag == tag; });
         if (tag <= last || option == kWaveOptions.end() || value == option->standard)
             throw std::invalid_argument("Unknown or misplaced Wave option");
         config.*option->field = value;

@@ -4,8 +4,8 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-12-29
-related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
+last-reviewed: 2027-01-01
+related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md, ../audits/2026-12-31-waveflow-renaissance-2.md]
 ---
 
 # Wave flow Water solver (experimental)
@@ -29,22 +29,34 @@ and PR #631 ledger own resulting-source qualification. The
 [original evidence](../audits/2026-11-15-wave-mt-001-wave-flow.md) is historical:
 its timings and platform results do not qualify a later #618 candidate.
 
-## How does a live pool avoid a second vertical solve at depth?
+## What does the solver skip without changing the result?
 
-The gather in [world_wave.inc](../../native/src/world_wave.inc) proves
-a continuous full Water run ending at a supported bottom on this pass.
-The upper `active_rows + 1` full rows stay in the ordinary law. At least
-16 more must remain before using the shorter path. No mass can enter
-the full bottom. Propagate each row’s exact capped head, full flag,
-saturation and wet state, including across chunks. Lateral transfers
-still evaluate actual faces. Overfill that exhausts the band retries the
-whole column. No row is certified across turns by this proof.
+Most of a live pool obeys the law in a way that is known beforehand. The passes in
+[world_wave.inc](../../native/src/world_wave.inc) use that, with the row kernels of
+[wave_rows.hpp](../../native/src/wave_rows.hpp):
 
-A partial strip, body in the column, full-solve reference, Hybrid or
-bulk pressure pocket uses the existing path. There is no saved state
-or additional public control. See the
-[protected source transition](../audits/2026-12-29-active-water-source-transition.md)
-and the [live breach evidence](../operations/destruction-at-scale.md).
+| What | Condition | What it saves |
+|---|---|---|
+| Pool | One unbroken run of Water on a solid or the bottom of what is solved, every cell under its top Full before | The settle: the run is packed from the floor up, so its surface row and remainder say everything |
+| Pack | The same run with loose Water above | The same, below the surface the loose Water lands on |
+| Tail | `active_rows` + 1 exact full rows kept, at least four more below on a floor | Walking those lower rows |
+| Deep row | A row of a strip with only solids and exact full cells below every responding band, no body, not the last row of its chunk | Reading, writing and moving anything there. Its heads are one number a column plus 255 a row, in `deep_base` |
+| Quiet row | A deep row, or one without liquid | Its faces, all of them if the row beside it is quiet in the same way |
+| Plain row | No cell of a material with a rule to run | The generic scheduler's scan, and a worker for a core made of such rows |
+| Row kernels | AVX2; resting, sealed and falling pairs of cells, and falling beside air | Solving faces one by one |
+
+Where a cell under a pool's top was not Full, what lies above it falls at most
+`fall` rows, so the gaps below may add up to no more than that many cells. Water
+over a solid cannot fall past it, so what is above and below settles separately.
+A head is read through `head_at` by the hashes and the save. Every certificate is
+derived, never hashed or saved, and ends with any write to the row or a wake.
+
+`World::set_wave_full_solve(true)` solves everything literally and is the
+reference. [test_wave_rows](../../native/tests/test_wave_rows.cpp) compares both on
+random Worlds after every tick, and the vector kernels with their portable
+versions. Without AVX2, and on the Web, the literal law solves every face. The
+[journal](../audits/2026-12-31-waveflow-renaissance-2.md) has the measurements and
+the faults found on the way.
 
 ## What it is, in one paragraph
 
@@ -74,7 +86,9 @@ historical selection results, not final-candidate performance claims
 ## The law
 
 Mass is the existing fractional Water carrier (`state_a`, 255 = one full cell).
-One round has three barrier-separated passes. Each strip owns half the columns
+One round has three passes. A strip starts its next pass when it and the strips
+beside it have finished the last one ([parallel execution](#parallel-execution)).
+Each strip owns half the columns
 of a contiguous chunk column (64 columns at the default 128-cell chunk size).
 
 1. **Column pass** (owns its columns). For each column, bottom-up:
@@ -180,6 +194,15 @@ are a numerical capacity contract, not a high-pressure physical model.
 
 - Runs inside `World::begin_tick`, on the **existing** persistent worker pool,
   before the generic phased scheduler. No new threads.
+- One dispatch runs every pass of the tick. Each job is one strip in one pass.
+  It may start when the strip itself and its two neighbours have finished the
+  pass before, so nobody waits for the whole World. A worker takes the earliest
+  strip that is ready. Jobs depend only on earlier ones, so the earliest
+  unfinished job is always running or ready. Worlds of chunks under 128 cells
+  with a Hybrid drain slot keep a barrier after each pass, because that slot looks
+  two strips away.
+- The passes overlap, so their times are shares of the time the tick waited, by
+  the work each pass did.
 - Tasks are disjoint column strips. No pass reads anything another strip
   writes in that pass. There are no per-cell locks or atomics.
 - No pass depends on task order, so **every worker count produces identical
@@ -761,7 +784,7 @@ The Draft/HOLD successor to #672 exposes four optional integers. Zero selects th
 | Sheet rate | `spill.sheet_rate`, 0–127 | An exposed resting row can shed this many units per full cell of outward head each round. Deep rows pour through the grid. The top two cell-equivalents can throw parcels. |
 | Coyote ticks | `spill.coyote_ticks`, 0–8 | A launched top crest adds its outward face velocity to the throw and travels level for this many active flight ticks before gravity acts. |
 
-The column pass snapshots retained flux into four additional bytes per resident Wave cell only when smoothing is selected. The existing barrier separates writes from neighbor reads. Adjacent faces in a broad wave carry similar flux, so the correction is small. At strength 64 an alternating pattern of equal and opposite retained fluxes cancels in one round. Dry gaps, walls and selection boundaries end the stencil.
+Each strip copies the row of faces it is about to solve, and the column pass leaves the faces of a strip's first and last column in `rim` for the strips beside it. That storage exists only when smoothing is selected: two values a row for each half of a chunk. Adjacent faces in a broad wave carry similar flux, so the correction is small. At strength 64 an alternating pattern of equal and opposite retained fluxes cancels in one round. Dry gaps, walls and selection boundaries end the stencil.
 
 Sheet discharge reuses falling Water, the active band and bounded parcel nominations. Two faces of a donor may each spend at most half of its starting mass. With either new spill control active, a face reserves its throw before spending the rest of its half-budget on a grid pour. Each receiving face also caps inflow to half the free space. Serial launch checks remaining Water, spawn path and pool capacity. A refused launch leaves its quantity in the grid. An active crest countdown is hashed as future physical state. See the [dated evidence](../audits/2026-11-19-wave-waterwall-002.md).
 
@@ -899,6 +922,60 @@ refreshes the rest in one pass. Results are unchanged: a randomized differential
 body-boundary suites print the same rows before and after. Wave Flow Water can also
 borrow [head flow](quick-liquids.md) to find its level about seven times sooner; that
 is off unless a scene asks for it.
+
+## Changing the law of a running World
+
+`World::retune_wave` takes a new `WaveFlowConfig` between ticks and keeps Water,
+retained motion, parcels and the clock. It refuses, changes nothing and says why
+when the law is invalid, or when it would need storage the World was built without:
+turning Wave or Hybrid on or off. Every chunk is solved again. The law is part of
+the identity, so the same change before the same tick gives the same future for
+any worker count. A ramp is a change before every tick.
+
+[wave_character.hpp](../../native/include/cybersand/wave_character.hpp) turns a few
+directions (waves, flow, spray, glug, rest) into a law, and blends two laws. All
+directions at zero return the base law bit for bit.
+
+Fields newer than the CYPS6 configuration have a tag each in `kWaveOptions`. Only
+those that differ from their default enter the hashes and the save, behind
+extension bit 128. A World that uses none keeps its bytes and its identity.
+
+## Quiet rest (optional)
+
+The shipped damping lets waves travel, and also lets ripples nobody can see run
+for ever. With `rest_ripple` above 0, the settling damping of `set_wave_settling`
+applies where the columns of faces in a chunk and the eight around it have passed
+no more than that many units a round, as a mean over sixteen neighbours, for
+`rest_ripple_ticks`. It ends with the first stronger flow. A wave one cell high
+passes about 127 units. Off by default.
+
+## Distance detail (optional)
+
+With `lod` at 1, Water is solved under one of three laws, by distance from the
+rectangles given to `World::set_wave_interests`. Without any, all Water is near.
+
+| Law | Rounds | What differs |
+|---|---|---|
+| Near | every round | nothing: the exact law |
+| Coarse | every second round of the World's count | a round counts double: flux doubles, heads accelerate it three times as much, falls drop twice as far, caps double. Waves run about an eighth slower. Nothing is thrown |
+| Far | one coarse round in `lod_far_period` | slower still, with the settling damping, so it falls asleep |
+
+- **Stretches.** An unbroken vertical run of live chunks has one law, so falling
+  Water never meets a seam. Near and far stretches never touch.
+- **What keeps Water near:** distance; anything but Water changing one of its
+  cells (an edit, a breach, a reaction, not its own spray); a body in its columns;
+  and `lod_hold` ticks after the last of these. Flow above `lod_lively` forbids
+  the far law. A stretch gives up detail only `lod_band` cells further out.
+- **Seams.** In a round that one side does not take, the face between two
+  stretches keeps its motion and carries nothing, as at the edge of a pause. In a
+  shared round it follows the coarser law. Retained flux is doubled or halved when
+  a stretch changes between near and the others.
+- **Quantity is exact** in every law and every change, unless `lod_crumb` is set.
+  Then far stretches may give up falling drops and last films of at most that many
+  units, each booked as consumed, up to `lod_crumb_limit` millionths of the World's
+  Water over its lifetime. `crumb_units` reports the loss.
+- **Identity.** Interests, laws, timers and the loss are hashed and saved while the
+  option is on. Hybrid transport and bulk pressure pockets refuse it.
 
 ## Cumulative 010A launch fidelity (12 December 2026)
 
