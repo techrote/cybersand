@@ -2708,7 +2708,9 @@ void World::wave_flux_task(std::size_t task_index, const WaveStep& step) noexcep
             for (auto lx = row_begin; lx < row_end; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
 #if !defined(CYBERSAND_WAVE_VERIFY_NOWET)
-                if (((solved >> (lx - first_x)) & 1U) != 0U) {
+                // A 256-wide chunk has 128 faces per half and bypasses the
+                // row kernels. Never shift a row mask for its scalar tail.
+                if (columns <= 64 && ((solved >> (lx - first_x)) & 1U) != 0U) {
                     const auto left = ~(solved >> (lx - first_x));
                     lx += (left != 0U ? std::countr_zero(left) : last_x - lx) - 1; // the loop steps past the last one
                     continue;
