@@ -45,6 +45,32 @@ $(OBJECTSHARD_SANITIZED): $(BUILD_DIR)/test_object_shard_%_sanitized: native/tes
 objectshard-sanitize: $(addsuffix _sanitized,$(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS)))
 	@status=0; for name in $(OBJECTSHARD_TESTS); do ./$(BUILD_DIR)/test_object_shard_$${name}_sanitized || status=1; done; exit $$status
 
+# The search for room for displaced material against the plain one it replaced, over random
+# scenes. The hook only adds the plain search, so the coordinator is the one compiled apart.
+OBJECTSHARD_ROOM_HOOK := -DCYBERSAND_OBJECT_SHARD_VERIFY_ROOM
+OBJECTSHARD_ROOM_REST := $(filter-out %/object_shard_coordinator.o,$(OBJECTSHARD_OBJECTS))
+OBJECTSHARD_ROOM_SAN_REST := $(filter-out %/object_shard_coordinator.o,$(OBJECTSHARD_SAN_OBJECTS))
+$(BUILD_DIR)/test_object_shard_room: native/tests/test_object_shard_room.cpp native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_REST) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(OBJECTSHARD_ROOM_HOOK) $< native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_REST) -o $@
+
+$(BUILD_DIR)/test_object_shard_room_sanitized: native/tests/test_object_shard_room.cpp native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_SAN_REST) $(CORE_HEADERS)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fsanitize=address,undefined -fno-omit-frame-pointer $(OBJECTSHARD_ROOM_HOOK) $< native/src/object_shard_coordinator.cpp $(OBJECTSHARD_ROOM_SAN_REST) -o $@
+
+# What that search costs when slabs sink through a deep pool.
+$(BUILD_DIR)/displaced_room: $(OBJECTSHARD_SOURCES) $(CORE_HEADERS) native/bench/displaced_room.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(OBJECTSHARD_SOURCES) native/bench/displaced_room.cpp -o $@
+
+.PHONY: objectshard-room-test objectshard-room-sanitize displaced-room-benchmark
+objectshard-room-test: $(BUILD_DIR)/test_object_shard_room
+	./$(BUILD_DIR)/test_object_shard_room 1 400
+
+objectshard-room-sanitize: $(BUILD_DIR)/test_object_shard_room_sanitized
+	./$(BUILD_DIR)/test_object_shard_room_sanitized 1 120
+
+displaced-room-benchmark: $(BUILD_DIR)/displaced_room
+	./$(BUILD_DIR)/displaced_room
+	./$(BUILD_DIR)/displaced_room --deep --vent --turns 90 --drop 3.7
+
 TEST_SOURCES := native/tests/test_lcb_inertial.cpp native/tests/test_water_inertial.cpp native/tests/test_world.cpp native/tests/test_liquid_solver_policy.cpp native/tests/test_lcb_pressure.cpp native/tests/test_pressure_moving_mask.cpp native/tests/test_pf_renaissance.cpp native/tests/test_pressure_setup_capacity.cpp native/tests/test_water_cellular_yield.cpp native/tests/test_water_normalization.cpp native/tests/test_liquid_run_receipt.cpp native/tests/test_liquid_construction_refusal.cpp native/tests/test_quantity_ledger.cpp native/tests/test_physical_hash_oracle.cpp native/tests/test_ballistic_water.cpp native/tests/test_workbench_pressure_heads.cpp
 TEST_HEADERS := $(wildcard native/tests/*.inc native/tests/*.hpp)
 # WB800-06A: the main native test binaries compare every production physical

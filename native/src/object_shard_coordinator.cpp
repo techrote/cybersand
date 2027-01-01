@@ -15,6 +15,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <limits>
 #include <stdexcept>
 #include <string_view>
@@ -25,6 +26,101 @@ using Clock = std::chrono::steady_clock;
 std::uint64_t now_ns() noexcept {
     return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
         Clock::now().time_since_epoch()).count());
+}
+// The cells a relief search has still to go on from, in order. They mostly come as straight
+// lines: a column that moves sideways, two columns moving apart in turn, a row or a slope that
+// moves down. A line is kept as its first cell, its step and its length, so that the search can
+// take it on as a whole. Written out cell by cell the order is always that of the cells pushed.
+// No entry takes more words than it has cells.
+struct ReliefQueue {
+    static constexpr std::uint32_t kSingle=0,kLine=1U<<30,kPair=2U<<30,kAt=(1U<<30)-1U,kLength=(1U<<28)-1U;
+    static constexpr std::size_t kNone=SIZE_MAX;
+    std::uint32_t* words{};
+    const std::uint8_t* state{};
+    const std::uint16_t* roots{};
+    std::uint8_t way{},edge{}; // Which bits of a state say how a cell was reached, and that it lies at the edge.
+    std::array<std::uint32_t,4> steps{}; // Up a column; along a row; down a slope to the right and to the left.
+    std::size_t read{},end{};
+    std::array<std::size_t,3> last{kNone,kNone,kNone}; // Where the latest entries start, the latest first.
+
+    [[nodiscard]] static std::uint32_t tag(std::uint32_t word) noexcept {return word&~kAt;}
+    [[nodiscard]] bool open(std::size_t n) const noexcept {return last[n]!=kNone && last[n]>=read;}
+    // Reached the same way for the same source, away from the edge: what goes for one goes for both.
+    [[nodiscard]] bool alike(std::uint32_t a,std::uint32_t b) const noexcept {
+        return !((state[a]^state[b])&way) && !((state[a]|state[b])&edge) && roots[a]==roots[b];
+    }
+    void append(std::uint32_t word) noexcept {last={end,last[0],last[1]};words[end++]=word;}
+    void push(std::uint32_t at) noexcept {
+        if (open(0)) {
+            const auto word=words[last[0]],from=word&kAt;
+            if (tag(word)==kLine) {
+                auto& length=words[last[0]+1U];
+                if (at==from+steps[length>>28]*(length&kLength) && alike(from,at)) {++length;return;}
+            } else if (tag(word)==kSingle) {
+                for (std::uint32_t n=0;n<steps.size();++n) if (at==from+steps[n] && alike(from,at)) {
+                    words[last[0]]=from|kLine;words[end++]=(n<<28)|2U;return;
+                }
+                if (open(1)) {
+                    const auto earlier=words[last[1]],a=earlier&kAt;
+                    if (tag(earlier)==kPair) {
+                        const auto b=words[last[1]+1U];auto& length=words[last[1]+2U];
+                        if (from==a-length && at==b-length && alike(a,from) && alike(b,at)) {++length;end=last[0];last={last[1],last[2],kNone};return;}
+                    } else if (tag(earlier)==kSingle && open(2) && tag(words[last[2]])==kSingle) {
+                        const auto first=words[last[2]];
+                        if (from==first-1U && at==a-1U && alike(first,from) && alike(a,at) && roots[first]==roots[a]) {
+                            pair(last[2],first,a,2U);return;
+                        }
+                    }
+                }
+            }
+        }
+        append(at);
+    }
+    void pair(std::size_t start,std::uint32_t a,std::uint32_t b,std::uint32_t length) noexcept {
+        words[start]=a|kPair;words[start+1U]=b;words[start+2U]=length;end=start+3U;last={start,kNone,kNone};
+    }
+    void push_line(std::uint32_t at,std::uint32_t step,std::uint32_t length) noexcept {
+        if (length==1U) {push(at);return;}
+        if (open(0)) {
+            const auto word=words[last[0]],from=word&kAt;
+            if (tag(word)==kLine) {
+                auto& known=words[last[0]+1U];
+                if (known>>28==step && at==from+steps[step]*(known&kLength) && alike(from,at)) {known+=length;return;}
+            } else if (tag(word)==kSingle && at==from+steps[step] && alike(from,at)) {
+                words[last[0]]=from|kLine;words[end++]=(step<<28)|(length+1U);return;
+            }
+        }
+        append(at|kLine);words[end++]=(step<<28)|length;
+    }
+    void push_pair(std::uint32_t a,std::uint32_t b,std::uint32_t length) noexcept { // Two columns, a cell of each in turn.
+        if (open(0)) {
+            const auto word=words[last[0]],from=word&kAt;
+            if (tag(word)==kPair) {
+                const auto other=words[last[0]+1U];auto& known=words[last[0]+2U];
+                if (a==from-known && b==other-known && alike(from,a) && alike(other,b)) {known+=length;return;}
+            } else if (tag(word)==kSingle && open(1) && tag(words[last[1]])==kSingle) {
+                const auto first=words[last[1]];
+                if (a==first-1U && b==from-1U && alike(first,a) && alike(from,b) && roots[first]==roots[from]) {pair(last[1],first,from,length+1U);return;}
+            }
+        }
+        if (length==1U) {push(a);push(b);return;}
+        const auto start=end;append(a|kPair);words[end++]=b;words[end++]=length;
+        last={start,kNone,kNone};
+    }
+};
+
+// How many of the `most` bytes that end at `at`, going down in memory, hold `value`.
+std::uint32_t alike_below(const std::uint8_t* at,std::uint8_t value,std::uint32_t most) noexcept {
+    std::uint32_t n=0;
+    if constexpr (std::endian::native==std::endian::little) {
+        const auto pattern=value*std::uint64_t{0x0101010101010101};
+        for (;n+8U<=most;n+=8U) {
+            std::uint64_t eight;std::memcpy(&eight,at-n-7,sizeof eight);
+            if (eight!=pattern) return n+static_cast<std::uint32_t>(std::countl_zero(eight^pattern))/8U;
+        }
+    }
+    while (n<most && *(at-n)==value) ++n;
+    return n;
 }
 bool p1_dilation_trial() noexcept {
     static const bool enabled=[] {
@@ -320,7 +416,8 @@ void Coordinator::initialize_attached_world(World& owner) {
     ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());
     relief_step_.assign(region.area(),0);relief_root_.assign(region.area(),0);
     const auto relief=std::min<std::size_t>(region.area(),config_.relocation_probe_budget/4U+1U);
-    relief_seen_.reserve(relief);relief_level_.reserve(relief_seen_.capacity());relief_exits_.reserve(relief);
+    relief_seen_.reserve(relief);relief_level_.resize(relief_seen_.capacity());relief_exits_.reserve(relief);
+    relief_tiles_.reserve(((static_cast<std::size_t>(region.width)+kReliefWide-1U)/kReliefWide)*((static_cast<std::size_t>(region.height)+kReliefDeep-1U)/kReliefDeep));
     relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());overlap_centres_.reserve(kMaximumShapes);vented_.reserve(crowded_.capacity());
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
@@ -6318,8 +6415,127 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
 
 void Coordinator::clear_relief() noexcept {
     for (const auto at:relief_seen_) relief_step_[at]=0;
-    relief_seen_.clear();relief_level_.clear();relief_exits_.clear();relief_sources_.clear();
+    const auto height=static_cast<std::uint32_t>(config_.world_bounds.height);
+    for (const auto at:relief_tiles_) {
+        const auto rows=std::min(kReliefDeep,height-at%height);
+        for (std::size_t column=at;column<std::min<std::size_t>(relief_step_.size(),at+std::size_t{kReliefWide}*height);column+=height)
+            std::fill_n(relief_step_.data()+column,rows,std::uint8_t{0});
+    }
+    relief_seen_.clear();relief_tiles_.clear();relief_exits_.clear();relief_sources_.clear();
 }
+
+void Coordinator::reserve_destination(std::uint32_t at) {
+    if (reserved_destinations_[at]) return;
+    if (!reserved_destinations_dense_) {
+        if (reserved_destination_indices_.size()<reserved_destination_indices_.capacity()) reserved_destination_indices_.push_back(at);
+        else reserved_destinations_dense_=true;
+    }
+    reserved_destinations_[at]=1;
+}
+
+// Everything a relief search asks about a cell, for the whole tile it is in: whether it is
+// free, promised, closed, or loose material to pass through, and then of which kind. The
+// answers hold for one search, in which no stored cell and no mark changes.
+void Coordinator::read_relief_tile(ReliefReading& reading,std::uint32_t at) {
+    const auto wb=config_.world_bounds;
+    const auto width=static_cast<std::uint32_t>(wb.width),height=static_cast<std::uint32_t>(wb.height);
+    const auto left=at/height/kReliefWide*kReliefWide,top=at%height/kReliefDeep*kReliefDeep;
+    const auto columns=std::min(kReliefWide,width-left),rows=std::min(kReliefDeep,height-top);
+    const auto first_x=wb.x+left,first_y=wb.y+top;
+    relief_tiles_.push_back(left*height+top);
+    std::array<std::array<std::uint8_t,kReliefWide>,kReliefDeep> cells;
+    const auto kind_of=[&](std::size_t material) {
+        auto& kind=reading.kind[material];
+        if (kind!=0) return kind;
+        if (material==static_cast<std::size_t>(Material::Empty)) kind=kReliefRoom;
+        else if (material<kMaterialDefinitions.size() && MaterialRules::is_hard_surface(static_cast<Material>(material))) kind=kReliefShut;
+        else if (reading.materials==reading.material.size()) {reading.others=true;kind=kReliefOther;}
+        else {
+            reading.material[reading.materials]=static_cast<Material>(material);
+            kind=static_cast<std::uint8_t>(kReliefLoose+(reading.materials++<<kReliefKindShift));
+        }
+        return kind;
+    };
+    constexpr auto kIdentity=detail::PrecisionStorage::material_mask;
+    for (std::uint32_t y=0;y<rows;) {
+        auto deep=rows-y;
+        for (std::uint32_t x=0;x<columns;) {
+            const auto block=world_->stored_block(first_x+x,first_y+y);
+            const auto bx=static_cast<std::uint32_t>(first_x+x-block.x),by=static_cast<std::uint32_t>(first_y+y-block.y);
+            const auto wide=std::min(columns-x,block.side-bx);
+            deep=std::min(deep,block.side-by);
+            for (std::uint32_t row=0;row<deep;++row) {
+                auto* const out=cells[y+row].data()+x;
+                if (!block.cells) {std::fill_n(out,wide,kReliefRoom);continue;}
+                const auto* const from=block.cells+static_cast<std::size_t>(by+row)*block.side+bx;
+                const auto one=from[0].bits;
+                detail::PrecisionStorage::Word differs=0;
+                for (std::uint32_t i=0;i<wide;++i) differs|=from[i].bits^one;
+                if (!(differs&kIdentity)) std::fill_n(out,wide,kind_of(one&kIdentity));
+                else for (std::uint32_t i=0;i<wide;++i) out[i]=kind_of(from[i].bits&kIdentity);
+            }
+            x+=wide;
+        }
+        y+=deep;
+    }
+    const auto loose=[](std::uint8_t kind) {return kind>=kReliefLoose;};
+    // Both lists are in order of rows, then columns.
+    const auto each_listed=[&](const auto& listed,auto&& found) {
+        if (listed.empty() || listed.front().y>=first_y+rows || listed.back().y<first_y) return;
+        for (std::uint32_t y=0;y<rows;++y)
+            for (auto cell=std::lower_bound(listed.begin(),listed.end(),std::pair{first_y+y,first_x},
+                    [](const auto& a,const auto& key) {return std::pair{a.y,a.x}<key;});
+                cell!=listed.end() && cell->y==first_y+y && cell->x<first_x+columns;++cell) found(static_cast<std::uint32_t>(cell->x-first_x),y);
+    };
+    each_listed(protected_motion_claims_,[&](std::uint32_t x,std::uint32_t y) {if (loose(cells[y][x])) cells[y][x]=kReliefShut;});
+    each_listed(effective_immutable_occupancy(),[&](std::uint32_t x,std::uint32_t y) {
+        if (!proposed_mask_[static_cast<std::size_t>(top+y)*width+left+x]) cells[y][x]=kReliefShut;
+    });
+    for (std::uint32_t y=0;y<rows;++y) {
+        const auto row=static_cast<std::size_t>(top+y)*width+left;
+        // A masked cell is passable only as another displaced cell of this plan.
+        for (std::uint32_t x=0;x<columns;x+=64U) {
+            const auto word=(row+x)>>6,bit=(row+x)&63U;
+            auto covered=mask_words_[word]>>bit;
+            if (bit!=0 && word+1U<mask_words_.size()) covered|=mask_words_[word+1U]<<(64U-bit);
+            if (columns-x<64U) covered&=(std::uint64_t{1}<<(columns-x))-1U;
+            for (;covered;covered&=covered-1U) {
+                auto& kind=cells[y][x+static_cast<std::size_t>(std::countr_zero(covered))];
+                kind=!reading.one_side && loose(kind) ? kReliefBare : kReliefShut;
+            }
+        }
+        if (reading.ingress) for (std::uint32_t x=0;x<columns;++x) if (ingress_exclusion_[row+x] && cells[y][x]==kReliefRoom) cells[y][x]=kReliefShut;
+        const auto* const promised=reserved_destinations_.data()+row;
+        if (std::memchr(promised,1,columns))
+            for (std::uint32_t x=0;x<columns;++x) if (promised[x]) cells[y][x]=kReliefHeld;
+    }
+    if (left==0) for (std::uint32_t y=0;y<rows;++y) cells[y][0]|=kReliefEdge;
+    if (left+columns==width) for (std::uint32_t y=0;y<rows;++y) cells[y][columns-1U]|=kReliefEdge;
+    if (top==0) for (std::uint32_t x=0;x<columns;++x) cells[0][x]|=kReliefEdge;
+    if (top+rows==height) for (std::uint32_t x=0;x<columns;++x) cells[rows-1U][x]|=kReliefEdge;
+    auto* const out=relief_step_.data()+static_cast<std::size_t>(left)*height+top;
+    std::uint32_t x=0,y=0;
+    if constexpr (std::endian::native==std::endian::little) for (;y+8U<=rows;y+=8U) for (x=0;x+8U<=columns;x+=8U) {
+        // Eight by eight, rows into columns: bytes, then pairs, then fours change places.
+        std::array<std::uint64_t,8> lines;
+        for (std::uint32_t i=0;i<8U;++i) std::memcpy(&lines[i],cells[y+i].data()+x,8U);
+        const auto swap=[&](std::uint32_t apart,unsigned shift,std::uint64_t keep) {
+            for (std::uint32_t i=0;i<8U;++i) if (!(i&apart)) {
+                const auto moved=((lines[i]>>shift)^lines[i+apart])&keep;
+                lines[i+apart]^=moved;lines[i]^=moved<<shift;
+            }
+        };
+        swap(1U,8U,0x00FF00FF00FF00FFU);swap(2U,16U,0x0000FFFF0000FFFFU);swap(4U,32U,0x00000000FFFFFFFFU);
+        for (std::uint32_t i=0;i<8U;++i) std::memcpy(out+static_cast<std::size_t>(x+i)*height+y,&lines[i],8U);
+    }
+    const auto whole_rows=y,whole_columns=whole_rows!=0 ? x : 0U;
+    for (y=0;y<rows;++y) for (x=y<whole_rows ? whole_columns : 0U;x<columns;++x) out[static_cast<std::size_t>(x)*height+y]=cells[y][x];
+}
+
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+bool Coordinator::plain_room_search_{};
+#include "object_shard_room_reference.inc"
+#endif
 
 std::uint32_t Coordinator::relief_group(std::uint32_t source) noexcept {
     while (relief_sources_[source].parent!=source) {
@@ -6344,39 +6560,40 @@ std::uint32_t Coordinator::relief_group(std::uint32_t source) noexcept {
 // With reach, a group that has walked that many cells for each it has to place
 // stops there and counts as crowded.
 Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach) {
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_ROOM)
+    if (plain_room_search_) {
+        relief_level_.clear(); // It keeps its queue as a list of its own length.
+        const auto plain=relieve_displacement_plainly(probes,refused_at,predicate,one_side,reach);
+        relief_level_.resize(relief_seen_.capacity());
+        return plain;
+    }
+#endif
     const auto wb=config_.world_bounds;
-    const auto width=static_cast<std::int64_t>(wb.width),height=static_cast<std::int64_t>(wb.height);
+    const auto width=static_cast<std::uint32_t>(wb.width),height=static_cast<std::uint32_t>(wb.height);
     ++metrics_.relief_searches;
-    const auto cell_x=[&](std::uint32_t at) {return wb.x+at%static_cast<std::uint32_t>(width);};
-    const auto cell_y=[&](std::uint32_t at) {return wb.y+at/static_cast<std::uint32_t>(width);};
+    // The search counts cells down the columns, which it mostly follows; the lists of the plan
+    // count them along the rows.
+    const auto turned=[&](std::uint32_t at) {return at%width*height+at/width;};
+    const auto in_rows=[&](std::uint32_t at) {return at%height*width+at/height;};
+    const auto cell_x=[&](std::uint32_t at) {return wb.x+at%width;};
+    const auto cell_y=[&](std::uint32_t at) {return wb.y+at/width;};
     auto stored=material_reader();
-    const auto immutable=effective_immutable_occupancy();
-    const auto occupied=[&](std::int64_t x,std::int64_t y) {
-        return !immutable.empty() && y>=immutable.front().y && y<=immutable.back().y && immutable_occupied(x,y);
-    };
-    static const auto hard=[] {
-        std::array<std::uint8_t,kMaterialCapacity> table{};
-        for (std::size_t i=0;i<kMaterialDefinitions.size();++i)
-            table[i]=MaterialRules::is_hard_surface(static_cast<Material>(i)) ? 1U : 0U;
-        return table;
-    }();
-    const auto reserve=[&](std::size_t at) {
-        if (reserved_destinations_[at]) return;
-        if (!reserved_destinations_dense_) {
-            if (reserved_destination_indices_.size()<reserved_destination_indices_.capacity())
-                reserved_destination_indices_.push_back(static_cast<std::uint32_t>(at));
-            else reserved_destinations_dense_=true;
-        }
-        reserved_destinations_[at]=1;
-    };
-    const auto claimed=[&](std::int64_t x,std::int64_t y) {
-        if (protected_motion_claims_.empty()) return false;
-        const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
-            [](const ProtectedMotionClaim& a,const auto& key) {return std::pair{a.y,a.x}<key;});
-        return found!=protected_motion_claims_.end() && found->x==x && found->y==y;
-    };
-    const auto exhausted=[&](std::uint32_t at) {
-        ++metrics_.relocation_probe_limit_hits;refused_at=at;predicate="relocation_probe_budget";
+    ReliefReading reading;
+    reading.one_side=one_side;
+    reading.ingress=ingress_exclusion_dense_ || !ingress_exclusion_indices_.empty();
+    auto* const state=relief_step_.data();
+    auto* const roots=relief_root_.data();
+    ReliefQueue queue;
+    queue.words=relief_level_.data();queue.state=state;queue.roots=roots;queue.way=kReliefWay;queue.edge=kReliefEdge;
+    queue.steps={0U-1U,height,height+1U,1U-height};
+    const auto kind_at=[&](std::uint32_t at) {return static_cast<std::uint8_t>(state[at]&kReliefKinds);};
+    const auto budget=config_.relocation_probe_budget;
+    const std::size_t most_seen=relief_seen_.capacity();
+    std::uint32_t tried=probes;
+    std::size_t seen=0;
+    const auto settle=[&](std::uint32_t now) {metrics_.relocation_probes+=now-probes;probes=now;};
+    const auto exhausted=[&](std::uint32_t now,std::uint32_t at) {
+        settle(now);++metrics_.relocation_probe_limit_hits;refused_at=at;predicate="relocation_probe_budget";
         return Outcome::Capacity;
     };
     // Groups short of surface cells, counted in cells still to place.
@@ -6388,6 +6605,10 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
         auto& source=relief_sources_[i];
         source.parent=i;source.tail=i;source.cursor=i;source.waiting=1;source.cells=1;++deficit;
     }
+    // Once every source is in one group, which is then named by the first, nobody asks whose
+    // a cell is.
+    auto groups=relief_sources_.size();
+    const auto group_of=[&](std::uint32_t root) {return groups==1 ? 0U : relief_group(root);};
     const auto join=[&](std::uint32_t a,std::uint32_t b) {
         a=relief_group(a);b=relief_group(b);
         if (a==b) return;
@@ -6396,143 +6617,232 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
         deficit-=shortage(kept)+shortage(gone);
         gone.parent=a;kept.waiting+=gone.waiting;kept.exits+=gone.exits;kept.cells+=gone.cells;
         relief_sources_[kept.tail].next=b;kept.tail=gone.tail;
-        deficit+=shortage(kept);
+        deficit+=shortage(kept);--groups;
     };
+    bool odd_seed=false; // One that lies on a cell no search may enter.
     for (std::uint32_t i=0;i<relief_sources_.size();++i) {
-        const auto seed=relief_sources_[i].seed;
-        if (relief_step_[seed]) {join(i,relief_root_[seed]);continue;} // Carried to the same cell.
-        if (relief_seen_.size()==relief_seen_.capacity()) return exhausted(seed);
-        relief_step_[seed]=5;relief_root_[seed]=static_cast<std::uint16_t>(i);
-        relief_seen_.push_back(seed);
+        const auto seed=turned(relief_sources_[i].seed);
+        if (state[seed]&kReliefWay) {join(i,roots[seed]);continue;} // Carried to the same cell.
+        if (seen==most_seen) return exhausted(tried,relief_sources_[i].seed);
+        if (state[seed]==0) read_relief_tile(reading,seed);
+        odd_seed=odd_seed || kind_at(seed)==kReliefShut;
+        state[seed]|=kReliefSeed;roots[seed]=static_cast<std::uint16_t>(i);
+        ++seen;queue.push(seed);
     }
-    for (std::size_t i=0;i<relief_sources_.size();++i)
-        if (relief_root_[relief_sources_[i].seed]==i) relief_level_.push_back(relief_sources_[i].seed);
-    const auto offer=[&](std::uint32_t at,std::uint32_t root,std::uint8_t step) {
-        relief_step_[at]=step;relief_root_[at]=static_cast<std::uint16_t>(root);
-        relief_seen_.push_back(at);relief_exits_.push_back(at);
-        auto& group=relief_sources_[relief_group(root)];
+    const auto offer=[&](std::uint32_t at,std::uint32_t root) {
+        relief_exits_.push_back(at);
+        auto& group=relief_sources_[group_of(root)];
         deficit-=shortage(group);++group.exits;deficit+=shortage(group);
     };
-    // Up, left, right, down. Rising costs nothing, so a column goes straight to
-    // its surface before the next column over is tried.
-    constexpr std::array<int,4> step_x{0,-1,1,0},step_y{-1,0,0,1};
-    const auto stride=static_cast<std::uint32_t>(width);
-    const std::array<std::uint32_t,4> offset{0U-stride,UINT32_MAX,1U,stride};
+    const bool counted=reach!=0 || !one_side; // Only a grain limit or the final two-sided seepage test uses the count of cells.
     bool spent=false; // Only where cells may be lost: what has been found by then is used, and no more is looked for.
-    // An up step always went to the top of the old stack. Walk that
-    // column directly. Everything else joins the single FIFO in discovery
-    // order (seeds first), exactly the previous level-by-level order. Every
-    // queued index also owns a distinct mark in the bounded seen array.
-    for (std::size_t cursor=0;cursor<relief_level_.size() && deficit && !spent;++cursor) {
-        auto at=relief_level_[cursor];
-        const auto x=cell_x(at);
-        auto y=cell_y(at);
+    std::uint32_t spent_at=0;
+    const auto grains=[&](const ReliefSource& group) {return static_cast<std::uint64_t>(reach)*(34U+group.waiting);};
+    // Up, left, right, down. Rising costs nothing, so a column goes straight to
+    // its surface before the next column over is tried. Everything else joins the
+    // single queue in the order it was found, seeds first.
+    const std::array<std::uint32_t,5> offset{0U,0U-1U,0U-height,height,1U};
+    // False ends the search: everything has its surface, or no more may be looked at.
+    const auto visit=[&](std::uint32_t at) {
         for (;;) {
-            const std::uint32_t root=relief_group(relief_root_[at]);
-            const auto back=relief_step_[at]==5U ? 4U : 4U-relief_step_[at]; // opposite of up, left, right, down. A seed has no back edge.
-            const bool edge=x==wb.x || x==wb.x+width-1 || y==wb.y || y==wb.y+height-1;
+            const auto root=group_of(roots[at]);
+            if (reach!=0 && relief_sources_[root].cells>=grains(relief_sources_[root])) return true;
+            std::uint32_t beyond=0; // The ways that lead out of the region.
+            if (state[at]&kReliefEdge) {
+                const auto x=at/height,y=at%height;
+                beyond=(y==0 ? 2U : 0U)|(x==0 ? 4U : 0U)|(x+1U==width ? 8U : 0U)|(y+1U==height ? 16U : 0U);
+            }
             bool rise=false;
-            if (reach!=0) {
-                const auto& group=relief_sources_[relief_group(root)];
-                if (group.cells>=static_cast<std::uint64_t>(reach)*(34U+group.waiting)) break;
-            }
-            for (std::uint8_t way=0;way<4 && deficit && !spent;++way) {
-                // The incoming edge reaches a visited cell in our own group.
-                if (way==back) continue;
-                const auto nx=x+step_x[way],ny=y+step_y[way];
-                if (edge && (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height)) continue;
+            for (std::uint8_t way=1;way<=4U;++way) {
+                if ((beyond>>way)&1U) continue;
                 const auto next=at+offset[way];
-                if (relief_step_[next]) {
-                    if (relief_root_[next]!=root) join(root,relief_root_[next]);
+                auto there=state[next];
+                if (there&kReliefWay) {
+                    if (groups==1 || roots[next]==root) continue;
+                    join(root,roots[next]);
+                    if (deficit==0) return false;
                     continue;
                 }
-                if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) {
-                    if (!vent_) return exhausted(at);
-                    spent=true;break;
-                }
-                ++probes;++metrics_.relocation_probes;
-                if (reserved_destinations_[next]) {
-                    // Already promised to this plan, so it is surface but not room.
-                    relief_step_[next]=static_cast<std::uint8_t>(way+1);relief_root_[next]=static_cast<std::uint16_t>(root);
-                    relief_seen_.push_back(next);relief_exits_.push_back(next);
+                if (tried==budget || seen==most_seen) {spent=true;spent_at=at;return false;}
+                if (there==0) {read_relief_tile(reading,next);there=state[next];}
+                ++tried;
+                const auto kind=static_cast<std::uint8_t>(there&kReliefKinds);
+                if (kind==kReliefShut) continue;
+                state[next]=static_cast<std::uint8_t>(there|way);roots[next]=static_cast<std::uint16_t>(root);++seen;
+                // Already promised to this plan, so it is surface but not room.
+                if (kind==kReliefHeld) {relief_exits_.push_back(next);continue;}
+                if (kind==kReliefRoom) {
+                    offer(next,root);
+                    if (deficit==0) return false;
                     continue;
                 }
-                if (one_side && proposed_mask_[next]) continue;
-                const auto material=stored(nx,ny);
-                if (material==Material::Empty) {
-                    if (proposed_mask_[next] || ingress_exclusion_[next] || occupied(nx,ny)) continue;
-                    offer(next,root,static_cast<std::uint8_t>(way+1));
-                    continue;
-                }
-                // A masked cell is passable only as another displaced cell of this plan.
-                if (hard[static_cast<std::uint16_t>(material)] || claimed(nx,ny) ||
-                    (!proposed_mask_[next] && occupied(nx,ny))) continue;
-                relief_step_[next]=static_cast<std::uint8_t>(way+1);relief_root_[next]=static_cast<std::uint16_t>(root);
-                relief_seen_.push_back(next);
-                // Only a grain limit or the final two-sided seepage test uses this count.
-                if (reach!=0 || !one_side) ++relief_sources_[relief_group(root)].cells;
-                if (way==0) rise=true;
-                else relief_level_.push_back(next);
+                if (counted) ++relief_sources_[group_of(root)].cells;
+                if (way==1U) rise=true;
+                else queue.push(next);
             }
-            if (!rise || !deficit || spent) break;
-            at-=stride;
-            --y;
+            if (!rise) return true;
+            --at;
         }
+    };
+    // Cells in a line see to each other: of a cell between two others only the way ahead is
+    // new. Where that is the same unvisited loose material for a while, and nobody runs short
+    // meanwhile, the whole stretch moves on at once, with all it costs and leaves behind.
+    // The outermost cells of the region go one by one, for some of their ways lead out of it.
+    const auto fresh=[](std::uint8_t there) {return !(there&(kReliefWay|kReliefEdge)) && (there&kReliefKinds)>=kReliefBare;};
+    const auto affordable=[&](std::uint32_t length,std::uint32_t root,std::uint32_t each) {
+        length=std::min(length,(budget-tried)/each);
+        length=static_cast<std::uint32_t>(std::min<std::size_t>(length,(most_seen-seen)/each));
+        if (reach!=0) {
+            const auto& group=relief_sources_[root];const auto most=grains(group);
+            length=group.cells>=most ? 0U : static_cast<std::uint32_t>(std::min<std::uint64_t>(length,(most-group.cells)/each));
+        }
+        return length;
+    };
+    const auto enter=[&](std::uint32_t cells,std::uint32_t root) {
+        tried+=cells;seen+=cells;
+        if (counted) relief_sources_[root].cells+=cells;
+    };
+    const auto enter_column=[&](std::uint32_t at,std::uint8_t mark,std::uint32_t length,std::uint32_t root) {
+        std::memset(state+at+1U-length,mark,length);
+        std::fill_n(roots+at+1U-length,length,static_cast<std::uint16_t>(root));
+    };
+    while (queue.read<queue.end && deficit && !spent) {
+        const auto word=queue.words[queue.read];const auto at=word&ReliefQueue::kAt;
+        if (ReliefQueue::tag(word)==ReliefQueue::kSingle) {
+            ++queue.read;
+            if (!visit(at)) break;
+            continue;
+        }
+        const auto way=static_cast<std::uint8_t>(state[at]&kReliefWay);
+        if (ReliefQueue::tag(word)==ReliefQueue::kPair) {
+            const auto other=queue.words[queue.read+1U],length=queue.words[queue.read+2U];
+            queue.read+=3U;
+            const auto other_way=static_cast<std::uint8_t>(state[other]&kReliefWay);
+            const bool sideways=(way==2U || way==3U) && (other_way==2U || other_way==3U);
+            bool more=true;
+            for (std::uint32_t i=0;i<length && more;) {
+                if (sideways && i!=0 && i+1U<length) {
+                    const auto a=at-i+offset[way],b=other-i+offset[other_way];
+                    const auto there=state[a],there_too=state[b];
+                    if (fresh(there) && fresh(there_too)) {
+                        const auto root=group_of(roots[at]);
+                        auto stretch=alike_below(state+a,there,length-1U-i);
+                        stretch=affordable(alike_below(state+b,there_too,stretch),root,2U);
+                        if (stretch!=0 && (a>b ? a-b : b-a)>=stretch) {
+                            enter_column(a,static_cast<std::uint8_t>(there|way),stretch,root);
+                            enter_column(b,static_cast<std::uint8_t>(there_too|other_way),stretch,root);
+                            enter(2U*stretch,root);queue.push_pair(a,b,stretch);i+=stretch;
+                            continue;
+                        }
+                    }
+                }
+                more=visit(at-i) && visit(other-i);++i;
+            }
+            if (!more) break;
+            continue;
+        }
+        const auto packed=queue.words[queue.read+1U];
+        queue.read+=2U;
+        const auto direction=packed>>28,length=packed&ReliefQueue::kLength,step=queue.steps[direction];
+        const bool column=direction==0 && (way==2U || way==3U),falling=direction!=0 && way==4U;
+        bool more=true;
+        for (std::uint32_t i=0;i<length && more;) {
+            const auto cell=at+step*i;
+            if ((column || falling) && i!=0 && i+1U<length) {
+                const auto ahead=cell+offset[way];const auto there=state[ahead];
+                const auto root=group_of(roots[at]);
+                // On a slope the cell ahead of the one before is the neighbour on that side.
+                const auto beside=ahead-step;
+                if (fresh(there) && (direction<2U || ((state[beside]&kReliefWay) && roots[beside]==root))) {
+                    auto stretch=affordable(length-1U-i,root,1U);
+                    if (column) {
+                        stretch=alike_below(state+ahead,there,stretch);
+                        enter_column(ahead,static_cast<std::uint8_t>(there|way),stretch,root);
+                    } else {
+                        std::uint32_t n=0;
+                        for (auto next=ahead;n<stretch && state[next]==there;++n,next+=step) {
+                            state[next]=static_cast<std::uint8_t>(there|way);roots[next]=static_cast<std::uint16_t>(root);
+                        }
+                        stretch=n;
+                    }
+                    if (stretch!=0) {
+                        enter(stretch,root);queue.push_line(ahead,direction,stretch);i+=stretch;
+                        continue;
+                    }
+                }
+            }
+            more=visit(cell);++i;
+        }
+        if (!more) break;
     }
-    metrics_.relief_cells+=relief_seen_.size();
+    if (spent && !vent_) return exhausted(tried,in_rows(spent_at));
+    metrics_.relief_cells+=seen;
     // A narrow neck has fewer surface cells than it needs: let that surface
     // rise and spread into the empty space next to it.
     for (std::size_t i=0;i<relief_exits_.size() && deficit && !spent;++i) {
-        const auto at=relief_exits_[i];const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
-        if (!shortage(relief_sources_[relief_group(root)])) continue;
-        for (const std::uint8_t way:{std::uint8_t{1},std::uint8_t{2},std::uint8_t{0},std::uint8_t{3}}) {
-            const auto nx=x+step_x[way],ny=y+step_y[way];
-            if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
-            const auto next=at+offset[way];
-            if (relief_step_[next]) {if (relief_root_[next]!=root) join(root,relief_root_[next]);continue;}
-            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) {
-                if (!vent_) return exhausted(at);
+        const auto at=relief_exits_[i];const std::uint32_t root=roots[at];
+        if (!shortage(relief_sources_[group_of(root)])) continue;
+        const auto x=at/height,y=at%height;
+        for (const std::uint8_t way:{std::uint8_t{2},std::uint8_t{3},std::uint8_t{1},std::uint8_t{4}}) {
+            if (way==1U ? y==0 : way==2U ? x==0 : way==3U ? x+1U==width : y+1U==height) continue;
+            const auto next=way==1U ? at-1U : way==2U ? at-height : way==3U ? at+height : at+1U;
+            if (state[next]&kReliefWay) {if (groups!=1 && roots[next]!=root) join(root,roots[next]);continue;}
+            if (tried==budget || seen==most_seen) {
+                if (!vent_) return exhausted(tried,in_rows(at));
                 spent=true;break;
             }
-            ++probes;++metrics_.relocation_probes;
-            if (reserved_destinations_[next] || proposed_mask_[next] || ingress_exclusion_[next] ||
-                stored(nx,ny)!=Material::Empty || occupied(nx,ny)) continue;
-            offer(next,root,static_cast<std::uint8_t>(way+1));
+            if (state[next]==0) read_relief_tile(reading,next);
+            ++tried;
+            if (kind_at(next)!=kReliefRoom) continue;
+            state[next]|=way;roots[next]=static_cast<std::uint16_t>(root);++seen;
+            offer(next,root);
         }
     }
+    settle(tried);
     // Hand the surface cells out in the order they were reached.
+    const bool one_material=reading.materials==1U && !reading.others && !odd_seed;
     for (const auto exit:relief_exits_) {
-        auto& group=relief_sources_[relief_group(relief_root_[exit])];
-        if (!group.waiting || reserved_destinations_[exit]) continue;
+        auto& group=relief_sources_[group_of(roots[exit])];
+        if (!group.waiting || kind_at(exit)==kReliefHeld) continue;
         const auto source=group.cursor;
         group.cursor=relief_sources_[source].next;--group.waiting;
         auto hole=exit;
-        const auto move=[&](std::uint32_t from,std::uint32_t to) {
-            const auto fx=cell_x(from),fy=cell_y(from);
-            reserve(to);relocations_.push_back({fx,fy,cell_x(to),cell_y(to),inspect_world(fx,fy)});
+        const auto move=[&](std::uint32_t from,std::uint32_t to) { // From a cell of the rows to one of the columns.
+            const auto row=in_rows(to);const auto fx=cell_x(from),fy=cell_y(from);
+            reserve_destination(row);state[to]=static_cast<std::uint8_t>((state[to]&~kReliefKinds)|kReliefHeld);
+            relocations_.push_back({fx,fy,cell_x(row),cell_y(row),inspect_world(fx,fy)});
             ++metrics_.relief_relocations;
         };
+        const auto at_source=relief_sources_[source].at;
         if (relocations_.size()+kReliefChain+2U>relocations_.capacity()) {
-            refused_at=relief_sources_[source].at;predicate="relocation_inventory_capacity";return Outcome::Capacity;
+            refused_at=at_source;predicate="relocation_inventory_capacity";return Outcome::Capacity;
         }
-        const auto entering=stored(cell_x(relief_sources_[source].at),cell_y(relief_sources_[source].at));
-        std::uint32_t run=UINT32_MAX;auto run_material=Material::Empty;int links=0;
-        for (auto at=exit;relief_step_[at]!=5;) {
-            const auto way=relief_step_[at]-1U;
-            at=static_cast<std::uint32_t>(static_cast<std::int64_t>(at)-step_y[way]*width-step_x[way]);
-            // Displaced cells leave on their own account, and a cell already
-            // promised to this plan no longer holds what is stored in it.
-            if (proposed_mask_[at] || reserved_destinations_[at]) continue;
-            const auto material=stored(cell_x(at),cell_y(at));
-            if (material==Material::Empty) continue;
-            if (run!=UINT32_MAX && material!=run_material) {
-                if (++links>kReliefChain) break;
-                move(run,hole);hole=run;
+        const auto entering=stored(cell_x(at_source),cell_y(at_source));
+        // With one material all the way there is nothing to hand on.
+        if (!one_material || entering!=reading.material[0]) {
+            std::uint32_t run=UINT32_MAX;auto run_material=Material::Empty;int links=0;
+            for (auto at=exit;(state[at]&kReliefWay)!=kReliefSeed;) {
+                const auto way=state[at]&kReliefWay;
+                at=way==1U ? at+1U : way==2U ? at+height : way==3U ? at-height : at-1U;
+                // Displaced cells leave on their own account, and a cell already
+                // promised to this plan no longer holds what is stored in it.
+                const auto kind=kind_at(at);
+                auto material=Material::Empty;
+                if (kind>=kReliefLoose && kind!=kReliefOther) material=reading.material[(kind-kReliefLoose)>>kReliefKindShift];
+                else if (kind==kReliefOther || kind==kReliefShut) {
+                    const auto row=in_rows(at);
+                    if (!proposed_mask_[row] && !reserved_destinations_[row]) material=stored(cell_x(row),cell_y(row));
+                }
+                if (material==Material::Empty) continue;
+                if (run!=UINT32_MAX && material!=run_material) {
+                    if (++links>kReliefChain) break;
+                    move(in_rows(run),hole);hole=run;
+                }
+                run=at;run_material=material;
             }
-            run=at;run_material=material;
+            if (run!=UINT32_MAX && run_material!=entering && links<=kReliefChain) {move(in_rows(run),hole);hole=run;}
         }
-        if (run!=UINT32_MAX && run_material!=entering && links<=kReliefChain) {move(run,hole);hole=run;}
-        move(relief_sources_[source].at,hole);
+        move(at_source,hole);
     }
     // Whatever is left is confined.
     for (std::uint32_t i=0;i<relief_sources_.size();++i) {
@@ -6547,19 +6857,19 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
                     for (int dy=-radius;dy<=radius && !found;++dy)
                         for (int dx=-radius;dx<=radius && !found;dx+=(std::abs(dy)==radius ? 1 : 2*radius)) {
                             if (probes==config_.relocation_probe_budget && vent_) {spent=true;continue;}
-                            if (probes==config_.relocation_probe_budget) return exhausted(at);
+                            if (probes==config_.relocation_probe_budget) return exhausted(probes,at);
                             ++probes;++metrics_.relocation_probes;
                             if (!resident(x+dx,y+dy)) {++motion_diagnostic_.destination_outside;continue;}
                             const auto to=static_cast<std::size_t>(y+dy-wb.y)*wb.width+static_cast<std::size_t>(x+dx-wb.x);
                             if (proposed_mask_[to]) {++motion_diagnostic_.destination_structural;continue;}
                             if (reserved_destinations_[to]) {++motion_diagnostic_.destination_reserved;continue;}
                             if (ingress_exclusion_[to]) {++motion_diagnostic_.destination_ingress;continue;}
-                            if (occupied(x+dx,y+dy)) {++motion_diagnostic_.destination_immutable;continue;}
+                            if (immutable_occupied(x+dx,y+dy)) {++motion_diagnostic_.destination_immutable;continue;}
                             if (stored(x+dx,y+dy)!=Material::Empty) {++motion_diagnostic_.destination_occupied;continue;}
                             if (relocations_.size()==relocations_.capacity()) {
                                 refused_at=at;predicate="relocation_inventory_capacity";return Outcome::Capacity;
                             }
-                            reserve(to);relocations_.push_back({x,y,x+dx,y+dy,inspect_world(x,y)});found=true;
+                            reserve_destination(static_cast<std::uint32_t>(to));relocations_.push_back({x,y,x+dx,y+dy,inspect_world(x,y)});found=true;
                         }
             }
             if (!found && vent_ && vented_.size()<vented_.capacity()) {vented_.push_back(at);found=true;}
@@ -8364,7 +8674,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         entry_material_.capacity()*sizeof(std::uint16_t)+(mask_words_.capacity()+accepted_words_.capacity())*sizeof(std::uint64_t)+room_.capacity()*sizeof(Room)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
         facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*(4U+2U*sizeof(BodyFacts::Run)))+
         relief_step_.capacity()+relief_root_.capacity()*sizeof(std::uint16_t)+relief_sources_.capacity()*sizeof(ReliefSource)+
-        (relief_seen_.capacity()+relief_level_.capacity()+relief_exits_.capacity())*sizeof(std::uint32_t)+
+        (relief_seen_.capacity()+relief_level_.capacity()+relief_exits_.capacity()+relief_tiles_.capacity())*sizeof(std::uint32_t)+
         protected_contact_sweeps_.capacity()*sizeof(ProtectedContactSweep)+
         protected_motion_claims_.capacity()*sizeof(ProtectedMotionClaim)+
         protected_motion_serial_scratch_.capacity()*sizeof(std::uint64_t)+
