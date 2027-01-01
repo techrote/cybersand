@@ -117,6 +117,13 @@ Case make_case(Rng& rng) {
             wave.hybrid.gravity = pick(rng, 1, 16);
         }
     }
+    if (pick(rng, 0, 3) == 0 && wave.hybrid.enabled == 0) { // distance detail, at the scale of these small Worlds
+        wave.lod = 1;
+        wave.lod_near = pick(rng, 0, 120); wave.lod_far = wave.lod_near + pick(rng, 0, 200); wave.lod_band = pick(rng, 0, 64);
+        wave.lod_hold = pick(rng, 0, 12); wave.lod_lively = pick(rng, 0, 1) * pick(rng, 1, 2000); wave.lod_far_period = pick(rng, 1, 4);
+        wave.lod_crumb = pick(rng, 0, 1) * pick(rng, 1, 64); wave.lod_crumb_limit = pick(rng, 0, 20000);
+    }
+    if (pick(rng, 0, 3) == 0) { wave.rest_ripple = pick(rng, 1, 400); wave.rest_ripple_ticks = pick(rng, 1, 30); }
     c.bodies = pick(rng, 0, 2) == 0 ? pick(rng, 1, 3) : 0;
     c.regions = pick(rng, 0, 7) == 0;
     return c;
@@ -177,6 +184,10 @@ void run_seed(std::uint64_t seed, int ticks) {
                     else world.set(xx, yy, kind == 0 ? Material::Empty : kind == 1 ? Material::Wall : Material::Water);
                 }
             });
+        }
+        if (c.config.wave_flow.lod != 0 && tick % 11 == 0) { // the camera wanders, or jumps
+            const RectI64 view{pick(rng, -200, c.width), pick(rng, -200, c.height), 64, 64};
+            both([&](World& w) { require(w.set_wave_interests(std::span<const RectI64>(&view, 1)), "interest refused"); });
         }
         if (c.regions && tick % 17 == 5) {
             const RectI64 region{pick(rng, 0, c.width / 2), pick(rng, 0, c.height / 2), pick(rng, 64, c.width), pick(rng, 64, c.height)};

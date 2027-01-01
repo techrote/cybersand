@@ -125,7 +125,7 @@ void World::write_transferred_water(std::int64_t x, std::int64_t y, std::uint16_
     invalidate_pressure_input(target.chunk, target.local_x, target.local_y, target.local_x, target.local_y,
                               before != after);
     chunk->changed_this_tick = true;
-    mark_cell_dirty(*chunk, target.local_x, target.local_y);
+    mark_water_moved(*chunk, target.local_x, target.local_y);
     wake_cell_neighborhood(x, y);
     dirty_discovery_cell(x, y, soliding::ProducerReason::DirectMutation);
 }
@@ -405,7 +405,7 @@ bool World::deposit_ballistic_parcel(BallisticParcel& parcel, std::int64_t cx, s
             cell.set_epoch(update_epoch_);
             invalidate_pressure_input(target.chunk, target.local_x, target.local_y, target.local_x, target.local_y, false);
             chunk->changed_this_tick = true;
-            mark_cell_dirty(*chunk, target.local_x, target.local_y);
+            mark_water_moved(*chunk, target.local_x, target.local_y);
             wake_cell_neighborhood(tx, ty);
             remaining -= amount;
             ++l.deposit_writes;

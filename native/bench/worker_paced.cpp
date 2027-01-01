@@ -8,13 +8,6 @@
 // usage: worker_paced SCENE [workers=1,2,4,6,8,12] [ticks=300] [warm=60]
 //                     [frames=2] [frame_ms=4] [repeat=2] and the scene options
 //                     of wave_renaissance
-#define main wave_renaissance_main
-#include "wave_renaissance.cpp"
-#undef main
-
-#include <atomic>
-#include <thread>
-
 #if defined(_WIN32)
 #define NOMINMAX
 #include <windows.h>
@@ -24,6 +17,13 @@
 #else
 #include <ctime>
 #endif
+
+#define main wave_renaissance_main
+#include "wave_renaissance.cpp"
+#undef main
+
+#include <atomic>
+#include <thread>
 
 namespace {
 double process_cpu_ms() {

@@ -5,6 +5,7 @@
 #include <atomic>
 #include <bit>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -65,20 +66,24 @@ struct WorkerDispatchOptions {
 
 // Finds the team that finishes one kind of dispatch soonest by trying a
 // slightly different one now and then, both in turn so that a changing load
-// reaches them alike. A larger team must be clearly faster to be kept; a
-// smaller one only as fast. Decides who runs jobs, never what they compute.
+// reaches them alike. Single times scatter widely beside a running game, so a
+// trial goes on until the pairs agree well enough, and an unclear one changes
+// nothing. A larger team must be clearly faster to be kept; a smaller one only
+// as fast. Decides who runs tasks, never what they compute.
 class TeamTrial {
 public:
     // The team for the next dispatch, at most `most`.
     [[nodiscard]] std::uint32_t next(std::uint32_t most) noexcept {
         most = std::max(most, 1U);
-        if (team_ == 0U) team_ = (most + 1U) / 2U;
+        // Never the whole of a large pool before it has shown that it helps.
+        if (team_ == 0U) team_ = std::min(most, std::max(kFirstTeam, most / 2U));
         if (team_ > most) { team_ = most; stop(); }
         if (other_ > most) stop();
         if (other_ == 0U && rest_ == 0U && most > 1U) {
             other_ = step(most);
             if (other_ == team_) { grow_ = !grow_; other_ = step(most); }
             taken_ = 0U;
+            sum_ = squares_ = 0.0;
         }
         return other_ != 0U && others_turn(taken_) ? other_ : team_;
     }
@@ -86,28 +91,31 @@ public:
     // What the dispatch given by next() took.
     void took(std::uint64_t ns) noexcept {
         const auto sample = static_cast<std::uint32_t>(std::min<std::uint64_t>(ns, 0xFFFFFFFFU));
+        if (other_ == 0U || !others_turn(taken_)) watch_load(sample);
         if (other_ == 0U) {
-            // One stall of the machine is not a change of load, two long ones are.
-            const auto believed = std::min<std::uint64_t>(sample, std::uint64_t{expected_} * 2U);
-            expected_ = expected_ == 0U ? sample : static_cast<std::uint32_t>((std::uint64_t{expected_} * 3U + believed) / 4U);
-            // A different load may want a different team.
-            if (judged_ != 0U && (expected_ / 3U > judged_ / 2U || judged_ / 3U > expected_ / 2U)) {
-                judged_ = expected_;
-                patience_ = kShortRest;
-                rest_ = 0U;
-            }
             if (rest_ != 0U) --rest_;
             return;
         }
-        (others_turn(taken_) ? with_other_ : with_team_)[taken_ / 2U] = sample;
-        if (++taken_ < 2U * kPairs) return;
-        const std::uint64_t now = middle(with_team_), then = middle(with_other_);
-        const bool better = other_ > team_ ? then * 100U < now * 96U : then * 100U <= now * 101U;
-        judged_ = expected_ = static_cast<std::uint32_t>(better ? then : now);
-        if (better) {
+        (others_turn(taken_) ? pair_other_ : pair_team_) = sample;
+        if (++taken_ % 2U != 0U) return;
+        // How much longer the other team took, bounded so that one stall of the
+        // machine cannot decide a trial.
+        const double a = pair_team_, b = pair_other_;
+        const double longer = std::clamp(2.0 * (b - a) / std::max(a + b, 1.0), -0.5, 0.5);
+        sum_ += longer;
+        squares_ += longer * longer;
+        const auto pairs = taken_ / 2U;
+        if (pairs < kFewestPairs) return;
+        const double mean = sum_ / pairs;
+        const double spread = std::sqrt(std::max(squares_ / pairs - mean * mean, 0.0) / (pairs - 1U));
+        const double worth = other_ > team_ ? -kGain : kLoss;
+        const bool clearly = mean + kSure * spread < worth, clearly_not = mean - kSure * spread > worth;
+        if (!clearly && !clearly_not && pairs < kMostPairs) return;
+        if (clearly) {
             team_ = other_;
             refused_ = 0U;
             patience_ = kShortRest;
+            expected_ = judged_ = 0U; // measured afresh with the new team
         } else {
             grow_ = !grow_;
             // Neither more nor fewer: look again later, and ever less often.
@@ -120,26 +128,35 @@ public:
     [[nodiscard]] std::uint32_t expected_ns() const noexcept { return expected_; }
 
 private:
-    static constexpr std::uint32_t kPairs = 4, kShortRest = 16, kLongRest = 512;
-    using Samples = std::array<std::uint32_t, kPairs>;
+    static constexpr std::uint32_t kFirstTeam = 8, kFewestPairs = 6, kMostPairs = 32, kShortRest = 32, kLongRest = 1024;
+    // More workers must save this share of the time, fewer may cost this much.
+    static constexpr double kGain = 0.03, kLoss = 0.01, kSure = 1.5;
 
     // One of each in every pair, but in the order ABBA BAAB: strict alternation
     // would compare the odd phases of a tick with the even ones.
     static bool others_turn(std::uint32_t turn) noexcept { return (std::popcount(turn) & 1) != 0; }
-    static std::uint64_t middle(Samples samples) noexcept {
-        std::sort(samples.begin(), samples.end());
-        return (std::uint64_t{samples[kPairs / 2U - 1U]} + samples[kPairs / 2U]) / 2U;
-    }
     [[nodiscard]] std::uint32_t step(std::uint32_t most) const noexcept {
         const auto by = std::max(1U, team_ / 4U);
         return grow_ ? std::min(team_ + by, most) : team_ > by ? team_ - by : 1U;
     }
     void stop() noexcept { other_ = 0U; rest_ = 0U; }
 
+    // A different load may want a different team, so look again at once.
+    void watch_load(std::uint32_t sample) noexcept {
+        // One stall of the machine is not a change of load, two long ones are.
+        const auto believed = std::min<std::uint64_t>(sample, std::uint64_t{expected_} * 2U);
+        expected_ = expected_ == 0U ? sample : static_cast<std::uint32_t>((std::uint64_t{expected_} * 7U + believed) / 8U);
+        if (judged_ == 0U) judged_ = expected_;
+        if (expected_ / 3U <= judged_ / 2U && judged_ / 3U <= expected_ / 2U) return;
+        judged_ = expected_;
+        patience_ = kShortRest;
+        rest_ = 0U;
+    }
+
     std::uint32_t team_ = 0, other_ = 0, taken_ = 0, rest_ = 0, patience_ = kShortRest, refused_ = 0;
-    std::uint32_t expected_ = 0, judged_ = 0;
-    bool grow_ = true;
-    Samples with_team_{}, with_other_{};
+    std::uint32_t expected_ = 0, judged_ = 0, pair_team_ = 0, pair_other_ = 0;
+    double sum_ = 0.0, squares_ = 0.0;
+    bool grow_ = false;
 };
 
 // Exclusive external owner. Each dispatch borrows its caller's context only
@@ -251,11 +268,17 @@ private:
     // thread called for an earlier dispatch cannot enlarge a smaller later one.
     static constexpr std::uint32_t kOpen = 1U << 31U, kCallerAsleep = 1U << 30U, kTeamShift = 12U, kJoined = (1U << kTeamShift) - 1U;
 
+    // Keeps what different threads write apart by a full cache line. Padding, not
+    // alignas: over-aligned allocation imports CXXABI_1.3.11, above this
+    // project's Linux runtime floor.
+    struct Separation { std::array<std::byte, 64> line; };
+
     // One per worker, so waking a few never disturbs the rest.
-    struct alignas(64) Seat {
+    struct Seat {
         std::atomic<std::uint32_t> state{kAwake};
         std::mutex mutex;
         std::condition_variable called;
+        [[maybe_unused]] Separation after{};
     };
     // What earlier dispatches of one function say about the next.
     struct TaskCost {
@@ -501,12 +524,15 @@ private:
     TaskFunction function_ = nullptr;
     std::size_t task_count_ = 0;
     std::uint32_t team_ = 1;
-    // Each on its own line: all three change under many threads at once.
-    alignas(64) std::atomic<std::size_t> next_task_{0};
-    alignas(64) std::atomic<std::uint32_t> gate_{0};
+    // Kept apart: all three change under many threads at once.
+    [[maybe_unused]] Separation before_claims_{};
+    std::atomic<std::size_t> next_task_{0};
+    [[maybe_unused]] Separation before_gate_{};
+    std::atomic<std::uint32_t> gate_{0};
     std::atomic<std::uint32_t> next_seat_{0};
     std::array<std::atomic<std::uint64_t>,4> participants_{};
-    alignas(64) std::mutex mutex_;
+    [[maybe_unused]] Separation before_mutex_{};
+    std::mutex mutex_;
     std::condition_variable start_condition_;
     std::condition_variable done_condition_;
     std::atomic<bool> stopping_{false};

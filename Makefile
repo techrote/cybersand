@@ -179,7 +179,7 @@ native-work-profile-test: $(BUILD_DIR)/test_native_work_profile
 # WAVE-MT-001 wave_flow_v1: standalone regressions (own main; not part of TEST_SOURCES).
 # PUBPRES actual-task context retirement uses the production private pool class.
 # Test-only delayed-worker hooks are absent from native application builds.
-.PHONY: worker-pool-test worker-pool-sanitize worker-pool-thread-sanitize
+.PHONY: worker-pool-test worker-pool-sanitize worker-pool-thread-sanitize worker-policy-test worker-pool-cost worker-paced
 
 $(BUILD_DIR)/test_persistent_worker_pool: native/src/persistent_worker_pool.hpp native/tests/test_persistent_worker_pool.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread native/tests/test_persistent_worker_pool.cpp -o $@
@@ -198,6 +198,22 @@ worker-pool-sanitize: $(BUILD_DIR)/test_persistent_worker_pool_sanitized
 
 worker-pool-thread-sanitize: $(BUILD_DIR)/test_persistent_worker_pool_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_worker_pool_tsan
+
+$(BUILD_DIR)/test_worker_policy: godot/native_extension/worker_policy.hpp native/tests/test_worker_policy.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread native/tests/test_worker_policy.cpp -o $@
+
+worker-policy-test: $(BUILD_DIR)/test_worker_policy
+	./$(BUILD_DIR)/test_worker_policy
+
+$(BUILD_DIR)/worker_pool_cost: native/src/persistent_worker_pool.hpp native/bench/worker_pool_cost.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -DNDEBUG -pthread native/bench/worker_pool_cost.cpp -o $@
+
+worker-pool-cost: $(BUILD_DIR)/worker_pool_cost
+
+$(BUILD_DIR)/worker_paced: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/worker_paced.cpp native/bench/wave_renaissance.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/worker_paced.cpp -o $@
+
+worker-paced: $(BUILD_DIR)/worker_paced
 
 .PHONY: task-completion-world-test task-completion-world-sanitize
 $(BUILD_DIR)/test_task_completion_world: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_task_completion_world.cpp | $(BUILD_DIR)
@@ -725,6 +741,7 @@ clean:
 	rm -f $(addprefix $(BUILD_DIR)/, \
 		render_copy_benchmark physics_characterisation physics_characterisation_sanitized \
 		test_persistent_worker_pool test_persistent_worker_pool_sanitized test_persistent_worker_pool_tsan \
+		test_worker_policy worker_pool_cost worker_paced \
 		test_task_completion_world test_task_completion_world_sanitized \
 		test_wave_flow test_wave_flow_sanitized test_wave_flow_tsan wave_mt_matrix \
 		test_wave_empty_derived test_wave_empty_derived_sanitized \
