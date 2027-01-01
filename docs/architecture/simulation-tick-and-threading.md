@@ -356,15 +356,16 @@ and hash limits belong in [determinism](determinism-and-boundary-transfers.md).
 
 Source: [PersistentWorkerPool](../../native/src/persistent_worker_pool.hpp).
 
-N configured workers are the calling thread and N-1 pool threads. The caller
-takes tasks too, so N workers never means N+1 busy threads.
+N configured workers never mean more than N busy threads. In a short dispatch
+the calling thread is the first worker and starts at once. In one expected to
+last longer than `stand_aside_ns` it sleeps, and a pool thread takes its place.
 
-1. The caller closes over the task count, the context and a team size. The team
-   is never larger than the tasks, the configured workers or the host's logical
-   processors. Beyond two, a further worker is called only if each would still
-   get a useful share of the work, estimated from what the same kind of
-   dispatch cost before. A sleeping worker must be worth more than one that is
-   still awake.
+1. The caller writes down the tasks, the context and a team size. The team is
+   never larger than the tasks, the configured workers, the host's logical
+   processors or the dispatch's own `most`. Two workers always share a dispatch
+   of several tasks. Each further one is called only if every worker would still
+   get a useful share, estimated from what the same function cost before. A
+   sleeping worker must be worth more than one that is still awake.
 2. It opens the dispatch and calls seats in order. The first seats are always
    used first, so the remaining threads of a large pool stay asleep.
 3. A called thread joins by one atomic step while the dispatch is open. Joining
@@ -374,6 +375,17 @@ takes tasks too, so N workers never means N+1 busy threads.
    to sleep; it may join a newer dispatch, never an old one.
 5. A worker watches for the next pass for a short bounded time, then sleeps. A
    thread that was not called does not watch.
+
+A dispatch may ask for its team by `trial` instead, as the Wave solve does. Its
+tasks wait for one another, so time spent in them says nothing about what one
+more worker is worth. `TeamTrial` compares the wall time of whole dispatches: now
+and then it runs pairs, one with the current team and one with a team a quarter
+larger or smaller, in the order ABBA BAAB. It starts from eight workers, or half
+of a larger capacity. A trial ends after 4 to 16 pairs, as soon as they agree
+well enough; an unclear one changes nothing. More workers must save 3%, fewer may
+cost 1%. After two refusals it rests, for 32 dispatches at first and up to 1,024,
+and it starts afresh when the load changes by half. Tasks are claimed in index
+order in every case.
 
 Who runs a task never affects results: tasks write disjoint storage and merges
 run in task order on the caller. `participating_workers()` counts the distinct
