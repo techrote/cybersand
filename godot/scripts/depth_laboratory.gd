@@ -13,6 +13,7 @@ const Structures = preload("res://scripts/workbench_structures_document.gd")
 const EXTENT := Vector2i(1024,512)
 const FLOOR := 430
 const STEEL := 62
+const SKIN := 58 | (1 << 16)
 const CONCRETE := 58
 const PLATE := 268
 const GRATE := 274
@@ -56,7 +57,7 @@ static func map() -> Dictionary:
 		kit.play(x,28,12,206,STEEL,45)
 		kit.play(x-8,226,28,8,STEEL,44)
 	# Twins.
-	_room(kit,20,28,236,402,STEEL | (120 << 16),28)
+	_room(kit,20,28,236,402,SKIN,28)
 	kit.play(TWIN[0][0],TWIN[0][1],TWIN[0][2],TWIN[0][3],STEEL,121)
 	kit.rear(TWIN[1][0],TWIN[1][1],TWIN[1][2],TWIN[1][3],STEEL | (121 << 16))
 	kit.rear(TWIN[2][0],TWIN[2][1],TWIN[2][2],TWIN[2][3],STEEL | (121 << 16),"effects")
@@ -64,7 +65,7 @@ static func map() -> Dictionary:
 	for x: int in range(48,188,20): kit.rear(x,214,2,18,28)
 	kit.rear(40,214,150,2,28)
 	# Catalogue.
-	_room(kit,268,28,236,402,STEEL | (44 << 16),PLATE)
+	_room(kit,268,28,236,402,STEEL | (120 << 16),PLATE)
 	for step: Array in STEPS: kit.play(step[0],FLOOR-step[2],step[1],step[2],step[3])
 	kit.play(284,300,64,7,STEEL,44)
 	kit.rear(276,120,220,8,28)
@@ -73,7 +74,7 @@ static func map() -> Dictionary:
 	kit.rear(376,196,58,44,STEEL | (7 << 16))
 	kit.rear(382,202,46,22,CYAN)
 	# Gallery.
-	_room(kit,516,28,200,402,STEEL | (120 << 16),PLATE)
+	_room(kit,516,28,200,402,SKIN,PLATE)
 	kit.play(HANGER[0],HANGER[1],HANGER[2],HANGER[3],STEEL,45)
 	kit.play(PIN[0],PIN[1],PIN[2],PIN[3],74)
 	kit.play(SLAB[0],SLAB[1],SLAB[2],SLAB[3],STEEL,44)
@@ -84,7 +85,7 @@ static func map() -> Dictionary:
 	kit.rear(536,324,160,10,STEEL | (121 << 16))
 	kit.rear(552,262,120,3,WHITE)
 	# Machines, dark against what shines behind them.
-	_room(kit,728,28,142,402,STEEL | (44 << 16),28)
+	_room(kit,728,28,142,402,CONCRETE,28)
 	_housing(kit,736,36,96,"scripted")
 	_housing(kit,780,30,132,"scripted")
 	_housing(kit,818,42,78,"scripted")

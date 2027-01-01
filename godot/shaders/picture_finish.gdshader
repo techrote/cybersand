@@ -18,6 +18,7 @@ uniform float clock = 0.0;
 uniform float bloom = 0.0;
 uniform float haze = 0.0;
 uniform float shafts = 0.0;
+uniform float dusk = 1.0;                    // 0 when there is no daylight left for mist to hold
 uniform float exposure = 1.0;
 uniform float contrast = 1.0;
 uniform float colour = 1.0;
@@ -35,7 +36,7 @@ void fragment() {
 		if (haze > 0.0 && kind < 0.05) {
 			// Only what lies behind the Play layer recedes. It gathers low and drifts slowly.
 			float low = smoothstep(0.0, 1.0, uv.y), drift = noise(point / vec2(210.0, 70.0) + vec2(clock * 0.02, 0.0)) * 0.6 + noise(point / vec2(90.0, 34.0) - vec2(clock * 0.035, 0.0)) * 0.4;
-			vec3 mist = vec3(0.30, 0.35, 0.42) * (0.35 + 0.65 * dot(textureLod(picture, vec2(0.5), 8.0).rgb, vec3(0.33))) + air.rgb * 0.25;
+			vec3 mist = vec3(0.30, 0.35, 0.42) * dusk * (0.35 + 0.65 * dot(textureLod(picture, vec2(0.5), 8.0).rgb, vec3(0.33))) + air.rgb * 0.25;
 			c = mix(c, mist, clamp(haze * (0.12 + 0.45 * low) * (0.55 + 0.9 * drift), 0.0, 0.85));
 		}
 		if (shafts > 0.0 && open) {

@@ -52,17 +52,19 @@ void main() {
 		imageStore(cascade, here, vec4(sum * 0.25, 1.0)); return;
 	}
 	if (any(greaterThanEqual(here, n))) return;
-	vec2 from = (vec2(first(0) + here) + 0.5) * float(s); vec3 sum = vec3(0.0); vec2 lean = vec2(0.0); float weight = 0.0;
+	vec2 from = (vec2(first(0) + here) + 0.5) * float(s);
+	// How much of this probe's own place is open air. Light is stored multiplied by it, so a plain filtered read of the field
+	// divided by this share never mixes in what a probe buried in a wall made of it. A buried one is not worth any rays.
+	vec2 at = (from - vec2(push.origin)) / float(push.medium); float body = 0.0; int r = max(s / push.medium, 1);
+	for (int y = 0; y < r; ++y) for (int x = 0; x < r; ++x) body += texelFetch(glow, clamp(ivec2(floor(at - float(r) * 0.5 + vec2(x, y) + 0.5)), ivec2(0), textureSize(glow, 0) - 1), 0).a;
+	float open = clamp(1.0 - body / float(r * r), 0.0, 1.0); open *= open;
+	if (open < 0.002) { imageStore(cascade, here, vec4(0.0)); imageStore(way, here, vec4(0.0)); return; }
+	vec3 sum = vec3(0.0); vec2 lean = vec2(0.0); float weight = 0.0;
 	for (int dir = 0; dir < 16; ++dir) {
 		float angle = (float(dir) + 0.5) / 16.0 * TURN; vec2 to = vec2(cos(angle), sin(angle)); vec3 through, light = walk(from, to, push.near, push.far, push.stride, through);
 		light += through * beyond(from, dir); sum += light; float w = max(light.r, max(light.g, light.b)); lean += to * w; weight += w;
 	}
 	sum /= 16.0; lean = weight > 1e-5 ? lean / weight : vec2(0.0);
-	// How much of this probe's own place is open air. Light is stored multiplied by it, so a plain filtered read of the field
-	// divided by this share never mixes in what a probe buried in a wall made of it.
-	vec2 at = (from - vec2(push.origin)) / float(push.medium); float body = 0.0; int r = max(s / push.medium, 1);
-	for (int y = 0; y < r; ++y) for (int x = 0; x < r; ++x) body += texelFetch(glow, clamp(ivec2(floor(at - float(r) * 0.5 + vec2(x, y) + 0.5)), ivec2(0), textureSize(glow, 0) - 1), 0).a;
-	float open = clamp(1.0 - body / float(r * r), 0.0, 1.0); open *= open;
 	vec4 now = vec4(sum * open, open), turn = vec4(lean * open, open, 1.0); ivec2 was = here + push.moved;
 	if (push.keep > 0.0 && all(greaterThanEqual(was, ivec2(0))) && all(lessThan(was, n))) {
 		// A cell that opened or closed starts afresh.

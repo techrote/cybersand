@@ -7,13 +7,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENGINE = os.environ.get('GODOT_BIN') or r'C:\Godot47\Godot_v4.7-stable_win64_console.exe'
 SCENES = {
+    'night-works': dict(breakable=True, views=[[200, 182, 480, 270, 'door'], [540, 20, 480, 270, 'roof']], steps=[['still', 'shut'], ['blast', 435, 328, 6], ['run', 90], ['still', 'open']]),
+    'night-garden': dict(breakable=True, views=[[430, 180, 480, 270, 'hall'], [200, 182, 480, 270, 'door']]),
     'depth-lab': dict(breakable=True, views=[[20, 180, 480, 270, 'twins'], [500, 176, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 616, 118, 8], ['run', 42], ['still', 'falling'], ['run', 200], ['still', 'settled']]),
     'pressure': dict(views=[[700, 420, 480, 270, 'decks'], [1380, 600, 480, 270, 'mill']]),
     'industry': dict(views=[[500, 300, 480, 270, 'machines']]),
     'acidfall': dict(views=[[2600, 445, 1460, 882, 'city']]),
     'greenglass': dict(breakable=True, views=[[1120, 250, 480, 270, 'gallery']], steps=[['still', 'intact'], ['blast', 1318, 357, 8], ['run', 45], ['still', 'falling'], ['run', 240], ['still', 'settled']]),
     'freight': dict(views=[[600, 300, 640, 360, 'quay']]),
-    'shelterlit': dict(views=[[800, 500, 480, 270, 'shelter']]),
+    'chemworks': dict(views=[[700, 500, 480, 270, 'works']]),
+    'arsenal': dict(views=[[900, 600, 480, 270, 'foundry']]),
 }
 ARMS = {'default': {}}
 

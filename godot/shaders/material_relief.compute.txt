@@ -36,7 +36,8 @@ layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
 	ivec4 turn;                                                                  // work everything out afresh, frame number, cells a texel of the medium (0: glowing things are separate lamps), cells between probes
-	vec4 area;                                                                   // strength of glowing surfaces, softness of placed shadows
+	vec4 area;                                                                   // strength of glowing surfaces, softness of placed shadows, cells the window moved since light was last worked out
+	vec4 mood;                                                                   // colour a lit surface gives back, strength of living light
 	ivec2 dress; int quality; int loose;                                         // whole cells the dressing sits from the Play grid; the rest of a cell is for the last step
 } push;
 const int TILE = 16;
@@ -404,7 +405,7 @@ vec3 shine(ivec4 f) {
 		vec4 range = texelFetch(look_lut, ivec2(6, f.z), 0), live = texelFetch(look_lut, ivec2(5, f.z), 0);
 		if (range.y > range.x && live.a > 0.05) glow += live.rgb * live.a * clamp((float(f.w) - range.x) / (range.y - range.x), 0.0, 1.0);
 	}
-	return glow;
+	return is_leaf(kind_of(f.x)) ? glow * push.mood.y : glow;
 }
 // About one tube in fourteen is failing: long steady spells, then a stutter. Fire is left to breathe on its own.
 float flicker(ivec2 tile) {
@@ -416,6 +417,14 @@ void tile_stage(ivec2 at) {
 	ivec2 tile = push.origin / TILE + at;
 	if (any(greaterThanEqual(tile * TILE, push.world))) return;
 	vec3 colour = vec3(0.0); vec2 centre = vec2(0.0); float total = 0.0, flames = 0.0, clouds = 0.0;
+	if (push.turn.z > 0) {
+		// The area light needs no lamps here. Only flame and cloud are counted, for the cells that look for them.
+		for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
+			vec3 c = texelFetch(cells, min(tile * TILE + ivec2(x, y), push.world - 1), 0).rgb; int m = byte_of(c.r) | (byte_of(c.b) << 8);
+			flames += float(m == 6 || (c.g > 0.0 && m != 0 && trait(m, 4).a > 0.5)); clouds += float(m == 4 || m == 22);
+		}
+		imageStore(tile_colour, tile, vec4(0.0, 0.0, 0.0, flames)); imageStore(tile_place, tile, vec4(0.0, 0.0, 0.0, clouds)); return;
+	}
 	for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
 		ivec4 f = front(tile * TILE + ivec2(x, y)); if (f.y > 1) continue;                      // back walls and the vista do not light the room
 		vec3 glow = shine(f); float s = max(glow.r, max(glow.g, glow.b)); flames += float(f.x == 6 || (f.y == 0 && f.w > 0 && trait(f.x, 4).a > 0.5)); clouds += float(f.y == 0 && (f.x == 4 || f.x == 22));
@@ -431,8 +440,18 @@ void tile_stage(ivec2 at) {
 // What light meets on its way through the picture, for radiance_field.compute.txt. Play alone stands in the way; a sign on
 // the dressing gives light into the room and hides nothing. A body is opaque a cell in, a pane takes its colour, and a
 // glowing body shines from its face.
+const float GAIN = 5.0;                                     // the field's light, in the units the lamps and the picture use
 void medium_stage(ivec2 at) {
 	int s = push.turn.z; vec3 given = vec3(0.0), lost = vec3(0.0); float body = 0.0;
+	// What arrived here last time goes on from here, in the colour of what it fell on. Nothing lit, nothing given back: this
+	// can carry light round a corner but never make any. Divided by the gain the field is shown with, every round returns well
+	// under two thirds of the last at any setting, so it always dies out.
+	vec3 back_ = vec3(0.0); ivec2 was_at = at * s + s / 2 + ivec2(push.area.zw), here = push.origin + at * s + s / 2;
+	if (push.mood.x > 0.0 && push.turn.x != 2 && all(greaterThanEqual(was_at, ivec2(0))) && all(lessThan(was_at, push.size))) back_ = imageLoad(lit, was_at).rgb * push.mood.x / (GAIN * max(push.area.x, 0.05));
+	if (back_.r + back_.g + back_.b > 0.0 && on(8)) {
+		// The wall behind faces the whole room, so a beam across it lights the room a little.
+		ivec4 w = front(min(here, push.world - 1)); if (w.y > 0) { ivec4 b = w.y == 1 ? w : behind(here - push.dress); if (b.x != 0) given += back_ * (0.35 + 0.65 * trait(b.x, 3).rgb) * 0.0011 * float(s * s); }
+	}
 	for (int y = 0; y < s; ++y) for (int x = 0; x < s; ++x) {
 		ivec2 p = push.origin + at * s + ivec2(x, y); if (any(greaterThanEqual(p, push.world))) continue;
 		if (piece_at(p)) { lost += vec3(3.0 * push.shadow); body += 1.0; continue; }
@@ -442,9 +461,10 @@ void medium_stage(ivec2 at) {
 			float k = kind_of(f.x); vec4 t = trait(f.x, 3);
 			float stops = is_leaf(k) ? 0.16 : k > 0.6 ? (t.a > 0.05 ? mix(0.34, 0.05, t.a) : 3.2) : k > 0.4 ? 0.035 : k > 0.25 ? 0.05 : 0.02;
 			if (k > 0.6 && !is_leaf(k)) body += 1.0;
+			if (k > 0.6) glow += back_ * (0.3 + 0.7 * t.rgb) * 0.30;
 			sum = max(sum, stops); lost += stops * push.shadow * (stops < 1.0 ? vec3(1.0) + 3.0 * (vec3(1.0) - t.rgb) : vec3(1.0)); 
 			// Fire, melt and lit panels shine through their own depth. Faint matter must not add up to a lamp merely by being deep.
-			if (k < 0.6) glow *= smoothstep(0.10, 0.55, max(glow.r, max(glow.g, glow.b))) * 0.5;
+			if (k < 0.6 || (k > 0.97 && stops < 1.0)) glow *= smoothstep(0.10, 0.55, max(glow.r, max(glow.g, glow.b))) * 0.5;
 		}
 		given += glow * sum;
 	}
@@ -604,7 +624,7 @@ void light_stage(ivec2 at) {
 	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE; vec3 sum = vec3(0.0), from = vec3(0.0); float weight = 0.0;
 	int REACH = reach_tiles();
 	if (push.turn.z > 0) {
-		vec3 toward; vec3 c = gather(vec2(at) + 0.5, piece_at(p) || kind_of(play_at(p)) > 0.6, toward) * push.area.x * 5.0; float w = max(c.r, max(c.g, c.b));
+		vec3 toward; vec3 c = gather(vec2(at) + 0.5, piece_at(p) || kind_of(play_at(p)) > 0.6, toward) * push.area.x * GAIN; float w = max(c.r, max(c.g, c.b));
 		sum += c; from += toward * w; weight += w;
 	}
 	for (int word = 0; word < 6; ++word) for (uint bits = nearby[word]; bits != 0u; bits &= bits - 1u) {
@@ -680,7 +700,7 @@ void main() {
 	bool resting = push.turn.x == 0 && ((gl_WorkGroupID.x + gl_WorkGroupID.y + uint(push.turn.y)) & 1u) != 0u;
 	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
-	if (push.stage == 5) { if (!resting && all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) medium_stage(at); return; }
+	if (push.stage == 5) { if (all(lessThan(at, (push.size + push.turn.z - 1) / push.turn.z))) medium_stage(at); return; }
 	if (push.stage == 2) find_sources();
 	if (push.stage == 4) {
 		if (gl_LocalInvocationIndex == 0u) group_mask = 0u;

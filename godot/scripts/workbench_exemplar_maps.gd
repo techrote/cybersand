@@ -19,10 +19,12 @@ const DISTRICTS := {
 	"flooded-foundry":[preload("res://scripts/cableworks_foundry.gd"),"Flooded Foundry"],
 	"hanging-city":[preload("res://scripts/cableworks_city.gd"),"The Hanging City"],
 }
-const DEMOLITION := ["depth-lab","pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
+const DEMOLITION := ["depth-lab","night-works","night-garden","pressure","industry","equipment-lab","deckwalker","glasshouse","cableworks","flooded-foundry","hanging-city","expedition","tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["night-works","Night Works","Almost nothing is lit, and what is not lit is black. Blast the amber pin at 435,328 with radius 6 and the corridor lamp reaches the hall."],
+	["night-garden","Night Garden","The same building in flower: living light, a moon through the roof and coloured bounce. Same pin, same door."],
 	["depth-lab","Depth Laboratory","Five bays of things that look alike and are not. Picture… has the air. Blast the orange hanger at 612,118 with radius 8."],
 	["cableworks","Cableworks","Swing between the transfer gantries. Amber pins carry rust-red loads. P to play."],
 	["flooded-foundry","Flooded Foundry","A ram above a wet cylinder. Drop a casting across the sluice or send a wave into the lower basin."],
@@ -140,6 +142,7 @@ static func _variant(row: Dictionary) -> Dictionary:
 
 
 static func read(id: String) -> Dictionary:
+	if id in ["night-works","night-garden"]: return preload("res://scripts/nocturne.gd").map(id == "night-garden")
 	if id == "depth-lab": return preload("res://scripts/depth_laboratory.gd").map()
 	if id == "pressure":
 		var district := preload("res://scripts/pressure_district.gd")

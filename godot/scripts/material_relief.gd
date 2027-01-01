@@ -11,7 +11,7 @@ const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each o
 const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0,
-	"area":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"mode":0.0,"select":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
+	"area":0.0,"bounce":0.0,"living":1.0,"motes":0.0,"sky":0.5,"actor":1.0,"show":0.0,"carry":1.0,"soft":1.0,"air":0.0,"aim":0.7,"depth":0.0,"ground":0.0,"rim":0.0,"mode":0.0,"select":0.0,"volume":1.0,"steady":0.6,"far":1.0,"fine":true,"drift":0.7,"settle":0.5,"tint_r":0.10,"tint_g":0.15,"tint_b":0.20}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var pass_ms := 0.0
 var _preview := false
@@ -69,6 +69,7 @@ var _air_view := Texture2DRD.new()
 var _sight_view := Texture2DRD.new()
 var _look_key := []                        # render thread: what the picture of solid ground was last worked out for
 var _look_moved := false
+var _lit_origin := Vector2i.ZERO            # render thread: the window the present light was worked out for
 var _rear: SubViewport                     # outlines of loose parts of the rear layers, made when the first one falls
 
 # Air fades to what was asked for instead of jumping. The map may keep its own, with zones; the player may prefer theirs.
@@ -82,7 +83,7 @@ var _snap := true
 func take(values: Dictionary, at_once: bool = false) -> void:
 	for key: String in values:
 		if key == "follow": follow = bool(values[key])
-		elif CyberAirPresets.RANGES.has(key): _goal[key] = float(values[key])
+		elif key == "ambient" or CyberAirPresets.RANGES.has(key): _goal[key] = float(values[key])
 		else: settings[key] = values[key]
 	_snap = _snap or at_once or frames < 2 or float(settings.still) > 0.0
 
@@ -94,7 +95,7 @@ func map_air() -> Dictionary:
 
 func _fade_air(delta: float, middle: Vector2) -> void:
 	var own := map_air() if follow else {}
-	var goal := CyberAirPresets.at(own,middle) if not own.is_empty() else _goal
+	var goal := CyberAirPresets.at(own,middle,float(_goal.get("ambient",settings.ambient))) if not own.is_empty() else _goal
 	var share := 1.0 if _snap else 1.0-exp(-delta/FADE)
 	_snap = false
 	for key: String in goal:
@@ -282,6 +283,9 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("surface",float(settings.surface))
 	material.set_shader_parameter("light",float(settings.light))
 	material.set_shader_parameter("mirror",float(settings.mirror))
+	material.set_shader_parameter("sky",float(settings.sky))
+	material.set_shader_parameter("motes",float(settings.motes))
+	material.set_shader_parameter("show",int(settings.show))
 	material.set_shader_parameter("foliage",float(settings.foliage))
 	material.set_shader_parameter("clock",_clock())
 	material.set_shader_parameter("flame",float(settings.flame))
@@ -316,7 +320,7 @@ func _process(delta: float) -> void:
 	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
-	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
+	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"actor":float(settings.actor),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	_fade_air(delta,camera+cells*0.5)
 	var level := clampi(int(settings.quality),0,2)
@@ -486,8 +490,9 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		_device.capture_timestamp("light shadow")
 		list = _device.compute_list_begin()
 	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
-	# The lowest quality works the field out every other frame. A window that moved cannot wait.
-	var work_field := area_on and (fresh or tier > 0 or frames % 2 == 0)
+	# The field is worked out every other frame while the window stands and nothing loose moves, and the steadying below bridges
+	# the one between. Fine air follows every frame.
+	var work_field := area_on and (fresh or tier > 1 or not motion.is_empty() or frames % 2 == 0)
 	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4]+([5] if work_field else [])+[2]):
 		if stage == 2 and work_field:
 			_device.compute_list_end()
@@ -505,9 +510,10 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
 		push.append_array(PackedFloat32Array([0.22 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
-		push.append_array(PackedInt32Array([int(fresh or (stage == 3 and wall_moved)),frames,_field.medium if area_on else 0,_field.probe]).to_byte_array())
-		push.append_array(PackedFloat32Array([float(how.area),float(how.soft),0.0,0.0]).to_byte_array())
+		push.append_array(PackedInt32Array([2 if reset and stage == 5 else int(fresh or (stage == 3 and wall_moved)),frames,_field.medium if area_on else 0,_field.probe]).to_byte_array())
+		push.append_array(PackedFloat32Array([float(how.area),float(how.soft),origin.x-_lit_origin.x,origin.y-_lit_origin.y,float(how.bounce),float(how.living),0.0,0.0]).to_byte_array())
 		push.append_array(PackedInt32Array([dress.x,dress.y,level,loose]).to_byte_array())
+		if stage == 2: _lit_origin = origin
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else (size_+Vector2i.ONE*(_field.medium-1))/_field.medium if stage == 5 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
@@ -534,7 +540,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 
 
 static func uses_air(how: Dictionary) -> bool:
-	return float(how.air) > 0.0 or float(how.depth) > 0.0 or float(how.ground) > 0.0 or float(how.rim) > 0.0 or (float(how.mode) > 0.0 and float(how.select) > 0.0)
+	return float(how.air) > 0.0 or float(how.depth) > 0.0 or float(how.ground) > 0.0 or float(how.rim) > 0.0 or float(how.motes) > 0.0 or int(how.show) == 3 or (float(how.mode) > 0.0 and float(how.select) > 0.0)
 
 
 # What the last step needs to know about depth: how far back each layer hangs, and where the pilot is.

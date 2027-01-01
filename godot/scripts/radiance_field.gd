@@ -6,6 +6,7 @@ const SOURCE := "res://shaders/radiance_field.compute.txt"
 const SHRINK := "res://shaders/radiance_shrink.compute.txt"
 # Cells between probes, cells a texel of the medium, cascades. By volume quality.
 const TIERS := [[8,2,3],[4,2,4],[2,1,5]]
+const HALVES := 3                     # a stretch of ray four times as long is walked in steps twice as long
 const FORMAT := RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
 var error := ""
 var probe := 4
@@ -61,7 +62,7 @@ func fit(size_: Vector2i, tier: int) -> bool:
 	_size = size_ if want != [probe,medium,levels] else size_.max(_size)
 	probe = want[0]; medium = want[1]; levels = want[2]
 	var laid := (_size+Vector2i.ONE*(medium-1))/medium
-	for half: int in 3:
+	for half: int in HALVES+1:
 		textures["glow%d" % half] = _new(laid)
 		textures["veil%d" % half] = _new(laid)
 		laid = (laid+Vector2i.ONE)/2
@@ -108,24 +109,24 @@ func run(origin: Vector2i, size_: Vector2i, keep: float, reach: float, reset: bo
 	_origin = origin
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_shrink_pipeline)
-	for half: int in 2:
+	for half: int in mini(HALVES,levels-1):
 		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_shrink,0,bind([[0,textures["glow%d" % half],_nearest],[1,textures["veil%d" % half],_nearest],
 			[2,textures["glow%d" % (half+1)]],[3,textures["veil%d" % (half+1)]]])),0)
 		var laid := (size_/(medium << (half+1))+Vector2i.ONE*8)/8
 		_device.compute_list_dispatch(list,laid.x,laid.y,1)
 		_device.compute_list_end()              # the halves are read by the next list, so each has its own
 		list = _device.compute_list_begin()
-		if half == 0: _device.compute_list_bind_compute_pipeline(list,_shrink_pipeline)
+		_device.compute_list_bind_compute_pipeline(list,_shrink_pipeline)
 	_device.compute_list_bind_compute_pipeline(list,_field_pipeline)
 	for level: int in range(levels-1,-1,-1):
-		var half := clampi(level-1,0,2)
+		var half := mini(level,HALVES)
 		var near := float(probe)*((1 << (2*level))-1)/3.0
 		var far := float(probe)*((1 << (2*level+2))-1)/3.0
 		# A little overlap hides the seam where the next cascade's probes stand between these.
 		if level < levels-1: far += float(probe << level)*0.5
 		var out_ := "field0" if level == 0 else "c%d" % level
 		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_field,0,bind([[0,textures["glow%d" % half],_nearest],[1,textures["veil%d" % half],_nearest],
-			[2,textures["c%d" % mini(level+1,levels-1)] if level < levels-1 else textures.glow2,_linear],[3,textures[out_]],[4,textures.way0],
+			[2,textures["c%d" % mini(level+1,levels-1)] if level < levels-1 else textures.veil0,_linear],[3,textures[out_]],[4,textures.way0],
 			[5,textures.field1,_nearest],[6,textures.way1,_nearest]])),0)
 		var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,level,levels-1,probe,medium << half,moved.x,moved.y]).to_byte_array()
 		push.append_array(PackedFloat32Array([1.0/maxf(reach,8.0),0.0 if reset or _fresh else keep,near,far,float(medium << half)]).to_byte_array())

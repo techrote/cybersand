@@ -25,13 +25,18 @@ const AIR_ROWS := [["area","Glowing surfaces","Every lit panel, tube and fire li
 	["drift","Drifting banks","How uneven the air is"],["settle","Lies on floors","Air gathers over solid ground"],
 	["depth","Distance haze","A layer further back loses colour and contrast"],
 	["ground","Shade behind","What stands in front darkens what hangs behind it"],
-	["rim","Edge light","Light behind a body catches its outline"]]
-const SWITCHED := ["area","air","depth","ground","rim"]
+	["rim","Edge light","Light behind a body catches its outline"],
+	["bounce","Colour bounce","Lit surfaces pass light on in their own colour. It carries light round corners and makes none"],
+	["living","Living light","How strongly plants, coral and fungus shine"],
+	["motes","Motes","Specks that show the light they hang in"],
+	["sky","Far view","How much of its painted brightness the sky and the far town keep by themselves. 0 waits for daylight"]]
+const SHOWS := ["Finished picture","Light alone, on grey","What shines by itself","Light in the air","What is left without light ×12"]
+const SWITCHED := ["area","air","depth","ground","rim","bounce","living","motes","sky"]
 const MODES := ["Off","Mark what blocks","Show the way through","Distance alone","Show the facts"]
 const MODE_TIPS := ["The air follows distance and light only","Haze lies on everything that stops a walker","Haze stands in recesses and scenery. Floors and ladders stay clear",
 	"Even air, thicker with every layer","Orange blocks. Green is a one-way deck or ladder. Yellow is loose or liquid. Blue hangs behind"]
-const DEPTH := {"mode":0.0,"select":0.7,"volume":1.0,"far":1.0,"steady":0.6}
-const MOST := {"mode":4.0,"quality":2.0,"volume":2.0,"far":2.0,"soft":2.0,"select":1.5,"steady":1.0}
+const DEPTH := {"actor":1.0,"mode":0.0,"select":0.7,"volume":1.0,"far":1.0,"steady":0.6}
+const MOST := {"actor":1.0,"mode":4.0,"quality":2.0,"volume":2.0,"far":2.0,"soft":2.0,"select":1.5,"steady":1.0}
 const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
 const PREVIEW := "WebGL preview · No shadows, mount damage, material relief or automatic lights."
 const PREVIEW_KEYS := ["ambient", "placed", "torch"]
@@ -44,6 +49,7 @@ var _preset := OptionButton.new()
 var _mode := OptionButton.new()
 var _volume := OptionButton.new()
 var _far := OptionButton.new()
+var _show := OptionButton.new()               # never saved: a way of looking, not a look
 var _tint := ColorPickerButton.new()
 var _air_note := Label.new()
 var _on := CheckButton.new()
@@ -118,7 +124,9 @@ func mount(bench: Control) -> void:
 		slider.step = 0.05
 		slider.custom_minimum_size = Vector2(190,20)
 		slider.tooltip_text = row[3]
-		slider.value_changed.connect(func(v: float) -> void: change(row[0],v))
+		slider.value_changed.connect(func(v: float) -> void:
+			if row[0] == "ambient": _own()
+			change(row[0],v))
 		line.add_child(slider)
 		var figure := Label.new()
 		figure.custom_minimum_size.x = 36
@@ -241,12 +249,16 @@ func _build_air(box: VBoxContainer) -> void:
 		row[0].tooltip_text = row[3]
 		row[0].item_selected.connect(func(i: int) -> void: change(row[2],float(i)))
 		help.add_child(row[0])
+	for text: String in SHOWS: _show.add_item(text)
+	_show.tooltip_text = "Look into the light. Bloom and grading are left out while it is on, and nothing is saved"
+	_show.item_selected.connect(func(i: int) -> void: if is_instance_valid(wb.host.material_relief): wb.host.material_relief.settings.show = float(i))
+	help.add_child(_show)
 	for i: int in MODES.size(): _mode.set_item_tooltip(i,MODE_TIPS[i])
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation",18)
 	_air_page.add_child(grid)
-	for row: Array in AIR_ROWS+[["select","Strength of marking","How strongly the choice above shows"],["steady","Steady air","Smooths light and air over a few frames. 0 follows every frame"]]:
+	for row: Array in AIR_ROWS+[["actor","Actors in the dark","A player and machines keep this much of their colour without light. 0 leaves them as dark as the room"],["select","Strength of marking","How strongly the choice above shows"],["steady","Steady air","Smooths light and air over a few frames. 0 follows every frame"]]:
 		var key: String = row[0]
 		var cells := HBoxContainer.new()
 		var box_: CheckBox = null
@@ -285,7 +297,7 @@ func _own() -> void:
 	if not values.follow or _map_air().is_empty(): return
 	values.follow = false
 	var relief: Variant = wb.host.material_relief
-	if is_instance_valid(relief): for key: String in CyberAirPresets.RANGES: values[key] = float(relief.settings[key])
+	if is_instance_valid(relief): for key: String in ["ambient"]+CyberAirPresets.RANGES.keys(): values[key] = float(relief.settings[key])
 
 
 func _map_air() -> Dictionary:
@@ -295,7 +307,16 @@ func _map_air() -> Dictionary:
 func _pick_preset(i: int) -> void:
 	var ids := CyberAirPresets.NAMES.keys()
 	values.follow = i == ids.size()+1
-	if i < ids.size(): values.merge(CyberAirPresets.values(ids[i]),true)
+	if i < ids.size():
+		values.merge(CyberAirPresets.values(ids[i]),true)
+		# A mood brings its own daylight and gives the former one back when it leaves.
+		var mood: Dictionary = CyberAirPresets.PRESETS[ids[i]]
+		if mood.has(CyberAirPresets.DAY):
+			if not _before.has("ambient"): _before.ambient = values.ambient
+			values.ambient = mood[CyberAirPresets.DAY]
+		elif _before.has("ambient"):
+			values.ambient = _before.ambient
+			_before.erase("ambient")
 	apply()
 
 
@@ -316,7 +337,7 @@ func keep_with_map() -> bool:
 	var now := {}
 	for key: String in CyberAirPresets.RANGES: now[key] = snappedf(float(values[key]) if not values.follow or not is_instance_valid(relief) else float(relief.settings[key]),0.001)
 	air.preset = _preset_of(now,"industrial")
-	air["values"] = {}
+	air["values"] = {CyberAirPresets.DAY:snappedf(float(relief.settings.ambient) if is_instance_valid(relief) else float(values.ambient),0.001)}
 	var base := CyberAirPresets.values(air.preset)
 	for key: String in now: if not is_equal_approx(now[key],base[key]): air["values"][key] = now[key]
 	var done: bool = wb.ensure_strata().set_scenery({"air":air})

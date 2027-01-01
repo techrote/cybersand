@@ -151,7 +151,7 @@ vec4 dressed_face(ivec2 local, vec4 own, int id) {
 			// Loose matter in Play is as solid as the wall it left, so it keeps that wall's tone and outline. Rear debris has neither.
 			float face = 0.0; for (int k = 1; k <= 3; k++) for (int d = 0; d < 4; d++) { vec2 q = d == 0 ? vec2(1.0, 0.0) : d == 1 ? vec2(-1.0, 0.0) : d == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0); if (sampled_material_id(cell + q * float(k), false) == 0) face = max(face, k == 1 ? 1.0 : k == 2 ? 0.45 : 0.2); }
 			vec3 near_light = piece_lamps ? texelFetch(piece_lit, ivec2(clamp(pose_origin + turned(vec2(local) + vec2(0.5)) - piece_window_origin, vec2(1.0), piece_window_size - vec2(2.0))), 0).rgb : vec3(0.0);
-			result += (near_light * (0.30 + base) + vec3(0.035, 0.045, 0.05)) * face * piece_rim * (1.0 - 0.6 * clamp(result, 0.0, 1.0));
+			result += (near_light * (0.30 + base) + vec3(0.035, 0.045, 0.05) * smoothstep(0.0, 0.35, piece_ambient)) * face * piece_rim * (1.0 - 0.6 * clamp(result, 0.0, 1.0));
 			if (piece_mark == 1) result = mix(result, (vec3(0.26, 0.42, 0.50) + near_light * 0.8) * (0.5 + 0.5 * face), clamp(piece_select * (0.13 + 0.45 * face), 0.0, 0.85));
 			if (piece_mark >= 4) { float grey = dot(result, vec3(0.30, 0.59, 0.11)); result = mix(vec3(grey), piece_mark == 5 ? vec3(0.30, 0.95, 0.45) : vec3(1.0, 0.52, 0.22), 0.72) * (0.70 + 0.75 * grey); }
 		}

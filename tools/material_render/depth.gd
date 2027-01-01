@@ -38,7 +38,9 @@ func percentiles(rows: PackedFloat64Array) -> Dictionary:
 	var s := rows.duplicate()
 	s.sort()
 	var n := s.size()
-	return {"n":n,"p50":snappedf(s[n/2],0.001),"p95":snappedf(s[n*95/100],0.001),"p99":snappedf(s[n*99/100],0.001),"worst":snappedf(s[n-1],0.001)}
+	var sum := 0.0
+	for v: float in s: sum += v
+	return {"n":n,"mean":snappedf(sum/n,0.001),"p50":snappedf(s[n/2],0.001),"p95":snappedf(s[n*95/100],0.001),"p99":snappedf(s[n*99/100],0.001),"worst":snappedf(s[n-1],0.001)}
 
 func relief() -> Control: return host.material_relief
 
@@ -55,7 +57,7 @@ func clear_desk(node: Node) -> void:
 
 func set_arm(name_: String) -> void:
 	# A setting an older build does not know is carried and ignored, so one job runs on both.
-	if relief().has_method("take"): relief().take(job.arms[name_].merged({"follow":false}),true)
+	if relief().has_method("take"): relief().take(job.arms[name_].merged({"follow":false}).merged(job.arms[name_],true),true)
 	else: relief().settings.merge(job.arms[name_],true)
 
 func look(view: Array) -> void:

@@ -113,7 +113,7 @@ func _draw_pieces() -> void:
 	var relief: Variant = host.get("material_relief")
 	var light: Dictionary = relief.arriving_light() if is_instance_valid(relief) and relief.visible else {}
 	paint.set_shader_parameter("lamps",not light.is_empty())
-	paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45 if not light.is_empty() else 1.0)
+	paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45*clampf(float(light.get("actor",1.0)),0.0,1.0) if not light.is_empty() else 1.0)
 	for key: String in ["lit","way","window_origin","window_size"]: if light.has(key): paint.set_shader_parameter(key,light[key])
 	for row: Dictionary in _rows:
 		if not _textures.has(row.id): continue
