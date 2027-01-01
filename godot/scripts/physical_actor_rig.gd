@@ -2047,7 +2047,12 @@ func _cable_npc_landing_at(goal: Vector2,state: PhysicsDirectSpaceState2D,from: 
 	var footprint := [-7.0,-4.0,0.0,4.0,7.0] if wide_hauler else [-4.0,0.0,4.0]
 	for x: float in footprint:
 		var origin := goal + Vector2(x, 0)
-		var hit := state.intersect_ray(PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions))
+		var floor_query := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0,22), TERRAIN_MASK, _exclusions)
+		# A blocked shoulder can contain a footprint ray's start, even while
+		# the four head/centre point samples are clear. Keep that collision
+		# (zero inside-hit normal), rather than seeing through it to the floor.
+		floor_query.hit_from_inside = true
+		var hit := state.intersect_ray(floor_query)
 		if hit.is_empty() or Vector2(hit.normal).y > -0.6: return {}
 		if (rig_id == &"cw_hauler" or static_only) and not _static_hit(hit): return {}
 		if rig_id == &"cw_trihex" and not _static_hit(hit): stage_static=false
