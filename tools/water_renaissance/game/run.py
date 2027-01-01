@@ -45,9 +45,9 @@ def play(args, side, case, label):
     out = args.out / label
     out.mkdir(parents=True, exist_ok=True)
     env.update(CYBERSAND_MATERIAL_PUBLICATION="blit", CYBERSAND_SOURCE_REVISION=side, PHOTOS="0",
-               UNCAPPED=str(int(args.uncapped)), LEDGER=str(int(args.ledger)), CASCADE_WORKERS=str(args.workers), CASCADE=case, CASCADE_OUT=str(out))
+               LIVE=args.live or "", UNCAPPED=str(int(args.uncapped)), LEDGER=str(int(args.ledger)), CASCADE_WORKERS=str(args.workers), CASCADE=case, CASCADE_OUT=str(out))
     result = out / (case + ".json")
-    script = HERE / "capture_state.gd"
+    script = HERE / ("live_law.gd" if args.live else "capture_state.gd")
     if case in CANVAS:
         script = HERE / "canvas.gd"
         env.update(CANVAS=CANVAS[case], HZ=str(args.hz), TICKS=str(args.ticks), OUT=str(result))
@@ -101,6 +101,7 @@ def main():
     parser.add_argument("--ticks", type=int, default=900)
     parser.add_argument("--ledger", action="store_true")
     parser.add_argument("--uncapped", action="store_true", help="Busy Worlds cases without display or clock limits")
+    parser.add_argument("--live", choices=("off", "ramp", "once"), help="change the Water law during the flood")
     parser.add_argument("--hold")
     args = parser.parse_args()
     for name in ("root", "engine", "out"):
@@ -119,7 +120,7 @@ def main():
             pass
     for case in args.cases:
         label = time.strftime("%H%M%S") + "-" + ("rev" if args.reverse else "fwd") + ("-ledger" if args.ledger else "") + \
-            ("-uncapped" if args.uncapped else "") + (f"-w{args.workers}" if args.workers else "") + (f"-hz{args.hz}" if case in CANVAS else "")
+            ("-uncapped" if args.uncapped else "") + (f"-live-{args.live}" if args.live else "") + (f"-w{args.workers}" if args.workers else "") + (f"-hz{args.hz}" if case in CANVAS else "")
         rows = {side: play(args, side, case, f"{label}/{side}") for side in sides}
         summary = {side: canvas_summary(row) if case in CANVAS else row["summary"] for side, row in rows.items()}
         census = [[[r[0], *r[2:]] for r in row["turns"]] + row["releases"] if case not in CANVAS else 0 for row in rows.values()]
