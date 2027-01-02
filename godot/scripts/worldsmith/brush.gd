@@ -451,6 +451,17 @@ func _edge(extent: Vector2i) -> void:
 		for y: int in size.y: for x: int in size.x: if not inside.has_point(Vector2i(x,y)): shut[id][y*size.x+x] = 1
 
 
+# Where something was drawn, as stretches of the list. Most of a stroke's area is never touched,
+# and asking a whole stretch at once costs next to nothing.
+const STRETCH := 48
+static func touched(mine: PackedInt32Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for big: int in range(0,mine.size(),STRETCH*16):
+		if mine.slice(big,big+STRETCH*16).count(-1) == mini(STRETCH*16,mine.size()-big): continue
+		for from: int in range(big,mini(big+STRETCH*16,mine.size()),STRETCH): if mine.slice(from,from+STRETCH).count(-1) != mini(STRETCH,mine.size()-from): out.append(from)
+	return out
+
+
 ## Another brush over the same stroke, which finds what was just drawn as its ground. It grows on
 ## it, hangs from it, or wears it. A layer that only tones keeps to this stroke's own cells.
 func _with(row: Dictionary) -> void:
@@ -470,13 +481,16 @@ func _with(row: Dictionary) -> void:
 	next.noise.seed = int(row.get("seed",1))*7919+13
 	next.dice.seed = int(row.get("seed",1))*104729+KINDS.keys().find(row.brush)
 	for id: String in layers:
-		next.ground[id] = ground[id].duplicate()
-		for i: int in size.x*size.y:
-			var v: int = layers[id][i]
-			if v < 0: continue
-			next.ground[id][i*3] = v & 255
-			next.ground[id][i*3+1] = v >> 8 & 255
-			next.ground[id][i*3+2] = v >> 16 & 255
+		var raw: PackedByteArray = ground[id].duplicate()
+		var drawn: PackedInt32Array = layers[id]
+		for from: int in touched(drawn):
+			for i: int in range(from,mini(from+STRETCH,drawn.size())):
+				var v := drawn[i]
+				if v < 0: continue
+				raw[i*3] = v & 255
+				raw[i*3+1] = v >> 8 & 255
+				raw[i*3+2] = v >> 16 & 255
+		next.ground[id] = raw
 		var mine := PackedInt32Array()
 		mine.resize(size.x*size.y)
 		mine.fill(-1)
@@ -484,7 +498,10 @@ func _with(row: Dictionary) -> void:
 	next.call("_"+str(row.brush))
 	var tone: bool = KINDS[row.brush][2] == "tone"
 	for id: String in layers:
-		for i: int in size.x*size.y: if next.layers[id][i] >= 0 and (not tone or layers[id][i] > 0): layers[id][i] = next.layers[id][i]
+		var over: PackedInt32Array = next.layers[id]
+		var under: PackedInt32Array = layers[id]
+		for from: int in touched(over): for i: int in range(from,mini(from+STRETCH,over.size())): if over[i] >= 0 and (not tone or under[i] > 0): under[i] = over[i]
+		layers[id] = under
 
 
 # Lighter or darker along the stroke, by the faces each stock has. Never another stock.
@@ -507,7 +524,7 @@ func _shaded() -> void:
 	for i: int in 101: shift.append(curve_at(curves[SHADE],i/100.0)-1.0)
 	for id: String in layers:
 		var mine: PackedInt32Array = layers[id]
-		for i: int in mine.size():
+		for from: int in touched(mine): for i: int in range(from,mini(from+STRETCH,mine.size())):
 			if mine[i] <= 0: continue
 			var by := shift[int(near[(i/size.x/8)*wide+(i%size.x)/8]*100.0)]
 			if absf(by) < 0.05: continue
@@ -567,12 +584,10 @@ func _finish(recipe: Dictionary, extent_: Vector2i) -> Dictionary:
 	var high := Vector2i(-1,-1)
 	for id: String in layers:
 		var mine: PackedInt32Array = layers[id]
-		for y: int in size.y:
-			if mine.slice(y*size.x,(y+1)*size.x).count(-1) == size.x: continue
-			for x: int in size.x:
-				if mine[y*size.x+x] < 0: continue
-				low = low.min(Vector2i(x,y))
-				high = high.max(Vector2i(x,y))
+		for from: int in touched(mine): for i: int in range(from,mini(from+STRETCH,mine.size())):
+			if mine[i] < 0: continue
+			low = low.min(Vector2i(i%size.x,i/size.x))
+			high = high.max(Vector2i(i%size.x,i/size.x))
 	if high.x < 0: return {"error":{"dress":"Nothing here to hold on to.","tone":"Nothing here that this changes.","open":"Nothing here to open."}.get(KINDS[recipe.brush][2],"No room here.")}
 	var box := Rect2i(low,high-low+Vector2i.ONE)
 	var asset := Assembly.fresh(KINDS[recipe.brush][0],box.size)

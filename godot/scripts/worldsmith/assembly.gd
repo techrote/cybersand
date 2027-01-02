@@ -769,7 +769,8 @@ static func picture(asset: Dictionary, most := 192) -> Image:
 		if not asset.rear.has(id): continue
 		for box: Array in asset.rear[id].cells: image.fill_rect(rect(box),ink(int(box[4])).darkened({"background":0.62,"scripted":0.34,"effects":0.15}[id]))
 	for box: Array in asset.play.cells: image.fill_rect(rect(box),ink(int(box[4])))
-	for front: Dictionary in asset.structures.foreground: image.fill_rect(rect(front.box),ink(int(front.material)).lightened(0.08))
+	for front: Dictionary in asset.structures.foreground: if front.physical: image.fill_rect(rect(front.box),ink(int(front.material)).lightened(0.08))
+	for actor: Dictionary in asset.get("crew",[]): for c: Vector2i in Crew.cells(actor): if Rect2i(Vector2i.ZERO,size).has_point(c): image.set_pixelv(c,Color("75d9c6"))
 	for light: Dictionary in asset.lights: image.fill_rect(Rect2i(int(light.at[0])-2,int(light.at[1])-2,5,5),Color.html(light.colour))
 	var factor := minf(1.0,float(most)/maxi(size.x,size.y))
 	if factor < 1.0: image.resize(maxi(1,roundi(size.x*factor)),maxi(1,roundi(size.y*factor)),Image.INTERPOLATE_LANCZOS)

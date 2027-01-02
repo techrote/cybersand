@@ -147,6 +147,12 @@ func run() -> void:
 	await stroke("Broken canopy",curve([Vector2(1330,100),Vector2(1390,86),Vector2(1480,120)]),{"width":54},9)
 	await stroke("Broken canopy",curve([Vector2(90,116),Vector2(160,86),Vector2(214,104)]),{"width":46},12)
 	await stroke("Creeping rootlets",curve([Vector2(1322,90),Vector2(1420,104),Vector2(1530,122)]),{},14,{"plane":"scripted"})
+	# What came later: tendrils along the roofs, pale rings on old wood, stone that grew in the loft,
+	# and a floor to the wood above.
+	for creep: Array in [[Vector2(930,392),Vector2(1060,372),Vector2(1190,360)],[Vector2(1030,800),Vector2(1180,784),Vector2(1350,800)],[Vector2(250,556),Vector2(400,530),Vector2(540,556)]]: await stroke("Climbing tendrils",curve(creep),{"long":80,"density":0.6},int(creep[0].x))
+	await stroke("Old lichen",curve([Vector2(970,520),Vector2(1040,440),Vector2(1120,470)]),{"width":70},14)
+	await stroke("Druse",curve([Vector2(1590,300),Vector2(1650,306),Vector2(1706,296)]),{"long":20,"thick":6},15)
+	for floor_: Array in [[Vector2(20,110),Vector2(110,112),Vector2(210,112)],[Vector2(790,104),Vector2(980,92),Vector2(1170,84)],[Vector2(1340,96),Vector2(1560,104),Vector2(1770,120)]]: await stroke("Forest floor",curve(floor_),{"tall":9,"density":0.5},int(floor_[0].x))
 	# 7. Light that grows here. Few, and each where it is needed.
 	await glow("Lantern caps",Vector2i(930,530),"ffcf86",330.0,2.3)
 	await glow("Lantern caps",Vector2i(1424,520),"9fe8c4",270.0,1.9,true)

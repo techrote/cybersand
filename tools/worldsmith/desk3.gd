@@ -66,7 +66,7 @@ func run() -> void:
 	sweep(between(Vector2i(1060,560),Vector2i(1300,486)))
 	smith.brushes.add_layer("moss")
 	smith.brushes.add_layer("curtain")
-	smith.brushes._ui.r_width_2.value = 0.5
+	smith.brushes.shape("width","Thins out")
 	smith.brushes.process(0.3)
 	smith.brushes.show_four()
 	smith.brushes._ui.bend.button_pressed = true

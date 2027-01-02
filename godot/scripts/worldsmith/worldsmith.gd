@@ -1095,7 +1095,7 @@ func _needs(entry: Dictionary, asset: Dictionary) -> String:
 	if not here.is_empty():
 		var now := library.digest_of(entry)
 		var old: int = here.filter(func(r: Dictionary) -> bool: return r.link.digest != now).size()
-		out.append("%d linked here%s" % [here.size(),", %d in an older form" % old if old > 0 else ""])
+		return ("Brings "+" · ".join(out)+"\n" if not out.is_empty() else "")+"%d linked here%s" % [here.size(),", %d in an older form" % old if old > 0 else ""]
 	return "Brings "+" · ".join(out) if not out.is_empty() else "Stands on its own."
 
 

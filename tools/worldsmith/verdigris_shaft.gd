@@ -79,6 +79,12 @@ func run() -> void:
 	await stroke("cutaway",curve([Vector2(1100,360),Vector2(1094,420),Vector2(1102,490)]),{"width":50,"torn":0.8,"bars":0.9},7)
 	for worn: Array in [[Vector2(140,236),Vector2(300,230),Vector2(450,240),Vector2(456,400)],[Vector2(140,450),Vector2(330,446),Vector2(560,452)],[Vector2(630,552),Vector2(850,540),Vector2(1070,552)],[Vector2(120,770),Vector2(350,766),Vector2(590,772)],[Vector2(560,910),Vector2(800,906),Vector2(1030,912)],[Vector2(690,290),Vector2(690,450),Vector2(690,600)],[Vector2(150,1120),Vector2(330,1116),Vector2(530,1120)]]: await stroke("Damp and rust",curve(worn),{"width":70,"density":0.42,"runs":30},int(worn[0].x+worn[0].y))
 	await stroke("Seepage moss",curve([Vector2(150,1250),Vector2(320,1250),Vector2(580,1250)]),{"density":0.3},3)
+	await flatten()
+	# A truss behind the skylight, where it takes no light from what is below; a duct hung from the second
+	# gallery; and the edges of the hull picked out where people pass.
+	await stroke("Roof truss",curve([Vector2(480,104),Vector2(596,104),Vector2(712,104)]),{"width":34},12,{"plane":"scripted"})
+	await stroke("Plant-room duct",curve([Vector2(776,690),Vector2(880,690),Vector2(1020,700)]),{"width":24,"hang":150},13)
+	for edge: Array in [[Vector2(1040,604),Vector2(1040,836)],[Vector2(128,70),Vector2(128,310)],[Vector2(1000,1046),Vector2(1000,1256)]]: await stroke("Worked edges",edge.map(func(p: Vector2) -> Vector2i: return Vector2i(p)),{"width":34,"deep":4},int(edge[0].x))
 	# 8. Light: under each gallery, at each landing, and on the two things worth watching.
 	for at: Array in [[210,462],[420,462],[640,562],[470,782],[620,922],[960,922],[200,1132],[470,1132]]: await lamp("Cage lamp",Vector2i(at[0],at[1]))
 	for at: Array in [[76,380,false],[1000,170,true],[140,1210,false],[980,1100,true],[1020,700,true]]: await lamp("Bulkhead lamp",Vector2i(at[0],at[1]),{"mirror":at[2]})

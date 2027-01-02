@@ -122,7 +122,7 @@ func standing(row: Dictionary) -> Dictionary:
 	var mine: String = library.form_name(id,link.digest)
 	if entry.is_empty(): return {"state":"gone","entry":{},"says":"From “%s”, which is not on the shelf any more.%s" % [link.title," Its form is kept here." if not library.form(link.digest).is_empty() else ""]}
 	var now: bool = library.digest_of(entry) == link.digest
-	var out := {"entry":entry,"state":"now" if now else "pinned" if link.get("pinned",false) else "older","says":"From “%s”, %s%s." % [entry.title,mine,", the present one" if now else ", and there is a newer"]}
+	var out := {"entry":entry,"state":"now" if now else "pinned" if link.get("pinned",false) else "older","says":"From “%s”, %s." % [entry.title,"as the shelf has it" if now else mine+", and there is a newer"]}
 	if link.get("pinned",false): out.says += " Pinned."
 	var own := PackedStringArray()
 	for knob: Dictionary in row.get("knobs",[]):

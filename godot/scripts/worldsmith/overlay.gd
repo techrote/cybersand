@@ -84,6 +84,7 @@ func _draw() -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	if smith.page == "place" and smith.snap > 1 and smith.corner != smith.NOWHERE: _grid()
 	_selection()
+	if smith.page == "select" and not smith.selection.area.has_area(): _changed_cells()
 	match smith.page:
 		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
 		"place":
@@ -97,6 +98,35 @@ func _draw() -> void:
 				_frame(_box(Assembly.rect(row.box)),SKY)
 				_label(_box(Assembly.rect(row.box)).position-Vector2(0,5),row.label,SKY)
 	_hint()
+
+
+# The bodies of the machines in hand, as they would stand.
+func _machines(crew: Array, by: Vector2) -> void:
+	for actor: Dictionary in crew:
+		for box: Dictionary in Assembly.Crew.boxes(actor,by):
+			var x: Vector2 = box.x*box.half.x
+			var y: Vector2 = box.y*box.half.y
+			var shape := PackedVector2Array([to_screen(box.center-x-y),to_screen(box.center+x-y),to_screen(box.center+x+y),to_screen(box.center-x+y)])
+			draw_colored_polygon(shape,Color(0.46,0.85,0.78,0.55))
+			draw_polyline(shape+PackedVector2Array([shape[0]]),MINT,1.0)
+
+
+# What the chosen tones and openings changed: they own no cells, and so have no outline.
+var _laid_key := 0
+var _laid: Array = []
+func _changed_cells() -> void:
+	var key := hash([smith.parts_list.chosen,smith.parts_list.taken])
+	if key != _laid_key:
+		_laid_key = key
+		_laid.clear()
+		for row: Dictionary in smith.parts_list.held().filter(smith.Marks.is_mark):
+			var box: Rect2i = smith.Groups.rect(row)
+			var image := Image.create_empty(box.size.x,box.size.y,false,Image.FORMAT_RGBA8)
+			for layer: Dictionary in smith.Marks.standing(row).values(): for i: int in layer.laid.size(): if layer.laid[i] != smith.Marks.NONE: image.set_pixel(i%box.size.x,i/box.size.x,Color(GOLD,0.5))
+			_laid.append([box,ImageTexture.create_from_image(image)])
+	for row: Array in _laid:
+		draw_texture_rect(row[1],_box(row[0]),false)
+		_frame(_box(row[0]),GOLD)
 
 
 # The grid the piece goes by, near it and no further.
@@ -284,6 +314,7 @@ func _ghost() -> void:
 	for id: String in Assembly.REAR+["play"]:
 		if not _sheets.has(id) or (id == "play" and smith.shown_truly()): continue
 		draw_texture_rect(_sheets[id],_box(area,id if layered else "play"),false,Color(1,1,1,{"background":0.5,"scripted":0.62,"effects":0.5,"play":0.94}[id]))
+	_machines(asset.get("crew",[]),Vector2(smith.corner))
 	var found: Dictionary = smith.found
 	if not found.is_empty() and found.corner == smith.corner:
 		for kind: Array in [["cleared",SKY,0.35],["kept",GOLD,0.4],["replaced",GOLD,0.0],["blocked",CORAL,0.6]]:
