@@ -39,7 +39,8 @@ func build(box: VBoxContainer) -> void:
 	_ui.apart = smith._button(line,"Ungroup",ungroup,"Take it apart into its parts. Nothing drawn changes. Ctrl+Shift+G")
 	_ui.name = smith._button(line,"Rename…",func() -> void:
 		if held().size() == 1: smith._name_dialog(held()[0].title,rename),"Another name for it")
-	_ui.shape = smith._button(line,"Shape…",reshape,"Make this mechanism another size, in its place")
+	line = smith._row(box)
+	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
 	_ui.knobs = VBoxContainer.new()
 	box.add_child(_ui.knobs)
 
@@ -53,7 +54,7 @@ func sync() -> void:
 	_ui.group.disabled = not smith.selection.area.has_area() or (picked.size() == 1 and smith.pieces.whole == picked[0].id)
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
-	_ui.shape.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") == "mechanism"
+	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
 	_settings()
 
 
@@ -170,6 +171,69 @@ func rename(title: String) -> bool:
 	return _commit("Rename "+title,after,"Called “%s”." % title)
 
 
+func rework() -> bool:
+	if held().size() != 1: return false
+	var row: Dictionary = held()[0]
+	match row.get("recipe",{}).get("kind",""):
+		"run": return smith.layout.rework(row)
+		"mechanism": return reshape()
+		"brush":
+			smith.show_page("brush")
+			chosen = [row.id]
+			return smith.brushes.take_up()
+	return smith.say("This was drawn or taken, not made from a recipe.",true)
+
+
+## One kept run as two, cut before its part `n`. Every part keeps its name and its place, and each
+## half can be laid again just as it is.
+func split_run(id: String, laid: Dictionary, n: int) -> bool:
+	var after := rows().duplicate(true)
+	var row := Groups.find(after,id)
+	var kids: Array = after.filter(func(r: Dictionary) -> bool: return r.parent == id)
+	if row.is_empty() or n < 1 or n >= laid.parts.size() or kids.size() != laid.parts.size(): return smith.say("This run no longer has all its parts, so it cannot be split by them.",true)
+	var two := row.duplicate(true)
+	two.id = Groups.fresh_id()
+	two.title = (str(row.title).left(60)+" 2")
+	var from: Vector2i = laid.asked[0]
+	var cut: Array = laid.spots[n].key.split(",")
+	var at := from+Vector2i(int(cut[0]),int(cut[1]))
+	# The legs on either side of the cut.
+	var legs: int = laid.roles.slice(0,n).count("corner")+1
+	var halves := [laid.asked.slice(0,legs)+[at],[at]+laid.asked.slice(legs)]
+	for half: int in 2:
+		var one: Dictionary = [row,two][half]
+		var own: Array = kids.slice(0,n) if half == 0 else kids.slice(n)
+		var got := Groups.together(own)
+		for kid: Dictionary in own: kid.parent = one.id
+		one.area = [got.area.position.x,got.area.position.y,got.area.size.x,got.area.size.y]
+		one.masks = {}
+		for layer: String in got.masks: if got.masks[layer].count(1) > 0: one.masks[layer] = Groups.pack(got.masks[layer])
+		for key: String in ["ties","hung","zones","lamps"]:
+			one[key] = []
+			for kid: Dictionary in own: one[key].append_array(kid[key].duplicate(true))
+		var open := []
+		for kid: Dictionary in own: open.append_array(kid.sockets)
+		one.sockets = open.filter(func(a: Dictionary) -> bool: return not open.any(func(b: Dictionary) -> bool: return Assembly.mates(a,b))).duplicate(true)
+		var local := func(p: Vector2i) -> Array: return [p.x-got.area.position.x,p.y-got.area.position.y]
+		one.recipe.route = halves[half].map(local)
+		one.recipe.tees = row.recipe.tees.filter(func(t: Array) -> bool: return true) if half == 0 else []
+		one.recipe["tail" if half == 0 else "head"] = false
+		if half == 1: one.recipe.erase("start")
+		one.recipe.parts = {}
+		var span := range(0,n) if half == 0 else range(n,laid.parts.size())
+		for i: int in span:
+			var key: Array = laid.spots[i].key.split(",")
+			var p: Vector2i = from+Vector2i(int(key[0]),int(key[1]))-halves[half][0]
+			one.recipe.parts["%d,%d" % [p.x,p.y]] = laid.parts[i].asset.title
+		one.erase("knobs")
+	two.recipe.tees = []
+	var world: Array = laid.tees if laid.has("tees") else []
+	for half: int in 2: [row,two][half].recipe.tees = world.filter(func(t: Array) -> bool: return (t[0] < n) == (half == 0)).map(func(t: Array) -> Array: return [t[1].x-[row,two][half].area[0],t[1].y-[row,two][half].area[1]])
+	after.insert(after.find(row)+1,two)
+	chosen = [two.id]
+	return _commit("Split "+row.title,after,"Two runs. What is drawn is as it was.")
+
+
 ## The chosen mechanism in hand, to be drawn in another size where it stands.
 func reshape() -> bool:
 	var row: Dictionary = held()[0]
@@ -183,6 +247,8 @@ func reshape() -> bool:
 	var drawn: Dictionary = made.asset.play
 	var mine: bool = Assembly.raster(smith.draft.play,Assembly.size_of(smith.draft)) != Assembly.raster({"cells":drawn.cells,"carve":[]},Assembly.size_of(made.asset))
 	if not smith.put_instead(Assembly.tuned(made.asset,now),Groups.rect(row).position): return false
+	smith.lifted.same = true
+	smith._sync()
 	if mine: smith.say("You have drawn in this one. Putting another in its place replaces that too.",true)
 	return true
 

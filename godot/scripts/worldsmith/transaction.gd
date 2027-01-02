@@ -34,7 +34,7 @@ static func _fresh_id(id: String) -> String:
 
 
 ## Names are given here and only here, so a preview or a refusal never uses one up.
-static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> RefCounted:
+static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable, same := {}) -> RefCounted:
 	var out: RefCounted = load("res://scripts/worldsmith/transaction.gd").new()
 	out.wb = bench
 	out.token = Crypto.new().generate_random_bytes(12).hex_encode()
@@ -47,13 +47,21 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> 
 		var after := before.duplicate(true)
 		for table: String in ["regions","joins","foreground"]:
 			for row: Dictionary in plan.structures[table]:
-				out.identities[row.id] = _fresh_id(row.id)
+				out.identities[row.id] = same.names[row.id] if same.get("names",{}).has(row.id) else _fresh_id(row.id)
+		# What keeps its name keeps its place in the list, and what an author had set on it.
+		var held := {}
+		if not same.is_empty(): for table: String in ["regions","joins","foreground"]: for row: Dictionary in after[table]: held[row.id] = row
 		for table: String in ["regions","joins","foreground"]:
 			for row: Dictionary in plan.structures[table]:
 				var copy := row.duplicate(true)
 				copy.id = out.identities[row.id]
 				if copy.has("joins"): copy.joins = copy.joins.map(func(id: String) -> String: return out.identities[id])
-				after[table].append(copy)
+				if held.has(copy.id):
+					var own: Dictionary = held[copy.id]
+					var set_: bool = row.id in same.get("settled",[])
+					if not set_: own.clear()
+					for key: String in copy: if not set_ or key in ["a","b","ma","mb","box","material"]: own[key] = copy[key]
+				else: after[table].append(copy)
 		for rule: Dictionary in plan.structures.materials:
 			if not after.materials.any(func(own: Dictionary) -> bool: return int(own.material) == int(rule.material)): after.materials.append(rule.duplicate(true))
 		out.structures = {"before":before,"after":after}
@@ -62,7 +70,7 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> 
 		out.lights = {"before":before,"after":CyberLightFixtures.canonical(before+plan.lights)}
 	if not plan.get("groups",[]).is_empty():
 		var held: Array = bench.applied.get(Groups.KEY,[]).duplicate(true)
-		out.pieces = {"before":held,"after":held.duplicate(true)+Groups.renamed(plan.groups,out.identities)}
+		out.pieces = {"before":held,"after":held.duplicate(true)+Groups.renamed(plan.groups,out.identities,same.get("ids",{}))}
 	if not plan.surfaces.is_empty():
 		var before: Dictionary = bench.strata.surfaces().duplicate(true)
 		out.surfaces = {"before":before,"after":before.merged(plan.surfaces,true)}
@@ -128,6 +136,10 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 				var is_it: bool = now.id == after[i].id or (now.id == "whole" and after[i].id == lifted.get("whole",""))
 				if not is_it: continue
 				for key: String in ["area","masks","lamps","sockets"]: after[i][key] = now[key].duplicate(true)
+				# A recipe that no longer says how this was made is dropped. One that turned along stays.
+				if after[i].has("recipe") and not now.has("recipe"): after[i].erase("recipe")
+				elif now.has("recipe"): after[i].recipe = now.recipe.duplicate(true)
+				if after[i].has("link") and (lifted.get("turns",0) != 0 or lifted.get("mirror",false)): after[i].link.merge(Groups.turned_by(after[i].link,lifted.turns,lifted.mirror),true)
 				if now.id == "whole" and now.has("knobs"): after[i].knobs = now.knobs.duplicate(true)
 				break
 		out.pieces = {"before":before,"after":after}
@@ -135,9 +147,18 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 
 
 ## One piece instead of another, in the same place: the old one's parts go, the new one's come in
-## under names of their own.
-static func replacing(bench: Control, plan: Dictionary, lifted: Dictionary, gone: Dictionary, fence_now: Callable) -> RefCounted:
-	var out: RefCounted = from_plan(bench,plan,fence_now)
+## under names of their own. When it is the `same` piece made again, it stays that piece: its
+## name, the parts of it that did not change, and everything set on those.
+static func replacing(bench: Control, plan: Dictionary, lifted: Dictionary, gone: Dictionary, fence_now: Callable, same := false) -> RefCounted:
+	var match_ := {}
+	if same:
+		match_ = Groups.matching(plan.groups,bench.applied.get(Groups.KEY,[]),lifted)
+		match_.settled = []
+		for row: Dictionary in match_.kept: match_.settled.append_array(row.ties+row.hung+row.zones)
+	var out: RefCounted = from_plan(bench,plan,fence_now,match_)
+	if same:
+		gone = gone.duplicate()
+		for id: String in match_.names.values(): gone.erase(id)
 	var held: Dictionary = bench.applied.get("structures",{})
 	if not held.is_empty() and not gone.is_empty():
 		if out.structures.is_empty(): out.structures = {"before":held.duplicate(true),"after":held.duplicate(true)}
@@ -147,7 +168,24 @@ static func replacing(bench: Control, plan: Dictionary, lifted: Dictionary, gone
 		if out.lights.is_empty(): out.lights = {"before":before,"after":before.duplicate(true)}
 		_dim(out.lights.after,lifted.asset.lights,lifted.area.position)
 	out.label = str(plan.title)
-	_forget(out,bench,lifted.get("pieces",[]))
+	if not same:
+		_forget(out,bench,lifted.get("pieces",[]))
+		return out
+	# The old rows go, the new ones stand where the piece stood in the list and in its group.
+	var rows: Array = out.pieces.before
+	var whole := Groups.find(rows,lifted.get("whole",""))
+	var fresh: Array = out.pieces.after.slice(rows.size())
+	for row: Dictionary in fresh:
+		var was := Groups.find(rows,row.id)
+		if row.id == whole.get("id","?"):
+			row.parent = whole.parent
+			row.title = whole.title
+			if whole.has("link") and not row.has("link"): row.link = whole.link.duplicate(true)
+		elif not was.is_empty(): for key: String in ["knobs","link","recipe"]: if was.has(key): row[key] = was[key].duplicate(true)
+	var at: int = rows.find(whole)
+	var left: Array = out.pieces.after.slice(0,rows.size()).filter(func(g: Dictionary) -> bool: return g.id not in lifted.pieces)
+	at = clampi(rows.slice(0,maxi(at,0)).filter(func(g: Dictionary) -> bool: return g.id not in lifted.pieces).size(),0,left.size())
+	out.pieces.after = left.slice(0,at)+fresh+left.slice(at)
 	return out
 
 

@@ -451,12 +451,20 @@ func look_at(area: Rect2i) -> void:
 	wb._set_view(Vector2((area.get_center()-size_/2).clamp(Vector2i.ZERO,extent-size_)),size_)
 
 
-## Another piece where the selection stands. The old one goes and the new one comes in one step.
-func put_instead(asset: Dictionary, at := NOWHERE) -> bool:
+## The selection is about to be made again or to give way. It stays where it is until then.
+## `same`: what comes is this piece still, and keeps its name.
+func take_down(same := true) -> bool:
 	if not pick_up(): return false
+	if not blocked.is_empty(): return say("%s %s" % [blocked[0].id,blocked[0].why],true)
 	var why := _tethered()
 	if not why.is_empty(): return say(why,true)
-	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"instead":true}
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"instead":true,"same":same and not str(pieces.whole).is_empty()}
+	return true
+
+
+## Another piece where the selection stands. The old one goes and the new one comes in one step.
+func put_instead(asset: Dictionary, at := NOWHERE) -> bool:
+	if not take_down(false): return false
 	corner = at if at != NOWHERE else Transaction.Groups.instead(draft,asset,selection.area.position)
 	take_in_hand(asset,true)
 	pin_at(corner)
@@ -1114,8 +1122,9 @@ func drop() -> void:
 
 
 func _sync_place() -> void:
-	_ui.hand_name.text = ("" if lifted.is_empty() else "Instead: " if lifted.get("instead",false) else "Moving ").to_upper()+str(source.title).to_upper()
-	_ui.go.text = "Place" if lifted.is_empty() else "Put it there" if lifted.get("instead",false) else "Move here"
+	if source.is_empty(): return
+	_ui.hand_name.text = ("" if lifted.is_empty() else "Changing " if lifted.get("same",false) else "Instead: " if lifted.get("instead",false) else "Moving ").to_upper()+str(source.title).to_upper()
+	_ui.go.text = "Place" if lifted.is_empty() else "Change it" if lifted.get("same",false) else "Put it there" if lifted.get("instead",false) else "Move here"
 	_ui.flip.set_pressed_no_signal(mirror)
 	layout.sync()
 	_sync_shape()
@@ -1265,10 +1274,10 @@ func place_now() -> bool:
 		return false
 	_serial += 1
 	_refusal = ""
-	_waiting = {"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
+	_waiting = {"same":lifted.get("same",false),"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
 	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
-		else Transaction.replacing(wb,plan,{"asset":lifted.asset,"area":lifted.area,"pieces":lifted.pieces},placement.going(),placement.fence) if lifted.get("instead",false) \
-		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence)
+		else Transaction.replacing(wb,plan,{"asset":lifted.asset,"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence,lifted.get("same",false)) if lifted.get("instead",false) \
+		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole,"turns":turns,"mirror":mirror},placement.going(),placement.fence)
 	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
 		_waiting = {}
 		return say(str(wb.paint_editor._message),true)
@@ -1320,7 +1329,7 @@ func _answered(token: int, receipt: Dictionary) -> void:
 			hold_one(layout.base)
 			corner = NOWHERE
 		_sync()
-	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "“%s” stands there instead. Ctrl+Z brings the old one back." if job.what == "instead" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
+	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "Changed “%s”. Ctrl+Z puts it back." if job.what == "instead" and job.same else "“%s” stands there instead. Ctrl+Z brings the old one back." if job.what == "instead" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
 
 
 ## The finished picture stands in for the drawn ghost once the pointer rests and nothing is wrong.

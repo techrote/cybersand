@@ -217,7 +217,7 @@ func page_() -> bool:
 	check(mine.all(func(c: Vector2i) -> bool: return now.get_pixelv(c) == was.get_pixelv(c)),"what the hand did is as the hand left it")
 	check(now.get_data() != was.get_data(),"and the rest is new")
 	var held: Array = ui.applied.assemblies
-	check(held.size() == 1 and held[0].recipe.seed == 8 and held[0].id != row.id,"one stroke, not two / %d" % held.size())
+	check(held.size() == 1 and held[0].recipe.seed == 8 and held[0].id == row.id,"the same stroke, and not two / %d" % held.size())
 	check(history()[0] >= 1,"in one step")
 	ui.paint_editor.undo()
 	if not await settled_edit("change undone"): return false

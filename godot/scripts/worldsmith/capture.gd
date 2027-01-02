@@ -116,6 +116,12 @@ static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -
 				if Rect2i(Vector2i.ZERO,size).has_point(Vector2i(copy.at[0],copy.at[1])): asset.sockets.append(copy)
 			if row[0].has("knobs"): asset.knobs = _settings(row[0].knobs,row[0],asset,area.position)
 			if asset.has("knobs") and asset.knobs.is_empty(): asset.erase("knobs")
+			if row[0].has("recipe"):
+				asset.recipe = row[0].recipe.duplicate(true)
+				if asset.recipe.get("kind","") == "run":
+					for key: String in ["route","tees"]: for p: Array in asset.recipe[key]:
+						p[0] += int(row[0].area[0])-area.position.x
+						p[1] += int(row[0].area[1])-area.position.y
 			continue
 		var copy := Groups.moved(row[0],-area.position)
 		if copy.parent == out.whole or not inside.any(func(o: Array) -> bool: return o[0].id == copy.parent): copy.parent = ""

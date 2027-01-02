@@ -14,6 +14,9 @@ const ROLES := ["run","corner","tee","cross","end"]
 
 var family := ""
 var pieces := {}               # role -> [asset, …]
+var _wanted := {}
+var _used := {}                # which of the wanted parts found their place
+var _from := Vector2i.ZERO
 var _turned := {}              # "role:n:turns:mirror" -> {asset, ways} or {}
 
 
@@ -98,7 +101,9 @@ static func _along(by: Vector2i, way: String) -> int:
 	return by.x*step.x+by.y*step.y
 
 
-## options: {seed, ends, every, from, tees}.
+## options: {seed, ends, every, from, tees, parts}.
+##  head, tail: whether each end is closed. Without them, `ends` says it for both.
+##  parts: "x,y" from the route's start -> the title of the piece that goes there, chosen by hand.
 ##  from: a socket {at, facing} the route starts at, instead of a closed end.
 ##  close: false leaves the far end open for the next piece.
 ##  tees: cells beside the route where it should branch. every: a marked length each so many.
@@ -107,12 +112,14 @@ func lay(points: Array, options := {}) -> Dictionary:
 	if not has("run"): return {"error":"Nothing on the shelf continues a run of “%s”. A length has two sockets that face apart." % family}
 	var route := squared(points,options.get("bend",false))
 	if route.size() < 2: return {"error":"Drag further."}
-	var out := {"parts":[],"route":route,"open":[],"notes":[],"roles":[]}
+	var out := {"parts":[],"route":route,"open":[],"notes":[],"roles":[],"spots":[],"tees":[]}
 	var dice := RandomNumberGenerator.new()
 	dice.seed = int(options.get("seed",1))
 	var way := way_of(route[1]-route[0])
 	var at: Vector2i = route[0]
-	var ends: bool = options.get("ends",true)
+	var ends: bool = options.get("head",options.get("ends",true))
+	_wanted = options.get("parts",{})
+	_used = {}
 	if options.has("from"):
 		if options.from.facing != way: return {"error":"It leaves that socket to the %s." % options.from.facing}
 		at = Structures.point(options.from.at)+Assembly.step(way)
@@ -124,13 +131,16 @@ func lay(points: Array, options := {}) -> Dictionary:
 			if route.size() > 2: route[1] = Vector2i(at.x,route[1].y)
 			else: route[1].x = at.x
 		route[0] = at
-	elif ends and has("end"):
+	_from = route[0]
+	if not options.has("from") and ends and has("end"):
 		var caps := facing("end",[way])
 		if caps.is_empty(): out.notes.append("The end piece cannot face %s, so it stays open." % way)
 		else:
 			# The closed end is part of what was drawn, so it starts where the hand did.
-			var cap: Dictionary = caps[dice.randi()%caps.size()]
-			at = _lay_one(out,cap,"end",at+Assembly.step(way)*(_deep(cap,way)-1)-Structures.point(cap.ways[way].at),way)
+			var cap: Dictionary = _pick(caps,at,dice)
+			at = _lay_one(out,cap,"end",at+Assembly.step(way)*(_deep(cap,way)-1)-Structures.point(cap.ways[way].at),way,at)
+	# As it was asked for, before lengths that do not divide it move its corners a little.
+	out.asked = route.duplicate()
 	var tees: Array = options.get("tees",[]).duplicate()
 	var laid := 0
 	for leg: int in range(1,route.size()):
@@ -143,7 +153,7 @@ func lay(points: Array, options := {}) -> Dictionary:
 			if not has("corner"): return {"error":"“%s” has no corner piece. It can only run straight." % family}
 			var bends := facing("corner",[back(way),next])
 			if bends.is_empty(): return {"error":"No corner of “%s” goes from %s to %s." % [family,way,next]}
-			turn = bends[dice.randi()%bends.size()]
+			turn = _pick(bends,route[leg],dice)
 			var inward := Structures.point(turn.ways[back(way)].at)
 			var outward := Structures.point(turn.ways[next].at)
 			left -= _along(outward-inward,way)
@@ -160,35 +170,63 @@ func lay(points: Array, options := {}) -> Dictionary:
 			var joints := facing("tee",[way,back(way),branch[1]])
 			tees.erase(branch[2])
 			if joints.is_empty(): out.notes.append("No branch of “%s” opens %s here." % [family,branch[1]]); continue
-			var tee: Dictionary = joints[dice.randi()%joints.size()]
+			var tee: Dictionary = _pick(joints,branch[2],dice)
 			var middle := _along(Structures.point(tee.ways[branch[1]].at)-Structures.point(tee.ways[back(way)].at),way)
 			var gone := _fill(out,lengths,at,way,branch[0]-middle,dice,options,laid)
 			if gone.has("error"): return gone
 			laid = gone.laid
 			left -= _along(gone.at-at,way)
-			at = _lay_one(out,tee,"tee",gone.at-Structures.point(tee.ways[back(way)].at),way)
+			at = _lay_one(out,tee,"tee",gone.at-Structures.point(tee.ways[back(way)].at),way,branch[2])
 			left -= _along(at-gone.at,way)
+			out.tees.append([out.parts.size()-1,branch[2]])
 		var tail := {}
-		if leg == route.size()-1 and ends and options.get("close",true) and has("end"):
+		if leg == route.size()-1 and options.get("tail",options.get("ends",true)) and options.get("close",true) and has("end"):
 			var caps := facing("end",[back(way)])
 			if caps.is_empty(): out.notes.append("The end piece cannot face %s, so it stays open." % back(way))
 			else:
-				tail = caps[dice.randi()%caps.size()]
+				tail = _pick(caps,route[leg],dice)
 				left -= _deep(tail,back(way))
 		var filled := _fill(out,lengths,at,way,left,dice,options,laid)
 		if filled.has("error"): return filled
 		laid = filled.laid
 		at = filled.at
 		if not turn.is_empty():
-			at = _lay_one(out,turn,"corner",at-Structures.point(turn.ways[back(way)].at),next)
+			var turning: Vector2i = route[leg]
+			at = _lay_one(out,turn,"corner",at-Structures.point(turn.ways[back(way)].at),next,turning)
 			# What the lengths could not make up moves the rest of the route along with it.
 			route[leg] = _cross(out.parts[-1],turn,back(way),next)
 			if leg+1 < route.size(): route[leg+1] = Vector2i(route[leg+1].x,route[leg].y) if next in ["left","right"] else Vector2i(route[leg].x,route[leg+1].y)
-		elif not tail.is_empty(): at = _lay_one(out,tail,"end",at-Structures.point(tail.ways[back(way)].at),"")
+		elif not tail.is_empty(): at = _lay_one(out,tail,"end",at-Structures.point(tail.ways[back(way)].at),"",route[leg])
 		else: out.open.append({"at":at-Assembly.step(way),"facing":way})
 	out.end = at
+	out.lapsed = _wanted.size()-_used.size()
+	if out.lapsed > 0: out.notes.append("%d chosen %s no longer has its place." % [out.lapsed,"part" if out.lapsed == 1 else "parts"])
 	for tee: Vector2i in tees: out.notes.append("A branch was asked for where the route does not pass.")
 	if out.parts.is_empty(): return {"error":"Drag further. One length is %d cells." % _lengths(way).back().long}
+	return out
+
+
+func _key(at: Vector2i) -> String: return "%d,%d" % [at.x-_from.x,at.y-_from.y]
+
+
+# One of several that would do: the one chosen by hand for this place, or the seed's.
+func _pick(all: Array, at: Vector2i, dice: RandomNumberGenerator) -> Dictionary:
+	var by_seed: Dictionary = all[dice.randi()%all.size()]
+	var key := _key(at)
+	if not _wanted.has(key): return by_seed
+	for got: Dictionary in all: if got.asset.title == _wanted[key]: _used[key] = true; return got
+	return by_seed
+
+
+## The other pieces that fit where a laid part is, by title. {"key", "titles"}.
+func others(laid: Dictionary, n: int) -> Dictionary:
+	var part: Dictionary = laid.parts[n]
+	var spot: Dictionary = laid.spots[n]
+	var out := {"key":spot.key,"titles":[]}
+	for got: Dictionary in _lengths(spot.way) if laid.roles[n] == "run" else facing(laid.roles[n],spot.ways):
+		if got.asset.title in out.titles: continue
+		if laid.roles[n] != "run" or got.long == spot.long: out.titles.append(got.asset.title)
+	if part.asset.title not in out.titles: out.titles.append(part.asset.title)
 	return out
 
 
@@ -206,8 +244,9 @@ static func _cross(part: Dictionary, turn: Dictionary, a: String, b: String) -> 
 
 
 # Puts one piece and says where the next one's socket goes.
-func _lay_one(out: Dictionary, got: Dictionary, role: String, corner: Vector2i, way: String) -> Vector2i:
+func _lay_one(out: Dictionary, got: Dictionary, role: String, corner: Vector2i, way: String, spot: Vector2i) -> Vector2i:
 	out.parts.append({"asset":got.asset,"at":corner})
+	out.spots.append({"key":_key(spot),"way":way,"ways":got.ways.keys(),"long":got.get("long",0)})
 	out.roles.append(role)
 	return corner+Structures.point(got.ways[way].at)+Assembly.step(way) if not way.is_empty() else corner
 
@@ -258,7 +297,9 @@ func _fill(out: Dictionary, lengths: Array, at: Vector2i, way: String, far: int,
 				var most: int = fits[0].long
 				var wide := kinds.values().filter(func(l: Dictionary) -> bool: return l.long*2 >= most)
 				next = wide[dice.randi()%wide.size()]
-		at = _lay_one(out,next,"run",at-Structures.point(next.ways[back(way)].at),way)
+		if _wanted.has(_key(at)):
+			for l: Dictionary in lengths: if l.asset.title == _wanted[_key(at)] and l.long <= maxi(far,next.long): next = l; _used[_key(at)] = true; break
+		at = _lay_one(out,next,"run",at-Structures.point(next.ways[back(way)].at),way,at)
 		far -= next.long
 		laid += 1
 		if out.parts.size() > MOST: return {"error":"That is more than %d pieces. Lay it in parts." % MOST}
@@ -269,7 +310,53 @@ func _fill(out: Dictionary, lengths: Array, at: Vector2i, way: String, far: int,
 func build(title: String, points: Array, options := {}) -> Dictionary:
 	var laid := lay(points,options)
 	if laid.has("error"): return laid
-	return joined(title,laid)
+	var out := joined(title,laid)
+	if out.has("asset"): out.asset.recipe = recipe(family,laid,options,out.at)
+	return out
+
+
+## How a run was laid, in its own coordinates, so that it can be laid again with something changed.
+static func recipe(name: String, laid: Dictionary, options: Dictionary, at: Vector2i) -> Dictionary:
+	var own := func(p: Vector2i) -> Array: return [p.x-at.x,p.y-at.y]
+	var ends: bool = options.get("ends",true)
+	var out := {"kind":"run","version":1,"family":name,"seed":int(options.get("seed",1)),"every":int(options.get("every",4)),
+		"head":options.get("head",ends) and not options.has("from"),"tail":options.get("tail",ends) and options.get("close",true),"route":laid.asked.map(own),"tees":options.get("tees",[]).map(own),"parts":options.get("parts",{}).duplicate()}
+	# Begun at another piece's socket: the same start, without needing that piece to be there.
+	if options.has("from"): out.start = options.from.facing
+	return out
+
+
+static func recipe_problem(r: Variant) -> String:
+	var spots := func(v: Variant) -> bool: return v is Array and v.size() <= 64 and v.all(func(p: Variant) -> bool: return p is Array and p.size() == 2 and p.all(func(n: Variant) -> bool: return (n is int or n is float) and absf(n) < 100000.0))
+	if not r is Dictionary or r.get("kind") != "run" or int(r.get("version",0)) != 1 or not r.get("family") is String or not spots.call(r.get("route")) or r.route.size() < 2 or not spots.call(r.get("tees")) or not r.get("parts") is Dictionary: return "This run was laid by another build."
+	return ""
+
+
+## The options and points to lay a kept run again, where its piece stands now.
+static func again(r: Dictionary, at: Vector2i) -> Dictionary:
+	var back_ := func(p: Array) -> Vector2i: return Vector2i(int(p[0]),int(p[1]))+at
+	var out := {"points":r.route.map(back_),"options":{"seed":int(r.seed),"every":int(r.every),"head":bool(r.head),"tail":bool(r.tail),"tees":r.tees.map(back_),"parts":r.parts.duplicate()}}
+	if r.has("start"): out.options.from = {"at":_less(out.points[0],r.start),"facing":r.start}
+	return out
+
+
+static func _less(p: Vector2i, way: String) -> Array:
+	var q := p-Assembly.step(way)
+	return [q.x,q.y]
+
+
+## A point of a square route somewhere else, and its neighbours along with it so that it stays square.
+static func bent(route: Array, i: int, to: Vector2i) -> Array:
+	var out := route.duplicate()
+	var level := func(a: int, b: int) -> bool: return route[a].y == route[b].y and route[a].x != route[b].x
+	if i > 0:
+		if level.call(i-1,i): out[i-1].y = to.y
+		else: out[i-1].x = to.x
+	if i < route.size()-1:
+		if level.call(i,i+1): out[i+1].y = to.y
+		else: out[i+1].x = to.x
+	out[i] = to
+	return out
 
 
 static func joined(title: String, laid: Dictionary) -> Dictionary:

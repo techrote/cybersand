@@ -7,10 +7,12 @@ const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Runs = preload("res://scripts/worldsmith/runs.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 const MODES := {"one":"One","run":"Run","row":"Row","pair":"Pair"}
 const TIPS := {"one":"Place it once","run":"Drag a route. Lengths, corners and ends of its family are laid along it. Drag on from the end for another leg. Shift+click beside it for a branch.",
 	"row":"Drag from the first to the last. They stand evenly apart.","pair":"The piece and its mirror image"}
 const REACH := 18
+const STICK := 7
 
 var smith: Control
 var mode := "one"
@@ -21,12 +23,26 @@ var from := {}                      # the socket on the map it starts at
 var to := {}                        # and the one it should end at
 var seed_ := 1
 var every := 3
-var ends := true
+var head := true                    # whether the run is closed where it begins, and where it ends
+var tail := true
+var ends: bool:
+	get: return head and tail
+	set(v):
+		head = v
+		tail = v
+var parts := {}                     # pieces chosen by hand, by place along the route
+var picked := -1                    # the laid part that was clicked
+var editing := ""                   # the kept run that is being changed
 var bend := false
 var flip := false
 var gap := 8
 var laid := {}                      # what is being shown
 var dragging := false
+var _grip := -1                     # the corner or end in the hand
+var _was: Array = []                # the route when the hand took hold
+var _press := Vector2i.ZERO
+var _family := ""
+var _title := ""
 var _kits := {}                     # family -> Runs, as the shelf was when last asked
 var _ui := {}
 
@@ -48,9 +64,12 @@ func build(box: VBoxContainer) -> void:
 		seed_ += 1
 		again(),"Another seed. The same seed always gives the same pieces.")
 	line = smith._row(_ui.run_box)
-	_ui.ends = smith._button(line,"Ends",func() -> void:
-		ends = _ui.ends.button_pressed
-		again(),"Close both ends with the family's end piece",true)
+	_ui.head = smith._button(line,"Start",func() -> void:
+		head = _ui.head.button_pressed
+		again(),"Close the start with the family's end piece. Off leaves it open to join.",true)
+	_ui.tail = smith._button(line,"End",func() -> void:
+		tail = _ui.tail.button_pressed
+		again(),"Close the far end. Off leaves it open to join.",true)
 	_ui.bend = smith._button(line,"Other way",func() -> void:
 		bend = _ui.bend.button_pressed
 		again(),"Turn the corner first or last",true)
@@ -58,6 +77,9 @@ func build(box: VBoxContainer) -> void:
 		flip = _ui.flip.button_pressed
 		again(),"Mirror every other one",true)
 	_ui.back = smith._button(line,"Leg off",drop_leg,"Backspace")
+	line = smith._row(_ui.run_box)
+	_ui.swap = smith._button(line,"Swap part",swap_part,"Put another piece that fits where the clicked part is. Click again for the next.")
+	_ui.split = smith._button(line,"Split here",split,"Two runs from one, at the clicked part. Nothing drawn changes.")
 
 
 # A way to place things, kept by name: how it is turned, laid out and what gives way.
@@ -117,14 +139,20 @@ func sync() -> void:
 	for id: String in MODES: _ui[id].set_pressed_no_signal(id == mode)
 	_ui.run.disabled = family().is_empty()
 	_ui.run.tooltip_text = TIPS.run if not family().is_empty() else "This piece has no socket of a family, so nothing continues it."
-	for id: String in ["run","row","pair"]: if not smith.lifted.is_empty(): _ui[id].disabled = true
+	for id: String in ["one","run","row","pair"]: if not smith.lifted.is_empty(): _ui[id].disabled = true
 	_ui.run_box.visible = mode != "one"
 	_ui.dice.visible = mode == "run"
-	_ui.ends.visible = mode == "run"
+	for id: String in ["head","tail","swap"]: _ui[id].visible = mode == "run"
+	_ui.split.visible = mode == "run" and not editing.is_empty()
 	_ui.bend.visible = mode == "run"
 	_ui.back.visible = mode == "run"
 	_ui.flip.visible = mode == "row"
-	_ui.ends.set_pressed_no_signal(ends)
+	_ui.head.set_pressed_no_signal(head)
+	_ui.tail.set_pressed_no_signal(tail)
+	_ui.head.disabled = not from.is_empty()
+	_ui.tail.disabled = not to.is_empty()
+	_ui.swap.disabled = picked < 0 or not laid.has("parts") or picked >= laid.parts.size()
+	_ui.split.disabled = picked < 1 or not laid.has("parts") or picked >= laid.parts.size()
 	_ui.bend.set_pressed_no_signal(bend)
 	_ui.flip.set_pressed_no_signal(flip)
 	_ui.count.text = "mark 1 in %d" % every if mode == "run" and every > 0 else "no marks" if mode == "run" else "%d apart" % gap
@@ -136,6 +164,8 @@ func sync() -> void:
 		for role: String in laid.roles: sums[role] = sums.get(role,0)+1
 		told = ", ".join(sums.keys().map(func(k: String) -> String: return "%d %s" % [sums[k],k]))
 		if not laid.notes.is_empty(): told += "\n"+laid.notes[0]
+		if not editing.is_empty(): told += "\n"+changes_line()
+		elif picked >= 0 and picked < laid.parts.size(): told += "\n%s is picked." % laid.parts[picked].asset.title
 	else: told = kit().line() if mode == "run" else TIPS[mode]
 	_ui.told.text = told
 	_ui.told.add_theme_color_override("font_color",smith.Overlay.CORAL if laid.has("error") else Color("b8cddb"))
@@ -151,6 +181,12 @@ func hold(asset: Dictionary) -> void:
 
 func clear() -> void:
 	points = []
+	parts = {}
+	picked = -1
+	editing = ""
+	_family = ""
+	_title = ""
+	_grip = -1
 	tees = []
 	from = {}
 	to = {}
@@ -160,6 +196,7 @@ func clear() -> void:
 
 
 func family() -> String:
+	if not _family.is_empty(): return _family
 	for socket: Dictionary in base.get("sockets",[]): if not socket.has("join") and socket.kind in ["edge","pipe","decor"] and not str(socket.get("family","")).is_empty(): return socket.family
 	return ""
 
@@ -173,7 +210,7 @@ func kit() -> Runs:
 			if entry.kind != "piece" or not entry.error.is_empty() or name not in entry.get("families",[]): continue
 			var got := Library.read(entry.path)
 			if got.has("asset") and "by hand" not in got.asset.tags: found.append(got.asset)
-		if not found.any(func(a: Dictionary) -> bool: return a.title == base.title): found.append(base)
+		if not base.is_empty() and _family.is_empty() and not found.any(func(a: Dictionary) -> bool: return a.title == base.title): found.append(base)
 		_kits[name] = Runs.new(name,found)
 	return _kits[name]
 
@@ -202,7 +239,7 @@ func drop_leg() -> void:
 
 
 func options() -> Dictionary:
-	var out := {"seed":seed_,"every":every,"ends":ends,"bend":bend,"tees":tees.duplicate()}
+	var out := {"seed":seed_,"every":every,"head":head,"tail":tail,"bend":bend,"tees":tees.duplicate(),"parts":parts.duplicate()}
 	if not from.is_empty(): out.from = from
 	if not to.is_empty(): out.close = false
 	return out
@@ -242,9 +279,10 @@ func again() -> void:
 
 func _settle() -> void:
 	if laid.has("parts"):
-		var made := Runs.joined("%s %s" % [(family() if mode == "run" else str(base.title)).capitalize(),mode],laid)
+		var made := Runs.joined(_title if not _title.is_empty() else "%s %s" % [(family() if mode == "run" else str(base.title)).capitalize(),mode],laid)
 		if made.has("error"): laid = made
 		else:
+			if mode == "run": made.asset.recipe = Runs.recipe(family(),laid,options(),made.at)
 			smith.hold_one(made.asset)
 			smith.pin_at(made.at)
 	if laid.has("error"):
@@ -259,7 +297,16 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 	if mode not in ["run","row"]: return false
 	if event is InputEventMouseMotion:
 		if not dragging or cell.x < 0: return true
-		_reach(_aim(cell,true))
+		if _grip == -2:
+			if Vector2(cell-_press).length() < 5.0 or not editing.is_empty(): return true
+			# Not a click after all: a route of its own.
+			_grip = -1
+			points = [_aim(_press,false)]
+			tees = []
+			parts = {}
+			laid = {}
+		if _grip >= 0: _pull(cell)
+		else: _reach(_aim(cell,true))
 		return true
 	if event.button_index != MOUSE_BUTTON_LEFT: return false
 	if event.pressed:
@@ -269,16 +316,29 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 			again()
 			return true
 		dragging = true
-		# On from where it ended, or afresh.
-		if mode == "run" and points.size() > 1 and Vector2(points[-1]-cell).length() <= REACH: return true
+		_press = cell
+		_grip = -1
+		if mode == "run" and points.size() > 1 and laid.has("parts"):
+			_grip = grip_at(cell)
+			_was = points.duplicate()
+			if _grip >= 0: return true
+			_grip = -2 if part_at(cell) >= 0 or not editing.is_empty() else -1
+			if _grip == -2: return true
 		points = [_aim(cell,false)]
 		tees = []
+		parts = {}
 		laid = {}
 		return true
 	if not dragging: return true
 	dragging = false
+	if _grip == -2:
+		picked = part_at(cell)
+		_grip = -1
+		smith._sync()
+		return true
+	_grip = -1
 	if laid.has("parts"):
-		points = laid.route if laid.has("route") else [points[0],_last]
+		points = laid.asked if laid.has("asked") else [points[0],_last]
 		_settle()
 	else:
 		var why: String = laid.get("error","Drag from where it begins to where it ends.")
@@ -286,6 +346,110 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 		smith._sync()
 		smith.say(why,true)
 	return true
+
+
+## The corner or end under the pointer, in cells that stay the same size on the screen. -1: none.
+func grip_at(cell: Vector2i) -> int:
+	var near := maxf(7.0,10.0/maxf(0.1,(smith.overlay.to_screen(Vector2.RIGHT)-smith.overlay.to_screen(Vector2.ZERO)).x))
+	var best := -1
+	for i: int in points.size():
+		var far := Vector2(points[i]-cell).length()
+		if far <= (near if i < points.size()-1 else maxf(near,REACH)):
+			if best < 0 or far < Vector2(points[best]-cell).length(): best = i
+	return best
+
+
+func part_at(cell: Vector2i) -> int:
+	for i: int in laid.get("parts",[]).size(): if Rect2i(laid.parts[i].at,Assembly.size_of(laid.parts[i].asset)).has_point(cell): return i
+	return -1
+
+
+# A corner takes its two legs along. The end goes on along its leg, or turns off into another.
+func _pull(cell: Vector2i) -> void:
+	if cell == _last and not laid.is_empty(): return
+	_last = cell
+	var route: Array
+	if _grip == _was.size()-1:
+		cell = _aim(cell,true)
+		var level: bool = _was[-1].y == _was[-2].y
+		var across: int = absi(cell.y-_was[-1].y) if level else absi(cell.x-_was[-1].x)
+		var ahead: bool = (cell-_was[-2]).sign() == (_was[-1]-_was[-2]).sign() or across <= Runs.SLACK
+		if across <= Runs.SLACK and ahead: route = _was.slice(0,-1)+[Vector2i(cell.x,_was[-1].y) if level else Vector2i(_was[-1].x,cell.y)]
+		else: route = _was+[cell]
+	else:
+		if _grip == 0: from = {}
+		# Pulled along one leg, it does not take the other off its line.
+		if absi(cell.y-_was[_grip].y) <= STICK: cell.y = _was[_grip].y
+		elif absi(cell.x-_was[_grip].x) <= STICK: cell.x = _was[_grip].x
+		route = Runs.bent(_was,_grip,cell)
+	laid = _plan(route)
+	smith.corner = smith.NOWHERE
+	sync()
+
+
+## A kept run in hand again, as it was laid, to be changed where it stands.
+func rework(row: Dictionary) -> bool:
+	var why := Runs.recipe_problem(row.get("recipe"))
+	if not why.is_empty(): return smith.say(why,true)
+	if not smith.take_down(): return false
+	var was := Runs.again(row.recipe,Vector2i(int(row.area[0]),int(row.area[1])))
+	clear()
+	mode = "run"
+	editing = row.id
+	_family = row.recipe.family
+	_title = row.title
+	_kits.clear()
+	points = was.points
+	tees = was.options.tees
+	parts = was.options.parts
+	seed_ = was.options.seed
+	every = was.options.every
+	head = was.options.head
+	tail = was.options.tail
+	from = was.options.get("from",{})
+	laid = _plan(points)
+	smith.piece = {}
+	smith.page = "place"
+	_settle()
+	return laid.has("parts")
+
+
+## What would become of the kept run: {"kept","added","gone"} as rows.
+func changes() -> Dictionary:
+	if editing.is_empty() or smith.piece.is_empty() or smith.lifted.is_empty(): return {}
+	var now: Array = [Assembly.as_group(smith.piece,"whole")]+smith.piece.get("groups",[])
+	return Groups.matching(now.map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,smith.corner)),Groups.of(smith.wb.applied),smith.lifted)
+
+
+func changes_line() -> String:
+	var got := changes()
+	if got.is_empty(): return ""
+	if got.added.is_empty() and got.gone.is_empty(): return "As it stands. Pull a corner or an end."
+	return "%d parts stay, %d new, %d go." % [got.kept.size(),got.added.size(),got.gone.size()]
+
+
+func swap_part() -> void:
+	if picked < 0 or not laid.has("parts"): return
+	var got := kit().others(laid,picked)
+	if got.titles.size() < 2: smith.say("Nothing else in “%s” fits there." % family(),true); return
+	var now: int = got.titles.find(laid.parts[picked].asset.title)
+	parts[got.key] = got.titles[(now+1)%got.titles.size()]
+	var keep := picked
+	again()
+	picked = keep
+	smith._sync()
+	smith.say("%s there instead." % parts[got.key])
+
+
+func split() -> void:
+	var got := changes()
+	if got.is_empty() or not got.added.is_empty() or not got.gone.is_empty(): smith.say("Put the changed run down first, then split it.",true); return
+	var id := editing
+	var plan := laid
+	var n := picked
+	smith.show_page("select")
+	clear()
+	smith.parts_list.split_run(id,plan,n)
 
 
 var _last := Vector2i.ZERO

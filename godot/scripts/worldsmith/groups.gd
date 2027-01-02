@@ -11,7 +11,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const KEY := "assemblies"
 const MOST := 512
 const KEYS := ["id","title","parent","area","masks","ties","hung","zones","lamps","sockets"]
-const OPTIONAL := ["piece","recipe","knobs"]
+const OPTIONAL := ["piece","recipe","knobs","link"]
 const LAYERS := ["play","background","scripted","effects"]
 const MASK_BYTES := 262144
 const RECIPE_BYTES := 524288
@@ -84,6 +84,7 @@ static func problem(rows: Variant, extent: Vector2i) -> String:
 		if not row.lamps is Array or row.lamps.size() > 64 or not row.lamps.all(func(p: Variant) -> bool: return p is Array and p.size() == 2 and Setup._integer(p[0],0,8192) and Setup._integer(p[1],0,8192)): return "A piece has unreadable lamps."
 		if not row.sockets is Array or row.sockets.size() > 64 or not row.sockets.all(func(s: Variant) -> bool: return s is Dictionary and s.get("at") is Array and s.at.size() == 2 and s.get("id") is String and s.get("facing") is String and s.get("kind") is String): return "A piece has unreadable sockets."
 		if row.has("recipe") and (not row.recipe is Dictionary or JSON.stringify(row.recipe).length() > RECIPE_BYTES): return "A piece has an unreadable recipe."
+		if row.has("link") and (not row.link is Dictionary or not row.link.get("title") is String or not row.link.get("digest") is String or JSON.stringify(row.link).length() > 16384): return "A piece has an unreadable link to the shelf."
 		if row.has("piece") and (not row.piece is String or row.piece.length() > 64): return "A piece has an unreadable origin."
 		if row.has("knobs") and (not row.knobs is Array or row.knobs.size() > 16): return "A piece has unreadable settings."
 	for row: Dictionary in rows:
@@ -109,7 +110,7 @@ static func plain(v: Variant) -> Variant:
 
 static func canonical(rows: Array) -> void:
 	for row: Dictionary in rows:
-		if row.has("recipe"): row.recipe = plain(row.recipe)
+		for key: String in ["recipe","link"]: if row.has(key): row[key] = plain(row[key])
 		for knob: Dictionary in row.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 		row.area = Array(PackedInt32Array(row.area))
 		for i: int in row.lamps.size(): row.lamps[i] = Array(PackedInt32Array(row.lamps[i]))
@@ -191,9 +192,9 @@ static func moved(row: Dictionary, by: Vector2i) -> Dictionary:
 
 
 ## Two names for what was one, and the links between them. `names` covers ties, hung and zones.
-static func renamed(rows: Array, names: Dictionary) -> Array:
+static func renamed(rows: Array, names: Dictionary, ids := {}) -> Array:
 	var own := {}
-	for row: Dictionary in rows: own[row.id] = fresh_id()
+	for row: Dictionary in rows: own[row.id] = ids.get(row.id,"") if ids.has(row.id) else fresh_id()
 	return rows.map(func(row: Dictionary) -> Dictionary:
 		var out := row.duplicate(true)
 		out.id = own[row.id]
@@ -213,3 +214,39 @@ static func instead(old: Dictionary, new: Dictionary, corner: Vector2i) -> Vecto
 			if a.has("join") or b.has("join") or a.facing != b.facing or a.kind != b.kind or a.get("family","") != b.get("family",""): continue
 			return corner+Vector2i(a.at[0]-b.at[0],a.at[1]-b.at[1])
 	return corner+Vector2i((int(old.size[0])-int(new.size[0]))/2,int(old.size[1])-int(new.size[1]))
+
+
+## Which of the new parts are the old ones, when a piece is made again in its place: the same
+## title, size and spot. They keep their names, and so do their ties. `ids`, `names`: what the new
+## piece calls a part -> what the map calls it. `gone`, `added`, `kept`: for telling.
+static func matching(now: Array, rows: Array, lifted: Dictionary) -> Dictionary:
+	var out := {"ids":{},"names":{},"gone":[],"added":[],"kept":[]}
+	var old: Array = rows.filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]))
+	var free := old.duplicate()
+	for row: Dictionary in now:
+		var was := {}
+		if row.id == "whole": was = find(old,lifted.get("whole",""))
+		else: for o: Dictionary in free:
+			if o.title == row.title and o.area == row.area: was = o; break
+		if was.is_empty():
+			out.added.append(row)
+			continue
+		free.erase(was)
+		out.ids[row.id] = was.id
+		if row.id != "whole": out.kept.append(row)
+		for key: String in ["ties","hung","zones"]:
+			var left: Array = was[key].duplicate()
+			for id: String in row[key]:
+				if out.names.has(id): continue
+				for mine: String in left:
+					if mine.get_slice("~",0) == id.get_slice("~",0) and mine not in out.names.values():
+						out.names[id] = mine
+						left.erase(mine)
+						break
+	out.gone = free.filter(func(r: Dictionary) -> bool: return r.id != lifted.get("whole",""))
+	return out
+
+
+## How two turnings add up. Mirrored first, then turned, as everywhere.
+static func turned_by(was: Dictionary, turns: int, mirror: bool) -> Dictionary:
+	return {"turns":posmod(turns-int(was.turns) if mirror else turns+int(was.turns),4),"mirror":bool(was.mirror) != mirror}

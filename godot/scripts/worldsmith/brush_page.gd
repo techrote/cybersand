@@ -227,9 +227,7 @@ func take_up() -> bool:
 	if row.is_empty(): return smith.say("Select a placed stroke first.",true)
 	var why := Brush.problem(row.recipe)
 	if not why.is_empty(): return smith.say(why,true)
-	if not smith.pick_up(): return false
-	why = smith._tethered()
-	if not why.is_empty(): return smith.say(why,true)
+	if not smith.take_down(): return false
 	var was: Dictionary = row.recipe.duplicate(true)
 	var at := Vector2i(int(row.area[0]),int(row.area[1]))
 	var area: Rect2i = smith.selection.area
@@ -253,7 +251,6 @@ func take_up() -> bool:
 	pins = {}
 	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path.map(func(p: Array) -> Array: return [p[0]+by.x,p[1]+by.y,p[2]])}
 	if was.has("plane"): recipe.plane = was.plane
-	smith.lifted = {"asset":smith.draft.duplicate(true),"area":area,"fence":smith.placement.fence(),"gone":false,"pieces":smith.pieces.ids.duplicate(),"whole":smith.pieces.whole,"instead":true}
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
 	_params()

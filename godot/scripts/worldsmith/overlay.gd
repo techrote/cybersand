@@ -14,6 +14,8 @@ const SOCKET_INKS := {"support":GOLD,"edge":MINT,"pipe":SKY,"decor":Color("d6a5f
 var smith: Control
 var _sheets := {}              # layer -> ImageTexture of the piece in hand
 var _sheet_key: Variant
+var _changed := {}
+var _changed_for: Variant
 var _veil_key := -1
 var _veil_sheet: ImageTexture
 var _parts := {}               # pieces of a run being drawn
@@ -83,7 +85,9 @@ func _draw() -> void:
 	_selection()
 	match smith.page:
 		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
-		"place": _ghost()
+		"place":
+			_ghost()
+			_route()
 		"brush": _stroke()
 		"check": _findings()
 		"try":
@@ -196,6 +200,28 @@ func _findings() -> void:
 		if row.rank == 2 and i != page.at: continue
 		_frame(_box(row.box).grow(3.0),[CORAL,GOLD,SKY][row.rank],3.0 if i == page.at else 1.5)
 	if page.at >= 0 and page.at < seen.findings.size(): _label(_box(seen.findings[page.at].box).position-Vector2(0,8),seen.findings[page.at].title,GOLD)
+
+
+# The corners and ends of a run in hand, and what would change of a kept one.
+func _route() -> void:
+	var lay: RefCounted = smith.layout
+	if lay.mode != "run" or lay.points.size() < 2 or not lay.laid.has("parts"): return
+	var line := PackedVector2Array()
+	for p: Vector2i in lay.points: line.append(to_screen(Vector2(p)+Vector2(0.5,0.5)))
+	draw_polyline(line,SHADE,3.0)
+	draw_polyline(line,Color(MINT,0.8),1.0)
+	for i: int in line.size():
+		draw_rect(Rect2(line[i]-Vector2(5,5),Vector2(10,10)),SHADE)
+		draw_rect(Rect2(line[i]-Vector2(4,4),Vector2(8,8)),GOLD if i == lay._grip else MINT,i == lay._grip or i in [0,line.size()-1],1.0 if not (i == lay._grip or i in [0,line.size()-1]) else -1.0)
+	if lay.picked >= 0 and lay.picked < lay.laid.parts.size():
+		var part: Dictionary = lay.laid.parts[lay.picked]
+		_frame(_box(Rect2i(part.at,Assembly.size_of(part.asset))),GOLD,2.0)
+	if lay.dragging or smith.corner == smith.NOWHERE: return
+	if not is_same(_changed_for,smith.piece):
+		_changed_for = smith.piece
+		_changed = lay.changes()
+	for row: Dictionary in _changed.get("gone",[]): _hatch(_box(smith.Groups.rect(row)),CORAL)
+	for row: Dictionary in _changed.get("added",[]): _frame(_box(smith.Groups.rect(row)),MINT,2.0)
 
 
 func _stroke() -> void:

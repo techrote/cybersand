@@ -382,6 +382,17 @@ static func misfit(a: Dictionary, b: Dictionary) -> String:
 	return "%s does not join %s" % [sa,sb] if sa != "any" and sb != "any" and sa != sb else ""
 
 
+## A run's route turns with it. What grew by looking at its ground, or hangs, cannot be asked for
+## again the other way round, and then only the drawing is kept.
+static func _turn_recipe(row: Dictionary, size: Vector2i, turns: int, mirror: bool) -> void:
+	if row.recipe.get("kind","") != "run": row.erase("recipe"); return
+	for key: String in ["route","tees"]:
+		row.recipe[key] = row.recipe[key].map(func(p: Array) -> Array:
+			var q := map_point(Vector2i(p[0],p[1]),size,turns,mirror)
+			return [q.x,q.y])
+	row.recipe.parts = {}
+
+
 ## Mirrored left to right first, then turned clockwise. {"asset":…} or {"error":…}.
 static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 	turns = posmod(turns,4)
@@ -406,7 +417,8 @@ static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 			var p := map_point(Vector2i(group.lamps[i][0],group.lamps[i][1]),size,turns,mirror)
 			group.lamps[i] = [p.x,p.y]
 		for socket: Dictionary in group.sockets: _turn_socket(socket,size,turns,mirror)
-		group.erase("recipe")
+		if group.has("recipe"): _turn_recipe(group,held,turns,mirror)
+	if out.has("recipe"): _turn_recipe(out,size,turns,mirror)
 	for light: Dictionary in out.lights:
 		var p := map_point(Vector2i(light.at[0],light.at[1]),size,turns,mirror)
 		light.at = [p.x,p.y]

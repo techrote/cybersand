@@ -6,7 +6,9 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 
 func exercise() -> bool:
-	if part_of(["plan","hand"]) == "plan": return plan()
+	match part_of(["plan","hand","rework"]):
+		"plan": return plan()
+		"rework": return await reworked()
 	return await hand()
 
 
@@ -32,6 +34,9 @@ func plan() -> bool:
 			var far := Rect2i(last.at,Assembly.size_of(last.asset))
 			check(Vector2(far.get_center()-routes[n][-1]).length() < 70,"%s route %d ends where the hand did / %s %s" % [name_,n,far,routes[n][-1]])
 			check(Assembly.digest(made.asset) == Assembly.digest(kit.build("t",routes[n],{"seed":n+3}).asset),"%s route %d is the same again" % [name_,n])
+			var told := Runs.again(JSON.parse_string(JSON.stringify(made.asset.recipe)),made.at)
+			var twice := kit.build("t",told.points,told.options)
+			check(twice.get("at") == made.at and Assembly.digest(twice.asset) == Assembly.digest(made.asset),"%s route %d is laid again from what it remembers" % [name_,n])
 			check(made.asset.groups.size() == made.laid.parts.size() and Assembly.problem(made.asset).is_empty(),"%s route %d is made of its pieces" % [name_,n])
 		var mixed := range(1,9).map(func(s: int) -> String: return Assembly.digest(kit.build("t",routes[0],{"seed":s}).asset))
 		check(mixed.any(func(d: String) -> bool: return d != mixed[0]) or name_ == "girder","%s varies with the seed" % name_)
@@ -73,6 +78,147 @@ func plan() -> bool:
 		check(turned.has("asset") and Assembly.problem(turned.asset).is_empty(),"turned %s / %s" % [how,turned.get("error","")])
 		if turned.has("asset"): inside(turned.asset,"turned %s" % [how])
 	inside(run_.asset,"as laid")
+	return failures.is_empty()
+
+
+## A kept run taken up again: what changes, what stays the same one, and what is refused.
+func reworked() -> bool:
+	current_scene = host
+	take(host)
+	if not host.paused: ui.toggle_pause()
+	var extent := Vector2i(1024,576)
+	var setup: Dictionary = preload("res://scripts/workbench_setup.gd").fresh(ui._liquids.bridge.default_liquid_policy(),extent)
+	setup.edits = [[0,0,1024,576,40 | 17 << 16],[40,40,944,496,0],[700,360,284,176,40]]
+	var Layers := preload("res://scripts/depth/workbench_layer_document.gd")
+	var doc := Layers.default_document(extent)
+	doc.presentation.enabled = true
+	if not await open({"setup":setup,"document":Layers.canonical(doc)},"Rework"): return false
+	ui.actions.invoke("studio.worldsmith")
+	smith = ui.worldsmith
+	planes = smith.planes
+	show(Rect2i(0,0,1024,576))
+	await frames(3)
+	hold("Water main")
+	var lay: RefCounted = smith.layout
+	lay._ui.run.pressed.emit()
+	sweep([Vector2i(80,100),Vector2i(300,100),Vector2i(420,100)])
+	sweep([lay.points[-1],Vector2i(420,200),Vector2i(420,330)])
+	lay.every = 2
+	lay.again()
+	smith._process(0.01)
+	key(KEY_ENTER)
+	if not await settled_edit("laid"): return false
+	await frames(2)
+	var first: Dictionary = ui.applied.assemblies[0].duplicate(true)
+	var kids: Array = ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.parent == first.id)
+	check(first.recipe.kind == "run" and first.zones.size() > 0 and smith.parts_list.held()[0].id == first.id,"it remembers how it was laid / %s" % [first.recipe.get("route")])
+	# Someone sets a strap of it stronger. That has to last.
+	var doc_: Dictionary = ui.applied.structures.duplicate(true)
+	var strap: String = kids.filter(func(g: Dictionary) -> bool: return g.zones.size() > 0)[0].zones[0]
+	for r: Dictionary in doc_.regions: if r.id == strap: r.strength = 33.0
+	ui.applied.structures = doc_
+	smith.placement.fence()
+	var placed := whole()
+	# Taken up as it stands: nothing to change.
+	smith.parts_list.choose([first.id])
+	check(smith.parts_list.rework(),"taken up / "+smith._note.text)
+	var got: Dictionary = lay.changes()
+	check(got.added.is_empty() and got.gone.is_empty() and got.kept.size() == kids.size(),"as it stands, nothing would change / %d %d %d" % [got.added.size(),got.gone.size(),got.kept.size()])
+	check(whole() == placed,"and nothing has")
+	# Its corner pulled over: the parts before it stay the very same ones.
+	sweep([lay.points[1],Vector2i(460,104),Vector2i(560,102)])
+	got = lay.changes()
+	check(got.added.size() > 0 and got.gone.size() > 0 and got.kept.size() > 2,"it tells what stays, comes and goes / "+lay.changes_line())
+	check(whole() == placed,"and has still changed nothing")
+	smith._process(0.01)
+	check(smith.found.conflicts.is_empty(),"it fits / %s" % [smith.found.conflicts.slice(0,2)])
+	check(smith.place_now(),"changed / "+smith._note.text)
+	if not await settled_edit("changed"): return false
+	await frames(2)
+	var now: Array = ui.applied.assemblies
+	check(now[0].id == first.id and now[0].title == first.title,"it is still that piece")
+	var stay: Array = kids.filter(func(k: Dictionary) -> bool: return now.any(func(g: Dictionary) -> bool: return g.id == k.id and g.area == k.area and g.zones == k.zones))
+	check(stay.size() == got.kept.size(),"%d parts kept their names and zones / %d" % [got.kept.size(),stay.size()])
+	check(ui.applied.structures.regions.any(func(r: Dictionary) -> bool: return r.id == strap and r.get("strength") == 33.0),"and what was set on them")
+	check(ui.applied.structures.regions.all(func(r: Dictionary) -> bool: return now.any(func(g: Dictionary) -> bool: return r.id in g.zones)) and ui.applied.structures.regions.size() == now[0].zones.size(),"no zone is left over or lost / %d" % ui.applied.structures.regions.size())
+	var changed := whole()
+	ui.paint_editor.undo()
+	if not await settled_edit("undone"): return false
+	check(whole() == placed and ui.applied.assemblies[0] == first,"one Undo")
+	ui.paint_editor.redo()
+	if not await settled_edit("redone"): return false
+	check(whole() == changed,"one Redo")
+	# Lengthened at its end, into the rock: refused, with everything as it was.
+	smith.parts_list.choose([first.id])
+	smith.parts_list.rework()
+	var end: Vector2i = lay.points[-1]
+	sweep([end,end+Vector2i(0,40),Vector2i(end.x,end.y+60),Vector2i(820,end.y+60)])
+	smith._process(0.01)
+	check(not smith.found.conflicts.is_empty() and not smith.place_now() and whole() == changed,"into the rock it says so / %s" % [smith.found.conflicts.slice(0,1)])
+	key(KEY_ESCAPE)
+	check(smith.lifted.is_empty() and whole() == changed and ui.applied.assemblies[0].id == first.id,"let go, it stands as before")
+	# Another part, a branch, and an open end, in one go.
+	smith.parts_list.choose([first.id])
+	smith.parts_list.rework()
+	var n: int = range(lay.laid.parts.size()).filter(func(i: int) -> bool: return lay.laid.parts[i].asset.title == "Water main")[0]
+	var spot: Vector2i = Rect2i(lay.laid.parts[n].at,Assembly.size_of(lay.laid.parts[n].asset)).get_center()
+	press(spot,true)
+	press(spot,false)
+	check(lay.picked == n,"a click picks a part / %d %d" % [lay.picked,n])
+	lay._ui.swap.pressed.emit()
+	var other: String = lay.laid.parts[n].asset.title
+	check(other != "Water main" and "1 new, 1 go" in lay.changes_line(),"one part for another / %s, %s" % [other,lay.changes_line()])
+	lay._ui.tail.button_pressed = false
+	lay._ui.tail.pressed.emit()
+	check(lay.laid.open.size() == 1 and lay.laid.parts[n].asset.title == other,"and its end open")
+	smith._process(0.01)
+	smith.place_now()
+	if not await settled_edit("swapped"): return false
+	await frames(2)
+	check(ui.applied.assemblies[0].id == first.id and ui.applied.assemblies.any(func(g: Dictionary) -> bool: return g.title == other and g.parent == first.id),"both are in")
+	# Split where a part was clicked: the same parts, two runs, each one laid again as it stands.
+	var before := whole()
+	smith.parts_list.choose([first.id])
+	smith.parts_list.rework()
+	lay.picked = 3
+	lay._ui.split.pressed.emit()
+	if not await settled_edit("split"): return false
+	await frames(2)
+	var tops: Array = ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.parent.is_empty())
+	check(tops.size() == 2 and tops[0].id == first.id and whole().images == before.images and whole().structures == before.structures,"two runs, and nothing drawn / "+smith._note.text)
+	for half: Dictionary in tops.duplicate(true):
+		smith.parts_list.choose([half.id])
+		check(smith.parts_list.rework(),half.title+" can be taken up / "+smith._note.text)
+		got = lay.changes()
+		check(got.added.is_empty() and got.gone.is_empty(),"and is laid just as it stands / "+lay.changes_line())
+		key(KEY_ESCAPE)
+	# A mirrored copy is laid the other way round.
+	smith.parts_list.choose([tops[1].id])
+	smith.copy_in_hand()
+	key(KEY_M)
+	smith.placement.use(smith.piece)
+	var spot_ := Vector2i(-1,-1)
+	for y: int in range(44,500,12): for x: int in range(44,900,12): if spot_.x < 0 and smith.placement.survey(Vector2i(x,y),smith.policy).conflicts.is_empty(): spot_ = Vector2i(x,y)
+	smith.pin_at(spot_)
+	smith._process(0.01)
+	check(smith.found.conflicts.is_empty() and smith.place_now(),"a mirrored copy / %s" % [smith.found.conflicts.slice(0,2)])
+	if not await settled_edit("copied"): return false
+	await frames(2)
+	var twin: Dictionary = ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.parent.is_empty())[-1]
+	smith.parts_list.choose([twin.id])
+	check(smith.parts_list.rework(),"can be taken up too / "+smith._note.text)
+	got = lay.changes()
+	check(got.kept.size()+got.added.size() == lay.laid.parts.size() and lay.laid.parts.size() > 1,"by its own route / "+lay.changes_line())
+	key(KEY_ESCAPE)
+	# Saved and opened, it is still a run.
+	var rows: Array = ui.applied.assemblies.duplicate(true)
+	ui._name.text = "Reworked"
+	while not ui._save_block_reason().is_empty(): await process_frame
+	check(ui.save_setup(),"saved / "+str(ui.message))
+	if not await open(Layers.read_named("Reworked"),"Reworked"): return false
+	check(ui.applied.assemblies == rows,"reopened with its runs")
+	smith.parts_list.choose([first.id])
+	check(smith.parts_list.rework() and lay.changes().added.is_empty(),"and can be taken up / "+smith._note.text)
 	return failures.is_empty()
 
 
@@ -166,8 +312,6 @@ func hand() -> bool:
 	# A second run starts at an open socket of the first.
 	hold("Water main")
 	smith.layout._ui.run.pressed.emit()
-	smith.layout._ui.ends.button_pressed = false
-	smith.layout._ui.ends.pressed.emit()
 	smith.layout.ends = false
 	smith._ui.overlap.select(0)
 	smith._ui.overlap.item_selected.emit(0)
