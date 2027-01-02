@@ -104,3 +104,30 @@ flattens Play between stages, as an author would, because roots on rock cost tho
 
 **Measured under one plan.** Two versions of a hanging carrier, one with its spare linked. Both cut
 the same tie at step 12. In A the load came down at step 12. In B it stayed.
+
+## Renaissance III, 2 January
+
+**Kept runs.** Laying a run again from what it remembers gives the same cells for every family and
+route in the test. The first version remembered the route after its corners had been nudged to fit
+the lengths, and would have drifted. It now keeps the route that was asked for.
+
+**Turned up by its own tests.**
+
+* Pulling a corner two cells off its line moved the whole run, so nothing stayed. A pull now keeps to the line it is nearly on.
+* A copied run or stroke lost its recipe. Capture now takes it along.
+* Leaving the Brush page dropped a piece that had just been taken in hand.
+* Roots told to follow the ground jumped when the nearest ground changed. They now let go with distance and are smoothed.
+
+**Costs on the finished maps, without a display.** 298 and 129 pieces.
+
+| Step | Verdigris Shaft | Rootlight Labyrinth |
+| --- | --- | --- |
+| A pointer move with a piece in hand | 0.6 ms | 0.4 ms |
+| Judging a place, lamp / large passage | 1.2 / 3.5 ms | 1.5 / 3.6 ms |
+| Choosing a long run, before and after | 43 → 18 ms | 133 → 63 ms |
+| A root stroke drawn afresh | 42 ms | 42 ms |
+| A lamp, from click to receipt | 87 ms | 120 ms |
+
+**Measured again in copies.** The same plan on two versions: in A the load came down when its tie was
+cut, 24 cells, and lay still by step 50. In B it hung. The chamber ran dry in both.
+

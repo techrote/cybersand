@@ -26,10 +26,13 @@ Extract the folder to a writable place on Windows x64 with Vulkan. **Profile** k
 
 1. Open **01 Rootlight Labyrinth**. On **Select**, pick the **Piece** tool and click a passage. The first click takes the run, the next the length under the pointer.
 2. **Brush**: choose Hanging roots and drag under a ceiling. Change the numbers, try other seeds with **Show four**, then **Enter**. Select the stroke later and **Take up again**.
-3. **Shelf**, Root passage, **Run**: drag a route, and drag on from its end for a corner. Red says what is in the way.
-4. Open **02 Verdigris Shaft**. Pick a carrier under the top girder. Its settings are below the list. The two differ only in **Spare linked**.
-5. **Check**, What I see. Then **Try**: keep A, link the spare of the left carrier, keep B, add **Cut main tie**, and press **Both**.
-6. Turn **Breakable** on, press **P**, and cut the striped plug under the header tank at the top right.
+3. In the same page, turn on **Expert**. Add a layer, such as Moss, and pull the end of a ramp. **Bend line** gives handles.
+4. **Shelf**, Root passage, **Run**: drag a route, and drag on from its end for a corner. Red says what is in the way.
+5. Open **02 Verdigris Shaft**. Pick **Falling main** in the list and press **Rework**. Pull a corner. Red goes, green comes, the rest stays. **Esc** leaves it.
+6. Pick **Gallery 2**, **Restyle**, **Palette**, Bone and hazard, **Enter**. **Ctrl+Z**.
+7. Pick a carrier under the top girder. Its settings are below the list. The two differ only in **Spare linked**.
+8. **Check**, What I see. Click a line that says *hangs on 1 tie*, then **Try it**. Or by hand: **Try**: keep A, link the spare of the left carrier, keep B, add **Cut main tie**, and press **Both**.
+9. Turn **Breakable** on, press **P**, and cut the striped plug under the header tank at the top right.
 
 ## Five minutes with the first ones
 

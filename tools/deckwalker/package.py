@@ -116,7 +116,7 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
     starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
     starts.add_argument("--depth", action="store_true", help="Include the lighting maps, the two nights, the Depth Laboratory and Pressure District")
-    starts.add_argument("--worldsmith", action="store_true", help="Include the two maps built from Worldsmith pieces, with the Worldsmith open")
+    starts.add_argument("--worldsmith", action="store_true", help="Include the four maps built with Worldsmith, with the Worldsmith open")
     options = parser.parse_args()
     if options.evidence and not (options.pressure or options.depth or options.worldsmith):
         parser.error("--evidence requires --pressure, --depth or --worldsmith")

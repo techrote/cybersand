@@ -67,6 +67,25 @@ not have is refused and named; nothing is invented or overlapped. Same pieces, r
 run. **Row** repeats one piece evenly, **Pair** adds its mirror image. All three come out as one
 ordinary piece made of pieces.
 
+### Reworking a run
+
+A kept run carries its route, its seed and any parts chosen by hand, in its own coordinates, so it
+turns and moves with the piece. **Rework** takes it up where it stands: pull a corner or an end,
+Shift+click for a branch, swap a part for another that fits, open or close an end, or split the run
+in two. What would stay, come and go is drawn and counted before anything changes.
+
+It stays the same piece. Parts that did not change keep their names, and so do their ties and
+zones and whatever was set on them. Only new parts get new names. The old route and the new one are
+one step in Undo.
+
+### Copies linked to the shelf
+
+A copy placed with **Linked** on remembers which shelf piece it is, in which form, and how it was
+turned, sized and painted. Changing the shelf piece touches no map. The list then says how many
+copies here are older, and **Update** puts the new form in hand in place of the old one. Settings
+changed on that copy stay; settings left as they came take the new default. A copy with hand-drawn
+changes says that they would go. **Unlink** makes it its own.
+
 ## Pieces the map remembers
 
 The optional `assemblies` key of a start lists the pieces it is made of: which cells of each layer,
@@ -78,7 +97,7 @@ with the same Undo.
 
 ## Brushes
 
-`worldsmith/brush.gd` has sixteen. Each reads the ground it is drawn on and makes a piece from a
+`worldsmith/brush.gd` has nineteen. Each reads the ground it is drawn on and makes a piece from a
 recipe: the brush, its numbers, a seed and the path. Same recipe, same ground, same cells. No
 service is asked for anything.
 
@@ -86,17 +105,40 @@ service is asked for anything.
 * Some **dress**: rear layers only.
 * Some **tone**: they change the finish of what is there, and never the stock.
 * **Cutaway** opens what is there.
+* **Drawn passage** and **Drawn pipe** are open runs along any line. Level or plumb ends are exact
+  and carry a socket, so a passage 44 wide meets the Root passage kit and a pipe of 12 a water main.
+  A pipe is strapped to the wall behind it with real fixed zones.
+
+A recipe may also hold, and all of it is optional:
+
+* `ramps`: width, density, length or spacing at the start, middle and end, as shares of the number.
+* `also`: up to four more brushes over the same stroke. Each finds what is already drawn as its
+  ground. One that tones keeps to this stroke's own cells.
+* `avoid`: places it leaves open.
+* `plane`: the layer, for brushes that may stand on Play or only show behind it.
+* `paint`: what it was repainted in later, so that it comes back in its own colours.
+
+The line can be bent by handles before or after it is placed. **Six…** shows six more of the same
+stroke, by seed or along one number. Two can be kept beside each other and blended.
 
 A stroke that bears or dresses is remembered with its recipe and can be taken up again. What a hand
 has changed in it since stays, and so does what is pinned. Protected cells stay out of every brush.
 Toning and opening belong to what they were done to, so they have Undo but are not pieces.
+
+## Palettes
+
+A palette names paints and what each becomes: `62:5` is stock 62 in finish 5. It is applied to a
+piece in hand, or to a placed one with **Restyle**. Changes of finish only and changes of stock are
+counted apart, because another stock burns, breaks and holds differently. A palette that would leave
+a tie holding on to something that runs is refused. `data/assemblies/palettes.json` has eleven.
 
 ## Mechanisms
 
 `worldsmith/mechanisms.gd` draws six working assemblies from a few sizes: a carrier, a drop gate, a
 slung deck, a drainage chamber, a weight over a slab and a light bank. Their settings are fields
 the owners already have: a tie's strength, a zone's, a load's mass, whether a spare is linked, a
-lamp's brightness. Changing one on a placed piece is one step in Undo and draws nothing.
+lamp's brightness. Changing one on a placed piece is one step in Undo and draws nothing. From a
+group, the settings of the mechanisms inside it can be reached too.
 
 ## Checking and trying
 
@@ -107,14 +149,23 @@ told first.
 
 **Try** can carry a plan: ties to cut, places to open, areas to watch, and for how long. The
 disposable copy does it, watches, and comes back. Its receipt lists what the World did, by step.
-Both versions can be measured under the same plan. `worldsmith/witness.gd` runs only in the copy.
+Both versions can be measured under the same plan, and what came out otherwise is put in words. Hung
+pieces are followed: whether each came down, how far its middle is from where it hung, and whether it
+lies still. Plans can be kept by name. A finding on the Check page can be turned into a plan with one
+click. `worldsmith/witness.gd` runs only in the copy, and only what was drawn can be taken over.
+
+## Several pieces at once
+
+**Arrange** lines up the chosen pieces by an edge or middle, or spaces them evenly, in one step. Each
+keeps its names, ties and lamps. It is refused when two would stand in one another.
 
 ## What a layer can hold
 
 A start keeps 32,768 rectangles on Play and on each rear layer. Grain and bark cost many.
 `worldsmith/encode.gd` writes a rear stroke as its main colour with the rest laid over it, by rows
 or columns, whichever is fewest. The cells are the same. When Play is full, the refusal says so.
-Flatten makes room, and Undo does not reach back over it, so it is never done unasked.
+Flatten makes room, and Undo does not reach back over it, so it is never done unasked. The Place page says how full
+each layer is when a piece would bring it near the end.
 
 ## Taking a piece
 
@@ -230,4 +281,7 @@ newer version are refused. A file is data: nothing in it is run. No network is u
 * A branch, corner or end needs a piece of the family that has it. Decks have no corner.
 * A solid arch stands across the way in a side view. Draw it behind Play to walk past it.
 * Taking up a toning or opening stroke again is not possible. Undo is.
+* A kept run is laid again from the shelf as it is now. If a piece it used has changed there, those parts show as new.
+* A stroke or mechanism that was turned or mirrored keeps its drawing and loses its recipe. A run keeps both.
+* Shares of a number along a stroke are smooth between three points, not free curves.
 * A preview checks what is drawn. It cannot say how a mechanism will behave once it runs.

@@ -469,20 +469,26 @@ func reshape() -> bool:
 
 # ---- settings --------------------------------------------------------------------------------
 
-## The settings of the piece that is chosen, or of any piece it is part of.
-func _with_knobs() -> Dictionary:
-	if held().size() != 1: return {}
+## Whose settings to show: the chosen piece's, else those of the parts inside it, else those of
+## the piece it is part of.
+func _with_knobs() -> Array:
+	if held().size() != 1: return []
 	var row: Dictionary = held()[0]
+	if row.has("knobs"): return [row]
+	var inside: Array = Groups.below(rows(),row.id).filter(func(r: Dictionary) -> bool: return r.has("knobs"))
+	if not inside.is_empty(): return inside.slice(0,6)
 	while not row.has("knobs") and not row.parent.is_empty(): row = Groups.find(rows(),row.parent)
-	return row if row.has("knobs") else {}
+	return [row] if row.has("knobs") else []
 
 
 func _settings() -> void:
 	for child: Node in _ui.knobs.get_children():
 		_ui.knobs.remove_child(child)
 		child.queue_free()
-	var row := _with_knobs()
-	if row.is_empty(): return
+	for row: Dictionary in _with_knobs(): _settings_of(row)
+
+
+func _settings_of(row: Dictionary) -> void:
 	smith.studio._title(_ui.knobs,"Settings of "+row.title)
 	for i: int in row.knobs.size():
 		var knob: Dictionary = row.knobs[i]

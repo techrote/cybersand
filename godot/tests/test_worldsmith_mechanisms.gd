@@ -187,6 +187,25 @@ func hand() -> bool:
 	ui.paint_editor.redo()
 	if not await settled_edit("relinked"): return false
 	check(whole() == linked,"one Redo")
+	# Inside a group its settings are still its own, and reached from the group.
+	smith.parts_list.choose([row.id])
+	smith.selection.named = {}
+	smith.selection.box(Rect2i(190,30,170,180))
+	smith._sync()
+	check(smith.parts_list.group(),"grouped / "+smith._note.text)
+	if not await settled_edit("grouped"): return false
+	await frames(2)
+	var outer: Dictionary = ui.applied.assemblies[-1]
+	smith.parts_list.choose([outer.id])
+	var inner: Array = smith.parts_list._with_knobs()
+	check(inner.size() == 1 and inner[0].id == row.id and inner[0].parent == outer.id,"its settings are reached from the group / %s" % [inner.map(func(r: Dictionary) -> String: return r.title)])
+	check(smith.parts_list.turn(row.id,1,9.0),"set from there")
+	if not await settled_edit("set inside"): return false
+	check(ui.applied.structures.foreground[-1].mass == 9.0 and ui.applied.structures.foreground[-1].joins == row.ties and Groups.find(ui.applied.assemblies,row.id).ties == row.ties,"one field changed, every name and link kept")
+	for n: int in 2:
+		ui.paint_editor.undo()
+		if not await settled_edit("back out"): return false
+	check(whole() == linked,"and back")
 	# Another size in its place keeps the setting.
 	smith.parts_list.choose([row.id])
 	check(smith.parts_list.reshape(),"taken up / "+smith._note.text)
