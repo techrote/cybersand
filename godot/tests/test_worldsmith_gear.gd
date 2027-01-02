@@ -128,9 +128,10 @@ func refusing() -> bool:
 	var whole_: Dictionary = smith.draft.duplicate(true)
 	var start := all_()
 	var no := func(asset: Dictionary, at: Vector2i, word: String) -> bool:
+		var before := all_()
 		var went := hold_(asset,at)
 		var why: Array = smith.found.get("conflicts",[]).map(func(c: Dictionary) -> String: return c.why)
-		return check(not went and why.any(func(w: String) -> bool: return w.to_lower().contains(word)) and all_() == start,"refused for “%s” / %s %s" % [word,went,why])
+		return check(not went and why.any(func(w: String) -> bool: return w.to_lower().contains(word)) and all_() == before,"refused for “%s” / %s %s" % [word,went,why])
 	no.call(whole_,Vector2i(600,90),"drain already")
 	var gated: Dictionary = whole_.duplicate(true)
 	gated.gear.drain = []
@@ -192,6 +193,7 @@ func refusing() -> bool:
 
 
 func wet(area: Rect2i) -> int:
+	if not check(area.size.x <= 256 and area.size.y <= 256,"the World counts up to 256 cells a side"): return -1
 	var key := "a%d" % Time.get_ticks_usec()
 	host.workbench_equipment({"command":"observe","regions":{key:[area.position.x,area.position.y,area.size.x,area.size.y]}})
 	if not await until(func() -> bool: return host.tower_context.get("workbench_equipment",{}).get("observations",{}).has(key),"counted"): return -1

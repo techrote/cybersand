@@ -156,6 +156,7 @@ static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: 
 				if int(id) >= group.lamps.size(): continue
 				var at: Array = [group.lamps[int(id)][0]-from.x,group.lamps[int(id)][1]-from.y]
 				for i: int in asset.lights.size(): if asset.lights[i].at == at and str(i) not in copy.ids: copy.ids.append(str(i)); break
+		elif knob.part == "gear": copy.ids = knob.ids.filter(func(id: String) -> bool: return Gear.read(asset.get("gear",{}),id,knob.field) != null)
 		elif knob.part == "crew": copy.ids = knob.ids.filter(func(id: String) -> bool: return int(id.get_slice(":",1)) in crew).map(func(id: String) -> String: return "crew:%d" % (crew.find(int(id.get_slice(":",1)))+1))
 		else: copy.ids = knob.ids.filter(func(id: String) -> bool: return asset.structures[knob.part].any(func(r: Dictionary) -> bool: return r.id == id))
 		if not copy.ids.is_empty() and (not copy.has("with") or asset.structures.joins.any(func(r: Dictionary) -> bool: return r.id == copy.with)): out.append(copy)

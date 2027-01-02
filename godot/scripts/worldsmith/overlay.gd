@@ -91,6 +91,9 @@ func _draw() -> void:
 			_ghost()
 			_route()
 		"brush": _stroke()
+		"net":
+			if smith.pinned: _ghost()
+			smith.nets.draw(self)
 		"check": _findings()
 		"try":
 			for act: Dictionary in smith.variants.plan.acts: if act.kind == "open": _hatch(_box(Assembly.rect(act.box)),CORAL)

@@ -237,6 +237,9 @@ static func matching(now: Array, rows: Array, lifted: Dictionary) -> Dictionary:
 	for row: Dictionary in now:
 		var was := {}
 		if row.id == "whole": was = find(old,lifted.get("whole",""))
+		elif row.has("piece"):
+			# A part that a recipe has given a lasting name is that part wherever it stands now.
+			for o: Dictionary in free: if o.get("piece","") == row.piece: was = o; break
 		else: for o: Dictionary in free:
 			if o.title == row.title and o.area == row.area: was = o; break
 		if was.is_empty():

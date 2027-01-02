@@ -539,6 +539,10 @@ static func _turn_recipe(row: Dictionary, size: Vector2i, turns: int, mirror: bo
 				var odd: bool = was.turns%2 == 1
 				recipe.off = map_box([recipe.off[0],recipe.off[1],recipe.size[1 if odd else 0],recipe.size[0 if odd else 1]],size,turns,mirror).slice(0,2)
 		"mechanism": pass
+		"net":
+			# What it is made of stands in places, and those turn.
+			load("res://scripts/worldsmith/net.gd").turned(recipe,size,turns,mirror)
+			return
 		_: row.erase("recipe"); return
 	var now := Groups.turned_by(was,turns,mirror)
 	set_frame(recipe,now.turns,now.mirror)
@@ -608,6 +612,24 @@ static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 			if asset.fit.edge == "far": edge = FACINGS[(FACINGS.find(edge)+2)%4]
 			out.fit.edge = "near" if map_facing(edge,turns,mirror) in ["up","left"] else "far"
 	return {"asset":out}
+
+
+## The same piece in another rectangle, `box` in its own coordinates. Everything keeps its place.
+static func framed(asset: Dictionary, box: Rect2i) -> Dictionary:
+	var out := asset.duplicate(true)
+	var by := -box.position
+	out.size = [box.size.x,box.size.y]
+	var shift := func(rows: Array) -> void: for row: Array in rows: row[0] += by.x; row[1] += by.y
+	for rows: Array in [[out.origin],out.protect,out.clearance,out.play.cells,out.play.carve,out.sockets.map(func(x: Dictionary) -> Array: return x.at),out.lights.map(func(x: Dictionary) -> Array: return x.at),out.get("crew",[]).map(func(x: Dictionary) -> Array: return x.spawn)]: shift.call(rows)
+	for layer: Dictionary in out.rear.values():
+		shift.call(layer.cells)
+		shift.call(layer.carve)
+	for table: String in TABLES: for row: Dictionary in out.structures[table]: for key: String in ["a","b","box"]: if row.has(key): shift.call([row[key]])
+	if out.has("gear"): out.gear = Gear.moved(out.gear,by)
+	if out.has("groups"): out.groups = out.groups.map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,by))
+	if out.has("recipe") and out.recipe.has("off"): shift.call([out.recipe.off])
+	out.erase("fit")
+	return out
 
 
 # ---- fitting ---------------------------------------------------------------------------------

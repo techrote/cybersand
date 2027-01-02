@@ -85,7 +85,7 @@ func sync() -> void:
 	_ui.off.visible = marks
 	_ui.restyle.visible = not marks
 	_ui.restyle.disabled = picked.size() != 1
-	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
+	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism","net"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
 	var old := older()
 	_ui.link_row.visible = not link.is_empty()
@@ -612,6 +612,10 @@ func rework() -> bool:
 			smith.show_page("brush")
 			chosen = [row.id]
 			return smith.brushes.take_up()
+		"net":
+			smith.show_page("net")
+			chosen = [row.id]
+			return smith.nets.take_up()
 	return smith.say("This was drawn or taken, not made from a recipe.",true)
 
 

@@ -328,6 +328,19 @@ func _count(out: Dictionary, id: String, corner: Vector2i, policy: Dictionary, r
 		if _touches(id,cut): refuse.call(id,"Would draw over a protected area.",Rect2i(cut.position+corner,cut.size))
 
 
+## Play over a part of the map as it would be with the piece in.
+func after(corner: Vector2i, policy: Dictionary, area: Rect2i) -> Image:
+	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
+	var out := Image.create_empty(area.size.x,area.size.y,false,Image.FORMAT_RGB8)
+	var cut := area.intersection(canvas)
+	if not cut.has_area(): return out
+	out.blit_rect(_image("play"),cut,cut.position-area.position)
+	if _asset.is_empty() or policy.get("overlap","") == "keep": return out
+	for box: Array in _asset.play.carve if policy.get("openings",true) else []: out.fill_rect(Rect2i(corner-area.position+Vector2i(box[0],box[1]),Vector2i(box[2],box[3])),Color8(0,0,0))
+	for box: Array in _asset.play.cells: out.fill_rect(Rect2i(corner-area.position+Vector2i(box[0],box[1]),Vector2i(box[2],box[3])),Color8(int(box[4]) & 255,int(box[4]) >> 8 & 255,int(box[4]) >> 16 & 255))
+	return out
+
+
 # The piece's own protected cells: whatever the destination has there stays.
 func _shield() -> Array:
 	# What is moved brings all of itself. Skipping cells is for copies.
