@@ -88,14 +88,42 @@ static func words(found: Dictionary) -> String:
 	return "\n".join(found.keys().map(func(k: String) -> String: return "%s: %s" % [PARTS[k],found[k]]))
 
 
+static func same_place(a: Dictionary, b: Dictionary) -> bool:
+	for s: Dictionary in a.sockets: for t: Dictionary in b.sockets: if s.id == t.id and s.at != t.at and s.facing == t.facing and s.kind == t.kind: return false
+	return true
+
+
+## How a form of another size lies over this one: {"by"} or {"error"}. Sockets of the same name, kind
+## and way, and parts with a lasting name, have to agree on it. If they do not, nobody can say.
+static func correspondence(old: Dictionary, new: Dictionary) -> Dictionary:
+	var votes := {}
+	for s: Dictionary in old.sockets:
+		for t: Dictionary in new.sockets:
+			if s.has("join") or t.has("join") or s.id != t.id or s.kind != t.kind or s.facing != t.facing or s.get("family","") != t.get("family",""): continue
+			votes[Vector2i(int(s.at[0])-int(t.at[0]),int(s.at[1])-int(t.at[1]))] = true
+	if votes.is_empty():
+		for g: Dictionary in old.get("groups",[]):
+			for h: Dictionary in new.get("groups",[]):
+				# A part that is just the same in both says where the other form lies.
+				if g.has("piece") and g.piece == h.get("piece","") and g.masks == h.masks and g.area[2] == h.area[2] and g.area[3] == h.area[3]: votes[Vector2i(int(g.area[0])-int(h.area[0]),int(g.area[1])-int(h.area[1]))] = true
+	if votes.size() == 1: return {"by":votes.keys()[0]}
+	if votes.is_empty(): return {"error":"Its size changed, and the two forms share no socket or part to line them up by. Take it whole."}
+	return {"error":"Its size changed, and its sockets moved apart: there are %d ways to lay one over the other. Take it whole." % votes.size()}
+
+
 ## The older form with the ticked parts of the newer. {"asset"} or {"error"}.
 static func mixed(old: Dictionary, new: Dictionary, take: Array) -> Dictionary:
 	var found := differences(old,new)
 	if found.keys().all(func(k: String) -> bool: return k in take): return {"asset":new}
 	if not found.keys().any(func(k: String) -> bool: return k in take): return {"asset":old}
+	if Assembly.size_of(old) != Assembly.size_of(new) or not same_place(old,new):
+		# Another size: laid over each other by what both have, if that leaves only one way.
+		var by := correspondence(old,new)
+		if by.has("error"): return by
+		var whole := Rect2i(Vector2i.ZERO,Assembly.size_of(old)).merge(Rect2i(by.by,Assembly.size_of(new)))
+		old = Assembly.framed(old,whole)
+		new = Assembly.framed(new,Rect2i(whole.position-by.by,whole.size))
 	var size := Assembly.size_of(old)
-	# A part of one size does not lie on a body of another.
-	if size != Assembly.size_of(new): return {"error":"Its size changed, so it can only be taken whole."}
 	var out := (new if "shape" in take else old).duplicate(true)
 	out.title = new.title
 	# Neither recipe says how this was made.

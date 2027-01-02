@@ -610,7 +610,7 @@ static func split(r: Dictionary, leg_id: String, p: Vector2i) -> Dictionary:
 
 ## From one place to a point, squared. New corners are places too. `to` may be a place that is
 ## there. {"recipe","end"}.
-static func extended(r: Dictionary, from: String, to: Vector2i, onto := "") -> Dictionary:
+static func extended(r: Dictionary, from: String, to: Vector2i, onto := "", last := "") -> Dictionary:
 	var out := r.duplicate(true)
 	var a := place_of(out,from)
 	var b := place_of(out,onto) if not onto.is_empty() else to
@@ -631,7 +631,6 @@ static func extended(r: Dictionary, from: String, to: Vector2i, onto := "") -> D
 		if first.is_empty(): return {"error":"A leg leaves that way already."}
 		if not used.is_empty() and n.as in ["cap","open","spout","sump"]: n.as = "joint"
 	var turn := Vector2i(b.x,a.y) if first in ["left","right"] else Vector2i(a.x,b.y)
-	var last := ""
 	if not onto.is_empty() and out.nodes[onto].as == "port": last = out.nodes[onto].side
 	var stops := [a]
 	if turn != a and turn != b: stops.append(turn)
@@ -655,6 +654,46 @@ static func extended(r: Dictionary, from: String, to: Vector2i, onto := "") -> D
 		was = id
 	if out.nodes.size() > MOST_NODES or out.legs.size() > MOST_LEGS: return {"error":"A network has up to %d places and %d legs." % [MOST_NODES,MOST_LEGS]}
 	return {"recipe":out,"end":was}
+
+
+## Legs that cross each other meet there: a place both are cut at, so that it is one way and not two
+## that happen to lie over each other. {"recipe","met"}.
+static func crossed(r: Dictionary) -> Dictionary:
+	var out := r
+	var met := 0
+	for again: int in MOST_LEGS:
+		var found := []
+		for i: int in out.legs.size():
+			for k: int in range(i+1,out.legs.size()):
+				var a := place_of(out,out.legs[i].a)
+				var b := place_of(out,out.legs[i].b)
+				var c := place_of(out,out.legs[k].a)
+				var d := place_of(out,out.legs[k].b)
+				if (a.y == b.y) == (c.y == d.y): continue
+				if a.y != b.y:
+					var t := a
+					a = c
+					c = t
+					t = b
+					b = d
+					d = t
+				# a–b is level, c–d upright.
+				var p := Vector2i(c.x,a.y)
+				var room := int(out.bore)+4
+				if p.x-mini(a.x,b.x) < room or maxi(a.x,b.x)-p.x < room or p.y-mini(c.y,d.y) < room or maxi(c.y,d.y)-p.y < room: continue
+				found = [out.legs[i].id,out.legs[k].id,p]
+				break
+			if not found.is_empty(): break
+		if found.is_empty(): break
+		var one := split(out,found[0],found[2])
+		if one.has("error"): break
+		var two := split(one.recipe,found[1],found[2])
+		if two.has("error"): break
+		out = two.recipe
+		for leg: Dictionary in out.legs: for end: String in ["a","b"]: if leg[end] == two.node: leg[end] = one.node
+		out.nodes.erase(two.node)
+		met += 1
+	return {"recipe":out,"met":met}
 
 
 ## Without a place and the legs that end there. A straight joint closes up into one leg again.

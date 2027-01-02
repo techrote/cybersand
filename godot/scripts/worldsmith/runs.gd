@@ -320,13 +320,22 @@ func _fill(out: Dictionary, lengths: Array, at: Vector2i, way: String, far: int,
 	if plain.is_empty(): plain = lengths
 	var every := int(options.get("every",4))
 	var least: int = plain.back().long
-	while far >= (least+1)/2:
+	# Between two ends nothing may be left over: only what still comes out even is laid.
+	var can := PackedByteArray()
+	if options.get("exact",false):
+		if far < 0: return {"error":"There is no room for the corner."}
+		can.resize(far+1)
+		can[0] = 1
+		for n: int in range(1,far+1): for l: Dictionary in lengths: if l.long <= n and can[n-l.long]: can[n] = 1; break
+		if can[far] == 0: return {"error":"No lengths of “%s” make up %d cells." % [family,far],"far":far}
+	while far >= ((least+1)/2 if can.is_empty() else 1):
 		var next := {}
 		if not marked.is_empty() and every > 0 and laid%every == every-1:
-			var fits := marked.filter(func(l: Dictionary) -> bool: return l.long <= far)
+			var fits := marked.filter(func(l: Dictionary) -> bool: return l.long <= far and (can.is_empty() or can[far-l.long]))
 			if not fits.is_empty(): next = fits[dice.randi()%fits.size()]
 		if next.is_empty():
-			var fits := plain.filter(func(l: Dictionary) -> bool: return l.long <= far)
+			var fits := plain.filter(func(l: Dictionary) -> bool: return l.long <= far and (can.is_empty() or can[far-l.long]))
+			if fits.is_empty() and not can.is_empty(): fits = lengths.filter(func(l: Dictionary) -> bool: return l.long <= far and can[far-l.long])
 			if fits.is_empty(): next = plain.back()
 			else:
 				# Of the kinds that fit, one by the seed; of that kind, the longest.
@@ -336,12 +345,65 @@ func _fill(out: Dictionary, lengths: Array, at: Vector2i, way: String, far: int,
 				var wide := kinds.values().filter(func(l: Dictionary) -> bool: return l.long*2 >= most)
 				next = wide[dice.randi()%wide.size()]
 		if _wanted.has(_key(at)):
-			for l: Dictionary in lengths: if l.asset.title == _wanted[_key(at)] and l.long <= maxi(far,next.long): next = l; _used[_key(at)] = true; break
+			for l: Dictionary in lengths: if l.asset.title == _wanted[_key(at)] and l.long <= maxi(far,next.long) and (can.is_empty() or can[far-l.long]): next = l; _used[_key(at)] = true; break
 		at = _lay_one(out,next,"run",at-Structures.point(next.ways[back(way)].at),way,at)
 		far -= next.long
 		laid += 1
 		if out.parts.size() > MOST: return {"error":"That is more than %d pieces. Lay it in parts." % MOST}
 	return {"at":at,"laid":laid}
+
+
+## The ways from one open end to another that close to the cell, with the fewest corners and the
+## shortest first: [{"points","laid","turns","long"}]. Empty when no lengths of the family do.
+func between(a: Dictionary, b: Dictionary, options := {}, most := 6) -> Array:
+	var start := Structures.point(a.at)+Assembly.step(a.facing)
+	var last := back(b.facing)
+	var end := Structures.point(b.at)+Assembly.step(b.facing)+Assembly.step(last)
+	var out := []
+	var seen := {}
+	var tried := 0
+	for route: Array in ways_between(start,a.facing,end,last):
+		if out.size() >= most or tried >= 90: break
+		tried += 1
+		var got := _lay(route,options.merged({"from":a,"head":false,"tail":false,"close":false,"exact":true},true))
+		if got.has("error") or got.open.is_empty() or got.open[-1].at != end-Assembly.step(last) or got.open[-1].facing != last: continue
+		var key := JSON.stringify(got.asked)
+		if seen.has(key): continue
+		seen[key] = true
+		var long := 0
+		for i: int in range(1,route.size()): long += absi(route[i].x-route[i-1].x)+absi(route[i].y-route[i-1].y)
+		out.append({"points":route,"laid":got,"turns":route.size()-2,"long":long})
+	out.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return x.turns < y.turns if x.turns != y.turns else x.long < y.long)
+	return out
+
+
+## Square routes that leave one way and arrive another, the plain ones first.
+static func ways_between(a: Vector2i, leaves: String, b: Vector2i, arrives: String) -> Array:
+	var out := []
+	var go := Assembly.step(leaves)
+	var come := Assembly.step(arrives)
+	var level := go.x != 0
+	var ahead := _along(b-a,leaves)
+	var aside := (b.y-a.y) if level else (b.x-a.x)
+	if leaves == arrives:
+		if aside == 0 and ahead > 0: out.append([a,b])
+		elif ahead > 0:
+			# Over and on: where it crosses can be anywhere between.
+			for d: int in ahead/2:
+				for m: int in [ahead/2-d,ahead/2+d]:
+					if m <= 0 or m >= ahead: continue
+					var p := a+go*m
+					out.append([a,p,Vector2i(p.x,b.y) if level else Vector2i(b.x,p.y),b])
+	elif (go.x != 0) != (come.x != 0):
+		var turn := Vector2i(b.x,a.y) if level else Vector2i(a.x,b.y)
+		if ahead > 0 and _along(b-turn,arrives) > 0: out.append([a,turn,b])
+	elif aside != 0:
+		# Round and back: past whichever lies further.
+		for d: int in range(16,200,2):
+			var far := maxi(0,ahead)+d
+			var p := a+go*far
+			out.append([a,p,Vector2i(p.x,b.y) if level else Vector2i(b.x,p.y),b])
+	return out
 
 
 ## The laid pieces as one. {"asset", "at"} or {"error"}.
@@ -361,6 +423,7 @@ static func recipe(name: String, laid: Dictionary, options: Dictionary, at: Vect
 		"head":options.get("head",ends) and not options.has("from"),"tail":options.get("tail",ends) and options.get("close",true),"route":laid.asked.map(own),"tees":options.get("tees",[]).map(own),"parts":options.get("parts",{}).duplicate()}
 	# Begun at another piece's socket: the same start, without needing that piece to be there.
 	if options.has("from"): out.start = options.from.facing
+	if options.get("exact",false): out.exact = true
 	var frame := Assembly.frame_of(options)
 	Assembly.set_frame(out,frame.turns,frame.mirror)
 	return out
@@ -377,6 +440,7 @@ static func again(r: Dictionary, at: Vector2i) -> Dictionary:
 	var back_ := func(p: Array) -> Vector2i: return Vector2i(int(p[0]),int(p[1]))+at
 	var out := {"points":r.route.map(back_),"options":{"seed":int(r.seed),"every":int(r.every),"head":bool(r.head),"tail":bool(r.tail),"tees":r.tees.map(back_),"parts":r.parts.duplicate()}}
 	if r.has("frame"): out.options.frame = r.frame.duplicate()
+	if r.get("exact",false): out.options.exact = true
 	if r.has("start"): out.options.from = {"at":_less(out.points[0],r.start),"facing":r.start}
 	return out
 

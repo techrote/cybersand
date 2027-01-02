@@ -6,6 +6,8 @@ extends RefCounted
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Gear = preload("res://scripts/worldsmith/gear.gd")
+const Kits = preload("res://scripts/worldsmith/kits.gd")
+const Hands = preload("res://scripts/worldsmith/hands.gd")
 const Marks = preload("res://scripts/worldsmith/marks.gd")
 const Revisions = preload("res://scripts/worldsmith/revisions.gd")
 const Copies = preload("res://scripts/worldsmith/copies.gd")
@@ -40,6 +42,11 @@ func build(box: VBoxContainer) -> void:
 	smith.studio._title(box,"Pieces on this map")
 	_ui.tree = Tree.new()
 	_ui.tree.hide_root = true
+	_ui.tree.columns = 2
+	_ui.tree.set_column_expand_ratio(0,5)
+	_ui.tree.set_column_expand_ratio(1,2)
+	_ui.tree.set_column_clip_content(0,true)
+	_ui.tree.set_column_clip_content(1,true)
 	_ui.tree.select_mode = Tree.SELECT_MULTI
 	_ui.tree.custom_minimum_size.y = 120
 	_ui.tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -56,6 +63,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
 	_ui.restyle = smith._button(line,"Restyle",restyle,"Take it in hand where it stands, to repaint it or put it in a palette. It stays the same piece.")
 	_ui.off = smith._button(line,"Take off",take_off,"Give back what was under it. Cells that were changed since stay as they are.")
+	_ui.kit = smith._button(line,"As a kit",as_kit,"Give this group a few numbers of its own, such as girth or span, that its parts follow")
 	_ui.arrange = smith._choice(box,["Arrange…"]+ARRANGE.values(),func(i: int) -> void:
 		if i > 0: arrange(ARRANGE.keys()[i-1])
 		_ui.arrange.select(0),"Line up or space out the chosen pieces in one step. You see it first.")
@@ -85,7 +93,8 @@ func sync() -> void:
 	_ui.off.visible = marks
 	_ui.restyle.visible = not marks
 	_ui.restyle.disabled = picked.size() != 1
-	_ui.rework.visible = picked.size() == 1 and maker_of(picked[0]).get("recipe",{}).get("kind","") in ["run","brush","mechanism","net","region"]
+	_ui.kit.visible = smith.expert and picked.size() == 1 and not marks and picked[0].get("recipe",{}).get("kind","") not in ["net","region","kit"] and rows().any(func(r: Dictionary) -> bool: return r.parent == picked[0].id)
+	_ui.rework.visible = picked.size() == 1 and maker_of(picked[0]).get("recipe",{}).get("kind","") in ["run","brush","mechanism","net","region","kit"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
 	var old := older()
 	_ui.link_row.visible = not link.is_empty()
@@ -216,6 +225,16 @@ func renewed(row: Dictionary, to := "", take: Array = Revisions.PARTS.keys()) ->
 		if made_.has("error"): return made_
 		for part: String in found: if part not in take: kept[part] = link.get("kept",{}).get(part,link.digest)
 		fresh = made_.asset
+	var own := {}
+	if fresh.get("recipe",{}).get("kind","") == "kit" and row.get("recipe",{}).get("kind","") == "kit":
+		# A kit that moved on is made again with the numbers this copy has of its own.
+		for c: Dictionary in fresh.recipe.controls: if row.recipe.values.has(c.id): own[c.id] = row.recipe.values[c.id]
+		if own != fresh.recipe.values:
+			var r: Dictionary = fresh.recipe.duplicate(true)
+			r.values = own
+			var made__ := Kits.make(r,fresh.title,smith.fills._piece_of)
+			if made__.has("error"): return {"error":"The new form cannot be made with this copy's own numbers: "+made__.error}
+			fresh = made__.asset
 	var values := {}
 	for i: int in fresh.get("knobs",[]).size():
 		for k: int in row.get("knobs",[]).size():
@@ -342,6 +361,8 @@ func _fill() -> void:
 	var at: float = _ui.tree.get_scroll().y
 	_ui.tree.clear()
 	var made := {"":_ui.tree.create_item()}
+	var old := {}
+	for id: String in older(): old[id] = true
 	var todo := rows().duplicate()
 	while not todo.is_empty():
 		var left := todo.filter(func(r: Dictionary) -> bool: return not made.has(r.parent))
@@ -349,7 +370,11 @@ func _fill() -> void:
 			if not made.has(row.parent): continue
 			var item: TreeItem = _ui.tree.create_item(made[row.parent])
 			item.set_text(0,row.title if not row.title.is_empty() else "Piece")
-			item.set_tooltip_text(0,"%s · %d × %d" % [row.title,row.area[2],row.area[3]])
+			var tip := "%s · %d × %d\n%s" % [row.title,row.area[2],row.area[3],owns(row)]
+			item.set_tooltip_text(0,tip)
+			item.set_tooltip_text(1,tip)
+			item.set_text(1,signs(row))
+			item.set_custom_color(1,smith.Overlay.GOLD if old.has(row.id) else Color("7fa3b5"))
 			item.set_metadata(0,row.id)
 			item.collapsed = not open.has(row.id)
 			made[row.id] = item
@@ -363,6 +388,37 @@ func _fill() -> void:
 		todo = left
 	_filling = false
 	for bar: Node in _ui.tree.get_children(true): if bar is VScrollBar: bar.set_deferred("value",at)
+
+
+const HOW := {"run":"run","brush":"stroke","mechanism":"mechanism","net":"pipes","region":"area","kit":"kit"}
+
+## What a part is, in a few letters beside its name: how it is made, and what is in it that does
+## something. The words are in `owns`.
+func signs(row: Dictionary) -> String:
+	var out := PackedStringArray()
+	if row.has("recipe"): out.append("mark" if Marks.is_mark(row) else str(HOW.get(row.recipe.get("kind",""),"")))
+	if row.has("link"): out.append("⚲" if row.link.get("pinned",false) else "∞")
+	for part: Array in [["ties","⌇"],["lamps","☼"],["crew","⚙"],["gear","◍"]]: if not row.get(part[0],[]).is_empty(): out.append("%s%d" % [part[1],row[part[0]].size()])
+	return " ".join(out)
+
+
+## Which owners of the map hold what this part is made of, and whose it is.
+func owns(row: Dictionary) -> String:
+	var out := PackedStringArray()
+	if not row.masks.is_empty(): out.append("Drawn on "+", ".join(row.masks.keys().map(func(id: String) -> String: return Assembly.OWNER_NAMES[id])))
+	var held_ := PackedStringArray()
+	for part: Array in [["ties","ties"],["hung","hung or climbed"],["zones","zones"]]: if not row[part[0]].is_empty(): held_.append("%d %s" % [row[part[0]].size(),part[1]])
+	if not held_.is_empty(): out.append("In Structures: "+", ".join(held_))
+	if not row.lamps.is_empty(): out.append("In the scene: %d lamps" % row.lamps.size())
+	if row.has("gear"): out.append("In the liquid circuit: "+", ".join(row.gear.map(func(d: Dictionary) -> String: return d.name)))
+	if row.has("crew"): out.append("In the cast: "+", ".join(row.crew.map(func(id: int) -> String: return "#%d" % id)))
+	if row.has("recipe"): out.append("Made as: %s. Rework takes it up again." % ("a mark on what is there" if Marks.is_mark(row) else HOW.get(row.recipe.get("kind",""),"something this build does not know")))
+	if row.has("link"): out.append("Linked to “%s”%s" % [row.link.title,", pinned" if row.link.get("pinned",false) else ""])
+	var up := Groups.find(rows(),row.parent)
+	if not up.is_empty(): out.append("Part of “%s”" % up.title)
+	var inside := Groups.below(rows(),row.id).size()
+	if inside > 0: out.append("%d parts in it" % inside)
+	return "\n".join(out)
 
 
 func _picked() -> void:
@@ -605,10 +661,10 @@ func rename(title: String) -> bool:
 ## Who remembers how a part was made: itself, or the network or area it is a part of.
 func maker_of(row: Dictionary) -> Dictionary:
 	var up := row
-	while str(row.get("piece","")).get_slice("/",0) in ["net","region"] and not up.parent.is_empty():
+	while str(row.get("piece","")).get_slice("/",0) in ["net","region","kit"] and not up.parent.is_empty():
 		up = Groups.find(rows(),up.parent)
 		if up.is_empty(): break
-		if up.get("recipe",{}).get("kind","") in ["net","region"]: return up
+		if up.get("recipe",{}).get("kind","") in ["net","region","kit"]: return up
 	return row
 
 
@@ -618,6 +674,7 @@ func rework() -> bool:
 	match row.get("recipe",{}).get("kind",""):
 		"run": return smith.layout.rework(row)
 		"mechanism": return reshape()
+		"kit": return remeasure(row)
 		"brush":
 			smith.show_page("brush")
 			chosen = [row.id]
@@ -695,6 +752,80 @@ func split_run(id: String, laid: Dictionary, n: int) -> bool:
 	after.insert(after.find(row)+1,two)
 	chosen = [two.id]
 	return _commit("Split "+row.title,after,"Two runs. What is drawn is as it was.")
+
+
+## The chosen kit in hand where it stands, to be given other numbers.
+func remeasure(row: Dictionary) -> bool:
+	var why := Kits.problem(row.recipe)
+	if not why.is_empty(): return smith.say(why,true)
+	if row.id not in chosen or chosen.size() != 1: smith._hold_rows([row])
+	var at := Vector2i(int(row.area[0]),int(row.area[1]))+Hands.off_of(row.recipe)
+	var hand := Hands.since(row.recipe,at,smith.planes)
+	var made := Kits.make(row.recipe,row.title,smith.fills._piece_of)
+	if made.has("error"): return smith.say(made.error,true)
+	var now := {}
+	for i: int in made.asset.get("knobs",[]).size(): for knob: Dictionary in row.get("knobs",[]): if knob.label == made.asset.knobs[i].label: now[i] = reads(knob,row) if reads(knob,row) != null else knob.value
+	if not smith.take_down(): return false
+	smith.lifted.same = true
+	smith.lifted["hand"] = hand
+	smith.take_in_hand(smith.Palettes.dressed(Assembly.tuned(made.asset,now),row.recipe.get("paint",{})),true)
+	smith.pin_at(at)
+	smith._sync()
+	return smith.say("Change its numbers. Enter changes it where it stands."+(" %d cells you drew in it stay." % hand.size() if not hand.is_empty() else ""))
+
+
+## The chosen group as a kit: each part as it is made, and the rest as it is drawn. Its numbers are
+## then an author's to give.
+func as_kit() -> bool:
+	if held().size() != 1: return smith.say("Choose one group first.",true)
+	var row: Dictionary = held()[0]
+	var kids: Array = rows().filter(func(r: Dictionary) -> bool: return r.parent == row.id and not Marks.is_mark(r))
+	if kids.is_empty(): return smith.say("This has no parts. Group what belongs together first.",true)
+	if kids.size() > Kits.MOST_PARTS: return smith.say("A kit has up to %d parts. This has %d." % [Kits.MOST_PARTS,kids.size()],true)
+	var foot := Vector2i(Groups.rect(row).get_center().x,Groups.rect(row).end.y)
+	var out := {"kind":"kit","version":1,"controls":[],"values":{},"parts":[]}
+	for i: int in kids.size():
+		var kid: Dictionary = kids[i]
+		var at := Groups.rect(kid).position-foot
+		var part := {"id":"p%d" % (i+1),"title":kid.title,"at":[at.x,at.y],"bind":{}}
+		var r: Dictionary = kid.get("recipe",{}).duplicate(true)
+		var plain: bool = Assembly.frame_of(r).turns == 0 and not Assembly.frame_of(r).mirror
+		match r.get("kind","") if plain else "":
+			"brush":
+				var by := Vector2i(int(r.at[0]),int(r.at[1])) if r.has("at") else Groups.rect(kid).position
+				part.at = [at.x+Hands.off_of(r).x,at.y+Hands.off_of(r).y]
+				for q: Array in r.path:
+					q[0] -= by.x
+					q[1] -= by.y
+				for key: String in ["laid","size","at","off","map","joint","paint"]: r.erase(key)
+				part["make"] = r
+			"net":
+				part.at = [at.x+Hands.off_of(r).x,at.y+Hands.off_of(r).y]
+				for key: String in ["laid","size","off","paint"]: r.erase(key)
+				for n: String in r.nodes: r.nodes[n].erase("held")
+				part["make"] = r
+			"mechanism":
+				r.erase("paint")
+				part["make"] = r
+			"region":
+				var corner := at+Hands.off_of(r)+Vector2i(int(r["from"][0]),int(r["from"][1]))
+				part.at = [corner.x+int(r.area[0])/2,corner.y+int(r.area[1])]
+				for key: String in ["laid","size","off","paint"]: r.erase(key)
+				part["make"] = r
+		if not part.has("make"):
+			var held_: RefCounted = smith.Selection.new()
+			var got := Groups.together([kid]+Groups.below(rows(),kid.id))
+			held_.whole(got.area,got.masks,got.named)
+			var cut: Dictionary = smith.Capture.take(smith.wb,smith.planes,held_.area,held_.mask,["surfaces"],kid.title,held_.rear,{},held_.layers,held_.named)
+			if cut.has("error"): return smith.say(cut.error,true)
+			if not cut.blocked.is_empty(): return smith.say("%s: %s" % [kid.title,cut.blocked[0].why],true)
+			part["asset"] = cut.asset
+			part.asset.provenance = {}
+		out.parts.append(part)
+	var made := Kits.make(out,row.title,smith.fills._piece_of)
+	if made.has("error"): return smith.say(made.error,true)
+	smith.take_in_hand(made.asset)
+	return smith.say("In hand as a kit of %d parts. Give it numbers, then keep it on the shelf." % out.parts.size())
 
 
 ## The chosen mechanism in hand, to be drawn in another size where it stands.

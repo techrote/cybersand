@@ -551,5 +551,5 @@ func looks() -> void:
 	for side: String in ["up","left"]: worn.append(strip(side,"sound",1.0,_crust(64,4,[[4,1.4,0.75],[3,1.2,0.6]])))
 	family("Worn edge","Looks","Changes looks only. Rubbed bright where hands and feet go.","finish",Vector2i(16,16),[],band(4,64,"play",worn),band(0,16,"effects"),{"table":table})
 	var age := []
-	for side: String in ["up","right","down","left"]: age.append(strip(side,"sound",1.0,_crust(64,26,[[2,6.0,0.9],[1,8.0,0.7],[2,6.0,0.5]])))
+	for side: String in ["up","right","down","left"]: age.append(strip(side,"sound",1.0,_crust(64,26,[[2,2.0,1.0],[1,10.0,1.0],[2,9.0,1.0]])))
 	family("Old skin","Looks","Changes looks only. Deep shade in from every edge, so that large bodies turn away from the light.","finish",Vector2i(16,16),[],band(26,64,"play",age),band(0,16,"effects"),{"table":table})

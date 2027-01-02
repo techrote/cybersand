@@ -274,6 +274,23 @@ func redraw() -> void:
 	sync()
 
 
+## A network along a route that is known: from one open end to another, or between two points.
+func along(route: Array, ends: Array, bore: int) -> bool:
+	clear()
+	var next := Net.fresh().merged({"look":recipe.look,"wall":recipe.wall,"hold":recipe.hold,"bore":bore},true)
+	next.nodes["n1"] = {"at":[route[0].x,route[0].y],"as":"open"}
+	if not ends[0].is_empty(): next.nodes.n1["held"] = true
+	var to: Vector2i = route[-1]
+	var last := ""
+	if not ends[1].is_empty():
+		to = Vector2i(int(ends[1].at[0]),int(ends[1].at[1]))+Assembly.step(ends[1].facing)
+		last = ends[1].facing
+	var got := Net.extended(next,"n1",to,"",last)
+	if got.has("error"): return smith.say(got.error,true)
+	if not ends[1].is_empty(): got.recipe.nodes[got.end]["held"] = true
+	return _try(got)
+
+
 ## What is open to what, with the network in its place.
 func read() -> void:
 	var area := Rect2i(made.at,Assembly.size_of(made.asset))
@@ -384,7 +401,7 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 			var there := _place_at(cell)
 			if not there.is_empty() and there != _from: onto = there
 			var mouth := _mouth(cell) if onto.is_empty() else []
-			got = Net.extended(_base,_from,mouth[0] if not mouth.is_empty() else cell,onto)
+			got = Net.extended(_base,_from,mouth[0] if not mouth.is_empty() else cell,onto,mouth[1] if not mouth.is_empty() else "")
 			if got.has("recipe") and not mouth.is_empty(): got.recipe.nodes[got.end].held = true
 		if got.has("error"): _said = got.error
 		elif not got.is_empty() and Net.problem(got.recipe).is_empty():
@@ -443,8 +460,11 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 	if not dragging: return true
 	dragging = false
 	if recipe != _was:
+		var joined := Net.crossed(recipe) if not _from.is_empty() else {"recipe":recipe,"met":0}
+		recipe = joined.recipe
 		_steps.append(_was)
 		redraw()
+		if joined.met > 0: smith.say("It crosses %s, and opens into it there." % ("another leg" if joined.met == 1 else "%d legs" % joined.met))
 	_from = ""
 	_pull = ""
 	sync()

@@ -543,6 +543,10 @@ static func _turn_recipe(row: Dictionary, size: Vector2i, turns: int, mirror: bo
 			# What it is made of stands in places, and those turn.
 			load("res://scripts/worldsmith/net.gd").turned(recipe,size,turns,mirror)
 			return
+		"kit":
+			# Its parts are made upright. Turned, it is a drawing of one.
+			if turns%4 != 0 or mirror: row.erase("recipe")
+			return
 		"region":
 			load("res://scripts/worldsmith/regions.gd").turned(recipe,size,turns,mirror)
 			return

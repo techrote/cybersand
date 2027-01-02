@@ -17,7 +17,10 @@ const Variants = preload("res://scripts/worldsmith/variants.gd")
 const Layout = preload("res://scripts/worldsmith/layout.gd")
 const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
+const Kits = preload("res://scripts/worldsmith/kits.gd")
+const Hands = preload("res://scripts/worldsmith/hands.gd")
 const NetPage = preload("res://scripts/worldsmith/net_page.gd")
+const KitWindow = preload("res://scripts/worldsmith/kit_window.gd")
 const RegionPage = preload("res://scripts/worldsmith/region_page.gd")
 const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 const CheckPage = preload("res://scripts/worldsmith/check_page.gd")
@@ -84,6 +87,7 @@ var expert := false                 # every number and the detail of every page
 var linked := false                 # placed copies remember that
 var corner := NOWHERE
 var nudge := Vector2i.ZERO
+var grab := NOWHERE                  # where in the piece the hand has it, while it is pulled
 var snap := 1
 var again := false
 var found := {}                     # the last survey
@@ -370,6 +374,7 @@ func show_page(id: String) -> void:
 
 
 func _let_go() -> void:
+	grab = NOWHERE
 	lifted = {}
 	source = {}
 	piece = {}
@@ -1500,7 +1505,7 @@ func _off_depth() -> Array:
 
 # What the piece in hand can be told: the numbers a mechanism is drawn from, and its settings.
 func _sync_shape() -> void:
-	var key := hash([source.get("recipe",{}).get("mechanism",""),source.title,source.get("knobs",[]).map(func(k: Dictionary) -> String: return k.label),layout.mode])
+	var key := hash([source.get("recipe",{}).get("mechanism",""),source.get("recipe",{}).get("controls",[]),source.title,source.get("knobs",[]).map(func(k: Dictionary) -> String: return k.label),layout.mode])
 	if key == _shape_key: return
 	_shape_key = key
 	for child: Node in _ui.shape.get_children():
@@ -1531,6 +1536,12 @@ func _sync_shape() -> void:
 				var pick := _choice(_ui.shape,row[6],func(n: int) -> void: reshape(row[0],n+1),row[1])
 				pick.select(int(source.recipe.params[row[0]])-1)
 			else: line.call(row[1],row[2],row[3],row[5],source.recipe.params[row[0]],func(v: float) -> void: reshape(row[0],v))
+	if layout.mode == "one" and source.get("recipe",{}).get("kind","") == "kit":
+		var now := Kits.numbers(source.recipe)
+		for c: Dictionary in source.recipe.controls:
+			line.call(str(c.label)+(", "+str(c.unit) if not str(c.get("unit","")).is_empty() else ""),c.least,c.most,c.step,now[c.id],func(v: float) -> void: reshape(c.id,v))
+			_ui.shape.get_child(-1).tooltip_text = "Changes "+", ".join(Kits.depends(source.recipe,c.id).map(func(id: String) -> String: return source.recipe.parts.filter(func(p: Dictionary) -> bool: return p.id == id)[0].title.to_lower()))+"."
+		_button(_ui.shape,"Its numbers…",func() -> void: KitWindow.new(self).open(),"Give this kit another number, or take one away")
 	for i: int in source.get("knobs",[]).size():
 		var knob: Dictionary = source.knobs[i]
 		line.call(knob.label,knob.least,knob.most,1.0 if knob.field == "linked" else (knob.most-knob.least)/200.0,knob.value,func(v: float) -> void: tune(i,v))
@@ -1539,6 +1550,9 @@ func _sync_shape() -> void:
 ## Another size of the mechanism in hand. Its settings are kept.
 func reshape(key: String, value: float) -> bool:
 	var recipe: Dictionary = source.recipe.duplicate(true)
+	if recipe.kind == "kit":
+		recipe.values[key] = value
+		return _as_kit(recipe)
 	recipe.params[key] = value
 	var made := Mechanisms.make(recipe)
 	if made.has("error"): return say(made.error,true)
@@ -1550,6 +1564,19 @@ func reshape(key: String, value: float) -> bool:
 	source = stood.asset
 	layout.base = source
 	return _make()
+
+
+# A kit with other numbers. What was set on its parts stays set, by what it is called.
+func _as_kit(recipe: Dictionary) -> bool:
+	var made := Kits.make(recipe,str(source.title),fills._piece_of)
+	if made.has("error"): return say(made.error,true)
+	var kept := {}
+	for i: int in made.asset.get("knobs",[]).size(): for knob: Dictionary in source.get("knobs",[]): if knob.label == made.asset.knobs[i].label: kept[i] = knob.value
+	source = Palettes.dressed(Assembly.tuned(made.asset,kept),recipe.get("paint",{}))
+	if recipe.has("paint"): Hands.lay(source)
+	layout.base = source
+	var n := Kits.fresh_parts
+	return _make() and say("%d of %d parts made again. Enter or a click places it." % [n,recipe.parts.size()])
 
 
 func tune(i: int, value: float) -> bool:
@@ -1648,6 +1675,12 @@ func place_now() -> bool:
 	if not lifted.get("crew",[]).is_empty(): how["keep"] = _same_crew()
 	var marks: Array = Groups.of(wb.applied).filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]) and Marks.is_mark(r)) if lifted.get("same",false) and page == "place" else []
 	if not marks.is_empty(): placement.use(Marks.laid_on(piece,corner,marks))
+	elif page == "place" and not lifted.get("hand",{}).is_empty():
+		# What somebody drew into it since stays where it is.
+		var with_hand := Hands.kept({"asset":piece,"at":corner},lifted.hand)
+		piece = with_hand.asset
+		corner = with_hand.at
+		placement.use(piece)
 	var plan := placement.prepare(corner,how)
 	if not marks.is_empty(): placement.use(piece)
 	if not plan.ok:
@@ -1757,7 +1790,7 @@ func drag_box() -> Rect2i:
 
 func _aim(cell: Vector2i) -> void:
 	if pinned: return
-	var to := cell-Assembly.origin_of(piece)+nudge
+	var to := cell-(grab if grab != NOWHERE else Assembly.origin_of(piece))+nudge
 	if one_axis and corner != NOWHERE:
 		if _axis_from == NOWHERE: _axis_from = corner
 		if absi(to.x-_axis_from.x) >= absi(to.y-_axis_from.y): to.y = _axis_from.y
@@ -1823,6 +1856,8 @@ func world_input(event: InputEvent) -> bool:
 		if page == "place" and cell.x >= 0:
 			one_axis = event.shift_pressed
 			_aim(cell)
+		elif drag.has("grip"):
+			if cell.x >= 0 and Vector2(cell-drag.from).length() > 4.0: _pull_off(cell)
 		elif not drag.is_empty() and cell.x >= 0:
 			if drag.has("dab"):
 				var why := selection.dab(drag.to,cell,mask_size,drag.dab)
@@ -1831,7 +1866,15 @@ func world_input(event: InputEvent) -> bool:
 			if drag.has("points") and Vector2i(drag.points[-1]) != cell: drag.points.append(Vector2(cell))
 		return true
 	if not event.pressed:
+		if page == "place" and grab != NOWHERE:
+			_let_down()
+			return true
 		if drag.is_empty(): return true
+		if drag.has("grip"):
+			var at_: Vector2i = drag.from
+			drag = {}
+			parts_list.at(at_,0)
+			return true
 		var done := drag
 		var box := drag_box()
 		drag = {}
@@ -1868,6 +1911,10 @@ func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
 	var how := 2 if less and event.shift_pressed else -1 if less else 1 if event.shift_pressed else 0
 	match tool:
 		"piece":
+			if how == 0 and not parts_list.held().is_empty() and selection.area.has_point(cell) and _on_it(cell):
+				# A click goes on to the part inside. A pull moves it.
+				drag = {"from":cell,"to":cell,"grip":true}
+				return
 			if not parts_list.at(cell,clampi(how,-1,1)): say("No piece here. What was drawn by hand has to be grouped first.",true)
 			return
 		"same":
@@ -1887,6 +1934,34 @@ func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
 		return
 	drag = {"from":cell,"to":cell,"how":how}
 	if tool == "lasso": drag.points = PackedVector2Array([Vector2(cell)])
+
+
+func _on_it(cell: Vector2i) -> bool:
+	for id: String in selection.layers:
+		var at_: Vector2i = cell-selection.area.position
+		if selection.layers[id].size() == selection.area.get_area() and selection.layers[id][at_.y*selection.area.size.x+at_.x]: return true
+	return false
+
+
+# The chosen piece off its place, held where it was taken. It stands there until it is let down.
+func _pull_off(cell: Vector2i) -> void:
+	var at_: Vector2i = drag.from-selection.area.position
+	drag = {}
+	move_selected()
+	if page != "place": return
+	grab = at_
+	pinned = false
+	_aim(cell)
+
+
+func _let_down() -> void:
+	grab = NOWHERE
+	_look()
+	if found.conflicts.is_empty(): place_now(); return
+	pinned = true
+	# Let down where it was taken from, nothing has happened.
+	if corner == lifted.get("area",Rect2i()).position: cancel(); return
+	say("It cannot go here: %s Nudge it with the arrows, or Esc." % found.conflicts[0].why,true)
 
 
 func _finish_drag(done: Dictionary, box: Rect2i) -> void:

@@ -50,6 +50,8 @@ var behind: Array = []              # parts of it the shelf has moved on from
 var _kits := {}                     # family -> Runs, as the shelf was when last asked
 var _digests := {}                  # the parts at hand, by title: which form each is
 var _gone: Array = []               # parts whose form is not kept here
+var others: Array = []              # the ways between two ends that close
+var _other := 0
 var _ui := {}
 
 
@@ -83,6 +85,8 @@ func build(box: VBoxContainer) -> void:
 		flip = _ui.flip.button_pressed
 		again(),"Mirror every other one",true)
 	_ui.back = smith._button(line,"Leg off",drop_leg,"Backspace")
+	_ui.other = smith._button(bar,"Other way",other_way,"Another way between the two ends that closes to the cell")
+	_ui.drawn = smith._button(box,"As one pipe",as_drawn,"The same route drawn as one network, which fits any distance and can be pulled about")
 	line = smith._row(_ui.run_box)
 	_ui.swap = smith._button(line,"Swap part",swap_part,"Put another piece that fits where the clicked part is. Click again for the next.")
 	_ui.renew = smith._button(line,"Newer parts",renew,"Lay it with the parts as the shelf has them now. You see it first.")
@@ -153,6 +157,9 @@ func sync() -> void:
 	_ui.split.visible = mode == "run" and not editing.is_empty()
 	_ui.bend.visible = mode == "run"
 	_ui.back.visible = mode == "run"
+	_ui.other.visible = mode == "run" and not to.is_empty()
+	_ui.other.disabled = others.size() < 2
+	_ui.drawn.visible = can_draw()
 	_ui.flip.visible = mode == "row"
 	_ui.head.set_pressed_no_signal(head)
 	_ui.tail.set_pressed_no_signal(tail)
@@ -186,7 +193,7 @@ func sync() -> void:
 func hold(asset: Dictionary) -> void:
 	base = asset
 	_kits.clear()
-	if mode == "run" and family().is_empty(): mode = "one"
+	if mode == "run" and (family().is_empty() or asset.get("recipe",{}).get("kind","") in ["kit","net","region"]): mode = "one"
 	clear()
 
 
@@ -208,6 +215,8 @@ func clear() -> void:
 	from = {}
 	to = {}
 	laid = {}
+	others = []
+	_other = 0
 	dragging = false
 	smith.pinned = false
 
@@ -258,6 +267,14 @@ func step(by: int) -> void:
 	again()
 
 
+## Another of the ways that close between the two ends.
+func other_way() -> void:
+	if others.size() < 2: smith.say("There is no other way with these lengths.",true); return
+	_other += 1
+	again()
+	smith.say("Way %d of %d: %d corners, %d cells." % [_other+1,others.size(),others[_other].turns,others[_other].long])
+
+
 func drop_leg() -> void:
 	if points.size() <= 2: clear(); smith.hold_one(base); smith._sync(); return
 	points = Runs.squared(points,bend)
@@ -270,6 +287,7 @@ func options() -> Dictionary:
 	var out := {"seed":seed_,"every":every,"head":head,"tail":tail,"bend":bend,"tees":tees.duplicate(),"parts":parts.duplicate()}
 	if not from.is_empty(): out.from = from
 	if not to.is_empty(): out.close = false
+	if not others.is_empty() and not to.is_empty(): out.exact = true
 	if not _frame.is_empty(): out.frame = _frame
 	return out
 
@@ -277,6 +295,12 @@ func options() -> Dictionary:
 func _plan(route: Array) -> Dictionary:
 	match mode:
 		"run":
+			if not from.is_empty() and not to.is_empty() and _frame.is_empty() and not dragging:
+				# From one end to another: a way that closes, if the family has one.
+				others = kit().between(from,to,options())
+				if not others.is_empty():
+					_other = posmod(_other,others.size())
+					return others[_other].laid
 			var out := kit().lay(route,options())
 			if out.has("parts") and not to.is_empty():
 				var want: Vector2i = Structures.point(to.at)+Assembly.step(to.facing)
@@ -370,9 +394,17 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 		smith._sync()
 		return true
 	_grip = -1
+	if not from.is_empty() and not to.is_empty() and mode == "run" and _frame.is_empty():
+		_other = 0
+		var found := kit().between(from,to,options())
+		if not found.is_empty():
+			others = found
+			laid = found[0].laid
 	if laid.has("parts"):
 		points = laid.asked if laid.has("asked") else [points[0],_last]
 		_settle()
+		if not others.is_empty(): smith.say("It closes. %d %s. Enter places it." % [others.size(),"way does" if others.size() == 1 else "ways do, by Other way"])
+		elif not to.is_empty() and "do not join" in "".join(laid.notes): smith.say(laid.notes[0]+(" Or press As one pipe." if can_draw() else ""),true)
 	else:
 		var why: String = laid.get("error","Drag from where it begins to where it ends.")
 		clear()
@@ -538,6 +570,20 @@ func _aim(cell: Vector2i, far: bool) -> Vector2i:
 	else: from = best
 	if best.is_empty(): return cell
 	return Structures.point(best.at)+Assembly.step(best.facing)
+
+
+## Whether what is being laid could be one drawn pipe as well, which fits any distance.
+func can_draw() -> bool: return mode == "run" and points.size() > 1 and editing.is_empty() and (family() == "main" or family().begins_with("pipe "))
+
+
+## The same route as a network of one leg after another, drawn to the cell.
+func as_drawn() -> bool:
+	if not can_draw(): return false
+	var route: Array = Runs.squared(points,bend)
+	var ends_ := [from,to]
+	var bore := 12 if family() == "main" else int(family().get_slice(" ",1))
+	smith.show_page("net")
+	return smith.nets.along(route,ends_,bore)
 
 
 func key(event: InputEventKey) -> bool:
