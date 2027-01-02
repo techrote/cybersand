@@ -123,9 +123,9 @@ class Hurried extends Node:
 
 
 class Copy extends Control:
-	var host := {"paused":false,"workbench_mechanics":null}
+	var host := {"paused":false,"workbench_mechanics":null,"tower_context":{}}
 	var breakable := {"awake":true}
-	var applied := {}
+	var applied := {"extent":[64,64]}
 
 
 func hurried() -> void:

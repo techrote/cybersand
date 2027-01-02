@@ -96,7 +96,9 @@ func _draw() -> void:
 			smith.maker().draw(self)
 		"check": _findings()
 		"try":
-			for act: Dictionary in smith.variants.plan.acts: if act.kind == "open": _hatch(_box(Assembly.rect(act.box)),CORAL)
+			var changed: Dictionary = smith.variants.changed()
+			if not changed.is_empty(): draw_texture_rect(changed.pic,_box(changed.area),false)
+			for act: Dictionary in smith.variants.plan.acts: if act.kind in ["open","valve"]: _hatch(_box(Assembly.rect(smith.variants.box_of(act))),CORAL)
 			for row: Dictionary in smith.variants.plan.watch:
 				_frame(_box(Assembly.rect(row.box)),SKY)
 				_label(_box(Assembly.rect(row.box)).position-Vector2(0,5),row.label,SKY)

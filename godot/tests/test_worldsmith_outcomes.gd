@@ -32,7 +32,7 @@ func judged() -> void:
 		return {"setup":{"structures":{"joins":[{"id":"main~1","a":[5,5],"b":[5,20]},{"id":"main~2","a":[45,5],"b":[45,20]}],"foreground":[front.call("load~1",0),front.call("load~2",40)],"regions":[],"materials":[]}},
 			"seen":{"ok":true,"tick":140,"breaks":true,"ties":2,"held":1,"hung":2,"hanging":1,"loose":0,"cut":["main~1"],"fell":["load~1"],"plan":plan,
 				"told":{"plan":Witness.plan_id(plan),"turns":120,"ended":true,"acts":[{"what":"done","turn":12,"left":0}],"events":[[12,"asked","0"],[13,"fell","load~1"]],"lost":0,
-					"watch":[{"of":400,"wet":[0,0],"solid":[40,40]}],"hung":2,"bodies":[{"id":"load~1","fell":true,"across":0,"down":24,"still":true,"seen":true},{"id":"load~2","fell":false,"across":0,"down":0,"still":true,"seen":true}]}}}
+					"watch":[{"of":400,"wet":[0,0],"solid":[40,40],"water":[-1,-1],"line":[[0,0,40]]}],"flow":{"drained":0,"fed":0,"trimmed":0},"map":{},"hung":2,"bodies":[{"id":"load~1","fell":true,"across":0,"down":24,"still":true,"seen":true},{"id":"load~2","fell":false,"across":0,"down":0,"still":true,"seen":true}]}}}
 	var say := func(change: Callable) -> String:
 		var b: Dictionary = make.call()
 		change.call(b)

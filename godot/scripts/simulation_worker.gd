@@ -2155,8 +2155,11 @@ func _mixed_sample_matches(identity: Dictionary, sample: Dictionary) -> bool:
 		and sample.get("states",PackedFloat64Array()).size()==identity.proxies*CyberRigidBodyCoupling.GCR_INPUT_STRIDE
 
 var _leased_equipment := false
+var _leased_liquid := false
 
-func workbench_mechanical_acquire(expected_generation: int = -1, roster: Dictionary = {}, equipment: bool = false) -> Dictionary:
+# `liquid`: valves, a drain and a nozzle go on working while the lease lasts, without the actors'
+# own equipment. They take their turn between two completed intervals, as they do for Deckwalker.
+func workbench_mechanical_acquire(expected_generation: int = -1, roster: Dictionary = {}, equipment: bool = false, liquid: bool = false) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		return {"accepted":false,"reason":"Mechanical custody belongs to the main thread."}
 	# Between synchronous callbacks the ordinary owner has already returned
@@ -2198,7 +2201,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 	if reason.is_empty() and (_water_lab_active or (_micro_active and _scenario_host.fixed_execution())):
 		reason = "Registered experiments retain their own execution owner."
 	if reason.is_empty() and (bool(_workbench_source.receipt().get("armed",false)) \
-			or (_workbench_equipment.configured and (not equipment or roster.is_empty()))):
+			or (_workbench_equipment.configured and not liquid and (not equipment or roster.is_empty()))):
 		reason = "Disarm native sources and equipment before enabling coherent structures."
 	if reason.is_empty() and (not is_instance_valid(_world) or not _world.is_class("CyberNativeCellWorld") \
 			or not _world.has_method(&"mechanical_interval_status") or _world.has_failed()):
@@ -2224,6 +2227,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 	_mechanical_lease_active = true
 	_mechanical_actor_identity = roster.duplicate()
 	_leased_equipment = equipment and not roster.is_empty()
+	_leased_liquid = liquid and not _leased_equipment
 	_mechanical_replacement_required = true
 	_mechanical_lease_generation = _world_generation
 	_mechanical_native_generation = int(_world.get_liquid_policy_session_generation())
@@ -2281,7 +2285,7 @@ func workbench_mechanical_pump(lease_id: int, paused: bool = true) -> Dictionary
 	_mutex.lock()
 	_paused = paused
 	_mechanical_lease_pause = paused
-	if _leased_equipment and not _workbench_equipment_commands.is_empty():
+	if (_leased_equipment or _leased_liquid) and not _workbench_equipment_commands.is_empty():
 		for request: Dictionary in _workbench_equipment_commands:
 			_workbench_equipment.command(_world,request,_workbench_extent)
 		_workbench_equipment_commands.clear()
@@ -2347,6 +2351,9 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: D
 			"publication":_last_native_tick_body_publication,"lateness":_last_native_tick_lateness_usec,
 		}
 		reason = _stage_mechanical_interval(tick,sample,response,accept_actor)
+		if reason.is_empty() and _leased_liquid and not _mechanical_lease_pause:
+			_workbench_equipment.before_tick(_world)
+			if _world.has_failed(): reason = "mechanical_liquid_equipment_world"
 	if reason.is_empty():
 		var elapsed_ms: float = float(Time.get_ticks_usec() - _mechanical_pump_started_usec) / 1000.0 if _mechanical_pump_started_usec > 0 else 0.0
 		reason = _compose_snapshot(elapsed_ms,_mechanical_lease_pause,_render_snapshot_interval_usec,
@@ -2374,7 +2381,7 @@ func workbench_mechanical_publish(lease_id: int, step_serial: int = 0, sample: D
 	_mechanical_status_publication_pending = false
 	return {"accepted":true,"reason":"published","native_tick":tick,"native_advanced":advanced,
 		"snapshot_serial":_snapshot_serial,"step_serial":_workbench_step_serial,"lease_id":lease_id,
-		"liquid":_published_snapshot.lab_context.get("workbench_equipment",{}) if advanced and _leased_equipment else {},
+		"liquid":_published_snapshot.lab_context.get("workbench_equipment",{}) if advanced and (_leased_equipment or _leased_liquid) else {},
 		"equipment":_published_snapshot.physical_usables if advanced and _leased_equipment else {}}
 
 
@@ -2442,6 +2449,7 @@ func workbench_mechanical_release(lease_id: int) -> Dictionary:
 		return {"accepted":false,"reason":"stale_mechanical_lease"}
 	_mechanical_lease_active = false
 	_leased_equipment = false
+	_leased_liquid = false
 	_workbench_equipment_commands.clear()
 	_running = false
 	_published_physics_snapshot = null
@@ -3166,7 +3174,7 @@ func queue_workbench_equipment(request: Dictionary) -> bool:
 	_mutex.lock()
 	# An extracted replacement is still in flight after _lab_request is cleared.
 	# Do not admit an old-World command that its commit would silently discard.
-	var owner := (_mechanical_lease_active and _leased_equipment and _mechanical_publication_fault.is_empty()) \
+	var owner := (_mechanical_lease_active and (_leased_equipment or _leased_liquid) and _mechanical_publication_fault.is_empty()) \
 		or (not _mechanical_lease_active and not _mechanical_replacement_required)
 	var ok := owner and not _persistent_lease and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
 		and _prepared_physical_publication.is_empty() \

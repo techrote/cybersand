@@ -322,7 +322,7 @@ func enable() -> Dictionary:
 			return _refuse("Wait for the paused actor roster and terrain to settle.")
 		identity = actors.bridge.transfer_identity()
 		if identity.is_empty(): return _refuse("Actor space, roster or terrain is still changing.")
-	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected,identity,mixed and actors.deckwalker)
+	var acquired: Dictionary = host.simulation_worker.workbench_mechanical_acquire(expected,identity,mixed and actors.deckwalker,bench.applied.has(Setup.EQUIPMENT_KEY) and not (mixed and actors.deckwalker))
 	if not acquired.get("accepted",false):
 		return _refuse("Native ownership handoff refused: " + str(acquired.get("reason","unavailable")))
 	lease_id = int(acquired.lease_id)

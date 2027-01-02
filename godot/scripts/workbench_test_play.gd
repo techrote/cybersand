@@ -54,6 +54,7 @@ var _version := {}
 var _sent := {}
 # What a kept version is asked to do in its copy, and who watches it there.
 const Witness = preload("res://scripts/worldsmith/witness.gd")
+const REPORT_BYTES := 65536         # a measured try brings its time line and two small pictures of the map
 var _witness: RefCounted
 
 
@@ -331,7 +332,7 @@ func _exit_tree() -> void:
 func _receipt(filename: String = ACK) -> Dictionary:
 	if _root.is_empty(): return {}
 	var file := FileAccess.open(_root.path_join(filename),FileAccess.READ)
-	if file == null or file.get_length() > (2048 if filename == ACK else 8192): return {}
+	if file == null or file.get_length() > (2048 if filename == ACK else REPORT_BYTES): return {}
 	var data: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
 	if data is Dictionary and data.get("identity") == _identity: return data
@@ -773,7 +774,7 @@ func _update_guest() -> void:
 func _publish(filename: String, data: Dictionary) -> bool:
 	data.merge({"identity":_identity,"pid":OS.get_process_id(),"generation":_generation,"start_pilot":_start_pilot})
 	var bytes := JSON.stringify(data).to_utf8_buffer()
-	if bytes.size() > (2048 if filename == ACK else 8192): return false
+	if bytes.size() > (2048 if filename == ACK else REPORT_BYTES): return false
 	var temporary := _root.path_join(filename+".writing")
 	var file := FileAccess.open(temporary,FileAccess.WRITE)
 	if file == null: return false

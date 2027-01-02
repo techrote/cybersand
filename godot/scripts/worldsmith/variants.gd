@@ -19,6 +19,9 @@ var wanted := {}                 # owners to take over
 var _ui := {}
 var plan := Witness.fresh()       # what a measured try does by itself, and looks at
 var drawing := ""                 # "open" or "watch" while an area for it is being drawn
+var over := ""                    # the version whose changes are shown over the map
+var _over_key := 0
+var _over_pic: ImageTexture
 var _queue: Array = []
 var _trying := ""
 var _tried := ""                # the document the version being tried belongs to
@@ -48,6 +51,9 @@ func build(box: VBoxContainer) -> void:
 	_ui.cut = smith._choice(acts,["Cut…"],func(i: int) -> void:
 		if i < 1: return
 		add_act({"kind":"cut","id":_ui.cut.get_item_metadata(i)}),"It is cut a moment after play begins, the same in each version")
+	_ui.work = smith._choice(acts,["Work…"],func(i: int) -> void:
+		if i < 1: return
+		add_act(_ui.work.get_item_metadata(i).duplicate(true)),"Open or shut a valve, work the drain or the spout, or let go of a whole piece")
 	_ui.open = smith._button(acts,"Open…",func() -> void: _draw_next("open"),"Drag over something to cut open, such as a plug",true)
 	_ui.watch = smith._button(acts,"Watch…",func() -> void: _draw_next("watch"),"Drag over a place to count liquid and solid in",true)
 	acts = smith._row(box)
@@ -80,6 +86,14 @@ func build(box: VBoxContainer) -> void:
 		else: use_experiment(_ui.kept.get_popup().get_item_text(i)))
 	_ui.both = smith._button(acts,"Both",measure.bind(["A","B"]),"One after the other, under the same plan")
 	smith.studio._title(box,"Differences")
+	_ui.chart = preload("res://scripts/worldsmith/try_chart.gd").new()
+	_ui.chart.variants = self
+	box.add_child(_ui.chart)
+	var show_: HBoxContainer = smith._row(box)
+	smith._value(show_).text = "Changed, on the map"
+	for slot: String in ["A","B"]: _ui["over"+slot] = smith._button(show_,slot,func() -> void:
+		over = "" if over == slot else slot
+		sync(),"Where it was open and is solid or wet now, and where it was solid or wet and is open, when the try ended",true)
 	_ui.parts = VBoxContainer.new()
 	box.add_child(_ui.parts)
 	_ui.seen = smith._text(box,4)
@@ -217,6 +231,7 @@ static func called(records: Array) -> Dictionary:
 				var at := Structures.rect(row).get_center() if table == "foreground" else Structures.point(row.b)
 				var whose := Groups.of(record.setup).filter(func(p: Dictionary) -> bool: return p.parent.is_empty() and row.id in (p.hung if table == "foreground" else p.ties))
 				rows[row.id] = [str(row.get("name",str(row.id).get_slice("~",0))),str(whose[0].title) if not whose.is_empty() else "","at %d, %d" % [at.x,at.y]]
+	for record: Dictionary in records: for row: Dictionary in Groups.of(record.setup): if not rows.has(row.id): rows[row.id] = [str(row.title),"","at %d, %d" % [row.area[0],row.area[1]]]
 	for record: Dictionary in records:
 		for actor: Dictionary in record.setup.get("actors",[]): rows["crew:%d" % int(actor.id)] = ["%s #%d" % [Assembly.Crew.title_of(actor.model),int(actor.id)],"",""]
 	var out := {}
@@ -234,6 +249,11 @@ static func _called(row: Array, depth: int) -> String:
 
 
 static func _asked(act: Dictionary, names: Dictionary) -> String:
+	match act.kind:
+		"valve": return ("open " if act.open else "shut ")+(str(names.get(act.id,"a valve")) if act.has("id") else "the valve at %d, %d" % [act.box[0],act.box[1]])
+		"drain": return "open the drain" if act.open else "shut the drain"
+		"nozzle": return "start the spout" if act.open else "stop the spout"
+		"piece": return "let go of "+str(names.get(act.id,"a piece"))
 	return "cut "+str(names.get(act.id,str(act.id).get_slice("~",0))) if act.kind == "cut" else "open %d × %d at %d, %d" % [act.box[2],act.box[3],act.box[0],act.box[1]]
 
 
@@ -252,7 +272,11 @@ static func receipt(record: Dictionary) -> String:
 	if int(told_.lost) > 0: out.append("%d more that the list has no room for." % told_.lost)
 	for i: int in told_.watch.size():
 		var row: Dictionary = told_.watch[i]
+		if int(row.water[0]) >= 0: out.append("%s: %d cells of water → %d, counted by the World" % [places[i],row.water[0],row.water[1]])
 		out.append("%s: liquid %d → %d, solid %d → %d of %d looked at" % [places[i],row.wet[0],row.wet[1],row.solid[0],row.solid[1],row.of])
+	if int(told_.flow.drained) > 0: out.append("The drain took %d cells of water." % told_.flow.drained)
+	if int(told_.flow.fed) > 0: out.append("The spout fed %d cells of water." % told_.flow.fed)
+	if int(told_.flow.trimmed) > 0: out.append("Shutting valves removed %d cells of water that had nowhere to go." % told_.flow.trimmed)
 	for body: Dictionary in told_.bodies:
 		if not body.fell: continue
 		out.append("%s: %s" % [names.get(body.id,body.id),"can no longer be followed" if not body.seen else "%d down%s%s" % [body.down,", %d across" % body.across if absi(int(body.across)) > 1 else "","" if body.still else ", still moving"]])
@@ -338,11 +362,24 @@ static func contrast(a: Dictionary, b: Dictionary) -> PackedStringArray:
 		if x.is_empty() or y.is_empty():
 			gaps.append("%s was not counted in both." % plan_.watch[i].label)
 			continue
+		if int(x.water[1]) >= 0 and int(y.water[1]) >= 0:
+			if absi(int(x.water[1])-int(y.water[1])) > maxi(6,maxi(int(x.water[1]),int(y.water[1]))/50): out.append("%s: %d cells of water in A, %d in B" % [plan_.watch[i].label,x.water[1],y.water[1]])
+			near = near or x.water[1] != y.water[1]
+		for reached: Array in [["wet","Liquid reached %s"],["dry","%s ran dry"]]:
+			var t: int = when.call(a.seen.told,reached[0],str(i))
+			var u: int = when.call(b.seen.told,reached[0],str(i))
+			if (t >= 0) != (u >= 0): out.append((reached[1] % plan_.watch[i].label)+" in %s at step %d, and not in %s" % ["A" if t >= 0 else "B",maxi(t,u),"B" if t >= 0 else "A"])
+			elif t >= 0 and absi(t-u) > 20: out.append((reached[1] % plan_.watch[i].label)+" at step %d in A, %d in B" % [t,u])
 		for kind: Array in [["wet","liquid"],["solid","solid"]]:
 			var m: int = x[kind[0]][1]
 			var n: int = y[kind[0]][1]
 			if absi(m-n) > maxi(3,int(x.of)/20): out.append("%s: %s %d left in A, %d in B" % [plan_.watch[i].label,kind[1],m,n])
 			near = near or m != n
+	for kind: Array in [["drained","The drain took"],["fed","The spout fed"]]:
+		var m: int = a.seen.told.flow[kind[0]]
+		var n: int = b.seen.told.flow[kind[0]]
+		if absi(m-n) > maxi(6,maxi(m,n)/50): out.append("%s %d cells in A, %d in B" % [kind[1],m,n])
+		near = near or m != n
 	if left.is_empty() and right.is_empty() and plan_.watch.is_empty() and int(a.seen.ties)+int(b.seen.ties) == 0: gaps.append("There was nothing to look at. Watch a place, and try again.")
 	if out.is_empty():
 		if gaps.is_empty(): return PackedStringArray(["Both came out alike%s, under the same plan." % (" within a few cells" if near else "")])
@@ -368,11 +405,17 @@ func use_experiment(name_: String) -> bool:
 	for key: String in ["after"]: plan[key] = int(plan[key])
 	var here := {}
 	for join: Dictionary in smith.wb.applied.get("structures",Structures.fresh()).joins: here[join.id] = true
-	var gone: int = plan.acts.filter(func(a: Dictionary) -> bool: return a.kind == "cut" and not here.has(a.id)).size()
-	plan.acts = plan.acts.filter(func(a: Dictionary) -> bool: return a.kind != "cut" or here.has(a.id))
+	for row_: Dictionary in Groups.of(smith.wb.applied): here[row_.id] = true
+	for d: Dictionary in Assembly.Gear.rows(smith.wb.applied.get("equipment",{})): here[Assembly.Gear.key_of(d)] = true
+	var is_here := func(a: Dictionary) -> bool:
+		if a.has("id"): return here.has(a.id)
+		if a.kind == "valve": return here.has(Assembly.Gear.key_of({"kind":"valve","box":a.box.map(func(n: Variant) -> int: return int(n))}))
+		return a.kind == "open" or not smith.wb.applied.get("equipment",{}).get(a.kind,[]).is_empty()
+	var gone: int = plan.acts.filter(func(a: Dictionary) -> bool: return not is_here.call(a)).size()
+	plan.acts = plan.acts.filter(is_here)
 	_ui.after.set_value_no_signal(plan.after)
 	sync()
-	return smith.say("“%s”.%s" % [name_," %d of its ties are not on this map and were left out." % gone if gone > 0 else " Press Both, or By plan for one."],gone > 0)
+	return smith.say("“%s”.%s" % [name_," %d of its steps name something that is not on this map, and were left out." % gone if gone > 0 else " Press Both, or By plan for one."],gone > 0)
 
 
 func _draw_next(what: String) -> void:
@@ -393,6 +436,13 @@ func drawn(box: Rect2i) -> void:
 			var label: String = str(Groups.top(Groups.of(smith.wb.applied),here).title) if not here.is_empty() else "area"
 			plan.watch.append({"label":("%d %s" % [plan.watch.size()+1,label]).left(32),"box":row})
 	sync()
+
+
+## Where a step of the plan is on this map. A valve that is named by its piece is where that is now.
+func box_of(act: Dictionary) -> Array:
+	if act.has("box"): return act.box
+	for d: Dictionary in Groups.find(Groups.of(smith.wb.applied),act.get("id","")).get("gear",[]): if d.kind == "valve": return d.box
+	return [0,0,0,0]
 
 
 func add_act(act: Dictionary) -> bool:
@@ -421,7 +471,21 @@ func _sync_plan() -> void:
 			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			label.clip_text = true
 			label.size_flags_stretch_ratio = 6.0
-			label.text = "Watch "+row.label if row.has("label") else "Cut "+_tie_name(row.id) if row.kind == "cut" else "Open %d × %d at %d, %d" % [row.box[2],row.box[3],row.box[0],row.box[1]]
+			label.text = "Watch "+row.label if row.has("label") else "Cut "+_tie_name(row.id) if row.kind == "cut" else _asked(row,{row.get("id",""):Groups.find(Groups.of(smith.wb.applied),row.get("id","")).get("title","a piece")}).capitalize()
+			label.tooltip_text = label.text
+			if not row.has("label"):
+				# Each stage begins so many steps after the one before it was done.
+				var wait := SpinBox.new()
+				wait.min_value = 0
+				wait.max_value = Witness.MOST_WAIT
+				wait.step = 10
+				wait.value = int(row.get("wait",0))
+				wait.custom_minimum_size.x = 70
+				wait.tooltip_text = "Steps to wait before this, once the one above is done"
+				wait.value_changed.connect(func(v: float) -> void:
+					if v > 0: row["wait"] = int(v)
+					else: row.erase("wait"))
+				line.add_child(wait)
 			smith._button(line,"✕",func() -> void:
 				list.remove_at(i)
 				sync(),"Leave it out")
@@ -431,6 +495,27 @@ func _sync_plan() -> void:
 		_ui.cut.add_item(_tie_name(join.id))
 		_ui.cut.set_item_metadata(_ui.cut.item_count-1,join.id)
 	_ui.cut.select(0)
+	_ui.work.clear()
+	_ui.work.add_item("Work…")
+	var offer := func(text: String, act: Dictionary) -> void:
+		_ui.work.add_item(text)
+		_ui.work.set_item_metadata(_ui.work.item_count-1,act)
+	for d: Dictionary in Assembly.Gear.rows(smith.wb.applied.get("equipment",{})):
+		if d.kind == "valve":
+			var whose := ""
+			var act := {"kind":"valve","box":d.box.duplicate()}
+			var least := 1 << 40
+			for g: Dictionary in Groups.of(smith.wb.applied):
+				if g.get("gear",[]).filter(func(own: Dictionary) -> bool: return own.kind == "valve").size() != 1 or Groups.rect(g).get_area() >= least: continue
+				for own: Dictionary in g.gear:
+					if own.box != d.box: continue
+					least = Groups.rect(g).get_area()
+					whose = own.name
+					act = {"kind":"valve","id":g.id}
+			for on: bool in [true,false]: offer.call("%s valve %d%s" % ["Open" if on else "Shut",d.index+1," · "+whose if not whose.is_empty() else ""],act.merged({"open":on}))
+		else: for on: bool in [true,false]: offer.call(_asked({"kind":d.kind,"open":on},{}).capitalize(),{"kind":d.kind,"open":on})
+	for g: Dictionary in Groups.of(smith.wb.applied): if g.parent.is_empty() and not g.ties.is_empty(): offer.call("Let go of "+g.title,{"kind":"piece","id":g.id})
+	_ui.work.select(0)
 	_ui.open.set_pressed_no_signal(drawing == "open")
 	_ui.watch.set_pressed_no_signal(drawing == "watch")
 
@@ -454,8 +539,30 @@ func _next() -> bool:
 	return attempt(slot,wanted_)
 
 
+## Where a try left the map otherwise than it began, as a picture over it. {} for none.
+func changed() -> Dictionary:
+	if over.is_empty() or not ours(over): return {}
+	var m: Dictionary = slots[over].get("seen",{}).get("told",{}).get("map",{})
+	if m.is_empty(): return {}
+	var key := hash([over,m.was,m.now])
+	if key != _over_key:
+		_over_key = key
+		var was := Witness.sheet(m,"was")
+		var now := Witness.sheet(m,"now")
+		var pic := Image.create_empty(int(m.w),int(m.h),false,Image.FORMAT_RGBA8)
+		for i: int in was.size():
+			if was[i] == now[i]: continue
+			pic.set_pixel(i%int(m.w),i/int(m.w),Color(0.35,0.68,1.0,0.62) if now[i] == 1 else Color(1.0,0.72,0.35,0.62) if now[i] == 2 else Color(1.0,0.42,0.32,0.55))
+		_over_pic = ImageTexture.create_from_image(pic)
+	return {"pic":_over_pic,"area":Rect2i(0,0,int(m.w)*int(m.pace),int(m.h)*int(m.pace))}
+
+
 func sync() -> void:
 	_sync_plan()
+	for slot: String in ["A","B"]:
+		_ui["over"+slot].set_pressed_no_signal(over == slot)
+		_ui["over"+slot].disabled = not ours(slot) or slots[slot].get("seen",{}).get("told",{}).get("map",{}).is_empty()
+	_ui.chart.refresh()
 	_ui.both.disabled = not ours("A") or not ours("B")
 	for slot: String in slots:
 		_ui[slot+"text"].text = _line(slot)
