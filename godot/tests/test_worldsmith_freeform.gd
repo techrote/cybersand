@@ -6,7 +6,7 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 
 func exercise() -> bool:
-	if "--part=select" in OS.get_cmdline_user_args(): return selecting()
+	if part_of(["select","pieces"]) == "select": return selecting()
 	current_scene = host
 	take(host)
 	if not host.paused: ui.toggle_pause()

@@ -1,4 +1,4 @@
-extends "res://tests/test_worldsmith_bench.gd"
+extends "res://tests/test_worldsmith_move.gd"
 ## Construction grammar. --part=plan: families, laid on paper. --part=hand: the same by pointer
 ## and keys on a real map, with what is refused, put right, undone, saved and reopened.
 const Runs = preload("res://scripts/worldsmith/runs.gd")
@@ -6,7 +6,7 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 
 func exercise() -> bool:
-	if "--part=plan" in OS.get_cmdline_user_args(): return plan()
+	if part_of(["plan","hand"]) == "plan": return plan()
 	return await hand()
 
 

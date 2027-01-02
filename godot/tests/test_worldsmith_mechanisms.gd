@@ -7,8 +7,7 @@ const PARTS := ["make","hand","ties","slab","drain"]
 
 
 func exercise() -> bool:
-	var part: String = (CasePart.of(PARTS)+[""])[0]
-	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
+	var part := part_of(PARTS)
 	if part == "make": return sizes()
 	current_scene = host
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))

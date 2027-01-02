@@ -9,12 +9,17 @@ const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Witness = preload("res://scripts/worldsmith/witness.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 const OWNERS := ["play","background","scripted","effects","lights","structures"]
 
 var smith: Control
 var slots := {"A":{},"B":{}}
 var wanted := {}                 # owners to take over
 var _ui := {}
+var plan := Witness.fresh()       # what a measured try does by itself, and looks at
+var drawing := ""                 # "open" or "watch" while an area for it is being drawn
+var _queue: Array = []
 var _trying := ""
 var _tried := ""                # the document the version being tried belongs to
 var _serial := -1
@@ -29,11 +34,32 @@ func _init(owner: Control) -> void:
 func build(box: VBoxContainer) -> void:
 	for slot: String in slots:
 		smith.studio._title(box,"Version "+slot)
-		_ui[slot+"text"] = smith._text(box,3)
+		_ui[slot+"text"] = smith._text(box,5)
 		var line: HBoxContainer = smith._row(box)
-		smith._button(line,"Keep now",pin.bind(slot),"Keep the start as it is drawn now")
+		smith._button(line,"Keep",pin.bind(slot),"Keep the start as it is drawn now")
 		_ui[slot+"try"] = smith._button(line,"Try",attempt.bind(slot),"Play this version in a disposable copy. What is drawn stands until something beside it goes, so cut or blast something there, then come back. Your map stays as it is.")
-		_ui[slot+"take"] = smith._button(line,"Take over",adopt.bind(slot),"Make the ticked parts of this version the map's. One step in Undo.")
+		_ui[slot+"measure"] = smith._button(line,"By plan",measure.bind([slot]),"Play it, do what is listed below, watch, and come back by itself")
+		_ui[slot+"take"] = smith._button(line,"Take",adopt.bind(slot),"Make the ticked parts of this version the map's. One step in Undo.")
+	smith.studio._title(box,"What a measured try does")
+	_ui.plan = VBoxContainer.new()
+	box.add_child(_ui.plan)
+	var acts: HBoxContainer = smith._row(box)
+	_ui.cut = smith._choice(acts,["Cut…"],func(i: int) -> void:
+		if i < 1: return
+		add_act({"kind":"cut","id":_ui.cut.get_item_metadata(i)}),"It is cut a moment after play begins, the same in each version")
+	_ui.open = smith._button(acts,"Open…",func() -> void: _draw_next("open"),"Drag over something to cut open, such as a plug",true)
+	_ui.watch = smith._button(acts,"Watch…",func() -> void: _draw_next("watch"),"Drag over a place to count liquid and solid in",true)
+	acts = smith._row(box)
+	smith._value(acts).text = "For steps"
+	_ui.after = SpinBox.new()
+	_ui.after.min_value = 60
+	_ui.after.max_value = 3600
+	_ui.after.step = 30
+	_ui.after.value = plan.after
+	_ui.after.custom_minimum_size.x = 84
+	_ui.after.value_changed.connect(func(v: float) -> void: plan.after = int(v))
+	acts.add_child(_ui.after)
+	_ui.both = smith._button(acts,"Both",measure.bind(["A","B"]),"One after the other, under the same plan")
 	smith.studio._title(box,"Differences")
 	_ui.parts = VBoxContainer.new()
 	box.add_child(_ui.parts)
@@ -147,15 +173,106 @@ func _line(slot: String) -> String:
 static func told(seen: Dictionary) -> String:
 	if seen.is_empty(): return "Not tried yet."
 	if not seen.get("ok",false): return "The last try gave no result."
+	if seen.has("told"): return receipt(seen.told)
 	var ran := "%d steps" % int(seen.tick)
 	if not seen.breaks: return ran+", nothing could break."
 	return "%s · %d of %d ties hold · %d of %d hang · %d loose" % [ran,int(seen.held),int(seen.ties),int(seen.hanging),int(seen.hung),int(seen.loose)]
 
 
+## What the World did, in the order it was first seen. Nothing here is worked out from the drawing.
+static func receipt(told_: Dictionary) -> String:
+	var out := PackedStringArray()
+	for event: Array in told_.events: out.append(Witness.line(event))
+	for row: Dictionary in told_.watch: out.append("%s: liquid %d → %d, solid %d → %d of %d looked at" % [row.label,row.wet[0],row.wet[1],row.solid[0],row.solid[1],row.of])
+	if int(told_.done) < int(told_.asked): out.append("%d of %d things asked for could not be done." % [int(told_.asked)-int(told_.done),int(told_.asked)])
+	return "\n".join(out) if not out.is_empty() else "Nothing let go and nothing fell."
+
+
+func _draw_next(what: String) -> void:
+	drawing = "" if drawing == what else what
+	sync()
+	if not drawing.is_empty(): smith.say("Drag over what it should cut open." if drawing == "open" else "Drag over the place to watch.")
+
+
+func drawn(box: Rect2i) -> void:
+	var what := drawing
+	drawing = ""
+	box = box.intersection(Rect2i(Vector2i.ZERO,Setup.extent_of(smith.wb.applied)))
+	if box.has_area():
+		var row := [box.position.x,box.position.y,box.size.x,box.size.y]
+		if what == "open": add_act({"kind":"open","box":row})
+		elif plan.watch.size() < Witness.MOST_WATCH:
+			var here := Groups.at(Groups.of(smith.wb.applied),box.get_center())
+			var label: String = str(Groups.top(Groups.of(smith.wb.applied),here).title) if not here.is_empty() else "area"
+			plan.watch.append({"label":("%d %s" % [plan.watch.size()+1,label]).left(32),"box":row})
+	sync()
+
+
+func add_act(act: Dictionary) -> bool:
+	if plan.acts.size() >= Witness.MOST_ACTS: return smith.say("A try does up to %d things by itself." % Witness.MOST_ACTS,true)
+	if act.kind == "open" and int(act.box[2])*int(act.box[3]) > 4096: return smith.say("Open up to 4096 cells at once.",true)
+	plan.acts.append(act)
+	sync()
+	return true
+
+
+func _tie_name(id: String) -> String:
+	for row: Dictionary in Groups.of(smith.wb.applied):
+		if row.parent.is_empty() and id in row.ties: return "%s · %s" % [id.get_slice("~",0),row.title]
+	return id.get_slice("~",0)
+
+
+func _sync_plan() -> void:
+	for child: Node in _ui.plan.get_children():
+		_ui.plan.remove_child(child)
+		child.queue_free()
+	for list: Array in [plan.acts,plan.watch]:
+		for i: int in list.size():
+			var row: Dictionary = list[i]
+			var line: HBoxContainer = smith._row(_ui.plan)
+			var label: Label = smith.studio._label(line)
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			label.clip_text = true
+			label.size_flags_stretch_ratio = 6.0
+			label.text = "Watch "+row.label if row.has("label") else "Cut "+_tie_name(row.id) if row.kind == "cut" else "Open %d × %d at %d, %d" % [row.box[2],row.box[3],row.box[0],row.box[1]]
+			smith._button(line,"✕",func() -> void:
+				list.remove_at(i)
+				sync(),"Leave it out")
+	_ui.cut.clear()
+	_ui.cut.add_item("Cut…")
+	for join: Dictionary in smith.wb.applied.get("structures",Structures.fresh()).joins:
+		_ui.cut.add_item(_tie_name(join.id))
+		_ui.cut.set_item_metadata(_ui.cut.item_count-1,join.id)
+	_ui.cut.select(0)
+	_ui.open.set_pressed_no_signal(drawing == "open")
+	_ui.watch.set_pressed_no_signal(drawing == "watch")
+
+
+## Each version under the same plan, one after the other.
+func measure(which: Array) -> bool:
+	for slot: String in which: if not ours(slot): return smith.say(_foreign(slot) if not slots[slot].is_empty() else "Keep version %s first." % slot,true)
+	if plan.acts.is_empty() and plan.watch.is_empty(): return smith.say("Say what to cut or watch first.",true)
+	# A tie only one version has is still asked for in the other, and is then reported as not done.
+	_queue = which.duplicate()
+	return _next()
+
+
+func _next() -> bool:
+	if _queue.is_empty(): return true
+	var slot: String = _queue.pop_front()
+	var wanted_ := plan.duplicate(true)
+	wanted_.back = true
+	var view := Rect2i(Vector2i(smith.wb.host.presentation_camera_origin().floor()),smith.wb.host.current_view_size).intersection(Rect2i(Vector2i.ZERO,Setup.extent_of(smith.wb.applied)))
+	if view.has_area(): wanted_.view = [view.position.x,view.position.y,view.size.x,view.size.y]
+	return attempt(slot,wanted_)
+
+
 func sync() -> void:
+	_sync_plan()
+	_ui.both.disabled = not ours("A") or not ours("B")
 	for slot: String in slots:
 		_ui[slot+"text"].text = _line(slot)
-		for act: String in ["try","take"]:
+		for act: String in ["try","measure","take"]:
 			_ui[slot+act].disabled = not ours(slot)
 	for child: Node in _ui.parts.get_children():
 		_ui.parts.remove_child(child)
@@ -175,18 +292,18 @@ func sync() -> void:
 	_ui.seen.text = str(found.error) if found.has("error") else "Keep two versions to see what differs." if found.is_empty() else "No drawn difference." if found.size() == 1 else "From A to B. Ticked parts are taken over."
 
 
-func attempt(slot: String) -> void:
+func attempt(slot: String, plan_ := {}) -> bool:
 	var record: Dictionary = slots[slot]
-	if record.is_empty(): return
-	if not ours(slot): smith.say(_foreign(slot),true); return
+	if record.is_empty(): return false
+	if not ours(slot): return smith.say(_foreign(slot),true)
 	var test: Node = smith.wb.test_play
-	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty()):
-		smith.say(str(smith.wb.message),true)
-		return
+	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty(),plan_):
+		_queue = []
+		return smith.say(str(smith.wb.message),true)
 	_trying = slot
 	_tried = record.origin
 	_serial = test.result_serial
-	smith.say("Trying version %s. Close the copy to come back." % slot)
+	return smith.say("Trying version %s. Close the copy to come back." % slot if plan_.is_empty() else "Measuring version %s. It comes back by itself." % slot)
 
 
 func refresh() -> void:
@@ -198,8 +315,10 @@ func refresh() -> void:
 	if not ours(slot) or slots[slot].origin != _tried: return
 	seen.ok = bool(result.get("ok",false)) and not result.get("seen",{}).is_empty()
 	slots[slot].seen = seen
-	smith.say("Version %s: %s" % [slot,told(seen)])
+	smith.say("Version %s: %s" % [slot,told(seen).get_slice("\n",0)])
 	sync()
+	if not seen.ok: _queue = []
+	if not _queue.is_empty(): _next()
 
 
 ## The plan that makes the ticked parts of a version the map's own.

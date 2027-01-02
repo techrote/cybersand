@@ -42,7 +42,7 @@ func build(box: VBoxContainer) -> void:
 	box.add_child(_ui.params)
 	var line: HBoxContainer = smith._row(box)
 	smith._button(line,"◂",func() -> void: reseed(-1),"The seed before. The same seed always grows the same.")
-	_ui.seed = smith.studio._label(line)
+	_ui.seed = smith._value(line)
 	smith._button(line,"▸",func() -> void: reseed(1),"The next seed")
 	_ui.more = smith._button(line,"Show four",show_four,"Four other seeds side by side. Click one to take it.")
 	_ui.four = GridContainer.new()

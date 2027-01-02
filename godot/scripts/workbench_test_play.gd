@@ -52,6 +52,9 @@ var _requested_pilot := 0
 # A kept version of the start to copy instead of the one on the canvas, and whose machines to expect back.
 var _version := {}
 var _sent := {}
+# What a kept version is asked to do in its copy, and who watches it there.
+const Witness = preload("res://scripts/worldsmith/witness.gd")
+var _witness: RefCounted
 
 
 # Explicit replacement invalidates the entire attempt, even for another map
@@ -157,6 +160,7 @@ func _stage() -> bool:
 		"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":_version.get("breaks",breaking()),
 		"water":Marshalls.variant_to_base64(wb.host.accepted_water_settings()),"tools":wb.breakable.choices()}
 	if not _probe: settings.window = _window_plan(get_window())
+	if _version.has("plan"): settings.plan = _version.plan
 	var stored := look.store_string(JSON.stringify(settings,"",true,true))
 	look.close()
 	if not stored: return false
@@ -182,15 +186,23 @@ func request() -> bool:
 
 ## The same disposable copy, made from a kept version instead of the canvas. What happened to its
 ## ties and hung pieces comes back as `last_result.seen`: numbers to read, never a changed start.
-func try_version(record: Dictionary, breaks: bool) -> bool:
+##
+## `plan` is what the copy does by itself and what it looks at (see worldsmith/witness.gd).
+func try_version(record: Dictionary, breaks: bool, plan := {}) -> bool:
 	_version = {"setup":record.setup,"generated":record.generated,"baseline":record.baseline,"document":record.document,"breaks":breaks}
+	if not plan.is_empty():
+		if not Witness.plan_ok(plan,Setup.extent_of(record.setup)):
+			_version = {}
+			return wb.refuse("The plan for this try cannot be read.")
+		_version.plan = plan
+		if not plan.acts.is_empty() or not plan.watch.is_empty(): _version.breaks = true
 	if _launch(-1,0): return true
 	_version = {}
 	return false
 
 
 static func seen_ok(value: Variant) -> bool:
-	if not value is Dictionary or not Setup._keys(value,["tick","breaks","ties","held","hung","hanging","loose","cut","fell"]) or not value.breaks is bool: return false
+	if not value is Dictionary or not Setup._keys(value,["tick","breaks","ties","held","hung","hanging","loose","cut","fell"]+(["told"] if value.has("told") else [])) or (value.has("told") and not Witness.report_ok(value.told)) or not value.breaks is bool: return false
 	for key: String in ["tick","ties","held","hung","hanging","loose"]: if not Setup._integer(value[key],0,2147483647): return false
 	return value.held <= value.ties and value.hanging <= value.hung and [value.cut,value.fell].all(func(rows: Variant) -> bool:
 		return rows is Array and rows.size() <= 8 and rows.all(func(id: Variant) -> bool: return id is String and id.length() <= 64))
@@ -201,6 +213,7 @@ func _seen() -> Dictionary:
 	var ctl: Node = wb.host.workbench_mechanics
 	var live: bool = is_instance_valid(ctl) and ctl.active()
 	var out := {"tick":wb.host.latest_snapshot.tick_index,"breaks":live,"ties":doc.joins.size(),"held":doc.joins.size(),"hung":doc.foreground.size(),"hanging":doc.foreground.size(),"loose":0,"cut":[],"fell":[]}
+	if _witness != null and live: out.told = _witness.report()
 	if not live: return out
 	for join: Dictionary in doc.joins:
 		if ctl.structures._attached.get(join.id,false): continue
@@ -565,7 +578,9 @@ func start_child() -> bool:
 				wb.breakable.choose(tools)
 		wb.lighting.take(look.light)
 		wb.lighting.apply() # Kept in this copy's own profile, where Again finds it.
-		_breaks = look.breakable and not _probe
+		var plan: Variant = look.get("plan")
+		if plan != null and Witness.plan_ok(plan,Setup.extent_of(_record.setup)): _witness = Witness.new(wb,plan)
+		_breaks = look.breakable and (not _probe or _witness != null)
 	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	if _stages.any(func(r: Dictionary) -> bool: return r.action=="survey"):
 		_linked = _record.setup[Setup.SURVEYS].duplicate(true)
@@ -632,6 +647,9 @@ func _update_guest() -> void:
 			return_to_editor()
 			return
 	if _accepted:
+		if _witness != null and _breaks:
+			if _witness.step(): return_to_editor(); return
+			if _probe and now >= _deadline: get_tree().quit(4)
 		if _ready_sent or _probe or _survey >= 0: return
 		if _breaks and not wb.breakable.controls_ready():
 			if now >= _deadline: get_tree().quit(4)
@@ -746,7 +764,10 @@ func _update_guest() -> void:
 		wb.breakable.want(true)
 		if get_tree().has_meta(SPLASH):
 			get_tree().get_meta(SPLASH).status.text = "Activating Breakable…"
-	if _probe or _survey>=0: return_to_editor()
+	if _witness != null and _witness.plan.has("view"):
+		wb._select_camera_mode(0)
+		wb._set_view(Vector2(_witness.plan.view[0],_witness.plan.view[1]),Vector2i(_witness.plan.view[2],_witness.plan.view[3]))
+	if (_probe and _witness == null) or _survey>=0: return_to_editor()
 
 
 func _publish(filename: String, data: Dictionary) -> bool:

@@ -42,7 +42,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.told = smith._text(_ui.run_box,2)
 	var line: HBoxContainer = smith._row(_ui.run_box)
 	_ui.less = smith._button(line,"−",step.bind(-1),"")
-	_ui.count = smith.studio._label(line)
+	_ui.count = smith._value(line)
 	_ui.more = smith._button(line,"+",step.bind(1),"")
 	_ui.dice = smith._button(line,"Other mix",func() -> void:
 		seed_ += 1
@@ -51,13 +51,13 @@ func build(box: VBoxContainer) -> void:
 	_ui.ends = smith._button(line,"Ends",func() -> void:
 		ends = _ui.ends.button_pressed
 		again(),"Close both ends with the family's end piece",true)
-	_ui.bend = smith._button(line,"Other way round",func() -> void:
+	_ui.bend = smith._button(line,"Other way",func() -> void:
 		bend = _ui.bend.button_pressed
 		again(),"Turn the corner first or last",true)
 	_ui.flip = smith._button(line,"Alternate",func() -> void:
 		flip = _ui.flip.button_pressed
 		again(),"Mirror every other one",true)
-	_ui.back = smith._button(line,"Last leg off",drop_leg,"Backspace")
+	_ui.back = smith._button(line,"Leg off",drop_leg,"Backspace")
 
 
 # A way to place things, kept by name: how it is turned, laid out and what gives way.
@@ -127,7 +127,7 @@ func sync() -> void:
 	_ui.ends.set_pressed_no_signal(ends)
 	_ui.bend.set_pressed_no_signal(bend)
 	_ui.flip.set_pressed_no_signal(flip)
-	_ui.count.text = "accent 1 in %d" % every if mode == "run" and every > 0 else "no accents" if mode == "run" else "%d apart" % gap
+	_ui.count.text = "mark 1 in %d" % every if mode == "run" and every > 0 else "no marks" if mode == "run" else "%d apart" % gap
 	if mode == "one": return
 	var told := ""
 	if laid.has("error"): told = laid.error

@@ -17,8 +17,9 @@ const Layout = preload("res://scripts/worldsmith/layout.gd")
 const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
 const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
+const CheckPage = preload("res://scripts/worldsmith/check_page.gd")
 const NOWHERE := Vector2i(-99999,-99999)
-const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","try":"Try"}
+const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","check":"Check","try":"Try"}
 const TOOLS := {"box":"Drag a box.","lasso":"Draw round it.","mask":"Paint over what you want. It adds; Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too.",
 	"same":"Click a colour. Takes all of it that hangs together on one layer.","piece":"Click a piece this map remembers. Click again for the part inside it."}
 const KEYS_HELP := " Shift adds, Ctrl takes away, both keep only what overlaps."
@@ -37,6 +38,7 @@ var selection := Selection.new()
 var variants: RefCounted
 var layout: RefCounted
 var brushes: RefCounted
+var checks: RefCounted
 var parts_list: RefCounted          # pieces the map remembers
 var mask_size := 6
 var flood_layer := 0
@@ -107,6 +109,15 @@ func _row(parent: Control) -> HBoxContainer:
 	return line
 
 
+# A short value between two buttons. It keeps its room.
+func _value(parent: Control) -> Label:
+	var label: Label = studio._label(parent)
+	label.size_flags_horizontal = SIZE_EXPAND_FILL
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.custom_minimum_size.x = 76
+	return label
+
+
 func _text(parent: Control, lines := 2) -> Label:
 	var label: Label = studio._label(parent)
 	label.clip_text = false
@@ -152,6 +163,7 @@ func mount(s: Control, bench: Control) -> void:
 	layout = Layout.new(self)
 	parts_list = Pieces.new(self)
 	brushes = BrushPage.new(self)
+	checks = CheckPage.new(self)
 	overlay = Overlay.new()
 	overlay.smith = self
 	wb.host.world_view.add_child(overlay)
@@ -163,7 +175,7 @@ func mount(s: Control, bench: Control) -> void:
 	bar.columns = 4
 	add_child(bar)
 	for id: String in PAGES:
-		_tabs[id] = _button(bar,PAGES[id],show_page.bind(id),{"select":"Choose a part of the map","piece":"What it is made of, and how it joins","shelf":"Pieces you can place","place":"Put the piece in hand on the map","brush":"Draw things that grow or are fitted where they are drawn","try":"Keep two versions and try them in play"}[id],true)
+		_tabs[id] = _button(bar,PAGES[id],show_page.bind(id),{"select":"Choose a part of the map","piece":"What it is made of, and how it joins","shelf":"Pieces you can place","place":"Put the piece in hand on the map","brush":"Draw things that grow or are fitted where they are drawn","check":"What holds what, what meets, and what does not","try":"Keep two versions and try them in play"}[id],true)
 		_tabs[id].add_theme_font_size_override("font_size",11)
 		_pages[id] = VBoxContainer.new()
 		_pages[id].add_theme_constant_override("separation",3)
@@ -175,6 +187,7 @@ func mount(s: Control, bench: Control) -> void:
 	_build_shelf(_pages.shelf)
 	_build_place(_pages.place)
 	brushes.build(_pages.brush)
+	checks.build(_pages.check)
 	variants.build(_pages.try)
 	wb.paint_editor.cells_operation_finished.connect(_answered)
 
@@ -243,6 +256,7 @@ func _follow_world() -> void:
 	var was := _world
 	_world = now
 	planes.forget()
+	checks.seen = {}
 	if was < 0: return
 	selection.clear()
 	draft = {}
@@ -250,7 +264,7 @@ func _follow_world() -> void:
 	corner = NOWHERE
 	if not lifted.is_empty():
 		_let_go()
-	if opened: show_page(page if page in ["select","shelf","try"] else "select")
+	if opened: show_page(page if page in ["select","shelf","brush","check","try"] else "select")
 
 
 func _process(delta: float) -> void:
@@ -298,6 +312,9 @@ func _let_go() -> void:
 	placement.lift({},Rect2i())
 
 
+func _stock_name(id: int) -> String: return "open space" if id == 0 else str(wb.host.material_name(id)).capitalize()
+
+
 func _sync() -> void:
 	for id: String in PAGES:
 		_tabs[id].set_pressed_no_signal(id == page)
@@ -307,6 +324,7 @@ func _sync() -> void:
 		"piece": _sync_piece()
 		"place": _sync_place()
 		"brush": brushes.sync()
+		"check": checks.sync()
 		"try": variants.sync()
 	overlay.queue_redraw()
 
@@ -324,7 +342,7 @@ func _build_select(box: VBoxContainer) -> void:
 	_button(_ui.mask_row,"−",func() -> void:
 		mask_size = maxi(1,mask_size-2)
 		_sync(),"Smaller")
-	_ui.mask_size = studio._label(_ui.mask_row)
+	_ui.mask_size = _value(_ui.mask_row)
 	_button(_ui.mask_row,"+",func() -> void:
 		mask_size = mini(64,mask_size+2)
 		_sync(),"Larger")
@@ -958,7 +976,7 @@ func _build_place(box: VBoxContainer) -> void:
 	_ui.fit_row = _row(box)
 	studio._label(_ui.fit_row).text = "Modules"
 	_button(_ui.fit_row,"−",fit.bind(-1),"One fewer. [")
-	_ui.fit_count = studio._label(_ui.fit_row)
+	_ui.fit_count = _value(_ui.fit_row)
 	_button(_ui.fit_row,"+",fit.bind(1),"One more. ]")
 	_ui.shape = VBoxContainer.new()
 	box.add_child(_ui.shape)
@@ -999,10 +1017,13 @@ func _build_place(box: VBoxContainer) -> void:
 	_ui.joining = _button(line,"Snap",func() -> void:
 		joining = _ui.joining.button_pressed
 		meeting = {},"Go to a socket that fits, or to the surface a mount sits on. Off: free.",true)
-	_ui.again = _button(line,"Keep placing",func() -> void: again = _ui.again.button_pressed,"Stay in hand after each one",true)
+	_ui.again = _button(line,"Repeat",func() -> void: again = _ui.again.button_pressed,"Stay in hand after each one",true)
 	layout.build_ways(box)
 	_ui.layers = _button(box,"Turn layers on",func() -> void:
 		if wb.ensure_strata().set_enabled(true): _stale(),"This map has no rear layers yet")
+	_ui.level = _button(box,"Bring the rear to its depth",func() -> void:
+		for id: String in _off_depth(): wb.strata.set_layer_settings(id,{"depth":float(piece.rear[id].depth)})
+		_stale(),"The rear layers of this map stand at another depth than the piece was made for, so its rear parts would sit beside its front. This moves the whole layer.")
 	_ui.counts = _text(box,2)
 	_ui.trouble = _text(box,4)
 	line = _row(box)
@@ -1131,8 +1152,14 @@ func _sync_place() -> void:
 	_ui.reach.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join"))
 	_ui.again.set_pressed_no_signal(again)
 	_ui.again.visible = lifted.is_empty()
+	_ui.level.visible = not _off_depth().is_empty()
 	_ui.layers.visible = (not source.rear.is_empty() or not source.lights.is_empty()) and not (is_instance_valid(wb.strata) and wb.strata.enabled())
 	_report()
+
+
+func _off_depth() -> Array:
+	if not is_instance_valid(wb.strata) or not wb.strata.has_document(): return []
+	return piece.get("rear",{}).keys().filter(func(id: String) -> bool: return absf(float(Placement.Document.plane(wb.strata._document,id).depth)-float(piece.rear[id].depth)) > 0.01)
 
 
 # What the piece in hand can be told: the numbers a mechanism is drawn from, and its settings.
@@ -1366,6 +1393,9 @@ func world_input(event: InputEvent) -> bool:
 	var cell: Vector2i = wb.host.world_cell_from_pointer_position(event.position,true)
 	if page == "place" and layout.input(event,cell): return true
 	if page == "brush": return brushes.input(event,cell)
+	if page == "try" and not variants.drawing.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if cell.x >= 0: drag = {"from":cell,"to":cell,"plan":true}
+		return true
 	if event is InputEventMouseMotion:
 		if page == "place" and cell.x >= 0: _aim(cell)
 		elif not drag.is_empty() and cell.x >= 0:
@@ -1380,7 +1410,8 @@ func world_input(event: InputEvent) -> bool:
 		var done := drag
 		var box := drag_box()
 		drag = {}
-		if page == "piece": _mark_box(box)
+		if done.has("plan"): variants.drawn(box)
+		elif page == "piece": _mark_box(box)
 		else: _finish_drag(done,box)
 		return true
 	if cell.x < 0: return true
@@ -1407,7 +1438,7 @@ func world_input(event: InputEvent) -> bool:
 
 
 func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
-	if page != "select": show_page("select")
+	if page not in ["select","check"]: show_page("select")
 	var less := event.ctrl_pressed or event.meta_pressed
 	var how := 2 if less and event.shift_pressed else -1 if less else 1 if event.shift_pressed else 0
 	match tool:

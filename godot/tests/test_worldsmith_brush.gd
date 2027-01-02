@@ -6,7 +6,7 @@ const ROCK := 40 | 17 << 16
 
 
 func exercise() -> bool:
-	if "--part=recipe" in OS.get_cmdline_user_args(): return recipes()
+	if part_of(["recipe","page"]) == "recipe": return recipes()
 	return await page_()
 
 

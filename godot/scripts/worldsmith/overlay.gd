@@ -85,6 +85,12 @@ func _draw() -> void:
 		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
 		"place": _ghost()
 		"brush": _stroke()
+		"check": _findings()
+		"try":
+			for act: Dictionary in smith.variants.plan.acts: if act.kind == "open": _hatch(_box(Assembly.rect(act.box)),CORAL)
+			for row: Dictionary in smith.variants.plan.watch:
+				_frame(_box(Assembly.rect(row.box)),SKY)
+				_label(_box(Assembly.rect(row.box)).position-Vector2(0,5),row.label,SKY)
 
 
 func _selection() -> void:
@@ -159,6 +165,37 @@ func _laying() -> void:
 		draw_texture_rect(_parts[key],area,false,Color(1,1,1,0.92))
 		draw_rect(area,Color(MINT,0.35),false,1.0)
 	if laid.has("parts"): _label(to_screen(Vector2(smith.layout._last))+Vector2(12,-8),"%d pieces" % laid.parts.size(),MINT)
+
+
+const TINTS := [Color("5fb4ff"),Color("ffc56b"),Color("86e08a"),Color("e58cff"),Color("ff8f8f"),Color("6ff0e0"),Color("d8d070"),Color("a7a3ff")]
+
+func _findings() -> void:
+	var page: RefCounted = smith.checks
+	var seen: Dictionary = page.seen
+	if seen.is_empty() or seen.has("error"): return
+	_frame(_box(seen.area),Color(MINT,0.7))
+	if page.stale(): _label(_box(seen.area).position-Vector2(0,5),"changed since. Look again",GOLD)
+	var left := 9000
+	if page.shows.bodies or page.shows.room:
+		for i: int in seen.bodies.size():
+			var ink := Color(TINTS[i%TINTS.size()],0.34) if page.shows.bodies else Color(0.02,0.04,0.06,0.6)
+			for run: Array in seen.bodies[i].runs:
+				left -= 1
+				if left < 0: break
+				draw_rect(_box(Rect2i(run[0],run[1],run[2],1)),ink)
+	if page.shows.ties:
+		for tie: Dictionary in seen.ties:
+			var a := to_screen(Vector2(tie.a)+Vector2(0.5,0.5))
+			var b := to_screen(Vector2(tie.b)+Vector2(0.5,0.5))
+			draw_line(a,b,SHADE,5.0)
+			draw_line(a,b,CORAL if not tie.ok else GOLD if tie.linked else Color("aab4bd"),2.0)
+	if page.shows.joints:
+		for joint: Dictionary in seen.joints: _frame(_box(joint.box).grow(2.0),Color("d6a5ff") if joint.kind == "decor" else MINT if joint.touch > 0 else CORAL,2.0)
+	for i: int in seen.findings.size():
+		var row: Dictionary = seen.findings[i]
+		if row.rank == 2 and i != page.at: continue
+		_frame(_box(row.box).grow(3.0),[CORAL,GOLD,SKY][row.rank],3.0 if i == page.at else 1.5)
+	if page.at >= 0 and page.at < seen.findings.size(): _label(_box(seen.findings[page.at].box).position-Vector2(0,8),seen.findings[page.at].title,GOLD)
 
 
 func _stroke() -> void:

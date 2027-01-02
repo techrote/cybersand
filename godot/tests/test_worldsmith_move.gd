@@ -24,6 +24,11 @@ func exercise() -> bool:
 	return await moved()
 
 
+static func part_of(all: Array) -> String:
+	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): return argument.trim_prefix("--part=")
+	return (CasePart.of(all)+[""])[0]
+
+
 func select(area: Rect2i) -> void:
 	smith.show_page("select")
 	smith.tool = "box"
