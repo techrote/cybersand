@@ -14,6 +14,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 [Lamps and surfaces](architecture/lamps-and-surfaces.md) covers lamps of a real size, highlights, wet and reflecting surfaces and the pilot's torch, with its [working journal](audits/2027-01-01-surface-light-journal.md).
 
+[Worldsmith](systems/worldsmith.md) covers taking a working part of a map as a piece, fitting it and placing it anywhere as one action, with its [working journal](audits/2027-01-01-worldsmith-journal.md) and an [owner evaluation](operations/worldsmith-evaluation.md).
+
 [WaveFlow II](architecture/wave-flow-v1.md#distance-detail-optional) covers distance detail. See [Water Lab](operations/workbench-water-lab.md#character-change-water-while-it-runs) for live profiles, blends and ramps and [the worker policy](reference/configuration-reference.md#adapter-worker-policy) for desktop CPU settings.
 
 [Web Renaissance III](operations/web-renaissance-iii.md) tracks the current-main browser draft, evaluator and known limits.

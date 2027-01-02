@@ -454,6 +454,8 @@ func installed() -> void:
 	if settings.is_empty():
 		if is_instance_valid(window): _sync_hull_fields()
 		set_pilot_view(false)
+		# An answer still owed by the World before this one is owed again by this one.
+		_spray_queued = false
 		if _spray_owned:
 			_spray_owned = false
 			_spray_target = _spray_restore.duplicate(true) if not _spray_restore.is_empty() else {"enabled":false,"jet_enabled":false}
@@ -636,6 +638,23 @@ func _sync_hull_fields() -> void:
 func pending() -> bool:
 	return _pending_driver > 0 or not _driver_install_pending.is_empty() or not _spray_target.is_empty() or persistence.busy() or not persistence.restoring.is_empty()
 
+## Hands the former spray to the World and reads its answer. Only a World being replaced holds this
+## up: drawing may go on without a pause for as long as its author likes.
+func settle() -> void:
+	if _spray_target.is_empty() or wb == null or wb.applied.is_empty() or wb._pending_request_serial != 0 \
+			or not wb.host.pending_microscenario_apply.is_empty() or wb.host.simulation_worker.has_failed(): return
+	if not _spray_queued:
+		_spray_queued = wb.host.simulation_worker.queue_water_spray(_spray_target)
+		return
+	if wb.host.latest_snapshot == null or int(wb.host.latest_snapshot.physics_world_generation) != int(wb.host.last_uploaded_world_generation): return
+	var sprayed: Dictionary = wb.host.tower_context.get("water_spray",{})
+	var actual: Dictionary = sprayed.get("settings",{})
+	if _spray_target.keys().all(func(key: String) -> bool: return actual.has(key) and actual[key] == _spray_target[key]):
+		_spray_target.clear()
+	elif not str(sprayed.get("receipt",{}).get("refusal","")).is_empty():
+		_status = "Physical spray refused: "+str(sprayed.receipt.refusal)
+		_spray_target.clear()
+
 func refresh(context: Dictionary) -> void:
 	if wb == null or wb.applied.is_empty(): return
 	var actual_solver := _accepted_solver(context)
@@ -649,19 +668,7 @@ func refresh(context: Dictionary) -> void:
 	gauges.visible = navigation.visible or metrics.visible
 	var driver: Dictionary = context.get("water_driver",{})
 	var receipt: Dictionary = driver.get("receipt",{})
-	if not _spray_target.is_empty() and not wb.busy():
-		if not _spray_queued:
-			_spray_queued = wb.host.simulation_worker.queue_water_spray(_spray_target)
-		var sprayed: Dictionary = context.get("water_spray",{})
-		var actual_spray: Dictionary = sprayed.get("settings",{})
-		var same := _spray_queued
-		for key: String in _spray_target:
-			if not actual_spray.has(key) or actual_spray[key] != _spray_target[key]: same = false
-		if same:
-			_spray_target.clear()
-		elif _spray_queued and not str(sprayed.get("receipt",{}).get("refusal","")).is_empty():
-			_status = "Physical spray refused: "+str(sprayed.receipt.refusal)
-			_spray_target.clear()
+	settle()
 	if not _driver_install_pending.is_empty() and not wb.busy() and not actual_solver.is_empty():
 		var to_install := _driver_install_pending.duplicate(true)
 		if _submit_driver(to_install,true,false): _driver_install_pending.clear()

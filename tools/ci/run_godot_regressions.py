@@ -380,12 +380,14 @@ WORKBENCH_LAUNCH = {
     "test_workbench_playbook_roundtrip": _PLAYBOOK,
     "test_workbench_toggle_hold": _PLAYBOOK,
     "test_workbench_workspace_audit": ("--pilot-by-instance",),
+    "test_worldsmith_versions": ("--pilot-by-instance",),
 }
 # Measured or drawn output: the pace meter needs the blit publisher, the others real frames.
 WORKBENCH_DISPLAY = frozenset(("test_cableworks_input", "test_workbench_course_return", "test_workbench_display_control",
                                "test_workbench_paced_entry", "test_workbench_paced_kettle", "test_workbench_paced_lock",
                                "test_workbench_paced_meridian",
-                               "test_workbench_paced_relay", "test_workbench_render_history"))
+                               "test_workbench_paced_relay", "test_workbench_render_history",
+                               "test_worldsmith_versions"))
 # The 8192-cell panorama and the Structures worker thread exist only in the Windows application.
 WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_studio", "test_workbench_fieldwork",
                           "test_workbench_kettle_part1", "test_workbench_kettle_part2", "test_workbench_kettle_part3",
@@ -397,7 +399,9 @@ WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_s
 # Independent items of one long fixture, dealt by position (support/case_part.gd). Each part
 # is its own case, so the parts run at the same time instead of holding up the whole suite.
 SPLIT_CASES = {"test_megaflora002_app": 6, "test_pixelboats_maritime_science": 5, "test_pixelboats_large_world": 3,
-               "test_workbench_worlds": 3, "test_workbench_world_reactions": 3,
+               "test_workbench_worlds": 3, "test_worldsmith_move": 3, "test_worldsmith_identity": 2, "test_worldsmith_showcase": 8, "test_worldsmith_gear": 3, "test_worldsmith_net": 3, "test_worldsmith_region": 3, "test_worldsmith_kits": 2, "test_worldsmith_plans": 2,
+               "test_worldsmith_runs": 3, "test_worldsmith_freeform": 4, "test_worldsmith_brush": 2, "test_worldsmith_inspect": 2, "test_worldsmith_outcomes": 2, "test_worldsmith_stance": 3, "test_worldsmith_marks": 2, "test_worldsmith_forms": 3, "test_worldsmith_crew": 5, "test_worldsmith_curves": 2, "test_worldsmith_mechanisms": 5, "test_worldsmith_library": 2,
+               "test_workbench_world_reactions": 3,
                "test_workbench_kettle": 3}
 
 

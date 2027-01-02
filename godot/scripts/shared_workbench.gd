@@ -161,6 +161,7 @@ var workspace_layout: Node
 var scene_composer: RefCounted
 var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
 var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
+var _start_in_worldsmith := "--worldsmith" in OS.get_cmdline_user_args()
 var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
 var _default_desk := false
 var _start_in_playbook := "--playbook" in OS.get_cmdline_user_args()
@@ -178,6 +179,13 @@ var test_play: Node
 var run_desk: Control
 var navigator: Control
 var patterns: Control
+var worldsmith: Control
+# Which authored document this is, for whatever is kept beside it. It lasts through edits, Undo,
+# Save under any name, Flatten, Restore start and Breakable. Every other start is another document,
+# and so is the same file opened again: nothing in a file says it is the one that was open.
+var document_id := ""
+var _same_document_serial := 0
+var _carried_versions := {}
 
 var layouts: Node
 
@@ -680,6 +688,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	layouts.mount(self)
 	navigator = preload("res://scripts/workbench_navigator.gd").new()
 	navigator.mount(self,recovery_sources.get("compact",_default_desk or "--desk" in OS.get_cmdline_user_args()))
+	actions.register_action("studio.worldsmith","Worldsmith · build with pieces","Save part of a map as a working piece. Place it, try it and use it again anywhere.",open_worldsmith)
 	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
 
 
@@ -780,6 +789,8 @@ func _carried(play_on: bool = false) -> Dictionary:
 	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
 	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
+	kept["document_id"] = document_id
+	kept["versions"] = worldsmith.variants.slots if is_instance_valid(worldsmith) else _carried_versions
 	if breakable != null: kept["breakable"] = breakable.choices()
 	if camera_navigation != null: kept["map_views"] = camera_navigation.map_views()
 	return kept
@@ -795,6 +806,10 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
 	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
+	if not str(carried.get("document_id","")).is_empty():
+		document_id = carried.document_id
+		_same_document_serial = _pending_request_serial
+		_carried_versions = carried.get("versions",{})
 	_pending_generator_install = carried.get("generator_install","")
 	_generated_save_name = carried.get("generated_save_name","")
 	_pending_places_save_path = carried.get("places_save_path","")
@@ -834,6 +849,42 @@ func open_patterns() -> bool:
 		studio.left.add_child(patterns)
 		patterns.mount(studio,self)
 	return patterns.open()
+
+
+## The authored structures of a World that nothing runs yet. The one way in for a document made
+## outside the Structures panel. "" when it is the map's now; otherwise why it is not.
+func adopt_structures(doc: Dictionary) -> String:
+	if applied.is_empty(): return "Open a map first."
+	if host.workbench_mechanical_active() or _mechanical_owner_retired(): return "Switch Breakable or Structures off before editing the start."
+	var error := Setup.Structures.problem(doc,Setup.extent_of(applied),Setup._stamp_material)
+	if not error.is_empty(): return error
+	if doc == Setup.Structures.fresh(): applied.erase("structures")
+	else: applied.structures = doc.duplicate(true)
+	if is_instance_valid(foreground): foreground.install(doc.foreground)
+	return ""
+
+
+# Once the map that was asked for is named and framed, and then only once.
+func _open_worldsmith_when_ready() -> void:
+	_start_in_worldsmith = false
+	await get_tree().process_frame
+	while is_inside_tree() and (presenting or busy() or _pending_request_serial != 0): await get_tree().process_frame
+	if is_inside_tree() and open_worldsmith():
+		if not host.paused: toggle_pause()
+		worldsmith.show_page("shelf")
+
+
+func open_worldsmith() -> bool:
+	if applied.is_empty(): return refuse("Open a map first.")
+	if not navigator.goto("paint"): return false
+	var studio: Control = workspace_layout.studio
+	if not is_instance_valid(worldsmith):
+		worldsmith = load("res://scripts/worldsmith/worldsmith.gd").new()
+		studio.left.add_child(worldsmith)
+		worldsmith.mount(studio,self)
+		if not _carried_versions.is_empty(): worldsmith.variants.slots = _carried_versions
+		_carried_versions = {}
+	return worldsmith.open()
 
 
 func register_actor_interpolation() -> void:
@@ -1709,6 +1760,9 @@ func _exit_tree() -> void:
 
 # On edits, build other actors at their actual positions while leaving the
 # saved spawn recipe intact. A deliberate restore/load uses saved spawns.
+# Machines that start where the document says, and not where one of that number was.
+var apply_anew: Array = []
+
 func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
@@ -1835,7 +1889,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			if saved.has("boat"): definition.pixelboat_state = saved.boat.duplicate(true)
 	if preserve:
 		for a: Dictionary in definitions:
-			if int(a.instance_id) == reset_id: continue
+			if int(a.instance_id) == reset_id or int(a.instance_id) in apply_anew: continue
 			if host.physical_actor_session != null:
 				var existing_pose: Dictionary = host.physical_actor_session.capture_workbench_assembly(int(a.instance_id))
 				if not str(existing_pose.get("pose_error","")).is_empty():
@@ -1893,6 +1947,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_places_save_path = ""
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
 	_test_replacement_serial = _pending_request_serial if not preserve and not applied.is_empty() else 0
+	if preserve or retain_layers: _same_document_serial = _pending_request_serial
 	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
@@ -2060,6 +2115,10 @@ func installed(candidate: Dictionary) -> void:
 	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
 	applied.erase(PaintContext.KEY)
+	if document_id.is_empty() or installed_request_serial <= 0 or installed_request_serial != _same_document_serial:
+		document_id = Crypto.new().generate_random_bytes(16).hex_encode()
+		_carried_versions = {}
+	_same_document_serial = 0
 	if is_instance_valid(foreground):
 		foreground.install(applied.get("structures",{}).get("foreground",[]),true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
@@ -2256,6 +2315,8 @@ func installed(candidate: Dictionary) -> void:
 	yard.installed(installed_request_serial)
 	# Consume one initial view after the document has been installed. An
 	# explicit art destination takes precedence over the general Scene switch.
+	if _start_in_worldsmith:
+		_open_worldsmith_when_ready()
 	if _start_in_patterns:
 		open_patterns.call_deferred()
 	elif _start_in_paint:
@@ -3355,6 +3416,9 @@ func _input(event: InputEvent) -> void:
 	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if is_instance_valid(worldsmith) and worldsmith.active() and worldsmith.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if scene_composer != null and scene_composer.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3495,6 +3559,7 @@ func _world_input(event: InputEvent) -> void:
 	if reciprocal_panel != null and reciprocal_panel.world_input(event): return
 	if scene_composer != null and scene_composer.world_input(event): return
 	if is_instance_valid(patterns) and patterns.active() and patterns.world_input(event): return
+	if is_instance_valid(worldsmith) and worldsmith.active() and worldsmith.world_input(event): return
 
 
 	if is_instance_valid(strata) and strata.world_input(event): return
@@ -3646,6 +3711,7 @@ func _process(_delta: float) -> void:
 	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty() and pixel_flight.pending.is_empty():
 		Fleet.restore_registry(_reload_rollback)
 		_reload_rollback.clear()
+	pixelboats.settle()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
 	if not host._workbench_frame_error.is_empty():

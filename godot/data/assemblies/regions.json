@@ -1,0 +1,1712 @@
+{
+	"Brick works": [
+		{
+			"age": 0.5,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "weathered-brick",
+			"gap": 0.0,
+			"id": "brick",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.25,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.9,
+			"do": "open",
+			"flat": 0.6,
+			"id": "rooms",
+			"join": 1.0,
+			"on": true,
+			"rough": 0.15,
+			"seed": 0,
+			"size": 130.0,
+			"space": 170.0,
+			"way": 44.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 16,
+				"part": "core",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.7,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "weathered-brick",
+			"gap": 0.0,
+			"id": "behind",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 0.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.5,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "weathered-brick",
+			"gap": 0.0,
+			"id": "edge",
+			"on": true,
+			"onto": "solid",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "damp-edge",
+			"gap": 0.0,
+			"id": "damp",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "cables",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "bars",
+			"lean": 0.0,
+			"long": 110.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 130.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.8,
+			"do": "pieces",
+			"id": "lamps",
+			"most": 7.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:cage-lamp",
+					"weight": 1.0
+				},
+				{
+					"piece": "bundled:bulkhead-lamp",
+					"weight": 1.0
+				}
+			],
+			"space": 160.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Buried pipes": [
+		{
+			"age": 0.4,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "porous-rock",
+			"gap": 0.0,
+			"id": "rock",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.8,
+			"do": "open",
+			"flat": 0.5,
+			"id": "dug",
+			"join": 0.8,
+			"on": true,
+			"rough": 0.3,
+			"seed": 0,
+			"size": 110.0,
+			"space": 170.0,
+			"way": 36.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 16,
+				"part": "core",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.6,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "vent-wall",
+			"gap": 0.0,
+			"id": "behind",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.4,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "porous-rock",
+			"gap": 0.0,
+			"id": "edge",
+			"on": true,
+			"onto": "solid",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "cables",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "lines",
+			"lean": 0.0,
+			"long": 120.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 120.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "tendrils",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "creep",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down",
+				"left",
+				"right"
+			],
+			"space": 90.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.8,
+			"do": "pieces",
+			"id": "lamps",
+			"most": 6.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:cage-lamp",
+					"weight": 1.0
+				}
+			],
+			"space": 170.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Canopy": [
+		{
+			"age": 0.1,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "canopy-mass",
+			"gap": 0.0,
+			"id": "deep",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "background",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.15,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "canopy-mass",
+			"gap": 0.0,
+			"id": "near",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.2,
+			"where": {
+				"axis": "down",
+				"curve": [
+					[
+						0.0,
+						1.2
+					],
+					[
+						0.6,
+						0.9
+					],
+					[
+						1.0,
+						0.25
+					]
+				],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "roots",
+			"density": 0.4,
+			"do": "strokes",
+			"id": "limbs",
+			"lean": 0.0,
+			"long": 160.0,
+			"mode": "along",
+			"on": true,
+			"params": {
+				"width": 10.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 160.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Great trunk": [
+		{
+			"age": 0.25,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "living-bark",
+			"gap": 0.0,
+			"id": "bark",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.25,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "old-skin",
+			"gap": 0.0,
+			"id": "shade",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "roots",
+			"density": 0.55,
+			"do": "strokes",
+			"id": "limbs",
+			"lean": -24.0,
+			"long": 150.0,
+			"mode": "out",
+			"on": true,
+			"params": {
+				"width": 15.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"left",
+				"right"
+			],
+			"space": 150.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "tendrils",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "creep",
+			"lean": 0.0,
+			"long": 90.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"left",
+				"right"
+			],
+			"space": 90.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.5,
+			"do": "pieces",
+			"id": "fungus",
+			"most": 10.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:shelf-fungus",
+					"weight": 1.0
+				}
+			],
+			"space": 90.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Hollow rock": [
+		{
+			"age": 0.35,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "porous-rock",
+			"gap": 0.0,
+			"id": "rock",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.2,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.85,
+			"do": "open",
+			"flat": 0.65,
+			"id": "hollows",
+			"join": 0.8,
+			"on": true,
+			"rough": 0.5,
+			"seed": 0,
+			"size": 84.0,
+			"space": 128.0,
+			"way": 30.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 14,
+				"part": "core",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "porous-rock",
+			"gap": 0.0,
+			"id": "behind",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 0.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.35,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "porous-rock",
+			"gap": 0.0,
+			"id": "edge",
+			"on": true,
+			"onto": "solid",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "roots",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "roots",
+			"lean": 0.0,
+			"long": 200.0,
+			"mode": "across",
+			"on": true,
+			"params": {
+				"width": 9.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 130.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "curtain",
+			"density": 0.55,
+			"do": "strokes",
+			"id": "curtain",
+			"lean": 0.0,
+			"long": 60.0,
+			"mode": "along",
+			"on": true,
+			"params": {
+				"long": 46.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 72.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "moss",
+			"density": 0.8,
+			"do": "strokes",
+			"id": "moss",
+			"lean": 0.0,
+			"long": 90.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 72.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "ferns",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "ferns",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 110.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.6,
+			"do": "pieces",
+			"id": "caps",
+			"most": 9.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:lantern-caps",
+					"weight": 1.0
+				},
+				{
+					"piece": "bundled:shelf-fungus",
+					"weight": 2.0
+				}
+			],
+			"space": 130.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Layered cliff": [
+		{
+			"age": 0.3,
+			"dip": 6.0,
+			"do": "tiles",
+			"family": "banded-strata",
+			"gap": 0.0,
+			"id": "beds",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.15,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.5,
+			"do": "open",
+			"flat": 0.35,
+			"id": "gaps",
+			"join": 0.8,
+			"on": true,
+			"rough": 0.5,
+			"seed": 0,
+			"size": 60.0,
+			"space": 110.0,
+			"way": 16.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 10,
+				"part": "core",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 6.0,
+			"do": "tiles",
+			"family": "banded-strata",
+			"gap": 0.0,
+			"id": "behind",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 0.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.3,
+			"dip": 6.0,
+			"do": "tiles",
+			"family": "banded-strata",
+			"gap": 0.0,
+			"id": "edge",
+			"on": true,
+			"onto": "solid",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.2,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "old-skin",
+			"gap": 0.0,
+			"id": "shade",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "crystals",
+			"density": 0.35,
+			"do": "strokes",
+			"id": "veins",
+			"lean": 0.0,
+			"long": 30.0,
+			"mode": "out",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down",
+				"left",
+				"right"
+			],
+			"space": 170.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "moss",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "grass",
+			"lean": 0.0,
+			"long": 90.0,
+			"mode": "along",
+			"on": true,
+			"params": {
+				"tall": 5.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 80.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "tendrils",
+			"density": 0.45,
+			"do": "strokes",
+			"id": "creep",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"left",
+				"right",
+				"down"
+			],
+			"space": 110.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Machine wall": [
+		{
+			"age": 0.3,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "vent-wall",
+			"gap": 0.0,
+			"id": "wall",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.3,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "riveted-panels",
+			"gap": 0.0,
+			"id": "plates",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.1,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 8,
+				"part": "rim",
+				"to": 46
+			}
+		},
+		{
+			"age": 0.5,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "rust-and-runs",
+			"gap": 0.0,
+			"id": "rust",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "cables",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "lines",
+			"lean": 0.0,
+			"long": 130.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 150.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.8,
+			"do": "pieces",
+			"id": "lamps",
+			"most": 6.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:bulkhead-lamp",
+					"weight": 1.0
+				},
+				{
+					"piece": "bundled:cage-lamp",
+					"weight": 2.0
+				}
+			],
+			"space": 150.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Overgrown works": [
+		{
+			"age": 0.6,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "corrugated-skin",
+			"gap": 0.0,
+			"id": "wall",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "background",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.6,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "riveted-panels",
+			"gap": 0.0,
+			"id": "plates",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 8,
+				"part": "rim",
+				"to": 50
+			}
+		},
+		{
+			"age": 0.7,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "weathered-brick",
+			"gap": 0.0,
+			"id": "brick",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.4,
+			"where": {
+				"axis": "down",
+				"curve": [
+					[
+						0.0,
+						0.0
+					],
+					[
+						0.55,
+						0.0
+					],
+					[
+						1.0,
+						1.2
+					]
+				],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.6,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "rust-and-runs",
+			"gap": 0.0,
+			"id": "rust",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "roots",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "roots",
+			"lean": 0.0,
+			"long": 260.0,
+			"mode": "across",
+			"on": true,
+			"params": {
+				"width": 11.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 150.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "curtain",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "curtain",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {
+				"long": 70.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 80.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "ferns",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "ferns",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 90.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "moss",
+			"density": 0.8,
+			"do": "strokes",
+			"id": "moss",
+			"lean": 0.0,
+			"long": 80.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 70.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.7,
+			"do": "pieces",
+			"id": "lights",
+			"most": 7.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:lantern-caps",
+					"weight": 2.0
+				},
+				{
+					"piece": "bundled:cage-lamp",
+					"weight": 1.0
+				}
+			],
+			"space": 150.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Root hollow": [
+		{
+			"age": 0.3,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "root-mat",
+			"gap": 0.0,
+			"id": "mat",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.25,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.9,
+			"do": "open",
+			"flat": 0.55,
+			"id": "hollows",
+			"join": 1.0,
+			"on": true,
+			"rough": 0.5,
+			"seed": 0,
+			"size": 120.0,
+			"space": 150.0,
+			"way": 40.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 18,
+				"part": "core",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "root-mat",
+			"gap": 0.0,
+			"id": "behind",
+			"on": true,
+			"onto": "open",
+			"patch": 30.0,
+			"plane": "scripted",
+			"rim": 0.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.2,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "root-mat",
+			"gap": 0.0,
+			"id": "edge",
+			"on": true,
+			"onto": "solid",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "roots",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "great",
+			"lean": 0.0,
+			"long": 260.0,
+			"mode": "across",
+			"on": true,
+			"params": {
+				"branch": 0.7,
+				"width": 20.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down",
+				"left"
+			],
+			"space": 160.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "curtain",
+			"density": 0.75,
+			"do": "strokes",
+			"id": "strands",
+			"lean": 0.0,
+			"long": 60.0,
+			"mode": "along",
+			"on": true,
+			"params": {
+				"long": 64.0,
+				"thick": 2.0
+			},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"down"
+			],
+			"space": 60.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "cover",
+			"density": 0.7,
+			"do": "strokes",
+			"id": "cover",
+			"lean": 0.0,
+			"long": 90.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 80.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"density": 0.7,
+			"do": "pieces",
+			"id": "light",
+			"most": 7.0,
+			"on": true,
+			"seed": 0,
+			"set": [
+				{
+					"piece": "bundled:lantern-caps",
+					"weight": 1.0
+				}
+			],
+			"space": 170.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Slate terraces": [
+		{
+			"age": 0.4,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "slate-shelves",
+			"gap": 0.0,
+			"id": "slate",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.2,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "old-skin",
+			"gap": 0.0,
+			"id": "shade",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "rocks",
+			"density": 0.5,
+			"do": "strokes",
+			"id": "stones",
+			"lean": 0.0,
+			"long": 60.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 150.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "moss",
+			"density": 0.6,
+			"do": "strokes",
+			"id": "moss",
+			"lean": 0.0,
+			"long": 80.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 80.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	],
+	"Tiled bath": [
+		{
+			"age": 0.5,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "glazed-tile",
+			"gap": 0.0,
+			"id": "tile",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.3,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.6,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "weathered-brick",
+			"gap": 0.0,
+			"id": "brick",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.4,
+			"where": {
+				"axis": "down",
+				"curve": [
+					[
+						0.0,
+						0.0
+					],
+					[
+						0.5,
+						0.1
+					],
+					[
+						1.0,
+						1.1
+					]
+				],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"age": 0.0,
+			"dip": 0.0,
+			"do": "tiles",
+			"family": "damp-edge",
+			"gap": 0.0,
+			"id": "damp",
+			"on": true,
+			"onto": "all",
+			"patch": 30.0,
+			"plane": "",
+			"rim": 1.0,
+			"seed": 0,
+			"wet": 0.0,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		},
+		{
+			"also": [],
+			"brush": "moss",
+			"density": 0.4,
+			"do": "strokes",
+			"id": "moss",
+			"lean": 0.0,
+			"long": 70.0,
+			"mode": "along",
+			"on": true,
+			"params": {},
+			"plane": "",
+			"seed": 0,
+			"sides": [
+				"up"
+			],
+			"space": 120.0,
+			"vary": 0.4,
+			"where": {
+				"axis": "",
+				"curve": [],
+				"from": 0,
+				"part": "all",
+				"to": 0
+			}
+		}
+	]
+}

@@ -905,6 +905,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ (["deckwalker"] if value.has("deckwalker") else []) \
 			+ (["structures"] if value.has("structures") else []) \
 			+ (["art_receipts"] if value.has("art_receipts") else []) \
+			+ (["assemblies"] if value.has("assemblies") else []) \
 			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
@@ -926,6 +927,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		if not structural_error.is_empty(): return structural_error
 	if value.has("paint_context") and not preload("res://scripts/workbench_paint_context.gd").valid(value.paint_context,size):
 		return "Invalid PAINT choices, selection or camera."
+	if value.has("assemblies"):
+		var piece_error: String = load("res://scripts/worldsmith/groups.gd").problem(value.assemblies,size)
+		if not piece_error.is_empty(): return piece_error
 	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
 		return "Invalid art review source, region or decision."
 	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):
@@ -1389,6 +1393,7 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
 	if setup_data.has(GEN_PLACES): setup_data[GEN_PLACES] = load("res://scripts/gen_places.gd").canonical(setup_data[GEN_PLACES])
+	if setup_data.has("assemblies"): load("res://scripts/worldsmith/groups.gd").canonical(setup_data.assemblies)
 	for receipt: Dictionary in setup_data.get("art_receipts",[]):
 		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
 	canonical_gen_regions(setup_data.get("gen_regions",[]))

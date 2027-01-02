@@ -1,0 +1,14 @@
+{
+"Teal works": {"about":"Oxide paint gone to dark enamel.","map":{"63:19":"63:43","63:124":"63:43","63:31":"63:122","62:120":"62:5"}},
+"Scorched steel": {"about":"Plate that has been through a fire.","map":{"62:5":"62:121","62:6":"62:119","62:7":"62:6","62:114":"62:121","63:19":"63:124","64:105":"64:106"}},
+"Kept clean": {"about":"Grease and rust off, edges bright.","map":{"62:119":"62:5","62:121":"62:6","62:5":"62:6","64:106":"64:105","63:124":"63:20"}},
+"Bone and hazard": {"about":"Light casings, striped edges.","map":{"63:19":"63:20","63:31":"63:122","63:21":"63:122","62:120":"62:7"}},
+"Silvered wood": {"about":"Long dead and weathered.","map":{"46:37":"46:11","46:3":"46:37","97:22":"97:24","97:38":"97:24"}},
+"Tarred wood": {"about":"Dark and wet.","map":{"46:37":"46:3","46:11":"46:37","97:38":"97:22"}},
+"Autumn": {"about":"Leaves and moss turning.","map":{"97:22":"97:24","97:38":"97:23","97:23":"97:24"}},
+"Pale stone": {"about":"The same rock, cut and lighter.","map":{"40:17":"40:16","40:16":"40:18"}},
+"Turned to stone": {"about":"Wood becomes granite. It no longer burns, and weighs more.","map":{"46:3":"40:17","46:37":"40:16","46:11":"40:18","97:*":"40:17"}},
+"Copper and brass": {"about":"Steel becomes copper and brass.","map":{"62:5":"53:0","62:6":"53:47","62:7":"119:42","62:114":"119:49","62:120":"69:48","62:119":"53:47"}},
+"Brick to concrete": {"about":"Courses become cast concrete.","map":{"43:*":"58:4","57:*":"58:1"}},
+"Living heartwood": {"about":"What was steel has grown. Ties hold by wood now.","map":{"62:5":"46:37","62:6":"46:11","62:7":"46:11","62:114":"46:3","62:119":"46:3","62:120":"46:37","62:44":"46:11","62:0":"46:37","63:*":"46:3","76:*":"46:3"}}
+}

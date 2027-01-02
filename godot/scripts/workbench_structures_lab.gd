@@ -418,9 +418,11 @@ func apply_draft(temporary: bool) -> bool:
 	_live = temporary
 	if not temporary:
 		_unsaved = _unsaved or draft != applied
+		var was := applied
 		applied = draft.duplicate(true)
 		if applied == Doc.fresh(): wb.applied.erase("structures")
 		else: wb.applied.structures = applied.duplicate(true)
+		if was != applied and not ctl.active(): wb.paint_editor.record_owner_edit(preload("res://scripts/worldsmith/transaction.gd").done(wb,"Structures edit","structures",was,applied))
 	_say("Live trial only. Save keeps the authored start." if temporary else "Applied. Save start to keep the changes.")
 	_refresh()
 	return true

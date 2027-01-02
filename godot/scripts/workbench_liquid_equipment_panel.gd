@@ -126,8 +126,31 @@ func configure() -> bool:
 	return true
 
 
+## For an edit that owns more than the circuit: whether this could be the map's. "" when it could.
+func check(next: Dictionary) -> String:
+	if ui.applied.is_empty(): return "Open a map first."
+	if next.is_empty(): return ""
+	return Equipment.validate(next,Vector2i(int(ui.applied.extent[0]),int(ui.applied.extent[1])))
+
+
+## The start's circuit was changed there, and its cells are in. The World is given it as it is, and
+## asked again while it is still busy with the edit.
+var _owed := false
+func adopted() -> void:
+	_owed = not _tell()
+
+
+func _tell() -> bool:
+	if not config().is_empty(): return configure()
+	serial += 1
+	_valves_open = []
+	_desired = {"drain":false,"nozzle":false}
+	return host.workbench_equipment({"command":"configure","serial":serial,"config":Equipment.empty_config()})
+
+
 func installed(_applied: Dictionary) -> void:
 	message = ""
+	_owed = false
 	configure()
 
 
@@ -193,7 +216,9 @@ func tune(angle_delta: float = 0.0) -> bool:
 	nozzle[3] = float(_speed.value)
 	nozzle[4] = int(_rate.value)
 	if not _send({"command":"tune","angle":nozzle[2],"speed":nozzle[3],"rate":nozzle[4]}): return false
+	var was := authored.duplicate(true)
 	authored.nozzle = nozzle
+	_note(was)
 	message = "Nozzle aim %.0f° · speed %.1f · rate %d." % [nozzle[2],nozzle[3],nozzle[4]]
 	return true
 
@@ -208,8 +233,11 @@ func _edit(change: Callable) -> bool:
 	change.call(next)
 	var error := Equipment.validate(next,Vector2i(int(ui.applied.extent[0]),int(ui.applied.extent[1])))
 	if not error.is_empty(): return _refuse(error)
+	var was := config().duplicate(true)
 	ui.applied.equipment = next
-	return configure()
+	var ok := configure()
+	_note(was)
+	return ok
 
 
 # Valve at X/Y adds a gate (up to eight); Drain and Nozzle replace the single one.
@@ -238,11 +266,18 @@ func apply_supply() -> bool:
 		next.pump = _pump.button_pressed)
 
 
+# While the map is being built, an edit here takes its turn in Undo like any other.
+func _note(was: Dictionary) -> void:
+	if host.get("paused") == true and ui.get("paint_editor") != null and was != config(): ui.paint_editor.record_owner_edit(load("res://scripts/worldsmith/transaction.gd").done(ui,"Liquid devices","gear",was,config()))
+
+
 func remove_all() -> bool:
 	if config().is_empty(): return _refuse("no equipment to remove.")
 	if ui.busy(): return _refuse("wait for the session.")
 	_send({"command":"stop"})
+	var was := config().duplicate(true)
 	ui.applied.erase("equipment")
+	_note(was)
 	serial += 1
 	# An empty block deconfigures the worker owner without leaving a device live.
 	host.workbench_equipment({"command":"configure","serial":serial,"config":Equipment.empty_config()})
@@ -251,6 +286,7 @@ func remove_all() -> bool:
 
 
 func refresh(context: Dictionary) -> void:
+	if _owed and not ui.busy(): _owed = not _tell()
 	var receipt: Dictionary = context.get("workbench_equipment",{})
 	if host.physical_actor_overlay != null and host.physical_actor_overlay.has_method(&"show_liquid_equipment"):
 		host.physical_actor_overlay.show_liquid_equipment(receipt if not config().is_empty() and (host.paused or not config().has(Equipment.LINKS)) else {},selected_valve)      # a machine the World works by itself needs no outlines in play

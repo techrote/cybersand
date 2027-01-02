@@ -170,6 +170,7 @@ func active() -> bool:
 	return opened and is_visible_in_tree() and not studio.scene_mode
 
 func open() -> bool:
+	if is_instance_valid(wb.worldsmith): wb.worldsmith.close()
 	var layers: Node = wb.ensure_strata()
 	if not layers.enabled() and not layers.set_enabled(true): return false
 	if layers.presenter.play_preview and not layers.set_play_preview(false): return false

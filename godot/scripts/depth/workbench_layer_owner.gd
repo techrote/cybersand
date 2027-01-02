@@ -578,6 +578,120 @@ func _history(id: String, redo_action: bool) -> Dictionary:
 	return receipt
 
 
+## The rear half of a Worldsmith placement: several planes, any number of bounded native edits,
+## one entry in each plane's own history. All of it lands or none of it does. `held` takes it
+## back exactly, histories and revisions included, for as long as nobody has published.
+func assembly_apply(parts: Dictionary, token: String, forward: bool, room: int = Document.MANIFEST_LIMIT) -> Dictionary:
+	var work: Array[Dictionary] = []
+	for id: String in parts:
+		var error := edit_error(id)
+		if not error.is_empty(): return _error(error)
+		var part: Dictionary = parts[id]
+		# Only this plane's list changes, and only at its end. The rows already there are shared.
+		var row: Dictionary = Document.plane(_document,id).duplicate(false)
+		row.rectangles = row.rectangles.duplicate(false)
+		if int(row.revision) >= Document.MAX_REVISION: return _error("Layer revision capacity exhausted.")
+		var to: PackedInt32Array = part.expected
+		var from := PackedInt32Array()
+		from.resize(part.expected.size())
+		for i: int in from.size(): from[i] = part.cells[i*3+2]
+		var entry := {}
+		if forward:
+			var encoded := PaintHistory.stamps(part.cells,Document.extent_of(_document))
+			if not encoded.accepted: return _error(str(encoded.error))
+			encoded.stamps = preload("res://scripts/worldsmith/encode.gd").fewest(part.cells,encoded.stamps)
+			var swap := to
+			to = from
+			from = swap
+			entry = {"assembly":token,"cells":part.cells,"before":from,"after":to,"stamps":encoded.stamps,"previous_count":row.rectangles.size()}
+			row.rectangles.append_array(encoded.stamps)
+			if row.rectangles.size() > Document.MAX_RECTANGLES: return _error("%s would need %d rectangles. A layer holds %d." % [id.capitalize(),row.rectangles.size(),Document.MAX_RECTANGLES])
+			var writes := 0
+			for stamp: Array in row.rectangles: writes += int(stamp[2])*int(stamp[3])
+			if writes > Document.MAX_LAYOUT_WRITES: return _error("%s has been drawn over too often to hold this piece." % id.capitalize())
+		else:
+			if _undo[id].is_empty() or _undo[id].back().get("assembly","") != token:
+				return _error("%s has a later edit. Undo that on its own layer first." % id.capitalize())
+			entry = _undo[id].back()
+			if row.rectangles.size() != int(entry.previous_count)+entry.stamps.size(): return _error("Decorative authored history no longer matches this operation.")
+			row.rectangles.resize(int(entry.previous_count))
+		row.revision = int(row.revision)+1
+		work.append({"id":id,"cells":part.cells,"from":from,"to":to,"entry":entry,"row":row,"done":0})
+	if forward and not _fits(work,room): return _error("The map would no longer fit in its save file. Use a smaller piece.")
+	var held := {"planes":[]}
+	for item: Dictionary in work:
+		var id: String = item.id
+		held.planes.append({"id":id,"row":Document.plane(_document,id),"undo":_undo[id].duplicate(),"redo":_redo[id].duplicate(),"dirty":_dirty[id],"work":item})
+		var error := _write_run(item,false)
+		if error.is_empty(): continue
+		if not assembly_restore(held): error += " The layer could not be restored. Save and reopen the map."
+		return _error(error)
+	for item: Dictionary in work:
+		var id: String = item.id
+		for i: int in _document.planes.size(): if _document.planes[i].id == id: _document.planes[i] = item.row
+		_dirty[id] = true
+		if forward:
+			_undo[id].append(item.entry)
+			if _undo[id].size() > MAX_HISTORY: _undo[id].pop_front()
+			_redo[id].clear()
+		else: _undo[id].pop_back()
+	last_error = ""
+	return {"ok":true,"error":"","held":held}
+
+
+# A rectangle takes at most 34 bytes to save. Write the whole scene out to measure it only when
+# that bound does not already settle it.
+func _fits(work: Array[Dictionary], room: int) -> bool:
+	var scene := _document.duplicate(false)
+	scene.planes = _document.planes.map(func(row: Dictionary) -> Dictionary:
+		for item: Dictionary in work: if item.id == row.id: return item.row
+		return row)
+	var bound := 0
+	var slim := scene.duplicate(false)
+	slim.planes = []
+	for row: Dictionary in scene.planes:
+		bound += row.rectangles.size()*34
+		var copy := row.duplicate(false)
+		copy.rectangles = []
+		slim.planes.append(copy)
+	if bound+JSON.stringify(slim,"",true,true).to_utf8_buffer().size() <= room: return true
+	return JSON.stringify(scene,"",true,true).to_utf8_buffer().size() <= room
+
+
+func assembly_restore(held: Dictionary) -> bool:
+	var whole := true
+	for item: Dictionary in held.planes:
+		var id: String = item.id
+		if not _write_run(item.work,true).is_empty(): whole = false
+		for i: int in _document.planes.size(): if _document.planes[i].id == id: _document.planes[i] = item.row
+		_undo[id] = item.undo
+		_redo[id] = item.redo
+		_dirty[id] = item.dirty
+	return whole
+
+
+# `done` counts what really went in, so a failed middle part is taken back no further than it got.
+func _write_run(item: Dictionary, back: bool) -> String:
+	var total: int = item.done if back else item.to.size()
+	var at := 0
+	while at < total:
+		var end := mini(at+MAX_EDIT_CELLS,total)
+		var cells: PackedInt32Array = item.cells.slice(at*3,end*3)
+		var values: PackedInt32Array = (item.from if back else item.to).slice(at,end)
+		for i: int in values.size(): cells[i*3+2] = values[i]
+		var receipt := _run(item.id,"edit",cells,Rect2i(),(item.to if back else item.from).slice(at,end))
+		if not back: item.done = at+int(receipt.get("applied",0))
+		if not receipt.get("ok",false): return "%s: %s" % [str(item.id).capitalize(),str(receipt.get("error","Native layer edit refused."))]
+		at = end
+	if back: item.done = 0
+	return ""
+
+
+## The placement a plane's next Undo belongs to, if it is not the plane's own edit.
+func assembly_on_top(id: String) -> String:
+	return str(_undo[id].back().get("assembly","")) if _undo.has(id) and not _undo[id].is_empty() else ""
+
+
 func undo(id: String) -> Dictionary:
 	return _history(id, false)
 

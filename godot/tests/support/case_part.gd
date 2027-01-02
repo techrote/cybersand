@@ -21,3 +21,13 @@ static func of(items: Array) -> Array:
 		if part!=Vector2i.ZERO and index%part.y==part.x-1: chosen.append(items[index])
 	print("CASE_PART ",part.x,"/",part.y," items ",chosen.size()," of ",items.size())
 	return chosen
+
+# The one item asked for with "--part=name", or the first of this case's share. A name that is not
+# there comes back as it is, and is an error: falling through to another item would pass for it.
+static func named(items: Array, arguments := OS.get_cmdline_user_args()) -> String:
+	for argument: String in arguments:
+		if not argument.begins_with("--part="): continue
+		var wanted := argument.trim_prefix("--part=")
+		if wanted not in items: print("CASE_PART no item “",wanted,"”, only ",", ".join(items))
+		return wanted
+	return (of(items)+[""])[0]
