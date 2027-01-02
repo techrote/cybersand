@@ -71,6 +71,7 @@ var left_out: Array = []
 var swaps := {}                     # stock painted over, "layer:value" -> value
 var policy: Dictionary = Placement.POLICY.duplicate()
 var shelf := {}                     # where the piece in hand came from: {title, digest}
+var _deep: Array = []               # controls only an expert view shows
 var expert := false                 # every number and the detail of every page
 var linked := false                 # placed copies remember that
 var corner := NOWHERE
@@ -178,7 +179,9 @@ func mount(s: Control, bench: Control) -> void:
 	wb.host.world_view.add_child(overlay)
 	overlay.hide()
 	var head := _row(self)
-	studio._title(head,"Worldsmith").size_flags_horizontal = SIZE_EXPAND_FILL
+	var title_: Label = studio._title(head,"Worldsmith")
+	title_.size_flags_horizontal = SIZE_EXPAND_FILL
+	title_.custom_minimum_size.x = 96
 	_ui.expert = _button(head,"Expert",func() -> void: set_expert(_ui.expert.button_pressed),"Show every number, ramps, layers and the detail of each page",true)
 	_button(head,"← Draw",close,"Back to the drawing tools. The selection is kept.")
 	var bar := GridContainer.new()
@@ -200,12 +203,14 @@ func mount(s: Control, bench: Control) -> void:
 	checks.build(_pages.check)
 	variants.build(_pages.try)
 	wb.paint_editor.cells_operation_finished.connect(_answered)
-	if library.choice("expert",false): set_expert(true)
+	_deep = [_ui.paint,_ui.rear,_ui.stock,_ui.invert,_ui.edit_row]
+	set_expert(bool(library.choice("expert",false)))
 
 
 func set_expert(on: bool) -> void:
+	if expert != on: library.keep_choice("expert",on)
 	expert = on
-	library.keep_choice("expert",on)
+	for control: Control in _deep: control.visible = on
 	_ui.expert.set_pressed_no_signal(on)
 	_shape_key = 0
 	brushes._params()
@@ -390,6 +395,7 @@ func _build_select(box: VBoxContainer) -> void:
 		_sync(),"Larger")
 	_ui.flood_layer = _choice(box,LAYER_PICKS,func(i: int) -> void: flood_layer = i,"Which layer the click looks at")
 	var line := _row(box)
+	_ui.edit_row = line
 	_button(line,"Wider",func() -> void: _chosen(selection.grow(2)),"Two cells more all round")
 	_button(line,"Tighter",func() -> void: _chosen(selection.grow(-2)),"Two cells less all round")
 	_button(line,"Crop",func() -> void:
@@ -429,7 +435,7 @@ func _read_selection() -> void:
 	var on := selection.area.has_area()
 	for id: String in ["take","hand","wipe","move"]: _ui[id].disabled = not on
 	if not on:
-		_ui.sum.text = "Nothing selected."
+		_ui.sum.text = "Nothing selected." if not Groups.of(wb.applied).is_empty() else "Nothing selected. New here? Take a piece from the Shelf, or draw a stroke with Brush. One Ctrl+Z takes either back."
 		say(TOOLS[tool]+KEYS_HELP)
 		return
 	if not pick_up():
@@ -501,6 +507,8 @@ func take_down(same := true) -> bool:
 	var why := _tethered()
 	if not why.is_empty(): return say(why,true)
 	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"instead":true,"same":same and not str(pieces.whole).is_empty()}
+	var view := Rect2i(Vector2i(wb.host.presentation_camera_origin().floor()),wb.host.current_view_size)
+	if not view.grow(-8).intersects(selection.area): look_at(selection.area)
 	return true
 
 
@@ -593,7 +601,7 @@ func _build_piece(box: VBoxContainer) -> void:
 		else: behind[key] = true
 		if not pick_up(): behind.erase(key)
 		_sync.call_deferred(),"Pick a stock to leave it behind, or to take it along again")
-	_button(box,"The other stocks instead",func() -> void:
+	_ui.invert = _button(box,"The other stocks instead",func() -> void:
 		var all := Assembly.stocks(draft).map(func(r: Array) -> String: return "%s:%d" % [r[0],r[1]])
 		if behind.is_empty(): return
 		var was := behind
@@ -819,7 +827,7 @@ func _build_shelf(box: VBoxContainer) -> void:
 	_ui.group = _choice(facets,["Everything"],func(_i: int) -> void: _list(),"Which part of the shelf")
 	_ui.fits = _choice(facets,["Fits anything","Fits the selection","Fits what I see"],func(_i: int) -> void: _list(),"Only what could join an open socket there, turned if need be")
 	_ui.made = _choice(facets,["Made of anything"]+MADE.map(func(m: String) -> String: return "Made of "+m),func(_i: int) -> void: _list())
-	_ui.does = _choice(facets,["Does anything"]+DOES.map(func(d: String) -> String: return d.capitalize()),func(_i: int) -> void: _list())
+	_ui.does = _choice(facets,["Does anything"]+DOES.map(func(d: String) -> String: return d[0].to_upper()+d.substr(1)),func(_i: int) -> void: _list())
 	_ui.items = ItemList.new()
 	_ui.items.name = "Pieces"
 	_ui.items.custom_minimum_size.y = 190
@@ -972,7 +980,7 @@ func _describe_entry() -> void:
 	var asset: Dictionary = got.asset
 	var joins := {}
 	for socket: Dictionary in asset.sockets: joins[socket.kind] = joins.get(socket.kind,0)+1
-	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k]))+("" if entry.families.is_empty() else " ("+", ".join(entry.families)+")") if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("map") else ""]
+	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k]))+("" if entry.families.is_empty() else " ("+", ".join(entry.families)+")") if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("region") else ""]
 	if not asset.note.is_empty(): _ui.about.text += "\n"+asset.note
 	say("Came with the program. Placing it makes your own copy." if entry.bundled else "Yours. Placed copies stand on their own.")
 

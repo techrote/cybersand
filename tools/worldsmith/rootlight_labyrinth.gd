@@ -36,6 +36,20 @@ func glow(title: String, at: Vector2i, colour: String, reach: float, strength: f
 			l.strength = strength})
 
 
+func way(title: String, points: Array, widths: Array, seed_: int) -> void:
+	await stroke("passage",curve(points),{"width":44},seed_,{"ramps":{"width":widths}})
+	var rows: Array = wb.applied.assemblies.duplicate(true)
+	rows[-1].title = title
+	wb.applied.assemblies = rows
+
+
+## What no root may close: the middle of every way between the caves.
+func clear_ways() -> Array:
+	var out := []
+	for line: Array in [[Vector2(300,430),Vector2(300,600)],[Vector2(790,368),Vector2(846,440),Vector2(960,470)],[Vector2(850,836),Vector2(930,866),Vector2(1060,866)],[Vector2(1440,500),Vector2(1540,504),Vector2(1584,576),Vector2(1664,640)],[Vector2(1546,846),Vector2(1380,872)],[Vector2(520,650),Vector2(640,652)]]: for p: Vector2i in curve(line,6): out.append([p.x,p.y+D,15])
+	return out
+
+
 func tear(points: Array, width: int, seed_: int) -> void: await stroke("cutaway",curve(points),{"width":width,"torn":0.8,"bars":0},seed_)
 
 
@@ -69,11 +83,13 @@ func run() -> void:
 	for gallery: Array in [[Vector2(1020,804),Vector2(1180,774),Vector2(1350,806)],[Vector2(1000,866),Vector2(1180,864),Vector2(1380,862)],[Vector2(1085,922),Vector2(1180,934),Vector2(1290,920)]]: await tear(gallery,96,int(gallery[0].y))
 	for loft: Array in [[Vector2(1560,262),Vector2(1640,232),Vector2(1726,270)],[Vector2(1580,300),Vector2(1650,304),Vector2(1700,296)]]: await tear(loft,76,int(loft[0].y))
 	# 2. The ways between them: runs of one family, with its own bends and forks. Short legs, so that none is straight for long.
-	await lay("root passage",[Vector2i(915,470),Vector2i(790,470),Vector2i(790,350),Vector2i(610,350),Vector2i(610,236),Vector2i(470,236)],{"title":"Upper way","seed":3,"ends":false})
-	await lay("root passage",[Vector2i(470,236),Vector2i(250,236),Vector2i(250,100)],{"title":"West mouth","seed":6,"ends":false,"tees":[Vector2i(402,300)]})
+	var mouth := await lay("root passage",[Vector2i(470,236),Vector2i(250,236),Vector2i(250,100)],{"title":"West mouth","seed":6,"ends":false,"tees":[Vector2i(402,300)]})
 	await lay("root passage",[Vector2i(402,290),Vector2i(402,400),Vector2i(300,400),Vector2i(300,540)],{"title":"Drop to the grotto","seed":5,"ends":false})
-	await lay("root passage",[Vector2i(540,650),Vector2i(680,650),Vector2i(680,760),Vector2i(850,760),Vector2i(850,866),Vector2i(1010,866)],{"title":"Lower way","seed":8,"ends":false})
-	await lay("root passage",[Vector2i(1460,500),Vector2i(1560,500),Vector2i(1560,640),Vector2i(1690,640),Vector2i(1690,800),Vector2i(1530,800),Vector2i(1530,872),Vector2i(1380,872)],{"title":"East way","seed":11,"ends":false})
+	# The long ways are drawn: no two stretches as wide, and none straight for long. The first goes on from the run's own socket.
+	var on := tip(mouth,"right")-Vector2(0,D)
+	await way("Upper way",[on,Vector2(560,238),Vector2(640,296),Vector2(706,356),Vector2(790,368),Vector2(846,440),Vector2(930,470)],[1.0,0.72,1.35],3)
+	await way("Lower way",[Vector2(540,650),Vector2(636,652),Vector2(700,730),Vector2(796,764),Vector2(850,836),Vector2(930,866),Vector2(1020,866)],[1.3,0.75,1.2],8)
+	await way("East way",[Vector2(1450,500),Vector2(1540,504),Vector2(1584,576),Vector2(1664,640),Vector2(1700,724),Vector2(1644,800),Vector2(1546,846),Vector2(1380,872)],[1.3,0.8,1.15],11)
 	# Where the walls gave way: pockets, a fall through to the next level, the climb to the loft.
 	await tear([Vector2(690,330),Vector2(726,384),Vector2(700,430)],66,31)
 	await tear([Vector2(470,250),Vector2(520,292),Vector2(560,300)],58,32)
@@ -84,22 +100,22 @@ func run() -> void:
 	# 3. Great wood through the hall: arches one can walk under, and the same far behind.
 	await stroke("Gate of roots",[Vector2i(950,575),Vector2i(1165,600)],{"width":30,"bow":0.62},4)
 	await stroke("Gate of roots",[Vector2i(1310,560),Vector2i(1462,560)],{"width":26,"bow":0.8},9,{"plane":"scripted"})
-	await stroke("Great root",curve([Vector2(930,372),Vector2(1020,352),Vector2(1110,372),Vector2(1200,330)]),{"width":30,"long":130},6)
-	await stroke("Great root",curve([Vector2(1440,372),Vector2(1390,350),Vector2(1340,372)]),{"width":22,"long":90},13)
+	await stroke("Great root",curve([Vector2(930,372),Vector2(1020,352),Vector2(1110,372),Vector2(1200,330)]),{"width":30,"long":130},6,{"also":[on_top("moss",{"width":40,"density":0.6},3),on_top("curtain",{"long":54,"density":0.35},5)]})
+	await stroke("Great root",curve([Vector2(1440,372),Vector2(1390,350),Vector2(1340,372)]),{"width":22,"long":90},13,{"also":[on_top("moss",{"width":30,"density":0.5},3),on_top("curtain",{"long":40,"density":0.4},7)]})
 	await stroke("Great root",curve([Vector2(1196,90),Vector2(1204,190),Vector2(1186,300),Vector2(1204,372)]),{"width":18,"long":70},3)
 	await stroke("arch",[Vector2i(900,560),Vector2i(1290,560)],{"width":44,"bow":0.5,"vary":0.7},12,{"plane":"background"})
 	await stroke("arch",[Vector2i(1120,560),Vector2i(1470,560)],{"width":30,"bow":0.62,"vary":0.7},15,{"plane":"background"})
 	await stroke("roots",curve([Vector2(880,392),Vector2(1060,345),Vector2(1240,352),Vector2(1420,420)]),{"width":22,"long":130,"branch":0.9},17,{"plane":"background"})
-	await stroke("Creeping rootlets",curve([Vector2(930,590),Vector2(1040,604),Vector2(1180,596)]),{},5,{"plane":"scripted"})
-	await stroke("roots",curve([Vector2(240,548),Vector2(360,500),Vector2(470,520),Vector2(560,590)]),{"width":18,"long":90},21)
+	await stroke("Creeping rootlets",curve([Vector2(930,590),Vector2(1040,604),Vector2(1180,596)]),{"hug":0.8},5,{"plane":"scripted"})
+	await stroke("roots",curve([Vector2(240,548),Vector2(360,500),Vector2(470,520),Vector2(560,590)]),{"width":18,"long":90},21,{"also":[on_top("moss",{"width":30,"density":0.5},4),on_top("curtain",{"long":36,"density":0.5},8)]})
 	await stroke("arch",[Vector2i(300,700),Vector2i(470,700)],{"width":22,"bow":0.7},23,{"plane":"scripted"})
 	await stroke("arch",[Vector2i(240,660),Vector2i(560,660)],{"width":30,"bow":0.36},24,{"plane":"background"})
-	await stroke("roots",curve([Vector2(1010,772),Vector2(1120,742),Vector2(1240,760),Vector2(1370,760)]),{"width":20,"long":90},25)
+	await stroke("roots",curve([Vector2(1010,772),Vector2(1120,742),Vector2(1240,760),Vector2(1370,760)]),{"width":20,"long":90},25,{"also":[on_top("curtain",{"long":44,"density":0.4},9)]})
 	await stroke("arch",[Vector2i(1060,930),Vector2i(1320,930)],{"width":30,"bow":0.5},27,{"plane":"background"})
 	await stroke("Gate of roots",[Vector2i(1300,900),Vector2i(1390,880)],{"width":20,"bow":0.9},28,{"plane":"scripted"})
 	await stroke("roots",curve([Vector2(1560,240),Vector2(1640,206),Vector2(1730,250)]),{"width":16,"long":80},29)
 	# Roots that run over the passages from outside, so that no wall is quite the next one's.
-	for over: Array in [[Vector2(560,318),Vector2(650,306),Vector2(760,330),Vector2(830,420)],[Vector2(820,820),Vector2(880,816),Vector2(960,836)],[Vector2(1500,470),Vector2(1590,520),Vector2(1600,600)],[Vector2(330,196),Vector2(430,188),Vector2(540,214)]]: await stroke("roots",curve(over),{"width":15,"long":90,"branch":0.9},int(over[0].x))
+	for over: Array in [[Vector2(560,318),Vector2(650,306),Vector2(760,330),Vector2(830,420)],[Vector2(820,820),Vector2(880,816),Vector2(960,836)],[Vector2(1500,470),Vector2(1590,520),Vector2(1600,600)],[Vector2(330,196),Vector2(430,188),Vector2(540,214)]]: await stroke("roots",curve(over),{"width":15,"long":90,"branch":0.9,"hug":0.5},int(over[0].x),{"avoid":clear_ways()})
 	await flatten()
 	# Where wood grew across a way, the way is cut again. A labyrinth one cannot walk is a picture.
 	for way: Array in [[Vector2(1668,296),Vector2(1670,340),Vector2(1662,400)],[Vector2(300,500),Vector2(302,560),Vector2(300,610)],[Vector2(980,866),Vector2(1030,864),Vector2(1080,862)],[Vector2(1320,856),Vector2(1370,868),Vector2(1420,872)],[Vector2(1420,500),Vector2(1456,500),Vector2(1500,500)],[Vector2(900,474),Vector2(930,472),Vector2(970,470)],[Vector2(520,646),Vector2(560,650),Vector2(600,650)],[Vector2(1630,560),Vector2(1640,610),Vector2(1640,646)],

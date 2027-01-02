@@ -61,7 +61,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.less = smith._button(line,"−",step.bind(-1),"")
 	_ui.count = smith._value(line)
 	_ui.more = smith._button(line,"+",step.bind(1),"")
-	_ui.dice = smith._button(line,"Other mix",func() -> void:
+	_ui.dice = smith._button(line,"Mix",func() -> void:
 		seed_ += 1
 		again(),"Another seed. The same seed always gives the same pieces.")
 	line = smith._row(_ui.run_box)
@@ -71,7 +71,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.tail = smith._button(line,"End",func() -> void:
 		tail = _ui.tail.button_pressed
 		again(),"Close the far end. Off leaves it open to join.",true)
-	_ui.bend = smith._button(line,"Other way",func() -> void:
+	_ui.bend = smith._button(line,"Flip",func() -> void:
 		bend = _ui.bend.button_pressed
 		again(),"Turn the corner first or last",true)
 	_ui.flip = smith._button(line,"Alternate",func() -> void:

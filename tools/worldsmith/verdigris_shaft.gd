@@ -36,6 +36,8 @@ func run() -> void:
 	# 1. Old skin behind everything: brick where it has held, sheets where it has not.
 	for brick: Array in [[Vector2(150,330),Vector2(300,320),Vector2(450,340)],[Vector2(700,820),Vector2(860,800),Vector2(1010,830)],[Vector2(160,1190),Vector2(300,1170),Vector2(470,1200)]]: await stroke("masonry",curve(brick),{"width":96,"torn":0.75,"bars":0.5},int(brick[0].y),{"plane":"background"})
 	for skin: Array in [[Vector2(150,120),Vector2(260,130),Vector2(380,120)],[Vector2(160,630),Vector2(300,620),Vector2(470,640)],[Vector2(820,420),Vector2(920,410),Vector2(1050,430)],[Vector2(880,1120),Vector2(940,1110),Vector2(980,1130)]]: await stroke("Old sheeting",curve(skin),{},int(skin[0].x))
+	await stroke("tiles",curve([Vector2(590,1200),Vector2(720,1190),Vector2(880,1204)]),{"width":96,"tile":12,"density":0.75},5,{"plane":"background"})
+	await stroke("tiles",curve([Vector2(140,1010),Vector2(300,1004),Vector2(480,1014)]),{"width":70,"tile":10,"density":0.7},9,{"plane":"background"})
 	# 2. The frame, from wall to floor.
 	await lay("girder",[Vector2i(128,232),Vector2i(456,232),Vector2i(456,414)],{"title":"West frame","seed":3,"ends":false},OVER)
 	await lay("girder",[Vector2i(1019,330),Vector2i(800,330),Vector2i(800,514)],{"title":"East frame","seed":5,"ends":false},OVER)
@@ -55,6 +57,8 @@ func run() -> void:
 	await lay("main",[Vector2i(960,178),Vector2i(960,270),Vector2i(690,270),Vector2i(690,620)],{"title":"Falling main","seed":4,"every":3,"ends":false},OVER)
 	await mech("drain",Vector2i(612,640),{"width":140,"tall":76,"level":35,"plug":12},{},OVER.merged({"change":func(a: Dictionary) -> void: a.title = "Settling chamber"}))
 	await lay("main",[Vector2i(690,758),Vector2i(690,1240)],{"title":"Waste main","seed":6,"every":3,"ends":false},OVER)
+	# The old vent, bent by hand round everything else, and wider where it takes the air in.
+	await stroke("pipe",curve([Vector2(134,92),Vector2(230,92),Vector2(300,128),Vector2(372,176),Vector2(478,178)]),{"width":26,"wall":4,"space":44,"rust":0.5},7,{"ramps":{"width":[1.35,1.0,0.7]}})
 	# 5. What hangs. Two carriers alike but for one link, a gate over the way out, a weight over a slab, a slung deck.
 	await mech("carrier",Vector2i(150,248),{"width":92,"drop":60},{},OVER)
 	await mech("carrier",Vector2i(296,248),{"width":92,"drop":60},{"Spare linked":1.0},OVER)

@@ -112,7 +112,7 @@ func labyrinth() -> bool:
 	if not await open(Maps.make(Maps.read("rootlight-labyrinth"),ui._liquids.bridge.default_liquid_policy()),"Rootlight Labyrinth"): return false
 	planes = Planes.new(ui)
 	placement = Placement.new(ui,planes)
-	var rows := made_of(100)
+	var rows := made_of(80)
 	var strokes: Array = rows.filter(func(r: Dictionary) -> bool: return r.get("recipe",{}).get("kind","") == "brush")
 	check(strokes.size() > 40 and strokes.all(func(r: Dictionary) -> bool: return Brush.problem(r.recipe).is_empty()),"its strokes can be taken up again / %d" % strokes.size())
 	# The ways are open from cave to cave for something eight cells wide, in air or water.

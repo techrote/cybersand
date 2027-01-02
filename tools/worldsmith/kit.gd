@@ -193,6 +193,19 @@ func stroke(kept: String, path: Array, params := {}, seed_ := 0, more := {}) -> 
 	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone or bore else "keep","rear":"replace","any_support":true,"group":not tone}})
 
 
+## Where a stroke has to begin to carry on from an open socket, as the Brush page finds it.
+static func tip(placed_: Dictionary, facing: String) -> Vector2:
+	for s: Dictionary in placed_.asset.sockets:
+		if s.facing != facing or s.kind != "pipe": continue
+		var step := Assembly.step(facing)
+		return Vector2(placed_.area.position)+Vector2(s.at[0],s.at[1])+Vector2(absi(step.y),absi(step.x))*0.5+Vector2(step)*0.5
+	return Vector2.ZERO
+
+
+## A layer on top of a stroke, for its recipe.
+static func on_top(id: String, params := {}, seed_ := 1) -> Dictionary: return {"brush":id,"params":Brush.fresh(id).params.merged(params,true),"seed":seed_}
+
+
 ## A smooth line through a few points, for a stroke.
 static func curve(points: Array, steps := 12) -> Array:
 	var out := []

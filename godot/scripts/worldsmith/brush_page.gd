@@ -56,7 +56,7 @@ func build(box: VBoxContainer) -> void:
 	smith._button(line,"◂",func() -> void: reseed(-1),"The seed before. The same seed always grows the same.")
 	_ui.seed = smith._value(line)
 	smith._button(line,"▸",func() -> void: reseed(1),"The next seed")
-	_ui.more = smith._button(line,"Variants",show_four,"Six others side by side, by seed or along one number. Click one to take it, right-click to keep it beside.")
+	_ui.more = smith._button(line,"Six…",show_four,"Six others side by side, by seed or along one number. Click one to take it, right-click to keep it beside.")
 	_ui.axis = smith._choice(box,["Vary the seed"],func(i: int) -> void:
 		axis = "" if i == 0 else Brush.params(recipe.brush)[i-1][0]
 		if _ui.four.get_child_count() > 0: show_four(),"What the variants differ in")

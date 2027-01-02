@@ -88,7 +88,7 @@ static func params(id: String) -> Array:
 		out[4] = start
 		return out
 	match id:
-		"roots": return [WIDTH,["hug","Follows the ground",0.0,1.0,0.0,0.05],TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
+		"roots": return [WIDTH,["hug","Hugs",0.0,1.0,0.0,0.05],TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
 		"arch": return [WIDTH,["bow","Bow",0.0,2.0,0.7,0.05],["foot","Feet",1.0,3.0,1.8,0.1],VARY]
 		"curtain": return [set_.call(LONG,80.0),set_.call(DENSITY,0.5),set_.call(SPACE,9.0),["thick","Thickest",1.0,8.0,3.0,0.5],VARY,LEAN]
 		"canopy": return [set_.call(WIDTH,46.0),DENSITY,["leaf","Leaf",3.0,14.0,7.0,1.0],VARY,LEAN]
