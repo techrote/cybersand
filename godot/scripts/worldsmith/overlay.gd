@@ -14,6 +14,8 @@ const SOCKET_INKS := {"support":GOLD,"edge":MINT,"pipe":SKY,"decor":Color("d6a5f
 var smith: Control
 var _sheets := {}              # layer -> ImageTexture of the piece in hand
 var _sheet_key: Variant
+var _veil_key := -1
+var _veil_sheet: ImageTexture
 var _parts := {}               # pieces of a run being drawn
 var _lines := PackedVector2Array()
 var _lines_key := -1
@@ -86,6 +88,9 @@ func _draw() -> void:
 
 func _selection() -> void:
 	var held: RefCounted = smith.selection
+	if smith.page == "select" and smith.tool == "piece":
+		for row: Dictionary in smith.parts_list.rows(): if row.parent.is_empty(): draw_rect(_box(smith.Groups.rect(row)),Color(MINT,0.35),false,1.0)
+	if smith.alone and held.area.has_area() and smith.page != "place": _veil(held)
 	if held.area.has_area() and smith.page != "place":
 		if _lines_key != held.edition:
 			_lines_key = held.edition
@@ -100,7 +105,9 @@ func _selection() -> void:
 			draw_multiline(shown,GOLD,1.0)
 	var drag: Dictionary = smith.drag
 	if drag.is_empty(): return
-	if drag.has("points"):
+	if drag.has("dab"):
+		draw_arc(to_screen(Vector2(drag.to)+Vector2(0.5,0.5)),(smith.mask_size+0.5)*(to_screen(Vector2.RIGHT)-to_screen(Vector2.ZERO)).x,0.0,TAU,40,GOLD if drag.dab > 0 else CORAL,1.5)
+	elif drag.has("points"):
 		var line := PackedVector2Array()
 		for p: Vector2 in drag.points: line.append(to_screen(p+Vector2(0.5,0.5)))
 		if line.size() > 1:
@@ -111,6 +118,24 @@ func _selection() -> void:
 		var box: Rect2i = smith.drag_box()
 		_frame(_box(box),GOLD)
 		_label(_box(box).position-Vector2(0,5),"%d × %d" % [box.size.x,box.size.y],GOLD)
+
+
+# Shade over all that is not selected.
+func _veil(held: RefCounted) -> void:
+	var box := _box(held.area)
+	var ink := Color(0.01,0.02,0.03,0.72)
+	draw_rect(Rect2(0,0,size.x,maxf(0.0,box.position.y)),ink)
+	draw_rect(Rect2(0,box.end.y,size.x,maxf(0.0,size.y-box.end.y)),ink)
+	draw_rect(Rect2(0,box.position.y,maxf(0.0,box.position.x),box.size.y),ink)
+	draw_rect(Rect2(box.end.x,box.position.y,maxf(0.0,size.x-box.end.x),box.size.y),ink)
+	if held.mask.is_empty(): return
+	if _veil_key != held.edition:
+		_veil_key = held.edition
+		var raw := PackedByteArray()
+		raw.resize(held.area.get_area()*2)
+		for i: int in held.area.get_area(): raw[i*2+1] = 0 if held.mask[i] or held.rear.is_empty() or held.rear[i] else 184
+		_veil_sheet = ImageTexture.create_from_image(Image.create_from_data(held.area.size.x,held.area.size.y,false,Image.FORMAT_LA8,raw))
+	draw_texture_rect(_veil_sheet,box,false)
 
 
 # While a run is being drawn: every piece of it, where it would go.
@@ -167,6 +192,11 @@ func _ghost() -> void:
 	var fits: bool = not found.is_empty() and found.conflicts.is_empty()
 	_frame(_box(area),MINT if fits else CORAL)
 	_marks(asset,smith.corner,false)
+	for line: Dictionary in smith.guides:
+		var other := _box(line.box).merge(_box(area))
+		var p := to_screen(Vector2(line.at,line.at))
+		if line.axis == 0: draw_dashed_line(Vector2(p.x,other.position.y-8),Vector2(p.x,other.end.y+8),Color(MINT,0.8),1.0)
+		else: draw_dashed_line(Vector2(other.position.x-8,p.y),Vector2(other.end.x+8,p.y),Color(MINT,0.8),1.0)
 	var line := "%s · %d, %d" % [asset.title,smith.corner.x,smith.corner.y]
 	if not smith.meeting.is_empty():
 		var other: Dictionary = smith.meeting.other

@@ -60,6 +60,59 @@ func build(box: VBoxContainer) -> void:
 	_ui.back = smith._button(line,"Last leg off",drop_leg,"Backspace")
 
 
+# A way to place things, kept by name: how it is turned, laid out and what gives way.
+func build_ways(box: VBoxContainer) -> void:
+	_ui.ways = MenuButton.new()
+	_ui.ways.text = "Ways to place ▾"
+	_ui.ways.flat = false
+	_ui.ways.focus_mode = Control.FOCUS_NONE
+	_ui.ways.tooltip_text = "Keep how this is turned, laid out and allowed to overlap, and use it with another piece"
+	box.add_child(_ui.ways)
+	_ui.ways.about_to_popup.connect(func() -> void:
+		var menu: PopupMenu = _ui.ways.get_popup()
+		menu.clear()
+		menu.add_item("Keep this way…")
+		for name_: String in smith.library.ways(): menu.add_item(name_)
+		if menu.item_count > 1: menu.add_item("Forget all"))
+	_ui.ways.get_popup().index_pressed.connect(func(i: int) -> void:
+		var menu: PopupMenu = _ui.ways.get_popup()
+		if i == 0: smith._name_dialog("",func(name_: String) -> void: if not name_.is_empty(): smith.library.keep_way(name_,way()))
+		elif i == menu.item_count-1: smith.library.keep_way("",{})
+		else: use_way(smith.library.ways()[menu.get_item_text(i)]))
+
+
+func way() -> Dictionary:
+	return {"turns":smith.turns,"mirror":smith.mirror,"modules":smith.modules,"snap":smith.snap,"policy":smith.policy.duplicate(),"mode":mode,"gap":gap,"flip":flip,"every":every,"ends":ends,"seed":seed_}
+
+
+func use_way(kept: Dictionary) -> bool:
+	var was := way()
+	gap = kept.gap
+	flip = kept.flip
+	every = kept.every
+	ends = kept.ends
+	seed_ = kept.seed
+	smith.policy = kept.policy.duplicate()
+	smith.snap = kept.snap
+	if smith.lifted.is_empty():
+		mode = kept.mode if kept.mode != "run" or not family().is_empty() else "one"
+		clear()
+		smith.hold_one(base)
+	if mode in ["one","pair"]:
+		smith.turns = kept.turns
+		smith.mirror = kept.mirror
+		smith.modules = kept.modules if smith.source.has("fit") else 1
+		if not smith._make():
+			smith.turns = was.turns
+			smith.mirror = was.mirror
+			smith.modules = was.modules
+			smith._make()
+			return false
+	if mode == "pair": again()
+	smith._sync()
+	return true
+
+
 func sync() -> void:
 	for id: String in MODES: _ui[id].set_pressed_no_signal(id == mode)
 	_ui.run.disabled = family().is_empty()

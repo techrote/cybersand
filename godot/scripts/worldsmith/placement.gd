@@ -217,7 +217,7 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 				out.notes.append("%s stands at depth %.2f here, %.2f where it was made." % [Assembly.OWNER_NAMES[id],float(Document.plane(strata._document,id).depth),float(_asset.rear[id].depth)])
 		_count(out,id,corner,policy,refuse)
 		if _lift.is_empty(): continue
-		var rows: Array = (_lift.asset.play if id == "play" else _lift.asset.rear[id]).cells
+		var rows: Array = (_lift.asset.play if id == "play" else _lift.asset.rear.get(id,{"cells":[]})).cells
 		for guard: Rect2i in _locks(id):
 			if guard.intersects(_lift.area) and rows.any(func(row: Array) -> bool: return guard.intersects(Rect2i(_lift.area.position+Vector2i(row[0],row[1]),Vector2i(row[2],row[3])))):
 				refuse.call(id,"Is protected where it stands.",guard)
@@ -230,8 +230,9 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			if raw.count(0) != raw.size(): refuse.call("play","Has to stay open for the piece to work.",clear)
 	if not _asset.lights.is_empty():
 		if strata == null or not strata.has_document(): refuse.call("lights","This map has no layers yet. Turn them on, or leave the lamps out.")
-		elif _lift.is_empty() and strata.placed_lights().size()+_asset.lights.size() > Assembly.Lights.MOST:
-			refuse.call("lights","This map has %d lamps and can hold %d. The piece brings %d." % [strata.placed_lights().size(),Assembly.Lights.MOST,_asset.lights.size()])
+		else:
+			var stay: int = strata.placed_lights().size()-(_lift.asset.lights.size() if not _lift.is_empty() else 0)
+			if stay+_asset.lights.size() > Assembly.Lights.MOST: refuse.call("lights","This map has %d lamps and can hold %d. The piece brings %d." % [stay,Assembly.Lights.MOST,_asset.lights.size()])
 	_ties(out,corner,policy,refuse)
 	_spare(corner,policy,refuse)
 	_joints(out,corner,policy,refuse)
@@ -445,8 +446,11 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 	var size := Assembly.size_of(_asset)
 	plan.play = {"cells":PackedInt32Array(),"expected":PackedInt32Array()}
 	plan.rear = {}
-	for id: String in layers():
-		var made := _cells(id,corner,size,policy)
+	var all := layers()
+	# What only the old piece had goes too, when another takes its place.
+	if not _lift.is_empty(): for id: String in Assembly.owners(_lift.asset): if (id == "play" or id in Assembly.REAR) and id not in all: all.append(id)
+	for id: String in all:
+		var made := _cells(id,corner,size,policy) if id in layers() else {"cells":PackedInt32Array(),"expected":PackedInt32Array()}
 		if not _lift.is_empty(): made = _joined(id,made)
 		if made.expected.size() > Assembly.CELLS:
 			plan.conflicts.append({"owner":id,"why":"Moving this touches %d cells. One step takes %d." % [made.expected.size(),Assembly.CELLS],"box":Rect2i()})

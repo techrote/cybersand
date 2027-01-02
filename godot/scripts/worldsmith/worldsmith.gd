@@ -14,9 +14,13 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Overlay = preload("res://scripts/worldsmith/overlay.gd")
 const Variants = preload("res://scripts/worldsmith/variants.gd")
 const Layout = preload("res://scripts/worldsmith/layout.gd")
+const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const NOWHERE := Vector2i(-99999,-99999)
 const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","try":"Try"}
-const TOOLS := {"box":"Drag a box. Shift adds, Ctrl takes away.","lasso":"Draw round it. Shift adds, Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too."}
+const TOOLS := {"box":"Drag a box.","lasso":"Draw round it.","mask":"Paint over what you want. It adds; Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too.",
+	"same":"Click a colour. Takes all of it that hangs together on one layer.","piece":"Click a piece this map remembers. Click again for the part inside it."}
+const KEYS_HELP := " Shift adds, Ctrl takes away, both keep only what overlaps."
+const LAYER_PICKS := ["What is in front","Play","Rear architecture","Background","Effects"]
 const MARKS := {"socket":"Click where another piece can join. Click it again to turn it, right-click to remove it.","protect":"Drag over cells the piece must never draw on.","clear":"Drag over space that must stay open.",
 	"module":"Drag over the part that may repeat.","origin":"Click the point the piece is held by."}
 const SNAPS := [1,4,8,16]
@@ -30,6 +34,11 @@ var library := Library.new()
 var selection := Selection.new()
 var variants: RefCounted
 var layout: RefCounted
+var parts_list: RefCounted          # pieces the map remembers
+var mask_size := 6
+var flood_layer := 0
+var alone := false                  # everything but the selection in shade
+var guides: Array = []              # edges the piece in hand lines up with
 var overlay: Overlay
 var opened := false
 var page := "select"
@@ -137,6 +146,7 @@ func mount(s: Control, bench: Control) -> void:
 	placement = Placement.new(wb,planes)
 	variants = Variants.new(self)
 	layout = Layout.new(self)
+	parts_list = Pieces.new(self)
 	overlay = Overlay.new()
 	overlay.smith = self
 	wb.host.world_view.add_child(overlay)
@@ -287,10 +297,29 @@ func _sync() -> void:
 # ---- select ----------------------------------------------------------------------------------
 
 func _build_select(box: VBoxContainer) -> void:
-	var line := _row(box)
-	for id: String in TOOLS: _ui[id] = _button(line,id.capitalize(),func() -> void:
+	var grid := GridContainer.new()
+	grid.columns = 3
+	box.add_child(grid)
+	for id: String in TOOLS: _ui[id] = _button(grid,id.capitalize(),func() -> void:
 		tool = id
-		_sync(),TOOLS[id],true)
+		_sync(),TOOLS[id]+KEYS_HELP,true)
+	_ui.mask_row = _row(box)
+	_button(_ui.mask_row,"−",func() -> void:
+		mask_size = maxi(1,mask_size-2)
+		_sync(),"Smaller")
+	_ui.mask_size = studio._label(_ui.mask_row)
+	_button(_ui.mask_row,"+",func() -> void:
+		mask_size = mini(64,mask_size+2)
+		_sync(),"Larger")
+	_ui.flood_layer = _choice(box,LAYER_PICKS,func(i: int) -> void: flood_layer = i,"Which layer the click looks at")
+	var line := _row(box)
+	_button(line,"Wider",func() -> void: _chosen(selection.grow(2)),"Two cells more all round")
+	_button(line,"Tighter",func() -> void: _chosen(selection.grow(-2)),"Two cells less all round")
+	_button(line,"Crop",func() -> void:
+		selection.crop(planes)
+		_chosen(""),"Only as large as what is drawn in it")
+	_ui.alone = _button(line,"Alone",func() -> void:
+		alone = _ui.alone.button_pressed,"Shade everything else",true)
 	_ui.sum = _text(box,4)
 	line = _row(box)
 	_ui.take = _button(line,"Look inside",show_page.bind("piece"),"See what it is made of and how it joins. Enter")
@@ -303,6 +332,7 @@ func _build_select(box: VBoxContainer) -> void:
 	_button(line,"None",func() -> void:
 		selection.clear()
 		_sync(),"Drop the selection. Esc")
+	parts_list.build(box)
 	line = _row(box)
 	_button(line,"Undo",func() -> void: wb.paint_editor.undo(),"Ctrl+Z")
 	_button(line,"Redo",func() -> void: wb.paint_editor.redo(),"Ctrl+Y")
@@ -310,11 +340,20 @@ func _build_select(box: VBoxContainer) -> void:
 
 func _sync_select() -> void:
 	for id: String in TOOLS: _ui[id].set_pressed_no_signal(id == tool)
+	_ui.mask_row.visible = tool == "mask"
+	_ui.mask_size.text = "%d cells across" % (mask_size*2+1)
+	_ui.flood_layer.visible = tool == "same"
+	_ui.alone.set_pressed_no_signal(alone)
+	_read_selection()
+	parts_list.sync()
+
+
+func _read_selection() -> void:
 	var on := selection.area.has_area()
 	for id: String in ["take","hand","wipe","move"]: _ui[id].disabled = not on
 	if not on:
 		_ui.sum.text = "Nothing selected."
-		say(TOOLS[tool])
+		say(TOOLS[tool]+KEYS_HELP)
 		return
 	if not pick_up():
 		_ui.sum.text = "%d × %d" % [selection.area.size.x,selection.area.size.y]
@@ -370,9 +409,32 @@ func select_piece(row: Dictionary) -> void:
 	select_pieces([row])
 
 
+func look_at(area: Rect2i) -> void:
+	var extent := Placement.Setup.extent_of(wb.applied)
+	var size_ := Vector2i(maxi(area.size.x*2,320),maxi(area.size.y*2,180)).min(extent)
+	wb._select_camera_mode(0)
+	wb._set_view(Vector2((area.get_center()-size_/2).clamp(Vector2i.ZERO,extent-size_)),size_)
+
+
+## Another piece where the selection stands. The old one goes and the new one comes in one step.
+func put_instead(asset: Dictionary, at := NOWHERE) -> bool:
+	if not pick_up(): return false
+	var why := _tethered()
+	if not why.is_empty(): return say(why,true)
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"instead":true}
+	corner = at if at != NOWHERE else Transaction.Groups.instead(draft,asset,selection.area.position)
+	take_in_hand(asset,true)
+	pin_at(corner)
+	return true
+
+
 ## Several remembered pieces as one selection.
 func select_pieces(rows: Array) -> void:
 	if rows.is_empty(): return
+	parts_list.chosen = rows.map(func(r: Dictionary) -> String: return r.id)
+	skip = []
+	behind = {}
+	draft = {}
 	var got := Groups.together(rows)
 	selection.whole(got.area,got.masks,got.named)
 	skip = []
@@ -446,6 +508,14 @@ func _build_piece(box: VBoxContainer) -> void:
 		else: behind[key] = true
 		if not pick_up(): behind.erase(key)
 		_sync.call_deferred(),"Pick a stock to leave it behind, or to take it along again")
+	_button(box,"The other stocks instead",func() -> void:
+		var all := Assembly.stocks(draft).map(func(r: Array) -> String: return "%s:%d" % [r[0],r[1]])
+		if behind.is_empty(): return
+		var was := behind
+		behind = {}
+		for key: String in all: behind[key] = true
+		if not pick_up(): behind = was
+		_sync.call_deferred(),"Keep only what was left behind, and leave the rest")
 	_ui.story = _text(box,2)
 	studio._title(box,"How it joins")
 	var bar := GridContainer.new()
@@ -671,6 +741,12 @@ func _build_shelf(box: VBoxContainer) -> void:
 	var line := _row(box)
 	_ui.use = _button(line,"Place",place_entry,"Take it in hand. Double-click does the same")
 	_ui.use.modulate = Overlay.MINT
+	_ui.instead = _button(line,"Swap in",func() -> void:
+		var entry := entry_now()
+		if entry.is_empty() or entry.kind != "piece": return
+		var got := Library.read(entry.path)
+		if got.has("error"): say(got.error,true)
+		else: put_instead(got.asset),"Put it where the selection stands, in one step. Sockets are lined up where both have them.")
 	_ui.star = _button(line,"★",func() -> void:
 		var entry := entry_now()
 		if not entry.is_empty():
@@ -738,6 +814,7 @@ func _describe_entry() -> void:
 	var entry := entry_now()
 	_ui.use.disabled = entry.is_empty() or not entry.error.is_empty()
 	_ui.star.disabled = entry.is_empty()
+	_ui.instead.disabled = entry.is_empty() or entry.kind != "piece" or not entry.error.is_empty() or not selection.area.has_area()
 	_ui.star.set_pressed_no_signal(entry.get("favourite",false))
 	if entry.is_empty():
 		_ui.about.text = "%d on the shelf." % library.entries.size()
@@ -889,6 +966,7 @@ func _build_place(box: VBoxContainer) -> void:
 		joining = _ui.joining.button_pressed
 		meeting = {},"Go to a socket that fits, or to the surface a mount sits on. Off: free.",true)
 	_ui.again = _button(line,"Keep placing",func() -> void: again = _ui.again.button_pressed,"Stay in hand after each one",true)
+	layout.build_ways(box)
 	_ui.layers = _button(box,"Turn layers on",func() -> void:
 		if wb.ensure_strata().set_enabled(true): _stale(),"This map has no rear layers yet")
 	_ui.counts = _text(box,2)
@@ -965,7 +1043,7 @@ func turn(by: int) -> void:
 
 
 func fit(by: int) -> void:
-	if not lifted.is_empty(): say("A piece being moved keeps its length. Place a copy to change it.",true); return
+	if not lifted.is_empty() and not lifted.get("instead",false): say("A piece being moved keeps its length. Place a copy to change it.",true); return
 	var was := modules
 	modules = maxi(1,modules+by)
 	if not _make(): modules = was
@@ -981,12 +1059,12 @@ func drop() -> void:
 
 
 func _sync_place() -> void:
-	_ui.hand_name.text = ("" if lifted.is_empty() else "Moving ").to_upper()+str(source.title).to_upper()
-	_ui.go.text = "Place" if lifted.is_empty() else "Move here"
+	_ui.hand_name.text = ("" if lifted.is_empty() else "Instead: " if lifted.get("instead",false) else "Moving ").to_upper()+str(source.title).to_upper()
+	_ui.go.text = "Place" if lifted.is_empty() else "Put it there" if lifted.get("instead",false) else "Move here"
 	_ui.flip.set_pressed_no_signal(mirror)
 	layout.sync()
 	_ui.joining.set_pressed_no_signal(joining)
-	_ui.fit_row.visible = source.has("fit") and lifted.is_empty()
+	_ui.fit_row.visible = source.has("fit") and (lifted.is_empty() or lifted.get("instead",false))
 	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
 	for child: Node in _ui.hold.get_children():
 		_ui.hold.remove_child(child)
@@ -1065,8 +1143,9 @@ func place_now() -> bool:
 		return false
 	_serial += 1
 	_refusal = ""
-	_waiting = {"what":"place" if lifted.is_empty() else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
+	_waiting = {"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
 	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
+		else Transaction.replacing(wb,plan,{"asset":lifted.asset,"area":lifted.area,"pieces":lifted.pieces},placement.going(),placement.fence) if lifted.get("instead",false) \
 		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence)
 	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
 		_waiting = {}
@@ -1091,18 +1170,22 @@ func _answered(token: int, receipt: Dictionary) -> void:
 		else: _sync()
 		say("Cleared. Ctrl+Z brings all of it back.")
 		return
-	if job.what == "move":
+	if job.what == "names":
+		if opened: _sync()
+		say(job.said)
+		return
+	if job.what in ["move","instead"]:
 		_let_go()
 	last = {"area":Rect2i(job.corner,Assembly.size_of(job.piece)),"piece":job.piece,"digest":job.digest}
 	nudge = Vector2i.ZERO
 	layout.clear()
-	if not again or job.what == "move": select_last()
+	if not again or job.what != "place": select_last()
 	else:
 		if not layout.base.is_empty() and layout.mode in ["run","row"]:
 			hold_one(layout.base)
 			corner = NOWHERE
 		_sync()
-	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
+	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "“%s” stands there instead. Ctrl+Z brings the old one back." if job.what == "instead" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
 
 
 ## The finished picture stands in for the drawn ghost once the pointer rests and nothing is wrong.
@@ -1133,15 +1216,41 @@ func _aim(cell: Vector2i) -> void:
 	var to := cell-Assembly.origin_of(piece)+nudge
 	if snap > 1: to = Vector2i((Vector2(to)/snap).round())*snap
 	meeting = {}
+	guides = []
 	if nudge == Vector2i.ZERO:
 		var near := placement.meets(to,placement.sockets_here()) if joining else []
 		if not near.is_empty():
 			meeting = near[0]
 			if meeting.why.is_empty(): to = meeting.corner
-		elif joining: to = placement.seat(to)
+		elif joining:
+			var seated := placement.seat(to)
+			if seated == to: to = _line_up(to)
+			to = seated if seated != to and guides.is_empty() else to
 	if to == corner: return
 	corner = to
 	_rest = 0.0
+
+
+# An edge or the middle on a line with a piece near by.
+func _line_up(to: Vector2i) -> Vector2i:
+	var size_ := Assembly.size_of(piece)
+	var near := Rect2i(to,size_).grow(160)
+	var best := [5,5]
+	var by := Vector2i.ZERO
+	var found_ := [{},{}]
+	for row: Dictionary in Groups.of(wb.applied):
+		var box := Groups.rect(row)
+		if not row.parent.is_empty() or not near.intersects(box) or row.id in lifted.get("pieces",[]): continue
+		for k: int in 2:
+			for mine: int in [0,size_[k]/2,size_[k]]:
+				for theirs: int in [box.position[k],box.get_center()[k],box.end[k]]:
+					var off: int = theirs-(to[k]+mine)
+					if absi(off) >= best[k]: continue
+					best[k] = absi(off)
+					by[k] = off
+					found_[k] = {"axis":k,"at":theirs,"box":box}
+	for line: Dictionary in found_: if not line.is_empty(): guides.append(line)
+	return to+by
 
 
 func world_input(event: InputEvent) -> bool:
@@ -1152,6 +1261,9 @@ func world_input(event: InputEvent) -> bool:
 	if event is InputEventMouseMotion:
 		if page == "place" and cell.x >= 0: _aim(cell)
 		elif not drag.is_empty() and cell.x >= 0:
+			if drag.has("dab"):
+				var why := selection.dab(drag.to,cell,mask_size,drag.dab)
+				if not why.is_empty(): say(why,true)
 			drag.to = cell
 			if drag.has("points") and Vector2i(drag.points[-1]) != cell: drag.points.append(Vector2(cell))
 		return true
@@ -1188,7 +1300,24 @@ func world_input(event: InputEvent) -> bool:
 
 func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
 	if page != "select": show_page("select")
-	var how := -1 if event.ctrl_pressed or event.meta_pressed else 1 if event.shift_pressed else 0
+	var less := event.ctrl_pressed or event.meta_pressed
+	var how := 2 if less and event.shift_pressed else -1 if less else 1 if event.shift_pressed else 0
+	match tool:
+		"piece":
+			if not parts_list.at(cell,clampi(how,-1,1)): say("No piece here. What was drawn by hand has to be grouped first.",true)
+			return
+		"same":
+			var layer: String = ["","play","scripted","background","effects"][flood_layer]
+			if layer.is_empty():
+				for id: String in ["play","effects","scripted","background"]: if planes.at(id,cell) != 0: layer = id; break
+			if layer.is_empty(): say("Nothing is drawn here.",true)
+			else: _chosen(selection.flood(planes,layer,cell,not event.alt_pressed,how))
+			return
+		"mask":
+			drag = {"from":cell,"to":cell,"dab":-1 if less else 1}
+			var why := selection.dab(cell,cell,mask_size,drag.dab)
+			if not why.is_empty(): say(why,true)
+			return
 	if tool == "touch":
 		_chosen(selection.touch(planes,cell,wb.applied.get("structures",{}),how))
 		return
@@ -1197,11 +1326,13 @@ func _begin(cell: Vector2i, event: InputEventMouseButton) -> void:
 
 
 func _finish_drag(done: Dictionary, box: Rect2i) -> void:
+	if done.has("dab"): _chosen(""); return
 	_chosen(selection.lasso(done.points,done.how) if done.has("points") else selection.box(box,done.how))
 
 
 func _chosen(why: String) -> void:
 	draft = {}
+	parts_list.chosen = []
 	skip = []
 	behind = {}
 	_sync()
@@ -1215,6 +1346,10 @@ func key_input(event: InputEvent) -> bool:
 	if event.ctrl_pressed or event.meta_pressed:
 		if event.keycode == KEY_D and not event.echo and page in ["select","piece"]:
 			copy_in_hand()
+			return true
+		if event.keycode == KEY_G and not event.echo and page in ["select","piece"]:
+			if event.shift_pressed: parts_list.ungroup()
+			else: parts_list.group()
 			return true
 		return false
 	var step := 8 if event.shift_pressed else 1

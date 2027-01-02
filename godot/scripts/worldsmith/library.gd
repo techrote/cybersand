@@ -148,6 +148,18 @@ func mark(entry: Dictionary, on: bool) -> void:
 	_marks.save(INDEX)
 
 
+## Ways to place, by name. An empty name forgets them.
+func ways() -> Dictionary: return _marks.get_value("ways","kept",{}).duplicate(true)
+
+
+func keep_way(name_: String, way: Dictionary) -> void:
+	var all := ways() if not name_.is_empty() else {}
+	if not name_.is_empty() and all.size() < 32: all[name_.left(40)] = way
+	_marks.set_value("ways","kept",all)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## The same document, to a file of the author's choosing. See docs/systems/worldsmith.md.
 static func export_to(asset: Dictionary, path: String) -> String:
 	var why := Assembly.problem(asset)

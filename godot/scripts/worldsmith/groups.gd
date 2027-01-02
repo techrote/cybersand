@@ -188,3 +188,13 @@ static func renamed(rows: Array, names: Dictionary) -> Array:
 		for key: String in ["ties","hung","zones"]: out[key] = row[key].map(func(id: String) -> String: return names.get(id,id))
 		for knob: Dictionary in out.get("knobs",[]): knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
 		return out)
+
+
+## Where a new piece goes so that it stands as the old one did: by a socket both have, else on the
+## same foot, middle over middle.
+static func instead(old: Dictionary, new: Dictionary, corner: Vector2i) -> Vector2i:
+	for a: Dictionary in old.sockets:
+		for b: Dictionary in new.sockets:
+			if a.has("join") or b.has("join") or a.facing != b.facing or a.kind != b.kind or a.get("family","") != b.get("family",""): continue
+			return corner+Vector2i(a.at[0]-b.at[0],a.at[1]-b.at[1])
+	return corner+Vector2i((int(old.size[0])-int(new.size[0]))/2,int(old.size[1])-int(new.size[1]))
