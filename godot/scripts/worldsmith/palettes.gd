@@ -78,11 +78,11 @@ static func paint_recipe(recipe: Dictionary, swaps: Dictionary) -> void:
 	for key: String in paint: paint[key] = swaps.get("%s:%d" % [key.get_slice(":",0),int(paint[key])],paint[key])
 	for key: String in swaps: if not paint.has(key): paint[key] = swaps[key]
 	recipe.paint = paint
-	for id: String in recipe.get("laid",{}):
+	for key: String in ["laid","under"]: for id: String in recipe.get(key,{}):
 		var long := int(recipe.size[0])*int(recipe.size[1])*4
-		var laid: PackedInt32Array = Marshalls.base64_to_raw(recipe.laid[id]).decompress(long,FileAccess.COMPRESSION_DEFLATE).to_int32_array()
+		var laid: PackedInt32Array = Marshalls.base64_to_raw(recipe[key][id]).decompress(long,FileAccess.COMPRESSION_DEFLATE).to_int32_array()
 		for i: int in laid.size(): if laid[i] > 0: laid[i] = swaps.get("%s:%d" % [id,laid[i]],laid[i])
-		recipe.laid[id] = Marshalls.raw_to_base64(laid.to_byte_array().compress(FileAccess.COMPRESSION_DEFLATE))
+		recipe[key][id] = Marshalls.raw_to_base64(laid.to_byte_array().compress(FileAccess.COMPRESSION_DEFLATE))
 
 
 static func dressed(asset: Dictionary, paint: Dictionary) -> Dictionary:

@@ -187,9 +187,8 @@ func stroke(kept: String, path: Array, params := {}, seed_ := 0, more := {}) -> 
 		bad("%s at %s: %s" % [kept,path[0],made.error])
 		return {}
 	var tone: bool = Brush.KINDS[recipe.brush][2] in ["tone","open"]
-	if not tone: BrushPage.new(null)._lay(made.asset)
+	if not tone: BrushPage.lay(made.asset,made.at)
 	var bore: bool = Brush.KINDS[recipe.brush][2] == "bore"
-	if made.asset.has("recipe"): made.asset.recipe.at = [made.at.x,made.at.y]
 	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone or bore else "keep","rear":"replace","any_support":true,"group":not tone}})
 
 

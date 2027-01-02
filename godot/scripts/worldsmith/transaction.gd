@@ -10,6 +10,7 @@ extends RefCounted
 ## turn in Undo beside painting.
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
 
 var wb: Control
 var token := ""
@@ -183,8 +184,13 @@ static func replacing(bench: Control, plan: Dictionary, lifted: Dictionary, gone
 			if whole.has("link") and not row.has("link"): row.link = whole.link.duplicate(true)
 		elif not was.is_empty(): for key: String in ["knobs","link","recipe"]: if was.has(key): row[key] = was[key].duplicate(true)
 	var at: int = rows.find(whole)
-	var left: Array = out.pieces.after.slice(0,rows.size()).filter(func(g: Dictionary) -> bool: return g.id not in lifted.pieces)
-	at = clampi(rows.slice(0,maxi(at,0)).filter(func(g: Dictionary) -> bool: return g.id not in lifted.pieces).size(),0,left.size())
+	# What was laid on the piece is no part of how it is made, and stays on it.
+	var stays := func(g: Dictionary) -> bool: return g.id not in lifted.pieces or Marks.is_mark(g)
+	var left: Array = out.pieces.after.slice(0,rows.size()).filter(stays)
+	var there := {}
+	for row: Dictionary in left+fresh: there[row.id] = true
+	for row: Dictionary in left: if Marks.is_mark(row) and not row.parent.is_empty() and not there.has(row.parent): row.parent = whole.get("id","")
+	at = clampi(rows.slice(0,maxi(at,0)).filter(stays).size(),0,left.size())
 	out.pieces.after = left.slice(0,at)+fresh+left.slice(at)
 	return out
 
@@ -225,6 +231,30 @@ static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dict
 		_dim(left,taken.lights,area.position)
 		if left.size() != before.size(): out.lights = {"before":before,"after":left}
 	_forget(out,bench,went)
+	return out
+
+
+## A stroke that only changes what is there, remembered as that. `was`: the mark it takes the place of.
+static func marking(bench: Control, plan: Dictionary, row: Dictionary, was: String, fence_now: Callable) -> RefCounted:
+	var out: RefCounted = from_plan(bench,plan,fence_now)
+	var before: Array = bench.applied.get(Groups.KEY,[]).duplicate(true)
+	var after := before.duplicate(true)
+	var old := Groups.find(after,was)
+	row.parent = Marks.home(after,row)
+	if old.is_empty():
+		if after.size() >= Groups.MOST: return out
+		after.append(row)
+	else:
+		var now := Marks.standing(row)
+		var box := Groups.rect(row)
+		Marks.hand_on(after,old,func(id: String, c: Vector2i, under: int) -> int:
+			if not now.has(id) or not box.has_point(c): return under
+			var v: int = now[id].laid[(c.y-box.position.y)*box.size.x+c.x-box.position.x]
+			return under if v == Marks.NONE else v)
+		row.merge({"id":old.id,"title":old.title},true)
+		after[after.find(old)] = row
+	Groups.canonical([row])
+	out.pieces = {"before":before,"after":after}
 	return out
 
 

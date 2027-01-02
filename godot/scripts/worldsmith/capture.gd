@@ -11,6 +11,7 @@ const CastKit = preload("res://scripts/workbench_cast_kit.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
 
 enum Kind { INSIDE, SOCKET, LEFT_OUT, BLOCKED }
 
@@ -87,6 +88,9 @@ static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -
 	for group: Dictionary in held:
 		var box := Groups.rect(group)
 		if not area.encloses(box): continue
+		if Marks.is_mark(group):
+			if Marks.lies_in(group,has,area): inside.append([group,0])
+			continue
 		# Most of its cells: a few may have been cut away or drawn over since.
 		var own := 0
 		var here := 0
@@ -103,6 +107,8 @@ static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -
 				if n == box.size.x: here += there.count(1)
 				else: for x: int in box.size.x: if mine[x] and there[x]: here += 1
 		if own > 0 and here >= own*0.9: inside.append([group,here])
+	# What was laid on a piece goes where it goes.
+	for group: Dictionary in held: if Marks.is_mark(group) and area.encloses(Groups.rect(group)) and inside.any(func(r: Array) -> bool: return r[0].id == group.parent) and not inside.any(func(r: Array) -> bool: return r[0].id == group.id): inside.append([group,0])
 	for row: Array in inside:
 		if row[1] >= drawn*0.98 and row[0].parent.is_empty() and out.whole.is_empty(): out.whole = row[0].id
 	var local := []

@@ -252,12 +252,12 @@ func _stroke() -> void:
 	if smith.pinned: _ghost()
 	if page.dragging or not smith.pinned:
 		var line := PackedVector2Array()
-		for p: Array in page.recipe.path: line.append(to_screen(Vector2(p[0],p[1])))
+		for p: Array in page.recipe.path: line.append(to_screen(page.Brush.outward(page.stance,Vector2(p[0],p[1]))))
 		if line.size() > 1: draw_polyline(line,Color(MINT,0.5),1.0)
-	for c: Array in page.recipe.get("avoid",[]): draw_arc(to_screen(Vector2(c[0],c[1])+Vector2(0.5,0.5)),c[2]*(to_screen(Vector2.RIGHT)-to_screen(Vector2.ZERO)).x,0.0,TAU,28,SKY,1.5)
+	for c: Array in page.recipe.get("avoid",[]): draw_arc(to_screen(page.Brush.outward(page.stance,Vector2(c[0],c[1]))+Vector2(0.5,0.5)),c[2]*(to_screen(Vector2.RIGHT)-to_screen(Vector2.ZERO)).x,0.0,TAU,28,SKY,1.5)
 	if page.bending:
 		for i: int in page.nodes():
-			var at := to_screen(Vector2(page.recipe.path[i][0],page.recipe.path[i][1]))
+			var at := to_screen(page.Brush.outward(page.stance,Vector2(page.recipe.path[i][0],page.recipe.path[i][1])))
 			draw_circle(at,7.0,SHADE)
 			draw_circle(at,5.0,GOLD if i == page._node else MINT)
 	for c: Vector2i in page.pins: draw_rect(_box(Rect2i(c,Vector2i.ONE)),Color(GOLD,0.22))

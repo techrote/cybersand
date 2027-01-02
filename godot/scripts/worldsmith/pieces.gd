@@ -5,6 +5,7 @@ extends RefCounted
 ## Every change is one step in the map's own Undo.
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
 const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 
@@ -45,6 +46,7 @@ func build(box: VBoxContainer) -> void:
 	line = smith._row(box)
 	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
 	_ui.restyle = smith._button(line,"Restyle",restyle,"Take it in hand where it stands, to repaint it or put it in a palette. It stays the same piece.")
+	_ui.off = smith._button(line,"Take off",take_off,"Give back what was under it. Cells that were changed since stay as they are.")
 	_ui.arrange = smith._choice(box,["Arrange…"]+ARRANGE.values(),func(i: int) -> void:
 		if i > 0: arrange(ARRANGE.keys()[i-1])
 		_ui.arrange.select(0),"Line up or space out the chosen pieces in one step. You see it first.")
@@ -66,6 +68,9 @@ func sync() -> void:
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
 	_ui.arrange.visible = tops().size() > 1
+	var marks: bool = not picked.is_empty() and picked.all(Marks.is_mark)
+	_ui.off.visible = marks
+	_ui.restyle.visible = not marks
 	_ui.restyle.disabled = picked.size() != 1
 	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
@@ -210,10 +215,16 @@ func choose(ids: Array) -> void:
 ## Under the pointer: the whole piece first, and with every further click the part inside it.
 func at(cell: Vector2i, how: int) -> bool:
 	var inner := Groups.at(rows(),cell)
-	if inner.is_empty(): return false
+	if inner.is_empty():
+		var laid := Marks.at(rows(),cell)
+		if laid.is_empty(): return false
+		choose([laid[-1].id])
+		return true
 	var line := [inner]
 	while not line[-1].parent.is_empty(): line.append(Groups.find(rows(),line[-1].parent))
 	line.reverse()
+	# A further click, past the smallest part, finds what was laid on it.
+	line.append_array(Marks.at(rows(),cell))
 	if how != 0:
 		var id: String = line[0].id
 		if how < 0: chosen.erase(id)
@@ -223,11 +234,12 @@ func at(cell: Vector2i, how: int) -> bool:
 		return true
 	var now := -1
 	for i: int in line.size(): if chosen == [line[i].id]: now = i
-	choose([line[mini(now+1,line.size()-1)].id])
+	# Past what was laid on it, the whole piece again.
+	choose([line[0 if now == line.size()-1 and Marks.is_mark(line[now]) else mini(now+1,line.size()-1)].id])
 	return true
 
 
-func tops() -> Array: return held().filter(func(r: Dictionary) -> bool: return r.parent.is_empty())
+func tops() -> Array: return held().filter(func(r: Dictionary) -> bool: return r.parent.is_empty() and not Marks.is_mark(r))
 
 
 ## Where each chosen piece would stand. {id: how far it moves}.
@@ -364,6 +376,43 @@ func group() -> bool:
 	return _commit("Group "+made.title,after,"“%s” is one piece of %d parts." % [made.title,inside.size()])
 
 
+## The chosen tones and openings off again, the last laid first. What was under each comes back
+## wherever the map still shows it.
+func take_off() -> bool:
+	var gone := held().filter(Marks.is_mark)
+	if gone.is_empty(): return false
+	var after := rows().duplicate(true)
+	var view := Marks.View.new(smith.planes)
+	var area: Rect2i = Groups.rect(gone[0])
+	var kept := 0
+	gone.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rows().find(a) > rows().find(b))
+	for was: Dictionary in gone:
+		var row := Groups.find(after,was.id)
+		area = area.merge(Groups.rect(row))
+		var got := Marks.lifted(row,view)
+		kept += got.kept
+		for id: String in got.back: view.put(id,Groups.rect(row),got.back[id])
+		Marks.hand_on(after,row,func(_id: String, _c: Vector2i, under: int) -> int: return under)
+		after.erase(row)
+	var name_: String = "Take off "+(gone[0].title if gone.size() == 1 else "%d" % gone.size())
+	var said := "Off again. Ctrl+Z lays it back."+(" %d cells that were changed since stay as they are." % kept if kept > 0 else "")
+	var made := Marks.as_asset(name_,area,Marks.difference(view,smith.planes,area))
+	chosen = []
+	if made.is_empty(): return _commit(name_,after,said)
+	smith._let_go()
+	smith.placement.use(made.asset)
+	var plan: Dictionary = smith.placement.prepare(made.at,{"overlap":"replace","rear":"replace","openings":true,"any_support":true,"surfaces":"keep","group":false})
+	if not plan.ok: return smith.say(plan.conflicts[0].why,true)
+	plan.title = name_
+	var parts := Transaction.from_plan(smith.wb,plan,smith.placement.fence)
+	parts.pieces = {"before":rows().duplicate(true),"after":after}
+	smith._waiting = {"what":"names","said":said}
+	smith._serial += 1
+	if smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,name_,smith._serial): return true
+	smith._waiting = {}
+	return smith.say(str(smith.wb.paint_editor._message),true)
+
+
 func ungroup() -> bool:
 	var gone := {}
 	for row: Dictionary in held(): gone[row.id] = row.parent
@@ -420,7 +469,9 @@ func split_run(id: String, laid: Dictionary, n: int) -> bool:
 	two.title = (str(row.title).left(60)+" 2")
 	var from: Vector2i = laid.asked[0]
 	var cut: Array = laid.spots[n].key.split(",")
-	var at := from+Vector2i(int(cut[0]),int(cut[1]))
+	# Places along a run are counted the way it was laid. On the map it may have been turned since.
+	var frame := Assembly.frame_of(row.recipe)
+	var at := from+Assembly.swing(Vector2i(int(cut[0]),int(cut[1])),frame.turns,frame.mirror)
 	# The legs on either side of the cut.
 	var legs: int = laid.roles.slice(0,n).count("corner")+1
 	var halves := [laid.asked.slice(0,legs)+[at],[at]+laid.asked.slice(legs)]
@@ -447,7 +498,7 @@ func split_run(id: String, laid: Dictionary, n: int) -> bool:
 		var span := range(0,n) if half == 0 else range(n,laid.parts.size())
 		for i: int in span:
 			var key: Array = laid.spots[i].key.split(",")
-			var p: Vector2i = from+Vector2i(int(key[0]),int(key[1]))-halves[half][0]
+			var p := Vector2i(int(key[0]),int(key[1]))-(Vector2i.ZERO if half == 0 else Vector2i(int(cut[0]),int(cut[1])))
 			one.recipe.parts["%d,%d" % [p.x,p.y]] = laid.parts[i].asset.title
 		one.erase("knobs")
 	two.recipe.tees = []
@@ -467,10 +518,12 @@ func reshape() -> bool:
 	for i: int in row.get("knobs",[]).size():
 		var v: Variant = reads(row.knobs[i],row)
 		now[i] = v if v != null else row.knobs[i].value
+	var frame := Assembly.frame_of(row.recipe)
+	made = Assembly.turned(smith.Palettes.dressed(Assembly.tuned(made.asset,now),row.recipe.get("paint",{})),frame.turns,frame.mirror)
+	if made.has("error"): return smith.say(made.error,true)
 	if not smith.pick_up(): return false
-	var drawn: Dictionary = made.asset.play
-	var mine: bool = Assembly.raster(smith.draft.play,Assembly.size_of(smith.draft)) != Assembly.raster({"cells":drawn.cells,"carve":[]},Assembly.size_of(made.asset))
-	if not smith.put_instead(smith.Palettes.dressed(Assembly.tuned(made.asset,now),row.recipe.get("paint",{})),Groups.rect(row).position): return false
+	var mine: bool = Assembly.raster(smith.draft.play,Assembly.size_of(smith.draft)) != Assembly.raster({"cells":made.asset.play.cells,"carve":[]},Assembly.size_of(made.asset))
+	if not smith.put_instead(made.asset,Groups.rect(row).position): return false
 	smith.lifted.same = true
 	smith._sync()
 	if mine: smith.say("You have drawn in this one. Putting another in its place replaces that too.",true)

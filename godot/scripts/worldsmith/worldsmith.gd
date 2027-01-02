@@ -11,6 +11,7 @@ const Placement = preload("res://scripts/worldsmith/placement.gd")
 const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
 const Overlay = preload("res://scripts/worldsmith/overlay.gd")
 const Variants = preload("res://scripts/worldsmith/variants.gd")
 const Layout = preload("res://scripts/worldsmith/layout.gd")
@@ -335,7 +336,8 @@ func show_page(id: String) -> void:
 	if id == "brush" and not was_brush:
 		_let_go()
 		policy = Placement.POLICY.duplicate()
-	elif was_brush and id == "place": policy = Placement.POLICY.duplicate()
+	# What a stroke asked of its place is not asked of anything else.
+	elif was_brush and id != "brush": policy = Placement.POLICY.duplicate()
 	if id == "piece" and not pick_up(): id = "select"
 	# Turning to another page lets go of a piece being moved. It is still where it was.
 	if id != "place" and not lifted.is_empty(): _let_go()
@@ -435,6 +437,11 @@ func _sync_select() -> void:
 func _read_selection() -> void:
 	var on := selection.area.has_area()
 	for id: String in ["take","hand","wipe","move"]: _ui[id].disabled = not on
+	var marks: Array = parts_list.held().filter(Marks.is_mark)
+	if not on and not marks.is_empty():
+		_ui.sum.text = "\n".join(marks.slice(0,3).map(func(r: Dictionary) -> String: return "%s · %d cells changed%s" % [r.title,Marks.count(r),"" if r.parent.is_empty() else ", on “%s”" % Groups.find(Groups.of(wb.applied),r.parent).get("title","")]))
+		say("It changes what is there and goes along with it. Rework changes it, Take off gives back what was under it.")
+		return
 	if not on:
 		_ui.sum.text = "Nothing selected." if not Groups.of(wb.applied).is_empty() else "Nothing selected. New here? Take a piece from the Shelf, or draw a stroke with Brush. One Ctrl+Z takes either back."
 		say(TOOLS[tool]+KEYS_HELP)
@@ -481,7 +488,7 @@ func _carry(had: Dictionary) -> void:
 func select_last() -> void:
 	if last.is_empty(): say("Nothing has been placed on this map yet.",true); return
 	var rows: Array = Groups.of(wb.applied)
-	if not rows.any(func(r: Dictionary) -> bool: return Groups.rect(r) == last.area): say("What was placed last is no longer there. Ctrl+Y may bring it back.",true); return
+	if last.get("kept",false) and not rows.any(func(r: Dictionary) -> bool: return Groups.rect(r) == last.area): say("What was placed last is no longer there. Ctrl+Y may bring it back.",true); return
 	for i: int in range(rows.size()-1,-1,-1):
 		if rows[i].parent.is_empty() and Groups.rect(rows[i]) == last.area: select_piece(rows[i]); return
 	selection.box(last.area)
@@ -533,6 +540,13 @@ func select_pieces(rows: Array) -> void:
 func _hold_rows(rows: Array) -> void:
 	parts_list.chosen = rows.map(func(r: Dictionary) -> String: return r.id)
 	parts_list.taken = hash(rows)
+	if rows.all(Marks.is_mark):
+		# Nothing of its own to take in hand.
+		selection.clear()
+		skip = []
+		behind = {}
+		draft = {}
+		return
 	var got := Groups.together(rows)
 	selection.whole(got.area,got.masks,got.named)
 	skip = []
@@ -1239,7 +1253,8 @@ func pin_at(at: Vector2i) -> void:
 func _make() -> bool:
 	var was := piece
 	var made := Assembly.modules(Assembly.without(Assembly.repainted(source,swaps),left_out),modules)
-	if made.has("asset") and not swaps.is_empty() and made.asset.has("recipe"): Palettes.paint_recipe(made.asset.recipe,swaps)
+	if made.has("asset") and not swaps.is_empty():
+		for row: Dictionary in [made.asset]+made.asset.get("groups",[]): if row.has("recipe"): Palettes.paint_recipe(row.recipe,swaps)
 	if made.has("asset"): made = Assembly.turned(made.asset,turns,mirror)
 	if made.has("error"):
 		say(made.error,true)
@@ -1406,7 +1421,10 @@ func reshape(key: String, value: float) -> bool:
 	if made.has("error"): return say(made.error,true)
 	var kept := {}
 	for i: int in source.get("knobs",[]).size(): kept[i] = source.knobs[i].value
-	source = Palettes.dressed(Assembly.tuned(made.asset,kept),recipe.get("paint",{}))
+	var frame := Assembly.frame_of(recipe)
+	var stood := Assembly.turned(Palettes.dressed(Assembly.tuned(made.asset,kept),recipe.get("paint",{})),frame.turns,frame.mirror)
+	if stood.has("error"): return say(stood.error,true)
+	source = stood.asset
 	layout.base = source
 	return _make()
 
@@ -1477,19 +1495,22 @@ func place_now() -> bool:
 	if lifted.get("gone",false):
 		_look()
 		return false
-	if page == "brush": brushes.sealed()
 	var how := policy.duplicate()
 	if linked and not shelf.is_empty() and lifted.is_empty() and layout.mode == "one": how.link = Pieces.link_of(shelf,source,piece,{"turns":turns,"mirror":mirror,"modules":modules,"swaps":swaps,"left_out":left_out})
 	elif lifted.has("link"): how.link = lifted.link
+	var marks: Array = Groups.of(wb.applied).filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]) and Marks.is_mark(r)) if lifted.get("same",false) and page == "place" else []
+	if not marks.is_empty(): placement.use(Marks.laid_on(piece,corner,marks))
 	var plan := placement.prepare(corner,how)
+	if not marks.is_empty(): placement.use(piece)
 	if not plan.ok:
 		found = plan
 		_report()
 		return false
 	_serial += 1
 	_refusal = ""
-	_waiting = {"same":lifted.get("same",false),"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
-	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
+	_waiting = {"same":lifted.get("same",false),"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source),"id":brushes.editing if page == "brush" else ""}
+	var parts: RefCounted = Transaction.marking(wb,plan,Marks.row_of(piece,corner+(Vector2i(int(piece.recipe.off[0]),int(piece.recipe.off[1])) if piece.recipe.has("off") else Vector2i.ZERO)),brushes.editing,placement.fence) if page == "brush" and brushes.marking() \
+		else Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
 		else Transaction.replacing(wb,plan,{"asset":lifted.asset,"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence,lifted.get("same",false)) if lifted.get("instead",false) \
 		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole,"turns":turns,"mirror":mirror},placement.going(),placement.fence)
 	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
@@ -1542,12 +1563,14 @@ func _answered(token: int, receipt: Dictionary) -> void:
 		# Ready for the next stroke; this one is a piece like any other.
 		brushes.clear()
 		var rows: Array = Groups.of(wb.applied)
-		if not rows.is_empty() and rows[-1].get("recipe",{}).get("kind","") == "brush": _hold_rows([rows[-1]])
+		var now: Dictionary = Groups.find(rows,job.id) if not str(job.id).is_empty() else rows[-1] if not rows.is_empty() else {}
+		if now.get("recipe",{}).get("kind","") == "brush": _hold_rows([now])
 		elif not parts_list.held().is_empty(): _hold_rows(parts_list.held())
 		_sync()
 		say("Placed. Draw the next, or take this one up again. Ctrl+Z takes it back.")
 		return
 	last = {"area":Rect2i(job.corner,Assembly.size_of(job.piece)),"piece":job.piece,"digest":job.digest}
+	last.kept = Groups.of(wb.applied).any(func(r: Dictionary) -> bool: return Groups.rect(r) == last.area)
 	nudge = Vector2i.ZERO
 	layout.clear()
 	if not again or job.what != "place": select_last()
@@ -1777,6 +1800,7 @@ func key_input(event: InputEvent) -> bool:
 			elif page == "select" and selection.area.has_area(): show_page("piece")
 			else: return false
 		KEY_DELETE:
+			if page == "select" and not selection.area.has_area() and not parts_list.held().is_empty() and parts_list.held().all(Marks.is_mark): return parts_list.take_off()
 			if page not in ["select","piece"] or not selection.area.has_area(): return false
 			clear_selected()
 		KEY_G:

@@ -221,7 +221,7 @@ static func instead(old: Dictionary, new: Dictionary, corner: Vector2i) -> Vecto
 ## piece calls a part -> what the map calls it. `gone`, `added`, `kept`: for telling.
 static func matching(now: Array, rows: Array, lifted: Dictionary) -> Dictionary:
 	var out := {"ids":{},"names":{},"gone":[],"added":[],"kept":[]}
-	var old: Array = rows.filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]))
+	var old: Array = rows.filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]) and not r.get("recipe",{}).has("under"))
 	var free := old.duplicate()
 	for row: Dictionary in now:
 		var was := {}

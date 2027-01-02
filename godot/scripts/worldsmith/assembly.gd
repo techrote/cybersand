@@ -11,6 +11,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Lights = preload("res://scripts/light_fixtures.gd")
 const CastKit = preload("res://scripts/workbench_cast_kit.gd")
+const LIQUIDS: Array[int] = preload("res://scripts/transport_profiles.gd").LIQUIDS
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const FORMAT := "cybersand-assembly"
 const VERSION := 2                    # 2 adds what a socket will take, pieces within a piece, and settings. 1 reads as before.
@@ -414,15 +415,98 @@ static func misfit(a: Dictionary, b: Dictionary) -> String:
 	return "%s does not join %s" % [sa,sb] if sa != "any" and sb != "any" and sa != sb else ""
 
 
-## A run's route turns with it. What grew by looking at its ground, or hangs, cannot be asked for
-## again the other way round, and then only the drawing is kept.
+## What the way a piece stands does to what hangs in it: the names of what is not under its tie.
+## Turned cells are not turned behaviour.
+static func unhung(asset: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	var loads := asset.structures.foreground.filter(func(f: Dictionary) -> bool: return f.physical and not f.joins.is_empty()) as Array
+	loads.append_array(asset.structures.regions.filter(func(r: Dictionary) -> bool: return not r.get("fixed",false)))
+	for load_: Dictionary in loads:
+		var box := Structures.rect(load_)
+		var held := false
+		var under := false
+		for join: Dictionary in asset.structures.joins:
+			if load_.has("joins") and join.id not in load_.joins: continue
+			var a := Structures.point(join.a)
+			var b := Structures.point(join.b)
+			if box.has_point(a) == box.has_point(b) and not load_.has("joins"): continue
+			if box.has_point(a) and not box.has_point(b): a = b
+			held = true
+			under = under or (a.y < box.get_center().y and a.x >= box.position.x-2 and a.x < box.end.x+2)
+		if held and not under: out.append(str(load_.get("name",str(load_.id).get_slice("~",0))))
+	return out
+
+
+## Cells beside or below its liquid that the piece itself says nothing about.
+static func outlets(asset: Dictionary) -> Array:
+	var out := []
+	var size := size_of(asset)
+	if not asset.play.cells.any(func(row: Array) -> bool: return int(row[4]) & 65535 in LIQUIDS): return out
+	var raw := raster(asset.play,size)
+	var seen := {}
+	for i: int in raw.size():
+		if raw[i] <= 0 or raw[i] & 65535 not in LIQUIDS: continue
+		for way: Vector2i in [Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+			var c := Vector2i(i%size.x,i/size.x)+way
+			if seen.has(c) or (Rect2i(Vector2i.ZERO,size).has_point(c) and raw[c.y*size.x+c.x] > 0): continue
+			seen[c] = true
+			out.append(c)
+	return out
+
+
+## A recipe says how a piece was made the way it was first made. `frame` says how it has been
+## turned since: mirrored first, then turned, as everywhere. Made again it is made the first way
+## and turned after, so it comes out the same. Nothing here claims that it works the same.
+static func frame_of(recipe: Dictionary) -> Dictionary:
+	var f: Dictionary = recipe.get("frame",{})
+	return {"turns":int(f.get("turns",0)),"mirror":bool(f.get("mirror",false))}
+
+
+static func frame_ok(recipe: Dictionary) -> bool:
+	var f: Variant = recipe.get("frame",{"turns":0,"mirror":false})
+	return f is Dictionary and Setup._keys(f,["turns","mirror"]) and Setup._integer(f.turns,0,3) and f.mirror is bool
+
+
+static func set_frame(recipe: Dictionary, turns: int, mirror: bool) -> void:
+	recipe.erase("frame")
+	if turns == 0 and not mirror: return
+	recipe.frame = {"turns":turns,"mirror":mirror}
+	# A build that knows nothing of frames must not make it the wrong way round.
+	recipe.version = maxi(2,int(recipe.get("version",1)))
+
+
+## A way or a distance, turned with a piece; and back.
+static func swing(v: Vector2i, turns: int, mirror: bool) -> Vector2i:
+	if mirror: v.x = -v.x
+	for i: int in turns: v = Vector2i(-v.y,v.x)
+	return v
+
+
+static func unswing(v: Vector2i, turns: int, mirror: bool) -> Vector2i:
+	for i: int in turns: v = Vector2i(v.y,-v.x)
+	return Vector2i(-v.x,v.y) if mirror else v
+
+
 static func _turn_recipe(row: Dictionary, size: Vector2i, turns: int, mirror: bool) -> void:
-	if row.recipe.get("kind","") != "run": row.erase("recipe"); return
-	for key: String in ["route","tees"]:
-		row.recipe[key] = row.recipe[key].map(func(p: Array) -> Array:
-			var q := map_point(Vector2i(p[0],p[1]),size,turns,mirror)
-			return [q.x,q.y])
-	row.recipe.parts = {}
+	var recipe: Dictionary = row.recipe
+	var was := frame_of(recipe)
+	match recipe.get("kind",""):
+		"run":
+			# Its route is where the run is now. Places along it are counted the first way.
+			for key: String in ["route","tees"]:
+				recipe[key] = recipe[key].map(func(p: Array) -> Array:
+					var q := map_point(Vector2i(p[0],p[1]),size,turns,mirror)
+					return [q.x,q.y])
+			if recipe.has("start"): recipe.start = map_facing(recipe.start,turns,mirror)
+		"brush":
+			# Where in the piece the stroke itself begins, when a hand has added to it.
+			if recipe.has("off"):
+				var odd: bool = was.turns%2 == 1
+				recipe.off = map_box([recipe.off[0],recipe.off[1],recipe.size[1 if odd else 0],recipe.size[0 if odd else 1]],size,turns,mirror).slice(0,2)
+		"mechanism": pass
+		_: row.erase("recipe"); return
+	var now := Groups.turned_by(was,turns,mirror)
+	set_frame(recipe,now.turns,now.mirror)
 
 
 ## Mirrored left to right first, then turned clockwise. {"asset":…} or {"error":…}.

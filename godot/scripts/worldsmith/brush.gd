@@ -123,7 +123,7 @@ static func fresh(id: String) -> Dictionary:
 
 
 static func problem(recipe: Variant) -> String:
-	if not recipe is Dictionary or recipe.get("kind") != "brush" or not KINDS.has(recipe.get("brush")) or int(recipe.get("version",0)) != 1: return "This recipe is not one this build knows."
+	if not recipe is Dictionary or recipe.get("kind") != "brush" or not KINDS.has(recipe.get("brush")) or int(recipe.get("version",0)) not in [1,2] or not Assembly.frame_ok(recipe): return "This recipe is not one this build knows."
 	if not recipe.get("params") is Dictionary or not recipe.get("path") is Array or recipe.path.size() > MOST_PATH: return "The stroke cannot be read."
 	for row: Array in params(recipe.brush):
 		var v: Variant = recipe.params.get(row[0],row[4] if row[0] in LATER.get(recipe.brush,[]) else null)
@@ -147,6 +147,7 @@ static func problem(recipe: Variant) -> String:
 
 # ---- the ground ------------------------------------------------------------------------------
 
+var stance := {}
 var area := Rect2i()
 var size := Vector2i()
 var layers := {}                    # layer -> values written, -1 for none
@@ -213,16 +214,68 @@ func _surface(p: Vector2, way: Vector2i, reach: int) -> Variant:
 
 ## The stroke as a piece. `sheets` are the authored layers, `locks` layer -> protected rectangles.
 ## {"asset","at"} or {"error"}.
-static func make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
+## With a `stance` the stroke is made where and as it was first drawn, and sees the ground of the
+## place it is at now from there. What comes back is still the first way round: see `stand`.
+static func make(recipe: Dictionary, sheets: Callable, locks: Callable, stance_ := {}) -> Dictionary:
 	var why := problem(recipe)
 	if not why.is_empty(): return {"error":why}
 	if recipe.path.is_empty(): return {"error":"Draw a stroke."}
-	return load("res://scripts/worldsmith/brush.gd").new()._make(recipe,sheets,locks)
+	var one: RefCounted = load("res://scripts/worldsmith/brush.gd").new()
+	one.stance = stance_
+	return one._make(recipe,sheets,locks)
+
+
+## How a stroke stands now against how it was drawn: {} when nothing has changed.
+## `corner`: where the box it was drawn in is on this map.
+static func stance_of(recipe: Dictionary, corner: Vector2i) -> Dictionary:
+	if not recipe.has("at") or not recipe.has("size"): return {}
+	var out := Assembly.frame_of(recipe)
+	out.merge({"at":Vector2i(int(recipe.at[0]),int(recipe.at[1])),"size":Vector2i(int(recipe.size[0]),int(recipe.size[1])),"corner":corner})
+	return {} if out.turns == 0 and not out.mirror and out.at == corner else out
+
+
+## From where it was drawn to where it stands, and back.
+static func outward(s: Dictionary, p: Vector2) -> Vector2:
+	if s.is_empty(): return p
+	var q := p-Vector2(s.at)
+	var box: Vector2i = s.size
+	if s.mirror: q.x = box.x-1-q.x
+	for i: int in s.turns:
+		q = Vector2(box.y-1-q.y,q.x)
+		box = Vector2i(box.y,box.x)
+	return Vector2(s.corner)+q
+
+
+static func inward(s: Dictionary, p: Vector2) -> Vector2:
+	if s.is_empty(): return p
+	var q := p-Vector2(s.corner)
+	var box: Vector2i = s.size if s.turns%2 == 0 else Vector2i(s.size.y,s.size.x)
+	for i: int in s.turns:
+		box = Vector2i(box.y,box.x)
+		q = Vector2(q.y,box.y-1-q.x)
+	if s.mirror: q.x = s.size.x-1-q.x
+	return Vector2(s.at)+q
+
+
+static func box_by(way: Callable, s: Dictionary, box: Rect2i) -> Rect2i:
+	var a := Vector2i(way.call(s,Vector2(box.position)))
+	var b := Vector2i(way.call(s,Vector2(box.end-Vector2i.ONE)))
+	return Rect2i(a.min(b),(a-b).abs()+Vector2i.ONE)
+
+
+## A made stroke as it stands: turned with its stance.
+static func stand(made: Dictionary, s: Dictionary) -> Dictionary:
+	if made.has("error") or s.is_empty(): return made
+	var out := Assembly.turned(made.asset,s.turns,s.mirror)
+	if out.has("error"): return out
+	return {"asset":out.asset,"at":box_by(outward,s,Rect2i(made.at,Assembly.size_of(made.asset))).position}
 
 
 func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 	at = recipe.params
 	var extent: Vector2i = sheets.call("play").get_size()
+	# The edges of the map it was drawn on are where its own count begins.
+	if not stance.is_empty(): extent = Vector2i(int(recipe.map[0]),int(recipe.map[1])) if recipe.has("map") else Vector2i(1 << 20,1 << 20)
 	var low := Vector2(1e9,1e9)
 	var high := Vector2(-1e9,-1e9)
 	for p: Array in recipe.path:
@@ -241,19 +294,20 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 	if area.get_area() > MOST_AREA: return {"error":"That stroke covers too much at once. Draw it in parts."}
 	size = area.size
 	for id: String in ["play","scripted"]:
-		ground[id] = sheets.call(id).get_region(area).get_data()
+		ground[id] = _see(sheets.call(id))
 		var mine := PackedInt32Array()
 		mine.resize(size.x*size.y)
 		mine.fill(-1)
 		layers[id] = mine
 		for box: Rect2i in locks.call(id)+(locks.call(recipe.plane) if recipe.has("plane") else []):
-			var cut := box.intersection(area)
+			var cut := (box if stance.is_empty() else box_by(inward,stance,box)).intersection(area)
 			if not cut.has_area(): continue
 			if not shut.has(id):
 				var held := PackedByteArray()
 				held.resize(size.x*size.y)
 				shut[id] = held
 			for y: int in range(cut.position.y-area.position.y,cut.end.y-area.position.y): for x: int in range(cut.position.x-area.position.x,cut.end.x-area.position.x): shut[id][y*size.x+x] = 1
+	if not stance.is_empty(): _edge(sheets.call("play").get_size())
 	for spot: Array in recipe.get("avoid",[]):
 		for id: String in ["play","scripted"]:
 			if not shut.has(id):
@@ -272,7 +326,34 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 	if recipe.brush in ["passage","pipe"]: _true_ends()
 	call("_"+str(recipe.brush))
 	for row: Dictionary in recipe.get("also",[]): _with(row)
-	return _finish(recipe)
+	return _finish(recipe,extent)
+
+
+# The ground under the stroke, seen from how it was drawn. Past the edge of the map it is solid.
+func _see(image: Image) -> PackedByteArray:
+	if stance.is_empty(): return image.get_region(area).get_data()
+	var there := box_by(outward,stance,area)
+	var out := Image.create_empty(there.size.x,there.size.y,false,image.get_format())
+	out.fill(Color8(1,0,0))
+	var cut := there.intersection(Rect2i(Vector2i.ZERO,image.get_size()))
+	if cut.has_area(): out.blit_rect(image,cut,cut.position-there.position)
+	for i: int in stance.turns: out.rotate_90(COUNTERCLOCKWISE)
+	if stance.mirror: out.flip_x()
+	return out.get_data()
+
+
+# And nothing is drawn out there.
+func _edge(extent: Vector2i) -> void:
+	var there := box_by(outward,stance,area)
+	var cut := there.intersection(Rect2i(Vector2i.ZERO,extent))
+	if cut == there: return
+	var inside := Rect2i(box_by(inward,stance,cut).position-area.position,box_by(inward,stance,cut).size) if cut.has_area() else Rect2i()
+	for id: String in ["play","scripted"]:
+		if not shut.has(id):
+			var held := PackedByteArray()
+			held.resize(size.x*size.y)
+			shut[id] = held
+		for y: int in size.y: for x: int in size.x: if not inside.has_point(Vector2i(x,y)): shut[id][y*size.x+x] = 1
 
 
 ## Another brush over the same stroke, which finds what was just drawn as its ground. It grows on
@@ -350,7 +431,7 @@ func _steps(path: Array) -> void:
 		line.append([Vector2(points[i].x,points[i].y),points[i].z,i/maxf(1.0,far),way.normalized() if way.length() > 0.01 else Vector2.RIGHT,_ramp("width",i/maxf(1.0,far))])
 
 
-func _finish(recipe: Dictionary) -> Dictionary:
+func _finish(recipe: Dictionary, extent_: Vector2i) -> Dictionary:
 	var low := Vector2i(1 << 20,1 << 20)
 	var high := Vector2i(-1,-1)
 	for id: String in layers:
@@ -384,6 +465,22 @@ func _finish(recipe: Dictionary) -> Dictionary:
 	asset.origin = [box.size.x/2,box.size.y/2]
 	asset.provenance = {"map":"Drawn with "+KINDS[recipe.brush][0],"seed":int(recipe.seed)}
 	asset.recipe = recipe.duplicate(true)
+	asset.recipe.erase("frame")
+	for key: String in ["at","size","off","laid","under"]: asset.recipe.erase(key)
+	if stance.is_empty():
+		var whole: Vector2i = extent_
+		asset.recipe.map = [whole.x,whole.y]
+	if KINDS[recipe.brush][2] in ["tone","open"]:
+		# It owns no cells, so it keeps what it changed and what was there. See marks.gd.
+		asset.recipe.merge({"at":[area.position.x+low.x,area.position.y+low.y],"size":[box.size.x,box.size.y],"laid":{},"under":{}})
+		for id: String in layers:
+			var laid_ := PackedInt32Array()
+			var under := PackedInt32Array()
+			for y: int in range(low.y,high.y+1): laid_.append_array(layers[id].slice(y*size.x+low.x,y*size.x+high.x+1))
+			if laid_.count(-1) == laid_.size(): continue
+			under.resize(laid_.size())
+			for i: int in laid_.size(): under[i] = -1 if laid_[i] < 0 else _there(id,(low.y+i/box.size.x)*size.x+low.x+i%box.size.x)
+			for pair: Array in [["laid",laid_],["under",under]]: asset.recipe[pair[0]][id] = Marshalls.raw_to_base64(pair[1].to_byte_array().compress(FileAccess.COMPRESSION_DEFLATE))
 	_join(asset,recipe,box)
 	var why := Assembly.problem(asset)
 	return {"error":why} if not why.is_empty() else {"asset":Assembly.canonical(asset),"at":area.position+low}

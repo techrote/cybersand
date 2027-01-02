@@ -43,6 +43,7 @@ var _was: Array = []                # the route when the hand took hold
 var _press := Vector2i.ZERO
 var _family := ""
 var _paint := {}
+var _frame := {}                    # how a kept run has been turned since it was laid
 var _title := ""
 var _kits := {}                     # family -> Runs, as the shelf was when last asked
 var _ui := {}
@@ -188,6 +189,7 @@ func clear() -> void:
 	_family = ""
 	_title = ""
 	_paint = {}
+	_frame = {}
 	_grip = -1
 	tees = []
 	from = {}
@@ -244,6 +246,7 @@ func options() -> Dictionary:
 	var out := {"seed":seed_,"every":every,"head":head,"tail":tail,"bend":bend,"tees":tees.duplicate(),"parts":parts.duplicate()}
 	if not from.is_empty(): out.from = from
 	if not to.is_empty(): out.close = false
+	if not _frame.is_empty(): out.frame = _frame
 	return out
 
 
@@ -403,6 +406,7 @@ func rework(row: Dictionary) -> bool:
 	_family = row.recipe.family
 	_title = row.title
 	_paint = row.recipe.get("paint",{})
+	_frame = row.recipe.get("frame",{}).duplicate()
 	_kits.clear()
 	points = was.points
 	tees = was.options.tees

@@ -6,6 +6,7 @@ extends RefCounted
 const Brush = preload("res://scripts/worldsmith/brush.gd")
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
 const PRESETS := "res://data/assemblies/brushes.json"
 const QUICK := 45.0                 # ms: a stroke that took longer is redrawn when the hand rests
 
@@ -23,7 +24,9 @@ var _nodes: Array = []
 var _bent: Array = []
 var pins := {}                      # cells that stay as they were drawn
 var dragging := false
+var stance := {}                    # how a stroke taken up again stands, against how it was drawn
 var _old := {}                      # the piece as it stood, with what the recipe laid
+var _view: RefCounted                # the map without the mark that is being changed
 var _path: Array = []
 var _cost := 0.0
 var _waited := 0.0
@@ -84,6 +87,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.pin = smith._button(line,"Pin parts",func() -> void:
 		_mode("pinning",_ui.pin.button_pressed),"Paint over what must stay as it is now. Everything else follows the seed and the numbers. Ctrl unpins.",true)
 	_ui.again = smith._button(line,"Take up again",take_up,"Change the selected stroke. What you drew into it by hand stays.")
+	_ui.regrow = smith._button(line,"Grow for here",regrow,"It was turned after it was drawn, and keeps the way it was drawn. This lets it grow for the way it stands: strands hang down again, moss lies on top.")
 	line = smith._row(box)
 	_ui.go = smith._button(line,"Place",smith.place_now,"Enter")
 	_ui.go.modulate = smith.Overlay.MINT
@@ -222,7 +226,7 @@ func sync() -> void:
 	_ui.about.text = {"tone":"Changes only the finish. ","open":"Opens what is there. "}.get(kind[2],"Solid. " if plane == "play" else "Behind Play, holds nothing. ")+kind[3]
 	_ui.seed.text = "seed %d" % recipe.seed
 	_ui.pin.set_pressed_no_signal(pinning)
-	_ui.pin.disabled = made.is_empty() or made.has("error")
+	_ui.pin.disabled = made.is_empty() or made.has("error") or marking()
 	_ui.bend.set_pressed_no_signal(bending)
 	_ui.clear.set_pressed_no_signal(clearing)
 	_ui.bend.disabled = recipe.path.size() < 3
@@ -233,6 +237,7 @@ func sync() -> void:
 	_ui.shelve.disabled = not smith.pinned
 	var row := _stroke_row()
 	_ui.again.disabled = row.is_empty() or not editing.is_empty()
+	_ui.regrow.visible = stance.get("turns",0) != 0 or stance.get("mirror",false)
 	_ui.go.text = "Place" if editing.is_empty() else "Change it"
 	_ui.go.disabled = not smith.pinned or smith.found.is_empty() or not smith.found.conflicts.is_empty() or smith.wb.busy()
 	var told := PackedStringArray()
@@ -243,7 +248,14 @@ func sync() -> void:
 	elif pinning: smith.say("Paint over what must stay. Ctrl unpins.")
 	elif clearing: smith.say("Paint what it must leave open. Ctrl takes that off.")
 	elif bending: smith.say("Pull a handle. What is near it comes along.")
-	elif told.is_empty() and smith.pinned: smith.say("Change the numbers or the seed, or place it with Enter." if editing.is_empty() else ("%d cells that changed since it was drawn stay. Enter changes the rest." % _old.hand if int(_old.get("hand",0)) > 0 else "As it was drawn. Enter changes it."))
+	elif told.is_empty() and smith.pinned: smith.say("Change the numbers or the seed, or place it with Enter." if editing.is_empty() else _standing())
+
+
+func _standing() -> String:
+	var out := PackedStringArray()
+	if int(_old.get("other",0)) > 0: out.append("The ground here is not what it grew on: %d cells come out otherwise. Esc leaves it as it is." % _old.other)
+	if int(_old.get("hand",0)) > 0: out.append("%d cells that changed since it was drawn stay. Enter changes the rest." % _old.hand)
+	return " ".join(out) if not out.is_empty() else "As it was drawn. Enter changes it."
 
 
 func reseed(by: int) -> void:
@@ -263,6 +275,8 @@ func clear() -> void:
 	dragging = false
 	_stale = false
 	editing = ""
+	stance = {}
+	_view = null
 	_old = {}
 	for child: Node in _ui.four.get_children(): child.queue_free()
 	if smith.page == "brush":
@@ -285,11 +299,14 @@ func process(delta: float) -> void:
 
 func policy() -> Dictionary:
 	var what: String = Brush.KINDS[recipe.brush][2]
-	# A stroke that only tones or opens makes no thing of its own to carry away later.
-	return {"overlap":"replace" if what in ["tone","open","bore"] or not editing.is_empty() else "keep","rear":"replace","openings":true,"any_support":true,"surfaces":"keep","group":what in ["bear","dress","bore"]}
+	# A stroke that only tones or opens makes no thing of its own. It is remembered as a mark.
+	return {"overlap":"replace" if what in ["tone","open","bore"] or not editing.is_empty() else "keep","rear":"replace","openings":true,"any_support":true,"surfaces":"keep","group":what in ["bear","dress","bore"],"mark":marking()}
 
 
-func _sheets(id: String) -> Image: return smith.placement._image(id)
+func marking() -> bool: return Brush.KINDS[recipe.brush][2] in ["tone","open"]
+
+
+func _sheets(id: String) -> Image: return _view.image(id) if _view != null and _view.sheets.has(id) else smith.placement._image(id)
 func _locks(id: String) -> Array: return smith.placement._locks(id)
 
 
@@ -297,8 +314,8 @@ func redraw() -> void:
 	_stale = false
 	if recipe.path.is_empty(): sync(); return
 	var started := Time.get_ticks_usec()
-	made = Brush.make(recipe,_sheets,_locks)
-	if made.has("asset") and not _old.is_empty(): made = _with_hand(made)
+	made = _grown(recipe)
+	if made.has("asset") and not _old.is_empty(): made = _over(made) if marking() else _with_hand(made)
 	_cost = (Time.get_ticks_usec()-started)/1000.0
 	if made.has("error"):
 		smith.pinned = false
@@ -307,16 +324,24 @@ func redraw() -> void:
 		smith.found = {}
 		sync()
 		return
-	made.asset = smith.Palettes.dressed(made.asset,recipe.get("paint",{}))
-	_lay(made.asset)
 	smith.policy = policy()
 	smith.hold_one(made.asset)
 	smith.pin_at(made.at)
 	sync()
 
 
-# What the recipe laid goes with it, so a later change can tell a hand's work from its own.
-func _lay(asset: Dictionary) -> void:
+## The stroke as it would stand, in its own colours, with what the recipe itself laid kept in it.
+func _grown(recipe_: Dictionary) -> Dictionary:
+	var out := Brush.make(recipe_,_sheets,_locks,stance)
+	if out.has("error") or Brush.KINDS[recipe_.brush][2] in ["tone","open"]: return Brush.stand(out,stance)
+	out.asset = smith.Palettes.dressed(out.asset,recipe_.get("paint",{}))
+	lay(out.asset,out.at)
+	return Brush.stand(out,stance)
+
+
+# What the recipe laid goes with it, so a later change can tell a hand's work from its own. And
+# where that was: from there it finds its way to wherever, and however turned, it stands later.
+static func lay(asset: Dictionary, at: Vector2i) -> void:
 	var laid := {}
 	var size := Assembly.size_of(asset)
 	for id: String in Brush.PLANES:
@@ -325,6 +350,7 @@ func _lay(asset: Dictionary) -> void:
 		laid[id] = Marshalls.raw_to_base64(Assembly.raster({"cells":layer.cells,"carve":[]},size).to_byte_array().compress(FileAccess.COMPRESSION_DEFLATE))
 	asset.recipe.laid = laid
 	asset.recipe.size = [size.x,size.y]
+	asset.recipe.at = [at.x,at.y]
 
 
 static func laid_values(recipe_: Dictionary, id: String) -> PackedInt32Array:
@@ -345,36 +371,130 @@ func take_up() -> bool:
 	if row.is_empty(): return smith.say("Select a placed stroke first.",true)
 	var why := Brush.problem(row.recipe)
 	if not why.is_empty(): return smith.say(why,true)
+	if Marks.is_mark(row): return _take_mark(row)
 	if not smith.take_down(): return false
 	var was: Dictionary = row.recipe.duplicate(true)
-	var at := Vector2i(int(row.area[0]),int(row.area[1]))
 	var area: Rect2i = smith.selection.area
-	# It may have been moved since it was drawn.
-	var by := at-Vector2i(int(was.at[0]),int(was.at[1])) if was.has("at") else Vector2i.ZERO
+	# It may have been moved or turned since it was drawn.
+	stance = Brush.stance_of(was,Vector2i(int(row.area[0]),int(row.area[1]))+(Vector2i(int(was.off[0]),int(was.off[1])) if was.has("off") else Vector2i.ZERO))
 	var now := {}
 	var hand := 0
 	for id: String in Brush.PLANES:
 		var laid := laid_values(was,id)
 		if laid.is_empty(): continue
 		var size := Vector2i(int(was.size[0]),int(was.size[1]))
-		var raw: PackedByteArray = smith.planes.bytes(id,Rect2i(at,size))
+		var own := Rect2i(Vector2i(int(was.at[0]),int(was.at[1])),size)
+		var there := Brush.box_by(Brush.outward,stance,own)
+		var raw: PackedByteArray = smith.planes.bytes(id,there)
 		for i: int in laid.size():
 			if laid[i] < 0: continue
-			var value := raw[i*3] | raw[i*3+1] << 8 | raw[i*3+2] << 16
+			var c := Vector2i(Brush.outward(stance,Vector2(own.position+Vector2i(i%size.x,i/size.x))))
+			var n: int = ((c.y-there.position.y)*there.size.x+c.x-there.position.x)*3
+			var value := raw[n] | raw[n+1] << 8 | raw[n+2] << 16
 			if value != laid[i]:
-				now[[id,at+Vector2i(i%size.x,i/size.x)]] = value
+				now[[id,c]] = value
 				hand += 1
 	_old = {"now":now,"hand":hand,"asset":smith.draft.duplicate(true),"at":area.position}
 	editing = row.id
 	pins = {}
-	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path.map(func(p: Array) -> Array: return [p[0]+by.x,p[1]+by.y,p[2]])}
-	for key: String in ["plane","ramps","also","paint"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
-	if was.has("avoid"): recipe.avoid = was.avoid.map(func(c: Array) -> Array: return [c[0]+by.x,c[1]+by.y,c[2]])
+	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path}
+	for key: String in ["plane","ramps","also","paint","avoid","map"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
 	_params()
 	redraw()
+	# The same numbers on the same ground give the same cells. Where they do not, the ground is another.
+	if made.has("asset") and was.has("laid"):
+		var other := 0
+		var a := Rect2i(Vector2i(int(was.at[0]),int(was.at[1])),Vector2i(int(was.size[0]),int(was.size[1])))
+		var b := Rect2i(Vector2i(int(made.asset.recipe.at[0]),int(made.asset.recipe.at[1])),Vector2i(int(made.asset.recipe.size[0]),int(made.asset.recipe.size[1])))
+		for id: String in Brush.PLANES:
+			var x := laid_values(was,id)
+			var y := laid_values(made.asset.recipe,id)
+			for i: int in x.size():
+				var c := a.position+Vector2i(i%a.size.x,i/a.size.x)-b.position
+				var v: int = y[c.y*b.size.x+c.x] if not y.is_empty() and Rect2i(Vector2i.ZERO,b.size).has_point(c) else -1
+				if maxi(0,x[i]) != maxi(0,v): other += 1
+			for i: int in y.size(): if y[i] > 0 and (x.is_empty() or not a.has_point(b.position+Vector2i(i%b.size.x,i/b.size.x))): other += 1
+		_old.other = other
+		sync()
+	elif made.has("error"):
+		made.error += " It grew on something that is not here." if was.has("laid") else ""
+		sync()
 	return true
+
+
+## Turned since it was drawn, a stroke still grows the way it was drawn: a strand that hung goes
+## on sideways. This lets it grow for the way it stands: down is down again.
+func regrow() -> void:
+	if stance.is_empty() or recipe.path.is_empty(): return
+	var turned := func(p: Array) -> Array:
+		var q := Brush.outward(stance,Vector2(p[0],p[1]))
+		return [q.x,q.y,p[2]]
+	recipe.path = recipe.path.map(turned)
+	if recipe.has("avoid"): recipe.avoid = recipe.avoid.map(turned)
+	recipe.erase("map")
+	stance = {}
+	_old.other = 0
+	redraw()
+	if made.has("error"): return
+	smith.say("It grows for the way it stands now. Enter changes it, Esc leaves it as it is.")
+
+
+## A tone or an opening in hand again. The map is then seen without it, wherever it still shows.
+func _take_mark(row: Dictionary) -> bool:
+	if not Marks.sound(row.recipe): return smith.say("What this stroke changed can no longer be read.",true)
+	smith._let_go()
+	var was: Dictionary = row.recipe.duplicate(true)
+	stance = Brush.stance_of(was,Groups.rect(row).position)
+	_view = Marks.View.new(smith.planes)
+	var got := Marks.lifted(row,smith.planes)
+	for id: String in got.back: _view.put(id,Groups.rect(row),got.back[id])
+	_old = {"now":{},"hand":got.kept,"area":Groups.rect(row),"back":got.back,"held":got.held}
+	editing = row.id
+	pins = {}
+	recipe = was
+	for key: String in ["at","size","laid","under","frame"]: recipe.erase(key)
+	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
+	_params()
+	redraw()
+	return true
+
+
+# The new mark, and what the old one gives back where the new one does not go. Cells that somebody
+# has changed since are left alone, and are no longer part of it.
+func _over(next: Dictionary) -> Dictionary:
+	var box := Rect2i(next.at,Assembly.size_of(next.asset))
+	var row := {"area":[box.position.x,box.position.y,box.size.x,box.size.y],"recipe":next.asset.recipe}
+	var got := Marks.standing(row)
+	var old: Rect2i = _old.area
+	var area := box.merge(old)
+	var values := {}
+	for id: String in Marks.LAYERS:
+		if not got.has(id) and not _old.back.has(id): continue
+		var all := PackedInt32Array()
+		all.resize(area.get_area())
+		all.fill(Marks.NONE)
+		if _old.back.has(id): for i: int in _old.back[id].size(): all[(old.position.y-area.position.y+i/old.size.x)*area.size.x+old.position.x-area.position.x+i%old.size.x] = _old.back[id][i]
+		if got.has(id):
+			var laid: PackedInt32Array = got[id].laid
+			var held: PackedByteArray = _old.held.get(id,PackedByteArray())
+			var lost := false
+			for i: int in laid.size():
+				if laid[i] == Marks.NONE: continue
+				var c := box.position+Vector2i(i%box.size.x,i/box.size.x)
+				if not held.is_empty() and old.has_point(c) and held[(c.y-old.position.y)*old.size.x+c.x-old.position.x]:
+					laid[i] = Marks.NONE
+					lost = true
+				else: all[(c.y-area.position.y)*area.size.x+c.x-area.position.x] = laid[i]
+			if lost: Marks._write(row,id,"laid",laid)
+		values[id] = all
+	var out := Marks.as_asset(next.asset.title,area,values)
+	if out.is_empty(): return {"error":"Nothing is left that it may change."}
+	out.asset.recipe = row.recipe
+	out.asset.recipe.off = [box.position.x-out.at.x,box.position.y-out.at.y]
+	for key: String in ["category","tags","provenance"]: out.asset[key] = next.asset[key]
+	return out
 
 
 # The new growth, with the hand's work over it and the pinned parts as they were.
@@ -392,7 +512,12 @@ func _with_hand(next: Dictionary) -> Dictionary:
 	var area := Rect2i(next.at,Assembly.size_of(next.asset))
 	for key: Array in keep: if keep[key] > 0: area = area.merge(Rect2i(key[1],Vector2i.ONE))
 	var out := Assembly.fresh(next.asset.title,area.size)
-	for key: String in ["category","tags","provenance","recipe"]: out[key] = next.asset[key]
+	for key: String in ["category","tags","provenance","recipe","structures","sockets"]: out[key] = next.asset[key].duplicate(true) if not next.asset[key] is String else next.asset[key]
+	var moved: Vector2i = next.at-area.position
+	if moved != Vector2i.ZERO:
+		out.recipe.off = [moved.x,moved.y]
+		for zone: Dictionary in out.structures.regions: zone.box = [zone.box[0]+moved.x,zone.box[1]+moved.y,zone.box[2],zone.box[3]]
+		for socket: Dictionary in out.sockets: socket.at = [socket.at[0]+moved.x,socket.at[1]+moved.y]
 	out.origin = [area.size.x/2,area.size.y/2]
 	for id: String in Brush.PLANES:
 		var was: Dictionary = next.asset.play if id == "play" else next.asset.rear.get(id,{"cells":[],"carve":[]})
@@ -488,7 +613,7 @@ func node_at(cell: Vector2i) -> int:
 	var best := -1
 	var near := 16.0
 	for i: int in nodes():
-		var far := Vector2(recipe.path[i][0]-cell.x,recipe.path[i][1]-cell.y).length()
+		var far := (Brush.outward(stance,Vector2(recipe.path[i][0],recipe.path[i][1]))-Vector2(cell)).length()
 		if far < near:
 			near = far
 			best = i
@@ -496,7 +621,7 @@ func node_at(cell: Vector2i) -> int:
 
 
 func _pull(cell: Vector2i) -> void:
-	var by := Vector2(cell)-Vector2(_bent[_node][0],_bent[_node][1])
+	var by := Brush.inward(stance,Vector2(cell))-Vector2(_bent[_node][0],_bent[_node][1])
 	var reach := maxf(4.0,_bent.size()/4.5)
 	for i: int in _bent.size():
 		var much := 1.0-smoothstep(0.0,1.0,absf(i-_node)/reach)
@@ -504,7 +629,8 @@ func _pull(cell: Vector2i) -> void:
 	if _cost < QUICK: redraw()
 
 
-func _keep_clear(cell: Vector2i, off: bool) -> void:
+func _keep_clear(cell_: Vector2i, off: bool) -> void:
+	var cell := Vector2i(Brush.inward(stance,Vector2(cell_)))
 	var r: int = smith.mask_size
 	var list: Array = recipe.get("avoid",[])
 	if off: list = list.filter(func(c: Array) -> bool: return Vector2(c[0]-cell.x,c[1]-cell.y).length() > r)
@@ -522,11 +648,6 @@ func _pin(cell: Vector2i, off: bool) -> void:
 		else: pins[cell+Vector2i(x,y)] = true
 
 
-## Just before it goes in: where it was made, so a later move can be told from a later change.
-func sealed() -> void:
-	if smith.piece.has("recipe"): smith.piece.recipe.at = [smith.corner.x,smith.corner.y]
-
-
 # ---- others ----------------------------------------------------------------------------------
 
 ## Six more of the same stroke on the same ground: further seeds, or one number from least to most.
@@ -538,7 +659,7 @@ func others() -> Array:
 		else:
 			var row: Array = Brush.params(recipe.brush).filter(func(r: Array) -> bool: return r[0] == axis)[0]
 			other.params[axis] = snappedf(lerpf(row[2]+(row[3]-row[2])*0.04,lerpf(row[2],row[3],0.9),n/5.0),row[5])
-		out.append([other.seed if axis.is_empty() else other.params[axis],Brush.make(other,_sheets,_locks),other])
+		out.append([other.seed if axis.is_empty() else other.params[axis],_grown(other),other])
 	return out
 
 

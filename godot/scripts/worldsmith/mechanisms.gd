@@ -42,7 +42,7 @@ static func fresh(id: String) -> Dictionary:
 
 
 static func problem(recipe: Variant) -> String:
-	if not recipe is Dictionary or recipe.get("kind") != "mechanism" or not KINDS.has(recipe.get("mechanism")) or int(recipe.get("version",0)) != 1 or not recipe.get("params") is Dictionary: return "This mechanism is not one this build knows."
+	if not recipe is Dictionary or recipe.get("kind") != "mechanism" or not KINDS.has(recipe.get("mechanism")) or int(recipe.get("version",0)) not in [1,2] or not Assembly.frame_ok(recipe) or not recipe.get("params") is Dictionary: return "This mechanism is not one this build knows."
 	for row: Array in KINDS[recipe.mechanism][2]:
 		var v: Variant = recipe.params.get(row[0])
 		if not (v is int or v is float) or not is_finite(v) or v < row[2] or v > row[3]: return "%s is out of range." % row[1]
@@ -84,7 +84,9 @@ func _make(recipe: Dictionary) -> Dictionary:
 	asset.clearance = clear
 	asset.knobs = knobs
 	asset.origin = [size.x/2,0]
+	# Made the first way round. Whoever asked turns it as its frame says.
 	asset.recipe = recipe.duplicate(true)
+	asset.recipe.erase("frame")
 	asset.provenance = {"map":"Worldsmith mechanism"}
 	var why := Assembly.problem(asset)
 	return {"error":why} if not why.is_empty() else {"asset":Assembly.canonical(asset)}

@@ -109,6 +109,44 @@ static func _along(by: Vector2i, way: String) -> int:
 ##  tees: cells beside the route where it should branch. every: a marked length each so many.
 ## {"parts", "route", "open", "notes"} or {"error"}.
 func lay(points: Array, options := {}) -> Dictionary:
+	var frame := Assembly.frame_of(options)
+	if frame.turns == 0 and not frame.mirror or points.is_empty(): return _lay(points,options)
+	# A run that was turned is laid the way it was first laid, and turned again about where it starts.
+	var start: Vector2i = squared(points,options.get("bend",false))[0]
+	var own := func(p: Vector2i) -> Vector2i: return start+Assembly.unswing(p-start,frame.turns,frame.mirror)
+	var there := func(p: Vector2i) -> Vector2i: return start+Assembly.swing(p-start,frame.turns,frame.mirror)
+	var asked := options.duplicate(true)
+	asked.erase("frame")
+	asked.tees = options.get("tees",[]).map(own)
+	if options.has("from"):
+		var at: Vector2i = own.call(Structures.point(options.from.at))
+		asked.from = {"at":[at.x,at.y],"facing":_back_facing(options.from.facing,frame)}
+	var out := _lay(squared(points,options.get("bend",false)).map(own),asked)
+	if out.has("error"): return out
+	for part: Dictionary in out.parts:
+		var size := Assembly.size_of(part.asset)
+		var made := Assembly.turned(part.asset,frame.turns,frame.mirror)
+		if made.has("error"): return made
+		var a: Vector2i = there.call(part.at)
+		var b: Vector2i = there.call(part.at+size-Vector2i.ONE)
+		part.at = a.min(b)
+		part.asset = made.asset
+	for key: String in ["route","asked"]: out[key] = out[key].map(there)
+	for tee: Array in out.tees: tee[1] = there.call(tee[1])
+	out.end = there.call(out.end)
+	for open: Dictionary in out.open:
+		open.facing = Assembly.map_facing(open.facing,frame.turns,frame.mirror)
+		var last: Dictionary = out.parts[-1]
+		for socket: Dictionary in last.asset.sockets: if socket.facing == open.facing and socket.get("family","") == family: open.at = last.at+Structures.point(socket.at)
+	return out
+
+
+static func _back_facing(facing_: String, frame: Dictionary) -> String:
+	for was: String in Assembly.FACINGS: if Assembly.map_facing(was,frame.turns,frame.mirror) == facing_: return was
+	return facing_
+
+
+func _lay(points: Array, options := {}) -> Dictionary:
 	if not has("run"): return {"error":"Nothing on the shelf continues a run of “%s”. A length has two sockets that face apart." % family}
 	var route := squared(points,options.get("bend",false))
 	if route.size() < 2: return {"error":"Drag further."}
@@ -323,12 +361,14 @@ static func recipe(name: String, laid: Dictionary, options: Dictionary, at: Vect
 		"head":options.get("head",ends) and not options.has("from"),"tail":options.get("tail",ends) and options.get("close",true),"route":laid.asked.map(own),"tees":options.get("tees",[]).map(own),"parts":options.get("parts",{}).duplicate()}
 	# Begun at another piece's socket: the same start, without needing that piece to be there.
 	if options.has("from"): out.start = options.from.facing
+	var frame := Assembly.frame_of(options)
+	Assembly.set_frame(out,frame.turns,frame.mirror)
 	return out
 
 
 static func recipe_problem(r: Variant) -> String:
 	var spots := func(v: Variant) -> bool: return v is Array and v.size() <= 64 and v.all(func(p: Variant) -> bool: return p is Array and p.size() == 2 and p.all(func(n: Variant) -> bool: return (n is int or n is float) and absf(n) < 100000.0))
-	if not r is Dictionary or r.get("kind") != "run" or int(r.get("version",0)) != 1 or not r.get("family") is String or not spots.call(r.get("route")) or r.route.size() < 2 or not spots.call(r.get("tees")) or not r.get("parts") is Dictionary: return "This run was laid by another build."
+	if not r is Dictionary or r.get("kind") != "run" or int(r.get("version",0)) not in [1,2] or not Assembly.frame_ok(r) or not r.get("family") is String or not spots.call(r.get("route")) or r.route.size() < 2 or not spots.call(r.get("tees")) or not r.get("parts") is Dictionary: return "This run was laid by another build."
 	return ""
 
 
@@ -336,6 +376,7 @@ static func recipe_problem(r: Variant) -> String:
 static func again(r: Dictionary, at: Vector2i) -> Dictionary:
 	var back_ := func(p: Array) -> Vector2i: return Vector2i(int(p[0]),int(p[1]))+at
 	var out := {"points":r.route.map(back_),"options":{"seed":int(r.seed),"every":int(r.every),"head":bool(r.head),"tail":bool(r.tail),"tees":r.tees.map(back_),"parts":r.parts.duplicate()}}
+	if r.has("frame"): out.options.frame = r.frame.duplicate()
 	if r.has("start"): out.options.from = {"at":_less(out.points[0],r.start),"facing":r.start}
 	return out
 

@@ -133,7 +133,7 @@ func recipes() -> bool:
 		var recipe := Brush.fresh(row.brush)
 		recipe.params.merge(row.params,true)
 		check(Brush.problem(recipe).is_empty(),"recipe %s / %s" % [name_,Brush.problem(recipe)])
-	for bad: Array in [["brush","laser"],["version",2],["params",{}],["path",[[0,0]]]]:
+	for bad: Array in [["brush","laser"],["version",3],["params",{}],["path",[[0,0]]]]:
 		var wrong := drawn("roots",strokes.roots)
 		wrong[bad[0]] = bad[1]
 		check(Brush.make(wrong,sheets,none).has("error"),"refused: a strange "+bad[0])
@@ -237,7 +237,7 @@ func page_() -> bool:
 	var four: Array = page.others()
 	check(four.size() == 6 and four.all(func(r: Array) -> bool: return r[1].has("asset") and Assembly.digest(r[1].asset) != first),"six others to choose from")
 	page.reseed(2)
-	check(Assembly.digest(page.made.asset) == digest_of(four[1][1].asset,page),"the one that was shown is the one you get")
+	check(Assembly.digest(page.made.asset) == Assembly.digest(four[1][1].asset),"the one that was shown is the one you get")
 	smith._process(0.01)
 	check(smith.found.conflicts.is_empty(),"it may go in / %s" % [smith.found.conflicts])
 	key(KEY_ENTER)
@@ -348,11 +348,6 @@ func page_() -> bool:
 	smith.parts_list.chosen = [names[-1].id]
 	check(page.take_up() and page._old.hand == 0,"and can be taken up again / %s %s" % [smith._note.text,page._old.get("hand")])
 	return failures.is_empty()
-
-
-static func digest_of(asset: Dictionary, page: RefCounted) -> String:
-	page._lay(asset)
-	return Assembly.digest(asset)
 
 
 static func cells_in(area: Rect2i) -> Array:

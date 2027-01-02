@@ -27,6 +27,7 @@ var _lines := {}              # the same by row
 var _blank := {}
 # What is being moved: {asset, area}, as it stands. Empty for a copy. The map is then judged as it
 # will be once the piece has left its place, and stays as it is until both are done together.
+var _stands: Variant = null         # what standing this way does to it, asked once
 var _lift := {}
 var _under := {}
 var _home := false            # in hand just as it stands, so putting it back where it was does nothing
@@ -86,6 +87,7 @@ func going() -> Dictionary:
 
 func use(asset: Dictionary) -> void:
 	_asset = asset
+	_stands = null
 	_home = not _lift.is_empty() and ["size","play","rear","lights","structures"].all(func(key: String) -> bool: return asset[key] == _lift.asset[key])
 	_grids.clear()
 	_rows.clear()
@@ -255,6 +257,16 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 	_ties(out,corner,policy,refuse)
 	_spare(corner,policy,refuse)
 	_joints(out,corner,policy,refuse)
+	if _stands == null: _stands = [Assembly.unhung(_asset),Assembly.outlets(_asset)]
+	for name_: String in _stands[0]: out.notes.append("“%s” is not under its support this way round. It swings or falls as soon as play begins." % name_)
+	if not _stands[1].is_empty():
+		var around := Rect2i(corner-Vector2i.ONE,size+Vector2i(2,2)).intersection(Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied)))
+		var there := _there("play",around)
+		var open := 0
+		for c: Vector2i in _stands[1]:
+			var i := ((corner.y+c.y-around.position.y)*around.size.x+corner.x+c.x-around.position.x)*3
+			if around.has_point(corner+c) and there[i] == 0 and there[i+1] == 0: open += 1
+		if open > 0: out.notes.append("Its liquid has %d cells open below or beside it here. It runs out as soon as play begins." % open)
 	if _asset.has("surfaces") and policy.surfaces == "keep": out.notes.append("Surface tuning is map-wide. This map keeps its own.")
 	if _asset.has("cast"): refuse.call("cast","Machines rebuild the whole session, so they cannot share one Undo with drawing. Leave them out here and place them from Kits.")
 	if _asset.structures.joins.size() > 0 and "play" not in layers(): refuse.call("structures","Ties need the Play parts they hold.")
