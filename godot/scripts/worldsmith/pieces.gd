@@ -41,6 +41,7 @@ func build(box: VBoxContainer) -> void:
 		if held().size() == 1: smith._name_dialog(held()[0].title,rename),"Another name for it")
 	line = smith._row(box)
 	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
+	_ui.restyle = smith._button(line,"Restyle",restyle,"Take it in hand where it stands, to repaint it or put it in a palette. It stays the same piece.")
 	_ui.link_row = smith._row(box)
 	_ui.update = smith._button(_ui.link_row,"Update…",update,"Take the shelf's present form, in its place. You see it first. What you set on this copy stays set.")
 	_ui.unlink = smith._button(_ui.link_row,"Unlink",unlink,"Make this copy its own. Nothing drawn changes.")
@@ -58,6 +59,7 @@ func sync() -> void:
 	_ui.group.disabled = not smith.selection.area.has_area() or (picked.size() == 1 and smith.pieces.whole == picked[0].id)
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
+	_ui.restyle.disabled = picked.size() != 1
 	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
 	var old := older()
@@ -274,6 +276,16 @@ func rework() -> bool:
 	return smith.say("This was drawn or taken, not made from a recipe.",true)
 
 
+## The chosen piece in hand just as it is drawn, to be repainted in its place.
+func restyle() -> bool:
+	if held().size() != 1 or not smith.pick_up(): return false
+	var as_drawn: Dictionary = smith.draft.duplicate(true)
+	if not smith.put_instead(as_drawn,smith.selection.area.position): return false
+	smith.lifted.same = not str(smith.lifted.whole).is_empty()
+	smith._sync()
+	return smith.say("Pick a palette, or a stock to repaint. Enter changes it.")
+
+
 ## One kept run as two, cut before its part `n`. Every part keeps its name and its place, and each
 ## half can be laid again just as it is.
 func split_run(id: String, laid: Dictionary, n: int) -> bool:
@@ -336,7 +348,7 @@ func reshape() -> bool:
 	if not smith.pick_up(): return false
 	var drawn: Dictionary = made.asset.play
 	var mine: bool = Assembly.raster(smith.draft.play,Assembly.size_of(smith.draft)) != Assembly.raster({"cells":drawn.cells,"carve":[]},Assembly.size_of(made.asset))
-	if not smith.put_instead(Assembly.tuned(made.asset,now),Groups.rect(row).position): return false
+	if not smith.put_instead(smith.Palettes.dressed(Assembly.tuned(made.asset,now),row.recipe.get("paint",{})),Groups.rect(row).position): return false
 	smith.lifted.same = true
 	smith._sync()
 	if mine: smith.say("You have drawn in this one. Putting another in its place replaces that too.",true)

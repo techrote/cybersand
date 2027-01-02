@@ -176,11 +176,29 @@ static func _dropped(drop: Dictionary, layer: String) -> Dictionary:
 
 
 static func _cells(raw: PackedByteArray, mask: PackedByteArray, size: Vector2i, drop: Dictionary) -> Array:
-	var values := Planes.values(raw)
-	if drop.size() > 1: for i: int in values.size(): if drop.has(values[i]): values[i] = 0
-	if not mask.is_empty():
-		for i: int in values.size(): if mask[i] == 0: values[i] = 0
-	return Foundry.pack(values,size)
+	# Most of a long run's rectangle is empty, and rows of nothing are passed over whole.
+	var out := []
+	var open := {}
+	var w := size.x
+	for y: int in size.y:
+		if not mask.is_empty() and mask.find(1,y*w) >= (y+1)*w: continue
+		if not mask.is_empty() and mask.find(1,y*w) < 0: break
+		var line := raw.slice(y*w*3,(y+1)*w*3)
+		if line.count(0) == line.size(): continue
+		var x := 0
+		while x < w:
+			var v := line[x*3] | line[x*3+1] << 8 | line[x*3+2] << 16
+			if v == 0 or (not mask.is_empty() and mask[y*w+x] == 0) or drop.has(v): x += 1; continue
+			var from := x
+			x += 1
+			while x < w and (line[x*3] | line[x*3+1] << 8 | line[x*3+2] << 16) == v and (mask.is_empty() or mask[y*w+x] != 0): x += 1
+			var k := Vector3i(from,x-from,v)
+			var i: int = open.get(k,-1)
+			if i >= 0 and out[i][1]+out[i][3] == y: out[i][3] += 1
+			else:
+				open[k] = out.size()
+				out.append([from,y,x-from,1,v])
+	return out
 
 
 static func _lamps(asset: Dictionary, lights: Array, area: Rect2i, taken: Callable, skip: bool, say: Callable) -> void:

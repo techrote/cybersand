@@ -42,6 +42,7 @@ var _grip := -1                     # the corner or end in the hand
 var _was: Array = []                # the route when the hand took hold
 var _press := Vector2i.ZERO
 var _family := ""
+var _paint := {}
 var _title := ""
 var _kits := {}                     # family -> Runs, as the shelf was when last asked
 var _ui := {}
@@ -186,6 +187,7 @@ func clear() -> void:
 	editing = ""
 	_family = ""
 	_title = ""
+	_paint = {}
 	_grip = -1
 	tees = []
 	from = {}
@@ -282,7 +284,9 @@ func _settle() -> void:
 		var made := Runs.joined(_title if not _title.is_empty() else "%s %s" % [(family() if mode == "run" else str(base.title)).capitalize(),mode],laid)
 		if made.has("error"): laid = made
 		else:
-			if mode == "run": made.asset.recipe = Runs.recipe(family(),laid,options(),made.at)
+			if mode == "run":
+				made.asset.recipe = Runs.recipe(family(),laid,options(),made.at)
+				made.asset = smith.Palettes.dressed(made.asset,_paint)
 			smith.hold_one(made.asset)
 			smith.pin_at(made.at)
 	if laid.has("error"):
@@ -398,6 +402,7 @@ func rework(row: Dictionary) -> bool:
 	editing = row.id
 	_family = row.recipe.family
 	_title = row.title
+	_paint = row.recipe.get("paint",{})
 	_kits.clear()
 	points = was.points
 	tees = was.options.tees

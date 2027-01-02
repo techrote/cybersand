@@ -18,6 +18,9 @@ const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
 const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 const CheckPage = preload("res://scripts/worldsmith/check_page.gd")
+const Palettes = preload("res://scripts/worldsmith/palettes.gd")
+const MADE := ["steel","stone","wood","glass","earth"]
+const DOES := ["hangs","lights","carries water","is climbed","is mounted","is laid in runs","has settings","is solid","only looks"]
 const NOWHERE := Vector2i(-99999,-99999)
 const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","check":"Check","try":"Try"}
 const TOOLS := {"box":"Drag a box.","lasso":"Draw round it.","mask":"Paint over what you want. It adds; Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too.",
@@ -297,11 +300,19 @@ func in_hand() -> bool: return not piece.is_empty() and (page == "place" or (pag
 
 
 func show_page(id: String) -> void:
-	if page == "brush" and id != "brush": brushes.clear()
-	if id == "brush" and page != "brush":
+	var was_brush := page == "brush"
+	if page == "brush" and id != "brush":
+		# The stroke is let go. What was just taken in hand is not.
+		page = id
+		brushes.clear()
+		if id != "place":
+			pinned = false
+			corner = NOWHERE
+			_let_go()
+	if id == "brush" and not was_brush:
 		_let_go()
 		policy = Placement.POLICY.duplicate()
-	elif page == "brush" and id == "place": policy = Placement.POLICY.duplicate()
+	elif was_brush and id == "place": policy = Placement.POLICY.duplicate()
 	if id == "piece" and not pick_up(): id = "select"
 	# Turning to another page lets go of a piece being moved. It is still where it was.
 	if id != "place" and not lifted.is_empty(): _let_go()
@@ -785,16 +796,32 @@ func _build_shelf(box: VBoxContainer) -> void:
 	_ui.find = _field(box,"Name, tag, socket or part",48)
 	_ui.find.clear_button_enabled = true
 	_ui.find.text_changed.connect(func(_t: String) -> void: _list())
-	_ui.group = _choice(box,["Everything"],func(_i: int) -> void: _list())
+	var facets := GridContainer.new()
+	facets.columns = 2
+	box.add_child(facets)
+	_ui.group = _choice(facets,["Everything"],func(_i: int) -> void: _list(),"Which part of the shelf")
+	_ui.fits = _choice(facets,["Fits anything","Fits the selection","Fits what I see"],func(_i: int) -> void: _list(),"Only what could join an open socket there, turned if need be")
+	_ui.made = _choice(facets,["Made of anything"]+MADE.map(func(m: String) -> String: return "Made of "+m),func(_i: int) -> void: _list())
+	_ui.does = _choice(facets,["Does anything"]+DOES.map(func(d: String) -> String: return d.capitalize()),func(_i: int) -> void: _list())
 	_ui.items = ItemList.new()
 	_ui.items.name = "Pieces"
-	_ui.items.custom_minimum_size.y = 250
+	_ui.items.custom_minimum_size.y = 190
 	_ui.items.size_flags_vertical = SIZE_EXPAND_FILL
 	_ui.items.fixed_icon_size = Vector2i(72,48)
 	_ui.items.allow_reselect = true
 	_ui.items.item_selected.connect(func(_i: int) -> void: _describe_entry())
 	_ui.items.item_activated.connect(func(_i: int) -> void: place_entry())
 	box.add_child(_ui.items)
+	_ui.preview = TextureRect.new()
+	_ui.preview.custom_minimum_size.y = 128
+	_ui.preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_ui.preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_ui.preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_ui.preview.tooltip_text = "Its layers as drawn. Click to see it mirrored."
+	_ui.preview.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT: _ui.preview.flip_h = not _ui.preview.flip_h)
+	box.add_child(_ui.preview)
+	_ui.inks = _row(box)
 	_ui.about = _text(box,4)
 	var line := _row(box)
 	_ui.use = _button(line,"Place",place_entry,"Take it in hand. Double-click does the same")
@@ -843,14 +870,49 @@ func _list() -> void:
 	var items: ItemList = _ui.items
 	items.clear()
 	var group: String = ["","★"][_ui.group.selected] if _ui.group.selected < 2 else _ui.group.get_item_text(_ui.group.selected)
+	var facets := {"made":MADE[_ui.made.selected-1] if _ui.made.selected > 0 else "","does":DOES[_ui.does.selected-1] if _ui.does.selected > 0 else "","fits":[]}
+	if _ui.fits.selected > 0:
+		facets.fits = open_sockets(_ui.fits.selected == 2)
+		if facets.fits.is_empty(): facets.fits = [{"kind":"none"}]
 	for entry: Dictionary in library.entries:
-		if not Library.matches(entry,_ui.find.text,group): continue
+		if not Library.matches(entry,_ui.find.text,group) or not Library.suits(entry,facets): continue
 		var i := items.add_item(("★ " if entry.favourite else "")+entry.title,_icon(entry))
 		items.set_item_metadata(i,entry)
 		items.set_item_tooltip(i,entry.line if entry.error.is_empty() else entry.error)
 		if not entry.error.is_empty(): items.set_item_custom_fg_color(i,Overlay.CORAL)
 		if held.get("key","") == entry.key: items.select(i)
 	_describe_entry()
+
+
+## Sockets nothing has met yet: of the selected pieces, or of all that is in view.
+func open_sockets(in_view := false) -> Array:
+	var all := placement.sockets_here()
+	var view := Rect2i(Vector2i(wb.host.presentation_camera_origin().floor()),wb.host.current_view_size)
+	return all.filter(func(a: Dictionary) -> bool:
+		if a.kind == "mount" or all.any(func(b: Dictionary) -> bool: return b.group != a.group and Assembly.mates(a,b)): return false
+		return view.has_point(Vector2i(int(a.at[0]),int(a.at[1]))) if in_view else a.group in parts_list.chosen)
+
+
+func _show_entry(entry: Dictionary) -> void:
+	for child: Node in _ui.inks.get_children():
+		_ui.inks.remove_child(child)
+		child.queue_free()
+	_ui.preview.flip_h = false
+	var asset := {}
+	if not entry.is_empty() and entry.error.is_empty():
+		if entry.kind == "piece":
+			var got := Library.read(entry.path)
+			if got.has("asset"): asset = got.asset
+		elif entry.kind == "mechanism": asset = Mechanisms.make(Mechanisms.fresh(entry.mechanism)).asset
+	_ui.preview.visible = not asset.is_empty()
+	if asset.is_empty(): _ui.preview.texture = null; return
+	_ui.preview.texture = ImageTexture.create_from_image(Assembly.picture(asset,520))
+	for row: Array in Assembly.stocks(asset).slice(0,10):
+		var ink := ColorRect.new()
+		ink.color = Assembly.ink(int(row[1]))
+		ink.custom_minimum_size = Vector2(18,14)
+		ink.tooltip_text = "%s · %s · %d cells" % [studio._name_of(row[1]),Assembly.OWNER_NAMES[row[0]],row[2]]
+		_ui.inks.add_child(ink)
 
 
 func _icon(entry: Dictionary) -> Texture2D:
@@ -874,6 +936,7 @@ func _describe_entry() -> void:
 	_ui.star.disabled = entry.is_empty()
 	_ui.instead.disabled = entry.is_empty() or entry.kind not in ["piece","mechanism"] or not entry.error.is_empty() or not selection.area.has_area()
 	_ui.star.set_pressed_no_signal(entry.get("favourite",false))
+	_show_entry(entry)
 	if entry.is_empty():
 		_ui.about.text = "%d on the shelf." % library.entries.size()
 		say("Select a part of a map and keep it, or pick a piece here.")
@@ -892,7 +955,7 @@ func _describe_entry() -> void:
 	var asset: Dictionary = got.asset
 	var joins := {}
 	for socket: Dictionary in asset.sockets: joins[socket.kind] = joins.get(socket.kind,0)+1
-	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k])) if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("map") else ""]
+	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k]))+("" if entry.families.is_empty() else " ("+", ".join(entry.families)+")") if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("map") else ""]
 	if not asset.note.is_empty(): _ui.about.text += "\n"+asset.note
 	say("Came with the program. Placing it makes your own copy." if entry.bundled else "Yours. Placed copies stand on their own.")
 
@@ -969,6 +1032,22 @@ func _pick_file(out: bool) -> void:
 	_files.popup_centered_clamped(Vector2i(760,520),0.9)
 
 
+## What is in hand, kept as a piece of its own. The one it came from stays as it is.
+func shelve() -> void:
+	if piece.is_empty(): return
+	var held := piece.duplicate(true)
+	_name_dialog(str(held.title),func(title: String) -> void: shelve_as(held,title))
+
+
+func shelve_as(asset: Dictionary, title: String) -> bool:
+	if title.is_empty(): return false
+	asset.title = title
+	if asset.has("recipe") and asset.recipe.get("kind","") == "brush" and "variation" not in asset.tags: asset.tags.append("variation")
+	var done := library.save(asset,null)
+	fill_shelf()
+	return say(done.error,true) if done.has("error") else say("“%s” is on the shelf too." % title)
+
+
 func export_piece(path: String) -> bool:
 	var got := Library.read(entry_now().path)
 	var why: String = str(got.get("error","")) if got.has("error") else Library.export_to(got.asset,path)
@@ -1012,6 +1091,30 @@ func _build_place(box: VBoxContainer) -> void:
 		if not _make():
 			swaps.erase(key)
 			_make(),"Pick a stock of the piece to paint it with material A of the palette. Pick it again to undo that.")
+	_ui.palette = MenuButton.new()
+	_ui.palette.text = "Palette ▾"
+	_ui.palette.flat = false
+	_ui.palette.focus_mode = FOCUS_NONE
+	_ui.palette.tooltip_text = "Repaint the whole piece in hand by a named palette. Finishes change only the look; another stock changes what it is, and that is said."
+	box.add_child(_ui.palette)
+	_ui.palette.about_to_popup.connect(func() -> void:
+		var menu: PopupMenu = _ui.palette.get_popup()
+		menu.clear()
+		menu.add_item("As it came")
+		menu.add_item("Keep this repaint…")
+		for name_: String in library.palettes().keys()+Palettes.bundled().keys():
+			menu.add_item(name_)
+			var all := Palettes.bundled()
+			all.merge(library.palettes(),true)
+			var row := all[name_] as Dictionary
+			var n := Palettes.swaps_for(source,row).size() if Palettes.problem(row).is_empty() else 0
+			menu.set_item_tooltip(menu.item_count-1,"%s %s" % [row.get("about",""),"Changes %d paints of this piece." % n if n > 0 else "Names none of this piece's paints."])
+			menu.set_item_disabled(menu.item_count-1,n == 0))
+	_ui.palette.get_popup().index_pressed.connect(func(i: int) -> void:
+		if i == 0: repaint({})
+		elif i == 1: _name_dialog("",func(name_: String) -> void: if not name_.is_empty(): library.keep_palette(name_,palette_now()))
+		else: use_palette(_ui.palette.get_popup().get_item_text(i)))
+	_ui.painted = _text(box,1)
 	_ui.overlap = _choice(box,Placement.OVERLAPS.map(func(k: String) -> String: return "Play: "+Placement.OVERLAP_NAMES[k].to_lower()),func(i: int) -> void:
 		policy.overlap = Placement.OVERLAPS[i]
 		_stale(),"What happens where Play already has something else")
@@ -1053,6 +1156,7 @@ func _build_place(box: VBoxContainer) -> void:
 	_ui.go = _button(line,"Place",place_now,"Click on the map, or Enter")
 	_ui.go.modulate = Overlay.MINT
 	_button(line,"Let go",cancel,"Esc")
+	_button(line,"Shelve…",shelve,"Keep what is in hand, as it is turned, sized and painted, as a piece of its own")
 
 
 func take_in_hand(asset: Dictionary, moving := false, from := {}) -> void:
@@ -1096,6 +1200,7 @@ func pin_at(at: Vector2i) -> void:
 func _make() -> bool:
 	var was := piece
 	var made := Assembly.modules(Assembly.without(Assembly.repainted(source,swaps),left_out),modules)
+	if made.has("asset") and not swaps.is_empty() and made.asset.has("recipe"): Palettes.paint_recipe(made.asset.recipe,swaps)
 	if made.has("asset"): made = Assembly.turned(made.asset,turns,mirror)
 	if made.has("error"):
 		say(made.error,true)
@@ -1107,6 +1212,31 @@ func _make() -> bool:
 	_stale()
 	if page == "place": _sync()
 	return true
+
+
+func use_palette(name_: String) -> bool:
+	var row: Dictionary = library.palettes().get(name_,Palettes.bundled().get(name_,{}))
+	var why := Palettes.problem(row)
+	if not why.is_empty(): return say(why,true)
+	return repaint(Palettes.swaps_for(source,row))
+
+
+## The piece in hand in other paint. Refused whole when a tie would lose its hold.
+func repaint(next: Dictionary) -> bool:
+	var why := Palettes.stop(source,next)
+	if not why.is_empty(): return say(why,true)
+	var was := swaps
+	swaps = next
+	if _make(): return true
+	swaps = was
+	_make()
+	return false
+
+
+func palette_now() -> Dictionary:
+	var out := {"about":"Kept from "+str(source.get("title","")),"map":{}}
+	for row: Dictionary in Palettes.changes(source,swaps): out.map["%d:%d" % [row.from & 65535,row.from >> 16]] = "%d:%d" % [row.to & 65535,row.to >> 16]
+	return out
 
 
 func _stale() -> void:
@@ -1170,6 +1300,9 @@ func _sync_place() -> void:
 			_make())
 		_ui.hold.add_child(line)
 	_fill_stock(_ui.paint,"Repaint",Assembly.stocks(source),swaps,"repainted")
+	_ui.painted.text = Palettes.line(Palettes.changes(source,swaps))
+	_ui.painted.visible = not _ui.painted.text.is_empty()
+	_ui.painted.tooltip_text = "\n".join(Palettes.changes(source,swaps).map(func(r: Dictionary) -> String: return "%s: %s → %s, %d cells%s" % [Assembly.OWNER_NAMES[r.layer],studio._name_of(r.from),studio._name_of(r.to),r.n,"" if r.stock else ", look only"]))
 	_ui.overlap.select(Placement.OVERLAPS.find(policy.overlap))
 	_ui.rear.select(Placement.OVERLAPS.find(policy.rear))
 	_ui.openings.set_pressed_no_signal(policy.openings)
@@ -1232,7 +1365,7 @@ func reshape(key: String, value: float) -> bool:
 	if made.has("error"): return say(made.error,true)
 	var kept := {}
 	for i: int in source.get("knobs",[]).size(): kept[i] = source.knobs[i].value
-	source = Assembly.tuned(made.asset,kept)
+	source = Palettes.dressed(Assembly.tuned(made.asset,kept),recipe.get("paint",{}))
 	layout.base = source
 	return _make()
 

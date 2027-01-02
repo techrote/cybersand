@@ -73,6 +73,8 @@ func build(box: VBoxContainer) -> void:
 	_ui.blend.focus_mode = Control.FOCUS_NONE
 	_ui.blend.tooltip_text = "From the first kept variant to the second, number by number"
 	_ui.blend.value_changed.connect(func(v: float) -> void: if not _filling: blend(v))
+	_ui.blend.hide()
+	_ui.kept_row.add_child(_ui.blend)
 	line = smith._row(box)
 	_ui.bend = smith._button(line,"Bend line",func() -> void:
 		_mode("bending",_ui.bend.button_pressed),"Pull the line of the stroke. What is near the handle comes along.",true)
@@ -86,6 +88,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.go = smith._button(line,"Place",smith.place_now,"Enter")
 	_ui.go.modulate = smith.Overlay.MINT
 	smith._button(line,"Drop it",clear,"Esc")
+	_ui.shelve = smith._button(line,"Shelve…",func() -> void: smith.shelve(),"Keep this variant on the shelf as a piece, without placing it")
 	_ui.kept = MenuButton.new()
 	_ui.kept.text = "Recipes ▾"
 	_ui.kept.flat = false
@@ -226,6 +229,7 @@ func sync() -> void:
 	_ui.axis.visible = not recipe.path.is_empty()
 	_ui.kept_row.visible = not kept.is_empty()
 	_ui.more.disabled = recipe.path.is_empty()
+	_ui.shelve.disabled = not smith.pinned
 	var row := _stroke_row()
 	_ui.again.disabled = row.is_empty() or not editing.is_empty()
 	_ui.go.text = "Place" if editing.is_empty() else "Change it"
@@ -302,6 +306,7 @@ func redraw() -> void:
 		smith.found = {}
 		sync()
 		return
+	made.asset = smith.Palettes.dressed(made.asset,recipe.get("paint",{}))
 	_lay(made.asset)
 	smith.policy = policy()
 	smith.hold_one(made.asset)
@@ -362,7 +367,7 @@ func take_up() -> bool:
 	editing = row.id
 	pins = {}
 	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path.map(func(p: Array) -> Array: return [p[0]+by.x,p[1]+by.y,p[2]])}
-	for key: String in ["plane","ramps","also"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
+	for key: String in ["plane","ramps","also","paint"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
 	if was.has("avoid"): recipe.avoid = was.avoid.map(func(c: Array) -> Array: return [c[0]+by.x,c[1]+by.y,c[2]])
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
@@ -544,10 +549,11 @@ func keep_beside(other: Dictionary, icon: Texture2D) -> void:
 
 func _show_kept() -> void:
 	for child: Node in _ui.kept_row.get_children():
+		if child == _ui.blend: continue
 		_ui.kept_row.remove_child(child)
-		if child != _ui.blend: child.queue_free()
+		child.queue_free()
+	_ui.blend.visible = kept.size() == 2
 	for n: int in kept.size():
-		if n == 1: _ui.kept_row.add_child(_ui.blend)
 		var button := Button.new()
 		button.focus_mode = Control.FOCUS_NONE
 		button.icon = kept[n][1]
@@ -561,6 +567,7 @@ func _show_kept() -> void:
 			_params()
 			redraw())
 		_ui.kept_row.add_child(button)
+		if n == 0: _ui.kept_row.move_child(button,0)
 	_ui.kept_row.visible = not kept.is_empty()
 
 

@@ -69,7 +69,7 @@ func _entry(path: String, bundled: bool) -> Dictionary:
 		"line":"","size":Vector2i.ZERO,"owners":[],"favourite":favourite(key),"key":key}
 	if got.has("asset"):
 		var asset: Dictionary = got.asset
-		entry.merge({"title":asset.title,"category":asset.category,"tags":asset.tags,"size":Assembly.size_of(asset),"owners":Assembly.owners(asset),"sockets":asset.sockets.map(func(s: Dictionary) -> String: return s.kind+" "+str(s.get("family",""))),"families":_families(asset),
+		entry.merge({"title":asset.title,"category":asset.category,"tags":asset.tags,"size":Assembly.size_of(asset),"owners":Assembly.owners(asset),"sockets":asset.sockets.map(func(s: Dictionary) -> String: return s.kind+" "+str(s.get("family",""))),"families":_families(asset),"joins":asset.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join")),"facts":Assembly.facts(asset),
 			"line":"%d × %d · %s" % [asset.size[0],asset.size[1],", ".join(Assembly.owners(asset).map(func(o: String) -> String: return Assembly.OWNER_NAMES[o].to_lower()))],"fits":asset.has("fit")},true)
 	_read[path] = [stamp,entry]
 	return entry
@@ -181,6 +181,18 @@ func keep_recipe(name_: String, recipe: Dictionary) -> void:
 	_marks.save(INDEX)
 
 
+## Palettes of one's own, by name.
+func palettes() -> Dictionary: return _marks.get_value("palettes","kept",{}).duplicate(true)
+
+
+func keep_palette(name_: String, palette: Dictionary) -> void:
+	var all := palettes()
+	if all.size() < 64 or all.has(name_.left(40)): all[name_.left(40)] = palette
+	_marks.set_value("palettes","kept",all)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## Ways to place, by name. An empty name forgets them.
 func ways() -> Dictionary: return _marks.get_value("ways","kept",{}).duplicate(true)
 
@@ -199,9 +211,19 @@ static func export_to(asset: Dictionary, path: String) -> String:
 	return why if not why.is_empty() else str(Files.write_text(path,Assembly.text(Assembly.canonical(asset)),Assembly.BYTES).error)
 
 
+## `facets`: {"made","does","fits"}. `fits`: open sockets, any one of which it could join turned.
+static func suits(entry: Dictionary, facets: Dictionary) -> bool:
+	var facts: Dictionary = entry.get("facts",{})
+	if not str(facets.get("made","")).is_empty() and facets.made not in facts.get("made",[]): return false
+	if not str(facets.get("does","")).is_empty() and facets.does not in facts.get("does",[]): return false
+	if facets.get("fits",[]).is_empty(): return true
+	return entry.get("joins",[]).any(func(a: Dictionary) -> bool: return a.kind != "mount" and facets.fits.any(func(b: Dictionary) -> bool: return Assembly.misfit(a,b).is_empty() and (a.get("family","") == b.get("family",""))))
+
+
 static func matches(entry: Dictionary, query: String, category: String) -> bool:
 	if category == "★" and not entry.favourite: return false
 	if category not in ["","★"] and entry.category != category: return false
-	var hay: String = "%s %s %s %s %s" % [entry.title,entry.category," ".join(entry.tags),entry.line," ".join(entry.get("sockets",[]))]
+	var facts: Dictionary = entry.get("facts",{"made":[],"does":[],"scale":""})
+	var hay: String = "%s %s %s %s %s %s %s %s" % [entry.title,entry.category," ".join(entry.tags),entry.line," ".join(entry.get("sockets",[]))," ".join(facts.made)," ".join(facts.does),facts.scale]
 	for word: String in query.to_lower().split(" ",false): if not hay.to_lower().contains(word): return false
 	return true

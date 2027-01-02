@@ -39,8 +39,12 @@ func whole(a: Rect2i, masks: Dictionary, parts := {}) -> void:
 	none.resize(a.get_area())
 	var any := none.duplicate()
 	for layer: String in masks:
-		if layer == "play": continue
-		for i: int in any.size(): if masks[layer][i]: any[i] = 1
+		if layer == "play" or masks[layer].count(0) == masks[layer].size(): continue
+		if any.count(0) == any.size(): any = masks[layer].duplicate(); continue
+		var at: int = masks[layer].find(1)
+		while at >= 0:
+			any[at] = 1
+			at = masks[layer].find(1,at+1)
 	_hold(a,masks.get("play",none),any)
 	layers = masks
 	named = parts

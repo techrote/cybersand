@@ -294,7 +294,39 @@ static func repainted(asset: Dictionary, swaps: Dictionary) -> Dictionary:
 			for end: Array in [["a","ma"],["b","mb"]]:
 				for row: Array in out.play.cells:
 					if rect(row).has_point(Structures.point(join[end[0]])): join[end[1]] = CyberMaterialFinish.material_of(int(row[4]))
+		# A face of another stock joins what that stock joins.
+		for group: Dictionary in [out]+out.get("groups",[]):
+			for socket: Dictionary in group.sockets:
+				if socket.get("stock","any") == "any": continue
+				var at := Structures.point(socket.at)
+				for row: Array in out.play.cells:
+					if not rect(row).has_point(at): continue
+					socket.stock = "any"
+					for name_: String in STOCKS: if CyberMaterialFinish.material_of(int(row[4])) in STOCKS[name_]: socket.stock = name_
 	return out
+
+
+## What a piece is mostly made of, and what it does, in words a shelf can be searched by.
+static func facts(asset: Dictionary) -> Dictionary:
+	var made := {}
+	var wet := false
+	for row: Array in stocks(asset):
+		var id := int(row[1]) & 65535
+		if id in [3,8,12,16,24]: wet = true
+		for name_: String in STOCKS: if id in STOCKS[name_]: made[name_] = made.get(name_,0)+int(row[2])
+	var total: int = made.values().reduce(func(a: int, b: int) -> int: return a+b,0)
+	var s: Dictionary = asset.structures
+	var does := []
+	if s.foreground.any(func(f: Dictionary) -> bool: return f.physical) or not s.joins.is_empty(): does.append("hangs")
+	if not asset.lights.is_empty(): does.append("lights")
+	if wet or asset.sockets.any(func(x: Dictionary) -> bool: return x.kind == "pipe"): does.append("carries water")
+	if s.foreground.any(func(f: Dictionary) -> bool: return f.has("traversal")): does.append("is climbed")
+	does.append("is solid" if not asset.play.cells.is_empty() else "only looks")
+	if asset.has("knobs"): does.append("has settings")
+	if "run" in roles(asset).values(): does.append("is laid in runs")
+	if asset.sockets.any(func(x: Dictionary) -> bool: return x.kind == "mount"): does.append("is mounted")
+	var span := maxi(int(asset.size[0]),int(asset.size[1]))
+	return {"made":made.keys().filter(func(n: String) -> bool: return made[n]*5 >= total),"does":does,"scale":"small" if span <= 48 else "medium" if span <= 200 else "large"}
 
 
 # ---- turning it round ------------------------------------------------------------------------
