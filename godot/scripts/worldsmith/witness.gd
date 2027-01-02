@@ -12,7 +12,8 @@ const MOST_WATCH := 4
 const MOST_EVENTS := 24
 const SAMPLES := 400
 const START := 12
-const WHAT := ["asked","tie","fell","wet","dry","broke","clear","blocked"]
+const MOST_BODIES := 8
+const WHAT := ["asked","tie","fell","rest","wet","dry","broke","clear","blocked"]
 
 var wb: Control
 var plan := {}
@@ -49,10 +50,12 @@ static func plan_ok(value: Variant, extent: Vector2i) -> bool:
 
 
 static func report_ok(value: Variant) -> bool:
-	if not value is Dictionary or not Setup._keys(value,["events","watch","asked","done"]): return false
+	if not value is Dictionary or not Setup._keys(value,["events","watch","asked","done","bodies"]): return false
 	if not value.events is Array or value.events.size() > MOST_EVENTS or not value.watch is Array or value.watch.size() > MOST_WATCH or not Setup._integer(value.asked,0,MOST_ACTS) or not Setup._integer(value.done,0,MOST_ACTS): return false
 	for row: Variant in value.events:
 		if not row is Array or row.size() != 3 or not Setup._integer(row[0],0,2147483647) or row[1] not in WHAT or not row[2] is String or row[2].length() > 64: return false
+	if not value.bodies is Array or value.bodies.size() > MOST_BODIES: return false
+	for row: Variant in value.bodies: if not row is Dictionary or not Setup._keys(row,["name","fell","across","down","still"]) or not row.name is String or row.name.length() > 64 or not row.fell is bool or not row.still is bool or not Setup._integer(row.across,-8192,8192) or not Setup._integer(row.down,-8192,8192): return false
 	for row: Variant in value.watch:
 		if not row is Dictionary or not Setup._keys(row,["label","of","wet","solid"]) or not row.label is String or row.label.length() > 32 or not Setup._integer(row.of,1,SAMPLES*4): return false
 		for key: String in ["wet","solid"]: if not row[key] is Array or row[key].size() != 2 or not row[key].all(func(n: Variant) -> bool: return Setup._integer(n,0,SAMPLES*4)): return false
@@ -120,6 +123,10 @@ func step() -> bool:
 		_say(turn,"fell",_name("foreground",front.id))
 	if turn >= _next:
 		_next = turn+10
+		for body: Dictionary in _bodies():
+			if body.fell and body.still and not _said.has("rest"+body.name):
+				_said["rest"+body.name] = true
+				_say(turn,"rest",body.name)
 		for row: Dictionary in watch:
 			var now := _count(row.label)
 			row.wet[1] = now[0]
@@ -150,8 +157,29 @@ func _count(label: String) -> Array:
 	return out
 
 
-func report() -> Dictionary: return {"events":events,"watch":watch,"asked":plan.acts.size(),"done":_acted}
+# Every hung piece: whether it came down, how far it is from where it hung, and whether it lies still.
+func _bodies() -> Array:
+	var out := []
+	var material: RefCounted = wb.host.workbench_mechanics.material
+	for front: Dictionary in wb.applied.get("structures",{}).get("foreground",[]):
+		if not front.physical or out.size() >= MOST_BODIES: continue
+		var row := {"name":_name("foreground",front.id).left(64),"fell":_fell.has(front.id),"across":0,"down":0,"still":true}
+		var body := int(wb.foreground.state(front.id).get("body_id",0))
+		var now: Dictionary = material.body_summary(body) if body > 0 else {}
+		if not now.is_empty():
+			# The middle of it, so that turning over is not taken for going somewhere.
+			var half := Vector2(front.box[2],front.box[3])*0.5
+			var at := Vector2(now.position_x,now.position_y)+half.rotated(now.rotation)-half-Vector2(front.box[0],front.box[1])
+			row.across = clampi(roundi(at.x),-8192,8192)
+			row.down = clampi(roundi(at.y),-8192,8192)
+			row.still = now.sleeping or Vector2(now.vx,now.vy).length() < 1.0
+		elif row.fell: row.still = false
+		out.append(row)
+	return out
+
+
+func report() -> Dictionary: return {"events":events,"watch":watch,"asked":plan.acts.size(),"done":_acted,"bodies":_bodies()}
 
 
 static func line(event: Array) -> String:
-	return "%d  %s" % [event[0],{"asked":"you %s","tie":"%s let go","fell":"%s came down","wet":"liquid reached %s","dry":"%s ran dry","broke":"%s broke up","clear":"%s is clear","blocked":"something came into %s"}[event[1]] % event[2]]
+	return "%d  %s" % [event[0],{"asked":"you %s","tie":"%s let go","fell":"%s came down","rest":"%s lies still","wet":"liquid reached %s","dry":"%s ran dry","broke":"%s broke up","clear":"%s is clear","blocked":"something came into %s"}[event[1]] % event[2]]

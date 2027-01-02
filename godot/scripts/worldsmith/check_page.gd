@@ -121,6 +121,18 @@ func repair(fix: Dictionary) -> bool:
 			smith.pin_at(smith.lifted.area.position+fix.by)
 			smith._look()
 			return true
+		"try":
+			# The same question put to the World: in a copy, with what is asked for written down first.
+			var tries: RefCounted = smith.variants
+			if not tries.ours("A"): tries.pin("A")
+			tries.plan = tries.Witness.fresh()
+			tries.plan.acts = fix.acts.duplicate(true)
+			var box: Rect2i = fix.watch.box
+			if box.has_area(): tries.plan.watch = [{"label":str(fix.watch.label).left(32),"box":[box.position.x,box.position.y,box.size.x,box.size.y]}]
+			tries.plan.after = 240
+			smith.show_page("try")
+			smith.say("Version A is as the map is now. By plan plays it in a copy and comes back with what happened.")
+			return tries.ours("A")
 		"link":
 			var before: Dictionary = smith.wb.applied.structures
 			var front: Dictionary = before.foreground.filter(func(f: Dictionary) -> bool: return f.id == fix.id)[0]

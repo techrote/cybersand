@@ -59,11 +59,29 @@ func build(box: VBoxContainer) -> void:
 	_ui.after.custom_minimum_size.x = 84
 	_ui.after.value_changed.connect(func(v: float) -> void: plan.after = int(v))
 	acts.add_child(_ui.after)
+	_ui.kept = MenuButton.new()
+	_ui.kept.text = "Plans ▾"
+	_ui.kept.flat = false
+	_ui.kept.focus_mode = Control.FOCUS_NONE
+	_ui.kept.tooltip_text = "Keep this plan by name, or take one up again"
+	acts.add_child(_ui.kept)
+	_ui.kept.about_to_popup.connect(func() -> void:
+		var menu: PopupMenu = _ui.kept.get_popup()
+		menu.clear()
+		menu.add_item("Keep this plan…")
+		menu.add_item("Start afresh")
+		for name_: String in smith.library.experiments(): menu.add_item(name_))
+	_ui.kept.get_popup().index_pressed.connect(func(i: int) -> void:
+		if i == 0: smith._name_dialog("",keep_experiment)
+		elif i == 1:
+			plan = Witness.fresh()
+			sync()
+		else: use_experiment(_ui.kept.get_popup().get_item_text(i)))
 	_ui.both = smith._button(acts,"Both",measure.bind(["A","B"]),"One after the other, under the same plan")
 	smith.studio._title(box,"Differences")
 	_ui.parts = VBoxContainer.new()
 	box.add_child(_ui.parts)
-	_ui.seen = smith._text(box,3)
+	_ui.seen = smith._text(box,4)
 	smith._button(box,"Side by side…",show_both,"Both versions of the part that differs")
 
 
@@ -184,8 +202,59 @@ static func receipt(told_: Dictionary) -> String:
 	var out := PackedStringArray()
 	for event: Array in told_.events: out.append(Witness.line(event))
 	for row: Dictionary in told_.watch: out.append("%s: liquid %d → %d, solid %d → %d of %d looked at" % [row.label,row.wet[0],row.wet[1],row.solid[0],row.solid[1],row.of])
+	for body: Dictionary in told_.get("bodies",[]): if body.fell: out.append("%s: %d down%s%s" % [body.name,body.down,", %d across" % body.across if absi(int(body.across)) > 1 else "","" if body.still else ", still moving"])
 	if int(told_.done) < int(told_.asked): out.append("%d of %d things asked for could not be done." % [int(told_.asked)-int(told_.done),int(told_.asked)])
 	return "\n".join(out) if not out.is_empty() else "Nothing let go and nothing fell."
+
+
+## What came out otherwise in one than in the other. Only things both copies looked at.
+static func contrast(a: Dictionary, b: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	if not a.has("told") or not b.has("told"): return out
+	var by_name := func(rows: Array, key: String) -> Dictionary:
+		var got := {}
+		for row: Dictionary in rows: got[row[key]] = row
+		return got
+	var left: Dictionary = by_name.call(a.told.bodies,"name")
+	var right: Dictionary = by_name.call(b.told.bodies,"name")
+	for name_: String in left:
+		if not right.has(name_): continue
+		if left[name_].fell != right[name_].fell: out.append("%s came down in %s and hung in %s" % [name_,"A" if left[name_].fell else "B","B" if left[name_].fell else "A"])
+		elif absi(int(left[name_].down)-int(right[name_].down)) > 2: out.append("%s: %d down in A, %d in B" % [name_,left[name_].down,right[name_].down])
+	left = by_name.call(a.told.watch,"label")
+	right = by_name.call(b.told.watch,"label")
+	for name_: String in left:
+		if not right.has(name_): continue
+		for kind: Array in [["wet","liquid"],["solid","solid"]]:
+			var x: int = left[name_][kind[0]][1]
+			var y: int = right[name_][kind[0]][1]
+			if absi(x-y) > maxi(3,int(left[name_].of)/20): out.append("%s: %s %d left in A, %d in B" % [name_,kind[1],x,y])
+	if a.held != b.held: out.append("%d of %d ties held in A, %d of %d in B" % [a.held,a.ties,b.held,b.ties])
+	if out.is_empty(): out.append("Both came out alike.")
+	return out
+
+
+# ---- named experiments -----------------------------------------------------------------------
+
+func keep_experiment(name_: String) -> void:
+	if name_.is_empty(): return
+	smith.library.keep_experiment(name_,{"map":str(smith.wb._name.text),"plan":plan.duplicate(true)})
+	smith.say("Kept as “%s”." % name_)
+
+
+## A kept plan on this map. Ties it names that are not here are left out, and said.
+func use_experiment(name_: String) -> bool:
+	var row: Dictionary = smith.library.experiments().get(name_,{})
+	if row.is_empty() or not Witness.plan_ok(row.plan,Setup.extent_of(smith.wb.applied)): return smith.say("“%s” was made for a map of another size." % name_,true)
+	plan = row.plan.duplicate(true)
+	for key: String in ["after"]: plan[key] = int(plan[key])
+	var here := {}
+	for join: Dictionary in smith.wb.applied.get("structures",Structures.fresh()).joins: here[join.id] = true
+	var gone: int = plan.acts.filter(func(a: Dictionary) -> bool: return a.kind == "cut" and not here.has(a.id)).size()
+	plan.acts = plan.acts.filter(func(a: Dictionary) -> bool: return a.kind != "cut" or here.has(a.id))
+	_ui.after.set_value_no_signal(plan.after)
+	sync()
+	return smith.say("“%s”.%s" % [name_," %d of its ties are not on this map and were left out." % gone if gone > 0 else " Press Both, or By plan for one."],gone > 0)
 
 
 func _draw_next(what: String) -> void:
@@ -290,6 +359,8 @@ func sync() -> void:
 		line.toggled.connect(func(on: bool) -> void: wanted[id] = on)
 		_ui.parts.add_child(line)
 	_ui.seen.text = str(found.error) if found.has("error") else "Keep two versions to see what differs." if found.is_empty() else "No drawn difference." if found.size() == 1 else "From A to B. Ticked parts are taken over."
+	var apart := contrast(slots.A.get("seen",{}),slots.B.get("seen",{})) if ours("A") and ours("B") else PackedStringArray()
+	if not apart.is_empty(): _ui.seen.text = "\n".join(apart)+"\n"+_ui.seen.text
 
 
 func attempt(slot: String, plan_ := {}) -> bool:

@@ -181,6 +181,18 @@ func keep_recipe(name_: String, recipe: Dictionary) -> void:
 	_marks.save(INDEX)
 
 
+## Plans for a try, by name, each with the map it was made on.
+func experiments() -> Dictionary: return _marks.get_value("experiments","kept",{}).duplicate(true)
+
+
+func keep_experiment(name_: String, row: Dictionary) -> void:
+	var all := experiments()
+	if all.size() < 64 or all.has(name_.left(40)): all[name_.left(40)] = row
+	_marks.set_value("experiments","kept",all)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## Palettes of one's own, by name.
 func palettes() -> Dictionary: return _marks.get_value("palettes","kept",{}).duplicate(true)
 

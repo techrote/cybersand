@@ -63,7 +63,7 @@ func looking() -> bool:
 	if carrier.is_empty(): return false
 	page.inspect(Rect2i(580,40,160,200))
 	var hangs := found("hangs on 1 tie")
-	if not check(hangs.size() == 1 and hangs[0].sure == "try" and hangs[0].fixes.size() == 1,"it says what hangs on one tie, and that only a try can tell / %s" % [hangs]): return false
+	if not check(hangs.size() == 1 and hangs[0].sure == "try" and hangs[0].fixes.size() == 2,"it says what hangs on one tie, and that only a try can tell / %s" % [hangs]): return false
 	check(not JSON.stringify(page.seen.findings).to_lower().contains("safe") and not page.Inspector.report(page.seen,smith._stock_name).to_lower().contains("stable"),"and never that something is safe")
 	before = state()
 	check(page.repair(hangs[0].fixes[0]) and "After this" in smith._dialog.dialog_text and state() == before,"the change is told first")
@@ -135,5 +135,19 @@ func measuring() -> bool:
 	check(what.call(a,"fell")[0][0] >= what.call(a,"asked")[0][0],"after its tie was cut, not before")
 	check(what.call(a,"dry").size() == 1 and a.told.watch[0].wet[1]*2 < a.told.watch[0].wet[0],"the chamber ran dry / %s" % [a.told.watch])
 	check(state() == map,"the map is as it was")
-	check(not ui.test_play.seen_ok(a.merged({"told":{"events":[[1,"flew","x"]],"watch":[],"asked":0,"done":0}},true)),"a receipt that says something else is not taken")
+	var load_ := func(seen: Dictionary) -> Dictionary: return seen.told.bodies.filter(func(r: Dictionary) -> bool: return r.name == "load")[0]
+	check(load_.call(a).fell and load_.call(a).down > 10 and load_.call(a).still and load_.call(b).down == 0,"how far it fell, and that it lies still / %s %s" % [load_.call(a),load_.call(b)])
+	var apart: PackedStringArray = tries.contrast(a,b)
+	check(apart.size() == 2 and "load came down in A and hung in B" in apart[0] or "load came down in A and hung in B" in "".join(apart),"what came out otherwise, in words / %s" % [apart])
+	# The plan kept, and taken up again with a tie gone.
+	tries.keep_experiment("cut the left one")
+	tries.plan = tries.Witness.fresh()
+	check(tries.use_experiment("cut the left one") and tries.plan.acts.size() == 2 and tries.plan.watch.size() == 1,"a kept plan / "+smith._note.text)
+	# From a finding straight to a try of it.
+	smith.show_page("check")
+	smith.checks.inspect(Rect2i(540,40,180,180))
+	var wet: Array = found("holds back a liquid")
+	if check(wet.size() == 1 and wet[0].sure == "try","it sees what the plug holds back, and that only a try can tell / %s" % [smith.checks.seen.findings.map(func(r: Dictionary) -> String: return r.title)]):
+		check(smith.checks.repair(wet[0].fixes[0]) and smith.page == "try" and tries.plan.acts[0].kind == "open" and tries.plan.watch.size() == 1 and state() == map,"one click makes it a plan, and no more / "+smith._note.text)
+	check(not ui.test_play.seen_ok(a.merged({"told":{"events":[[1,"flew","x"]],"watch":[],"asked":0,"done":0,"bodies":[]}},true)),"a receipt that says something else is not taken")
 	return failures.is_empty()

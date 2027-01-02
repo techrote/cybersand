@@ -108,6 +108,7 @@ func look(area: Rect2i) -> Dictionary:
 	_hung(out,doc,area,say)
 	_sockets(out,area,say)
 	_lamps(area,say)
+	_held(doc,area,say)
 	_sum(out,area)
 	out.findings.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.rank < b.rank if a.rank != b.rank else a.box.position.x < b.box.position.x)
 	return out
@@ -192,7 +193,7 @@ func _hung(out: Dictionary, doc: Dictionary, area: Rect2i, say: Callable) -> voi
 		# A tie close above that holds nothing yet.
 		var spare: Array = doc.joins.filter(func(j: Dictionary) -> bool: return not doc.foreground.any(func(f: Dictionary) -> bool: return j.id in f.joins) and box.grow_individual(0,NEAR*2,0,0).has_point(Structures.point(j.b)))
 		var fixes := spare.slice(0,2).map(func(j: Dictionary) -> Dictionary: return {"label":"Link tie %s to it too" % _named(j),"do":"link","id":front.id,"tie":j.id})
-		say.call(1 if links.size() == 1 else 2,"try","%s hangs on %d %s" % [_named(front),links.size(),"tie" if links.size() == 1 else "ties"],"%d cells of open way below it. %s" % [free,"When that tie goes, it goes." if links.size() == 1 else "It stays until the last one goes."],box,fixes)
+		say.call(1 if links.size() == 1 else 2,"try","%s hangs on %d %s" % [_named(front),links.size(),"tie" if links.size() == 1 else "ties"],"%d cells of open way below it. %s" % [free,"When that tie goes, it goes." if links.size() == 1 else "It stays until the last one goes."],box,fixes+([{"label":"Try it: cut %s" % _named(links[0]),"do":"try","acts":[{"kind":"cut","id":links[0].id}],"watch":{"label":"under "+_named(front).left(24),"box":Rect2i(box.position.x,box.end.y,box.size.x,maxi(1,mini(free,200)))}}] if not links.is_empty() else []))
 
 
 func _sockets(out: Dictionary, area: Rect2i, say: Callable) -> void:
@@ -243,6 +244,25 @@ func _seat(socket: Dictionary) -> Array:
 			var c: Vector2i = Structures.point(socket.at)+step*far*way
 			if planes.at("play",c) == 0 and solid(planes.at("play",c+step)): return [{"label":"Move it %d cells, to what is there" % far,"do":"move","id":socket.group,"by":step*far*way}]
 	return []
+
+
+# What keeps a liquid in and is not fixed: a plug, a pane, a gate of soft stock.
+func _held(doc: Dictionary, area: Rect2i, say: Callable) -> void:
+	for region: Dictionary in doc.regions:
+		var box := Structures.rect(region)
+		if region.fixed or not box.intersects(area): continue
+		var raw := planes.bytes("play",box.grow(1).intersection(Rect2i(Vector2i.ZERO,Vector2i(wb.applied.extent[0],wb.applied.extent[1]))))
+		var wet := 0
+		var held := 0
+		for i: int in range(0,raw.size(),3):
+			var id := raw[i] | raw[i+1] << 8
+			if id in LIQUIDS: wet += 1
+			elif solid(id): held += 1
+		if wet < 3 or held == 0: continue
+		# How much there is above it, as far up as it goes on.
+		var over := Rect2i(box.position.x-60,maxi(0,box.position.y-200),box.size.x+120,mini(200,box.position.y)).intersection(Rect2i(Vector2i.ZERO,Vector2i(wb.applied.extent[0],wb.applied.extent[1])))
+		say.call(2,"try","%s holds back a liquid" % _named(region),"%d cells of it lie against it. It is not fixed to the hull, so a cut or a blow can open it." % wet,box,
+			[{"label":"Try it: open %s" % _named(region),"do":"try","acts":[{"kind":"open","box":[box.position.x,box.position.y,mini(box.size.x,64),mini(box.size.y,64)]}],"watch":{"label":"over "+_named(region).left(24),"box":over}}])
 
 
 func _lamps(area: Rect2i, say: Callable) -> void:
