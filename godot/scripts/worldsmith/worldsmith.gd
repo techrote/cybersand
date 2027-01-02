@@ -264,7 +264,7 @@ func hint() -> String:
 			return "Enter look inside · G move · Ctrl+D copy · Ctrl+G group · Delete clear"
 		"place":
 			if layout.mode == "run": return "Pull a square to change it · drag on from the end · Shift+click for a branch · Enter places · Esc" if layout.points.size() > 1 else "Drag a route"
-			return "Click places · R turn · M mirror · Shift one axis · arrows nudge · End drop · Esc"
+			return ("Enter places" if pinned else "Click places")+" · R turn · M mirror · Shift one axis · arrows nudge · End drop · Esc"
 		"brush": return ("Paint what stays · Ctrl unpins" if brushes.pinning else "Paint what stays open · Ctrl takes off" if brushes.clearing else "Pull a handle" if brushes.bending else "Enter places · Esc drops it") if not brushes.made.is_empty() else "Draw a stroke"
 		"check": return "Double-click a line to go there"
 	return ""
@@ -1452,7 +1452,7 @@ func _report() -> void:
 	# What an owner said last stays to be read until the piece is moved.
 	if not _refusal.is_empty() and corner == _refused_at and found.conflicts.is_empty(): say(_refusal,true); return
 	_refusal = ""
-	say("Ready. Click places it." if found.conflicts.is_empty() else "It cannot go here yet.",not found.conflicts.is_empty())
+	say(("Ready. Enter places it." if pinned else "Ready. Click places it.") if found.conflicts.is_empty() else "It cannot go here yet.",not found.conflicts.is_empty())
 
 
 # What an author could do about it, in the words of the page.

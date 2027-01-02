@@ -242,7 +242,7 @@ func sync() -> void:
 	elif pinning: smith.say("Paint over what must stay. Ctrl unpins.")
 	elif clearing: smith.say("Paint what it must leave open. Ctrl takes that off.")
 	elif bending: smith.say("Pull a handle. What is near it comes along.")
-	elif told.is_empty() and smith.pinned: smith.say("Change the numbers or the seed, or place it with Enter." if editing.is_empty() else "%d cells you changed by hand stay. Enter changes the rest." % _old.get("hand",0))
+	elif told.is_empty() and smith.pinned: smith.say("Change the numbers or the seed, or place it with Enter." if editing.is_empty() else ("%d cells that changed since it was drawn stay. Enter changes the rest." % _old.hand if int(_old.get("hand",0)) > 0 else "As it was drawn. Enter changes it."))
 
 
 func reseed(by: int) -> void:
