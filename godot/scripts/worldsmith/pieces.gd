@@ -85,7 +85,7 @@ func sync() -> void:
 	_ui.off.visible = marks
 	_ui.restyle.visible = not marks
 	_ui.restyle.disabled = picked.size() != 1
-	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism","net"]
+	_ui.rework.visible = picked.size() == 1 and maker_of(picked[0]).get("recipe",{}).get("kind","") in ["run","brush","mechanism","net","region"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
 	var old := older()
 	_ui.link_row.visible = not link.is_empty()
@@ -602,9 +602,19 @@ func rename(title: String) -> bool:
 	return _commit("Rename "+title,after,"Called “%s”." % title)
 
 
+## Who remembers how a part was made: itself, or the network or area it is a part of.
+func maker_of(row: Dictionary) -> Dictionary:
+	var up := row
+	while str(row.get("piece","")).get_slice("/",0) in ["net","region"] and not up.parent.is_empty():
+		up = Groups.find(rows(),up.parent)
+		if up.is_empty(): break
+		if up.get("recipe",{}).get("kind","") in ["net","region"]: return up
+	return row
+
+
 func rework() -> bool:
 	if held().size() != 1: return false
-	var row: Dictionary = held()[0]
+	var row := maker_of(held()[0])
 	match row.get("recipe",{}).get("kind",""):
 		"run": return smith.layout.rework(row)
 		"mechanism": return reshape()
@@ -613,9 +623,15 @@ func rework() -> bool:
 			chosen = [row.id]
 			return smith.brushes.take_up()
 		"net":
+			var part := chosen.duplicate()
 			smith.show_page("net")
-			chosen = [row.id]
+			chosen = part
 			return smith.nets.take_up()
+		"region":
+			var part := chosen.duplicate()
+			smith.show_page("fill")
+			chosen = part
+			return smith.fills.take_up()
 	return smith.say("This was drawn or taken, not made from a recipe.",true)
 
 

@@ -543,6 +543,9 @@ static func _turn_recipe(row: Dictionary, size: Vector2i, turns: int, mirror: bo
 			# What it is made of stands in places, and those turn.
 			load("res://scripts/worldsmith/net.gd").turned(recipe,size,turns,mirror)
 			return
+		"region":
+			load("res://scripts/worldsmith/regions.gd").turned(recipe,size,turns,mirror)
+			return
 		_: row.erase("recipe"); return
 	var now := Groups.turned_by(was,turns,mirror)
 	set_frame(recipe,now.turns,now.mirror)

@@ -18,13 +18,14 @@ const Layout = preload("res://scripts/worldsmith/layout.gd")
 const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
 const NetPage = preload("res://scripts/worldsmith/net_page.gd")
+const RegionPage = preload("res://scripts/worldsmith/region_page.gd")
 const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 const CheckPage = preload("res://scripts/worldsmith/check_page.gd")
 const Palettes = preload("res://scripts/worldsmith/palettes.gd")
 const MADE := ["steel","stone","wood","glass","earth"]
 const DOES := ["hangs","lights","carries water","is climbed","is mounted","is laid in runs","has settings","is solid","only looks"]
 const NOWHERE := Vector2i(-99999,-99999)
-const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","net":"Pipes","check":"Check","try":"Try"}
+const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","net":"Pipes","fill":"Fill","check":"Check","try":"Try"}
 const TOOLS := {"box":"Drag a box.","lasso":"Draw round it.","mask":"Paint over what you want. It adds; Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too.",
 	"same":"Click a colour. Takes all of it that hangs together on one layer.","piece":"Click a piece this map remembers. Click again for the part inside it."}
 const KEYS_HELP := " Shift adds, Ctrl takes away, both keep only what overlaps."
@@ -44,6 +45,7 @@ var variants: RefCounted
 var layout: RefCounted
 var brushes: RefCounted
 var nets: RefCounted
+var fills: RefCounted
 var checks: RefCounted
 var parts_list: RefCounted          # pieces the map remembers
 var mask_size := 6
@@ -180,6 +182,7 @@ func mount(s: Control, bench: Control) -> void:
 	parts_list = Pieces.new(self)
 	brushes = BrushPage.new(self)
 	nets = NetPage.new(self)
+	fills = RegionPage.new(self)
 	checks = CheckPage.new(self)
 	overlay = Overlay.new()
 	overlay.smith = self
@@ -195,7 +198,7 @@ func mount(s: Control, bench: Control) -> void:
 	bar.columns = 4
 	add_child(bar)
 	for id: String in PAGES:
-		_tabs[id] = _button(bar,PAGES[id],show_page.bind(id),{"select":"Choose a part of the map","piece":"What it is made of, and how it joins","shelf":"Pieces you can place","place":"Put the piece in hand on the map","brush":"Draw things that grow or are fitted where they are drawn","net":"Draw a whole network of pipe with its tanks and valves, as one thing","check":"What holds what, what meets, and what does not","try":"Keep two versions and try them in play"}[id],true)
+		_tabs[id] = _button(bar,PAGES[id],show_page.bind(id),{"select":"Choose a part of the map","piece":"What it is made of, and how it joins","shelf":"Pieces you can place","place":"Put the piece in hand on the map","brush":"Draw things that grow or are fitted where they are drawn","net":"Draw a whole network of pipe with its tanks and valves, as one thing","fill":"Fill an area by rules: what it is made of, where it is open, what grows and stands in it","check":"What holds what, what meets, and what does not","try":"Keep two versions and try them in play"}[id],true)
 		_tabs[id].add_theme_font_size_override("font_size",11)
 		_pages[id] = VBoxContainer.new()
 		_pages[id].add_theme_constant_override("separation",3)
@@ -208,6 +211,7 @@ func mount(s: Control, bench: Control) -> void:
 	_build_place(_pages.place)
 	brushes.build(_pages.brush)
 	nets.build(_pages.net)
+	fills.build(_pages.fill)
 	checks.build(_pages.check)
 	variants.build(_pages.try)
 	wb.paint_editor.cells_operation_finished.connect(_answered)
@@ -275,7 +279,7 @@ func hint() -> String:
 			if layout.mode == "run": return "Pull a square to change it · drag on from the end · Shift+click for a branch · Enter places · Esc" if layout.points.size() > 1 else "Drag a route"
 			return ("Enter places" if pinned else "Click places")+" · R turn · M mirror · Shift one axis · arrows nudge · End drop · Esc"
 		"brush": return ("Paint what stays · Ctrl unpins" if brushes.pinning else "Paint what stays open · Ctrl takes off" if brushes.clearing else "Pull a handle" if brushes.bending else "Enter places · Esc drops it") if not brushes.made.is_empty() else "Draw a stroke"
-		"net": return nets.hint()
+		"net","fill": return maker().hint()
 		"check": return "Double-click a line to go there"
 	return ""
 
@@ -313,7 +317,7 @@ func _follow_world() -> void:
 	corner = NOWHERE
 	if not lifted.is_empty():
 		_let_go()
-	if opened: show_page(page if page in ["select","shelf","brush","net","check","try"] else "select")
+	if opened: show_page(page if page in ["select","shelf","brush","net","fill","check","try"] else "select")
 
 
 func _process(delta: float) -> void:
@@ -332,7 +336,7 @@ func in_hand() -> bool: return not piece.is_empty() and (page == "place" or (mak
 
 
 ## The page that is drawing something, if the one that is open does.
-func maker(id := page) -> RefCounted: return {"brush":brushes,"net":nets}.get(id)
+func maker(id := page) -> RefCounted: return {"brush":brushes,"net":nets,"fill":fills}.get(id)
 
 
 func show_page(id: String) -> void:
@@ -385,7 +389,7 @@ func _sync() -> void:
 		"select": _sync_select()
 		"piece": _sync_piece()
 		"place": _sync_place()
-		"brush","net": maker().sync()
+		"brush","net","fill": maker().sync()
 		"check": checks.sync()
 		"try": variants.sync()
 	overlay.queue_redraw()
@@ -1710,7 +1714,7 @@ func _answered(token: int, receipt: Dictionary) -> void:
 			now = {}
 			for row: Dictionary in rows: if row.parent.is_empty() and Groups.rect(row) == Rect2i(job.corner,Assembly.size_of(job.piece)): now = row
 		if now.is_empty() and not rows.is_empty() and Marks.is_mark(rows[-1]): now = rows[-1]
-		if now.get("recipe",{}).get("kind","") in ["brush","net"]: _hold_rows([now])
+		if now.get("recipe",{}).get("kind","") in ["brush","net","region"]: _hold_rows([now])
 		elif not parts_list.held().is_empty(): _hold_rows(parts_list.held())
 		_sync()
 		say("Placed. Draw the next, or take this one up again. Ctrl+Z takes it back.")
@@ -1931,10 +1935,11 @@ func key_input(event: InputEvent) -> bool:
 		return false
 	if event.echo: return false
 	if page == "place" and layout.key(event): return true
+	if page == "fill" and fills.key(event): return true
 	match event.keycode:
 		KEY_ESCAPE:
 			if maker() != null and not maker().made.is_empty(): maker().clear()
-			elif not drag.is_empty() or not mark.is_empty() or page in ["place","piece","brush","net"]:
+			elif not drag.is_empty() or not mark.is_empty() or page in ["place","piece","brush","net","fill"]:
 				drag = {}
 				if mark.is_empty() and page != "select": show_page("select")
 				mark = ""

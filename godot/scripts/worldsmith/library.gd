@@ -274,6 +274,19 @@ func keep_recipe(name_: String, recipe: Dictionary) -> void:
 	_marks.save(INDEX)
 
 
+## Rules for filling an area, by name.
+func regions() -> Dictionary: return _marks.get_value("regions","kept",{}).duplicate(true)
+
+
+func keep_region(name_: String, rules: Array) -> void:
+	var all := regions()
+	if all.has(name_.left(40)) and all[name_.left(40)] != rules: all[name_.left(31)+" · before"] = all[name_.left(40)]
+	if all.size() < 64 or all.has(name_.left(40)): all[name_.left(40)] = rules.duplicate(true)
+	_marks.set_value("regions","kept",all)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## Plans for a try, by name, each with the map it was made on.
 func experiments() -> Dictionary: return _marks.get_value("experiments","kept",{}).duplicate(true)
 
