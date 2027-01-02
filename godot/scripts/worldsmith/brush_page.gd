@@ -37,6 +37,9 @@ func build(box: VBoxContainer) -> void:
 			if Brush.KINDS[id][1] != family: continue
 			_ui.kind.add_item(Brush.KINDS[id][0])
 			_ui.kind.set_item_metadata(_ui.kind.item_count-1,id)
+	_ui.plane = smith._choice(box,["Solid, on Play","Behind, rear architecture","Far behind, background"],func(i: int) -> void:
+		recipe.plane = Brush.PLANES[i]
+		redraw(),"Only what is on Play can be stood on, or break")
 	_ui.about = smith._text(box,3)
 	_ui.params = VBoxContainer.new()
 	box.add_child(_ui.params)
@@ -108,7 +111,10 @@ func _params() -> void:
 
 func sync() -> void:
 	var kind: Array = Brush.KINDS[recipe.brush]
-	_ui.about.text = {"bear":"Solid. ","dress":"Behind Play, holds nothing. ","tone":"Changes only the finish. ","open":"Opens what is there. "}[kind[2]]+kind[3]
+	var plane := Brush.plane_of(recipe)
+	_ui.plane.visible = kind[2] in ["bear","dress"]
+	_ui.plane.select(Brush.PLANES.find(plane))
+	_ui.about.text = {"tone":"Changes only the finish. ","open":"Opens what is there. "}.get(kind[2],"Solid. " if plane == "play" else "Behind Play, holds nothing. ")+kind[3]
 	_ui.seed.text = "seed %d" % recipe.seed
 	_ui.pin.set_pressed_no_signal(pinning)
 	_ui.pin.disabled = made.is_empty() or made.has("error")
@@ -195,7 +201,7 @@ func redraw() -> void:
 func _lay(asset: Dictionary) -> void:
 	var laid := {}
 	var size := Assembly.size_of(asset)
-	for id: String in ["play","scripted"]:
+	for id: String in Brush.PLANES:
 		var layer: Dictionary = asset.play if id == "play" else asset.rear.get(id,{})
 		if layer.is_empty() or layer.cells.is_empty(): continue
 		laid[id] = Marshalls.raw_to_base64(Assembly.raster({"cells":layer.cells,"carve":[]},size).to_byte_array().compress(FileAccess.COMPRESSION_DEFLATE))
@@ -231,7 +237,7 @@ func take_up() -> bool:
 	var by := at-Vector2i(int(was.at[0]),int(was.at[1])) if was.has("at") else Vector2i.ZERO
 	var now := {}
 	var hand := 0
-	for id: String in ["play","scripted"]:
+	for id: String in Brush.PLANES:
 		var laid := laid_values(was,id)
 		if laid.is_empty(): continue
 		var size := Vector2i(int(was.size[0]),int(was.size[1]))
@@ -246,6 +252,7 @@ func take_up() -> bool:
 	editing = row.id
 	pins = {}
 	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path.map(func(p: Array) -> Array: return [p[0]+by.x,p[1]+by.y,p[2]])}
+	if was.has("plane"): recipe.plane = was.plane
 	smith.lifted = {"asset":smith.draft.duplicate(true),"area":area,"fence":smith.placement.fence(),"gone":false,"pieces":smith.pieces.ids.duplicate(),"whole":smith.pieces.whole,"instead":true}
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
@@ -259,7 +266,7 @@ func _with_hand(next: Dictionary) -> Dictionary:
 	var keep := {}
 	var size_ := Assembly.size_of(_old.asset)
 	if not pins.is_empty():
-		for id: String in ["play","scripted"]:
+		for id: String in Brush.PLANES:
 			var cells := Assembly.raster(_old.asset.play if id == "play" else _old.asset.rear.get(id,{"cells":[],"carve":[]}),size_)
 			for c: Vector2i in pins:
 				var q: Vector2i = c-_old.at
@@ -271,7 +278,7 @@ func _with_hand(next: Dictionary) -> Dictionary:
 	var out := Assembly.fresh(next.asset.title,area.size)
 	for key: String in ["category","tags","provenance","recipe"]: out[key] = next.asset[key]
 	out.origin = [area.size.x/2,area.size.y/2]
-	for id: String in ["play","scripted"]:
+	for id: String in Brush.PLANES:
 		var was: Dictionary = next.asset.play if id == "play" else next.asset.rear.get(id,{"cells":[],"carve":[]})
 		var cells := PackedInt32Array()
 		cells.resize(area.get_area())
@@ -282,7 +289,7 @@ func _with_hand(next: Dictionary) -> Dictionary:
 			cells[(key[1].y-area.position.y)*area.size.x+key[1].x-area.position.x] = keep[key]
 		var rows: Array = Brush.Foundry.pack(cells,area.size)
 		if id == "play": out.play = {"cells":rows,"carve":was.carve.map(func(b: Array) -> Array: return [b[0]+by.x,b[1]+by.y,b[2],b[3]])}
-		elif not rows.is_empty(): out.rear[id] = {"cells":rows,"carve":[],"depth":0.0,"opacity":1.0}
+		elif not rows.is_empty(): out.rear[id] = {"cells":rows,"carve":[],"depth":0.45 if id == "background" else 0.0,"opacity":1.0}
 	if out.play.cells.is_empty() and out.rear.is_empty(): return {"error":"Nothing is left of it."}
 	return {"asset":Assembly.canonical(out),"at":area.position}
 
@@ -381,7 +388,7 @@ func _fill_kept() -> void:
 func _use_kept(i: int) -> void:
 	var name_: String = _ui.kept.get_popup().get_item_text(i)
 	if i == 0:
-		smith._name_dialog("",func(title: String) -> void: if not title.is_empty(): smith.library.keep_recipe(title,{"brush":recipe.brush,"seed":recipe.seed,"params":recipe.params.duplicate()}))
+		smith._name_dialog("",func(title: String) -> void: if not title.is_empty(): smith.library.keep_recipe(title,{"brush":recipe.brush,"seed":recipe.seed,"params":recipe.params.duplicate()}.merged({"plane":recipe.plane} if recipe.has("plane") else {})))
 		return
 	use(smith.library.recipes().get(name_,bundled().get(name_,{})))
 
@@ -390,6 +397,8 @@ func use(kept: Dictionary) -> bool:
 	var next := recipe.duplicate(true)
 	next.merge({"brush":kept.get("brush",""),"seed":int(kept.get("seed",1)),"params":{}},true)
 	if not Brush.KINDS.has(next.brush): return smith.say("That recipe is not one this build knows.",true)
+	next.erase("plane")
+	if kept.has("plane"): next.plane = kept.plane
 	next.params = Brush.fresh(next.brush).params
 	next.params.merge(kept.get("params",{}),true)
 	var why := Brush.problem(next)

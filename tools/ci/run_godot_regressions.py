@@ -399,7 +399,7 @@ WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_s
 # Independent items of one long fixture, dealt by position (support/case_part.gd). Each part
 # is its own case, so the parts run at the same time instead of holding up the whole suite.
 SPLIT_CASES = {"test_megaflora002_app": 6, "test_pixelboats_maritime_science": 5, "test_pixelboats_large_world": 3,
-               "test_workbench_worlds": 3, "test_worldsmith_move": 3, "test_worldsmith_identity": 2, "test_worldsmith_showcase": 4,
+               "test_workbench_worlds": 3, "test_worldsmith_move": 3, "test_worldsmith_identity": 2, "test_worldsmith_showcase": 6,
                "test_worldsmith_runs": 2, "test_worldsmith_freeform": 2, "test_worldsmith_brush": 2, "test_worldsmith_inspect": 2, "test_worldsmith_mechanisms": 5,
                "test_workbench_world_reactions": 3,
                "test_workbench_kettle": 3}

@@ -2,9 +2,9 @@
 title: Worldsmith evaluation
 status: Current
 document-kind: guide
-scope: Windows evaluation of Worldsmith, its two kits and the two maps built from them, on claude/worldsmith-renaissance
+scope: Windows evaluation of Worldsmith, its kits, brushes and mechanisms and the four maps built from them, on claude/worldsmith-renaissance
 canonical-for: [worldsmith-evaluation]
-last-reviewed: 2027-01-01
+last-reviewed: 2027-01-02
 related-documents: [../systems/worldsmith.md, depth-evaluation.md, deckwalker.md]
 ---
 
@@ -16,13 +16,24 @@ Extract the folder to a writable place on Windows x64 with Vulkan. **Profile** k
 
 | Launcher | What it is for |
 | --- | --- |
-| 01 Tailrace Yard | An industrial yard built from pieces, with the Worldsmith open |
-| 02 Rustleaf Hollow | A wood built from pieces, with the Worldsmith open |
-| 03 Workbench | Any other map, or an empty one |
+| 01 Rootlight Labyrinth | Caves joined by living roots, drawn with runs and brushes |
+| 02 Verdigris Shaft | A vertical works of runs and mechanisms: water, twin carriers, a gate |
+| 03 Tailrace Yard | The first industrial yard, built from cut pieces |
+| 04 Rustleaf Hollow | The first wood |
+| 05 Workbench | Any other map, or an empty one |
 
-## Five minutes
+## Ten minutes with the new tools
 
-1. Open **01 Tailrace Yard**. It is paused, which is how you build. **Shelf** has the pieces.
+1. Open **01 Rootlight Labyrinth**. On **Select**, pick the **Piece** tool and click a passage. The first click takes the run, the next the length under the pointer.
+2. **Brush**: choose Hanging roots and drag under a ceiling. Change the numbers, try other seeds with **Show four**, then **Enter**. Select the stroke later and **Take up again**.
+3. **Shelf**, Root passage, **Run**: drag a route, and drag on from its end for a corner. Red says what is in the way.
+4. Open **02 Verdigris Shaft**. Pick a carrier under the top girder. Its settings are below the list. The two differ only in **Spare linked**.
+5. **Check**, What I see. Then **Try**: keep A, link the spare of the left carrier, keep B, add **Cut main tie**, and press **Both**.
+6. Turn **Breakable** on, press **P**, and cut the striped plug under the header tank at the top right.
+
+## Five minutes with the first ones
+
+1. Open **03 Tailrace Yard**. It is paused, which is how you build. **Shelf** has the pieces.
 2. Double-click **Inspection carrier** and move over the map. Green fits. Red says why not. **Click** places it, **Ctrl+Z** takes all of it back.
 3. In hand: **R** turns, **M** mirrors, arrows nudge, **End** drops it onto what is below, **Esc** lets go. On **Railed deck**, **]** makes it longer.
 4. **Select**: drag a box round anything, or use **Touch** on something solid. **Look inside** shows what it is made of. Give it a name and **Keep on shelf**. It is there on every map.
@@ -47,3 +58,4 @@ Does placing feel direct? Is it clear why something will not go in? Is anything 
 * Playing clears Undo, as before. Build paused.
 * Kept versions go with the map that is open. Opening any map, the same one too, starts afresh.
 * A piece with large rear layers takes up to about a second to land.
+* A start holds 32,768 rectangles a layer. Very detailed maps reach it, and the refusal says so.

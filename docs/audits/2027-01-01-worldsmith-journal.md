@@ -79,3 +79,28 @@ Run on this branch and green: paint editor, edit ordering, recovery, deferred pa
 - A preview is checked geometry. It says nothing about how a mechanism will run.
 - Only a TITAN RTX was measured. Linux and the web were not run.
 - Machines still go in through Kits. To group them with drawing, a retained session would have to keep PAINT's history.
+
+## Renaissance II, 2 January
+
+**Two CI failures of our own.** The hosted regression on `b55abd94d` failed in three cases: the
+paint overlay asked a bare bench for the rail, and a command description matched the search for
+"fit world". Both fixed in `5239978ca`, whose full run passed.
+
+**What a run is made of.** Every family is one cross section carried along a line, an arc or a
+fork, and is exactly that section at each socket. So lengths, bends, branches and ends meet without
+a special case, and the test can ask for it: five families, five routes, every joint cell to cell.
+
+**What the tests turned up in the product.**
+
+* A drag is never level. A route 4 cells off grew a second corner, until less than 20 cells across stopped counting as a turn.
+* A linked spare kept the old tie's name in a copied piece, so its switch was refused. Names are now changed there too.
+* The water main in Verdigris Shaft fell down when its plug was cut. Nothing had ever held it. Strapped lengths and bolted decks now carry real zones fixed to the hull.
+* A slab at strength 1 breaks under the weight at rest, whatever blow it may take. At 10 the blow decides: 40 breaks, 2000 holds.
+* Solid arches closed the way in the labyrinth. The test walks an eight-cell square from cave to cave, and failed three times before the ways were open.
+
+**What a map can hold.** The labyrinth ran out of the 32,768 rectangles a layer keeps. The limit
+stays. The same cells are now written in fewer: 52,187 rear rectangles became 38,507. Its builder
+flattens Play between stages, as an author would, because roots on rock cost thousands there too.
+
+**Measured under one plan.** Two versions of a hanging carrier, one with its spare linked. Both cut
+the same tie at step 12. In A the load came down at step 12. In B it stayed.

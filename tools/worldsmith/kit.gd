@@ -15,6 +15,9 @@ const Files = preload("res://scripts/workbench_file_transaction.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
 const Runs = preload("res://scripts/worldsmith/runs.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Brush = preload("res://scripts/worldsmith/brush.gd")
+const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
+const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 var host: Control
 var wb: Control
 var planes: Planes
@@ -170,11 +173,57 @@ func lay(name_: String, points: Array, options: Dictionary = {}, how: Dictionary
 	return (await put_asset(made.asset,made.at,how)).merged({"laid":made.laid})
 
 
+## One brush stroke, as the Brush page makes and places it. `kept`: a recipe by name, or a brush.
+func stroke(kept: String, path: Array, params := {}, seed_ := 0, more := {}) -> Dictionary:
+	var row: Dictionary = BrushPage.bundled().get(kept,{"brush":kept,"seed":1,"params":{}})
+	var recipe := Brush.fresh(row.brush)
+	recipe.params.merge(row.params,true)
+	recipe.params.merge(params,true)
+	recipe.seed = seed_ if seed_ > 0 else int(row.seed)
+	recipe.merge(more,true)
+	recipe.path = path.map(func(p: Variant) -> Array: return [p.x,p.y,1.0] if p is Vector2i else p)
+	var made := Brush.make(recipe,placement._image,placement._locks)
+	if made.has("error"):
+		bad("%s at %s: %s" % [kept,path[0],made.error])
+		return {}
+	var tone: bool = Brush.KINDS[recipe.brush][2] in ["tone","open"]
+	if not tone: BrushPage.new(null)._lay(made.asset)
+	if made.asset.has("recipe"): made.asset.recipe.at = [made.at.x,made.at.y]
+	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone else "keep","rear":"replace","any_support":true,"group":not tone}})
+
+
+## A smooth line through a few points, for a stroke.
+static func curve(points: Array, steps := 12) -> Array:
+	var out := []
+	for i: int in points.size()-1:
+		var a: Vector2 = points[maxi(0,i-1)]
+		var d: Vector2 = points[mini(points.size()-1,i+2)]
+		for k: int in steps: out.append(Vector2i(Vector2(points[i]).cubic_interpolate(points[i+1],a,d,float(k)/steps).round()))
+	out.append(Vector2i(points[-1]))
+	return out
+
+
+## A mechanism made to measure. `set_` are its settings by label.
+func mech(id: String, at: Vector2i, params := {}, set_ := {}, how := {}) -> Dictionary:
+	var recipe := Mechanisms.fresh(id)
+	recipe.params.merge(params,true)
+	var made := Mechanisms.make(recipe)
+	if made.has("error"):
+		bad("%s: %s" % [id,made.error])
+		return {}
+	var values := {}
+	for i: int in made.asset.knobs.size(): if set_.has(made.asset.knobs[i].label): values[i] = set_[made.asset.knobs[i].label]
+	var asset := Assembly.tuned(made.asset,values)
+	if how.has("change"): how.change.call(asset)
+	return await put_asset(asset,at,how)
+
+
 func put_asset(asset: Dictionary, at: Vector2i, how: Dictionary = {}) -> Dictionary:
 	var made := {"asset":asset}
 	var title: String = asset.title
 	placement.use(asset)
 	if how.get("drop",false): at.y += maxi(0,placement.fall(at))
+	if how.get("seat",0) > 0: at = placement.seat(at,how.seat)
 	var plan := placement.prepare(at,Placement.POLICY.merged(how.get("policy",{}),true))
 	if not plan.ok:
 		bad("%s at %s: %s" % [title,at,plan.conflicts.slice(0,3)])
@@ -190,6 +239,29 @@ func put_asset(asset: Dictionary, at: Vector2i, how: Dictionary = {}) -> Diction
 		return {}
 	placed += 1
 	return {"asset":made.asset,"area":Rect2i(at,Assembly.size_of(made.asset))}
+
+
+## Cells by hand, and only true when the map really took them.
+func draw(cells: PackedInt32Array, tool: String) -> bool:
+	var heard := [{}]
+	var hear := func(token: int, receipt: Dictionary) -> void: if token == 9: heard[0] = receipt
+	wb.paint_editor.cells_operation_finished.connect(hear)
+	var asked: bool = wb.paint_editor.commit_cells(cells,tool,9)
+	while asked and (heard[0].is_empty() or wb.paint_editor.busy()): await process_frame
+	wb.paint_editor.cells_operation_finished.disconnect(hear)
+	return (asked and heard[0].get("status") == "completed") or bad("%s: %s" % [tool,heard[0].get("reason",wb.paint_editor._message)])
+
+
+## Flatten Play, as an author would when its rectangles run out. Undo does not reach back over it.
+func flatten() -> bool:
+	while not wb._save_block_reason().is_empty(): await process_frame
+	var got: Dictionary = wb.request_flatten()
+	if not got.get("accepted",false) and not wb.is_flatten_pending(): return bad("flatten: "+str(got.get("error",wb.message)))
+	while wb.is_flatten_pending() or wb.busy(): await process_frame
+	print("KIT flattened, %d edits left / %s" % [wb.applied.edits.size(),wb.message])
+	planes = Planes.new(wb)
+	placement = Placement.new(wb,planes)
+	return true
 
 
 ## The ordinary Save, then the same map in the form the map shelf reads.
@@ -209,9 +281,10 @@ func finish(id: String, title: String, about: String, view: Array, lighting: Dic
 	for plane: Dictionary in doc.planes:
 		if plane.id == "play": continue
 		# The same picture from fewer rectangles: what was drawn over is no longer listed.
-		row.planes[plane.id] = Capture.Foundry.pack(Planes.values(planes.image(plane.id).get_data()),extent)
+		var flat: Array = Capture.Foundry.pack(Planes.values(planes.image(plane.id).get_data()),extent)
+		row.planes[plane.id] = plane.rectangles if plane.rectangles.size() < flat.size() else flat
 		row.depths[plane.id] = plane.depth
-	if record.setup.has("structures"): row.structures = record.setup.structures
+	for key: String in ["structures","assemblies"]: if record.setup.has(key): row[key] = record.setup[key]
 	var base := ProjectSettings.globalize_path("res://data/exemplar_maps").path_join(id)
 	var file := FileAccess.open(base+".play",FileAccess.WRITE)
 	file.store_buffer(cells.compress(FileAccess.COMPRESSION_DEFLATE))

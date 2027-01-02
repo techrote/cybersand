@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Portable assemblies, their capture, fitting and placement, the transaction across Play, rear layers, lamps and structures, its place in Undo, the shelf, kept versions, and the file others may read
 canonical-for: [worldsmith, workbench-assemblies, assembly-exchange]
-last-reviewed: 2027-01-01
+last-reviewed: 2027-01-02
 related-documents: [workbench-direct-art-batches.md, paint-editor-bounded-shapes.md, strata-authoring.md, ../architecture/shared-workbench-authoring-data.md, ../architecture/workbench-interoperability.md, ../operations/worldsmith-evaluation.md]
 ---
 
@@ -30,8 +30,8 @@ a runtime table itself.
 
 ## What a piece is
 
-`worldsmith/assembly.gd` owns `cybersand-assembly`, version 1: one JSON document, up to 4 MiB,
-2,048 cells a side and 262,144 cells a layer. It uses the native forms: rectangles
+`worldsmith/assembly.gd` owns `cybersand-assembly`, version 2: one JSON document, up to 4 MiB,
+4,096 cells a side and 262,144 cells a layer. Version 1 files read as before. It uses the native forms: rectangles
 `[x, y, w, h, id | finish << 16]`, lamp rows and Structures rows, each checked by the validator
 that already owns it. Coordinates count from the piece's top left corner.
 
@@ -46,6 +46,75 @@ work. `sockets` say where another piece joins: a kind, a place and a direction o
 holds on outside the piece becomes a `support` socket, with the stock it was made for. `left_out`
 lists what the capture could not or was told not to take. `provenance` is for people; nothing is
 looked up from it.
+
+## Sockets and runs
+
+A socket has a kind, and may name a `family`, a `span` in cells, how much it may `give`, and a
+`stock`. Two join when they face each other, stand cell to cell, and agree on all of these. When
+they do not, the rail says which one it was.
+
+| Kind | Joins | Counted as joined when |
+| --- | --- | --- |
+| `edge` | Solid against solid | Cells of both faces touch |
+| `pipe` | An opening that goes on | Cells of both faces are open to each other |
+| `mount` | A fitting to what is there | Something solid is behind its face |
+| `support` | A tie to what holds it | The stock it was made for is there, in a zone fixed to the hull |
+| `decor` | Looks only | Never. It says that nothing holds |
+
+Pieces that share a family can be laid as a **Run**: drag a route, and `worldsmith/runs.gd` lays
+lengths, corners, branches and ends along it, socket to socket. A corner or branch the family does
+not have is refused and named; nothing is invented or overlapped. Same pieces, route and seed: same
+run. **Row** repeats one piece evenly, **Pair** adds its mirror image. All three come out as one
+ordinary piece made of pieces.
+
+## Pieces the map remembers
+
+The optional `assemblies` key of a start lists the pieces it is made of: which cells of each layer,
+which ties, hung pieces, zones and lamps, its sockets and settings, and the piece it is part of.
+It owns nothing. The cells and ties stay with their owners and may be edited as ever. A piece that
+is moved keeps its names, a copy gets new ones and its links point to each other. **Group** and
+**Ungroup** change only this list. It changes in the same transaction as the drawing and goes back
+with the same Undo.
+
+## Brushes
+
+`worldsmith/brush.gd` has sixteen. Each reads the ground it is drawn on and makes a piece from a
+recipe: the brush, its numbers, a seed and the path. Same recipe, same ground, same cells. No
+service is asked for anything.
+
+* Some **bear**: real solids on Play. Any of them can be drawn behind Play instead, and then holds nothing.
+* Some **dress**: rear layers only.
+* Some **tone**: they change the finish of what is there, and never the stock.
+* **Cutaway** opens what is there.
+
+A stroke that bears or dresses is remembered with its recipe and can be taken up again. What a hand
+has changed in it since stays, and so does what is pinned. Protected cells stay out of every brush.
+Toning and opening belong to what they were done to, so they have Undo but are not pieces.
+
+## Mechanisms
+
+`worldsmith/mechanisms.gd` draws six working assemblies from a few sizes: a carrier, a drop gate, a
+slung deck, a drainage chamber, a weight over a slab and a light bank. Their settings are fields
+the owners already have: a tie's strength, a zone's, a load's mass, whether a spare is linked, a
+lamp's brightness. Changing one on a placed piece is one step in Undo and draws nothing.
+
+## Checking and trying
+
+**Check** reads the drawing: bodies that hang together, ties and what they hold, joints, mounts,
+room. It marks what it saw as *drawn*, and what only the World can show as *try*. It never says
+that something is safe. A repair is an offer: a move is put in hand where it would go, a link is
+told first.
+
+**Try** can carry a plan: ties to cut, places to open, areas to watch, and for how long. The
+disposable copy does it, watches, and comes back. Its receipt lists what the World did, by step.
+Both versions can be measured under the same plan. `worldsmith/witness.gd` runs only in the copy.
+
+## What a layer can hold
+
+A start keeps 32,768 rectangles on Play and on each rear layer. Grain and bark cost many.
+`worldsmith/encode.gd` writes a rear stroke as its main colour with the rest laid over it, by rows
+or columns, whichever is fewest. The cells are the same. When Play is full, the refusal says so.
+Flatten makes room, and Undo does not reach back over it, so it is never done unasked.
 
 ## Taking a piece
 
@@ -155,7 +224,10 @@ newer version are refused. A file is data: nothing in it is run. No network is u
 
 * Machines need a new physical session, which ends PAINT's history. A piece may carry a cast, and
   Worldsmith says to place it from Kits.
-* Sockets snap to pieces placed since the map was opened. The map's format does not keep sockets.
 * The finished picture under the pointer is drawn up to 65,536 cells. Larger pieces show flat colours.
 * Surface tuning is map-wide. The map keeps its own.
+* Valves, drains, nozzles, course steps and surveys belong to the map and stay with it.
+* A branch, corner or end needs a piece of the family that has it. Decks have no corner.
+* A solid arch stands across the way in a side view. Draw it behind Play to walk past it.
+* Taking up a toning or opening stroke again is not possible. Undo is.
 * A preview checks what is drawn. It cannot say how a mechanism will behave once it runs.

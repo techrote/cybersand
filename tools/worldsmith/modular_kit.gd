@@ -155,7 +155,7 @@ func deck() -> void:
 	_plate(f,0,8,5)
 	f.box("play",3,30,2,6,SCORED)
 	add(finished("Deck filler",f,[plate.call("left",0,"left"),plate.call("right",7,"right")]),"Deck",["deck","floor"],"Eight cells, to make up a length.")
-	# Two raking braces down to a shoe. A tie would hold; this one only looks it, and says so.
+	# Two raking braces down to a shoe, bolted to the wall behind: the plate between them is a zone fixed to the hull.
 	var k := Sheet.new(48,92)
 	_plate(k,0,48,14)
 	_post(k,22)
@@ -165,7 +165,9 @@ func deck() -> void:
 	k.box("scripted",17,82,14,8,OXIDE)
 	k.box("scripted",19,84,2,2,PALE)
 	k.box("scripted",27,84,2,2,PALE)
-	add(finished("Deck on braces",k,[plate.call("left",0,"left"),plate.call("right",47,"right")]),"Deck",["deck","floor","accent"],"Every so many lengths. The braces are behind Play and carry nothing.")
+	var braced := finished("Deck on braces",k,[plate.call("left",0,"left"),plate.call("right",47,"right")])
+	braced.structures.regions = [{"id":"bolted plate","box":[16,30,16,6],"fixed":true}]
+	add(braced,"Deck",["deck","floor","accent"],"Bolted to the wall behind, and holds the lengths on either side of it.")
 	var e := Sheet.new(16,46)
 	_plate(e,0,16,9)
 	_post(e,9)
@@ -292,7 +294,7 @@ func sockets_of(shape: Dictionary, kind: String, family: String, span: int, stoc
 
 # A bore of twelve, a wall of four, and a collar where two lengths meet. Water really goes through.
 func main_() -> void:
-	for part: Array in [["Water main","run",48,""],["Water main, sighted","run",48,"accent"],["Water main, short","run",24,""],["Main coupling","run",8,""],["Main bend","corner",26,"corner"],["Main tee","tee",52,"junction"],["Main cross","cross",52,"junction"],["Main cap","end",22,"end"]]:
+	for part: Array in [["Water main","run",48,""],["Water main, sighted","run",48,""],["Water main, strapped","run",48,"accent"],["Water main, short","run",24,""],["Main coupling","run",8,""],["Main bend","corner",26,"corner"],["Main tee","tee",52,"junction"],["Main cross","cross",52,"junction"],["Main cap","end",22,"end"]]:
 		var shape := carried(12,part[1],part[2])
 		var s := Sheet.new(shape.size.x,shape.size.y)
 		var bore := PackedInt32Array()
@@ -311,13 +313,17 @@ func main_() -> void:
 				var value := ROLLED if d < 7.5 else (COPPER if int(got[1])%24 < 9 and d < 9.0 and lit else TEAL)
 				if d >= 9.0: value = PALE if lit else GREASE
 				if collar: value = STUDS if d < 11.0 else SCORED
-				if part[3] == "accent" and absf(p.x-24.0) < 9.0 and d < 10.0: value = 72 | 13 << 16
-				if part[3] == "accent" and absf(absf(p.x-24.0)-10.0) < 1.1: value = SCORED
+				if "sighted" in part[0] and absf(p.x-24.0) < 9.0 and d < 10.0: value = 72 | 13 << 16
+				if "sighted" in part[0] and absf(absf(p.x-24.0)-10.0) < 1.1: value = SCORED
+				if part[3] == "accent" and absf(p.x-24.0) < 5.0: value = STUDS if absf(p.x-24.0) < 4.0 else PALE
 				s.put("play",x,y,value)
 				# The water shows against something.
 		for y: int in shape.size.y: for x: int in shape.size.x: if bore[y*shape.size.x+x]: s.put("scripted",x,y,GREASE)
 		var carve := Capture.Foundry.pack(bore,shape.size).map(func(row: Array) -> Array: return row.slice(0,4))
-		add(finished(part[0],s,sockets_of(shape,"pipe","main",12,"any"),carve),"Water main",["pipe","water"]+([part[3]] if not part[3].is_empty() else []),"Open inside: what goes in at one end comes out at the other." if part[1] == "run" else "")
+		var made := finished(part[0],s,sockets_of(shape,"pipe","main",12,"any"),carve)
+		# The strap is bolted to the wall behind. In the owner's terms: steel in a zone fixed to the hull.
+		if part[3] == "accent": made.structures.regions = [{"id":"strap over","box":[19,2,10,4],"fixed":true},{"id":"strap under","box":[19,18,10,4],"fixed":true}]
+		add(made,"Water main",["pipe","water"]+([part[3]] if not part[3].is_empty() else []),"Strapped to the wall behind, and holds the lengths on either side of it." if part[3] == "accent" else "Open inside: what goes in at one end comes out at the other." if part[1] == "run" else "")
 
 
 # Four lines side by side behind Play. Nothing flows in them and nothing hangs from them.

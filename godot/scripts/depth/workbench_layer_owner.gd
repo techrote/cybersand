@@ -599,6 +599,7 @@ func assembly_apply(parts: Dictionary, token: String, forward: bool, room: int =
 		if forward:
 			var encoded := PaintHistory.stamps(part.cells,Document.extent_of(_document))
 			if not encoded.accepted: return _error(str(encoded.error))
+			encoded.stamps = preload("res://scripts/worldsmith/encode.gd").fewest(part.cells,encoded.stamps)
 			var swap := to
 			to = from
 			from = swap

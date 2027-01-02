@@ -42,6 +42,7 @@ const MESH := 311 | 93 << 16
 const CABLE := 314 | 100 << 16
 const AMBER := 314 | 99 << 16
 
+const PLANES := ["play","scripted","background"]
 const MOST_PATH := 400
 const MOST_AREA := 786432
 const REACH := 200                  # how far a brush may look for ground
@@ -100,6 +101,10 @@ static func params(id: String) -> Array:
 	return []
 
 
+## The layer a recipe draws on. Roots may stand on Play, or only show behind it.
+static func plane_of(recipe: Dictionary) -> String: return recipe.get("plane","play" if KINDS[recipe.brush][2] in ["bear","open","tone"] else "scripted")
+
+
 static func fresh(id: String) -> Dictionary:
 	var out := {"kind":"brush","brush":id,"version":1,"seed":1,"params":{},"path":[]}
 	for row: Array in params(id): out.params[row[0]] = row[4]
@@ -112,6 +117,7 @@ static func problem(recipe: Variant) -> String:
 	for row: Array in params(recipe.brush):
 		var v: Variant = recipe.params.get(row[0])
 		if not (v is float or v is int) or not is_finite(v) or v < row[2] or v > row[3]: return "%s is out of range." % row[1]
+	if recipe.has("plane") and (KINDS[recipe.brush][2] not in ["bear","dress"] or recipe.plane not in PLANES): return "It cannot be drawn on that layer."
 	for p: Variant in recipe.path: if not p is Array or p.size() != 3 or not p.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)): return "The stroke cannot be read."
 	return ""
 
@@ -199,7 +205,7 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 		mine.resize(size.x*size.y)
 		mine.fill(-1)
 		layers[id] = mine
-		for box: Rect2i in locks.call(id):
+		for box: Rect2i in locks.call(id)+(locks.call(recipe.plane) if recipe.has("plane") else []):
 			var cut := box.intersection(area)
 			if not cut.has_area(): continue
 			if not shut.has(id):
@@ -263,8 +269,9 @@ func _finish(recipe: Dictionary) -> Dictionary:
 				elif v == 0: open[y*box.size.x+x] = 1
 		var rows: Array = Foundry.pack(drawn,box.size)
 		var gaps: Array = Foundry.pack(open,box.size).map(func(r: Array) -> Array: return r.slice(0,4)) if open.count(1) else []
-		if id == "play": asset.play = {"cells":rows,"carve":gaps}
-		elif not rows.is_empty(): asset.rear[id] = {"cells":rows,"carve":[],"depth":0.0,"opacity":1.0}
+		var to: String = recipe.plane if recipe.has("plane") and not rows.is_empty() else id
+		if to == "play": if not rows.is_empty() or not gaps.is_empty() or id == "play": asset.play = {"cells":rows,"carve":gaps}
+		if to != "play" and not rows.is_empty(): asset.rear[to] = {"cells":rows,"carve":[],"depth":0.45 if to == "background" else 0.0,"opacity":1.0}
 	asset.category = KINDS[recipe.brush][1]
 	asset.tags = ["brush",recipe.brush]
 	asset.origin = [box.size.x/2,box.size.y/2]

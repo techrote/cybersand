@@ -1282,6 +1282,7 @@ func _answered(token: int, receipt: Dictionary) -> void:
 	_stale()
 	if receipt.get("status") != "completed" or not receipt.get("recorded",true):
 		_refusal = str(receipt.get("reason","The map refused it."))
+		if "rectangle" in _refusal: _refusal += " Flatten Play makes room for more. Undo does not reach back over that."
 		_refused_at = corner
 		say(_refusal,true)
 		return

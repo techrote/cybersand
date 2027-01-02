@@ -105,9 +105,11 @@ func measuring() -> bool:
 	if carrier.is_empty() or drain_.is_empty(): return false
 	var tries: RefCounted = smith.variants
 	smith.show_page("try")
+	if not await until(func() -> bool: return ui._save_block_reason().is_empty(),"settled before A"): return false
 	tries.pin("A")
 	check(smith.parts_list.turn(carrier.id,0,1.0),"B has its spare linked")
 	if not await settled_edit("linked"): return false
+	if not await until(func() -> bool: return ui._save_block_reason().is_empty(),"settled before B"): return false
 	tries.pin("B")
 	var map := state()
 	check(not tries.measure(["A"]) and "first" in smith._note.text,"with nothing to do it says so / "+smith._note.text)

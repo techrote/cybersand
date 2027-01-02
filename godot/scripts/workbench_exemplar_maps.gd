@@ -23,6 +23,8 @@ const DEMOLITION := ["rainworks","lumen-hollow","light-bench","depth-lab","night
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl","greenglass","growladder","instrumentwells","matterworks","livingmachine"]
 const MAPS := [
+	["rootlight-labyrinth","Rootlight Labyrinth","Caves joined by living roots. Every passage is a run and every root a stroke: open Worldsmith, pick one and take it up again."],
+	["verdigris-shaft","Verdigris Shaft","An old vertical works: galleries, a header tank over a falling main, and twin carriers that differ by one link. Open Worldsmith to set them, or Breakable to cut them."],
 	["tailrace-yard","Tailrace Yard","Built from Worldsmith pieces: sluices over basins, carriers on ties, a weight over a slab. Open Worldsmith to take any of it along, or Breakable to cut it."],
 	["rustleaf-hollow","Rustleaf Hollow","A wood built from Worldsmith pieces: trunks, crowns, hanging roots, crags and seedpods. Take it apart and grow another."],
 	["rainworks","Rainworks · Pump Nine","A flooded pumping station on a wet night. Take the torch. Blast the amber pin at 706,372 with radius 5 and the lit room shows in the water."],
@@ -192,6 +194,11 @@ static func read(id: String) -> Dictionary:
 		var error := Setup.Structures.problem(row.structures,size,Setup._stamp_material)
 		if not error.is_empty(): return {"error":error}
 		Setup.Structures.canonical(row.structures)
+	if row.has("assemblies"):
+		var pieces := load("res://scripts/worldsmith/groups.gd")
+		var why: String = pieces.problem(row.assemblies,size)
+		if not why.is_empty(): return {"error":why}
+		pieces.canonical(row.assemblies)
 	var version := int(row.version)
 	var expected := size.x*size.y*(2 if version == 1 else 3)
 	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):
@@ -223,6 +230,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	setup.brush = 2 if row.get("id","") in ["foundry","foundry2","foundry3"] else 4
 	if row.get("id","")=="foundry3": setup.material = 16
 	if row.has("structures"): setup.structures = row.structures.duplicate(true)
+	if row.has("assemblies"): setup.assemblies = row.assemblies.duplicate(true)
 	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
 	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as

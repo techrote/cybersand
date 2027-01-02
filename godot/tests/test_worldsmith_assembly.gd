@@ -48,6 +48,7 @@ func _initialize() -> void:
 	leaving_out(base)
 	choosing()
 	shelf(base)
+	encoding()
 	print("WORLDSMITH_ASSEMBLY ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
 
@@ -183,3 +184,29 @@ func shelf(base: Dictionary) -> void:
 	check(library.rename(mine,"Yard lamp").has("path") and Library.read(library.path_of("Yard lamp")).asset.title == "Yard lamp","renamed")
 	var away := "user://out.assembly.json"
 	check(Library.export_to(base,away) == "" and Assembly.digest(Library.read(away).asset) == Assembly.digest(base),"out to a file and back")
+
+
+## Fewer rectangles, and the same cells to the last one.
+func encoding() -> void:
+	var Encode := preload("res://scripts/worldsmith/encode.gd")
+	var History := preload("res://scripts/workbench_paint_editor_history.gd")
+	var Planes := preload("res://scripts/worldsmith/authored_planes.gd")
+	var extent := Vector2i(512,512)
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 5
+	var saved := 0
+	var spent := 0
+	for kind: int in 6:
+		var cells := PackedInt32Array()
+		for y: int in 192: for x: int in 256:
+			var inside: bool = [absf(y-96-sin(x*0.05)*30) < 14,absf(x-128-sin(y*0.06)*40) < 12,(x-128)*(x-128)+(y-96)*(y-96) < 4900,dice.randf() < 0.3,x > 20 and x < 200 and y > 20 and y < 90,(x+y)%7 < 4 and x < 90][kind]
+			if inside: cells.append_array([x,y,[46,46 | 3 << 16,46 | 37 << 16,0][0 if (x+int(sin(y*0.3)*3))%5 < 3 else 1 if y%6 < 4 else 2 if dice.randf() < 0.9 else 3]])
+		var plain: Array = History.stamps(cells,extent).stamps
+		var best: Array = Encode.fewest(cells,plain)
+		var under := [[0,0,512,512,62]]
+		check(Planes.compose(extent,PackedByteArray(),under+plain).get_data() == Planes.compose(extent,PackedByteArray(),under+best).get_data(),"picture %d is the same / %d and %d rectangles" % [kind,plain.size(),best.size()])
+		check(best.size() <= plain.size(),"and never in more")
+		spent += plain.size()
+		saved += plain.size()-best.size()
+	print("WS  encoder saved ",saved," of ",spent)
+	check(saved*10 > spent,"it saves a good part / %d of %d" % [saved,spent])

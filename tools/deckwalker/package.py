@@ -45,8 +45,9 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
                   ("07 Depth Laboratory", "--map=depth-lab"), ("08 Rainworks Coarse", "--map=rainworks --picture=performance"),
                   ("09 Workbench", "--workbench"), ("10 Plain picture", "--map=depth-lab --plain")]
     if worldsmith:
-        starts = [("01 Tailrace Yard", "--map=tailrace-yard --worldsmith"), ("02 Rustleaf Hollow", "--map=rustleaf-hollow --worldsmith"),
-                  ("03 Workbench", "--workbench --worldsmith")]
+        starts = [("01 Rootlight Labyrinth", "--map=rootlight-labyrinth --worldsmith"), ("02 Verdigris Shaft", "--map=verdigris-shaft --worldsmith"),
+                  ("03 Tailrace Yard", "--map=tailrace-yard --worldsmith"), ("04 Rustleaf Hollow", "--map=rustleaf-hollow --worldsmith"),
+                  ("05 Workbench", "--workbench --worldsmith")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
