@@ -373,6 +373,8 @@ static func abilities(asset: Dictionary) -> Array[Dictionary]:
 
 
 static func can(asset: Dictionary, turns: int, mirror: bool) -> String:
+	# What its author lets stand only one way does not stand on its head either.
+	if turns != 0 and "turn" in asset.get("fixed",[]): return "%s cannot be turned. Its author fixed it." % asset.title
 	for row: Dictionary in abilities(asset):
 		if mirror and not row.mirror.is_empty(): return "%s cannot be mirrored. %s" % [OWNER_NAMES[row.owner],row.mirror]
 		if turns%2 and not row.turn.is_empty(): return "%s cannot be turned. %s" % [OWNER_NAMES[row.owner],row.turn]
@@ -911,6 +913,10 @@ static func compose(title: String, parts: Array) -> Dictionary:
 	for a: Dictionary in open:
 		if not open.any(func(b: Dictionary) -> bool: return mates(a,b)) and out.sockets.size() < MOST_SOCKETS: out.sockets.append(a)
 	out.origin = [area.size.x/2,area.size.y/2]
+	# What one part may not do, the whole may not do with it in it.
+	var kept := {}
+	for part: Dictionary in parts: for move: String in part.asset.get("fixed",[]): kept[move] = true
+	if not kept.is_empty(): out["fixed"] = kept.keys()
 	var why := problem(out)
 	return {"error":why} if not why.is_empty() else {"asset":canonical(out)}
 

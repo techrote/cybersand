@@ -89,7 +89,7 @@ static func shelf(name_: String) -> Array:
 
 
 func laid_() -> bool:
-	for name_: String in ["root passage","limb","main","conduit","girder"]:
+	for name_: String in ["root passage","limb","main","conduit","girder","trunk","gallery"]:
 		var kit := Runs.new(name_,shelf(name_))
 		var options := {"seed":5,"tees":[Vector2i(560,350)]}
 		var route := [Vector2i(300,300),Vector2i(860,300),Vector2i(860,700)]
@@ -128,7 +128,7 @@ func laid_() -> bool:
 		# Which of them still hang, and hold their water, when they are turned.
 		var hangs := [0,1,2,3].map(func(t: int) -> bool: return Assembly.unhung(Assembly.turned(made.asset,t,false).asset).is_empty() if Assembly.can(made.asset,t,false).is_empty() else false)
 		var holds := [0,1,2,3].map(func(t: int) -> bool: return Assembly.outlets(Assembly.turned(made.asset,t,false).asset).is_empty() if Assembly.can(made.asset,t,false).is_empty() else true)
-		check(hangs == ([true,false,false,false] if id in ["carrier","gate","deck","weight"] else [true,true,true,true]) and holds == ([true,false,false,false] if id == "drain" else [true,true,true,true]),"%s: what still hangs and holds / %s %s" % [id,hangs,holds])
+		check(hangs == ([true,false,false,false] if id in ["carrier","gate","deck","weight","rack","berth"] else [true,true,true,true]) and holds == ([true,false,false,false] if id == "drain" else [true,true,true,true]),"%s: what still hangs and holds / %s %s" % [id,hangs,holds])
 	return failures.is_empty()
 
 

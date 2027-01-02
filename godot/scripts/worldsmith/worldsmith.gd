@@ -859,6 +859,7 @@ func _build_shelf(box: VBoxContainer) -> void:
 	_ui.fits = _choice(facets,["Fits anything","Fits the selection","Fits what I see"],func(_i: int) -> void: _list(),"Only what could join an open socket there, turned if need be")
 	_ui.made = _choice(facets,["Made of anything"]+MADE.map(func(m: String) -> String: return "Made of "+m),func(_i: int) -> void: _list())
 	_ui.does = _choice(facets,["Does anything"]+DOES.map(func(d: String) -> String: return d[0].to_upper()+d.substr(1)),func(_i: int) -> void: _list())
+	_ui.one = _button(facets,"One of each",_list,"Show a piece once for all its variants: what has the same name up to the comma",true)
 	_ui.items = ItemList.new()
 	_ui.items.name = "Pieces"
 	_ui.items.custom_minimum_size.y = 190
@@ -980,14 +981,23 @@ func _list() -> void:
 	if _ui.fits.selected > 0:
 		facets.fits = open_sockets(_ui.fits.selected == 2)
 		if facets.fits.is_empty(): facets.fits = [{"kind":"none"}]
-	for entry: Dictionary in library.entries:
-		if not Library.matches(entry,_ui.find.text,group) or not Library.suits(entry,facets): continue
-		var i := items.add_item(("★ " if entry.favourite else "")+entry.title,_icon(entry))
+	var found := library.entries.filter(func(e: Dictionary) -> bool: return Library.matches(e,_ui.find.text,group) and Library.suits(e,facets)) as Array
+	var kin := {}
+	for entry: Dictionary in found: kin[_kin(entry)] = int(kin.get(_kin(entry),0))+1
+	var shown := {}
+	for entry: Dictionary in found:
+		if _ui.one.button_pressed and shown.has(_kin(entry)): continue
+		shown[_kin(entry)] = true
+		var more: String = "  +%d" % (kin[_kin(entry)]-1) if _ui.one.button_pressed and kin[_kin(entry)] > 1 else ""
+		var i := items.add_item(("★ " if entry.favourite else "")+(entry.title if more.is_empty() else str(entry.title).get_slice(",",0)+more),_icon(entry))
 		items.set_item_metadata(i,entry)
 		items.set_item_tooltip(i,entry.line if entry.error.is_empty() else entry.error)
 		if not entry.error.is_empty(): items.set_item_custom_fg_color(i,Overlay.CORAL)
 		if held.get("key","") == entry.key: items.select(i)
 	_describe_entry()
+
+
+static func _kin(entry: Dictionary) -> String: return "%s:%s:%s" % [entry.kind,entry.category,str(entry.title).get_slice(",",0)]
 
 
 ## Sockets nothing has met yet: of the selected pieces, or of all that is in view.

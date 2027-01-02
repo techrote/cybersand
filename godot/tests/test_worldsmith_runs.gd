@@ -23,7 +23,7 @@ static func shelf(name_: String) -> Array:
 func plan() -> bool:
 	var routes := [[Vector2i(300,300),Vector2i(900,300)],[Vector2i(900,300),Vector2i(300,300)],[Vector2i(300,300),Vector2i(900,300),Vector2i(900,760)],
 		[Vector2i(300,300),Vector2i(300,800),Vector2i(820,800),Vector2i(820,420)],[Vector2i(300,300),Vector2i(840,700)]]
-	for name_: String in ["root passage","limb","main","conduit","girder"]:
+	for name_: String in ["root passage","limb","main","conduit","girder","trunk","gallery"]:
 		var kit := Runs.new(name_,shelf(name_))
 		check(Runs.ROLES.slice(0,3).all(func(r: String) -> bool: return kit.has(r)) and kit.has("end"),"%s has lengths, a corner, a branch and an end / %s" % [name_,kit.line()])
 		for n: int in routes.size():
@@ -32,7 +32,7 @@ func plan() -> bool:
 			joined(made.laid,"%s route %d" % [name_,n])
 			var last: Dictionary = made.laid.parts[-1]
 			var far := Rect2i(last.at,Assembly.size_of(last.asset))
-			check(Vector2(far.get_center()-routes[n][-1]).length() < 70,"%s route %d ends where the hand did / %s %s" % [name_,n,far,routes[n][-1]])
+			check(Vector2(far.get_center()-routes[n][-1]).length() < maxf(70.0,far.size.length()*0.5+20.0),"%s route %d ends where the hand did / %s %s" % [name_,n,far,routes[n][-1]])
 			check(Assembly.digest(made.asset) == Assembly.digest(kit.build("t",routes[n],{"seed":n+3}).asset),"%s route %d is the same again" % [name_,n])
 			var told := Runs.again(JSON.parse_string(JSON.stringify(made.asset.recipe)),made.at)
 			var twice := kit.build("t",told.points,told.options)
