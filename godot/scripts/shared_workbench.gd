@@ -3708,6 +3708,7 @@ func _process(_delta: float) -> void:
 	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty() and pixel_flight.pending.is_empty():
 		Fleet.restore_registry(_reload_rollback)
 		_reload_rollback.clear()
+	pixelboats.settle()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
 	if not host._workbench_frame_error.is_empty():

@@ -22,6 +22,7 @@ var drawing := ""                 # "open" or "watch" while an area for it is be
 var _queue: Array = []
 var _trying := ""
 var _tried := ""                # the document the version being tried belongs to
+var _ran := {}                  # the plan it was sent with
 var _serial := -1
 var _shown: Window
 
@@ -185,52 +186,160 @@ func _line(slot: String) -> String:
 	var record: Dictionary = slots[slot]
 	if record.is_empty(): return "Nothing kept yet."
 	if not ours(slot): return "From “%s”, which is no longer open. Keep a new one to compare this map." % record.map
-	return "%s · %s\n%s" % [record.map,record.time,told(record.seen)]
+	return "%s · %s\n%s" % [record.map,record.time,told(record)]
 
 
-static func told(seen: Dictionary) -> String:
+static func told(record: Dictionary) -> String:
+	var seen: Dictionary = record.get("seen",{})
 	if seen.is_empty(): return "Not tried yet."
 	if not seen.get("ok",false): return "The last try gave no result."
-	if seen.has("told"): return receipt(seen.told)
+	if seen.has("told"): return receipt(record)
 	var ran := "%d steps" % int(seen.tick)
 	if not seen.breaks: return ran+", nothing could break."
 	return "%s · %d of %d ties hold · %d of %d hang · %d loose" % [ran,int(seen.held),int(seen.ties),int(seen.hanging),int(seen.hung),int(seen.loose)]
 
 
+## What to call each tie and hung piece. Its own name if no other has it, then the piece it is in,
+## then where it stands. Only for reading: two are the same one when their ids are.
+static func called(records: Array) -> Dictionary:
+	var rows := {}
+	for record: Dictionary in records:
+		for table: String in ["foreground","joins"]:
+			for row: Dictionary in _ties(record).get(table,[]):
+				if rows.has(row.id): continue
+				var at := Structures.rect(row).get_center() if table == "foreground" else Structures.point(row.b)
+				var whose := Groups.of(record.setup).filter(func(p: Dictionary) -> bool: return p.parent.is_empty() and row.id in (p.hung if table == "foreground" else p.ties))
+				rows[row.id] = [str(row.get("name",str(row.id).get_slice("~",0))),str(whose[0].title) if not whose.is_empty() else "","at %d, %d" % [at.x,at.y]]
+	var out := {}
+	for depth: int in 3:
+		var count := {}
+		for id: String in rows: if not out.has(id):
+			var name_ := _called(rows[id],depth)
+			count[name_] = int(count.get(name_,0))+1
+		for id: String in rows: if not out.has(id) and (depth == 2 or count[_called(rows[id],depth)] == 1): out[id] = _called(rows[id],depth)
+	return out
+
+
+static func _called(row: Array, depth: int) -> String:
+	return row[0]+(" in "+row[1] if depth > 0 and not row[1].is_empty() else "")+(" "+row[2] if depth > 1 else "")
+
+
+static func _asked(act: Dictionary, names: Dictionary) -> String:
+	return "cut "+str(names.get(act.id,str(act.id).get_slice("~",0))) if act.kind == "cut" else "open %d × %d at %d, %d" % [act.box[2],act.box[3],act.box[0],act.box[1]]
+
+
+const BECAME := {"refused":"the World would not do it","missing":"there is no such thing here","gone":"it had let go by itself","waiting":"its turn never came"}
+
 ## What the World did, in the order it was first seen. Nothing here is worked out from the drawing.
-static func receipt(told_: Dictionary) -> String:
+static func receipt(record: Dictionary) -> String:
+	var seen: Dictionary = record.seen
+	var told_: Dictionary = seen.told
+	var names := called([record])
 	var out := PackedStringArray()
-	for event: Array in told_.events: out.append(Witness.line(event))
-	for row: Dictionary in told_.watch: out.append("%s: liquid %d → %d, solid %d → %d of %d looked at" % [row.label,row.wet[0],row.wet[1],row.solid[0],row.solid[1],row.of])
-	for body: Dictionary in told_.get("bodies",[]): if body.fell: out.append("%s: %d down%s%s" % [body.name,body.down,", %d across" % body.across if absi(int(body.across)) > 1 else "","" if body.still else ", still moving"])
-	if int(told_.done) < int(told_.asked): out.append("%d of %d things asked for could not be done." % [int(told_.asked)-int(told_.done),int(told_.asked)])
-	return "\n".join(out) if not out.is_empty() else "Nothing let go and nothing fell."
+	var places: Array = seen.plan.watch.map(func(w: Dictionary) -> String: return w.label)
+	for event: Array in told_.events:
+		var which: String = _asked(seen.plan.acts[int(event[2])],names) if event[1] == "asked" else places[int(event[2])] if event[1] in ["wet","dry","broke","clear","blocked"] else str(names.get(event[2],event[2]))
+		out.append("%d  %s" % [event[0],{"asked":"asked to %s","tie":"%s let go","fell":"%s came down","rest":"%s lies still","wet":"liquid reached %s","dry":"%s ran dry","broke":"%s broke up","clear":"%s is clear","blocked":"something came into %s"}[event[1]] % which])
+	if int(told_.lost) > 0: out.append("%d more that the list has no room for." % told_.lost)
+	for i: int in told_.watch.size():
+		var row: Dictionary = told_.watch[i]
+		out.append("%s: liquid %d → %d, solid %d → %d of %d looked at" % [places[i],row.wet[0],row.wet[1],row.solid[0],row.solid[1],row.of])
+	for body: Dictionary in told_.bodies:
+		if not body.fell: continue
+		out.append("%s: %s" % [names.get(body.id,body.id),"can no longer be followed" if not body.seen else "%d down%s%s" % [body.down,", %d across" % body.across if absi(int(body.across)) > 1 else "","" if body.still else ", still moving"]])
+	for i: int in told_.acts.size():
+		var act: Dictionary = told_.acts[i]
+		if act.what == "partly": out.append("In part: %s, %d cells were left standing." % [_asked(seen.plan.acts[i],names),act.left])
+		elif act.what != "done": out.append("Not done: %s, %s." % [_asked(seen.plan.acts[i],names),BECAME[act.what]])
+	if out.is_empty(): out.append("Nothing let go and nothing fell.")
+	if not told_.ended: out.append("It was stopped at step %d of %d." % [told_.turns,seen.plan.after])
+	return "\n".join(out)
 
 
-## What came out otherwise in one than in the other. Only things both copies looked at.
+## What came out otherwise in one version than in the other. It says they are alike only when both
+## ran the same plan to its end, did the same things, and every single thing looked at is there
+## in both. Anything short of that is said, and never taken for likeness.
 static func contrast(a: Dictionary, b: Dictionary) -> PackedStringArray:
 	var out := PackedStringArray()
-	if not a.has("told") or not b.has("told"): return out
-	var by_name := func(rows: Array, key: String) -> Dictionary:
+	var gaps := PackedStringArray()
+	var both := {"A":a,"B":b}
+	for slot: String in both: if both[slot].get("seen",{}).is_empty(): return out
+	for slot: String in both:
+		if not both[slot].seen.get("ok",false): return PackedStringArray(["Not compared: version %s gave no result." % slot])
+		if not both[slot].seen.has("told"): return PackedStringArray(["Not compared: version %s was played by hand. Press Both to try the two by one plan." % slot])
+	if a.seen.told.plan != b.seen.told.plan: return PackedStringArray(["Not compared: A and B were tried by different plans. Press Both to try the two by one plan."])
+	var names := called([a,b])
+	var plan_: Dictionary = a.seen.plan
+	var near := false
+	for slot: String in both:
+		var mine: Dictionary = both[slot].seen
+		if not mine.told.ended: gaps.append("%s was stopped at step %d of %d." % [slot,mine.told.turns,plan_.after])
+		if int(mine.told.lost) > 0: gaps.append("More happened in %s than its list holds." % slot)
+		if mine.told.bodies.size() < int(mine.told.hung): gaps.append("Only %d of %d hung pieces in %s were looked at." % [mine.told.bodies.size(),mine.told.hung,slot])
+		if int(mine.ties)-int(mine.held) > mine.cut.size(): gaps.append("Only %d of %d ties that let go in %s are named." % [mine.cut.size(),int(mine.ties)-int(mine.held),slot])
+	for i: int in plan_.acts.size():
+		var x: Dictionary = a.seen.told.acts[i]
+		var y: Dictionary = b.seen.told.acts[i]
+		var what := _asked(plan_.acts[i],names)
+		if x.what != y.what: gaps.append("To %s: %s in A, %s in B." % [what,"done" if x.what == "done" else "done in part" if x.what == "partly" else BECAME[x.what],"done" if y.what == "done" else "done in part" if y.what == "partly" else BECAME[y.what]])
+		elif x.what not in ["done","partly"]: gaps.append("To %s was done in neither: %s." % [what,BECAME[x.what]])
+		elif x.left != y.left: gaps.append("To %s left %d cells in A, %d in B." % [what,x.left,y.left])
+	var by_id := func(rows: Array) -> Dictionary:
 		var got := {}
-		for row: Dictionary in rows: got[row[key]] = row
+		for row: Dictionary in rows: got[row.id] = row
 		return got
-	var left: Dictionary = by_name.call(a.told.bodies,"name")
-	var right: Dictionary = by_name.call(b.told.bodies,"name")
-	for name_: String in left:
-		if not right.has(name_): continue
-		if left[name_].fell != right[name_].fell: out.append("%s came down in %s and hung in %s" % [name_,"A" if left[name_].fell else "B","B" if left[name_].fell else "A"])
-		elif absi(int(left[name_].down)-int(right[name_].down)) > 2: out.append("%s: %d down in A, %d in B" % [name_,left[name_].down,right[name_].down])
-	left = by_name.call(a.told.watch,"label")
-	right = by_name.call(b.told.watch,"label")
-	for name_: String in left:
-		if not right.has(name_): continue
+	var when := func(told_: Dictionary, what: String, id: String) -> int:
+		for event: Array in told_.events: if event[1] == what and event[2] == id: return int(event[0])
+		return -1
+	var left: Dictionary = by_id.call(a.seen.told.bodies)
+	var right: Dictionary = by_id.call(b.seen.told.bodies)
+	for id: String in left.merged(right):
+		var name_: String = names.get(id,id)
+		if not left.has(id) or not right.has(id):
+			var there := "A" if left.has(id) else "B"
+			var other := "B" if left.has(id) else "A"
+			var drawn_: bool = _ties(both[other]).foreground.any(func(f: Dictionary) -> bool: return f.id == id)
+			gaps.append("%s was looked at only in %s." % [name_,there] if drawn_ else "%s is only in %s%s." % [name_,there,", and came down" if left.merged(right)[id].fell else ""])
+			continue
+		var x: Dictionary = left[id]
+		var y: Dictionary = right[id]
+		if x.fell != y.fell:
+			var fell: Dictionary = x if x.fell else y
+			out.append("%s came down%s in %s and hung in %s" % [name_," %d" % fell.down if fell.seen else "","A" if x.fell else "B","B" if x.fell else "A"])
+			continue
+		if not x.fell: continue
+		if not x.seen or not y.seen:
+			gaps.append("%s came down in both and can no longer be followed in %s." % [name_,"either" if not x.seen and not y.seen else "A" if not x.seen else "B"])
+			continue
+		if absi(int(x.down)-int(y.down)) > 2: out.append("%s: %d down in A, %d in B" % [name_,x.down,y.down])
+		if absi(int(x.across)-int(y.across)) > 2: out.append("%s: %d across in A, %d in B" % [name_,x.across,y.across])
+		if x.still != y.still: out.append("%s lies still in %s and is still moving in %s" % [name_,"A" if x.still else "B","B" if x.still else "A"])
+		var t: int = when.call(a.seen.told,"fell",id)
+		var u: int = when.call(b.seen.told,"fell",id)
+		if t >= 0 and u >= 0 and absi(t-u) > 10: out.append("%s came down at step %d in A, %d in B" % [name_,t,u])
+		near = near or x.down != y.down or x.across != y.across or t != u
+	var have := func(record: Dictionary) -> Array: return _ties(record).joins.map(func(j: Dictionary) -> String: return j.id)
+	for id: String in have.call(a):
+		if id not in have.call(b) or (id in a.seen.cut) == (id in b.seen.cut): continue
+		out.append("%s let go in %s and held in %s" % [names.get(id,id),"A" if id in a.seen.cut else "B","B" if id in a.seen.cut else "A"])
+	if int(a.seen.ties) != int(b.seen.ties): gaps.append("%d ties in A, %d in B." % [a.seen.ties,b.seen.ties])
+	for i: int in plan_.watch.size():
+		var x: Dictionary = a.seen.told.watch[i] if i < a.seen.told.watch.size() else {}
+		var y: Dictionary = b.seen.told.watch[i] if i < b.seen.told.watch.size() else {}
+		if x.is_empty() or y.is_empty():
+			gaps.append("%s was not counted in both." % plan_.watch[i].label)
+			continue
 		for kind: Array in [["wet","liquid"],["solid","solid"]]:
-			var x: int = left[name_][kind[0]][1]
-			var y: int = right[name_][kind[0]][1]
-			if absi(x-y) > maxi(3,int(left[name_].of)/20): out.append("%s: %s %d left in A, %d in B" % [name_,kind[1],x,y])
-	if a.held != b.held: out.append("%d of %d ties held in A, %d of %d in B" % [a.held,a.ties,b.held,b.ties])
-	if out.is_empty(): out.append("Both came out alike.")
+			var m: int = x[kind[0]][1]
+			var n: int = y[kind[0]][1]
+			if absi(m-n) > maxi(3,int(x.of)/20): out.append("%s: %s %d left in A, %d in B" % [plan_.watch[i].label,kind[1],m,n])
+			near = near or m != n
+	if left.is_empty() and right.is_empty() and plan_.watch.is_empty() and int(a.seen.ties)+int(b.seen.ties) == 0: gaps.append("There was nothing to look at. Watch a place, and try again.")
+	if out.is_empty():
+		if gaps.is_empty(): return PackedStringArray(["Both came out alike%s, under the same plan." % (" within a few cells" if near else "")])
+		out.append("Nothing looked at in both came out otherwise. That does not make them alike:")
+	elif not gaps.is_empty(): out.append("And not all of it can be compared:")
+	out.append_array(gaps)
 	return out
 
 
@@ -359,7 +468,7 @@ func sync() -> void:
 		line.toggled.connect(func(on: bool) -> void: wanted[id] = on)
 		_ui.parts.add_child(line)
 	_ui.seen.text = str(found.error) if found.has("error") else "Keep two versions to see what differs." if found.is_empty() else "No drawn difference." if found.size() == 1 else "From A to B. Ticked parts are taken over."
-	var apart := contrast(slots.A.get("seen",{}),slots.B.get("seen",{})) if ours("A") and ours("B") else PackedStringArray()
+	var apart := contrast(slots.A,slots.B) if ours("A") and ours("B") else PackedStringArray()
 	if not apart.is_empty(): _ui.seen.text = "\n".join(apart)+"\n"+_ui.seen.text
 
 
@@ -368,10 +477,11 @@ func attempt(slot: String, plan_ := {}) -> bool:
 	if record.is_empty(): return false
 	if not ours(slot): return smith.say(_foreign(slot),true)
 	var test: Node = smith.wb.test_play
-	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty(),plan_):
+	if not test.try_version(record,smith.wb.breakable.wanted or not _ties(record).joins.is_empty() or not plan_.is_empty(),plan_):
 		_queue = []
 		return smith.say(str(smith.wb.message),true)
 	_trying = slot
+	_ran = plan_.duplicate(true)
 	_tried = record.origin
 	_serial = test.result_serial
 	return smith.say("Trying version %s. Close the copy to come back." % slot if plan_.is_empty() else "Measuring version %s. It comes back by itself." % slot)
@@ -385,8 +495,12 @@ func refresh() -> void:
 	_trying = ""
 	if not ours(slot) or slots[slot].origin != _tried: return
 	seen.ok = bool(result.get("ok",false)) and not result.get("seen",{}).is_empty()
+	# A receipt stands for the plan it was written under, and for no other.
+	if seen.has("told"):
+		seen.ok = seen.ok and not _ran.is_empty() and seen.told.plan == Witness.plan_id(_ran) and seen.told.acts.size() == _ran.acts.size()
+		seen.plan = _ran
 	slots[slot].seen = seen
-	smith.say("Version %s: %s" % [slot,told(seen).get_slice("\n",0)])
+	smith.say("Version %s: %s" % [slot,told(slots[slot]).get_slice("\n",0)])
 	sync()
 	if not seen.ok: _queue = []
 	if not _queue.is_empty(): _next()
@@ -459,7 +573,7 @@ func show_both() -> void:
 		view.custom_minimum_size = Vector2(440,300)
 		column.add_child(view)
 		var label := Label.new()
-		label.text = "%s · %s" % [slot,told(slots[slot].seen)]
+		label.text = "%s · %s" % [slot,told(slots[slot])]
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.custom_minimum_size.x = 440
 		column.add_child(label)

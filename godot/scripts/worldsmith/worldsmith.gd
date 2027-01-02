@@ -203,6 +203,7 @@ func mount(s: Control, bench: Control) -> void:
 	checks.build(_pages.check)
 	variants.build(_pages.try)
 	wb.paint_editor.cells_operation_finished.connect(_answered)
+	wb.paint_editor.history_action_finished.connect(_history_moved)
 	_deep = [_ui.paint,_ui.rear,_ui.stock,_ui.invert,_ui.edit_row]
 	set_expert(bool(library.choice("expert",false)))
 
@@ -480,6 +481,7 @@ func _carry(had: Dictionary) -> void:
 func select_last() -> void:
 	if last.is_empty(): say("Nothing has been placed on this map yet.",true); return
 	var rows: Array = Groups.of(wb.applied)
+	if not rows.any(func(r: Dictionary) -> bool: return Groups.rect(r) == last.area): say("What was placed last is no longer there. Ctrl+Y may bring it back.",true); return
 	for i: int in range(rows.size()-1,-1,-1):
 		if rows[i].parent.is_empty() and Groups.rect(rows[i]) == last.area: select_piece(rows[i]); return
 	selection.box(last.area)
@@ -524,16 +526,18 @@ func put_instead(asset: Dictionary, at := NOWHERE) -> bool:
 ## Several remembered pieces as one selection.
 func select_pieces(rows: Array) -> void:
 	if rows.is_empty(): return
+	_hold_rows(rows)
+	show_page("select")
+
+
+func _hold_rows(rows: Array) -> void:
 	parts_list.chosen = rows.map(func(r: Dictionary) -> String: return r.id)
-	skip = []
-	behind = {}
-	draft = {}
+	parts_list.taken = hash(rows)
 	var got := Groups.together(rows)
 	selection.whole(got.area,got.masks,got.named)
 	skip = []
 	behind = {}
 	draft = {}
-	show_page("select")
 
 
 func copy_in_hand() -> void:
@@ -1494,6 +1498,22 @@ func place_now() -> bool:
 	return true
 
 
+## Undo or Redo is done, with its last part. What the map remembers of its pieces may be another
+## list now: a piece that went is neither shown nor held, one that stayed stays as it was picked.
+func _history_moved(receipt: Dictionary) -> void:
+	if receipt.remaining_group: return
+	_stale()
+	var stay: Array = parts_list.held()
+	if stay.size() != parts_list.chosen.size() or (not stay.is_empty() and hash(stay) != parts_list.taken):
+		if not stay.is_empty(): _hold_rows(stay)
+		else:
+			parts_list.chosen = []
+			selection.clear()
+			draft = {}
+			if page == "piece": page = "select"
+	if opened: _sync()
+
+
 func _answered(token: int, receipt: Dictionary) -> void:
 	if token != _serial or _waiting.is_empty(): return
 	var job := _waiting
@@ -1522,11 +1542,8 @@ func _answered(token: int, receipt: Dictionary) -> void:
 		# Ready for the next stroke; this one is a piece like any other.
 		brushes.clear()
 		var rows: Array = Groups.of(wb.applied)
-		if not rows.is_empty() and rows[-1].get("recipe",{}).get("kind","") == "brush": parts_list.chosen = [rows[-1].id]
-		if not parts_list.chosen.is_empty():
-			var got := Groups.together(parts_list.held())
-			selection.whole(got.area,got.masks,got.named)
-			draft = {}
+		if not rows.is_empty() and rows[-1].get("recipe",{}).get("kind","") == "brush": _hold_rows([rows[-1]])
+		elif not parts_list.held().is_empty(): _hold_rows(parts_list.held())
 		_sync()
 		say("Placed. Draw the next, or take this one up again. Ctrl+Z takes it back.")
 		return

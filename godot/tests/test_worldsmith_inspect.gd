@@ -127,18 +127,18 @@ func measuring() -> bool:
 		return tries._queue.is_empty() and tries._trying.is_empty(),"both came back"): return false
 	var a: Dictionary = tries.slots.A.seen
 	var b: Dictionary = tries.slots.B.seen
-	print("WS  A\n",tries.told(a),"\nWS  B\n",tries.told(b))
+	print("WS  A\n",tries.told(tries.slots.A),"\nWS  B\n",tries.told(tries.slots.B))
 	if not check(a.get("ok",false) and b.get("ok",false) and a.has("told") and b.has("told"),"both gave a receipt / %s %s" % [a,ui.test_play.last_result]): return false
 	var what := func(seen: Dictionary, kind: String) -> Array: return seen.told.events.filter(func(e: Array) -> bool: return e[1] == kind)
-	check(what.call(a,"asked").size() == 2 and what.call(b,"asked").size() == 2 and a.told.done == 2,"each did the same two things")
+	check(what.call(a,"asked").size() == 2 and what.call(b,"asked").size() == 2 and [a,b].all(func(s: Dictionary) -> bool: return s.told.acts.all(func(r: Dictionary) -> bool: return r.what in ["done","partly"])),"each did the same two things / %s %s" % [a.told.acts,b.told.acts])
 	check(what.call(a,"fell").size() == 1 and what.call(b,"fell").is_empty(),"the load came down in A and stayed in B")
 	check(what.call(a,"fell")[0][0] >= what.call(a,"asked")[0][0],"after its tie was cut, not before")
 	check(what.call(a,"dry").size() == 1 and a.told.watch[0].wet[1]*2 < a.told.watch[0].wet[0],"the chamber ran dry / %s" % [a.told.watch])
 	check(state() == map,"the map is as it was")
-	var load_ := func(seen: Dictionary) -> Dictionary: return seen.told.bodies.filter(func(r: Dictionary) -> bool: return r.name == "load")[0]
+	var load_ := func(seen: Dictionary) -> Dictionary: return seen.told.bodies.filter(func(r: Dictionary) -> bool: return r.id == carrier.hung[0])[0]
 	check(load_.call(a).fell and load_.call(a).down > 10 and load_.call(a).still and load_.call(b).down == 0,"how far it fell, and that it lies still / %s %s" % [load_.call(a),load_.call(b)])
-	var apart: PackedStringArray = tries.contrast(a,b)
-	check(apart.size() == 2 and "load came down in A and hung in B" in apart[0] or "load came down in A and hung in B" in "".join(apart),"what came out otherwise, in words / %s" % [apart])
+	var apart: PackedStringArray = tries.contrast(tries.slots.A,tries.slots.B)
+	check("load came down" in "".join(apart) and "in A and hung in B" in "".join(apart) and "alike" not in "".join(apart),"what came out otherwise, in words / %s" % [apart])
 	# The plan kept, and taken up again with a tie gone.
 	tries.keep_experiment("cut the left one")
 	tries.plan = tries.Witness.fresh()
@@ -149,5 +149,6 @@ func measuring() -> bool:
 	var wet: Array = found("holds back a liquid")
 	if check(wet.size() == 1 and wet[0].sure == "try","it sees what the plug holds back, and that only a try can tell / %s" % [smith.checks.seen.findings.map(func(r: Dictionary) -> String: return r.title)]):
 		check(smith.checks.repair(wet[0].fixes[0]) and smith.page == "try" and tries.plan.acts[0].kind == "open" and tries.plan.watch.size() == 1 and state() == map,"one click makes it a plan, and no more / "+smith._note.text)
-	check(not ui.test_play.seen_ok(a.merged({"told":{"events":[[1,"flew","x"]],"watch":[],"asked":0,"done":0,"bodies":[]}},true)),"a receipt that says something else is not taken")
+	check(not ui.test_play.seen_ok(a.merged({"told":a.told.merged({"events":[[1,"flew","x"]]},true)},true)),"a receipt that says something else is not taken")
+	check(ui.test_play.seen_ok(JSON.parse_string(JSON.stringify(ui.test_play.last_result.seen))),"and the one that came is")
 	return failures.is_empty()

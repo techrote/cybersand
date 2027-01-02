@@ -12,6 +12,7 @@ const ARRANGE := {"left":"Left edges in line","centre":"Middles in line, upright
 
 var smith: Control
 var chosen: Array = []              # ids, in the order they were picked
+var taken := 0                      # what those looked like when they were taken up
 var _ui := {}
 var _shown := -1
 var _filling := false
@@ -158,6 +159,14 @@ func update() -> bool:
 
 func _fill() -> void:
 	_filling = true
+	# What was open stays open, and the list stays where it was scrolled to.
+	var open := {}
+	var todo_: Array = [_ui.tree.get_root()] if _ui.tree.get_root() != null else []
+	while not todo_.is_empty():
+		var item: TreeItem = todo_.pop_back()
+		if item.get_metadata(0) != null and not item.collapsed: open[item.get_metadata(0)] = true
+		todo_.append_array(item.get_children())
+	var at: float = _ui.tree.get_scroll().y
 	_ui.tree.clear()
 	var made := {"":_ui.tree.create_item()}
 	var todo := rows().duplicate()
@@ -169,7 +178,7 @@ func _fill() -> void:
 			item.set_text(0,row.title if not row.title.is_empty() else "Piece")
 			item.set_tooltip_text(0,"%s · %d × %d" % [row.title,row.area[2],row.area[3]])
 			item.set_metadata(0,row.id)
-			item.collapsed = true
+			item.collapsed = not open.has(row.id)
 			made[row.id] = item
 			if row.id in chosen:
 				item.select(0)
@@ -180,6 +189,7 @@ func _fill() -> void:
 		if left.size() == todo.size(): break
 		todo = left
 	_filling = false
+	for bar: Node in _ui.tree.get_children(true): if bar is VScrollBar: bar.set_deferred("value",at)
 
 
 func _picked() -> void:
