@@ -8,6 +8,8 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 
+const ARRANGE := {"left":"Left edges in line","centre":"Middles in line, upright","right":"Right edges in line","top":"Tops in line","middle":"Middles in line, level","bottom":"Feet in line","across":"Evenly apart, across","down":"Evenly apart, down"}
+
 var smith: Control
 var chosen: Array = []              # ids, in the order they were picked
 var _ui := {}
@@ -42,6 +44,9 @@ func build(box: VBoxContainer) -> void:
 	line = smith._row(box)
 	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
 	_ui.restyle = smith._button(line,"Restyle",restyle,"Take it in hand where it stands, to repaint it or put it in a palette. It stays the same piece.")
+	_ui.arrange = smith._choice(box,["Arrange…"]+ARRANGE.values(),func(i: int) -> void:
+		if i > 0: arrange(ARRANGE.keys()[i-1])
+		_ui.arrange.select(0),"Line up or space out the chosen pieces in one step. You see it first.")
 	_ui.link_row = smith._row(box)
 	_ui.update = smith._button(_ui.link_row,"Update…",update,"Take the shelf's present form, in its place. You see it first. What you set on this copy stays set.")
 	_ui.unlink = smith._button(_ui.link_row,"Unlink",unlink,"Make this copy its own. Nothing drawn changes.")
@@ -59,6 +64,7 @@ func sync() -> void:
 	_ui.group.disabled = not smith.selection.area.has_area() or (picked.size() == 1 and smith.pieces.whole == picked[0].id)
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
+	_ui.arrange.visible = tops().size() > 1
 	_ui.restyle.disabled = picked.size() != 1
 	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
@@ -209,6 +215,112 @@ func at(cell: Vector2i, how: int) -> bool:
 	for i: int in line.size(): if chosen == [line[i].id]: now = i
 	choose([line[mini(now+1,line.size()-1)].id])
 	return true
+
+
+func tops() -> Array: return held().filter(func(r: Dictionary) -> bool: return r.parent.is_empty())
+
+
+## Where each chosen piece would stand. {id: how far it moves}.
+func arranged(how: String) -> Dictionary:
+	var all := tops().map(func(r: Dictionary) -> Array: return [r.id,Groups.rect(r)]) as Array
+	var out := {}
+	if all.size() < 2: return out
+	var whole: Rect2i = all[0][1]
+	for row: Array in all: whole = whole.merge(row[1])
+	if how in ["across","down"]:
+		var k := 0 if how == "across" else 1
+		all.sort_custom(func(a: Array, b: Array) -> bool: return a[1].position[k] < b[1].position[k])
+		var used: int = all.reduce(func(n: int, r: Array) -> int: return n+r[1].size[k],0)
+		# The first and the last stay. What lies between them is shared out.
+		var free: int = all[-1][1].end[k]-all[0][1].position[k]-used
+		var at: int = all[0][1].position[k]
+		for i: int in all.size():
+			var by := Vector2i.ZERO
+			by[k] = at+roundi(float(free)*i/(all.size()-1))-all[i][1].position[k]
+			out[all[i][0]] = by
+			at += all[i][1].size[k]
+		return out
+	# In line with the first one that was chosen.
+	var lead: Rect2i = Groups.rect(tops()[0])
+	for row: Array in all:
+		var box: Rect2i = row[1]
+		out[row[0]] = {"left":Vector2i(lead.position.x-box.position.x,0),"right":Vector2i(lead.end.x-box.end.x,0),"centre":Vector2i(lead.get_center().x-box.get_center().x,0),
+			"top":Vector2i(0,lead.position.y-box.position.y),"bottom":Vector2i(0,lead.end.y-box.end.y),"middle":Vector2i(0,lead.get_center().y-box.get_center().y)}[how]
+	return out
+
+
+## The chosen pieces in hand in their new order: each keeps its names and what hangs on it.
+func arrange(how: String) -> bool:
+	var by := arranged(how)
+	if by.is_empty(): return smith.say("Choose two pieces or more. Shift adds.",true)
+	if by.values().all(func(v: Vector2i) -> bool: return v == Vector2i.ZERO): return smith.say("They stand like that already.")
+	smith.select_pieces(tops())
+	if not smith.pick_up(): return false
+	var why: String = smith._tethered()
+	if not why.is_empty(): return smith.say(why,true)
+	var made := spread(smith.draft,smith.selection.area.position,tops(),by)
+	if made.has("error"): return smith.say(made.error,true)
+	smith.move_selected()
+	if smith.lifted.is_empty(): return false
+	smith.source = made.asset
+	smith.layout.base = made.asset
+	if not smith._make(): return false
+	smith.pin_at(made.at)
+	smith._look()
+	smith._sync()
+	return true
+
+
+## A captured set of pieces with each of them moved by its own way. {"asset","at"} or {"error"}.
+func spread(asset: Dictionary, from: Vector2i, pieces_: Array, by: Dictionary) -> Dictionary:
+	var area := Rect2i(Groups.rect(pieces_[0]).position+by[pieces_[0].id],Groups.rect(pieces_[0]).size)
+	for row: Dictionary in pieces_: area = area.merge(Rect2i(Groups.rect(row).position+by[row.id],Groups.rect(row).size))
+	var out := Assembly.fresh("%d pieces" % pieces_.size(),area.size)
+	out.structures.materials = asset.structures.materials.duplicate(true)
+	var taken := {}
+	for row: Dictionary in pieces_:
+		var box := Groups.rect(row)
+		var to: Vector2i = box.position+by[row.id]-area.position
+		for layer: String in row.masks:
+			var got: Array = smith.Capture._cells(smith.planes.bytes(layer,box),Groups.mask(row,layer),box.size,{0:true})
+			if got.is_empty(): continue
+			if layer != "play" and not out.rear.has(layer): out.rear[layer] = {"cells":[],"carve":[],"depth":asset.rear[layer].depth if asset.rear.has(layer) else 0.0,"opacity":1.0}
+			for cell: Array in got:
+				var there := Rect2i(cell[0]+to.x,cell[1]+to.y,cell[2],cell[3])
+				if layer == "play":
+					for y: int in range(there.position.y,there.end.y):
+						for other: Array in taken.get(y,[]): if there.position.x < other[1] and other[0] < there.end.x and other[2] != row.id: return {"error":"“%s” would stand in another of them." % row.title}
+						if not taken.has(y): taken[y] = []
+						taken[y].append([there.position.x,there.end.x,row.id])
+				(out.play if layer == "play" else out.rear[layer]).cells.append([there.position.x,there.position.y,there.size.x,there.size.y,cell[4]])
+	# Parts go with the piece that names them, and keep the order they were taken in.
+	var owner_of := func(key: String, id: String) -> Vector2i:
+		for row: Dictionary in pieces_: if id in row[key]: return by[row.id]
+		return Vector2i.ZERO
+	for table: Array in [["joins","ties"],["foreground","hung"],["regions","zones"]]:
+		for part: Dictionary in asset.structures[table[0]]:
+			var copy := part.duplicate(true)
+			var go: Vector2i = from+owner_of.call(table[1],part.id)-area.position
+			for key: String in ["a","b","box"]:
+				if copy.has(key):
+					copy[key][0] += go.x
+					copy[key][1] += go.y
+			out.structures[table[0]].append(copy)
+	for lamp: Dictionary in asset.lights:
+		var copy := lamp.duplicate(true)
+		var go := from-area.position
+		for row: Dictionary in pieces_: if [int(lamp.at[0])+from.x,int(lamp.at[1])+from.y] in row.lamps: go += by[row.id]; break
+		copy.at = [copy.at[0]+go.x,copy.at[1]+go.y]
+		out.lights.append(copy)
+	out.groups = []
+	var all := rows()
+	for group: Dictionary in asset.get("groups",[]):
+		var top := Groups.top(all,Groups.find(all,group.id))
+		var copy := Groups.moved(group,from+by.get(top.id,Vector2i.ZERO)-area.position)
+		out.groups.append(copy)
+	if out.groups.is_empty(): out.erase("groups")
+	var why := Assembly.problem(out)
+	return {"error":why} if not why.is_empty() else {"asset":Assembly.canonical(out),"at":area.position}
 
 
 func _commit(name: String, after: Array, said: String) -> bool:

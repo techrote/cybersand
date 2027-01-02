@@ -6,7 +6,7 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 
 func exercise() -> bool:
-	var part := part_of(["select","pieces","linked"])
+	var part := part_of(["select","pieces","linked","arrange"])
 	if part == "select": return selecting()
 	current_scene = host
 	take(host)
@@ -18,6 +18,7 @@ func exercise() -> bool:
 	show(Rect2i(400,140,480,270))
 	await frames(3)
 	if part == "linked": return await linked_()
+	if part == "arrange": return await arranging()
 	return await pieces_()
 
 
@@ -326,4 +327,94 @@ func linked_() -> bool:
 	smith.parts_list.unlink()
 	if not await settled_edit("unlinked"): return false
 	check(smith.parts_list.older().is_empty() and not Groups.find(ui.applied.assemblies,ids[1]).has("link"),"unlinked, it is asked no more")
+	return failures.is_empty()
+
+
+## Several pieces lined up or spaced out in one step, each with its own names and links.
+func arranging() -> bool:
+	var Mechanisms := preload("res://scripts/worldsmith/mechanisms.gd")
+	var extent := Vector2i(1024,576)
+	var setup: Dictionary = preload("res://scripts/workbench_setup.gd").fresh(ui._liquids.bridge.default_liquid_policy(),extent)
+	setup.edits = [[0,0,1024,576,40 | 17 << 16],[24,24,976,520,0]]
+	var Layers := preload("res://scripts/depth/workbench_layer_document.gd")
+	var doc := Layers.default_document(extent)
+	doc.presentation.enabled = true
+	if not await open({"setup":setup,"document":Layers.canonical(doc)},"Arrange"): return false
+	await frames(2)
+	show(Rect2i(0,0,1024,576))
+	var things := [Mechanisms.make(Mechanisms.fresh("carrier")).asset,Library.read("res://data/assemblies/water-main-strapped.assembly.json").asset,Mechanisms.make(Mechanisms.fresh("gate")).asset]
+	var spots := [Vector2i(60,60),Vector2i(300,110),Vector2i(520,84)]
+	for i: int in 3:
+		smith.take_in_hand(things[i])
+		if not await put_down(spots[i]): return false
+		await frames(2)
+	var ids: Array = ui.applied.assemblies.map(func(g: Dictionary) -> String: return g.id)
+	var before := whole()
+	var rows: Array = ui.applied.assemblies.duplicate(true)
+	smith.parts_list.choose(ids)
+	check(smith.parts_list.arrange("top"),"tops in line / "+smith._note.text)
+	check(whole() == before and smith.pinned and not smith.lifted.is_empty(),"in hand, and nothing moved yet")
+	check(smith.found.conflicts.is_empty(),"they may / %s" % [smith.found.conflicts.slice(0,2)])
+	check(smith.place_now(),"moved / "+smith._note.text)
+	if not await settled_edit("moved"): return false
+	await frames(2)
+	var now: Array = ui.applied.assemblies
+	check(now.map(func(g: Dictionary) -> String: return g.id) == ids and now.all(func(g: Dictionary) -> bool: return g.area[1] == 60),"the same three, their tops in line / %s" % [now.map(func(g: Dictionary) -> Array: return g.area)])
+	# Every tie went with its own piece and no further.
+	for i: int in 3:
+		var dy: int = now[i].area[1]-rows[i].area[1]
+		for id: String in rows[i].ties:
+			var was: Dictionary = before.structures.joins.filter(func(j: Dictionary) -> bool: return j.id == id)[0]
+			var is_: Dictionary = ui.applied.structures.joins.filter(func(j: Dictionary) -> bool: return j.id == id)[0]
+			check(is_.a == [was.a[0],was.a[1]+dy] and is_.b == [was.b[0],was.b[1]+dy],"tie %s moved with its piece" % id)
+		for id: String in rows[i].zones:
+			var was: Array = before.structures.regions.filter(func(r: Dictionary) -> bool: return r.id == id)[0].box
+			check(ui.applied.structures.regions.filter(func(r: Dictionary) -> bool: return r.id == id)[0].box == [was[0],was[1]+dy,was[2],was[3]],"zone %s too" % id)
+	# Cell for cell what each piece is, at its new height, and nothing else.
+	var width := extent.x
+	var want: PackedByteArray = before.images.play.duplicate()
+	for pass_: int in 2:
+		for i: int in 3:
+			var mask := Groups.mask(rows[i],"play") if rows[i].masks.has("play") else PackedByteArray()
+			var box := Groups.rect(rows[i])
+			for k: int in mask.size():
+				if not mask[k]: continue
+				var from := ((box.position.y+k/box.size.x)*width+box.position.x+k%box.size.x)*3
+				var to: int = from+(int(now[i].area[1])-int(rows[i].area[1]))*width*3
+				for c: int in 3: want[from+c if pass_ == 0 else to+c] = 0 if pass_ == 0 else before.images.play[from+c]
+	check(whole().images.play == want,"Play is exactly that")
+	var moved_ := whole()
+	ui.paint_editor.undo()
+	if not await settled_edit("undone"): return false
+	check(whole() == before and ui.applied.assemblies == rows,"one Undo")
+	ui.paint_editor.redo()
+	if not await settled_edit("redone"): return false
+	check(whole() == moved_,"one Redo")
+	# Evenly apart.
+	smith.parts_list.choose(ids)
+	var by: Dictionary = smith.parts_list.arranged("across")
+	var xs := range(3).map(func(i: int) -> int: return Groups.rect(now[i]).position.x+by[ids[i]].x) as Array
+	check(absi((xs[1]-xs[0]-int(now[0].area[2]))-(xs[2]-xs[1]-int(now[1].area[2]))) <= 1 and by[ids[0]] == Vector2i.ZERO and by[ids[2]] == Vector2i.ZERO,"the gaps are the same, the ends stay / %s" % [xs])
+	# Into one another: refused, and said.
+	check(not smith.parts_list.arrange("left") and "would stand in another" in smith._note.text and whole() == moved_,"never into each other / "+smith._note.text)
+	# A hand that holds Shift goes along one line.
+	smith.take_in_hand(things[1])
+	smith.joining = false
+	move(Vector2i(400,400))
+	var at: Vector2i = smith.corner
+	var event := InputEventMouseMotion.new()
+	event.shift_pressed = true
+	_mouse(event,Vector2i(520,430))
+	check(smith.corner.y == at.y and smith.corner.x != at.x,"along one line / %s %s" % [at,smith.corner])
+	# The plan says where, what to do about it, and what it costs.
+	smith.joining = true
+	smith.one_axis = false
+	smith.corner = Vector2i(4,300)
+	smith._stale()
+	smith._process(0.01)
+	check(smith._ui.plan.item_count > 0 and smith._ui.plan.get_item_metadata(0).box.has_area() and "gives way" in smith._ui.plan.get_item_tooltip(0),"what is in the way, where, and what to do / "+smith._ui.plan.get_item_tooltip(0))
+	var budget: Dictionary = smith.placement.budget(smith.piece)
+	check(budget.play[0] == ui.applied.edits.size() and budget.play[2] > 0 and budget.has("scripted"),"and what it costs / %s" % [budget])
+	budget.play[0] = 32768
+	check("too full" in smith.Placement.budget_line(budget),"which is said before it is refused / "+smith.Placement.budget_line(budget))
 	return failures.is_empty()

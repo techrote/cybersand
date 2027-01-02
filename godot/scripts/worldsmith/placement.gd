@@ -164,6 +164,25 @@ func fence() -> Dictionary:
 		"lights":strata.placed_lights().hash() if layered else 0,"surfaces":strata.surfaces().hash() if layered else 0}
 
 
+## How full the start's lists are, and how much of what is left this piece would take at most.
+func budget(piece := {}) -> Dictionary:
+	var out := {"play":[wb.applied.edits.size(),Setup.MAX_STAMPS,0]}
+	if is_instance_valid(wb.strata) and wb.strata.has_document(): for id: String in Assembly.REAR: out[id] = [Document.plane(wb.strata._document,id).rectangles.size(),Document.MAX_RECTANGLES,0]
+	if not piece.is_empty():
+		out.play[2] = piece.play.cells.size()+piece.play.carve.size()
+		for id: String in piece.rear: if out.has(id): out[id][2] = piece.rear[id].cells.size()+piece.rear[id].carve.size()
+	return out
+
+
+static func budget_line(all: Dictionary, always := false) -> String:
+	var out := PackedStringArray()
+	for id: String in all:
+		var row: Array = all[id]
+		if row[0]+row[2] > row[1]: out.append("%s is too full: %d of %d, and this may take %d." % [Assembly.OWNER_NAMES[id],row[0],row[1],row[2]])
+		elif always or (row[2] > 0 and row[0]+row[2] > row[1]*0.7): out.append("%s %d%% full%s" % [Assembly.OWNER_NAMES[id],row[0]*100/row[1],", %d%% with this" % ((row[0]+row[2])*100/row[1]) if row[2] > 0 else ""])
+	return " · ".join(out)
+
+
 ## What stands in the way of any placement just now, whatever the piece.
 func obstacle() -> String:
 	if wb.applied.is_empty(): return "Open a map first."

@@ -80,6 +80,9 @@ var again := false
 var found := {}                     # the last survey
 var meeting := {}                   # the nearest two sockets, and why not if they would not join
 var joining := true
+var snaps := {"sockets":true,"edges":true,"surfaces":false}
+var one_axis := false               # Shift held: along one line only
+var _axis_from := NOWHERE
 var pinned := false                 # laid out where it was drawn; the pointer does not carry it
 var _shape_key := 0
 var _refusal := ""                  # the map's last no, and the place it was said about
@@ -246,6 +249,20 @@ func close() -> void:
 		for control: Control in studio.paint_controls: control.visible = not studio.scene_mode
 		studio.reflow()
 		studio.left.get_parent().scroll_vertical = 0
+
+
+## The few keys that matter right now, for the corner of the view.
+func hint() -> String:
+	match page:
+		"select":
+			if not selection.area.has_area(): return {"piece":"Click a piece · again for its part · Shift adds","mask":"Paint · Ctrl takes away","same":"Click a colour · Alt for any finish"}.get(tool,"Drag · Shift adds · Ctrl takes away")
+			return "Enter look inside · G move · Ctrl+D copy · Ctrl+G group · Delete clear"
+		"place":
+			if layout.mode == "run": return "Pull a square to change it · drag on from the end · Shift+click for a branch · Enter places · Esc" if layout.points.size() > 1 else "Drag a route"
+			return "Click places · R turn · M mirror · Shift one axis · arrows nudge · End drop · Esc"
+		"brush": return ("Paint what stays · Ctrl unpins" if brushes.pinning else "Paint what stays open · Ctrl takes off" if brushes.clearing else "Pull a handle" if brushes.bending else "Enter places · Esc drops it") if not brushes.made.is_empty() else "Draw a stroke"
+		"check": return "Double-click a line to go there"
+	return ""
 
 
 func cancel() -> void:
@@ -1128,6 +1145,8 @@ func _build_place(box: VBoxContainer) -> void:
 	_ui.any = _button(line,"Any support",func() -> void:
 		policy.any_support = _ui.any.button_pressed
 		_stale(),"Let a hanging tie hold on to a different solid than it was made for, and let a fitting hang on nothing",true)
+	_ui.snaps = _row(box)
+	for id: String in snaps: _ui["snap_"+id] = _button(_ui.snaps,id.capitalize(),func() -> void: snaps[id] = _ui["snap_"+id].button_pressed,{"sockets":"Go to a socket that fits","edges":"Line up with the edges and middles of pieces near by","surfaces":"Come down the last few cells to what is below"}[id],true)
 	_ui.reach = _button(line,"Find support",func() -> void:
 		if corner == NOWHERE: say("Hold it where it should hang first.",true); return
 		var got := placement.reach_support(corner)
@@ -1151,7 +1170,15 @@ func _build_place(box: VBoxContainer) -> void:
 		for id: String in _off_depth(): wb.strata.set_layer_settings(id,{"depth":float(piece.rear[id].depth)})
 		_stale(),"The rear layers of this map stand at another depth than the piece was made for, so its rear parts would sit beside its front. This moves the whole layer.")
 	_ui.counts = _text(box,2)
-	_ui.trouble = _text(box,4)
+	_ui.trouble = _text(box,3)
+	_ui.plan = ItemList.new()
+	_ui.plan.custom_minimum_size.y = 74
+	_ui.plan.focus_mode = FOCUS_NONE
+	_ui.plan.tooltip_text = "What is in the way. Click one to go there."
+	_ui.plan.item_selected.connect(func(i: int) -> void:
+		var row: Dictionary = _ui.plan.get_item_metadata(i)
+		if row.box.has_area(): look_at(row.box))
+	box.add_child(_ui.plan)
 	line = _row(box)
 	_ui.go = _button(line,"Place",place_now,"Click on the map, or Enter")
 	_ui.go.modulate = Overlay.MINT
@@ -1275,6 +1302,8 @@ func _sync_place() -> void:
 	layout.sync()
 	_sync_shape()
 	_ui.joining.set_pressed_no_signal(joining)
+	_ui.snaps.visible = expert and joining
+	for id: String in snaps: _ui["snap_"+id].set_pressed_no_signal(snaps[id])
 	_ui.linked.visible = not shelf.is_empty() and lifted.is_empty() and layout.mode == "one"
 	_ui.linked.set_pressed_no_signal(linked)
 	_ui.fit_row.visible = source.has("fit") and (lifted.is_empty() or lifted.get("instead",false))
@@ -1400,14 +1429,33 @@ func _report() -> void:
 	for id: String in found.counts: for key: String in sums: sums[key] += found.counts[id][key]
 	_ui.counts.text = "%d new · %d replaced\n%d kept · %d opened" % [sums.added,sums.replaced,sums.kept,sums.cleared]
 	var told := PackedStringArray()
-	for row: Dictionary in found.conflicts.slice(0,4): told.append("✕ "+(Assembly.OWNER_NAMES[row.owner]+": " if row.owner in Assembly.OWNER_NAMES else "")+row.why)
 	for line: String in found.notes.slice(0,4): told.append("· "+line)
+	var full := Placement.budget_line(placement.budget(piece),expert)
+	if not full.is_empty(): told.append("· "+full)
 	_ui.trouble.text = "\n".join(told)
+	_ui.plan.clear()
+	_ui.plan.visible = not found.conflicts.is_empty()
+	for row: Dictionary in found.conflicts.slice(0,24):
+		var i: int = _ui.plan.add_item("✕ "+(Assembly.OWNER_NAMES[row.owner]+": " if row.owner in Assembly.OWNER_NAMES else "")+row.why)
+		_ui.plan.set_item_custom_fg_color(i,Overlay.CORAL)
+		_ui.plan.set_item_metadata(i,row)
+		_ui.plan.set_item_tooltip(i,row.why+(" At %d, %d." % [row.box.position.x,row.box.position.y] if row.box.has_area() else "")+remedy(row))
 	_ui.go.disabled = not found.conflicts.is_empty() or wb.busy()
 	# What an owner said last stays to be read until the piece is moved.
 	if not _refusal.is_empty() and corner == _refused_at and found.conflicts.is_empty(): say(_refusal,true); return
 	_refusal = ""
 	say("Ready. Click places it." if found.conflicts.is_empty() else "It cannot go here yet.",not found.conflicts.is_empty())
+
+
+# What an author could do about it, in the words of the page.
+func remedy(row: Dictionary) -> String:
+	if "already taken" in row.why: return "\nMove it, or choose below the palette what gives way."
+	if "fixed to the hull" in row.why: return "\nMark a zone there as fixed in Structures."
+	if "at its support" in row.why: return "\nMove it under what it was made for, press Find support, or allow Any support."
+	if "sit on" in row.why: return "\nBring it to a surface with Snap on, or allow Any support."
+	if "protected" in row.why: return "\nThe map's author protected this. Leave it out, or lift the protection where it was set."
+	if "lamps" in row.why: return "\nUntick the lamps of the piece, or take others away."
+	return ""
 
 
 func place_now() -> bool:
@@ -1512,17 +1560,30 @@ func drag_box() -> Rect2i:
 func _aim(cell: Vector2i) -> void:
 	if pinned: return
 	var to := cell-Assembly.origin_of(piece)+nudge
+	if one_axis and corner != NOWHERE:
+		if _axis_from == NOWHERE: _axis_from = corner
+		if absi(to.x-_axis_from.x) >= absi(to.y-_axis_from.y): to.y = _axis_from.y
+		else: to.x = _axis_from.x
+	else: _axis_from = NOWHERE
 	if snap > 1: to = Vector2i((Vector2(to)/snap).round())*snap
 	meeting = {}
 	guides = []
+	if one_axis:
+		if to != corner:
+			corner = to
+			_rest = 0.0
+		return
 	if nudge == Vector2i.ZERO:
-		var near := placement.meets(to,placement.sockets_here()) if joining else []
+		var near := placement.meets(to,placement.sockets_here()) if joining and snaps.sockets else []
 		if not near.is_empty():
 			meeting = near[0]
 			if meeting.why.is_empty(): to = meeting.corner
 		elif joining:
 			var seated := placement.seat(to)
-			if seated == to: to = _line_up(to)
+			if seated == to and snaps.surfaces:
+				var down := placement.fall(to)
+				if down > 0 and down <= 6: seated = to+Vector2i(0,down)
+			if seated == to and snaps.edges: to = _line_up(to)
 			to = seated if seated != to and guides.is_empty() else to
 	if to == corner: return
 	corner = to
@@ -1561,7 +1622,9 @@ func world_input(event: InputEvent) -> bool:
 		if cell.x >= 0: drag = {"from":cell,"to":cell,"plan":true}
 		return true
 	if event is InputEventMouseMotion:
-		if page == "place" and cell.x >= 0: _aim(cell)
+		if page == "place" and cell.x >= 0:
+			one_axis = event.shift_pressed
+			_aim(cell)
 		elif not drag.is_empty() and cell.x >= 0:
 			if drag.has("dab"):
 				var why := selection.dab(drag.to,cell,mask_size,drag.dab)

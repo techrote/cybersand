@@ -82,6 +82,7 @@ func _label(at: Vector2, text: String, ink: Color) -> void:
 func _draw() -> void:
 	if smith == null or smith.wb.applied.is_empty(): return
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+	if smith.page == "place" and smith.snap > 1 and smith.corner != smith.NOWHERE: _grid()
 	_selection()
 	match smith.page:
 		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
@@ -95,6 +96,28 @@ func _draw() -> void:
 			for row: Dictionary in smith.variants.plan.watch:
 				_frame(_box(Assembly.rect(row.box)),SKY)
 				_label(_box(Assembly.rect(row.box)).position-Vector2(0,5),row.label,SKY)
+	_hint()
+
+
+# The grid the piece goes by, near it and no further.
+func _grid() -> void:
+	var n: int = smith.snap
+	var unit := (to_screen(Vector2.RIGHT)-to_screen(Vector2.ZERO)).x
+	if unit*n < 5.0 or smith.piece.is_empty(): return
+	var near := Rect2i(smith.corner,Assembly.size_of(smith.piece)).grow(n*4)
+	var a := Vector2i((Vector2(near.position)/n).floor())*n
+	for x: int in range(a.x,near.end.x,n): draw_line(to_screen(Vector2(x,near.position.y)),to_screen(Vector2(x,near.end.y)),Color(MINT,0.10),1.0)
+	for y: int in range(a.y,near.end.y,n): draw_line(to_screen(Vector2(near.position.x,y)),to_screen(Vector2(near.end.x,y)),Color(MINT,0.10),1.0)
+
+
+func _hint() -> void:
+	var text: String = smith.hint()
+	if text.is_empty(): return
+	var view: Rect2 = smith.wb.host.view_content_rect()
+	var font := get_theme_default_font()
+	var at := Vector2(view.position.x+10.0,minf(view.end.y,size.y)-10.0)
+	draw_rect(Rect2(at-Vector2(6,14),Vector2(font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+12,20)),Color(0.03,0.05,0.07,0.7))
+	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("9fb6c6"))
 
 
 func _selection() -> void:

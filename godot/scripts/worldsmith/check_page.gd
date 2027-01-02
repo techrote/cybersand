@@ -76,6 +76,8 @@ func sync() -> void:
 	if seen.has("error"): smith.say(seen.error,true); return
 	var s: Dictionary = seen.sums
 	_ui.sum.text = "%d%% open · %s\n%d bodies · %d ties · %d joints" % [s.open*100/maxi(1,s.of),", ".join(s.stocks.slice(0,2).map(func(r: Array) -> String: return smith._stock_name(r[0]))),seen.bodies.size(),seen.ties.size(),seen.joints.size()]
+	_ui.sum.tooltip_text = smith.Placement.budget_line(smith.placement.budget(),true)
+	if smith.expert: _ui.sum.text += "\n"+_ui.sum.tooltip_text
 	for row: Dictionary in seen.findings:
 		var i: int = _ui.list.add_item("%s  %s" % [["✕","!","·"][row.rank],row.title])
 		_ui.list.set_item_tooltip(i,row.why)
