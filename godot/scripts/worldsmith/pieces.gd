@@ -41,6 +41,10 @@ func build(box: VBoxContainer) -> void:
 		if held().size() == 1: smith._name_dialog(held()[0].title,rename),"Another name for it")
 	line = smith._row(box)
 	_ui.rework = smith._button(line,"Rework",rework,"Take it up again as it was made: a run by its corners, a stroke by its numbers, a mechanism by its size. It stays the same piece.")
+	_ui.link_row = smith._row(box)
+	_ui.update = smith._button(_ui.link_row,"Update…",update,"Take the shelf's present form, in its place. You see it first. What you set on this copy stays set.")
+	_ui.unlink = smith._button(_ui.link_row,"Unlink",unlink,"Make this copy its own. Nothing drawn changes.")
+	_ui.older = smith._button(_ui.link_row,"Next older",next_older,"Go to the next copy here that the shelf has moved on from")
 	_ui.knobs = VBoxContainer.new()
 	box.add_child(_ui.knobs)
 
@@ -55,7 +59,93 @@ func sync() -> void:
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
 	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
+	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
+	var old := older()
+	_ui.link_row.visible = not link.is_empty() or not old.is_empty()
+	_ui.update.disabled = link.is_empty() or not (picked[0].id in old)
+	_ui.unlink.disabled = link.is_empty()
+	_ui.older.disabled = old.is_empty()
+	_ui.older.text = "%d older" % old.size()
 	_settings()
+
+
+# ---- the shelf a piece came from -------------------------------------------------------------
+
+## What a linked copy remembers: which piece, as it was then, and how it was turned and set.
+static func link_of(shelf: Dictionary, source: Dictionary, piece: Dictionary, how: Dictionary) -> Dictionary:
+	return {"title":shelf.title,"digest":shelf.digest,"knobs":source.get("knobs",[]).map(func(k: Dictionary) -> Array: return [k.label,k.value]),"cells":drawn(piece)}.merged(how)
+
+
+static func drawn(asset: Dictionary) -> int:
+	var size := Assembly.size_of(asset)
+	var all := [size]
+	for layer: Dictionary in [asset.play]+["background","scripted","effects"].filter(func(id: String) -> bool: return asset.rear.has(id)).map(func(id: String) -> Dictionary: return asset.rear[id]): all.append(hash(Assembly.raster({"cells":layer.cells,"carve":[]},size)))
+	return hash(all)
+
+
+func _on_shelf(title: String) -> Dictionary:
+	for entry: Dictionary in smith.library.entries if not smith.library.entries.is_empty() else smith.library.refresh(): if entry.kind == "piece" and entry.title == title and entry.error.is_empty(): return entry
+	return {}
+
+
+## Linked copies the shelf has another form of now. Files are read again only when they changed.
+func older() -> Array:
+	var out := []
+	if not rows().any(func(r: Dictionary) -> bool: return r.has("link")): return out
+	smith.library.refresh()
+	for row: Dictionary in rows():
+		if not row.has("link"): continue
+		var entry := _on_shelf(row.link.title)
+		if not entry.is_empty() and smith.library.digest_of(entry) != row.link.digest: out.append(row.id)
+	return out
+
+
+func next_older() -> void:
+	var old := older()
+	if old.is_empty(): return
+	var at: int = old.find(chosen[0]) if chosen.size() == 1 else -1
+	choose([old[(at+1)%old.size()]])
+	smith.look_at(Groups.rect(held()[0]))
+	smith._sync()
+
+
+func unlink() -> bool:
+	if held().size() != 1: return false
+	var after := rows().duplicate(true)
+	Groups.find(after,chosen[0]).erase("link")
+	return _commit("Unlink "+held()[0].title,after,"Its own piece now. The shelf no longer matters to it.")
+
+
+## The shelf's present form in hand where the old one stands. What was set on this copy stays;
+## what was left as it came takes the new default.
+func update() -> bool:
+	if held().size() != 1 or not held()[0].has("link"): return false
+	var row: Dictionary = held()[0]
+	var link: Dictionary = row.link
+	var entry := _on_shelf(link.title)
+	if entry.is_empty(): return smith.say("“%s” is not on the shelf any more. This copy stays as it is." % link.title,true)
+	var got := smith.Library.read(entry.path) as Dictionary
+	if got.has("error"): return smith.say(got.error,true)
+	var fresh: Dictionary = got.asset
+	var values := {}
+	for i: int in fresh.get("knobs",[]).size():
+		for k: int in row.get("knobs",[]).size():
+			if row.knobs[k].label != fresh.knobs[i].label: continue
+			var came: Variant = null
+			for pair: Array in link.get("knobs",[]): if pair[0] == row.knobs[k].label: came = pair[1]
+			var now: Variant = reads(row.knobs[k],row)
+			if now != null and (came == null or not is_equal_approx(float(now),float(came))): values[i] = now
+	var made := Assembly.modules(Assembly.without(Assembly.repainted(Assembly.tuned(fresh,values),link.get("swaps",{})),link.get("left_out",[])),int(link.get("modules",1)))
+	if made.has("asset"): made = Assembly.turned(made.asset,int(link.turns),bool(link.mirror))
+	if made.has("error"): return smith.say("The new form cannot stand like this one: "+made.error,true)
+	if not smith.pick_up(): return false
+	var mine: bool = drawn(smith.draft) != int(link.get("cells",0))
+	if not smith.put_instead(made.asset): return false
+	smith.lifted.same = true
+	smith.lifted.link = link_of({"title":link.title,"digest":Assembly.digest(fresh)},fresh,made.asset,{"turns":link.turns,"mirror":link.mirror,"modules":link.modules,"swaps":link.swaps,"left_out":link.left_out})
+	smith._sync()
+	smith.say("The shelf's “%s” as it is now.%s%s Enter takes it." % [link.title," Your %d %s stay." % [values.size(),"setting" if values.size() == 1 else "settings"] if not values.is_empty() else ""," You have drawn in this copy, and that would go." if mine else ""],mine)
+	return true
 
 
 func _fill() -> void:

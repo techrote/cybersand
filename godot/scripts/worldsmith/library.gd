@@ -82,6 +82,13 @@ static func read(path: String) -> Dictionary:
 	return Assembly.decode(file.get_as_text())
 
 
+func digest_of(entry: Dictionary) -> String:
+	if not entry.has("digest"):
+		var got := read(entry.path)
+		entry.digest = Assembly.digest(got.asset) if got.has("asset") else ""
+	return entry.digest
+
+
 ## {"path"} or {"error"}. An existing piece is replaced only when that is what was asked for.
 func save(asset: Dictionary, picture: Image, replace := false) -> Dictionary:
 	var why := Assembly.problem(asset)

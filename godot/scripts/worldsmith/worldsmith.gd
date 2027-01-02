@@ -67,6 +67,8 @@ var modules := 1
 var left_out: Array = []
 var swaps := {}                     # stock painted over, "layer:value" -> value
 var policy: Dictionary = Placement.POLICY.duplicate()
+var shelf := {}                     # where the piece in hand came from: {title, digest}
+var linked := false                 # placed copies remember that
 var corner := NOWHERE
 var nudge := Vector2i.ZERO
 var snap := 1
@@ -893,7 +895,7 @@ func place_entry() -> void:
 		_:
 			var got := Library.read(entry.path)
 			if got.has("error"): say(got.error,true); return
-			take_in_hand(got.asset)
+			take_in_hand(got.asset,false,{"title":got.asset.title,"digest":Assembly.digest(got.asset)})
 
 
 func _more(i: int) -> void:
@@ -1022,6 +1024,7 @@ func _build_place(box: VBoxContainer) -> void:
 		say(got.line),"Hang its ties from the first fixed thing in their line, here. Moving it on lets go of that again.")
 	line = _row(box)
 	_ui.snap = _choice(line,SNAPS.map(func(n: int) -> String: return "Free" if n == 1 else "Grid %d" % n),func(i: int) -> void: snap = SNAPS[i],"Where its corner may stand")
+	_ui.linked = _button(line,"Linked",func() -> void: linked = _ui.linked.button_pressed,"The copy remembers which piece of the shelf it is. When that one is changed, this map stays as it is, and you are offered the change.",true)
 	_ui.joining = _button(line,"Snap",func() -> void:
 		joining = _ui.joining.button_pressed
 		meeting = {},"Go to a socket that fits, or to the surface a mount sits on. Off: free.",true)
@@ -1040,8 +1043,9 @@ func _build_place(box: VBoxContainer) -> void:
 	_button(line,"Let go",cancel,"Esc")
 
 
-func take_in_hand(asset: Dictionary, moving := false) -> void:
+func take_in_hand(asset: Dictionary, moving := false, from := {}) -> void:
 	if not moving: lifted = {}
+	shelf = from
 	source = asset.duplicate(true)
 	turns = 0
 	mirror = false
@@ -1129,6 +1133,8 @@ func _sync_place() -> void:
 	layout.sync()
 	_sync_shape()
 	_ui.joining.set_pressed_no_signal(joining)
+	_ui.linked.visible = not shelf.is_empty() and lifted.is_empty() and layout.mode == "one"
+	_ui.linked.set_pressed_no_signal(linked)
 	_ui.fit_row.visible = source.has("fit") and (lifted.is_empty() or lifted.get("instead",false))
 	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
 	for child: Node in _ui.hold.get_children():
@@ -1267,7 +1273,10 @@ func place_now() -> bool:
 		_look()
 		return false
 	if page == "brush": brushes.sealed()
-	var plan := placement.prepare(corner,policy)
+	var how := policy.duplicate()
+	if linked and not shelf.is_empty() and lifted.is_empty() and layout.mode == "one": how.link = Pieces.link_of(shelf,source,piece,{"turns":turns,"mirror":mirror,"modules":modules,"swaps":swaps,"left_out":left_out})
+	elif lifted.has("link"): how.link = lifted.link
+	var plan := placement.prepare(corner,how)
 	if not plan.ok:
 		found = plan
 		_report()

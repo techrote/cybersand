@@ -508,6 +508,7 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			var copy := g.duplicate(true)
 			if copy.parent.is_empty(): copy.parent = "whole"
 			return copy)).map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
+		if policy.has("link"): plan.groups[0].link = policy.link.duplicate(true)
 	elif _asset.has("groups"): plan.groups = _asset.groups.map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
 	plan.surfaces = {}
 	if _asset.has("surfaces") and policy.surfaces != "keep":

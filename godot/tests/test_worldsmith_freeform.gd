@@ -6,7 +6,8 @@ const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 
 func exercise() -> bool:
-	if part_of(["select","pieces"]) == "select": return selecting()
+	var part := part_of(["select","pieces","linked"])
+	if part == "select": return selecting()
 	current_scene = host
 	take(host)
 	if not host.paused: ui.toggle_pause()
@@ -16,6 +17,7 @@ func exercise() -> bool:
 	planes = smith.planes
 	show(Rect2i(400,140,480,270))
 	await frames(3)
+	if part == "linked": return await linked_()
 	return await pieces_()
 
 
@@ -250,4 +252,78 @@ func pieces_() -> bool:
 	smith.library.keep_way("quiet",smith.layout.way())
 	smith.policy.overlap = "refuse"
 	check(smith.layout.use_way(Library.new().ways().quiet) and smith.policy.overlap == "keep","a kept way comes back")
+	return failures.is_empty()
+
+
+## Copies that remember their shelf piece. Changing that piece reaches into no map; each copy is
+## offered the change, keeps its name, and keeps what was set on it.
+func linked_() -> bool:
+	var Mechanisms := preload("res://scripts/worldsmith/mechanisms.gd")
+	var recipe := Mechanisms.fresh("carrier")
+	recipe.params.width = 60
+	var asset: Dictionary = Mechanisms.make(recipe).asset
+	asset.title = "My carrier"
+	check(smith.library.save(asset,null).has("path"),"on the shelf")
+	var start := whole()
+	var ids := []
+	var at: Array = []
+	smith.linked = true
+	for n: int in 3:
+		smith.show_page("shelf")
+		smith.fill_shelf()
+		for i: int in smith._ui.items.item_count: if smith._ui.items.get_item_metadata(i).title == "My carrier": smith._ui.items.select(i)
+		smith.linked = n < 2
+		smith.place_entry()
+		if n == 1: key(KEY_M)
+		var spot := Vector2i(-1,-1)
+		for y: int in range(40,640,12): for x: int in range(60,1400,12): if spot.x < 0 and smith.placement.survey(Vector2i(x,y),smith.policy).conflicts.is_empty(): spot = Vector2i(x,y)
+		if not check(spot.x >= 0,"room for copy %d" % n): return false
+		if not await put_down(spot): return false
+		await frames(2)
+		ids.append(ui.applied.assemblies[-1].id)
+		at.append(spot)
+	check(ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.has("link")).size() == 2,"two are linked, one is its own")
+	check(smith.parts_list.older().is_empty(),"none is older than the shelf")
+	# One copy gets a setting of its own.
+	smith.parts_list.turn(ids[0],1,7.0)
+	if not await settled_edit("set"): return false
+	var before := whole()
+	# The shelf moves on: another drop, and another load as it comes.
+	recipe.params.drop = 84
+	var next: Dictionary = Assembly.tuned(Mechanisms.make(recipe).asset,{1:3.0})
+	next.title = "My carrier"
+	check(smith.library.save(next,null,true).has("path"),"changed on the shelf")
+	check(whole() == before,"no map is touched by that")
+	smith.show_page("select")
+	check(smith.parts_list.older() == ids.slice(0,2),"both linked copies are offered it / %s" % [smith.parts_list.older()])
+	smith.parts_list.next_older()
+	check(smith.parts_list.chosen == [ids[0]] and smith.parts_list.update(),"the first, looked at / "+smith._note.text)
+	check(whole() == before and "1 setting stay" in smith._note.text.replace("settings","setting"),"still nothing changed, and it says what stays / "+smith._note.text)
+	smith._process(0.01)
+	check(smith.found.conflicts.is_empty() and smith.place_now(),"taken / %s" % [smith.found.conflicts.slice(0,2)])
+	if not await settled_edit("updated"): return false
+	await frames(2)
+	var row := Groups.find(ui.applied.assemblies,ids[0])
+	var load_ := func(r: Dictionary) -> Dictionary: return ui.applied.structures.foreground.filter(func(f: Dictionary) -> bool: return f.id in r.hung)[0]
+	check(not row.is_empty() and load_.call(row).mass == 7.0 and row.area[3] == next.size[1],"the same copy in the new form, with its own load / %s" % [load_.call(row).mass])
+	check(smith.parts_list.older() == [ids[1]],"the other still waits for its author")
+	check(ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.id in ids).size() == 3,"three copies, as before")
+	# The mirrored one takes it mirrored, and the new default, since nobody set it.
+	smith.parts_list.choose([ids[1]])
+	check(smith.parts_list.update(),"the mirrored one / "+smith._note.text)
+	smith._process(0.01)
+	if smith.found.conflicts.is_empty():
+		smith.place_now()
+		if not await settled_edit("updated too"): return false
+		await frames(2)
+		row = Groups.find(ui.applied.assemblies,ids[1])
+		check(load_.call(row).mass == 3.0 and row.link.mirror == true,"mirrored still, with the new load / %s" % [load_.call(row).mass])
+		ui.paint_editor.undo()
+		if not await settled_edit("undone"): return false
+		check(Groups.find(ui.applied.assemblies,ids[1]).link.digest != Assembly.digest(next) and smith.parts_list.older() == [ids[1]],"one Undo, and it waits again")
+	else: smith.cancel()
+	smith.parts_list.choose([ids[1]])
+	smith.parts_list.unlink()
+	if not await settled_edit("unlinked"): return false
+	check(smith.parts_list.older().is_empty() and not Groups.find(ui.applied.assemblies,ids[1]).has("link"),"unlinked, it is asked no more")
 	return failures.is_empty()
