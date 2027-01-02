@@ -11,7 +11,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const KEY := "assemblies"
 const MOST := 512
 const KEYS := ["id","title","parent","area","masks","ties","hung","zones","lamps","sockets"]
-const OPTIONAL := ["piece","recipe","knobs","link"]
+const OPTIONAL := ["piece","recipe","knobs","link","crew"]     # crew: the map's own numbers of the machines in it
 const LAYERS := ["play","background","scripted","effects"]
 const MASK_BYTES := 262144
 const RECIPE_BYTES := 524288
@@ -86,6 +86,7 @@ static func problem(rows: Variant, extent: Vector2i) -> String:
 		if row.has("recipe") and (not row.recipe is Dictionary or JSON.stringify(row.recipe).length() > RECIPE_BYTES): return "A piece has an unreadable recipe."
 		if row.has("link") and (not row.link is Dictionary or not row.link.get("title") is String or not row.link.get("digest") is String or JSON.stringify(row.link).length() > 16384): return "A piece has an unreadable link to the shelf."
 		if row.has("piece") and (not row.piece is String or row.piece.length() > 64): return "A piece has an unreadable origin."
+		if row.has("crew") and (not row.crew is Array or row.crew.is_empty() or row.crew.size() > 64 or not row.crew.all(func(n: Variant) -> bool: return Setup._integer(n,1,2147483646))): return "A piece has unreadable machines."
 		if row.has("knobs") and (not row.knobs is Array or row.knobs.size() > 16): return "A piece has unreadable settings."
 	for row: Dictionary in rows:
 		var up: String = row.parent
@@ -113,6 +114,7 @@ static func canonical(rows: Array) -> void:
 		for key: String in ["recipe","link"]: if row.has(key): row[key] = plain(row[key])
 		for knob: Dictionary in row.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 		row.area = Array(PackedInt32Array(row.area))
+		if row.has("crew"): row.crew = Array(PackedInt32Array(row.crew))
 		for i: int in row.lamps.size(): row.lamps[i] = Array(PackedInt32Array(row.lamps[i]))
 		for socket: Dictionary in row.sockets:
 			socket.at = Array(PackedInt32Array(socket.at))
@@ -174,6 +176,7 @@ static func together(rows: Array) -> Dictionary:
 	for row: Dictionary in rows:
 		for id: String in row.ties+row.hung: out.named["tie:"+id] = true
 		for id: String in row.zones: out.named["zone:"+id] = true
+		for id: int in row.get("crew",[]): out.named["crew:%d" % id] = true
 		for p: Array in row.lamps: out.named["lamp:%d,%d" % [p[0],p[1]]] = true
 	return out
 
@@ -200,8 +203,9 @@ static func renamed(rows: Array, names: Dictionary, ids := {}) -> Array:
 		out.id = own[row.id]
 		out.parent = own.get(row.parent,"")
 		for key: String in ["ties","hung","zones"]: out[key] = row[key].map(func(id: String) -> String: return names.get(id,id))
+		if out.has("crew"): out.crew = row.crew.map(func(id: int) -> int: return names.get("crew:%d" % id,id))
 		for knob: Dictionary in out.get("knobs",[]):
-			knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+			knob.ids = knob.ids.map(func(id: String) -> String: return "crew:%d" % names[id] if knob.part == "crew" and names.has(id) else str(names.get(id,id)))
 			if knob.has("with"): knob.with = names.get(knob.with,knob.with)
 		return out)
 

@@ -1760,6 +1760,9 @@ func _exit_tree() -> void:
 
 # On edits, build other actors at their actual positions while leaving the
 # saved spawn recipe intact. A deliberate restore/load uses saved spawns.
+# Machines that start where the document says, and not where one of that number was.
+var apply_anew: Array = []
+
 func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
@@ -1886,7 +1889,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			if saved.has("boat"): definition.pixelboat_state = saved.boat.duplicate(true)
 	if preserve:
 		for a: Dictionary in definitions:
-			if int(a.instance_id) == reset_id: continue
+			if int(a.instance_id) == reset_id or int(a.instance_id) in apply_anew: continue
 			if host.physical_actor_session != null:
 				var existing_pose: Dictionary = host.physical_actor_session.capture_workbench_assembly(int(a.instance_id))
 				if not str(existing_pose.get("pose_error","")).is_empty():

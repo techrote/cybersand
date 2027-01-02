@@ -55,7 +55,7 @@ func _initialize() -> void:
 
 func refusals(base: Dictionary) -> void:
 	for row: Array in [
-		["another format",func(a: Dictionary) -> void: a.format = "x"],["a newer version",func(a: Dictionary) -> void: a.version = 3],
+		["another format",func(a: Dictionary) -> void: a.format = "x"],["a newer version",func(a: Dictionary) -> void: a.version = Assembly.VERSION+1],
 		["an unknown field",func(a: Dictionary) -> void: a.script = "quit()"],["a missing field",func(a: Dictionary) -> void: a.erase("lights")],
 		["a newer catalogue",func(a: Dictionary) -> void: a.looks = 99],["too large",func(a: Dictionary) -> void: a.size = [2049,2]],
 		["fractional size",func(a: Dictionary) -> void: a.size = [40.5,24]],["cells outside",func(a: Dictionary) -> void: a.play.cells[0][2] = 41],

@@ -4,6 +4,7 @@ extends RefCounted
 ## pointer move can afford; `prepare` adds the exact cells and documents each owner will be given.
 ## Both are pure: no identity is taken and no owner is asked to change.
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Crew = preload("res://scripts/worldsmith/crew.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -39,8 +40,8 @@ func _init(bench: Control, authored: Planes) -> void:
 
 
 ## The part of this map that `use` is about to put somewhere else. {} for none.
-func lift(asset: Dictionary, area: Rect2i, pieces: Array = []) -> void:
-	_lift = {"asset":asset,"area":area,"pieces":pieces} if not asset.is_empty() else {}
+func lift(asset: Dictionary, area: Rect2i, pieces: Array = [], crew_ := []) -> void:
+	_lift = {"asset":asset,"area":area,"pieces":pieces,"crew":crew_} if not asset.is_empty() else {}
 	_under.clear()
 
 
@@ -268,7 +269,8 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			if around.has_point(corner+c) and there[i] == 0 and there[i+1] == 0: open += 1
 		if open > 0: out.notes.append("Its liquid has %d cells open below or beside it here. It runs out as soon as play begins." % open)
 	if _asset.has("surfaces") and policy.surfaces == "keep": out.notes.append("Surface tuning is map-wide. This map keeps its own.")
-	if _asset.has("cast"): refuse.call("cast","Machines rebuild the whole session, so they cannot share one Undo with drawing. Leave them out here and place them from Kits.")
+	if _asset.has("cast"): refuse.call("cast","This piece was kept before machines could be part of one. Leave them out here and place them from Kits.")
+	if _asset.has("crew"): _machines(out,corner,policy,refuse)
 	if _asset.structures.joins.size() > 0 and "play" not in layers(): refuse.call("structures","Ties need the Play parts they hold.")
 	return out
 
@@ -500,6 +502,48 @@ static func _moved(rows: Array, by: Vector2i) -> Array:
 
 
 ## The full plan, or the reasons there is none. Identities are still the piece's own here.
+# Room for each machine in what will be drawn there, among the others, and under their feet.
+func _machines(out: Dictionary, corner: Vector2i, policy: Dictionary, refuse: Callable) -> void:
+	var gone := gone_crew()
+	var why: String = crew().obstacle()
+	if why.is_empty(): why = crew().strayed(gone)
+	if not why.is_empty(): refuse.call("crew",why); return
+	var raw := _image("play")
+	var size := Assembly.size_of(_asset)
+	var canvas := Rect2i(Vector2i.ZERO,raw.get_size())
+	var judge: GDScript = load("res://scripts/worldsmith/inspector.gd")     # which knows this file
+	var solid := func(c: Vector2i) -> bool:
+		var v := Assembly.ABSENT
+		if Rect2i(corner,size).has_point(c): v = grid("play")[(c.y-corner.y)*size.x+c.x-corner.x]
+		if v == Assembly.ABSENT or (v == 0 and not policy.openings): v = raw.get_pixelv(c).r8 | raw.get_pixelv(c).g8 << 8
+		return judge.solid(v & 65535)
+	for actor: Dictionary in _asset.crew:
+		var name_ := Crew.title_of(actor.model)
+		var box := Crew.bounds(actor,Vector2(corner))
+		var mine := Crew.cells(actor,Vector2(corner))
+		if not mine.all(func(c: Vector2i) -> bool: return canvas.has_point(c)): refuse.call("crew",name_+" would stand outside the map.",Rect2i(box)); continue
+		var hit := mine.filter(func(c: Vector2i) -> bool: return solid.call(c))
+		if not hit.is_empty(): refuse.call("crew","%s needs its own room. %d cells of it are taken." % [name_,hit.size()],Rect2i(box)); continue
+		var masks := Crew.boxes(actor,Vector2(corner))
+		for other: Dictionary in wb.applied.actors:
+			if int(other.id) in gone: continue
+			if Crew.ActorCopy._overlap(masks,Crew.boxes(other)): refuse.call("crew","%s would stand in %s #%d." % [name_,Crew.title_of(other.model),other.id],Rect2i(box)); break
+		var low := Rect2i(Vector2i(box.position.x,ceili(box.end.y)-1),Vector2i(ceili(box.size.x),5)).intersection(canvas)
+		var stands := false
+		for y: int in range(low.position.y,low.end.y): for x: int in range(low.position.x,low.end.x): stands = stands or solid.call(Vector2i(x,y))
+		if not stands: out.notes.append("%s has nothing under it here. It starts to fall as soon as play begins." % name_)
+
+
+var _crew: RefCounted
+func crew() -> RefCounted:
+	if _crew == null: _crew = wb.paint_editor.crew if wb.paint_editor.crew != null else Crew.new(wb)
+	return _crew
+
+
+## The machines that go with what is taken up: the map's own numbers.
+func gone_crew() -> Array: return _lift.get("crew",[])
+
+
 func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 	var plan := survey(corner,policy)
 	var stop := obstacle()
@@ -541,6 +585,13 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			return copy)).map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
 		if policy.has("link"): plan.groups[0].link = policy.link.duplicate(true)
 	elif _asset.has("groups"): plan.groups = _asset.groups.map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
+	if _asset.has("crew") or not gone_crew().is_empty():
+		var made: Dictionary = crew().planned(gone_crew(),_asset.get("crew",[]),corner,policy.get("keep",{}))
+		if made.has("error"):
+			plan.conflicts.append({"owner":"crew","why":made.error,"box":Rect2i()})
+			plan.ok = false
+			return plan
+		plan["crew"] = made
 	plan.surfaces = {}
 	if _asset.has("surfaces") and policy.surfaces != "keep":
 		for key: String in _asset.surfaces: if policy.surfaces == "replace" or not wb.strata.surfaces().has(key): plan.surfaces[key] = _asset.surfaces[key].duplicate(true)
@@ -608,7 +659,7 @@ func _cells(id: String, corner: Vector2i, size: Vector2i, policy: Dictionary) ->
 
 ## The plan that takes a captured part of this map out of it: cells opened, its lamps, ties and
 ## hung pieces gone. `relations` of the capture decide; nothing outside the selection is touched.
-func removal(taken: Dictionary, area: Rect2i) -> Dictionary:
+func removal(taken: Dictionary, area: Rect2i, crew_ := []) -> Dictionary:
 	use(taken)
 	var plan := {"title":"Clear "+str(taken.title),"conflicts":[],"notes":[],"surfaces":{},"rear":{},"play":{"cells":PackedInt32Array(),"expected":PackedInt32Array()},"structures":{},"lights":[]}
 	var stop := obstacle()
@@ -626,6 +677,12 @@ func removal(taken: Dictionary, area: Rect2i) -> Dictionary:
 			made.cells[i+2] = 0
 		if id == "play": plan.play = made
 		elif not made.cells.is_empty(): plan.rear[id] = made
+	if not crew_.is_empty():
+		var why: String = crew().obstacle()
+		if why.is_empty(): why = crew().strayed(crew_)
+		var made: Dictionary = crew().planned(crew_,[],Vector2i.ZERO) if why.is_empty() else {"error":why}
+		if made.has("error"): plan.conflicts.append({"owner":"crew","why":made.error,"box":Rect2i()})
+		else: plan["crew"] = made
 	plan.fence = fence()
 	plan.ok = plan.conflicts.is_empty()
 	return plan

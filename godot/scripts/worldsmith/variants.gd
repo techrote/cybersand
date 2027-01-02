@@ -11,7 +11,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Witness = preload("res://scripts/worldsmith/witness.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
-const OWNERS := ["play","background","scripted","effects","lights","structures"]
+const OWNERS := ["play","background","scripted","effects","lights","structures","crew"]
 
 var smith: Control
 var slots := {"A":{},"B":{}}
@@ -179,6 +179,8 @@ static func differences(a: Dictionary, b: Dictionary) -> Dictionary:
 		var box := Structures.rect(front)
 		if (front in _ties(a).foreground) != (front in _ties(b).foreground): out.area = box if not out.area.has_area() else out.area.merge(box)
 	if not told.is_empty(): out.structures = "; ".join(told)
+	var crew := _rows(a.setup.get("actors",[]),b.setup.get("actors",[]),func(r: Dictionary) -> String: return "%s #%d" % [Assembly.Crew.title_of(r.model),int(r.id)])
+	if not crew.is_empty(): out["crew"] = crew
 	return out
 
 
@@ -210,6 +212,8 @@ static func called(records: Array) -> Dictionary:
 				var at := Structures.rect(row).get_center() if table == "foreground" else Structures.point(row.b)
 				var whose := Groups.of(record.setup).filter(func(p: Dictionary) -> bool: return p.parent.is_empty() and row.id in (p.hung if table == "foreground" else p.ties))
 				rows[row.id] = [str(row.get("name",str(row.id).get_slice("~",0))),str(whose[0].title) if not whose.is_empty() else "","at %d, %d" % [at.x,at.y]]
+	for record: Dictionary in records:
+		for actor: Dictionary in record.setup.get("actors",[]): rows["crew:%d" % int(actor.id)] = ["%s #%d" % [Assembly.Crew.title_of(actor.model),int(actor.id)],"",""]
 	var out := {}
 	for depth: int in 3:
 		var count := {}
@@ -298,14 +302,14 @@ static func contrast(a: Dictionary, b: Dictionary) -> PackedStringArray:
 		if not left.has(id) or not right.has(id):
 			var there := "A" if left.has(id) else "B"
 			var other := "B" if left.has(id) else "A"
-			var drawn_: bool = _ties(both[other]).foreground.any(func(f: Dictionary) -> bool: return f.id == id)
+			var drawn_: bool = _ties(both[other]).foreground.any(func(f: Dictionary) -> bool: return f.id == id) or both[other].setup.get("actors",[]).any(func(a: Dictionary) -> bool: return "crew:%d" % int(a.id) == id)
 			gaps.append("%s was looked at only in %s." % [name_,there] if drawn_ else "%s is only in %s%s." % [name_,there,", and came down" if left.merged(right)[id].fell else ""])
 			continue
 		var x: Dictionary = left[id]
 		var y: Dictionary = right[id]
 		if x.fell != y.fell:
 			var fell: Dictionary = x if x.fell else y
-			out.append("%s came down%s in %s and hung in %s" % [name_," %d" % fell.down if fell.seen else "","A" if x.fell else "B","B" if x.fell else "A"])
+			out.append(("%s came down%s in %s and stayed up in %s" if id.begins_with("crew:") else "%s came down%s in %s and hung in %s") % [name_," %d" % fell.down if fell.seen else "","A" if x.fell else "B","B" if x.fell else "A"])
 			continue
 		if not x.fell: continue
 		if not x.seen or not y.seen:
@@ -523,6 +527,13 @@ func adoption(slot: String) -> Dictionary:
 		if id == "play": out.play = change
 		else: out.rear[id] = change
 	if wanted.lights and not now.document.is_empty() and _lamps(now) != _lamps(record): out.lights = {"before":_lamps(now),"after":_lamps(record).duplicate(true)}
+	if wanted.crew and now.setup.get("actors",[]) != record.setup.get("actors",[]):
+		var cast := {"actors":record.setup.actors.duplicate(true),"next_id":maxi(int(now.setup.next_id),int(record.setup.next_id)),"selected":int(record.setup.selected)}
+		var gone: Array = now.setup.actors.filter(func(a: Dictionary) -> bool: return not cast.actors.any(func(b: Dictionary) -> bool: return int(b.id) == int(a.id)))
+		for actor: Dictionary in gone:
+			var why: String = Assembly.Crew.bound(now.setup,int(actor.id))
+			if not why.is_empty(): return {"error":"%s #%d stays: %s" % [Assembly.Crew.title_of(actor.model),actor.id,why]}
+		out["crew"] = {"cast":cast,"anew":cast.actors.filter(func(a: Dictionary) -> bool: return a not in now.setup.actors).map(func(a: Dictionary) -> int: return int(a.id))}
 	if wanted.structures and _ties(now) != _ties(record): out.structures = {"before":_ties(now),"after":_ties(record).duplicate(true)}
 	# What the map remembers of its pieces follows the drawing they are made of.
 	var held: Array = now.setup.get("assemblies",[])
@@ -534,7 +545,7 @@ func adopt(slot: String) -> void:
 	if slots[slot].is_empty(): return
 	var plan := adoption(slot)
 	if plan.has("error"): smith.say(plan.error,true); return
-	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty() and plan.pieces.is_empty(): smith.say("The map already has this."); return
+	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty() and plan.pieces.is_empty() and not plan.has("crew"): smith.say("The map already has this."); return
 	var parts := Transaction.new()
 	parts.wb = smith.wb
 	parts.token = Crypto.new().generate_random_bytes(12).hex_encode()
@@ -545,7 +556,7 @@ func adopt(slot: String) -> void:
 	parts.pieces = plan.pieces
 	parts.fence = smith.placement.fence()
 	parts.check = smith.placement.fence
-	if smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,parts.label): smith.say("Taking over version %s…" % slot)
+	if smith.placement.crew().commit(parts,plan.play.cells,plan.play.expected,parts.label,plan.crew,0) if plan.has("crew") else smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,parts.label): smith.say("Taking over version %s…" % slot)
 	else: smith.say(str(smith.wb.paint_editor._message),true)
 
 

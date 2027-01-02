@@ -43,6 +43,7 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable, sam
 	out.rear = plan.rear
 	out.fence = plan.fence
 	out.check = fence_now
+	for id: int in plan.get("crew",{}).get("names",{}): out.identities["crew:%d" % id] = plan.crew.names[id]
 	if not plan.structures.is_empty():
 		var before: Dictionary = bench.applied.get("structures",Structures.fresh()).duplicate(true)
 		var after := before.duplicate(true)
@@ -137,6 +138,7 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 				var is_it: bool = now.id == after[i].id or (now.id == "whole" and after[i].id == lifted.get("whole",""))
 				if not is_it: continue
 				for key: String in ["area","masks","lamps","sockets"]: after[i][key] = now[key].duplicate(true)
+				if now.has("crew"): after[i]["crew"] = now.crew.map(func(id: int) -> int: return plan.crew.names.get(id,id))
 				# A recipe that no longer says how this was made is dropped. One that turned along stays.
 				if after[i].has("recipe") and not now.has("recipe"): after[i].erase("recipe")
 				elif now.has("recipe"): after[i].recipe = now.recipe.duplicate(true)

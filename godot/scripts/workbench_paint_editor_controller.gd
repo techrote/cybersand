@@ -79,6 +79,7 @@ var _fill_phase_accum: Dictionary = {}
 var _retired_operation := 0
 var _retired_history_job: Dictionary = {}
 var completed_actions := 0
+var crew: RefCounted                # changes the map's machines together with what is drawn (worldsmith/crew.gd)
 var _agent_history: Dictionary = {}
 var _agent_submission := -1
 var _agent_group := 0
@@ -335,7 +336,7 @@ func procedural_preview_inputs(tool: String,from: Vector2i,to: Vector2i) -> Dict
 		"params":procedural_options.duplicate(),"clipboard":clipboard,"selection":selection}
 
 func busy() -> bool:
-	return _planner != null or _inline_plan != null or not _operation.is_empty() or not _history_replay.is_empty()
+	return (crew != null and crew.busy()) or _planner != null or _inline_plan != null or not _operation.is_empty() or not _history_replay.is_empty()
 
 func history_replaying() -> bool:
 	return not _history_replay.is_empty() or str(_planning_job.get("history_action","")) != "" \
@@ -1528,6 +1529,24 @@ func _notify_history(job: Dictionary, receipt: Dictionary, more: bool) -> void:
 		"reason":str(receipt.get("reason","")),"remaining_group":more,
 		"recorded":bool(receipt.get("recorded",not _save_hold))})
 
+## The history of this very map, set aside while its machine session is replaced: paused, with the
+## same cells and the same record of them.
+func history_out() -> Dictionary:
+	return {"undo":_undo_stack.duplicate(),"redo":_redo_stack.duplicate(),"fence":_history_fence.duplicate(),"at":_source(_current()),"edits":bench.applied.get("edits",[]),"canvas":bench.document_id}
+
+
+## Given back when it is still that map, and nothing has run or been drawn since. Every cell it
+## would take back is compared with the World when it is, as ever.
+func history_back(held: Dictionary) -> bool:
+	var now := _source(_current())
+	if not host.paused or held.canvas != bench.document_id or bench.applied.get("edits",[]) != held.edits or int(now.tick) != int(held.at.tick) or int(now.authoring_generation) != int(held.at.authoring_generation): return false
+	if not held.fence.is_empty() and held.fence != held.at: return false
+	_undo_stack = held.undo
+	_redo_stack = held.redo
+	_history_fence = now if not held.fence.is_empty() else {}
+	return true
+
+
 func _trim_history() -> void:
 	var total := 0
 	for record: Dictionary in _undo_stack: total += record.before.size()
@@ -1579,6 +1598,7 @@ func _start_reverse(action: String, continuing_history: bool = false) -> bool:
 	if stack.is_empty():
 		if continuing_history: _notify_history(notification,{"status":"invalidated","reason":"No further recorded history part."},false)
 		return false
+	if record.has("crew") and crew != null and not crew.stepping: return crew.reverse(action,record)
 	if record.has("parts") and record.cells.is_empty(): return _reverse_parts(action,record)
 	var group := int(record.get("agent_group",0))
 	_history_replay = {"action":action,"group":group} if group > 0 else {}

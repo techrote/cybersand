@@ -7,7 +7,7 @@ const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
-const CastKit = preload("res://scripts/workbench_cast_kit.gd")
+const Crew = preload("res://scripts/worldsmith/crew.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
@@ -51,12 +51,19 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 		_lamps(asset,wb.strata.placed_lights(),area,(func(cell: Vector2i) -> bool: return named.has("lamp:%d,%d" % [cell.x,cell.y])) if not named.is_empty() else taken,"lights" in skip,say)
 	var doc: Dictionary = wb.applied.get("structures",{})
 	if not doc.is_empty(): _ties(asset,doc,area,taken,"structures" in skip or "play" in skip,say,named)
-	_cast(asset,wb,area,"cast" in skip,say)
+	var crew := _crew(asset,wb,area,taken,named,"crew" in skip,say)
 	_neighbours(wb,area,say)
 	var surfaces: Dictionary = wb.strata.surfaces() if is_instance_valid(wb.strata) else {}
 	if not surfaces.is_empty() and "surfaces" not in skip: _surfaces(asset,surfaces)
 	if Assembly.owners(asset).is_empty(): return {"error":"Nothing authored lies in this selection."}
-	var pieces := _pieces(asset,wb.applied.get(Groups.KEY,[]),area,skip)
+	var pieces := _pieces(asset,wb.applied.get(Groups.KEY,[]),area,skip,crew)
+	pieces["crew"] = crew
+	# The machines of a piece are numbered here as they are in the piece.
+	for group: Dictionary in asset.get("groups",[]):
+		if not group.has("crew"): continue
+		group.crew = group.crew.filter(func(id: int) -> bool: return id in crew).map(func(id: int) -> int: return crew.find(id)+1)
+		if group.crew.is_empty(): group.erase("crew")
+		for knob: Dictionary in group.get("knobs",[]): if knob.part == "crew": knob.ids = knob.ids.map(func(id: String) -> String: return "crew:%d" % (crew.find(int(id.get_slice(":",1)))+1))
 	if int(wb.host.latest_snapshot.tick_index if wb.host.latest_snapshot != null else 0) > 0:
 		say.call(Kind.INSIDE,"play","The start","Taken as it was drawn. What has moved, run or broken since is not part of a piece.")
 	# Where it was made, for people. Nothing is looked up from it again.
@@ -74,7 +81,7 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 
 ## Remembered pieces that are in hand whole come along as pieces. When all that is in hand is one
 ## of them, it is that piece again: its title, sockets and settings, and `whole` names it.
-static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -> Dictionary:
+static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array, crew := []) -> Dictionary:
 	var out := {"whole":"","ids":[]}
 	if held.is_empty() or "play" in skip: return out
 	var size := area.size
@@ -120,7 +127,7 @@ static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -
 				var copy := socket.duplicate(true)
 				copy.at = [copy.at[0]-area.position.x,copy.at[1]-area.position.y]
 				if Rect2i(Vector2i.ZERO,size).has_point(Vector2i(copy.at[0],copy.at[1])): asset.sockets.append(copy)
-			if row[0].has("knobs"): asset.knobs = _settings(row[0].knobs,row[0],asset,area.position)
+			if row[0].has("knobs"): asset.knobs = _settings(row[0].knobs,row[0],asset,area.position,crew)
 			if asset.has("knobs") and asset.knobs.is_empty(): asset.erase("knobs")
 			if row[0].has("recipe"):
 				asset.recipe = row[0].recipe.duplicate(true)
@@ -137,7 +144,7 @@ static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -
 
 
 # A lamp setting names lamps by their turn in the piece's own list; here the list is the capture's.
-static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: Vector2i) -> Array:
+static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: Vector2i, crew := []) -> Array:
 	var out := []
 	for knob: Dictionary in knobs:
 		var copy := knob.duplicate(true)
@@ -147,6 +154,7 @@ static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: 
 				if int(id) >= group.lamps.size(): continue
 				var at: Array = [group.lamps[int(id)][0]-from.x,group.lamps[int(id)][1]-from.y]
 				for i: int in asset.lights.size(): if asset.lights[i].at == at and str(i) not in copy.ids: copy.ids.append(str(i)); break
+		elif knob.part == "crew": copy.ids = knob.ids.filter(func(id: String) -> bool: return int(id.get_slice(":",1)) in crew).map(func(id: String) -> String: return "crew:%d" % (crew.find(int(id.get_slice(":",1)))+1))
 		else: copy.ids = knob.ids.filter(func(id: String) -> bool: return asset.structures[knob.part].any(func(r: Dictionary) -> bool: return r.id == id))
 		if not copy.ids.is_empty() and (not copy.has("with") or asset.structures.joins.any(func(r: Dictionary) -> bool: return r.id == copy.with)): out.append(copy)
 	return out
@@ -169,7 +177,7 @@ static func works(asset: Dictionary, relations: Array) -> Array[Dictionary]:
 	var wet := 0
 	for box: Array in asset.play.cells: if CyberMaterialFinish.material_of(int(box[4])) in [3,4,5,6,9,10]: wet += int(box[2])*int(box[3])
 	say.call("Liquid and loose cells",wet,"along","As drawn. They run as soon as the World does.")
-	say.call("Machines",asset.get("cast",{}).get("actors",[]).size(),"refused","They rebuild the physical session, which cannot share one Undo with drawing. Place them from Kits.")
+	say.call("Machines",asset.get("crew",[]).size(),"along","Real bodies, each with its own settings and driver. Placing them sets up a new machine session; drawing and Undo are kept.")
 	for kind: Array in [["equipment","Valves, drain and nozzle","One circuit a map, set up under Liquids."],["course","Course steps","They name the map's own machines."],["fieldwork","Surveys","They measure this map."],["source","Powder source","A map has one."]]:
 		say.call(kind[1],relations.filter(func(r: Dictionary) -> bool: return r.owner == kind[0]).size(),"stays",kind[2])
 	return out
@@ -284,17 +292,29 @@ static func _ties(asset: Dictionary, doc: Dictionary, area: Rect2i, taken: Calla
 		if stocks.has(int(rule.material)): asset.structures.materials.append(rule.duplicate(true))
 
 
-static func _cast(asset: Dictionary, wb: Control, area: Rect2i, skip: bool, say: Callable) -> void:
+# Machines that start here. One that another owner looks after, or that reaches out of the piece,
+# stays where it is; when the piece is known by name it may not be left behind unsaid.
+static func _crew(asset: Dictionary, wb: Control, area: Rect2i, taken: Callable, named: Dictionary, skip: bool, say: Callable) -> Array:
 	var ids := []
 	for actor: Dictionary in wb.applied.get("actors",[]):
-		if not area.has_point(Vector2i(Setup.point(actor.spawn))): continue
-		if skip: say.call(Kind.LEFT_OUT,"cast","#%d" % actor.id,"Left out by you.")
-		else: ids.append(int(actor.id))
-	if ids.is_empty(): return
-	var built := CastKit.build(wb.applied,ids,ids[0])
-	if not built.ok: say.call(Kind.BLOCKED,"cast","%d machines" % ids.size(),built.error); return
-	asset.cast = built.kit
-	for id: int in ids: say.call(Kind.INSIDE,"cast","#%d" % id,"")
+		var id := int(actor.id)
+		var mine: bool = named.has("crew:%d" % id)
+		if not mine and (not named.is_empty() or not taken.call(Vector2i(Setup.point(actor.spawn)))): continue
+		var name_ := "%s #%d" % [Crew.title_of(actor.model),id]
+		if skip: say.call(Kind.LEFT_OUT,"crew",name_,"Left out by you."); continue
+		var why := Crew.refusal(actor.model)
+		if why.is_empty() and not Rect2(area).encloses(Crew.bounds(actor)): why = "It reaches out of the selection."
+		if why.is_empty(): ids.append(id)
+		else: say.call(Kind.BLOCKED if mine else Kind.LEFT_OUT,"crew",name_,why)
+	if ids.is_empty(): return ids
+	var got := Crew.taken(wb.applied,ids,area)
+	if got.has("error"):
+		say.call(Kind.BLOCKED,"crew","%d machines" % ids.size(),got.error)
+		return []
+	asset["crew"] = got.crew
+	asset.version = 3
+	for id: int in ids: say.call(Kind.INSIDE,"crew","#%d" % id,"")
+	return ids
 
 
 # What lies here and has no portable form yet. Said, never approximated.

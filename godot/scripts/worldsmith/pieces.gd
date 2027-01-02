@@ -285,6 +285,7 @@ func weigh(ids: Array, take: Array = Revisions.PARTS.keys()) -> Dictionary:
 		var why: String = smith.tether(cut.relations,cut.blocked)
 		if not why.is_empty(): no.call(why); continue
 		var lifted := {"asset":cut.asset,"area":held_.area,"pieces":cut.pieces.ids,"whole":cut.pieces.whole}
+		if not cut.pieces.get("crew",[]).is_empty() or made.asset.has("crew"): no.call("It has machines. Update it by itself."); continue
 		if str(lifted.whole) != id: no.call("It no longer stands by itself as one piece."); continue
 		var corner := Groups.instead(cut.asset,made.asset,held_.area.position)
 		var marks: Array = rows().filter(func(r: Dictionary) -> bool: return r.id in lifted.pieces and Marks.is_mark(r))
@@ -753,6 +754,7 @@ func _settings_of(row: Dictionary) -> void:
 ## What a setting is in the map now. It is read from its owner, never from the piece. null: gone.
 func reads(knob: Dictionary, row: Dictionary) -> Variant:
 	for part: Dictionary in _rows_of(knob,row,smith.wb.applied.get("structures",Structures.fresh()),_lamps()):
+		if knob.part == "crew": return float(part.options[knob.field])
 		if knob.field == "linked": return 1.0 if knob.with in part.joins else 0.0
 		if part.has(knob.field): return float(part[knob.field])
 		return float(smith.wb.applied.structures.defaults.get(knob.field,Structures.BASE.get(knob.field,knob.value)))
@@ -762,10 +764,11 @@ func reads(knob: Dictionary, row: Dictionary) -> Variant:
 func _lamps() -> Array: return smith.wb.strata.placed_lights() if is_instance_valid(smith.wb.strata) and smith.wb.strata.has_document() else []
 
 
-static func _rows_of(knob: Dictionary, row: Dictionary, ties: Dictionary, lamps: Array) -> Array:
+func _rows_of(knob: Dictionary, row: Dictionary, ties: Dictionary, lamps: Array) -> Array:
 	if knob.part == "lights":
 		var at: Array = knob.ids.filter(func(id: String) -> bool: return int(id) < row.lamps.size()).map(func(id: String) -> Array: return row.lamps[int(id)])
 		return lamps.filter(func(l: Dictionary) -> bool: return [int(l.at[0]),int(l.at[1])] in at)
+	if knob.part == "crew": return smith.wb.applied.actors.filter(func(a: Dictionary) -> bool: return "crew:%d" % int(a.id) in knob.ids)
 	return ties[knob.part].filter(func(r: Dictionary) -> bool: return r.id in knob.ids)
 
 
@@ -777,6 +780,13 @@ func turning(id: String, i: int, value: float) -> RefCounted:
 	value = clampf(value,knob.least,knob.most)
 	var parts := Transaction.remembering(smith.wb,"%s: %s" % [row.title,knob.label],rows().duplicate(true))
 	Groups.find(parts.pieces.after,id).knobs[i].value = value
+	if knob.part == "crew":
+		_cast = {"cast":{},"anew":[]}
+		for key: String in smith.placement.Crew.CAST: _cast.cast[key] = smith.wb.applied[key].duplicate(true) if smith.wb.applied[key] is Array else smith.wb.applied[key]
+		for actor: Dictionary in _cast.cast.actors: if "crew:%d" % int(actor.id) in knob.ids: Assembly.set_row(actor,knob,value)
+		parts.fence = smith.placement.fence()
+		parts.check = smith.placement.fence
+		return parts
 	if knob.part == "lights":
 		var before: Array = _lamps().duplicate(true)
 		var after := before.duplicate(true)
@@ -792,13 +802,16 @@ func turning(id: String, i: int, value: float) -> RefCounted:
 	return parts
 
 
+var _cast := {}                     # the machines as the last setting asked for them
+
 func turn(id: String, i: int, value: float) -> bool:
 	var stop: String = smith.placement.obstacle()
 	if not stop.is_empty(): return smith.say(stop,true)
+	_cast = {}
 	var parts := turning(id,i,value)
 	if parts == null: return false
 	smith._waiting = {"what":"names","said":"%s. Ctrl+Z puts it back." % parts.label}
 	smith._serial += 1
-	if smith.wb.paint_editor.commit_assembly(parts,PackedInt32Array(),PackedInt32Array(),parts.label,smith._serial): return true
+	if smith.placement.crew().commit(parts,PackedInt32Array(),PackedInt32Array(),parts.label,_cast,smith._serial) if not _cast.is_empty() else smith.wb.paint_editor.commit_assembly(parts,PackedInt32Array(),PackedInt32Array(),parts.label,smith._serial): return true
 	smith._waiting = {}
 	return smith.say(str(smith.wb.paint_editor._message),true)

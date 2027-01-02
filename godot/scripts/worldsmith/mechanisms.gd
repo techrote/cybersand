@@ -18,6 +18,7 @@ const TREAD := 62 | 44 << 16
 const TEAL := 62 | 120 << 16
 const OXIDE := 63 | 19 << 16
 const HAZARD := 63 | 122 << 16
+const MACHINES := ["crawler","digger","stuntbuggy","trialsbike","pixeltank_scout_virtual","pixeltank_mammoth_virtual"]      # as the berth counts them
 const PLUG := 76                    # the striped stock a tool cuts through first
 const PLANK := 46 | 3 << 16
 const PANE := 72 | 13 << 16
@@ -31,6 +32,8 @@ const KINDS := {
 	"deck":["Slung deck","Real steel on two ties. One walks on it, and it comes down when they go.",[["width","Length",80,360,180,4],["drop","Hangs down",32,220,90,4]]],
 	"drain":["Drainage chamber","Water over a striped plug. Cut the plug and it runs out below, into a main if one is joined.",[["width","Width",60,260,120,4],["tall","Depth",40,160,72,4],["level","Filled",0,100,80,5],["plug","Plug",4,24,10,1]]],
 	"weight":["Weight over a slab","A weight on a tie over a slab. Whether the slab takes it is a setting, and a try shows it.",[["width","Width",80,240,130,2],["drop","Falls",30,200,90,4],["slab","Slab",4,16,8,1]]],
+	"rack":["Barrel deck","Real barrels on a slung deck. They stand on it while it holds, and go down with it.",[["barrels","Barrels",1,8,4,1],["drop","Hangs down",48,220,84,4],["apart","Apart",10,40,16,1]]],
+	"berth":["Machine berth","A machine on a slung deck. It can be driven off while the ties hold.",[["machine","Machine",1,6,1,1,["Crawler","Digger","Loose Cannon","Trials Rat","Scout crawler","Mammoth"]],["drop","Hangs down",48,220,90,4],["spare","Room beside",8,120,40,4]]],
 	"lamps":["Light bank","Lamps in a row on one bar, set together.",[["count","Lamps",1,6,3,1],["apart","Apart",24,160,64,4],["warm","Warm",0,100,70,5]]],
 }
 
@@ -66,6 +69,7 @@ var lights: Array = []
 var sockets: Array = []
 var clear: Array = []
 var knobs: Array = []
+var crew: Array = []
 
 
 func _make(recipe: Dictionary) -> Dictionary:
@@ -83,6 +87,9 @@ func _make(recipe: Dictionary) -> Dictionary:
 	asset.sockets = sockets
 	asset.clearance = clear
 	asset.knobs = knobs
+	if not crew.is_empty():
+		asset["crew"] = crew
+		asset.version = 3
 	asset.origin = [size.x/2,0]
 	# Made the first way round. Whoever asked turns it as its frame says.
 	asset.recipe = recipe.duplicate(true)
@@ -191,6 +198,29 @@ func _deck() -> void:
 	_socket("deck right",9+p.width,deck+3,"right","edge",6,{"family":"deck","stock":"steel","give":6})
 	_knob("Tie strength","joins",["west tie","east tie"],"strength",0.1,100.0,40.0)
 	_knob("Deck strength","regions",["deck"],"strength",0.1,100.0,10.0)
+
+
+# One machine on its feet at a height, by its middle.
+func _machine(model: String, x: float, floor_: float) -> void:
+	var actor := Assembly.Crew.Setup.instance(model,crew.size()+1,Vector2.ZERO)
+	var box := Assembly.Crew.bounds(actor)
+	actor.spawn = [x-box.get_center().x,floor_-box.end.y-0.05]
+	crew.append(actor)
+
+
+func _rack() -> void:
+	p.width = maxi(80,p.barrels*p.apart+28)
+	_deck()
+	for n: int in p.barrels: _machine("reference_barrel",size.x*0.5+(n-(p.barrels-1)*0.5)*p.apart,p.drop+6.0)
+	_knob("Barrel weight","crew",crew.map(func(a: Dictionary) -> String: return "crew:%d" % a.id),"mass_multiplier",0.1,20.0,1.0)
+
+
+func _berth() -> void:
+	var model: String = MACHINES[p.machine-1]
+	p.width = maxi(80,ceili(Assembly.Crew.bounds(Assembly.Crew.Setup.instance(model,1,Vector2.ZERO)).size.x)+p.spare+24)
+	_deck()
+	_machine(model,size.x*0.5,p.drop+6.0)
+	_knob("Machine weight","crew",["crew:1"],"mass_multiplier",0.1,20.0,1.0)
 
 
 func _drain() -> void:

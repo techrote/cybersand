@@ -518,7 +518,7 @@ func take_down(same := true) -> bool:
 	if not blocked.is_empty(): return say("%s %s" % [blocked[0].id,blocked[0].why],true)
 	var why := _tethered()
 	if not why.is_empty(): return say(why,true)
-	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"instead":true,"same":same and not str(pieces.whole).is_empty()}
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"crew":pieces.get("crew",[]).duplicate(),"instead":true,"same":same and not str(pieces.whole).is_empty()}
 	var view := Rect2i(Vector2i(wb.host.presentation_camera_origin().floor()),wb.host.current_view_size)
 	if not view.grow(-8).intersects(selection.area): look_at(selection.area)
 	return true
@@ -567,11 +567,18 @@ func _clear() -> bool:
 	if not pick_up(): return false
 	if not blocked.is_empty(): return say("%s %s" % [blocked[0].id,blocked[0].why],true)
 	var area := selection.area
-	var plan := placement.removal(draft,area)
+	var plan := placement.removal(draft,area,pieces.get("crew",[]))
 	if not plan.ok: return say(plan.conflicts[0].why,true)
 	_waiting = {"what":"clear"}
 	_serial += 1
-	return wb.paint_editor.commit_assembly(Transaction.clearing(wb,plan,area,draft,placement.fence,pieces.ids),plan.play.cells,plan.play.expected,plan.title,_serial)
+	return _send(Transaction.clearing(wb,plan,area,draft,placement.fence,pieces.ids),plan)
+
+
+# One edit, by the owner that can do all of it: PAINT, or PAINT and then the cast.
+func _send(parts: RefCounted, plan: Dictionary) -> bool:
+	var ok: bool = placement.crew().commit(parts,plan.play.cells,plan.play.expected,plan.title,plan.crew,_serial) if plan.has("crew") else wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial)
+	if not ok: _waiting = {}
+	return ok or say(str(wb.paint_editor._message),true)
 
 
 func clear_selected() -> void: _clear()
@@ -582,7 +589,7 @@ func move_selected() -> void:
 	if not pick_up(): return
 	var why := _tethered()
 	if not why.is_empty(): say(why,true); return
-	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole}
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole,"crew":pieces.get("crew",[]).duplicate()}
 	corner = selection.area.position
 	take_in_hand(draft,true)
 
@@ -662,7 +669,7 @@ func _sync_piece() -> void:
 		_ui.parts.remove_child(child)
 		child.queue_free()
 	var shown: Array = Assembly.owners(draft)
-	for id: String in ["play"]+Assembly.REAR+["lights","structures","surfaces","cast"]:
+	for id: String in ["play"]+Assembly.REAR+["lights","structures","surfaces","crew"]:
 		if id not in shown and id not in skip: continue
 		var line := CheckBox.new()
 		line.focus_mode = FOCUS_NONE
@@ -1350,7 +1357,7 @@ func _make() -> bool:
 		say(made.error,true)
 		return false
 	piece = made.asset
-	placement.lift(Assembly.without(lifted.asset,left_out) if not lifted.is_empty() else {},lifted.get("area",Rect2i()),lifted.get("pieces",[]))
+	placement.lift(Assembly.without(lifted.asset,left_out) if not lifted.is_empty() else {},lifted.get("area",Rect2i()),lifted.get("pieces",[]),lifted.get("crew",[]) if "crew" not in left_out else [])
 	placement.use(piece)
 	if not was.is_empty() and corner != NOWHERE: corner += Assembly.origin_of(was)-Assembly.origin_of(piece)
 	_stale()
@@ -1439,7 +1446,7 @@ func _sync_place() -> void:
 		line.disabled = id == "cast"
 		var limits := PackedStringArray()
 		for move: String in Assembly.MOVES: if not can[id][move].is_empty(): limits.append("No %s: %s" % [move,can[id][move]])
-		line.tooltip_text = "Machines are placed from Kits." if id == "cast" else "Moves, mirrors and turns." if limits.is_empty() else "\n".join(limits)
+		line.tooltip_text = "Kept before machines could be part of a piece. They are placed from Kits." if id == "cast" else "Moves, mirrors and turns." if limits.is_empty() else "\n".join(limits)
 		line.toggled.connect(func(on: bool) -> void:
 			if on: left_out.erase(id)
 			else: left_out.append(id)
@@ -1497,7 +1504,10 @@ func _sync_shape() -> void:
 		slide.value_changed.connect(done)
 	if layout.mode == "one" and source.get("recipe",{}).get("kind","") == "mechanism":
 		for row: Array in Mechanisms.KINDS[source.recipe.mechanism][2]:
-			line.call(row[1],row[2],row[3],row[5],source.recipe.params[row[0]],func(v: float) -> void: reshape(row[0],v))
+			if row.size() > 6:
+				var pick := _choice(_ui.shape,row[6],func(n: int) -> void: reshape(row[0],n+1),row[1])
+				pick.select(int(source.recipe.params[row[0]])-1)
+			else: line.call(row[1],row[2],row[3],row[5],source.recipe.params[row[0]],func(v: float) -> void: reshape(row[0],v))
 	for i: int in source.get("knobs",[]).size():
 		var knob: Dictionary = source.knobs[i]
 		line.call(knob.label,knob.least,knob.most,1.0 if knob.field == "linked" else (knob.most-knob.least)/200.0,knob.value,func(v: float) -> void: tune(i,v))
@@ -1578,6 +1588,24 @@ func remedy(row: Dictionary) -> String:
 	return ""
 
 
+# Which machines in hand are the ones that stood there: all of them when a piece is moved, and by
+# model and turn when it is made again.
+func _same_crew() -> Dictionary:
+	var out := {}
+	if not lifted.get("instead",false):
+		for i: int in lifted.crew.size(): out[i+1] = lifted.crew[i]
+		return out
+	if not lifted.get("same",false): return out
+	var left: Array = lifted.crew.duplicate()
+	for actor: Dictionary in piece.get("crew",[]):
+		for id: int in left:
+			if wb.actor(wb.applied,id).get("model","") != actor.model: continue
+			out[int(actor.id)] = id
+			left.erase(id)
+			break
+	return out
+
+
 func place_now() -> bool:
 	if corner == NOWHERE or piece.is_empty(): return say("Take a piece in hand and move over the map first.",true)
 	if is_instance_valid(wb.light_rig) and not wb.light_rig._commit.is_stopped(): wb.light_rig.commit()
@@ -1594,6 +1622,7 @@ func place_now() -> bool:
 			var was := library.form(shelf.digest)
 			if not was.is_empty(): library.keep(was,shelf.source,"",true)
 	elif lifted.has("link"): how.link = lifted.link
+	if not lifted.get("crew",[]).is_empty(): how["keep"] = _same_crew()
 	var marks: Array = Groups.of(wb.applied).filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]) and Marks.is_mark(r)) if lifted.get("same",false) and page == "place" else []
 	if not marks.is_empty(): placement.use(Marks.laid_on(piece,corner,marks))
 	var plan := placement.prepare(corner,how)
@@ -1610,10 +1639,7 @@ func place_now() -> bool:
 		else Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
 		else Transaction.replacing(wb,plan,{"asset":lifted.asset,"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence,lifted.get("same",false)) if lifted.get("instead",false) \
 		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole,"turns":turns,"mirror":mirror},placement.going(),placement.fence)
-	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
-		_waiting = {}
-		return say(str(wb.paint_editor._message),true)
-	return true
+	return _send(parts,plan)
 
 
 ## Undo or Redo is done, with its last part. What the map remembers of its pieces may be another

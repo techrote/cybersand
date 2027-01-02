@@ -13,6 +13,7 @@ const MOST_EVENTS := 24
 const SAMPLES := 400
 const START := 12
 const MOST_BODIES := 8
+const SUNK := 4.0                   # cells a machine may settle before it is said to have gone down
 ## What became of one thing asked for.
 const CAME := ["done","partly","refused","missing","gone","waiting"]
 const WHAT := ["asked","tie","fell","rest","wet","dry","broke","clear","blocked"]
@@ -164,6 +165,11 @@ func step() -> bool:
 		_say(turn,"fell",front.id)
 	if turn >= _next:
 		_next = turn+10
+		for actor: Dictionary in wb.applied.get("actors",[]):
+			var id := "crew:%d" % int(actor.id)
+			if _fell.has(id) or _gone(actor).y <= SUNK: continue
+			_fell[id] = true
+			_say(turn,"fell",id)
 		for body: Dictionary in _bodies():
 			if body.fell and body.still and not _said.has(["rest",body.id]):
 				_said[["rest",body.id]] = true
@@ -221,11 +227,27 @@ func _bodies() -> Array:
 			row.still = false
 			row.seen = false
 		out.append(row)
+	var all := _machines()
+	for row: Dictionary in all.filter(func(r: Dictionary) -> bool: return r.fell)+all.filter(func(r: Dictionary) -> bool: return not r.fell): if out.size() < MOST_BODIES: out.append(row)
 	return out
+
+
+# How far a machine is from where the map has it start, and whether it is moving.
+func _gone(actor: Dictionary) -> Vector2:
+	var state: Dictionary = wb.body_state(int(actor.id))
+	return Vector2(state.position)-Vector2(actor.spawn[0],actor.spawn[1]) if not state.is_empty() else Vector2.ZERO
+
+
+func _machines() -> Array:
+	return wb.applied.get("actors",[]).map(func(actor: Dictionary) -> Dictionary:
+		var id := "crew:%d" % int(actor.id)
+		var state: Dictionary = wb.body_state(int(actor.id))
+		var at := _gone(actor)
+		return {"id":id,"fell":_fell.has(id),"across":clampi(roundi(at.x),-8192,8192),"down":clampi(roundi(at.y),-8192,8192),"still":Vector2(state.get("linear_velocity",Vector2.ZERO)).length() < 1.5,"seen":not state.is_empty()})
 
 
 func _hung() -> Array: return wb.applied.get("structures",{}).get("foreground",[]).filter(func(f: Dictionary) -> bool: return f.physical)
 
 
 func report() -> Dictionary:
-	return {"plan":plan_id(plan),"turns":turns,"ended":done or turns >= int(plan.after),"acts":acts,"events":events,"lost":lost,"watch":watch,"hung":_hung().size(),"bodies":_bodies()}
+	return {"plan":plan_id(plan),"turns":turns,"ended":done or turns >= int(plan.after),"acts":acts,"events":events,"lost":lost,"watch":watch,"hung":_hung().size()+wb.applied.get("actors",[]).size(),"bodies":_bodies()}
