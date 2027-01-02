@@ -12,6 +12,8 @@ const BUNDLED := "res://data/assemblies"
 const EXTENSION := ".assembly.json"
 const PICTURE_BYTES := 2*1024*1024
 const MOST := 512
+const KEPT := "user://workbench-assemblies/forms"      # every form a piece has had, by what is in it
+const MOST_FORMS := 40
 const INDEX := "user://workbench-assemblies/shelf.cfg"
 
 var entries: Array[Dictionary] = []
@@ -82,6 +84,82 @@ static func read(path: String) -> Dictionary:
 	return Assembly.decode(file.get_as_text())
 
 
+# ---- the forms a piece has had ---------------------------------------------------------------
+
+## A piece keeps its identity when it is changed or renamed. What came with the program goes by
+## its file; your own have a name of their own, kept beside the shelf and not in the piece.
+func id_of(entry: Dictionary) -> String:
+	if entry.get("kind","") != "piece" or str(entry.path).is_empty(): return ""
+	var key: String = entry.path.get_file().trim_suffix(EXTENSION)
+	if entry.bundled: return "bundled:"+key
+	var id: String = _marks.get_value("ids",key,"")
+	if id.is_empty():
+		id = "p"+Crypto.new().generate_random_bytes(10).hex_encode()
+		_marks.set_value("ids",key,id)
+		_store()
+	return id
+
+
+## The piece a copy came from: by its identity, and by its title only for copies from before there was one.
+func source_of(link: Dictionary) -> Dictionary:
+	var all: Array = entries if not entries.is_empty() else refresh()
+	var id: String = link.get("source","")
+	if not id.is_empty():
+		for entry: Dictionary in all: if entry.kind == "piece" and entry.error.is_empty() and id_of(entry) == id: return entry
+		return {}
+	for entry: Dictionary in all: if entry.kind == "piece" and entry.title == link.get("title","") and entry.error.is_empty(): return entry
+	return {}
+
+
+## Its forms, oldest first: [{"n","digest","time","note","used"}].
+func forms(id: String) -> Array: return _marks.get_value("forms",id,[]).duplicate(true)
+
+
+## Keeps a form, whole, for as long as anything may ask for it. The same form is kept once.
+func keep(asset: Dictionary, id: String, note := "", used := false) -> String:
+	var digest := Assembly.digest(asset)
+	var path := KEPT.path_join(digest+EXTENSION)
+	if not FileAccess.file_exists(path):
+		DirAccess.make_dir_recursive_absolute(KEPT)
+		if not Files.write_text(path,Assembly.text(asset),Assembly.BYTES).ok: return ""
+	var rows := forms(id)
+	var row: Dictionary = {}
+	for r: Dictionary in rows: if r.digest == digest: row = r
+	if not row.is_empty() and (row == rows[-1] or used):
+		if row.used == (row.used or used): return digest
+		row.used = true
+	else:
+		rows.append({"n":int(rows[-1].n)+1 if not rows.is_empty() else 1,"digest":digest,"time":Time.get_datetime_string_from_system(false,true).left(16),"note":note.left(80),"used":used})
+		# The oldest that no map was given is the first to be forgotten.
+		for r: Dictionary in rows.slice(0,-1): if rows.size() > MOST_FORMS and not r.used: rows.erase(r)
+	_marks.set_value("forms",id,rows)
+	_store()
+	return digest
+
+
+## A kept form, just as it was. {} when this computer does not have it.
+func form(digest: String) -> Dictionary:
+	if digest.length() != 64 or not digest.is_valid_hex_number(): return {}
+	for entry: Dictionary in entries: if entry.kind == "piece" and entry.error.is_empty() and entry.get("digest","") == digest:
+		var now := read(entry.path)
+		if now.has("asset") and Assembly.digest(now.asset) == digest: return now.asset
+	if not FileAccess.file_exists(KEPT.path_join(digest+EXTENSION)): return {}
+	var got := read(KEPT.path_join(digest+EXTENSION))
+	# Named by what is in it, so a file that was changed is not taken for it.
+	return got.asset if got.has("asset") and Assembly.digest(got.asset) == digest else {}
+
+
+## "form 3", or "a form not kept here".
+func form_name(id: String, digest: String) -> String:
+	var found := forms(id).filter(func(r: Dictionary) -> bool: return r.digest == digest) as Array
+	return "form %d" % found[-1].n if not found.is_empty() else "an earlier form"
+
+
+func _store() -> void:
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 func digest_of(entry: Dictionary) -> String:
 	if not entry.has("digest"):
 		var got := read(entry.path)
@@ -90,7 +168,7 @@ func digest_of(entry: Dictionary) -> String:
 
 
 ## {"path"} or {"error"}. An existing piece is replaced only when that is what was asked for.
-func save(asset: Dictionary, picture: Image, replace := false) -> Dictionary:
+func save(asset: Dictionary, picture: Image, replace := false, note := "") -> Dictionary:
 	var why := Assembly.problem(asset)
 	if not why.is_empty(): return {"error":why}
 	if slug(asset.title).is_empty(): return {"error":"Use letters or digits in the title."}
@@ -98,8 +176,14 @@ func save(asset: Dictionary, picture: Image, replace := false) -> Dictionary:
 	if FileAccess.file_exists(path) and not replace: return {"error":"A piece with this name is on the shelf. Choose another name, or replace it."}
 	if DirAccess.make_dir_recursive_absolute(FOLDER) != OK: return {"error":"The shelf folder cannot be made."}
 	if not replace and DirAccess.get_files_at(FOLDER).size() >= MOST*2: return {"error":"The shelf is full."}
+	var id := id_of({"kind":"piece","path":path,"bundled":false})
+	# What is about to be replaced is kept first. If that fails nothing is replaced.
+	if FileAccess.file_exists(path):
+		var was := read(path)
+		if was.has("asset") and keep(was.asset,id).is_empty(): return {"error":"The form it has now could not be kept, so it was not replaced."}
 	var done := Files.write_text(path,Assembly.text(Assembly.canonical(asset)),Assembly.BYTES)
 	if not done.ok: return {"error":done.error}
+	keep(Assembly.canonical(asset),id,note)
 	_read.erase(path)
 	var shown := picture if picture != null and not picture.is_empty() else Assembly.picture(asset)
 	# The picture is a convenience. Losing it costs nothing that matters.
@@ -134,9 +218,16 @@ func rename(entry: Dictionary, title: String) -> Dictionary:
 	got.asset.title = title
 	var image := picture(entry)
 	if path_of(title) == entry.path: return save(got.asset,image,true)
-	var done := save(got.asset,image)
-	if done.has("error"): return done
+	var id := id_of(entry)
+	_marks.set_value("ids",slug(title),id)
+	var done := save(got.asset,image,false,"Renamed from "+entry.title)
+	if done.has("error"):
+		_marks.erase_section_key("ids",slug(title))
+		return done
 	remove(entry)
+	# It is the same piece under another name, and its copies still know it.
+	_marks.erase_section_key("ids",entry.path.get_file().trim_suffix(EXTENSION))
+	_store()
 	return done
 
 

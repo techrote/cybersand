@@ -99,7 +99,7 @@ static func problem(rows: Variant, extent: Vector2i) -> String:
 
 ## Whole numbers as whole numbers, whether they came from a hand or from a file.
 static func plain(v: Variant) -> Variant:
-	if v is float and floorf(v) == v and absf(v) < 1e9: return int(v)
+	if v is float and floorf(v) == v and absf(v) < 1e15: return int(v)
 	if v is Array: return v.map(plain)
 	if v is Dictionary:
 		var out := {}

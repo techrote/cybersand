@@ -45,7 +45,11 @@ var _family := ""
 var _paint := {}
 var _frame := {}                    # how a kept run has been turned since it was laid
 var _title := ""
+var _modules := {}                  # the form of each part a kept run was laid with
+var behind: Array = []              # parts of it the shelf has moved on from
 var _kits := {}                     # family -> Runs, as the shelf was when last asked
+var _digests := {}                  # the parts at hand, by title: which form each is
+var _gone: Array = []               # parts whose form is not kept here
 var _ui := {}
 
 
@@ -81,6 +85,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.back = smith._button(line,"Leg off",drop_leg,"Backspace")
 	line = smith._row(_ui.run_box)
 	_ui.swap = smith._button(line,"Swap part",swap_part,"Put another piece that fits where the clicked part is. Click again for the next.")
+	_ui.renew = smith._button(line,"Newer parts",renew,"Lay it with the parts as the shelf has them now. You see it first.")
 	_ui.split = smith._button(line,"Split here",split,"Two runs from one, at the clicked part. Nothing drawn changes.")
 
 
@@ -166,10 +171,14 @@ func sync() -> void:
 		for role: String in laid.roles: sums[role] = sums.get(role,0)+1
 		told = ", ".join(sums.keys().map(func(k: String) -> String: return "%d %s" % [sums[k],k]))
 		if not laid.notes.is_empty(): told += "\n"+laid.notes[0]
-		if not editing.is_empty(): told += "\n"+changes_line()
+		if not editing.is_empty():
+			told += "\n"+changes_line()
+			if not behind.is_empty(): told += "\n%s: laid as it was. The shelf has a newer form." % ", ".join(behind)
+			if not _gone.is_empty(): told += "\n%s: the form it was laid with is not kept here." % ", ".join(_gone)
 		elif picked >= 0 and picked < laid.parts.size(): told += "\n%s is picked." % laid.parts[picked].asset.title
 	else: told = kit().line() if mode == "run" else TIPS[mode]
 	_ui.told.text = told
+	_ui.renew.visible = mode == "run" and not editing.is_empty() and (not behind.is_empty() or not _gone.is_empty())
 	_ui.told.add_theme_color_override("font_color",smith.Overlay.CORAL if laid.has("error") else Color("b8cddb"))
 
 
@@ -190,6 +199,10 @@ func clear() -> void:
 	_title = ""
 	_paint = {}
 	_frame = {}
+	if not _modules.is_empty(): _kits.clear()
+	_modules = {}
+	_gone = []
+	behind = []
 	_grip = -1
 	tees = []
 	from = {}
@@ -215,6 +228,17 @@ func kit() -> Runs:
 			var got := Library.read(entry.path)
 			if got.has("asset") and "by hand" not in got.asset.tags: found.append(got.asset)
 		if not base.is_empty() and _family.is_empty() and not found.any(func(a: Dictionary) -> bool: return a.title == base.title): found.append(base)
+		# A kept run is laid again with the very parts it was laid with. Newer ones are only offered.
+		behind = []
+		_digests = {}
+		for asset: Dictionary in found: _digests[asset.title] = Assembly.digest(asset)
+		for title: String in _modules:
+			if _digests.get(title,"") == _modules[title]: continue
+			var was: Dictionary = smith.library.form(_modules[title])
+			if was.is_empty(): _gone.append(title); continue
+			found = found.filter(func(a: Dictionary) -> bool: return a.title != title)+[was]
+			_digests[title] = _modules[title]
+			behind.append(title)
 		_kits[name] = Runs.new(name,found)
 	return _kits[name]
 
@@ -289,6 +313,8 @@ func _settle() -> void:
 		else:
 			if mode == "run":
 				made.asset.recipe = Runs.recipe(family(),laid,options(),made.at)
+				made.asset.recipe.modules = {}
+				for part: Dictionary in laid.parts: made.asset.recipe.modules[part.asset.title] = _digests.get(part.asset.title,"")
 				made.asset = smith.Palettes.dressed(made.asset,_paint)
 			smith.hold_one(made.asset)
 			smith.pin_at(made.at)
@@ -407,6 +433,7 @@ func rework(row: Dictionary) -> bool:
 	_title = row.title
 	_paint = row.recipe.get("paint",{})
 	_frame = row.recipe.get("frame",{}).duplicate()
+	_modules = row.recipe.get("modules",{}).duplicate()
 	_kits.clear()
 	points = was.points
 	tees = was.options.tees
@@ -435,6 +462,30 @@ func changes_line() -> String:
 	if got.is_empty(): return ""
 	if got.added.is_empty() and got.gone.is_empty(): return "As it stands. Pull a corner or an end."
 	return "%d parts stay, %d new, %d go." % [got.kept.size(),got.added.size(),got.gone.size()]
+
+
+## The parts as the shelf has them now, in the run that is being changed.
+func renew() -> void:
+	_modules = {}
+	_gone = []
+	_kits.clear()
+	again()
+	smith.say("Laid with the parts as they are now. "+changes_line())
+
+
+## Just before it goes in: the parts it was laid with stay at hand, whatever becomes of the shelf.
+func keep_parts() -> void:
+	if mode != "run" or not laid.has("parts"): return
+	var all: Array = smith.library.entries.filter(func(e: Dictionary) -> bool: return e.kind == "piece" and e.error.is_empty())
+	var seen := {}
+	for part: Dictionary in laid.parts:
+		var title: String = part.asset.title
+		if seen.has(title): continue
+		seen[title] = true
+		for entry: Dictionary in all:
+			if entry.title != title or smith.library.digest_of(entry) != _digests.get(title,""): continue
+			smith.library.keep(Library.read(entry.path).asset,smith.library.id_of(entry),"",true)
+			break
 
 
 func swap_part() -> void:

@@ -71,6 +71,9 @@ var modules := 1
 var left_out: Array = []
 var swaps := {}                     # stock painted over, "layer:value" -> value
 var policy: Dictionary = Placement.POLICY.duplicate()
+var look := ""                       # the palette the shelf is looked at in
+var form := ""                       # an earlier form of the picked piece, when one is looked at
+var _form_of := ""
 var shelf := {}                     # where the piece in hand came from: {title, digest}
 var _deep: Array = []               # controls only an expert view shows
 var expert := false                 # every number and the detail of every page
@@ -586,7 +589,10 @@ func move_selected() -> void:
 
 # What holds the selection to the rest of the map, or the rest to it. A copy can name such a thing
 # and leave it; moving the piece would have to cut it.
-func _tethered() -> String:
+func _tethered() -> String: return tether(relations,blocked)
+
+
+static func tether(relations: Array, blocked: Array) -> String:
 	for row: Dictionary in blocked: return "%s: %s" % [row.id,row.why]
 	for row: Dictionary in relations:
 		if row.kind == Capture.Kind.SOCKET: return "%s hangs from outside the selection. Select its support too, or place a copy." % row.id
@@ -865,6 +871,9 @@ func _build_shelf(box: VBoxContainer) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT: _ui.preview.flip_h = not _ui.preview.flip_h)
 	box.add_child(_ui.preview)
 	_ui.inks = _row(box)
+	_ui.look = _choice(box,["As it was made"],func(i: int) -> void:
+		look = "" if i == 0 else _ui.look.get_item_text(i)
+		_describe_entry(),"Look at the shelf in a palette. A piece is taken in hand in it too.")
 	_ui.about = _text(box,4)
 	var line := _row(box)
 	_ui.use = _button(line,"Place",place_entry,"Take it in hand. Double-click does the same")
@@ -880,12 +889,55 @@ func _build_shelf(box: VBoxContainer) -> void:
 		if not entry.is_empty():
 			library.mark(entry,not entry.favourite)
 			fill_shelf(),"Keep it at the top",true)
+	_ui.form = MenuButton.new()
+	_ui.form.flat = false
+	_ui.form.focus_mode = Control.FOCUS_NONE
+	_ui.form.tooltip_text = "The forms this piece has had. Look at one, place it, or make it the present one again."
+	line.add_child(_ui.form)
+	_ui.form.about_to_popup.connect(_fill_forms)
+	_ui.form.get_popup().index_pressed.connect(func(i: int) -> void: show_form(str(_ui.form.get_popup().get_item_metadata(i))))
 	var more := MenuButton.new()
 	more.text = "More ▾"
 	more.size_flags_horizontal = SIZE_EXPAND_FILL
 	line.add_child(more)
-	for text: String in ["Duplicate","Rename…","Export to a file…","Import a file…","Move to trash"]: more.get_popup().add_item(text)
+	for text: String in ["Duplicate","Rename…","Export to a file…","Import a file…","Move to trash","Make this form the present one"]: more.get_popup().add_item(text)
 	more.get_popup().index_pressed.connect(_more)
+
+
+## The picked piece in the form and the colours that are being looked at. {} or {"error"} if it cannot be.
+func asset_now() -> Dictionary:
+	var entry := entry_now()
+	if entry.is_empty() or not entry.error.is_empty(): return {}
+	var got := {}
+	if entry.kind == "piece": got = Library.read(entry.path) if form.is_empty() else {"asset":library.form(form)}
+	elif entry.kind == "mechanism": got = Mechanisms.make(Mechanisms.fresh(entry.mechanism))
+	if got.has("error"): return got
+	if got.get("asset",{}).is_empty(): return {"error":"That form is not kept on this computer."}
+	return got
+
+
+func _dressed(asset: Dictionary) -> Dictionary:
+	var row: Dictionary = library.palettes().get(look,Palettes.bundled().get(look,{}))
+	return asset if look.is_empty() or not Palettes.problem(row).is_empty() else Assembly.repainted(asset,Palettes.swaps_for(asset,row))
+
+
+func _fill_forms() -> void:
+	var menu: PopupMenu = _ui.form.get_popup()
+	menu.clear()
+	var entry := entry_now()
+	if entry.get("kind","") != "piece" or not entry.error.is_empty(): return
+	var now: String = library.digest_of(entry)
+	var rows: Array = library.forms(library.id_of(entry))
+	if not rows.any(func(r: Dictionary) -> bool: return r.digest == now): rows.append({"n":0,"digest":now,"time":"","note":""})
+	rows.reverse()
+	for row: Dictionary in rows:
+		menu.add_item(("Form %d" % row.n if row.n > 0 else "Form")+("  "+row.time if not row.time.is_empty() else "")+("  ·  now" if row.digest == now else "")+("  ·  "+row.note if not row.note.is_empty() else ""))
+		menu.set_item_metadata(menu.item_count-1,"" if row.digest == now else row.digest)
+
+
+func show_form(digest: String) -> void:
+	form = digest
+	_describe_entry()
 
 
 func entry_now() -> Dictionary:
@@ -896,6 +948,10 @@ func entry_now() -> Dictionary:
 func fill_shelf() -> void:
 	library.refresh()
 	var was: String = _ui.group.get_item_text(_ui.group.selected) if _ui.group.selected >= 0 else ""
+	_ui.look.clear()
+	_ui.look.add_item("As it was made")
+	for name_: String in library.palettes().keys()+Palettes.bundled().keys(): _ui.look.add_item(name_)
+	for i: int in _ui.look.item_count: if _ui.look.get_item_text(i) == look: _ui.look.select(i)
 	_ui.group.clear()
 	_ui.group.add_item("Everything")
 	_ui.group.add_item("★ Favourites")
@@ -941,12 +997,8 @@ func _show_entry(entry: Dictionary) -> void:
 		_ui.inks.remove_child(child)
 		child.queue_free()
 	_ui.preview.flip_h = false
-	var asset := {}
-	if not entry.is_empty() and entry.error.is_empty():
-		if entry.kind == "piece":
-			var got := Library.read(entry.path)
-			if got.has("asset"): asset = got.asset
-		elif entry.kind == "mechanism": asset = Mechanisms.make(Mechanisms.fresh(entry.mechanism)).asset
+	var asset: Dictionary = asset_now().get("asset",{})
+	if not asset.is_empty(): asset = _dressed(asset)
 	_ui.preview.visible = not asset.is_empty()
 	if asset.is_empty(): _ui.preview.texture = null; return
 	_ui.preview.texture = ImageTexture.create_from_image(Assembly.picture(asset,520))
@@ -975,6 +1027,11 @@ func _icon(entry: Dictionary) -> Texture2D:
 
 func _describe_entry() -> void:
 	var entry := entry_now()
+	if entry.get("key","") != _form_of:
+		_form_of = entry.get("key","")
+		form = ""
+	_ui.form.disabled = entry.get("kind","") != "piece" or not entry.error.is_empty()
+	_ui.form.text = "Now ▾" if form.is_empty() else library.form_name(library.id_of(entry),form).capitalize()+" ▾"
 	_ui.use.disabled = entry.is_empty() or not entry.error.is_empty()
 	_ui.star.disabled = entry.is_empty()
 	_ui.instead.disabled = entry.is_empty() or entry.kind not in ["piece","mechanism"] or not entry.error.is_empty() or not selection.area.has_area()
@@ -993,14 +1050,36 @@ func _describe_entry() -> void:
 	if entry.kind != "piece" or not entry.error.is_empty():
 		say("Kept in its own format. This opens the panel it belongs to." if entry.error.is_empty() else "This piece cannot be used as it is.",not entry.error.is_empty())
 		return
-	var got := Library.read(entry.path)
+	var got := asset_now()
 	if got.has("error"): say(got.error,true); return
 	var asset: Dictionary = got.asset
 	var joins := {}
 	for socket: Dictionary in asset.sockets: joins[socket.kind] = joins.get(socket.kind,0)+1
 	_ui.about.text += "\n%s%s%s" % ["Joins: "+", ".join(joins.keys().map(func(k: String) -> String: return "%d %s" % [joins[k],k]))+("" if entry.families.is_empty() else " ("+", ".join(entry.families)+")") if not joins.is_empty() else "No sockets"," · repeats 1–%d" % int(asset.fit.most) if asset.has("fit") else "","\nFrom "+str(asset.provenance.get("map","")) if asset.provenance.has("region") else ""]
 	if not asset.note.is_empty(): _ui.about.text += "\n"+asset.note
+	_ui.about.text += "\n"+_needs(entry,asset)
+	if not form.is_empty():
+		_ui.about.text = "Against the present form, this one has:\n"+Pieces.Revisions.words(Pieces.Revisions.differences(Library.read(entry.path).asset,asset))
+		say("An earlier form. Place it as it was, or bring it back with More.")
+		return
 	say("Came with the program. Placing it makes your own copy." if entry.bundled else "Yours. Placed copies stand on their own.")
+
+
+# What it brings, and what this map still has room for. How many of it stand here, and how many of
+# those are behind the shelf.
+func _needs(entry: Dictionary, asset: Dictionary) -> String:
+	var out := PackedStringArray()
+	if not asset.lights.is_empty() and is_instance_valid(wb.strata) and wb.strata.has_document():
+		var room: int = Assembly.Lights.MOST-wb.strata.placed_lights().size()
+		out.append("%d lamps, and room for %d%s" % [asset.lights.size(),room,": too few" if room < asset.lights.size() else ""])
+	if not asset.structures.joins.is_empty(): out.append("%d ties" % asset.structures.joins.size())
+	var id := library.id_of(entry)
+	var here := Groups.of(wb.applied).filter(func(r: Dictionary) -> bool: return r.has("link") and (r.link.get("source","") == id if r.link.has("source") else r.link.title == entry.title)) as Array
+	if not here.is_empty():
+		var now := library.digest_of(entry)
+		var old: int = here.filter(func(r: Dictionary) -> bool: return r.link.digest != now).size()
+		out.append("%d linked here%s" % [here.size(),", %d in an older form" % old if old > 0 else ""])
+	return "Brings "+" · ".join(out) if not out.is_empty() else "Stands on its own."
 
 
 func place_entry() -> void:
@@ -1011,9 +1090,12 @@ func place_entry() -> void:
 		"art": wb.paint_editor.review.open()
 		"mechanism": take_in_hand(Mechanisms.make(Mechanisms.fresh(entry.mechanism)).asset)
 		_:
-			var got := Library.read(entry.path)
+			var got := asset_now()
 			if got.has("error"): say(got.error,true); return
-			take_in_hand(got.asset,false,{"title":got.asset.title,"digest":Assembly.digest(got.asset)})
+			var digest := Assembly.digest(got.asset)
+			library.keep(got.asset,library.id_of(entry))
+			take_in_hand(got.asset,false,{"title":got.asset.title,"digest":digest,"source":library.id_of(entry)})
+			if not look.is_empty() and page == "place": use_palette(look)
 
 
 func _more(i: int) -> void:
@@ -1034,6 +1116,14 @@ func _more(i: int) -> void:
 					else: done = got
 				fill_shelf()
 				if done.has("error"): say(done.error,true))
+		5:
+			if form.is_empty(): say("Pick an earlier form first, beside the star.",true); return
+			if entry.bundled: say("This came with the program. Place the earlier form, or duplicate it.",true); return
+			var back := library.form(form)
+			back.title = entry.title
+			var done := library.save(back,null,true,"Back to "+library.form_name(library.id_of(entry),form))
+			fill_shelf()
+			say(done.error if done.has("error") else "That form is the present one again. What was there is kept as a form too.",done.has("error"))
 		2: _pick_file(true)
 		4: _ask("Move “%s” to the trash?\nCopies placed on maps stay." % entry.title,func() -> void:
 			var why := library.remove(entry)
@@ -1496,7 +1586,13 @@ func place_now() -> bool:
 		_look()
 		return false
 	var how := policy.duplicate()
-	if linked and not shelf.is_empty() and lifted.is_empty() and layout.mode == "one": how.link = Pieces.link_of(shelf,source,piece,{"turns":turns,"mirror":mirror,"modules":modules,"swaps":swaps,"left_out":left_out})
+	if linked and not shelf.is_empty() and lifted.is_empty() and layout.mode == "one": 
+		how.link = Pieces.link_of(shelf,source,piece,{"turns":turns,"mirror":mirror,"modules":modules,"swaps":swaps,"left_out":left_out})
+		if not str(shelf.get("source","")).is_empty():
+			how.link["source"] = shelf.source
+			# The form it is placed in stays at hand, whatever the shelf or the program does later.
+			var was := library.form(shelf.digest)
+			if not was.is_empty(): library.keep(was,shelf.source,"",true)
 	elif lifted.has("link"): how.link = lifted.link
 	var marks: Array = Groups.of(wb.applied).filter(func(r: Dictionary) -> bool: return r.id in lifted.get("pieces",[]) and Marks.is_mark(r)) if lifted.get("same",false) and page == "place" else []
 	if not marks.is_empty(): placement.use(Marks.laid_on(piece,corner,marks))
@@ -1506,6 +1602,7 @@ func place_now() -> bool:
 		found = plan
 		_report()
 		return false
+	if page == "place": layout.keep_parts()
 	_serial += 1
 	_refusal = ""
 	_waiting = {"same":lifted.get("same",false),"what":"place" if lifted.is_empty() else "instead" if lifted.get("instead",false) else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source),"id":brushes.editing if page == "brush" else ""}

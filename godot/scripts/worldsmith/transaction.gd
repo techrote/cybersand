@@ -234,6 +234,69 @@ static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dict
 	return out
 
 
+## Several edits worked out against the same map, as one. Each says what it takes away, changes and
+## adds; together they do all of it, or nothing.
+static func merged(bench: Control, name: String, parts: Array) -> RefCounted:
+	var out: RefCounted = load("res://scripts/worldsmith/transaction.gd").new()
+	out.wb = bench
+	out.token = Crypto.new().generate_random_bytes(12).hex_encode()
+	out.label = name
+	out.fence = parts[0].fence
+	out.check = parts[0].check
+	for part: RefCounted in parts:
+		for id: String in part.rear:
+			if not out.rear.has(id): out.rear[id] = {"cells":PackedInt32Array(),"expected":PackedInt32Array()}
+			out.rear[id].cells.append_array(part.rear[id].cells)
+			out.rear[id].expected.append_array(part.rear[id].expected)
+		if not part.pieces.is_empty():
+			if out.pieces.is_empty(): out.pieces = {"before":part.pieces.before,"after":part.pieces.before.duplicate(true)}
+			out.pieces.after = _folded(out.pieces.after,part.pieces.before,part.pieces.after)
+		if not part.structures.is_empty():
+			if out.structures.is_empty(): out.structures = {"before":part.structures.before,"after":part.structures.before.duplicate(true)}
+			for table: String in ["regions","joins","foreground"]: out.structures.after[table] = _folded(out.structures.after[table],part.structures.before[table],part.structures.after[table])
+			for rule: Dictionary in part.structures.after.materials: if not out.structures.after.materials.any(func(r: Dictionary) -> bool: return int(r.material) == int(rule.material)): out.structures.after.materials.append(rule.duplicate(true))
+		if not part.lights.is_empty():
+			if out.lights.is_empty(): out.lights = {"before":part.lights.before,"after":part.lights.before.duplicate(true)}
+			var left: Array = part.lights.after.duplicate(true)
+			for lamp: Dictionary in part.lights.before:
+				if lamp in left: left.erase(lamp)
+				else: out.lights.after.erase(lamp)
+			out.lights.after.append_array(left)
+	if not out.lights.is_empty(): out.lights.after = CyberLightFixtures.canonical(out.lights.after)
+	for id: String in out.rear: out.rear[id] = ordered(out.rear[id].cells,out.rear[id].expected)
+	return out
+
+
+## Cells of several edits in the one order every owner takes them in: row by row.
+static func ordered(cells: PackedInt32Array, expected: PackedInt32Array) -> Dictionary:
+	var keys := PackedInt64Array()
+	keys.resize(expected.size())
+	for i: int in expected.size(): keys[i] = (cells[i*3+1]*65536+cells[i*3])*1048576+i
+	keys.sort()
+	var out := {"cells":PackedInt32Array(),"expected":PackedInt32Array()}
+	out.cells.resize(cells.size())
+	out.expected.resize(expected.size())
+	for n: int in keys.size():
+		var i := keys[n] & 1048575
+		for k: int in 3: out.cells[n*3+k] = cells[i*3+k]
+		out.expected[n] = expected[i]
+	return out
+
+
+# What turned `before` into `after`, done to another list of the same rows.
+static func _folded(rows: Array, before: Array, after: Array) -> Array:
+	var was := {}
+	var now := {}
+	for row: Dictionary in before: was[row.id] = row
+	for row: Dictionary in after: now[row.id] = row
+	var out := []
+	for row: Dictionary in rows:
+		if was.has(row.id) and not now.has(row.id): continue
+		out.append(now[row.id].duplicate(true) if was.has(row.id) and now[row.id] != was[row.id] else row)
+	for row: Dictionary in after: if not was.has(row.id): out.append(row.duplicate(true))
+	return out
+
+
 ## A stroke that only changes what is there, remembered as that. `was`: the mark it takes the place of.
 static func marking(bench: Control, plan: Dictionary, row: Dictionary, was: String, fence_now: Callable) -> RefCounted:
 	var out: RefCounted = from_plan(bench,plan,fence_now)

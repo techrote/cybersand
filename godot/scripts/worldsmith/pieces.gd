@@ -6,6 +6,8 @@ extends RefCounted
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Marks = preload("res://scripts/worldsmith/marks.gd")
+const Revisions = preload("res://scripts/worldsmith/revisions.gd")
+const Copies = preload("res://scripts/worldsmith/copies.gd")
 const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 
@@ -21,6 +23,12 @@ var _knob_note := {}
 
 
 func _init(owner: Control) -> void: smith = owner
+
+
+var _copies: RefCounted
+func copies() -> RefCounted:
+	if _copies == null: _copies = Copies.new(smith)
+	return _copies
 
 
 func rows() -> Array: return Groups.of(smith.wb.applied)
@@ -53,7 +61,11 @@ func build(box: VBoxContainer) -> void:
 	_ui.link_row = smith._row(box)
 	_ui.update = smith._button(_ui.link_row,"Update…",update,"Take the shelf's present form, in its place. You see it first. What you set on this copy stays set.")
 	_ui.unlink = smith._button(_ui.link_row,"Unlink",unlink,"Make this copy its own. Nothing drawn changes.")
-	_ui.older = smith._button(_ui.link_row,"Next older",next_older,"Go to the next copy here that the shelf has moved on from")
+	_ui.pin = smith._button(_ui.link_row,"Pin",func() -> void: pin(chosen,_ui.pin.button_pressed),"Keep this copy at the form it has. It is left out when others are updated.",true)
+	_ui.older_row = smith._row(box)
+	_ui.older = smith._button(_ui.older_row,"Next older",next_older,"Go to the next copy here that the shelf has moved on from")
+	_ui.copies = smith._button(_ui.older_row,"Copies…",func() -> void: copies().open(),"All linked copies on this map, by the piece they came from. Update as many as you tick, and only the parts you want.")
+	_ui.link = smith._text(box,2)
 	_ui.knobs = VBoxContainer.new()
 	box.add_child(_ui.knobs)
 
@@ -75,9 +87,12 @@ func sync() -> void:
 	_ui.rework.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") in ["run","brush","mechanism"]
 	var link: Dictionary = picked[0].get("link",{}) if picked.size() == 1 else {}
 	var old := older()
-	_ui.link_row.visible = not link.is_empty() or not old.is_empty()
+	_ui.link_row.visible = not link.is_empty()
+	_ui.older_row.visible = rows().any(func(r: Dictionary) -> bool: return r.has("link"))
 	_ui.update.disabled = link.is_empty() or not (picked[0].id in old)
-	_ui.unlink.disabled = link.is_empty()
+	_ui.pin.set_pressed_no_signal(link.get("pinned",false))
+	_ui.link.visible = not link.is_empty()
+	_ui.link.text = standing(picked[0]).says if not link.is_empty() else ""
 	_ui.older.disabled = old.is_empty()
 	_ui.older.text = "%d older" % old.size()
 	_settings()
@@ -87,7 +102,7 @@ func sync() -> void:
 
 ## What a linked copy remembers: which piece, as it was then, and how it was turned and set.
 static func link_of(shelf: Dictionary, source: Dictionary, piece: Dictionary, how: Dictionary) -> Dictionary:
-	return {"title":shelf.title,"digest":shelf.digest,"knobs":source.get("knobs",[]).map(func(k: Dictionary) -> Array: return [k.label,k.value]),"cells":drawn(piece)}.merged(how)
+	return Groups.plain({"title":shelf.title,"digest":shelf.digest,"knobs":source.get("knobs",[]).map(func(k: Dictionary) -> Array: return [k.label,k.value]),"cells":drawn(piece)}.merged(how))
 
 
 static func drawn(asset: Dictionary) -> int:
@@ -97,19 +112,39 @@ static func drawn(asset: Dictionary) -> int:
 	return hash(all)
 
 
-func _on_shelf(title: String) -> Dictionary:
-	for entry: Dictionary in smith.library.entries if not smith.library.entries.is_empty() else smith.library.refresh(): if entry.kind == "piece" and entry.title == title and entry.error.is_empty(): return entry
-	return {}
+## What is known of a linked copy: {"entry","state","says"}. state: now, older, pinned, gone.
+func standing(row: Dictionary) -> Dictionary:
+	if not row.has("link"): return {"state":"","says":"","entry":{}}
+	var link: Dictionary = row.link
+	var library: RefCounted = smith.library
+	var entry: Dictionary = library.source_of(link)
+	var id: String = library.id_of(entry) if not entry.is_empty() else str(link.get("source",""))
+	var mine: String = library.form_name(id,link.digest)
+	if entry.is_empty(): return {"state":"gone","entry":{},"says":"From “%s”, which is not on the shelf any more.%s" % [link.title," Its form is kept here." if not library.form(link.digest).is_empty() else ""]}
+	var now: bool = library.digest_of(entry) == link.digest
+	var out := {"entry":entry,"state":"now" if now else "pinned" if link.get("pinned",false) else "older","says":"From “%s”, %s%s." % [entry.title,mine,", the present one" if now else ", and there is a newer"]}
+	if link.get("pinned",false): out.says += " Pinned."
+	var own := PackedStringArray()
+	for knob: Dictionary in row.get("knobs",[]):
+		for pair: Array in link.get("knobs",[]):
+			var v: Variant = reads(knob,row)
+			if pair[0] == knob.label and v != null and not is_equal_approx(float(v),float(pair[1])): own.append(knob.label)
+	if not link.get("swaps",{}).is_empty(): own.append("its colours")
+	for part: String in link.get("left_out",[]): own.append("without "+str(Assembly.OWNER_NAMES.get(part,part)).to_lower())
+	for part: String in link.get("kept",{}): own.append("%s of %s" % [Revisions.PARTS[part].to_lower(),library.form_name(id,link.kept[part])])
+	if not own.is_empty(): out.says += " Its own: "+", ".join(own)+"."
+	return out
 
 
 ## Linked copies the shelf has another form of now. Files are read again only when they changed.
+## A pinned one stays at its form until it is unpinned, and is not asked about.
 func older() -> Array:
 	var out := []
 	if not rows().any(func(r: Dictionary) -> bool: return r.has("link")): return out
 	smith.library.refresh()
 	for row: Dictionary in rows():
-		if not row.has("link"): continue
-		var entry := _on_shelf(row.link.title)
+		if not row.has("link") or row.link.get("pinned",false): continue
+		var entry: Dictionary = smith.library.source_of(row.link)
 		if not entry.is_empty() and smith.library.digest_of(entry) != row.link.digest: out.append(row.id)
 	return out
 
@@ -124,23 +159,62 @@ func next_older() -> void:
 
 
 func unlink() -> bool:
-	if held().size() != 1: return false
+	var linked := held().filter(func(r: Dictionary) -> bool: return r.has("link"))
+	if linked.is_empty(): return false
 	var after := rows().duplicate(true)
-	Groups.find(after,chosen[0]).erase("link")
-	return _commit("Unlink "+held()[0].title,after,"Its own piece now. The shelf no longer matters to it.")
+	for row: Dictionary in linked: Groups.find(after,row.id).erase("link")
+	return _commit("Unlink "+(linked[0].title if linked.size() == 1 else "%d" % linked.size()),after,"Its own piece now. The shelf no longer matters to it." if linked.size() == 1 else "%d pieces of their own now." % linked.size())
 
 
-## The shelf's present form in hand where the old one stands. What was set on this copy stays;
-## what was left as it came takes the new default.
-func update() -> bool:
-	if held().size() != 1 or not held()[0].has("link"): return false
-	var row: Dictionary = held()[0]
+func pin(ids: Array, on: bool) -> bool:
+	var after := rows().duplicate(true)
+	var n := 0
+	for id: String in ids:
+		var row := Groups.find(after,id)
+		if row.is_empty() or not row.has("link") or row.link.get("pinned",false) == on: continue
+		if on: row.link["pinned"] = true
+		else: row.link.erase("pinned")
+		n += 1
+	if n == 0: return false
+	return _commit("Pin" if on else "Unpin",after,"%d stay at the form they have, until you unpin them." % n if on else "They are asked about again when the shelf moves on.")
+
+
+# The form a copy stands at, with the parts it kept from before. {} when it is not kept here.
+func _based(link: Dictionary) -> Dictionary:
+	var out: Dictionary = smith.library.form(link.digest)
+	for part: String in link.get("kept",{}):
+		var was: Dictionary = smith.library.form(link.kept[part])
+		if out.is_empty() or was.is_empty(): return {}
+		var made := Revisions.mixed(out,was,[part])
+		if made.has("error"): return {}
+		out = made.asset
+	return out
+
+
+## A copy in another form of its piece, as it would stand: what was set on this copy stays, what
+## was left as it came takes the new default. `to`: which form, the present one when empty.
+## `take`: which parts of it. {"asset","link","values","found"} or {"error"}. Nothing is touched.
+func renewed(row: Dictionary, to := "", take: Array = Revisions.PARTS.keys()) -> Dictionary:
 	var link: Dictionary = row.link
-	var entry := _on_shelf(link.title)
-	if entry.is_empty(): return smith.say("“%s” is not on the shelf any more. This copy stays as it is." % link.title,true)
-	var got := smith.Library.read(entry.path) as Dictionary
-	if got.has("error"): return smith.say(got.error,true)
-	var fresh: Dictionary = got.asset
+	var entry: Dictionary = smith.library.source_of(link)
+	var fresh := {}
+	if not to.is_empty(): fresh = smith.library.form(to)
+	elif entry.is_empty(): return {"error":"“%s” is not on the shelf any more. This copy stays as it is." % link.title}
+	else:
+		var got := smith.Library.read(entry.path) as Dictionary
+		if got.has("error"): return got
+		fresh = got.asset
+	if fresh.is_empty(): return {"error":"That form is not kept on this computer."}
+	var digest := Assembly.digest(fresh)
+	var base := _based(link)
+	var kept := {}
+	var found := {} if base.is_empty() else Revisions.differences(base,fresh)
+	if take.size() < Revisions.PARTS.size():
+		if base.is_empty(): return {"error":"The form this copy has is not kept on this computer, so only the whole can be taken."}
+		var made_ := Revisions.mixed(base,fresh,take)
+		if made_.has("error"): return made_
+		for part: String in found: if part not in take: kept[part] = link.get("kept",{}).get(part,link.digest)
+		fresh = made_.asset
 	var values := {}
 	for i: int in fresh.get("knobs",[]).size():
 		for k: int in row.get("knobs",[]).size():
@@ -151,15 +225,107 @@ func update() -> bool:
 			if now != null and (came == null or not is_equal_approx(float(now),float(came))): values[i] = now
 	var made := Assembly.modules(Assembly.without(Assembly.repainted(Assembly.tuned(fresh,values),link.get("swaps",{})),link.get("left_out",[])),int(link.get("modules",1)))
 	if made.has("asset"): made = Assembly.turned(made.asset,int(link.turns),bool(link.mirror))
-	if made.has("error"): return smith.say("The new form cannot stand like this one: "+made.error,true)
+	if made.has("error"): return {"error":"The new form cannot stand like this one: "+made.error}
+	var next := link_of({"title":fresh.title,"digest":digest},fresh,made.asset,{"turns":link.turns,"mirror":link.mirror,"modules":link.modules,"swaps":link.swaps,"left_out":link.left_out})
+	if link.has("source"): next["source"] = link.source
+	elif not entry.is_empty(): next["source"] = smith.library.id_of(entry)
+	if not kept.is_empty(): next["kept"] = kept
+	return {"asset":made.asset,"link":next,"values":values,"found":found}
+
+
+## The shelf's present form in hand where the old one stands, or another form it has had.
+func update(to := "", take: Array = Revisions.PARTS.keys()) -> bool:
+	if held().size() != 1 or not held()[0].has("link"): return false
+	var row: Dictionary = held()[0]
+	var made := renewed(row,to,take)
+	if made.has("error"): return smith.say(made.error,true)
 	if not smith.pick_up(): return false
-	var mine: bool = drawn(smith.draft) != int(link.get("cells",0))
+	var mine: bool = drawn(smith.draft) != int(row.link.get("cells",0))
+	var area: Rect2i = smith.selection.area
+	var parts := parted(row.id,made.asset,Groups.instead(smith.draft,made.asset,area.position))
 	if not smith.put_instead(made.asset): return false
 	smith.lifted.same = true
-	smith.lifted.link = link_of({"title":link.title,"digest":Assembly.digest(fresh)},fresh,made.asset,{"turns":link.turns,"mirror":link.mirror,"modules":link.modules,"swaps":link.swaps,"left_out":link.left_out})
+	smith.lifted.link = made.link
 	smith._sync()
-	smith.say("The shelf's “%s” as it is now.%s%s Enter takes it." % [link.title," Your %d %s stay." % [values.size(),"setting" if values.size() == 1 else "settings"] if not values.is_empty() else ""," You have drawn in this copy, and that would go." if mine else ""],mine)
+	var values: Dictionary = made.values
+	smith.say("“%s”, %s.%s%s%s Enter takes it." % [row.link.title,"as the shelf has it now" if to.is_empty() else smith.library.form_name(str(made.link.get("source","")),to)," Your %d %s stay." % [values.size(),"setting" if values.size() == 1 else "settings"] if not values.is_empty() else ""," You have drawn in this copy, and that would go." if mine else ""," It would part from %s." % ", ".join(parts) if not parts.is_empty() else ""],mine or not parts.is_empty())
 	return true
+
+
+## Who a piece is joined to now and would not be in another form: their titles.
+func parted(id: String, asset: Dictionary, corner: Vector2i) -> Array:
+	var out := []
+	var mine: Array = Groups.find(rows(),id).get("sockets",[])
+	var next: Array = Groups.moved(Assembly.as_group(asset,"next"),corner).sockets
+	for other: Dictionary in rows():
+		if other.id == id or not other.parent.is_empty(): continue
+		for b: Dictionary in other.sockets:
+			if mine.any(func(a: Dictionary) -> bool: return Assembly.mates(a,b)) and not next.any(func(a: Dictionary) -> bool: return Assembly.mates(a,b)) and other.title not in out: out.append(other.title)
+	return out
+
+
+## Many copies at once, looked at first. Each is weighed on its own, as `update` would:
+## {"ready":[{"id","title","says","warn","parts","plan"}],"refused":[{"id","title","why"}]}.
+func weigh(ids: Array, take: Array = Revisions.PARTS.keys()) -> Dictionary:
+	var out := {"ready":[],"refused":[]}
+	var taken := {}
+	smith._let_go()
+	for id: String in ids:
+		var row := Groups.find(rows(),id)
+		if row.is_empty() or not row.has("link"): continue
+		var no := func(why: String) -> void: out.refused.append({"id":id,"title":row.title,"why":why})
+		var made := renewed(row,"",take)
+		if made.has("error"): no.call(made.error); continue
+		if made.link == row.link or (made.found.is_empty() and made.link.digest == row.link.digest): no.call("It has this form already."); continue
+		var held_: RefCounted = smith.Selection.new()
+		var got := Groups.together([row])
+		held_.whole(got.area,got.masks,got.named)
+		var cut: Dictionary = smith.Capture.take(smith.wb,smith.planes,held_.area,held_.mask,[],row.title,held_.rear,{},held_.layers,held_.named)
+		if cut.has("error"): no.call(cut.error); continue
+		var why: String = smith.tether(cut.relations,cut.blocked)
+		if not why.is_empty(): no.call(why); continue
+		var lifted := {"asset":cut.asset,"area":held_.area,"pieces":cut.pieces.ids,"whole":cut.pieces.whole}
+		if str(lifted.whole) != id: no.call("It no longer stands by itself as one piece."); continue
+		var corner := Groups.instead(cut.asset,made.asset,held_.area.position)
+		var marks: Array = rows().filter(func(r: Dictionary) -> bool: return r.id in lifted.pieces and Marks.is_mark(r))
+		smith.placement.lift(cut.asset,held_.area,lifted.pieces)
+		smith.placement.use(Marks.laid_on(made.asset,corner,marks) if not marks.is_empty() else made.asset)
+		var plan: Dictionary = smith.placement.prepare(corner,smith.Placement.POLICY.merged({"overlap":"keep","link":made.link},true))
+		if not plan.ok: no.call(plan.conflicts[0].why); continue
+		var clash := ""
+		for i: int in plan.play.expected.size():
+			var c := Vector2i(plan.play.cells[i*3],plan.play.cells[i*3+1])
+			if taken.has(c): clash = taken[c]; break
+		if not clash.is_empty(): no.call("It would stand in “%s”, which changes too." % clash); continue
+		for i: int in plan.play.expected.size(): taken[Vector2i(plan.play.cells[i*3],plan.play.cells[i*3+1])] = row.title
+		var parts := Transaction.replacing(smith.wb,plan,lifted,smith.placement.going(),smith.placement.fence,true)
+		var warn := PackedStringArray()
+		if drawn(cut.asset) != int(row.link.get("cells",0)): warn.append("you have drawn in it, and that goes")
+		var left := parted(id,made.asset,corner)
+		if not left.is_empty(): warn.append("parts from "+", ".join(left))
+		out.ready.append({"id":id,"title":row.title,"at":Rect2i(corner,Assembly.size_of(made.asset)),"says":", ".join(made.found.keys().map(func(k: String) -> String: return Revisions.PARTS[k].to_lower()))+("; %d settings stay" % made.values.size() if not made.values.is_empty() else ""),"warn":", ".join(warn),"parts":parts,"plan":plan})
+	smith._let_go()
+	return out
+
+
+## Those that were weighed and ticked, in one step. All of them go in, or none does.
+func renew(ready: Array) -> bool:
+	if ready.is_empty(): return smith.say("Tick the copies that should change.",true)
+	var cells := PackedInt32Array()
+	var expected := PackedInt32Array()
+	for row: Dictionary in ready:
+		cells.append_array(row.plan.play.cells)
+		expected.append_array(row.plan.play.expected)
+	if expected.size() > Assembly.CELLS: return smith.say("Together they change %d cells. One step takes %d. Tick fewer." % [expected.size(),Assembly.CELLS],true)
+	var name_: String = "Update %d copies" % ready.size() if ready.size() > 1 else "Update "+ready[0].title
+	var parts := Transaction.merged(smith.wb,name_,ready.map(func(r: Dictionary) -> RefCounted: return r.parts))
+	chosen = ready.map(func(r: Dictionary) -> String: return r.id)
+	smith._waiting = {"what":"names","said":"%d %s in the new form. Ctrl+Z puts the old one back." % [ready.size(),"copy" if ready.size() == 1 else "copies"]}
+	smith._serial += 1
+	var all := Transaction.ordered(cells,expected)
+	if smith.wb.paint_editor.commit_assembly(parts,all.cells,all.expected,name_,smith._serial): return true
+	smith._waiting = {}
+	return smith.say(str(smith.wb.paint_editor._message),true)
 
 
 func _fill() -> void:
