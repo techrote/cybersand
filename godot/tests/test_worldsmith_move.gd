@@ -25,7 +25,11 @@ func exercise() -> bool:
 
 
 static func part_of(all: Array) -> String:
-	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): return argument.trim_prefix("--part=")
+	for argument: String in OS.get_cmdline_user_args():
+		if not argument.begins_with("--part="): continue
+		# A name that is not there would otherwise run some other part, and pass.
+		if argument.trim_prefix("--part=") not in all: push_error("PIXELBOATS: no part "+argument)
+		return argument.trim_prefix("--part=")
 	return (CasePart.of(all)+[""])[0]
 
 

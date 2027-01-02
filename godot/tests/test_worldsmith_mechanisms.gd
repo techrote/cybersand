@@ -54,7 +54,9 @@ func sizes() -> bool:
 				var free := true
 				for y: int in range(box.position.y,box.end.y): for x: int in range(box.position.x,box.end.x): free = free and cells[y*size.x+x] <= 0
 				check(free and box.get_area() <= 4096,"%s %s: %s hangs in open space" % [id,params,front.id])
-			for turn: Array in [[0,true]]: check(Assembly.turned(asset,turn[0],turn[1]).has("asset"),"%s mirrors" % id)
+			# Machines have a left and a right, and say so. Everything else mirrors.
+			var mirrored := Assembly.turned(asset,0,true)
+			check(mirrored.has("asset") != asset.has("crew") and (mirrored.has("asset") or "left and a right" in mirrored.error),"%s mirrors, or says why not / %s" % [id,mirrored.get("error","")])
 		check(Assembly.digest(of(id)) == Assembly.digest(of(id)) and Assembly.decode(Assembly.text(of(id))).has("asset"),id+" is the same again, and from a file")
 	var spare := of("carrier",{},{0:1.0})
 	check(spare.structures.foreground[0].joins == ["main tie","spare tie"] and of("carrier").structures.foreground[0].joins == ["main tie"],"a setting links the spare")
