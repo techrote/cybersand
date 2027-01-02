@@ -131,3 +131,7 @@ the lengths, and would have drifted. It now keeps the route that was asked for.
 **Measured again in copies.** The same plan on two versions: in A the load came down when its tie was
 cut, 24 cells, and lay still by step 50. In B it hung. The chamber ran dry in both.
 
+**Found by the hosted run.** At `3c3497741` the labyrinth's root strokes were refused: they had been
+kept before the brush learned to hug the ground, and lacked that number. Rebuilding the map had hidden
+it here. A recipe from before a number was added now means its start value, and every stroke of the
+Renaissance II map is read.

@@ -45,6 +45,8 @@ const AMBER := 314 | 99 << 16
 const PLANES := ["play","scripted","background"]
 const RAMPED := ["width","density","long","space"]
 const MOST_ALSO := 4
+# Numbers a brush was given later. A recipe from before has none, and means the start value.
+const LATER := {"roots":["hug"]}
 const MOST_AVOID := 200
 const MOST_PATH := 400
 const MOST_AREA := 786432
@@ -124,7 +126,7 @@ static func problem(recipe: Variant) -> String:
 	if not recipe is Dictionary or recipe.get("kind") != "brush" or not KINDS.has(recipe.get("brush")) or int(recipe.get("version",0)) != 1: return "This recipe is not one this build knows."
 	if not recipe.get("params") is Dictionary or not recipe.get("path") is Array or recipe.path.size() > MOST_PATH: return "The stroke cannot be read."
 	for row: Array in params(recipe.brush):
-		var v: Variant = recipe.params.get(row[0])
+		var v: Variant = recipe.params.get(row[0],row[4] if row[0] in LATER.get(recipe.brush,[]) else null)
 		if not (v is float or v is int) or not is_finite(v) or v < row[2] or v > row[3]: return "%s is out of range." % row[1]
 	if recipe.has("plane") and (KINDS[recipe.brush][2] not in ["bear","dress"] or recipe.plane not in PLANES): return "It cannot be drawn on that layer."
 	var ramps: Variant = recipe.get("ramps",{})
@@ -135,7 +137,7 @@ static func problem(recipe: Variant) -> String:
 	for row: Variant in also:
 		if not row is Dictionary or not row.get("params") is Dictionary or row.get("brush") not in KINDS or KINDS[row.brush][2] not in ["bear","dress","tone"] or not (row.get("seed",0) is int or row.get("seed",0) is float): return "A layer of this stroke cannot be read."
 		for one: Array in params(row.brush):
-			var v: Variant = row.params.get(one[0])
+			var v: Variant = row.params.get(one[0],one[4] if one[0] in LATER.get(row.brush,[]) else null)
 			if not (v is float or v is int) or not is_finite(v) or v < one[2] or v > one[3]: return "%s is out of range." % one[1]
 	var avoid: Variant = recipe.get("avoid",[])
 	if not avoid is Array or avoid.size() > MOST_AVOID or not avoid.all(func(c: Variant) -> bool: return c is Array and c.size() == 3 and c.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n))): return "What is kept clear cannot be read."

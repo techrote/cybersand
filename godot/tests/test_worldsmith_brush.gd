@@ -121,6 +121,12 @@ func recipes() -> bool:
 	var ramp: Array = thick.call({"width":30.0},[[210,240,0.0],[300,240,0.5],[390,240,1.0]])
 	check(ramp[0] < ramp[1] and ramp[1] < ramp[2],"pressure ramps smoothly / %s" % [ramp])
 	deeper(flat,sheets,none)
+	# A stroke kept before a brush learned something new is still that stroke.
+	var old := drawn("roots",strokes.roots)
+	var same_ := Assembly.raster(Brush.make(old,sheets,none).asset.play,Assembly.size_of(Brush.make(old,sheets,none).asset))
+	old.params.erase("hug")
+	var got_ := Brush.make(old,sheets,none)
+	check(got_.has("asset") and Assembly.raster(got_.asset.play,Assembly.size_of(got_.asset)) == same_,"an older recipe is read, and draws the same / "+str(got_.get("error","")))
 	# Every kept recipe works, and bad ones are refused.
 	for name_: String in BrushPageOf.bundled():
 		var row: Dictionary = BrushPageOf.bundled()[name_]

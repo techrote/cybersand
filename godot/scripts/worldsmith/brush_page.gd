@@ -129,6 +129,7 @@ func _params() -> void:
 		exact.custom_minimum_size.x = 74
 		line.add_child(exact)
 		slide.share(exact)
+		if not recipe.params.has(row[0]): recipe.params[row[0]] = row[4]
 		slide.value = recipe.params[row[0]]
 		slide.value_changed.connect(func(v: float) -> void:
 			if _filling: return
