@@ -9,11 +9,12 @@ const GOLD := Color("ffcb80")
 const CORAL := Color("ff8a70")
 const SKY := Color("8fc8ff")
 const SHADE := Color(0.03,0.05,0.07,0.85)
-const SOCKET_INKS := {"support":GOLD,"edge":MINT,"pipe":SKY,"decor":Color("d6a5ff")}
+const SOCKET_INKS := {"support":GOLD,"edge":MINT,"pipe":SKY,"decor":Color("d6a5ff"),"mount":Color("ffe38a")}
 
 var smith: Control
 var _sheets := {}              # layer -> ImageTexture of the piece in hand
 var _sheet_key: Variant
+var _parts := {}               # pieces of a run being drawn
 var _lines := PackedVector2Array()
 var _lines_key := -1
 
@@ -112,7 +113,30 @@ func _selection() -> void:
 		_label(_box(box).position-Vector2(0,5),"%d × %d" % [box.size.x,box.size.y],GOLD)
 
 
+# While a run is being drawn: every piece of it, where it would go.
+func _laying() -> void:
+	var laid: Dictionary = smith.layout.laid
+	for p: Vector2i in smith.layout.points.slice(0,1): _frame(_box(Rect2i(p-Vector2i(2,2),Vector2i(5,5))),MINT)
+	for socket: Dictionary in [smith.layout.from,smith.layout.to]: if not socket.is_empty(): _frame(_box(Assembly.face(socket)).grow(3.0),MINT,2.0)
+	if laid.has("error"):
+		_label(to_screen(Vector2(smith.layout._last))+Vector2(12,-8),laid.error,CORAL)
+		return
+	for part: Dictionary in laid.get("parts",[]):
+		var key := hash([part.asset.title,part.asset.size,part.asset.sockets])
+		if not _parts.has(key):
+			if _parts.size() > 64: _parts.clear()
+			var flat := Image.create_empty(int(part.asset.size[0]),int(part.asset.size[1]),false,Image.FORMAT_RGBA8)
+			for id: String in Assembly.REAR: if part.asset.rear.has(id): for box: Array in part.asset.rear[id].cells: flat.fill_rect(Assembly.rect(box),Color(Assembly.ink(int(box[4])).darkened(0.3),0.75))
+			for box: Array in part.asset.play.cells: flat.fill_rect(Assembly.rect(box),Assembly.ink(int(box[4])))
+			_parts[key] = ImageTexture.create_from_image(flat)
+		var area := _box(Rect2i(part.at,Assembly.size_of(part.asset)))
+		draw_texture_rect(_parts[key],area,false,Color(1,1,1,0.92))
+		draw_rect(area,Color(MINT,0.35),false,1.0)
+	if laid.has("parts"): _label(to_screen(Vector2(smith.layout._last))+Vector2(12,-8),"%d pieces" % laid.parts.size(),MINT)
+
+
 func _ghost() -> void:
+	if smith.layout.dragging: _laying(); return
 	var asset: Dictionary = smith.piece
 	if asset.is_empty() or smith.corner == smith.NOWHERE: return
 	var size_ := Assembly.size_of(asset)
@@ -144,7 +168,12 @@ func _ghost() -> void:
 	_frame(_box(area),MINT if fits else CORAL)
 	_marks(asset,smith.corner,false)
 	var line := "%s · %d, %d" % [asset.title,smith.corner.x,smith.corner.y]
-	if not smith.meeting.is_empty(): line += " · joins "+str(smith.meeting.other)
+	if not smith.meeting.is_empty():
+		var other: Dictionary = smith.meeting.other
+		var ok: bool = smith.meeting.why.is_empty()
+		var face := Assembly.face(other)
+		_frame(_box(face).grow(2.0),MINT if ok else CORAL,2.0)
+		if not ok or smith.corner == smith.meeting.corner: line += " · joins %s" % str(other.get("piece",other.id)) if ok else " · "+smith.meeting.why
 	_label(_box(area).position-Vector2(0,5),line,MINT if fits else CORAL)
 
 

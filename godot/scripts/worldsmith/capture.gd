@@ -10,6 +10,7 @@ const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const CastKit = preload("res://scripts/workbench_cast_kit.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 enum Kind { INSIDE, SOCKET, LEFT_OUT, BLOCKED }
 
@@ -23,7 +24,7 @@ static func _facing(from: Vector2i, area: Rect2i) -> String:
 ## `mask` is one byte a cell of `area`, zero where the author left a Play cell out; empty takes all.
 ## `rear_mask` says the same for everything behind and around Play: layers, lamps and hung pieces.
 ## `drop` names stock to leave behind, as "layer:value". `skip` names whole owners to leave out. Returns {"asset","relations","blocked"} or {"error"}.
-static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String, rear_mask := PackedByteArray(), drop := {}) -> Dictionary:
+static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArray, skip: Array, title: String, rear_mask := PackedByteArray(), drop := {}, layers := {}, named := {}) -> Dictionary:
 	if wb.applied.is_empty(): return {"error":"Open a map first."}
 	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
 	if not area.has_area() or not canvas.encloses(area): return {"error":"Draw a selection on the map first."}
@@ -36,24 +37,27 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 		if not area.has_point(cell): return false
 		var i := (cell.y-area.position.y)*area.size.x+cell.x-area.position.x
 		return mask.is_empty() or mask[i] != 0 or rear_mask.is_empty() or rear_mask[i] != 0
-	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),mask,area.size,_dropped(drop,"play"))
+	if "play" not in skip: asset.play.cells = _cells(planes.bytes("play",area),layers.get("play",mask),area.size,_dropped(drop,"play"))
 	else: say.call(Kind.LEFT_OUT,"play","Play material","Left out by you.")
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
 		var document: Dictionary = wb.strata._document
 		for id: String in Assembly.REAR:
 			if id in skip: say.call(Kind.LEFT_OUT,id,Assembly.OWNER_NAMES[id],"Left out by you."); continue
-			var rows := _cells(planes.bytes(id,area),rear_mask,area.size,_dropped(drop,id))
+			var rows := _cells(planes.bytes(id,area),layers.get(id,rear_mask),area.size,_dropped(drop,id))
 			if rows.is_empty(): continue
 			var plane := Document.plane(document,id)
 			asset.rear[id] = {"cells":rows,"carve":[],"depth":float(plane.depth),"opacity":float(plane.opacity)}
-		_lamps(asset,wb.strata.placed_lights(),area,taken,"lights" in skip,say)
+		_lamps(asset,wb.strata.placed_lights(),area,(func(cell: Vector2i) -> bool: return named.has("lamp:%d,%d" % [cell.x,cell.y])) if not named.is_empty() else taken,"lights" in skip,say)
 	var doc: Dictionary = wb.applied.get("structures",{})
-	if not doc.is_empty(): _ties(asset,doc,area,taken,"structures" in skip or "play" in skip,say)
+	if not doc.is_empty(): _ties(asset,doc,area,taken,"structures" in skip or "play" in skip,say,named)
 	_cast(asset,wb,area,"cast" in skip,say)
 	_neighbours(wb,area,say)
 	var surfaces: Dictionary = wb.strata.surfaces() if is_instance_valid(wb.strata) else {}
 	if not surfaces.is_empty() and "surfaces" not in skip: _surfaces(asset,surfaces)
 	if Assembly.owners(asset).is_empty(): return {"error":"Nothing authored lies in this selection."}
+	var pieces := _pieces(asset,wb.applied.get(Groups.KEY,[]),area,skip)
+	if int(wb.host.latest_snapshot.tick_index if wb.host.latest_snapshot != null else 0) > 0:
+		say.call(Kind.INSIDE,"play","The start","Taken as it was drawn. What has moved, run or broken since is not part of a piece.")
 	# Where it was made, for people. Nothing is looked up from it again.
 	asset.provenance = {"map":str(wb._name.text).left(64),"extent":[canvas.size.x,canvas.size.y],"region":[area.position.x,area.position.y,area.size.x,area.size.y],
 		"captured":Time.get_datetime_string_from_system(true)}
@@ -61,10 +65,79 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 	for row: Dictionary in relations:
 		if row.kind == Kind.LEFT_OUT and asset.left_out.size() < 64: asset.left_out.append({"owner":row.owner,"id":row.id,"why":row.why})
 	var blocked: Array = relations.filter(func(row: Dictionary) -> bool: return row.kind == Kind.BLOCKED)
-	if not blocked.is_empty(): return {"asset":asset,"relations":relations,"blocked":blocked}
+	if not blocked.is_empty(): return {"asset":asset,"relations":relations,"blocked":blocked,"pieces":pieces}
 	var error := Assembly.problem(asset)
 	if not error.is_empty(): return {"error":error,"relations":relations}
-	return {"asset":Assembly.canonical(asset),"relations":relations,"blocked":[]}
+	return {"asset":Assembly.canonical(asset),"relations":relations,"blocked":[],"pieces":pieces}
+
+
+## Remembered pieces that are in hand whole come along as pieces. When all that is in hand is one
+## of them, it is that piece again: its title, sockets and settings, and `whole` names it.
+static func _pieces(asset: Dictionary, held: Array, area: Rect2i, skip: Array) -> Dictionary:
+	var out := {"whole":"","ids":[]}
+	if held.is_empty() or "play" in skip: return out
+	var size := area.size
+	var has := {}
+	for layer: String in Groups.LAYERS:
+		var rows: Array = asset.play.cells if layer == "play" else asset.rear.get(layer,{"cells":[]}).cells
+		if not rows.is_empty(): has[layer] = Groups.cover(rows,size)
+	var drawn := 0
+	for layer: String in has: drawn += has[layer].count(1)
+	var inside := []
+	for group: Dictionary in held:
+		var box := Groups.rect(group)
+		if not area.encloses(box): continue
+		# Most of its cells: a few may have been cut away or drawn over since.
+		var own := 0
+		var here := 0
+		for layer: String in group.masks:
+			if not has.has(layer): own += 1; continue
+			var mask := Groups.mask(group,layer)
+			for y: int in box.size.y:
+				var from := (box.position.y-area.position.y+y)*size.x+box.position.x-area.position.x
+				var mine := mask.slice(y*box.size.x,(y+1)*box.size.x)
+				var n := mine.count(1)
+				if n == 0: continue
+				own += n
+				var there: PackedByteArray = has[layer].slice(from,from+box.size.x)
+				if n == box.size.x: here += there.count(1)
+				else: for x: int in box.size.x: if mine[x] and there[x]: here += 1
+		if own > 0 and here >= own*0.9: inside.append([group,here])
+	for row: Array in inside:
+		if row[1] >= drawn*0.98 and row[0].parent.is_empty() and out.whole.is_empty(): out.whole = row[0].id
+	var local := []
+	for row: Array in inside:
+		out.ids.append(row[0].id)
+		if row[0].id == out.whole:
+			asset.title = row[0].title if not str(row[0].title).is_empty() else asset.title
+			for socket: Dictionary in row[0].sockets:
+				var copy := socket.duplicate(true)
+				copy.at = [copy.at[0]-area.position.x,copy.at[1]-area.position.y]
+				if Rect2i(Vector2i.ZERO,size).has_point(Vector2i(copy.at[0],copy.at[1])): asset.sockets.append(copy)
+			if row[0].has("knobs"): asset.knobs = _settings(row[0].knobs,row[0],asset,area.position)
+			if asset.has("knobs") and asset.knobs.is_empty(): asset.erase("knobs")
+			continue
+		var copy := Groups.moved(row[0],-area.position)
+		if copy.parent == out.whole or not inside.any(func(o: Array) -> bool: return o[0].id == copy.parent): copy.parent = ""
+		local.append(copy)
+	if not local.is_empty(): asset.groups = local
+	return out
+
+
+# A lamp setting names lamps by their turn in the piece's own list; here the list is the capture's.
+static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: Vector2i) -> Array:
+	var out := []
+	for knob: Dictionary in knobs:
+		var copy := knob.duplicate(true)
+		if knob.part == "lights":
+			copy.ids = []
+			for id: String in knob.ids:
+				if int(id) >= group.lamps.size(): continue
+				var at: Array = [group.lamps[int(id)][0]-from.x,group.lamps[int(id)][1]-from.y]
+				for i: int in asset.lights.size(): if asset.lights[i].at == at and str(i) not in copy.ids: copy.ids.append(str(i)); break
+		else: copy.ids = knob.ids.filter(func(id: String) -> bool: return asset.structures[knob.part].any(func(r: Dictionary) -> bool: return r.id == id))
+		if not copy.ids.is_empty() and (not copy.has("with") or asset.structures.joins.any(func(r: Dictionary) -> bool: return r.id == copy.with)): out.append(copy)
+	return out
 
 
 static func _dropped(drop: Dictionary, layer: String) -> Dictionary:
@@ -95,15 +168,16 @@ static func _lamps(asset: Dictionary, lights: Array, area: Rect2i, taken: Callab
 
 ## Ties, hung pieces and support zones. A zone is cut to the selection, since holding part of a
 ## wall is still holding it. A tie keeps what it was worth here, whatever presets its next map has.
-static func _ties(asset: Dictionary, doc: Dictionary, area: Rect2i, taken: Callable, skip: bool, say: Callable) -> void:
+static func _ties(asset: Dictionary, doc: Dictionary, area: Rect2i, taken: Callable, skip: bool, say: Callable, named := {}) -> void:
+	var exact := not named.is_empty()
 	var shift := func(p: Vector2i) -> Array: return [p.x-area.position.x,p.y-area.position.y]
 	var fronts := []
 	var wanted := {}
 	for front: Dictionary in doc.foreground:
 		var box := Structures.rect(front)
-		if not box.intersects(area): continue
+		if not box.intersects(area) or (exact and not named.has("tie:"+front.id)): continue
 		var whole := area.encloses(box)
-		if whole:
+		if whole and not exact:
 			for corner: Vector2i in [box.position,box.end-Vector2i.ONE,Vector2i(box.end.x-1,box.position.y),Vector2i(box.position.x,box.end.y-1)]: whole = whole and taken.call(corner)
 		if skip: say.call(Kind.LEFT_OUT,"structures",front.id,"Left out by you."); continue
 		if not whole: say.call(Kind.BLOCKED,"structures",front.id,"Hung piece is cut by the selection. Take all of it, or leave ties out."); continue
@@ -143,6 +217,8 @@ static func _ties(asset: Dictionary, doc: Dictionary, area: Rect2i, taken: Calla
 	for region: Dictionary in doc.regions:
 		var cut := Structures.rect(region).intersection(area)
 		if not cut.has_area(): continue
+		# A piece brings its own zones, and of the map's only those that hold up one of its ties.
+		if exact and not named.has("zone:"+region.id) and not doc.joins.any(func(j: Dictionary) -> bool: return joins.has(j.id) and cut.has_point(Structures.point(j.a))): continue
 		if skip: say.call(Kind.LEFT_OUT,"structures",region.id,"Left out by you."); continue
 		var copy := region.duplicate(true)
 		copy.box = shift.call(cut.position)+[cut.size.x,cut.size.y]

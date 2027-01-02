@@ -9,6 +9,7 @@ extends RefCounted
 ## An ordinary lamp or structure edit is the same record without cells, which is how it takes its
 ## turn in Undo beside painting.
 const Structures = preload("res://scripts/workbench_structures_document.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 
 var wb: Control
 var token := ""
@@ -17,6 +18,7 @@ var rear := {}                    # plane -> {cells, expected}
 var structures := {}              # {before, after}: whole documents
 var lights := {}                  # {before, after}: whole lists
 var surfaces := {}
+var pieces := {}                  # {before, after}: what the map remembers of its pieces
 var identities := {}              # the piece's own name for a part -> its name in this map
 var fence := {}
 var check: Callable               # asked for the fence once, at the first commit
@@ -58,6 +60,9 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable) -> 
 	if not plan.lights.is_empty():
 		var before: Array = bench.strata.placed_lights().duplicate(true)
 		out.lights = {"before":before,"after":CyberLightFixtures.canonical(before+plan.lights)}
+	if not plan.get("groups",[]).is_empty():
+		var held: Array = bench.applied.get(Groups.KEY,[]).duplicate(true)
+		out.pieces = {"before":held,"after":held.duplicate(true)+Groups.renamed(plan.groups,out.identities)}
 	if not plan.surfaces.is_empty():
 		var before: Dictionary = bench.strata.surfaces().duplicate(true)
 		out.surfaces = {"before":before,"after":before.merged(plan.surfaces,true)}
@@ -72,6 +77,7 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 	bare.structures = {}
 	bare.lights = []
 	bare.surfaces = {}
+	bare.groups = []
 	var out: RefCounted = from_plan(bench,bare,fence_now)
 	out.label = "Move "+str(plan.title)
 	if not plan.structures.is_empty():
@@ -111,11 +117,60 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 				break
 		if used.size() != plan.lights.size(): out.refusal = "A lamp of the piece is no longer where it was. Take it in hand again."
 		out.lights = {"before":before,"after":CyberLightFixtures.canonical(after)}
+	# The same pieces under the same names, somewhere else.
+	var went: Array = lifted.get("pieces",[])
+	if not went.is_empty():
+		var before: Array = bench.applied.get(Groups.KEY,[]).duplicate(true)
+		var after := before.duplicate(true)
+		for i: int in after.size():
+			if after[i].id not in went: continue
+			for now: Dictionary in plan.groups:
+				var is_it: bool = now.id == after[i].id or (now.id == "whole" and after[i].id == lifted.get("whole",""))
+				if not is_it: continue
+				for key: String in ["area","masks","lamps","sockets"]: after[i][key] = now[key].duplicate(true)
+				if now.id == "whole" and now.has("knobs"): after[i].knobs = now.knobs.duplicate(true)
+				break
+		out.pieces = {"before":before,"after":after}
 	return out
 
 
+## One piece instead of another, in the same place: the old one's parts go, the new one's come in
+## under names of their own.
+static func replacing(bench: Control, plan: Dictionary, lifted: Dictionary, gone: Dictionary, fence_now: Callable) -> RefCounted:
+	var out: RefCounted = from_plan(bench,plan,fence_now)
+	var held: Dictionary = bench.applied.get("structures",{})
+	if not held.is_empty() and not gone.is_empty():
+		if out.structures.is_empty(): out.structures = {"before":held.duplicate(true),"after":held.duplicate(true)}
+		for table: String in ["regions","joins","foreground"]: out.structures.after[table] = out.structures.after[table].filter(func(r: Dictionary) -> bool: return not gone.has(r.id))
+	if not lifted.asset.lights.is_empty():
+		var before: Array = bench.strata.placed_lights().duplicate(true)
+		if out.lights.is_empty(): out.lights = {"before":before,"after":before.duplicate(true)}
+		_dim(out.lights.after,lifted.asset.lights,lifted.area.position)
+	out.label = str(plan.title)
+	_forget(out,bench,lifted.get("pieces",[]))
+	return out
+
+
+static func _dim(rows: Array, lights: Array, from: Vector2i) -> void:
+	for light: Dictionary in lights:
+		var there := light.duplicate(true)
+		there.at = [light.at[0]+from.x,light.at[1]+from.y]
+		for i: int in rows.size():
+			if CyberLightFixtures.canonical([rows[i]]) == CyberLightFixtures.canonical([there]): rows.remove_at(i); break
+
+
+static func _forget(out: RefCounted, bench: Control, ids: Array) -> void:
+	var before: Array = bench.applied.get(Groups.KEY,[])
+	if ids.is_empty() or before.is_empty(): return
+	if out.pieces.is_empty(): out.pieces = {"before":before.duplicate(true),"after":before.duplicate(true)}
+	out.pieces.after = out.pieces.after.filter(func(g: Dictionary) -> bool: return g.id not in ids)
+	var left := {}
+	for group: Dictionary in out.pieces.after: left[group.id] = true
+	for group: Dictionary in out.pieces.after: if not left.has(group.parent): group.parent = ""
+
+
 ## Takes a captured part of this map away. `names` are the map's own structure names inside it.
-static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dictionary, fence_now: Callable) -> RefCounted:
+static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dictionary, fence_now: Callable, went: Array = []) -> RefCounted:
 	var out: RefCounted = from_plan(bench,plan,fence_now)
 	var held: Dictionary = bench.applied.get("structures",{})
 	var gone := {}
@@ -129,12 +184,19 @@ static func clearing(bench: Control, plan: Dictionary, area: Rect2i, taken: Dict
 	if not taken.lights.is_empty():
 		var before: Array = bench.strata.placed_lights().duplicate(true)
 		var left := before.duplicate(true)
-		for light: Dictionary in taken.lights:
-			var there := light.duplicate(true)
-			there.at = [light.at[0]+area.position.x,light.at[1]+area.position.y]
-			for i: int in left.size():
-				if CyberLightFixtures.canonical([left[i]]) == CyberLightFixtures.canonical([there]): left.remove_at(i); break
+		_dim(left,taken.lights,area.position)
 		if left.size() != before.size(): out.lights = {"before":before,"after":left}
+	_forget(out,bench,went)
+	return out
+
+
+## Remembering pieces differently: grouped, taken apart, renamed. Nothing is drawn.
+static func remembering(bench: Control, name: String, after: Array) -> RefCounted:
+	var out: RefCounted = load("res://scripts/worldsmith/transaction.gd").new()
+	out.wb = bench
+	out.token = Crypto.new().generate_random_bytes(12).hex_encode()
+	out.label = name
+	out.pieces = {"before":bench.applied.get(Groups.KEY,[]).duplicate(true),"after":after}
 	return out
 
 
@@ -151,6 +213,7 @@ static func done(bench: Control, name: String, what: String, before: Variant, af
 
 ## The authored record as PAINT has to weigh it: with this structure document in place.
 func dress(setup: Dictionary, forward: bool) -> void:
+	if not pieces.is_empty(): _remember(setup,forward)
 	if structures.is_empty(): return
 	var doc: Dictionary = structures.after if forward else structures.before
 	if doc == Structures.fresh(): setup.erase("structures")
@@ -164,8 +227,15 @@ func _room() -> int:
 	return 0 if source.has("error") else wb.StrataDocument.MANIFEST_LIMIT-wb.StrataDocument.manifest_bytes(wb.strata._document.version,setup,source.metadata,{}).size()+2
 
 
+func _remember(setup: Dictionary, forward: bool) -> void:
+	var rows: Array = pieces.after if forward else pieces.before
+	if rows.is_empty(): setup.erase(Groups.KEY)
+	else: setup[Groups.KEY] = rows.duplicate(true)
+
+
 func _stands(forward: bool) -> String:
 	var side := "before" if forward else "after"
+	if not pieces.is_empty() and wb.applied.get(Groups.KEY,[]) != pieces[side]: return "The map's pieces changed since. Undo that first."
 	if not structures.is_empty() and wb.applied.get("structures",Structures.fresh()) != structures[side]: return "Ties changed since. Undo that first."
 	if not lights.is_empty() and wb.strata.placed_lights() != lights[side]: return "Lamps changed since. Undo that first."
 	if not surfaces.is_empty() and wb.strata.surfaces() != surfaces[side]: return "Surface tuning changed since. Undo that first."
@@ -193,6 +263,13 @@ func apply(forward: bool) -> String:
 		why = wb.adopt_structures(structures.after if forward else structures.before)
 		if not why.is_empty(): return _back(why)
 		_undo.append(func() -> bool: return wb.adopt_structures(structures.before if forward else structures.after).is_empty())
+	if not pieces.is_empty():
+		why = Groups.problem(pieces.after if forward else pieces.before,Vector2i(wb.applied.extent[0],wb.applied.extent[1])) if not (pieces.after if forward else pieces.before).is_empty() else ""
+		if not why.is_empty(): return _back(why)
+		_remember(wb.applied,forward)
+		_undo.append(func() -> bool:
+			_remember(wb.applied,not forward)
+			return true)
 	var patch := {}
 	var old := {}
 	for what: String in ["lights","surfaces"]:

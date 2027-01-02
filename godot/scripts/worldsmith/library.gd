@@ -49,7 +49,8 @@ func refresh() -> Array[Dictionary]:
 			if caption is String: entries.append({"kind":"art","title":caption.get_slice(" · ",0),"path":donors.path_join(name),"category":"Lifted art","tags":["art"],"bundled":false,"error":"","line":caption,"size":Vector2i.ZERO,"owners":[],"favourite":favourite("art:"+name),"key":"art:"+name})
 	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		if a.favourite != b.favourite: return a.favourite
-		return a.title.naturalnocasecmp_to(b.title) < 0)
+		var by: int = a.title.naturalnocasecmp_to(b.title)
+		return by < 0 or (by == 0 and not a.get("bundled",false) and b.get("bundled",false)))      # your own first
 	return entries
 
 
@@ -64,7 +65,7 @@ func _entry(path: String, bundled: bool) -> Dictionary:
 		"line":"","size":Vector2i.ZERO,"owners":[],"favourite":favourite(key),"key":key}
 	if got.has("asset"):
 		var asset: Dictionary = got.asset
-		entry.merge({"title":asset.title,"category":asset.category,"tags":asset.tags,"size":Assembly.size_of(asset),"owners":Assembly.owners(asset),"sockets":asset.sockets.map(func(s: Dictionary) -> String: return s.kind),
+		entry.merge({"title":asset.title,"category":asset.category,"tags":asset.tags,"size":Assembly.size_of(asset),"owners":Assembly.owners(asset),"sockets":asset.sockets.map(func(s: Dictionary) -> String: return s.kind+" "+str(s.get("family",""))),"families":_families(asset),
 			"line":"%d × %d · %s" % [asset.size[0],asset.size[1],", ".join(Assembly.owners(asset).map(func(o: String) -> String: return Assembly.OWNER_NAMES[o].to_lower()))],"fits":asset.has("fit")},true)
 	_read[path] = [stamp,entry]
 	return entry
@@ -93,6 +94,12 @@ func save(asset: Dictionary, picture: Image, replace := false) -> Dictionary:
 	# The picture is a convenience. Losing it costs nothing that matters.
 	Files.write_bytes(picture_path(path),shown.save_png_to_buffer(),PICTURE_BYTES)
 	return {"path":path}
+
+
+static func _families(asset: Dictionary) -> Array:
+	var out := {}
+	for socket: Dictionary in asset.sockets: if not str(socket.get("family","")).is_empty(): out[socket.family] = true
+	return out.keys()
 
 
 static func picture_path(path: String) -> String: return path.trim_suffix(EXTENSION)+".png"

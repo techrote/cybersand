@@ -74,7 +74,7 @@ func exercise() -> bool:
 	smith._tabs.shelf.pressed.emit()
 	smith.place_entry()
 	move(corner+Vector2i(65+118,46+5))
-	check(not smith.meeting.is_empty() and smith.corner == corner+Vector2i(112,0),"sockets meet / %s from %s" % [smith.corner,corner])
+	check(not smith.meeting.is_empty() and smith.meeting.why.is_empty() and smith.corner == corner+Vector2i(112,0),"sockets meet / %s from %s" % [smith.corner,corner])
 	key(KEY_ESCAPE)
 	# Out again, and back.
 	var placed := state()

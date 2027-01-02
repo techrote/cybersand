@@ -10,8 +10,10 @@ const Capture = preload("res://scripts/worldsmith/capture.gd")
 const Placement = preload("res://scripts/worldsmith/placement.gd")
 const Transaction = preload("res://scripts/worldsmith/transaction.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Overlay = preload("res://scripts/worldsmith/overlay.gd")
 const Variants = preload("res://scripts/worldsmith/variants.gd")
+const Layout = preload("res://scripts/worldsmith/layout.gd")
 const NOWHERE := Vector2i(-99999,-99999)
 const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","try":"Try"}
 const TOOLS := {"box":"Drag a box. Shift adds, Ctrl takes away.","lasso":"Draw round it. Shift adds, Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too."}
@@ -27,6 +29,7 @@ var placement: Placement
 var library := Library.new()
 var selection := Selection.new()
 var variants: RefCounted
+var layout: RefCounted
 var overlay: Overlay
 var opened := false
 var page := "select"
@@ -37,6 +40,7 @@ var drag := {}
 var draft := {}
 var relations: Array = []
 var blocked: Array = []
+var pieces := {"whole":"","ids":[]}  # remembered pieces the selection holds whole
 var skip: Array = []
 var behind := {}                      # stock left behind, "layer:value"
 # The piece in hand.
@@ -54,10 +58,11 @@ var nudge := Vector2i.ZERO
 var snap := 1
 var again := false
 var found := {}                     # the last survey
-var meeting := {}
+var meeting := {}                   # the nearest two sockets, and why not if they would not join
+var joining := true
+var pinned := false                 # laid out where it was drawn; the pointer does not carry it
 var _refusal := ""                  # the map's last no, and the place it was said about
 var _refused_at := NOWHERE
-var sockets: Array = []             # of pieces placed since this map was opened
 var last := {}                      # the last placed piece and where
 var _serial := 7001
 var _waiting := {}
@@ -131,6 +136,7 @@ func mount(s: Control, bench: Control) -> void:
 	planes = Planes.new(wb)
 	placement = Placement.new(wb,planes)
 	variants = Variants.new(self)
+	layout = Layout.new(self)
 	overlay = Overlay.new()
 	overlay.smith = self
 	wb.host.world_view.add_child(overlay)
@@ -224,7 +230,6 @@ func _follow_world() -> void:
 	if was < 0: return
 	selection.clear()
 	draft = {}
-	sockets.clear()
 	last = {}
 	corner = NOWHERE
 	if not lifted.is_empty():
@@ -263,6 +268,7 @@ func _let_go() -> void:
 	source = {}
 	piece = {}
 	corner = NOWHERE
+	pinned = false
 	placement.lift({},Rect2i())
 
 
@@ -324,7 +330,7 @@ func pick_up() -> bool:
 	if not selection.area.has_area(): return say("Select a part of the map first.",true)
 	var key := hash([selection.edition,skip,behind,placement.fence()])
 	if not draft.is_empty() and key == _seen: return true
-	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear,behind)
+	var got := Capture.take(wb,planes,selection.area,selection.mask,skip,"Untitled piece",selection.rear,behind,selection.layers,selection.named)
 	if got.has("error"):
 		draft = {}
 		return say(got.error,true)
@@ -332,6 +338,7 @@ func pick_up() -> bool:
 	draft = got.asset
 	relations = got.relations
 	blocked = got.blocked
+	pieces = got.pieces
 	_seen = key
 	if had.is_empty() or had.size != draft.size: had = last.piece if not last.is_empty() and last.area == selection.area else {}
 	if not had.is_empty(): _carry(had)
@@ -341,7 +348,8 @@ func pick_up() -> bool:
 # The same area read again keeps its title, sockets and rules. Support sockets come from the ties.
 func _carry(had: Dictionary) -> void:
 	for key: String in ["title","note","category","tags","origin","protect","clearance","fixed"]: if had.has(key): draft[key] = had[key]
-	draft.sockets.append_array(had.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join")))
+	var own: Array = had.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join"))
+	draft.sockets = draft.sockets.filter(func(s: Dictionary) -> bool: return s.has("join") or not own.any(func(o: Dictionary) -> bool: return o.id == s.id))+own
 	if had.has("fit"):
 		draft.fit = had.fit
 		if not Assembly.fit_problem(draft).is_empty(): draft.erase("fit")
@@ -349,14 +357,26 @@ func _carry(had: Dictionary) -> void:
 
 func select_last() -> void:
 	if last.is_empty(): say("Nothing has been placed on this map yet.",true); return
+	var rows: Array = Groups.of(wb.applied)
+	for i: int in range(rows.size()-1,-1,-1):
+		if rows[i].parent.is_empty() and Groups.rect(rows[i]) == last.area: select_piece(rows[i]); return
 	selection.box(last.area)
-	# What the piece brought, and not what stood there before it.
-	var held := PackedByteArray()
-	held.resize(last.area.get_area())
-	var cells := Assembly.raster(last.piece.play,last.area.size)
-	for i: int in held.size(): held[i] = 1 if cells[i] > 0 else 0
-	selection.mask = held
-	selection.edition += 1
+	draft = {}
+	show_page("select")
+
+
+## A remembered piece, cell for cell on each layer, with the ties and lamps it names.
+func select_piece(row: Dictionary) -> void:
+	select_pieces([row])
+
+
+## Several remembered pieces as one selection.
+func select_pieces(rows: Array) -> void:
+	if rows.is_empty(): return
+	var got := Groups.together(rows)
+	selection.whole(got.area,got.masks,got.named)
+	skip = []
+	behind = {}
 	draft = {}
 	show_page("select")
 
@@ -375,7 +395,7 @@ func _clear() -> bool:
 	if not plan.ok: return say(plan.conflicts[0].why,true)
 	_waiting = {"what":"clear"}
 	_serial += 1
-	return wb.paint_editor.commit_assembly(Transaction.clearing(wb,plan,area,draft,placement.fence),plan.play.cells,plan.play.expected,plan.title,_serial)
+	return wb.paint_editor.commit_assembly(Transaction.clearing(wb,plan,area,draft,placement.fence,pieces.ids),plan.play.cells,plan.play.expected,plan.title,_serial)
 
 
 func clear_selected() -> void: _clear()
@@ -386,7 +406,7 @@ func move_selected() -> void:
 	if not pick_up(): return
 	var why := _tethered()
 	if not why.is_empty(): say(why,true); return
-	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false}
+	lifted = {"asset":draft.duplicate(true),"area":selection.area,"fence":placement.fence(),"gone":false,"pieces":pieces.ids.duplicate(),"whole":pieces.whole}
 	corner = selection.area.position
 	take_in_hand(draft,true)
 
@@ -407,7 +427,7 @@ func _tethered() -> String:
 func _hold_on() -> void:
 	# While an edit is under way its owners are not all done. Ask when they are.
 	if lifted.is_empty() or lifted.gone or wb.busy() or lifted.fence == placement.fence(): return
-	var got := Capture.take(wb,planes,lifted.area,selection.mask,skip,"Untitled piece",selection.rear,behind)
+	var got := Capture.take(wb,planes,lifted.area,selection.mask,skip,"Untitled piece",selection.rear,behind,selection.layers,selection.named)
 	lifted.fence = placement.fence()
 	lifted.gone = selection.area != lifted.area or got.has("error") or not got.blocked.is_empty() \
 		or ["play","rear","lights","structures"].any(func(key: String) -> bool: return got.asset[key] != lifted.asset[key])
@@ -434,7 +454,9 @@ func _build_piece(box: VBoxContainer) -> void:
 	for id: String in MARKS: _ui["mark_"+id] = _button(bar,{"socket":"Socket","protect":"Protect","clear":"Keep open","module":"Repeat","origin":"Handle"}[id],func() -> void:
 		mark = "" if mark == id else id
 		_sync(),MARKS[id],true)
-	_ui.kind = _choice(bar,["Edge","Pipe","Decor"],func(_i: int) -> void: pass,"What kind of socket to add. Only the same kind joins.")
+	_ui.kind = _choice(bar,["Edge","Pipe","Decor","Mount"],func(_i: int) -> void: pass,"Edge: solid against solid. Pipe: the opening goes on. Decor: only looks joined. Mount: sits on something solid.")
+	_ui.family = _field(box,"Family, such as deck",24)
+	_ui.family.tooltip_text = "Sockets of one family join. Pieces that share it can be laid as a run."
 	_ui.rules = _text(box,2)
 	studio._title(box,"Keep it")
 	_ui.title = _field(box,"Name",64)
@@ -577,8 +599,34 @@ func _mark_at(cell: Vector2i, button: int) -> void:
 		var n := 1
 		while draft.sockets.any(func(s: Dictionary) -> bool: return s.id == "%s %d" % [Assembly.FACINGS[side],n]): n += 1
 		if draft.sockets.size() >= Assembly.MOST_SOCKETS: say("That is as many sockets as a piece can have.",true); return
-		draft.sockets.append({"id":"%s %d" % [Assembly.FACINGS[side],n],"at":[local.x,local.y],"facing":Assembly.FACINGS[side],"kind":["edge","pipe","decor"][_ui.kind.selected]})
+		draft.sockets.append({"id":"%s %d" % [Assembly.FACINGS[side],n],"at":[local.x,local.y],"facing":Assembly.FACINGS[side],"kind":["edge","pipe","decor","mount"][_ui.kind.selected]}.merged(_measured(local,Assembly.FACINGS[side]),true))
 	_sync()
+
+
+# How wide the face is where it was clicked: the solid for an edge, the opening for a pipe.
+func _measured(at: Vector2i, facing: String) -> Dictionary:
+	var kind: String = ["edge","pipe","decor","mount"][_ui.kind.selected]
+	var out := {}
+	var family: String = _ui.family.text.strip_edges().to_lower()
+	if not family.is_empty(): out.family = family
+	var along := Vector2i.DOWN if facing in ["left","right"] else Vector2i.RIGHT
+	var from: Vector2i = selection.area.position
+	var solid := func(p: Vector2i) -> bool: return planes.at("play",from+p) != 0
+	var room := Rect2i(Vector2i.ZERO,selection.area.size)
+	if kind not in ["edge","pipe"] or solid.call(at) != (kind == "edge"): return out
+	var low := at
+	var high := at
+	while room.has_point(low-along) and solid.call(low-along) == (kind == "edge"): low -= along
+	while room.has_point(high+along) and solid.call(high+along) == (kind == "edge"): high += along
+	var span := absi(high.x-low.x)+absi(high.y-low.y)+1
+	# An opening with no wall on one side is not a bore.
+	if span > 256 or (kind == "pipe" and not (room.has_point(low-along) and room.has_point(high+along))): return out
+	var middle := low+along*((span-1)/2)
+	out.merge({"span":span,"at":[middle.x,middle.y]})
+	if kind == "edge":
+		var stock := CyberMaterialFinish.material_of(planes.at("play",from+at))
+		for name_: String in Assembly.STOCKS: if stock in Assembly.STOCKS[name_]: out.stock = name_
+	return out
 
 
 func _mark_box(box: Rect2i) -> void:
@@ -806,6 +854,7 @@ func _build_place(box: VBoxContainer) -> void:
 		mirror = not mirror
 		_make(),"Left becomes right. M",true)
 	_button(line,"Drop",drop,"Down until it stands on something. End")
+	layout.build(box)
 	_ui.fit_row = _row(box)
 	studio._label(_ui.fit_row).text = "Modules"
 	_button(_ui.fit_row,"−",fit.bind(-1),"One fewer. [")
@@ -833,9 +882,12 @@ func _build_place(box: VBoxContainer) -> void:
 		_stale(),"Openings the piece carries clear what is there. Empty space in a piece never does.",true)
 	_ui.any = _button(line,"Any support",func() -> void:
 		policy.any_support = _ui.any.button_pressed
-		_stale(),"Let a hanging tie hold on to a different solid than it was made for",true)
+		_stale(),"Let a hanging tie hold on to a different solid than it was made for, and let a fitting hang on nothing",true)
 	line = _row(box)
 	_ui.snap = _choice(line,SNAPS.map(func(n: int) -> String: return "Free" if n == 1 else "Grid %d" % n),func(i: int) -> void: snap = SNAPS[i],"Where its corner may stand")
+	_ui.joining = _button(line,"Snap",func() -> void:
+		joining = _ui.joining.button_pressed
+		meeting = {},"Go to a socket that fits, or to the surface a mount sits on. Off: free.",true)
 	_ui.again = _button(line,"Keep placing",func() -> void: again = _ui.again.button_pressed,"Stay in hand after each one",true)
 	_ui.layers = _button(box,"Turn layers on",func() -> void:
 		if wb.ensure_strata().set_enabled(true): _stale(),"This map has no rear layers yet")
@@ -858,7 +910,29 @@ func take_in_hand(asset: Dictionary, moving := false) -> void:
 	nudge = Vector2i.ZERO
 	# Machines are placed from Kits. Say so on the page, and do not stop the rest for it.
 	if source.has("cast"): left_out.append("cast")
+	if moving: layout.mode = "one"
+	layout.hold(source)
 	if _make(): show_page("place")
+
+
+## The same hand holding something else: what was laid out of the piece, or the piece again.
+func hold_one(asset: Dictionary) -> void:
+	source = asset.duplicate(true)
+	turns = 0
+	mirror = false
+	modules = 1
+	swaps = {}
+	left_out = []
+	nudge = Vector2i.ZERO
+	piece = {}
+	_make()
+
+
+func pin_at(at: Vector2i) -> void:
+	pinned = true
+	corner = at
+	meeting = {}
+	_stale()
 
 
 ## Source, less what is left out, at its length, turned. In that order, so each step can refuse.
@@ -870,7 +944,7 @@ func _make() -> bool:
 		say(made.error,true)
 		return false
 	piece = made.asset
-	placement.lift(Assembly.without(lifted.asset,left_out) if not lifted.is_empty() else {},lifted.get("area",Rect2i()))
+	placement.lift(Assembly.without(lifted.asset,left_out) if not lifted.is_empty() else {},lifted.get("area",Rect2i()),lifted.get("pieces",[]))
 	placement.use(piece)
 	if not was.is_empty() and corner != NOWHERE: corner += Assembly.origin_of(was)-Assembly.origin_of(piece)
 	_stale()
@@ -910,6 +984,8 @@ func _sync_place() -> void:
 	_ui.hand_name.text = ("" if lifted.is_empty() else "Moving ").to_upper()+str(source.title).to_upper()
 	_ui.go.text = "Place" if lifted.is_empty() else "Move here"
 	_ui.flip.set_pressed_no_signal(mirror)
+	layout.sync()
+	_ui.joining.set_pressed_no_signal(joining)
 	_ui.fit_row.visible = source.has("fit") and lifted.is_empty()
 	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
 	for child: Node in _ui.hold.get_children():
@@ -938,7 +1014,7 @@ func _sync_place() -> void:
 	_ui.openings.set_pressed_no_signal(policy.openings)
 	_ui.openings.visible = not source.play.carve.is_empty() or source.rear.values().any(func(r: Dictionary) -> bool: return not r.carve.is_empty())
 	_ui.any.set_pressed_no_signal(policy.any_support)
-	_ui.any.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join"))
+	_ui.any.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join") or s.kind == "mount")
 	_ui.again.set_pressed_no_signal(again)
 	_ui.again.visible = lifted.is_empty()
 	_ui.layers.visible = (not source.rear.is_empty() or not source.lights.is_empty()) and not (is_instance_valid(wb.strata) and wb.strata.enabled())
@@ -966,7 +1042,7 @@ func _report() -> void:
 	_ui.counts.text = "%d new · %d replaced\n%d kept · %d opened" % [sums.added,sums.replaced,sums.kept,sums.cleared]
 	var told := PackedStringArray()
 	for row: Dictionary in found.conflicts.slice(0,4): told.append("✕ "+(Assembly.OWNER_NAMES[row.owner]+": " if row.owner in Assembly.OWNER_NAMES else "")+row.why)
-	for line: String in found.notes.slice(0,3): told.append("· "+line)
+	for line: String in found.notes.slice(0,4): told.append("· "+line)
 	_ui.trouble.text = "\n".join(told)
 	_ui.go.disabled = not found.conflicts.is_empty() or wb.busy()
 	# What an owner said last stays to be read until the piece is moved.
@@ -991,7 +1067,7 @@ func place_now() -> bool:
 	_refusal = ""
 	_waiting = {"what":"place" if lifted.is_empty() else "move","corner":corner,"piece":piece,"digest":Assembly.digest(source)}
 	var parts: RefCounted = Transaction.from_plan(wb,plan,placement.fence) if lifted.is_empty() \
-		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area},placement.going(),placement.fence)
+		else Transaction.relocating(wb,plan,{"asset":Assembly.without(lifted.asset,left_out),"area":lifted.area,"pieces":lifted.pieces,"whole":lifted.whole},placement.going(),placement.fence)
 	if not wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,plan.title,_serial):
 		_waiting = {}
 		return say(str(wb.paint_editor._message),true)
@@ -1016,15 +1092,16 @@ func _answered(token: int, receipt: Dictionary) -> void:
 		say("Cleared. Ctrl+Z brings all of it back.")
 		return
 	if job.what == "move":
-		# Sockets that stood there have gone along.
-		sockets = sockets.filter(func(s: Dictionary) -> bool: return not lifted.area.has_point(s.cell))
 		_let_go()
 	last = {"area":Rect2i(job.corner,Assembly.size_of(job.piece)),"piece":job.piece,"digest":job.digest}
-	for socket: Dictionary in job.piece.sockets:
-		if not socket.has("join"): sockets.append({"id":socket.id,"kind":socket.kind,"facing":socket.facing,"cell":job.corner+Vector2i(socket.at[0],socket.at[1]),"edition":wb.paint_editor.completed_actions})
 	nudge = Vector2i.ZERO
+	layout.clear()
 	if not again or job.what == "move": select_last()
-	else: _sync()
+	else:
+		if not layout.base.is_empty() and layout.mode in ["run","row"]:
+			hold_one(layout.base)
+			corner = NOWHERE
+		_sync()
 	say(("Moved “%s”. Ctrl+Z puts it back." if job.what == "move" else "Placed “%s”. Ctrl+Z takes all of it back.") % job.piece.title)
 
 
@@ -1052,12 +1129,16 @@ func drag_box() -> Rect2i:
 
 
 func _aim(cell: Vector2i) -> void:
+	if pinned: return
 	var to := cell-Assembly.origin_of(piece)+nudge
 	if snap > 1: to = Vector2i((Vector2(to)/snap).round())*snap
 	meeting = {}
 	if nudge == Vector2i.ZERO:
-		meeting = placement.meet(to,sockets)
-		if not meeting.is_empty(): to = meeting.corner
+		var near := placement.meets(to,placement.sockets_here()) if joining else []
+		if not near.is_empty():
+			meeting = near[0]
+			if meeting.why.is_empty(): to = meeting.corner
+		elif joining: to = placement.seat(to)
 	if to == corner: return
 	corner = to
 	_rest = 0.0
@@ -1067,6 +1148,7 @@ func world_input(event: InputEvent) -> bool:
 	if not event is InputEventMouse: return false
 	if event is InputEventMouseButton and event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return false
 	var cell: Vector2i = wb.host.world_cell_from_pointer_position(event.position,true)
+	if page == "place" and layout.input(event,cell): return true
 	if event is InputEventMouseMotion:
 		if page == "place" and cell.x >= 0: _aim(cell)
 		elif not drag.is_empty() and cell.x >= 0:
@@ -1148,12 +1230,12 @@ func key_input(event: InputEvent) -> bool:
 			var moved: Rect2i = selection.area
 			moved.position += ways[event.keycode]*step
 			if Rect2i(Vector2i.ZERO,Placement.Setup.extent_of(wb.applied)).encloses(moved):
-				selection.area = moved
-				selection.edition += 1
+				selection.shift(moved.position-selection.area.position)
 				_sync()
 			return true
 		return false
 	if event.echo: return false
+	if page == "place" and layout.key(event): return true
 	match event.keycode:
 		KEY_ESCAPE:
 			if not drag.is_empty() or not mark.is_empty() or page in ["place","piece"]:

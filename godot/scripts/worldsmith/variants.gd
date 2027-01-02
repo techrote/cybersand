@@ -210,7 +210,7 @@ func adoption(slot: String) -> Dictionary:
 	if Setup.extent_of(now.setup) != Setup.extent_of(record.setup): return {"error":"That version belongs to another map."}
 	var stop: String = smith.placement.obstacle()
 	if not stop.is_empty(): return {"error":stop}
-	var out := {"play":{"cells":PackedInt32Array(),"expected":PackedInt32Array()},"rear":{},"lights":{},"structures":{}}
+	var out := {"play":{"cells":PackedInt32Array(),"expected":PackedInt32Array()},"rear":{},"lights":{},"structures":{},"pieces":{}}
 	for id: String in ["play"]+Assembly.REAR:
 		if not wanted[id] or (id != "play" and (now.document.is_empty() or record.document.is_empty())): continue
 		var change := cells(plane(now,id),plane(record,id))
@@ -220,6 +220,9 @@ func adoption(slot: String) -> Dictionary:
 		else: out.rear[id] = change
 	if wanted.lights and not now.document.is_empty() and _lamps(now) != _lamps(record): out.lights = {"before":_lamps(now),"after":_lamps(record).duplicate(true)}
 	if wanted.structures and _ties(now) != _ties(record): out.structures = {"before":_ties(now),"after":_ties(record).duplicate(true)}
+	# What the map remembers of its pieces follows the drawing they are made of.
+	var held: Array = now.setup.get("assemblies",[])
+	if wanted.play and held != record.setup.get("assemblies",[]): out.pieces = {"before":held,"after":record.setup.get("assemblies",[]).duplicate(true)}
 	return out
 
 
@@ -227,7 +230,7 @@ func adopt(slot: String) -> void:
 	if slots[slot].is_empty(): return
 	var plan := adoption(slot)
 	if plan.has("error"): smith.say(plan.error,true); return
-	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty(): smith.say("The map already has this."); return
+	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty() and plan.pieces.is_empty(): smith.say("The map already has this."); return
 	var parts := Transaction.new()
 	parts.wb = smith.wb
 	parts.token = Crypto.new().generate_random_bytes(12).hex_encode()
@@ -235,6 +238,7 @@ func adopt(slot: String) -> void:
 	parts.rear = plan.rear
 	parts.lights = plan.lights
 	parts.structures = plan.structures
+	parts.pieces = plan.pieces
 	parts.fence = smith.placement.fence()
 	parts.check = smith.placement.fence
 	if smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,parts.label): smith.say("Taking over version %s…" % slot)

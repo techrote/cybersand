@@ -9,6 +9,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
 const Patch = preload("res://scripts/workbench_gen_patch.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 const OVERLAPS := ["refuse","keep","replace"]
 const OVERLAP_NAMES := {"refuse":"Only into open space","keep":"Keep what is there","replace":"Replace what is there"}
 # overlap: what a present cell does to a different one already there.
@@ -21,7 +22,8 @@ var wb: Control
 var planes: Planes
 var _asset := {}
 var _grids := {}              # layer -> PackedInt32Array
-var _rows := {}               # layer -> [[y, x, w, byte run], …]
+var _rows := {}               # layer -> [[y, x, w, value, byte run], …]
+var _lines := {}              # the same by row
 var _blank := {}
 # What is being moved: {asset, area}, as it stands. Empty for a copy. The map is then judged as it
 # will be once the piece has left its place, and stays as it is until both are done together.
@@ -36,8 +38,8 @@ func _init(bench: Control, authored: Planes) -> void:
 
 
 ## The part of this map that `use` is about to put somewhere else. {} for none.
-func lift(asset: Dictionary, area: Rect2i) -> void:
-	_lift = {"asset":asset,"area":area} if not asset.is_empty() else {}
+func lift(asset: Dictionary, area: Rect2i, pieces: Array = []) -> void:
+	_lift = {"asset":asset,"area":area,"pieces":pieces} if not asset.is_empty() else {}
 	_under.clear()
 
 
@@ -87,6 +89,7 @@ func use(asset: Dictionary) -> void:
 	_home = not _lift.is_empty() and ["size","play","rear","lights","structures"].all(func(key: String) -> bool: return asset[key] == _lift.asset[key])
 	_grids.clear()
 	_rows.clear()
+	_lines.clear()
 
 
 func asset() -> Dictionary: return _asset
@@ -99,6 +102,7 @@ func layers() -> Array[String]:
 	return out
 
 
+## The whole rectangle, a value a cell. For small pieces and pictures; planning goes by runs.
 func grid(id: String) -> PackedInt32Array:
 	if not _grids.has(id): _grids[id] = Assembly.raster(_asset.play if id == "play" else _asset.rear[id],Assembly.size_of(_asset))
 	return _grids[id]
@@ -107,20 +111,30 @@ func grid(id: String) -> PackedInt32Array:
 # Runs of one value a row, each with the three-byte pattern it would have in an authored plane.
 func _runs(id: String) -> Array:
 	if _rows.has(id): return _rows[id]
-	var made := []
-	var cells := grid(id)
-	var size := Assembly.size_of(_asset)
-	for y: int in size.y:
-		var x := 0
-		while x < size.x:
-			var value := cells[y*size.x+x]
-			var start := x
-			x += 1
-			while x < size.x and cells[y*size.x+x] == value: x += 1
-			if value == Assembly.ABSENT: continue
-			made.append([y,start,x-start,value,_pattern(value,x-start)])
+	var made := Assembly.spans(_asset.play if id == "play" else _asset.rear[id])
+	var lines := {}
+	for run: Array in made:
+		run.append(_pattern(run[3],run[2]))
+		if not lines.has(run[0]): lines[run[0]] = []
+		lines[run[0]].append(run)
 	_rows[id] = made
+	_lines[id] = lines
 	return made
+
+
+## What the piece says about one of its cells.
+func value_at(id: String, local: Vector2i) -> int:
+	_runs(id)
+	for run: Array in _lines[id].get(local.y,[]): if local.x >= run[1] and local.x < run[1]+run[2]: return run[3]
+	return Assembly.ABSENT
+
+
+## Whether it writes anything in a part of itself.
+func _touches(id: String, cut: Rect2i, drawn := false) -> bool:
+	_runs(id)
+	for y: int in range(cut.position.y,cut.end.y):
+		for run: Array in _lines[id].get(y,[]): if run[1] < cut.end.x and run[1]+run[2] > cut.position.x and (not drawn or run[3] > 0): return true
+	return false
 
 
 func _pattern(value: int, width: int) -> PackedByteArray:
@@ -144,7 +158,7 @@ func fence() -> Dictionary:
 	var strata: Node = wb.strata if is_instance_valid(wb.strata) else null
 	var layered: bool = strata != null and strata.has_document()
 	return {"world":editor._source(editor._current()),"edits":wb.applied.edits.size(),"actions":editor.completed_actions,
-		"structures":wb.applied.get("structures",{}).hash(),"layers":strata.layer_owner.generation() if layered else -1,
+		"structures":wb.applied.get("structures",{}).hash(),"pieces":wb.applied.get(Groups.KEY,[]).hash(),"layers":strata.layer_owner.generation() if layered else -1,
 		"revisions":strata._document.planes.map(func(row: Dictionary) -> int: return int(row.revision)) if layered else [],
 		"shown":strata._document.planes.map(func(row: Dictionary) -> Array: return [row.visible,row.locked]) if layered else [],
 		"lights":strata.placed_lights().hash() if layered else 0,"surfaces":strata.surfaces().hash() if layered else 0}
@@ -220,6 +234,7 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			refuse.call("lights","This map has %d lamps and can hold %d. The piece brings %d." % [strata.placed_lights().size(),Assembly.Lights.MOST,_asset.lights.size()])
 	_ties(out,corner,policy,refuse)
 	_spare(corner,policy,refuse)
+	_joints(out,corner,policy,refuse)
 	if _asset.has("surfaces") and policy.surfaces == "keep": out.notes.append("Surface tuning is map-wide. This map keeps its own.")
 	if _asset.has("cast"): refuse.call("cast","Machines rebuild the whole session, so they cannot share one Undo with drawing. Leave them out here and place them from Kits.")
 	if _asset.structures.joins.size() > 0 and "play" not in layers(): refuse.call("structures","Ties need the Play parts they hold.")
@@ -269,32 +284,18 @@ func _count(out: Dictionary, id: String, corner: Vector2i, policy: Dictionary, r
 	if not _lift.is_empty() and counts.kept > 0: refuse.call(id,"%d cells of what you are moving would be lost under what is there." % counts.kept)
 	if clash > 0: refuse.call(id,"%d cells are already taken. Move it, or choose what gives way." % clash,first)
 	# What an author protected is never written, whatever the policy.
-	var guards := _locks(id)
-	if guards.is_empty(): return
-	var cells := grid(id)
-	var shielded := _shield(size)
-	for guard: Rect2i in guards:
+	for guard: Rect2i in _locks(id):
 		var cut := guard.intersection(Rect2i(corner,size))
-		for y: int in range(cut.position.y,cut.end.y):
-			for x: int in range(cut.position.x,cut.end.x):
-				var at := (y-corner.y)*size.x+x-corner.x
-				if cells[at] == Assembly.ABSENT or (id == "play" and not shielded.is_empty() and shielded[at]): continue
-				refuse.call(id,"Would draw over a protected area.",cut)
-				cut = Rect2i()
-				break
-			if not cut.has_area(): break
+		if not cut.has_area(): continue
+		cut.position -= corner
+		if id == "play" and _lift.is_empty() and _asset.protect.any(func(box: Array) -> bool: return Assembly.rect(box).encloses(cut)): continue
+		if _touches(id,cut): refuse.call(id,"Would draw over a protected area.",Rect2i(cut.position+corner,cut.size))
 
 
 # The piece's own protected cells: whatever the destination has there stays.
-func _shield(size: Vector2i) -> PackedByteArray:
-	var out := PackedByteArray()
+func _shield() -> Array:
 	# What is moved brings all of itself. Skipping cells is for copies.
-	if _asset.protect.is_empty() or not _lift.is_empty(): return out
-	out.resize(size.x*size.y)
-	for box: Array in _asset.protect:
-		for y: int in range(box[1],box[1]+box[3]):
-			for x: int in range(y*size.x+box[0],y*size.x+box[0]+box[2]): out[x] = 1
-	return out
+	return [] if not _lift.is_empty() else _asset.protect.map(func(box: Array) -> Rect2i: return Assembly.rect(box))
 
 
 ## The Play value a cell would have once the piece is in.
@@ -304,7 +305,7 @@ func _after(cell: Vector2i, corner: Vector2i, policy: Dictionary) -> int:
 	var size := Assembly.size_of(_asset)
 	if "play" not in layers() or not Rect2i(Vector2i.ZERO,size).has_point(local): return was
 	if _lift.is_empty(): for box: Array in _asset.protect: if Assembly.rect(box).has_point(local): return was
-	var value := grid("play")[local.y*size.x+local.x]
+	var value := value_at("play",local)
 	if value == Assembly.ABSENT or (value == 0 and not policy.openings) or (value != 0 and was != 0 and policy.overlap == "keep"): return was
 	return value
 
@@ -362,15 +363,60 @@ func _spare(corner: Vector2i, policy: Dictionary, refuse: Callable) -> void:
 		if not _lift.is_empty() and Structures.effective(held,a,int(join.ma)).fixed and not Structures.effective(left,a,int(join.ma)).fixed:
 			refuse.call("structures","Takes away the support of tie %s, which stays." % str(join.get("name",join.id)),Rect2i(a-Vector2i.ONE,Vector2i(3,3)))
 	if "play" not in layers(): return
-	var cells := grid("play")
 	for front: Dictionary in held.foreground:
 		var cut := Structures.rect(front).intersection(to)
 		if not front.physical or gone.has(front.id) or not cut.has_area(): continue
-		for y: int in range(cut.position.y,cut.end.y):
-			var at := (y-corner.y)*size.x-corner.x
-			if range(cut.position.x,cut.end.x).any(func(x: int) -> bool: return cells[at+x] > 0):
-				refuse.call("structures","Would fill the room %s hangs in." % str(front.get("name",front.id)),cut)
-				break
+		if _touches("play",Rect2i(cut.position-corner,cut.size),true): refuse.call("structures","Would fill the room %s hangs in." % str(front.get("name",front.id)),cut)
+
+
+## What the piece's sockets really come to here. `joints` holds every pair that meets, with the
+## cells they share. A mount must have something to sit on. Nothing is joined by saying so.
+func _joints(out: Dictionary, corner: Vector2i, policy: Dictionary, refuse: Callable) -> void:
+	out.joints = []
+	if _asset.sockets.is_empty(): return
+	var after := func(cell: Vector2i) -> int: return _after(cell,corner,policy) if Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied)).has_point(cell) else 0
+	var here := sockets_here()
+	for socket: Dictionary in _asset.sockets:
+		if socket.has("join"): continue
+		var own := socket.duplicate()
+		own.at = [socket.at[0]+corner.x,socket.at[1]+corner.y]
+		if socket.kind == "mount":
+			if "play" not in layers() and not _asset.rear.has("scripted"): continue
+			var held := 0
+			var face := Assembly.face(own)
+			var step := Assembly.step(socket.facing)
+			for y: int in range(face.position.y,face.end.y): for x: int in range(face.position.x,face.end.x): if after.call(Vector2i(x,y)+step) != 0: held += 1
+			out.joints.append({"kind":"mount","with":"","touch":held,"of":face.get_area()})
+			if held == 0 and not policy.any_support: refuse.call("play","%s needs something solid to sit on, %s of it." % [str(_asset.title),{"up":"above","down":"below","left":"left","right":"right"}[socket.facing]],Rect2i(face.position+step,face.size))
+			continue
+		for other: Dictionary in here:
+			if not Assembly.mates(own,other): continue
+			var met := contact(own,other,after)
+			met.with = other.get("piece",other.id)
+			out.joints.append(met)
+			out.notes.append(joint_line(met))
+
+
+static func joint_line(met: Dictionary) -> String:
+	if met.kind == "mount": return "Sits on %d of %d cells." % [met.touch,met.of]
+	if met.kind == "decor": return "Looks joined to %s. Nothing holds." % met.with
+	if met.touch == 0: return "Meets %s, but no cell %s. Not joined." % [met.with,"touches" if met.kind == "edge" else "is open to the other"]
+	return "%s %s over %d of %d cells." % ["Solid with" if met.kind == "edge" else "Opens into",met.with,met.touch,met.of]
+
+
+## Against the surface a mount faces, if one is near. `corner` unchanged when none is.
+func seat(corner: Vector2i, reach := 24) -> Vector2i:
+	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
+	for socket: Dictionary in _asset.sockets:
+		if socket.kind != "mount": continue
+		var step := Assembly.step(socket.facing)
+		var from := corner+Structures.point(socket.at)
+		for far: int in range(0,reach+1):
+			for way: int in [1,-1]:
+				var at := from+step*far*way
+				if not canvas.has_point(at) or not canvas.has_point(at+step): continue
+				if Planes.value(_image("play"),at) == 0 and Planes.value(_image("play"),at+step) != 0: return corner+step*far*way
+	return corner
 
 
 func _outside(join: Dictionary) -> bool: return not Rect2i(Vector2i.ZERO,Assembly.size_of(_asset)).has_point(Structures.point(join.a))
@@ -417,6 +463,14 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 		var copy := light.duplicate(true)
 		copy.at = [copy.at[0]+corner.x,copy.at[1]+corner.y]
 		return copy)
+	plan.groups = []
+	if policy.get("group",true):
+		var whole := Assembly.as_group(_asset,"whole")
+		plan.groups = ([whole]+_asset.get("groups",[]).map(func(g: Dictionary) -> Dictionary:
+			var copy := g.duplicate(true)
+			if copy.parent.is_empty(): copy.parent = "whole"
+			return copy)).map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
+	elif _asset.has("groups"): plan.groups = _asset.groups.map(func(g: Dictionary) -> Dictionary: return Groups.moved(g,corner))
 	plan.surfaces = {}
 	if _asset.has("surfaces") and policy.surfaces != "keep":
 		for key: String in _asset.surfaces: if policy.surfaces == "replace" or not wb.strata.surfaces().has(key): plan.surfaces[key] = _asset.surfaces[key].duplicate(true)
@@ -427,10 +481,10 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 ## a cell that is both only gets its new value. `expected` is the map as it really stands now.
 func _joined(id: String, arriving: Dictionary) -> Dictionary:
 	var area: Rect2i = _lift.area
-	var source := Assembly.raster(_lift.asset.play if id == "play" else _lift.asset.rear[id],area.size)
 	var width := Setup.extent_of(wb.applied).x
 	var final := {}
-	for i: int in source.size(): if source[i] > 0: final[(area.position.y+i/area.size.x)*width+area.position.x+i%area.size.x] = 0
+	for run: Array in Assembly.spans(_lift.asset.play if id == "play" else _lift.asset.rear.get(id,{"cells":[],"carve":[]})):
+		if run[3] > 0: for x: int in run[2]: final[(area.position.y+run[0])*width+area.position.x+run[1]+x] = 0
 	for i: int in range(0,arriving.cells.size(),3): final[arriving.cells[i+1]*width+arriving.cells[i]] = arriving.cells[i+2]
 	var order := PackedInt32Array(final.keys())
 	order.sort()
@@ -453,26 +507,30 @@ func _joined(id: String, arriving: Dictionary) -> Dictionary:
 
 
 func _cells(id: String, corner: Vector2i, size: Vector2i, policy: Dictionary) -> Dictionary:
-	var source := grid(id)
 	var raw := _there(id,Rect2i(corner,size))
-	var shield := _shield(size) if id == "play" else PackedByteArray()
+	var shield: Array = _shield() if id == "play" else []
 	var keep: bool = (policy.overlap if id == "play" else policy.rear) == "keep"
-	var open: bool = policy.openings
 	var cells := PackedInt32Array()
 	var expected := PackedInt32Array()
-	cells.resize(source.size()*3)
-	expected.resize(source.size())
+	var total := 0
+	for run: Array in _runs(id): total += run[2]
+	cells.resize(total*3)
+	expected.resize(total)
 	var n := 0
-	for i: int in source.size():
-		var value := source[i]
-		if value < 0 or (value == 0 and not open) or (not shield.is_empty() and shield[i]): continue
-		var was := raw[i*3] | raw[i*3+1] << 8 | raw[i*3+2] << 16
-		if keep and was != 0 and value != 0 and was != value: continue
-		cells[n*3] = corner.x+i%size.x
-		cells[n*3+1] = corner.y+i/size.x
-		cells[n*3+2] = value
-		expected[n] = was
-		n += 1
+	for run: Array in _runs(id):
+		var value: int = run[3]
+		if value == 0 and not policy.openings: continue
+		var y: int = run[0]
+		for x: int in range(run[1],run[1]+run[2]):
+			if not shield.is_empty() and shield.any(func(box: Rect2i) -> bool: return box.has_point(Vector2i(x,y))): continue
+			var i := (y*size.x+x)*3
+			var was := raw[i] | raw[i+1] << 8 | raw[i+2] << 16
+			if keep and was != 0 and value != 0 and was != value: continue
+			cells[n*3] = corner.x+x
+			cells[n*3+1] = corner.y+y
+			cells[n*3+2] = value
+			expected[n] = was
+			n += 1
 	cells.resize(n*3)
 	expected.resize(n)
 	return {"cells":cells,"expected":expected}
@@ -529,18 +587,51 @@ func fall(corner: Vector2i) -> int:
 	return best if met and best >= 0 else -1
 
 
-## The nearest place where one of the piece's sockets meets one that faces it. {} when none does.
-func meet(corner: Vector2i, others: Array, reach := 14) -> Dictionary:
-	var best := {}
-	var nearest := reach*reach+1
+## Places where a socket of the piece meets one that faces it, nearest first. Each says which two,
+## and `why` they would not join, so that a near miss can be explained and not just ignored.
+func meets(corner: Vector2i, others: Array, reach := 14) -> Array:
+	var out := []
 	for socket: Dictionary in _asset.sockets:
-		if socket.has("join"): continue
+		if socket.has("join") or socket.kind == "mount": continue
 		for other: Dictionary in others:
-			if other.kind != socket.kind or Assembly.FACINGS.find(other.facing) != (Assembly.FACINGS.find(socket.facing)+2)%4: continue
-			var step: Vector2i = [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP][Assembly.FACINGS.find(other.facing)]
-			var to: Vector2i = other.cell+step-Structures.point(socket.at)
+			if other.facing != Assembly.FACINGS[(Assembly.FACINGS.find(socket.facing)+2)%4]: continue
+			var to: Vector2i = Structures.point(other.at)+Assembly.step(other.facing)-Structures.point(socket.at)
 			var far: int = (to-corner).length_squared()
-			if far < nearest:
-				nearest = far
-				best = {"corner":to,"socket":socket.id,"other":other.id,"cell":other.cell}
-	return best
+			if far <= reach*reach: out.append({"corner":to,"socket":socket,"other":other,"far":far,"why":Assembly.misfit(socket,other)})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.far < b.far if a.why.is_empty() == b.why.is_empty() else a.why.is_empty())
+	return out
+
+
+## What two sockets that meet really share: cells of solid against solid, or of open bore.
+## Looks alone are never counted as a joint. `after`: cell -> Play value.
+static func contact(a: Dictionary, b: Dictionary, after: Callable) -> Dictionary:
+	var face := Assembly.face(a)
+	var step := Assembly.step(a.facing)
+	var other := Assembly.face(b)
+	var out := {"kind":a.kind,"of":0,"touch":0}
+	for y: int in range(face.position.y,face.end.y):
+		for x: int in range(face.position.x,face.end.x):
+			var p := Vector2i(x,y)
+			if not other.has_point(p+step): continue
+			out.of += 1
+			var here := int(after.call(p)) != 0
+			var there := int(after.call(p+step)) != 0
+			if (a.kind == "edge" and here and there) or (a.kind == "pipe" and not here and not there): out.touch += 1
+	return out
+
+
+## Sockets already on the map: every remembered piece has its own, save what moves away.
+func sockets_here() -> Array:
+	var gone := leaving()
+	var out := []
+	for group: Dictionary in wb.applied.get(Groups.KEY,[]):
+		if not group.parent.is_empty() or gone.has(group.id) or group.sockets.is_empty(): continue
+		for socket: Dictionary in group.sockets: out.append(socket.merged({"piece":group.title,"group":group.id}))
+	return out
+
+
+## Remembered pieces that go along with what is being moved.
+func leaving() -> Dictionary:
+	var out := {}
+	for id: String in _lift.get("pieces",[]): out[id] = true
+	return out

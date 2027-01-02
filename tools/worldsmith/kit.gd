@@ -13,6 +13,8 @@ const Lights = preload("res://scripts/light_fixtures.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Files = preload("res://scripts/workbench_file_transaction.gd")
 const Library = preload("res://scripts/worldsmith/library.gd")
+const Runs = preload("res://scripts/worldsmith/runs.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 var host: Control
 var wb: Control
 var planes: Planes
@@ -145,7 +147,33 @@ func put(title: String, at: Vector2i, how: Dictionary = {}) -> Dictionary:
 	if made.has("error"):
 		bad("%s: %s" % [title,made.error])
 		return {}
-	placement.use(made.asset)
+	return await put_asset(made.asset,at,how)
+
+
+## Every shelf piece with a socket of this family.
+func family(name_: String) -> Runs:
+	var out := []
+	for file: String in DirAccess.get_files_at(Library.BUNDLED):
+		if not file.ends_with(Library.EXTENSION): continue
+		var got := Library.read(Library.BUNDLED.path_join(file))
+		if got.has("asset") and got.asset.sockets.any(func(s: Dictionary) -> bool: return s.get("family","") == name_): out.append(got.asset)
+	return Runs.new(name_,out)
+
+
+## Lays a run as the Place page does and puts it down in one step.
+func lay(name_: String, points: Array, options: Dictionary = {}, how: Dictionary = {}) -> Dictionary:
+	var made := family(name_).build(options.get("title",name_.capitalize()+" run"),points,options)
+	if made.has("error"):
+		bad("%s run: %s" % [name_,made.error])
+		return {}
+	for note: String in made.laid.notes: print("KIT note %s: %s" % [name_,note])
+	return (await put_asset(made.asset,made.at,how)).merged({"laid":made.laid})
+
+
+func put_asset(asset: Dictionary, at: Vector2i, how: Dictionary = {}) -> Dictionary:
+	var made := {"asset":asset}
+	var title: String = asset.title
+	placement.use(asset)
 	if how.get("drop",false): at.y += maxi(0,placement.fall(at))
 	var plan := placement.prepare(at,Placement.POLICY.merged(how.get("policy",{}),true))
 	if not plan.ok:

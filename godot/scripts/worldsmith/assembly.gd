@@ -11,21 +11,28 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Lights = preload("res://scripts/light_fixtures.gd")
 const CastKit = preload("res://scripts/workbench_cast_kit.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
 const FORMAT := "cybersand-assembly"
-const VERSION := 1
+const VERSION := 2                    # 2 adds what a socket will take, pieces within a piece, and settings. 1 reads as before.
 const BYTES := 4*1024*1024
-const SIDE := 2048
-const AREA := 1048576
+const SIDE := 4096
+const AREA := 8388608
 const CELLS := 262144                 # what one PAINT request takes, and so the most a layer may carry
 const REAR := ["background","scripted","effects"]      # back to front, as they are drawn
 const FACINGS := ["right","down","left","up"]          # clockwise
-const SOCKETS := ["support","edge","pipe","decor"]
+# edge: solid against solid. pipe: an opening that goes on. mount: needs something solid to sit
+# on. decor: only looks joined. support: what a hanging tie holds on to.
+const SOCKETS := ["support","edge","pipe","decor","mount"]
+const SOCKET_MORE := ["family","span","give","stock"]
+const STOCKS := {"any":[],"steel":[28,29,50,51,52,53,54,62,63,64,65,66,67,68,69,119],"stone":[1,13,30,31,38,39,40,41,42,43,49,57,58,59,61,100],"wood":[7,45,46,47,81,83],"glass":[35,55,70,71,72],"earth":[2,14,56,97,11]}
+# What may be set on a piece without redrawing it, and how far. The limits are Structures' own.
+const SETTINGS := {"joins":["strength","bending"],"regions":["strength","impact_threshold"],"foreground":["mass","linked"],"lights":["strength","reach"]}
 const TABLES := ["regions","joins","foreground"]
 const MOST_SOCKETS := 32
 const MARGIN := 2048                  # a tie may reach this far out of the piece to what holds it
 const KEYS := ["format","version","looks","title","note","category","tags","size","origin","sockets","protect","clearance",
 	"play","rear","lights","structures","left_out","provenance"]
-const OPTIONAL := ["surfaces","cast","fit","fixed"]
+const OPTIONAL := ["surfaces","cast","fit","fixed","groups","knobs","recipe"]
 const MOVES := ["mirror","turn"]
 
 
@@ -103,6 +110,14 @@ static func problem(asset: Variant) -> String:
 	if asset.has("fit"):
 		why = fit_problem(asset)
 		if not why.is_empty(): return why
+	if asset.has("groups"):
+		if not asset.groups is Array or not asset.groups.is_empty():
+			why = Groups.problem(asset.groups,size)
+			if not why.is_empty(): return why
+	if asset.has("knobs"):
+		why = knobs_problem(asset.knobs,asset)
+		if not why.is_empty(): return why
+	if asset.has("recipe") and (not asset.recipe is Dictionary or JSON.stringify(asset.recipe).length() > Groups.RECIPE_BYTES): return "The recipe of this piece cannot be read."
 	if not asset.left_out is Array or asset.left_out.size() > 64: return "Invalid list of what was left out."
 	for row: Variant in asset.left_out:
 		if not Setup._keys(row,["owner","id","why"]) or not row.values().all(func(v: Variant) -> bool: return v is String and v.length() <= 200): return "Invalid list of what was left out."
@@ -132,7 +147,8 @@ static func _ties(asset: Dictionary, size: Vector2i) -> String:
 	var names := {}
 	var reach := {}
 	for socket: Variant in asset.sockets:
-		if not socket is Dictionary or not Setup._keys(socket,["id","at","facing","kind"]+(["join","material"] if socket.has("join") else [])): return "Invalid socket."
+		if not socket is Dictionary or not Setup._keys(socket,["id","at","facing","kind"]+(["join","material"] if socket.has("join") else [])+SOCKET_MORE.filter(func(k: String) -> bool: return socket.has(k))): return "Invalid socket."
+		if not _words(socket.get("family",""),24,true) or not STOCKS.has(socket.get("stock","any")) or not Setup._integer(socket.get("span",1),1,256) or not Setup._integer(socket.get("give",0),0,64): return "Invalid socket family, width or stock."
 		if not _words(socket.id,40) or names.has(socket.id): return "Give every socket its own name."
 		names[socket.id] = true
 		if socket.facing not in FACINGS or socket.kind not in SOCKETS: return "Invalid socket direction or kind."
@@ -166,7 +182,9 @@ static func canonical(asset: Dictionary) -> Dictionary:
 		for key: String in ["depth","opacity"]: if layer.has(key): layer[key] = float(layer[key])
 	for socket: Dictionary in out.sockets:
 		socket.at = Array(PackedInt32Array(socket.at))
-		if socket.has("material"): socket.material = int(socket.material)
+		for key: String in ["material","span","give"]: if socket.has(key): socket[key] = int(socket[key])
+	if out.has("groups"): Groups.canonical(out.groups)
+	for knob: Dictionary in out.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 	for key: String in ["extent","region"]: if out.provenance.get(key) is Array: out.provenance[key] = Array(PackedInt32Array(out.provenance[key]))
 	out.lights = Lights.canonical(out.lights)
 	var doc: Dictionary = out.structures.merged({"version":1})
@@ -240,6 +258,14 @@ static func without(asset: Dictionary, skip: Array) -> Dictionary:
 				out.sockets = out.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join"))
 			"surfaces","cast": out.erase(owner)
 			_: out.rear.erase(owner)
+		for group: Dictionary in out.get("groups",[]):
+			if owner in Groups.LAYERS: group.masks.erase(owner)
+			if owner == "lights": group.lamps = []
+			if owner == "structures": for key: String in ["ties","hung","zones"]: group[key] = []
+			if owner == "lights" or owner == "structures": group.erase("knobs")
+	if out.has("knobs") and not dropped.is_empty():
+		out.knobs = out.knobs.filter(func(k: Dictionary) -> bool: return not ("lights" if k.part == "lights" else "structures") in dropped)
+		if out.knobs.is_empty(): out.erase("knobs")
 	return out
 
 
@@ -322,6 +348,39 @@ static func map_facing(facing: String, turns: int, mirror: bool) -> String:
 	return FACINGS[(i+turns)%4]
 
 
+static func step(facing: String) -> Vector2i: return [Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP][FACINGS.find(facing)]
+
+
+## The cells of a socket's face. `at` is its middle, or the first of the two middles.
+static func face(socket: Dictionary) -> Rect2i:
+	var span := int(socket.get("span",1))
+	var at := Structures.point(socket.at)
+	var back := (span-1)/2
+	return Rect2i(at-Vector2i(0,back),Vector2i(1,span)) if socket.facing in ["left","right"] else Rect2i(at-Vector2i(back,0),Vector2i(span,1))
+
+
+static func _turn_socket(socket: Dictionary, size: Vector2i, turns: int, mirror: bool) -> void:
+	var cells := face(socket)
+	var box := map_box([cells.position.x,cells.position.y,cells.size.x,cells.size.y],size,turns,mirror)
+	socket.facing = map_facing(socket.facing,turns,mirror)
+	socket.at = [int(box[0])+(int(box[2])-1)/2,int(box[1])+(int(box[3])-1)/2]
+
+
+## Why two sockets that face each other will not join. "" when they will.
+static func misfit(a: Dictionary, b: Dictionary) -> String:
+	if a.has("join") or b.has("join"): return "holds a tie"
+	if a.kind != b.kind: return "%s does not join %s" % [a.kind,b.kind]
+	var fa: String = a.get("family","")
+	var fb: String = b.get("family","")
+	if not fa.is_empty() and not fb.is_empty() and fa != fb: return "%s does not join %s" % [fa,fb]
+	var wide := int(a.get("span",1))
+	var other := int(b.get("span",1))
+	if absi(wide-other) > maxi(int(a.get("give",0)),int(b.get("give",0))) and wide > 1 and other > 1: return "%d wide meets %d wide" % [wide,other]
+	var sa: String = a.get("stock","any")
+	var sb: String = b.get("stock","any")
+	return "%s does not join %s" % [sa,sb] if sa != "any" and sb != "any" and sa != sb else ""
+
+
 ## Mirrored left to right first, then turned clockwise. {"asset":…} or {"error":…}.
 static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 	turns = posmod(turns,4)
@@ -337,10 +396,16 @@ static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 	for key: String in ["protect","clearance"]: out[key] = boxes.call(asset[key])
 	for layer: Dictionary in [out.play]+out.rear.values():
 		for key: String in ["cells","carve"]: layer[key] = boxes.call(layer[key])
-	for socket: Dictionary in out.sockets:
-		var p := map_point(Structures.point(socket.at),size,turns,mirror)
-		socket.at = [p.x,p.y]
-		socket.facing = map_facing(socket.facing,turns,mirror)
+	for socket: Dictionary in out.sockets: _turn_socket(socket,size,turns,mirror)
+	for group: Dictionary in out.get("groups",[]):
+		var held := Groups.rect(group).size
+		for layer: String in group.masks: group.masks[layer] = Groups.pack(Groups.turned_mask(Groups.mask(group,layer),held,turns,mirror))
+		group.area = map_box(group.area,size,turns,mirror)
+		for i: int in group.lamps.size():
+			var p := map_point(Vector2i(group.lamps[i][0],group.lamps[i][1]),size,turns,mirror)
+			group.lamps[i] = [p.x,p.y]
+		for socket: Dictionary in group.sockets: _turn_socket(socket,size,turns,mirror)
+		group.erase("recipe")
 	for light: Dictionary in out.lights:
 		var p := map_point(Vector2i(light.at[0],light.at[1]),size,turns,mirror)
 		light.at = [p.x,p.y]
@@ -505,6 +570,22 @@ static func modules(asset: Dictionary, count_: int) -> Dictionary:
 			if i > 0: copy.id = str(region.id).left(56)+"#%d" % (i+1)
 			out.structures.regions.append(copy)
 	out.erase("fit")
+	out.erase("recipe")
+	out.erase("groups")          # a lengthened piece is one piece
+	if out.has("knobs"):
+		var lamps := {}
+		var n := 0
+		for i: int in asset.lights.size():
+			lamps[str(i)] = []
+			for by: int in shifts.call(int(asset.lights[i].at[k])):
+				lamps[str(i)].append(str(n))
+				n += 1
+		for knob: Dictionary in out.knobs:
+			var ids := []
+			for id: String in knob.ids:
+				if knob.part == "lights": ids.append_array(lamps.get(id,[]))
+				else: for row: Dictionary in out.structures[knob.part]: if row.id == id or str(row.id).begins_with(id+"#"): ids.append(row.id)
+			knob.ids = ids
 	var why := problem(out)
 	return {"error":"At %d modules: %s" % [count_,why]} if not why.is_empty() else {"asset":out}
 
@@ -548,3 +629,187 @@ static func ink(value: int) -> Color:
 	var colour := Color.hex(CyberMaterialFinish.ROWS[finish-1][6] if finish else CyberMaterialAppearanceLut.BASE_RGBA8[CyberMaterialFinish.material_of(value)])
 	colour.a = 1.0
 	return colour
+
+
+## Runs of one value, row by row and left to right, later rectangles over earlier ones. What an
+## opening says is 0. A wide, thin piece costs what it is made of and not what it spans.
+static func spans(layer: Dictionary) -> Array:
+	const OPEN := 1 << 24
+	var rows: Array = layer.carve.map(func(box: Array) -> Array: return [box[0],box[1],box[2],box[3],OPEN])+layer.cells
+	if rows.is_empty(): return []
+	var made := Setup._rectangles_boxes({"edits":rows})
+	if not made.has("runs"): return []
+	var lines := {}
+	for i: int in range(0,made.runs.size(),5):
+		var value := int(made.runs[i+4])
+		for y: int in range(made.runs[i+1],made.runs[i+1]+made.runs[i+3]):
+			if not lines.has(y): lines[y] = []
+			lines[y].append([y,int(made.runs[i]),int(made.runs[i+2]),0 if value == OPEN else value])
+	var order := lines.keys()
+	order.sort()
+	var out := []
+	for y: int in order:
+		lines[y].sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
+		out.append_array(lines[y])
+	return out
+
+
+# ---- pieces of pieces ------------------------------------------------------------------------
+
+## The group a whole asset makes when it is put down, in the asset's own coordinates.
+static func as_group(asset: Dictionary, id: String, parent := "") -> Dictionary:
+	var size := size_of(asset)
+	var masks := {}
+	for layer: String in ["play"]+REAR:
+		var rows: Array = asset.play.cells if layer == "play" else asset.rear.get(layer,{"cells":[]}).cells
+		if not rows.is_empty(): masks[layer] = Groups.pack(Groups.cover(rows,size))
+	var s: Dictionary = asset.structures
+	var ids := func(rows: Array) -> Array: return rows.map(func(r: Dictionary) -> String: return r.id)
+	var out := {"id":id,"title":asset.title,"parent":parent,"area":[0,0,size.x,size.y],"masks":masks,"ties":ids.call(s.joins),"hung":ids.call(s.foreground),"zones":ids.call(s.regions),
+		"lamps":asset.lights.map(func(l: Dictionary) -> Array: return l.at.duplicate()),"sockets":asset.sockets.filter(func(x: Dictionary) -> bool: return not x.has("join")).duplicate(true)}
+	for key: String in ["knobs","recipe"]: if asset.has(key): out[key] = asset[key].duplicate(true)
+	return out
+
+
+## Several pieces as one, each still a piece inside it. `parts`: [{asset, at}]. {"asset"} or {"error"}.
+static func compose(title: String, parts: Array) -> Dictionary:
+	if parts.is_empty(): return {"error":"Nothing to put together."}
+	var area := Rect2i(parts[0].at,size_of(parts[0].asset))
+	for part: Dictionary in parts: area = area.merge(Rect2i(part.at,size_of(part.asset)))
+	if area.size.x > SIDE or area.size.y > SIDE: return {"error":"Together they would span more than %d cells." % SIDE}
+	var out := fresh(title,area.size)
+	out.category = parts[0].asset.category
+	out.tags = parts[0].asset.tags.duplicate()
+	out.groups = []
+	var taken := {}               # layer -> y -> runs laid so far
+	var open := []
+	for n: int in parts.size():
+		var asset: Dictionary = parts[n].asset
+		var by: Vector2i = parts[n].at-area.position
+		for layer: String in ["play"]+REAR:
+			var held: Dictionary = asset.play if layer == "play" else asset.rear.get(layer,{})
+			if held.is_empty(): continue
+			for run: Array in spans({"cells":held.cells,"carve":[]}):
+				var y: int = run[0]+by.y
+				var key := "%s:%d" % [layer,y]
+				if not taken.has(key): taken[key] = []
+				var x: int = run[1]+by.x
+				for other: Array in taken[key]:
+					if layer == "play" and x < other[1] and other[0] < x+run[2] and other[2] != run[3]: return {"error":"%s and another part would stand in the same place." % asset.title}
+				if layer == "play": taken[key].append([x,x+run[2],run[3]])
+			if layer != "play" and not out.rear.has(layer): out.rear[layer] = {"cells":[],"carve":[],"depth":held.depth,"opacity":held.opacity}
+			var to: Dictionary = out.play if layer == "play" else out.rear[layer]
+			for key: String in ["cells","carve"]:
+				for box: Array in held[key]:
+					var copy := box.duplicate()
+					copy[0] += by.x
+					copy[1] += by.y
+					to[key].append(copy)
+		var names := {}
+		for table: String in TABLES: for row: Dictionary in asset.structures[table]: names[row.id] = str(row.id).get_slice("~",0).left(44)+"~p%d" % n
+		for table: String in TABLES:
+			for row: Dictionary in asset.structures[table]:
+				var copy := row.duplicate(true)
+				copy.id = names[row.id]
+				for key: String in ["a","b","box"]:
+					if copy.has(key):
+						copy[key][0] += by.x
+						copy[key][1] += by.y
+				if copy.has("joins"): copy.joins = copy.joins.map(func(id: String) -> String: return names[id])
+				out.structures[table].append(copy)
+		for rule: Dictionary in asset.structures.materials:
+			if not out.structures.materials.any(func(r: Dictionary) -> bool: return int(r.material) == int(rule.material)): out.structures.materials.append(rule.duplicate(true))
+		for light: Dictionary in asset.lights:
+			var copy := light.duplicate(true)
+			copy.at = [copy.at[0]+by.x,copy.at[1]+by.y]
+			out.lights.append(copy)
+		for box: Array in asset.protect: out.protect.append([box[0]+by.x,box[1]+by.y,box[2],box[3]])
+		for box: Array in asset.clearance: out.clearance.append([box[0]+by.x,box[1]+by.y,box[2],box[3]])
+		var whole := Groups.moved(as_group(asset,"part%d" % n),by)
+		var inner: Array = asset.get("groups",[]).map(func(g: Dictionary) -> Dictionary:
+			var copy := Groups.moved(g,by)
+			copy.id = "part%d/%s" % [n,str(g.id).right(40)]
+			copy.parent = "part%d" % n if g.parent.is_empty() else "part%d/%s" % [n,str(g.parent).right(40)]
+			return copy)
+		for group: Dictionary in [whole]+inner:
+			for key: String in ["ties","hung","zones"]: group[key] = group[key].map(func(id: String) -> String: return names.get(id,id))
+			for knob: Dictionary in group.get("knobs",[]): if knob.part != "lights": knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+			out.groups.append(group)
+		for socket: Dictionary in asset.sockets:
+			var copy := socket.duplicate(true)
+			copy.at = [copy.at[0]+by.x,copy.at[1]+by.y]
+			if copy.has("join"): copy.join = names[copy.join]
+			copy.id = "%d %s" % [n+1,str(copy.id).left(34)]
+			open.append(copy)
+	if out.lights.size() > Lights.MOST: return {"error":"Together they would need %d lamps. A map holds %d." % [out.lights.size(),Lights.MOST]}
+	# What two parts make of each other is no longer a place to join.
+	for a: Dictionary in open:
+		if not open.any(func(b: Dictionary) -> bool: return mates(a,b)) and out.sockets.size() < MOST_SOCKETS: out.sockets.append(a)
+	out.origin = [area.size.x/2,area.size.y/2]
+	var why := problem(out)
+	return {"error":why} if not why.is_empty() else {"asset":canonical(out)}
+
+
+static func mates(a: Dictionary, b: Dictionary) -> bool:
+	return not a.has("join") and not b.has("join") and Structures.point(a.at)+step(a.facing) == Structures.point(b.at) and b.facing == FACINGS[(FACINGS.find(a.facing)+2)%4] and misfit(a,b).is_empty()
+
+
+# ---- settings --------------------------------------------------------------------------------
+
+static func knobs_problem(knobs: Variant, asset: Dictionary) -> String:
+	if not knobs is Array or knobs.size() > 16: return "Use up to 16 settings."
+	for knob: Variant in knobs:
+		if not knob is Dictionary or not Setup._keys(knob,["label","part","ids","field","least","most","value"]+(["with"] if knob.has("with") else [])): return "Invalid setting."
+		if not _words(knob.label,32) or not SETTINGS.has(knob.part) or knob.field not in SETTINGS[knob.part] or not knob.ids is Array or knob.ids.is_empty(): return "Invalid setting."
+		for key: String in ["least","most","value"]: if not Setup._number(knob[key],-100000.0,100000.0): return "Invalid setting."
+		if knob.least >= knob.most or knob.value < knob.least or knob.value > knob.most: return "%s has no range." % knob.label
+		for id: Variant in knob.ids:
+			if knob.part == "lights":
+				if not id is String or not id.is_valid_int() or int(id) < 0 or int(id) >= asset.lights.size(): return "%s sets a lamp that is not there." % knob.label
+			elif not asset.structures[knob.part].any(func(r: Dictionary) -> bool: return r.id == id): return "%s sets a part that is not there." % knob.label
+		if (knob.field == "linked") != knob.has("with") or (knob.has("with") and not asset.structures.joins.any(func(r: Dictionary) -> bool: return r.id == knob.with)): return "%s links a tie that is not there." % knob.label
+	return ""
+
+
+## A row with one setting made. The same for a piece in hand and for one that already stands.
+static func set_row(row: Dictionary, knob: Dictionary, value: float) -> void:
+	if knob.field == "linked":
+		if value >= 0.5 and knob.with not in row.joins: row.joins.append(knob.with)
+		elif value < 0.5: row.joins.erase(knob.with)
+	else: row[knob.field] = value
+
+
+static func tuned(asset: Dictionary, values: Dictionary) -> Dictionary:
+	if values.is_empty() or not asset.has("knobs"): return asset
+	var out := asset.duplicate(true)
+	for i: int in out.knobs.size():
+		var knob: Dictionary = out.knobs[i]
+		if not values.has(i): continue
+		knob.value = clampf(float(values[i]),knob.least,knob.most)
+		for id: String in knob.ids:
+			if knob.part == "lights": set_row(out.lights[int(id)],knob,knob.value)
+			else: for row: Dictionary in out.structures[knob.part]: if row.id == id: set_row(row,knob,knob.value)
+	return out
+
+
+# ---- what a piece is for ---------------------------------------------------------------------
+
+## The families it joins and its part in each: run, corner, tee, cross or end, from where its
+## sockets face. {family: role}.
+static func roles(asset: Dictionary) -> Dictionary:
+	var faces := {}
+	for socket: Dictionary in asset.sockets:
+		if socket.has("join") or socket.kind not in ["edge","pipe","decor"] or str(socket.get("family","")).is_empty(): continue
+		if not faces.has(socket.family): faces[socket.family] = []
+		faces[socket.family].append(FACINGS.find(socket.facing))
+	var out := {}
+	for family: String in faces:
+		var ways: Array = faces[family]
+		if faces.size() > 1: out[family] = "change"; continue      # from one family to another
+		match ways.size():
+			1: out[family] = "end"
+			2: out[family] = "run" if absi(ways[0]-ways[1]) == 2 else "corner" if ways[0] != ways[1] else ""
+			3: out[family] = "tee"
+			4: out[family] = "cross"
+			_: out[family] = ""
+	return out
