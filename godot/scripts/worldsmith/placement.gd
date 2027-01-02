@@ -11,6 +11,7 @@ const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
 const Patch = preload("res://scripts/workbench_gen_patch.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Gear = preload("res://scripts/worldsmith/gear.gd")
 const OVERLAPS := ["refuse","keep","replace"]
 const OVERLAP_NAMES := {"refuse":"Only into open space","keep":"Keep what is there","replace":"Replace what is there"}
 # overlap: what a present cell does to a different one already there.
@@ -164,7 +165,7 @@ func fence() -> Dictionary:
 		"structures":wb.applied.get("structures",{}).hash(),"pieces":wb.applied.get(Groups.KEY,[]).hash(),"layers":strata.layer_owner.generation() if layered else -1,
 		"revisions":strata._document.planes.map(func(row: Dictionary) -> int: return int(row.revision)) if layered else [],
 		"shown":strata._document.planes.map(func(row: Dictionary) -> Array: return [row.visible,row.locked]) if layered else [],
-		"lights":strata.placed_lights().hash() if layered else 0,"surfaces":strata.surfaces().hash() if layered else 0}
+		"gear":wb.applied.get("equipment",{}).hash(),"lights":strata.placed_lights().hash() if layered else 0,"surfaces":strata.surfaces().hash() if layered else 0}
 
 
 ## How full the start's lists are, and how much of what is left this piece would take at most.
@@ -271,6 +272,7 @@ func survey(corner: Vector2i, policy: Dictionary) -> Dictionary:
 	if _asset.has("surfaces") and policy.surfaces == "keep": out.notes.append("Surface tuning is map-wide. This map keeps its own.")
 	if _asset.has("cast"): refuse.call("cast","This piece was kept before machines could be part of one. Leave them out here and place them from Kits.")
 	if _asset.has("crew"): _machines(out,corner,policy,refuse)
+	_devices(out,corner,policy,refuse)
 	if _asset.structures.joins.size() > 0 and "play" not in layers(): refuse.call("structures","Ties need the Play parts they hold.")
 	return out
 
@@ -534,6 +536,47 @@ func _machines(out: Dictionary, corner: Vector2i, policy: Dictionary, refuse: Ca
 		if not stands: out.notes.append("%s has nothing under it here. It starts to fall as soon as play begins." % name_)
 
 
+## The map's own devices that go with what is taken up.
+func gone_gear() -> Array:
+	var block: Dictionary = _lift.get("asset",{}).get("gear",{}) if not _lift.is_empty() else {}
+	return [] if block.is_empty() else Gear.found(wb.applied.get("equipment",{}),Gear.rows(Gear.moved(block,_lift.area.position)))
+
+
+func _circuit(corner: Vector2i) -> Dictionary:
+	var arriving := Gear.moved(_asset.gear,corner) if _asset.has("gear") else {}
+	return Gear.planned(wb.applied.get("equipment",{}),gone_gear(),arriving,Setup.extent_of(wb.applied)).merged({"gone":gone_gear(),"arriving":arriving})
+
+
+# A map has one circuit. And what the map's own valves close stays closed.
+func _devices(out: Dictionary, corner: Vector2i, policy: Dictionary, refuse: Callable) -> void:
+	var size := Assembly.size_of(_asset)
+	var gone := {}
+	for row: Dictionary in gone_gear(): gone[Gear.key_of(row)] = true
+	if _asset.has("gear") or not gone.is_empty():
+		if not _lift.is_empty() and _lift.asset.has("gear") and gone.size() != Gear.rows(_lift.asset.gear).size(): refuse.call("gear","A device of the piece is no longer where it was. Take it in hand again.")
+		var made := _circuit(corner)
+		if made.has("error"): refuse.call("gear",made.error,Rect2i(corner,size))
+	if "play" in layers():
+		for row: Dictionary in Gear.rows(wb.applied.get("equipment",{})):
+			var box := Gear.rect(row.box)
+			if gone.has(Gear.key_of(row)) or not box.intersects(Rect2i(corner,size)): continue
+			if row.kind == "valve":
+				for y: int in range(box.position.y,box.end.y): for x: int in range(box.position.x,box.end.x):
+					if _after(Vector2i(x,y),corner,policy) & 65535 == Gear.Equipment.GATE or Planes.value(_image("play"),Vector2i(x,y)) & 65535 != Gear.Equipment.GATE: continue
+					refuse.call("gear","Would draw over the gate of valve %d." % (row.index+1),box)
+					return
+	if not _asset.has("gear"): return
+	for row: Dictionary in Gear.rows(_asset.gear):
+		var box := Gear.rect(row.box)
+		box.position += corner
+		if not Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied)).encloses(box): continue
+		if row.kind == "nozzle" and _after(box.position,corner,policy) != 0: refuse.call("gear","The nozzle would be blocked.",box.grow(1))
+		if row.kind != "valve": continue
+		var open := 0
+		for y: int in range(box.position.y,box.end.y): for x: int in range(box.position.x,box.end.x): if _after(Vector2i(x,y),corner,policy) & 65535 != Gear.Equipment.GATE: open += 1
+		if open > 0: out.notes.append("%d cells of the gate of valve %d are not drawn as gate. It closes them as soon as play begins." % [open,row.index+1])
+
+
 var _crew: RefCounted
 func crew() -> RefCounted:
 	if _crew == null: _crew = wb.paint_editor.crew if wb.paint_editor.crew != null else Crew.new(wb)
@@ -592,6 +635,7 @@ func prepare(corner: Vector2i, policy: Dictionary) -> Dictionary:
 			plan.ok = false
 			return plan
 		plan["crew"] = made
+	if _asset.has("gear") or not gone_gear().is_empty(): plan["gear"] = _circuit(corner)
 	plan.surfaces = {}
 	if _asset.has("surfaces") and policy.surfaces != "keep":
 		for key: String in _asset.surfaces: if policy.surfaces == "replace" or not wb.strata.surfaces().has(key): plan.surfaces[key] = _asset.surfaces[key].duplicate(true)
@@ -683,6 +727,13 @@ func removal(taken: Dictionary, area: Rect2i, crew_ := []) -> Dictionary:
 		var made: Dictionary = crew().planned(crew_,[],Vector2i.ZERO) if why.is_empty() else {"error":why}
 		if made.has("error"): plan.conflicts.append({"owner":"crew","why":made.error,"box":Rect2i()})
 		else: plan["crew"] = made
+	if taken.has("gear"):
+		var named := Gear.rows(Gear.moved(taken.gear,area.position))
+		var circuit: Dictionary = wb.applied.get("equipment",{})
+		if Gear.found(circuit,named).size() != named.size(): plan.conflicts.append({"owner":"gear","why":"A device of the piece is no longer where it was.","box":area})
+		var made := Gear.planned(circuit,Gear.found(circuit,named),{},Setup.extent_of(wb.applied))
+		if made.has("error"): plan.conflicts.append({"owner":"gear","why":made.error,"box":area})
+		else: plan["gear"] = made.merged({"gone":Gear.found(circuit,named),"arriving":{}})
 	plan.fence = fence()
 	plan.ok = plan.conflicts.is_empty()
 	return plan

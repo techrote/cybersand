@@ -89,7 +89,7 @@ func _make(recipe: Dictionary) -> Dictionary:
 	asset.knobs = knobs
 	if not crew.is_empty():
 		asset["crew"] = crew
-		asset.version = 3
+		Assembly.stamp(asset)
 	asset.origin = [size.x/2,0]
 	# Made the first way round. Whoever asked turns it as its frame says.
 	asset.recipe = recipe.duplicate(true)

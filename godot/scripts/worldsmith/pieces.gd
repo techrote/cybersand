@@ -5,6 +5,7 @@ extends RefCounted
 ## Every change is one step in the map's own Undo.
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Gear = preload("res://scripts/worldsmith/gear.gd")
 const Marks = preload("res://scripts/worldsmith/marks.gd")
 const Revisions = preload("res://scripts/worldsmith/revisions.gd")
 const Copies = preload("res://scripts/worldsmith/copies.gd")
@@ -753,6 +754,7 @@ func _settings_of(row: Dictionary) -> void:
 
 ## What a setting is in the map now. It is read from its owner, never from the piece. null: gone.
 func reads(knob: Dictionary, row: Dictionary) -> Variant:
+	if knob.part == "gear": return Gear.read(smith.wb.applied.get("equipment",{}),knob.ids[0],knob.field) if _device(knob,row) else null
 	for part: Dictionary in _rows_of(knob,row,smith.wb.applied.get("structures",Structures.fresh()),_lamps()):
 		if knob.part == "crew": return float(part.options[knob.field])
 		if knob.field == "linked": return 1.0 if knob.with in part.joins else 0.0
@@ -772,6 +774,10 @@ func _rows_of(knob: Dictionary, row: Dictionary, ties: Dictionary, lamps: Array)
 	return ties[knob.part].filter(func(r: Dictionary) -> bool: return r.id in knob.ids)
 
 
+# A device setting is the circuit's own number, but only while the piece's own device stands there.
+func _device(knob: Dictionary, row: Dictionary) -> bool: return not Gear.found(smith.wb.applied.get("equipment",{}),row.get("gear",[]).filter(func(d: Dictionary) -> bool: return d.kind == knob.ids[0])).is_empty()
+
+
 ## The change one setting makes, for its owner. {} when nothing would change.
 func turning(id: String, i: int, value: float) -> RefCounted:
 	var row := Groups.find(rows(),id)
@@ -780,6 +786,13 @@ func turning(id: String, i: int, value: float) -> RefCounted:
 	value = clampf(value,knob.least,knob.most)
 	var parts := Transaction.remembering(smith.wb,"%s: %s" % [row.title,knob.label],rows().duplicate(true))
 	Groups.find(parts.pieces.after,id).knobs[i].value = value
+	if knob.part == "gear":
+		if not _device(knob,row): return null
+		parts.gear = {"before":smith.wb.applied.equipment.duplicate(true),"after":smith.wb.applied.equipment.duplicate(true)}
+		for kind: String in knob.ids: Gear.write(parts.gear.after,kind,knob.field,value)
+		parts.fence = smith.placement.fence()
+		parts.check = smith.placement.fence
+		return parts
 	if knob.part == "crew":
 		_cast = {"cast":{},"anew":[]}
 		for key: String in smith.placement.Crew.CAST: _cast.cast[key] = smith.wb.applied[key].duplicate(true) if smith.wb.applied[key] is Array else smith.wb.applied[key]

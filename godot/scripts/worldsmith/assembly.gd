@@ -14,9 +14,10 @@ const CastKit = preload("res://scripts/workbench_cast_kit.gd")
 const LIQUIDS: Array[int] = preload("res://scripts/transport_profiles.gd").LIQUIDS
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Crew = preload("res://scripts/worldsmith/crew.gd")
+const Gear = preload("res://scripts/worldsmith/gear.gd")
 const FORMAT := "cybersand-assembly"
-const VERSION := 3                    # 2 adds what a socket will take, pieces within a piece, and settings. 3: machines. Older ones read as before.
-const PLAIN := 2                      # what a piece without machines is written as, so that it reads anywhere it did
+const VERSION := 4                    # 2 adds what a socket will take, pieces within a piece, and settings. 3: machines. 4: liquid devices. Older ones read as before.
+const PLAIN := 2                      # what a piece without either is written as, so that it reads anywhere it did
 const BYTES := 4*1024*1024
 const SIDE := 4096
 const AREA := 8388608
@@ -29,13 +30,13 @@ const SOCKETS := ["support","edge","pipe","decor","mount"]
 const SOCKET_MORE := ["family","span","give","stock"]
 const STOCKS := {"any":[],"steel":[28,29,50,51,52,53,54,62,63,64,65,66,67,68,69,119],"stone":[1,13,30,31,38,39,40,41,42,43,49,57,58,59,61,100],"wood":[7,45,46,47,81,83],"glass":[35,55,70,71,72],"earth":[2,14,56,97,11]}
 # What may be set on a piece without redrawing it, and how far. The limits are Structures' own.
-const SETTINGS := {"joins":["strength","bending"],"regions":["strength","impact_threshold"],"foreground":["mass","linked"],"lights":["strength","reach"],"crew":["mass_multiplier"]}
+const SETTINGS := {"joins":["strength","bending"],"regions":["strength","impact_threshold"],"foreground":["mass","linked"],"lights":["strength","reach"],"crew":["mass_multiplier"],"gear":["rate","speed","angle","supply"]}
 const TABLES := ["regions","joins","foreground"]
 const MOST_SOCKETS := 32
 const MARGIN := 2048                  # a tie may reach this far out of the piece to what holds it
 const KEYS := ["format","version","looks","title","note","category","tags","size","origin","sockets","protect","clearance",
 	"play","rear","lights","structures","left_out","provenance"]
-const OPTIONAL := ["surfaces","cast","fit","fixed","groups","knobs","recipe","crew"]
+const OPTIONAL := ["surfaces","cast","fit","fixed","groups","knobs","recipe","crew","gear"]
 const MOVES := ["mirror","turn"]
 
 
@@ -43,6 +44,12 @@ static func fresh(title: String, size: Vector2i) -> Dictionary:
 	return {"format":FORMAT,"version":PLAIN,"looks":CyberMaterialFinish.VERSION,"title":title,"note":"","category":"Unsorted","tags":[],
 		"size":[size.x,size.y],"origin":[0,0],"sockets":[],"protect":[],"clearance":[],"play":{"cells":[],"carve":[]},"rear":{},"lights":[],
 		"structures":{"materials":[],"regions":[],"joins":[],"foreground":[]},"left_out":[],"provenance":{}}
+
+
+## Written as the lowest version that has what it uses, so that older builds read all they can.
+static func stamp(asset: Dictionary) -> Dictionary:
+	asset.version = 4 if asset.has("gear") else 3 if asset.has("crew") else mini(int(asset.version),PLAIN)
+	return asset
 
 
 static func size_of(asset: Dictionary) -> Vector2i: return Vector2i(int(asset.size[0]),int(asset.size[1]))
@@ -112,6 +119,10 @@ static func problem(asset: Variant) -> String:
 	if asset.has("crew"):
 		if int(asset.version) < 3: return "Machines need version 3 of the format."
 		why = Crew.problem(asset.crew,size)
+		if not why.is_empty(): return why
+	if asset.has("gear"):
+		if int(asset.version) < 4: return "Liquid devices need version 4 of the format."
+		why = Gear.problem(asset.gear,size)
 		if not why.is_empty(): return why
 	if asset.has("fixed") and (not asset.fixed is Array or not asset.fixed.all(func(v: Variant) -> bool: return v in MOVES)): return "Unknown transform restriction."
 	if asset.has("fit"):
@@ -201,6 +212,7 @@ static func canonical(asset: Dictionary) -> Dictionary:
 	out.structures = doc
 	if out.has("surfaces"): out.surfaces = CyberMaterialSurface.canonical(out.surfaces)
 	if out.has("crew"): for actor: Dictionary in out.crew: Crew.Setup.canonical_actor_numbers(actor)
+	if out.has("gear"): out.gear = Gear.canonical(out.gear)
 	if out.has("cast"):
 		out.cast.version = 1
 		out.cast.extent = Array(PackedInt32Array(out.cast.extent))
@@ -221,7 +233,7 @@ static func decode(source: String) -> Dictionary:
 
 # ---- what it holds ---------------------------------------------------------------------------
 
-const OWNER_NAMES := {"play":"Play material","background":"Background","scripted":"Rear architecture","effects":"Effects","lights":"Lamps","structures":"Ties and supports","surfaces":"Surface tuning","cast":"Cast","crew":"Machines"}
+const OWNER_NAMES := {"play":"Play material","background":"Background","scripted":"Rear architecture","effects":"Effects","lights":"Lamps","structures":"Ties and supports","surfaces":"Surface tuning","cast":"Cast","crew":"Machines","gear":"Liquid devices"}
 
 static func count(rows: Array) -> int:
 	var total := 0
@@ -238,6 +250,7 @@ static func owners(asset: Dictionary) -> Array[String]:
 	if not asset.get("surfaces",{}).is_empty(): out.append("surfaces")
 	if asset.has("cast"): out.append("cast")
 	if asset.has("crew"): out.append("crew")
+	if asset.has("gear"): out.append("gear")
 	return out
 
 
@@ -250,6 +263,7 @@ static func part_line(asset: Dictionary, owner: String) -> String:
 			return "%d ties · %d hung · %d zones" % [s.joins.size(),s.foreground.size(),s.regions.size()]
 		"surfaces": return "%d looks" % asset.surfaces.size()
 		"cast": return "%d machines" % asset.cast.actors.size()
+		"gear": return Gear.line(asset.gear)
 		"crew":
 			var names := {}
 			for actor: Dictionary in asset.crew: names[Crew.title_of(actor.model)] = names.get(Crew.title_of(actor.model),0)+1
@@ -271,18 +285,18 @@ static func without(asset: Dictionary, skip: Array) -> Dictionary:
 				for table: String in out.structures: out.structures[table] = []
 				out.sockets = out.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join"))
 			"surfaces","cast": out.erase(owner)
-			"crew":
-				out.erase("crew")
-				out.version = mini(int(out.version),PLAIN)
+			"crew","gear":
+				out.erase(owner)
+				stamp(out)
 			_: out.rear.erase(owner)
 		for group: Dictionary in out.get("groups",[]):
 			if owner in Groups.LAYERS: group.masks.erase(owner)
 			if owner == "lights": group.lamps = []
-			if owner == "crew": group.erase("crew")
+			if owner in ["crew","gear"]: group.erase(owner)
 			if owner == "structures": for key: String in ["ties","hung","zones"]: group[key] = []
 			if owner == "lights" or owner == "structures": group.erase("knobs")
 	if out.has("knobs") and not dropped.is_empty():
-		out.knobs = out.knobs.filter(func(k: Dictionary) -> bool: return not (k.part if k.part in ["lights","crew"] else "structures") in dropped)
+		out.knobs = out.knobs.filter(func(k: Dictionary) -> bool: return not (k.part if k.part in ["lights","crew","gear"] else "structures") in dropped)
 		if out.knobs.is_empty(): out.erase("knobs")
 	return out
 
@@ -550,6 +564,7 @@ static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 		var held := Groups.rect(group).size
 		for layer: String in group.masks: group.masks[layer] = Groups.pack(Groups.turned_mask(Groups.mask(group,layer),held,turns,mirror))
 		group.area = map_box(group.area,size,turns,mirror)
+		for device: Dictionary in group.get("gear",[]): device.box = map_box(device.box,size,turns,mirror)
 		for i: int in group.lamps.size():
 			var p := map_point(Vector2i(group.lamps[i][0],group.lamps[i][1]),size,turns,mirror)
 			group.lamps[i] = [p.x,p.y]
@@ -557,6 +572,7 @@ static func turned(asset: Dictionary, turns: int, mirror: bool) -> Dictionary:
 		if group.has("recipe"): _turn_recipe(group,held,turns,mirror)
 	if out.has("recipe"): _turn_recipe(out,size,turns,mirror)
 	if out.has("crew"): out.crew = Crew.turned(asset.crew,size,turns)
+	if out.has("gear"): out.gear = Gear.turned(asset.gear,size,turns,mirror,map_box)
 	for light: Dictionary in out.lights:
 		var p := map_point(Vector2i(light.at[0],light.at[1]),size,turns,mirror)
 		light.at = [p.x,p.y]
@@ -609,6 +625,9 @@ static func fit_problem(asset: Dictionary) -> String:
 	if along+(int(fit.most)-1)*(int(fit.to)-int(fit.from)) > SIDE: return "At its longest the piece would pass %d cells." % SIDE
 	if fit.has("step") and (fit.edge not in ["near","far"] or not Setup._integer(fit.step,1,64) or int(fit.step)*(int(fit.most)-1) >= across): return "The taper would use the module up."
 	var k := 0 if fit.axis == "x" else 1
+	if asset.has("gear"):
+		for row: Dictionary in Gear.rows(asset.gear)+asset.gear.get("links",[]).map(func(l: Dictionary) -> Dictionary: return {"kind":"link","box":l.at}):
+			if maxi(row.box[k],int(fit.from)) < mini(row.box[k]+row.box[k+2],int(fit.to)): return "A liquid device cannot be repeated. Keep it outside the module."
 	var crosses := func(from: int, to: int) -> bool: # partly in the module
 		var inside := maxi(from,int(fit.from)) < mini(to,int(fit.to))
 		return inside and (from < int(fit.from) or to > int(fit.to))
@@ -676,6 +695,8 @@ static func modules(asset: Dictionary, count_: int) -> Dictionary:
 		if at >= to: return [more]
 		return range(0,count_*period,period)
 	if int(out.origin[k]) >= to: out.origin[k] += more
+	if out.has("gear"):
+		for row: Array in out.gear.valves+[out.gear.drain,out.gear.nozzle]+out.gear.get("links",[]).map(func(l: Dictionary) -> Array: return l.at): if not row.is_empty() and int(row[k]) >= to: row[k] += more
 	out.lights = []
 	for light: Dictionary in asset.lights:
 		for by: int in shifts.call(int(light.at[k])):
@@ -821,6 +842,7 @@ static func as_group(asset: Dictionary, id: String, parent := "") -> Dictionary:
 	var out := {"id":id,"title":asset.title,"parent":parent,"area":[0,0,size.x,size.y],"masks":masks,"ties":ids.call(s.joins),"hung":ids.call(s.foreground),"zones":ids.call(s.regions),
 		"lamps":asset.lights.map(func(l: Dictionary) -> Array: return l.at.duplicate()),"sockets":asset.sockets.filter(func(x: Dictionary) -> bool: return not x.has("join")).duplicate(true)}
 	if asset.has("crew"): out["crew"] = asset.crew.map(func(a: Dictionary) -> int: return int(a.id))
+	if asset.has("gear"): out["gear"] = Gear.naming(asset.gear)
 	for key: String in ["knobs","recipe"]: if asset.has(key): out[key] = Groups.plain(asset[key]) if key == "recipe" else asset[key].duplicate(true)
 	return out
 
@@ -869,7 +891,11 @@ static func compose(title: String, parts: Array) -> Dictionary:
 			if int(links.get("peer_id",-1)) != -1: links.peer_id = copy.id-int(actor.id)+int(links.peer_id)
 			if not out.has("crew"): out["crew"] = []
 			out.crew.append(copy)
-			out.version = 3
+		if asset.has("gear"):
+			var held := Gear.planned(out.get("gear",{}),[],Gear.moved(asset.gear,by),Vector2i.ZERO)
+			if held.has("error"): return {"error":"%s: %s" % [asset.title,str(held.error).replace("This map","The piece")]}
+			out["gear"] = held.after
+		stamp(out)
 		for table: String in TABLES: for row: Dictionary in asset.structures[table]: names[row.id] = str(row.id).get_slice("~",0).left(44)+"~p%d" % n
 		for table: String in TABLES:
 			for row: Dictionary in asset.structures[table]:
@@ -900,7 +926,7 @@ static func compose(title: String, parts: Array) -> Dictionary:
 			if group.has("crew"): group.crew = group.crew.map(func(id: int) -> int: return names.get("crew:%d" % id,id))
 			for knob: Dictionary in group.get("knobs",[]):
 				if knob.part == "crew": knob.ids = knob.ids.map(func(id: String) -> String: return "crew:%d" % names.get(id,0))
-				elif knob.part != "lights": knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+				elif knob.part not in ["lights","gear"]: knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
 				if knob.has("with"): knob.with = names.get(knob.with,knob.with)
 			out.groups.append(group)
 		for socket: Dictionary in asset.sockets:
@@ -940,6 +966,8 @@ static func knobs_problem(knobs: Variant, asset: Dictionary) -> String:
 				if not id is String or not id.is_valid_int() or int(id) < 0 or int(id) >= asset.lights.size(): return "%s sets a lamp that is not there." % knob.label
 			elif knob.part == "crew":
 				if not asset.get("crew",[]).any(func(a: Dictionary) -> bool: return "crew:%d" % int(a.id) == id): return "%s sets a machine that is not there." % knob.label
+			elif knob.part == "gear":
+				if not Gear.can_set(str(id),knob.field) or Gear.read(asset.get("gear",{}),str(id),knob.field) == null: return "%s sets a device that is not there." % knob.label
 			elif not asset.structures[knob.part].any(func(r: Dictionary) -> bool: return r.id == id): return "%s sets a part that is not there." % knob.label
 		if (knob.field == "linked") != knob.has("with") or (knob.has("with") and not asset.structures.joins.any(func(r: Dictionary) -> bool: return r.id == knob.with)): return "%s links a tie that is not there." % knob.label
 	return ""
@@ -962,7 +990,8 @@ static func tuned(asset: Dictionary, values: Dictionary) -> Dictionary:
 		if not values.has(i): continue
 		knob.value = clampf(float(values[i]),knob.least,knob.most)
 		for id: String in knob.ids:
-			if knob.part == "lights": set_row(out.lights[int(id)],knob,knob.value)
+			if knob.part == "gear": Gear.write(out.gear,id,knob.field,knob.value)
+			elif knob.part == "lights": set_row(out.lights[int(id)],knob,knob.value)
 			elif knob.part == "crew":
 				for actor: Dictionary in out.get("crew",[]): if "crew:%d" % int(actor.id) == id: set_row(actor,knob,knob.value)
 			else: for row: Dictionary in out.structures[knob.part]: if row.id == id: set_row(row,knob,knob.value)

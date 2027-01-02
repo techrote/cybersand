@@ -8,6 +8,7 @@ const Structures = preload("res://scripts/workbench_structures_document.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Crew = preload("res://scripts/worldsmith/crew.gd")
+const Gear = preload("res://scripts/worldsmith/gear.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Planes = preload("res://scripts/worldsmith/authored_planes.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
@@ -52,6 +53,7 @@ static func take(wb: Control, planes: Planes, area: Rect2i, mask: PackedByteArra
 	var doc: Dictionary = wb.applied.get("structures",{})
 	if not doc.is_empty(): _ties(asset,doc,area,taken,"structures" in skip or "play" in skip,say,named)
 	var crew := _crew(asset,wb,area,taken,named,"crew" in skip,say)
+	_gear(asset,wb,area,taken,named,"gear" in skip,say)
 	_neighbours(wb,area,say)
 	var surfaces: Dictionary = wb.strata.surfaces() if is_instance_valid(wb.strata) else {}
 	if not surfaces.is_empty() and "surfaces" not in skip: _surfaces(asset,surfaces)
@@ -178,7 +180,8 @@ static func works(asset: Dictionary, relations: Array) -> Array[Dictionary]:
 	for box: Array in asset.play.cells: if CyberMaterialFinish.material_of(int(box[4])) in [3,4,5,6,9,10]: wet += int(box[2])*int(box[3])
 	say.call("Liquid and loose cells",wet,"along","As drawn. They run as soon as the World does.")
 	say.call("Machines",asset.get("crew",[]).size(),"along","Real bodies, each with its own settings and driver. Placing them sets up a new machine session; drawing and Undo are kept.")
-	for kind: Array in [["equipment","Valves, drain and nozzle","One circuit a map, set up under Liquids."],["course","Course steps","They name the map's own machines."],["fieldwork","Surveys","They measure this map."],["source","Powder source","A map has one."]]:
+	say.call("Liquid devices",Gear.rows(asset.get("gear",{})).size(),"along","They join the circuit of the next map. That has up to eight valves, one drain and one nozzle.")
+	for kind: Array in [["course","Course steps","They name the map's own machines."],["fieldwork","Surveys","They measure this map."],["source","Powder source","A map has one."]]:
 		say.call(kind[1],relations.filter(func(r: Dictionary) -> bool: return r.owner == kind[0]).size(),"stays",kind[2])
 	return out
 
@@ -312,17 +315,32 @@ static func _crew(asset: Dictionary, wb: Control, area: Rect2i, taken: Callable,
 		say.call(Kind.BLOCKED,"crew","%d machines" % ids.size(),got.error)
 		return []
 	asset["crew"] = got.crew
-	asset.version = 3
+	Assembly.stamp(asset)
 	for id: int in ids: say.call(Kind.INSIDE,"crew","#%d" % id,"")
 	return ids
 
 
+# Liquid devices, in their owner's own form. By name when the piece is known, else by what is selected.
+static func _gear(asset: Dictionary, wb: Control, area: Rect2i, taken: Callable, named: Dictionary, skip: bool, say: Callable) -> void:
+	var config: Dictionary = wb.applied.get(Setup.EQUIPMENT_KEY,{})
+	var got := Gear.taken(config,area,func(row: Dictionary) -> bool:
+		if not named.is_empty(): return named.has(Gear.key_of(row))
+		var box := Gear.rect(row.box)
+		for y: int in range(box.position.y,box.end.y): for x: int in range(box.position.x,box.end.x): if taken.call(Vector2i(x,y)): return true
+		return false)
+	if skip:
+		if not got.rows.is_empty() or not got.blocked.is_empty(): say.call(Kind.LEFT_OUT,"gear","Liquid devices","Left out by you.")
+		return
+	for row: Array in got.blocked: say.call(Kind.BLOCKED,"gear",row[0],row[1])
+	for row: Array in got.left: say.call(Kind.LEFT_OUT,"gear",row[0],row[1])
+	if got.gear.is_empty(): return
+	asset["gear"] = got.gear
+	Assembly.stamp(asset)
+	for row: Dictionary in got.rows: say.call(Kind.INSIDE,"gear",Gear.TITLES[row.kind]+(" %d" % (row.index+1) if row.kind == "valve" else ""),"")
+
+
 # What lies here and has no portable form yet. Said, never approximated.
 static func _neighbours(wb: Control, area: Rect2i, say: Callable) -> void:
-	var gear: Dictionary = wb.applied.get(Setup.EQUIPMENT_KEY,{})
-	for valve: Array in gear.get("valves",[]): if Assembly.rect(valve).intersects(area): say.call(Kind.LEFT_OUT,"equipment","Valve","Liquid devices belong to the map's one circuit. Add a valve there.")
-	for key: String in ["drain","nozzle"]:
-		if gear.get(key,[]).size() >= 2 and area.has_point(Vector2i(int(gear[key][0]),int(gear[key][1]))): say.call(Kind.LEFT_OUT,"equipment",key.capitalize(),"A map has one. It stays with this map.")
 	for event: Dictionary in wb.applied.get(Setup.ROUTE_EVENTS,[]): if Assembly.rect(event.region).intersects(area): say.call(Kind.LEFT_OUT,"course",event.label,"Course steps belong to the map.")
 	for survey: Dictionary in wb.applied.get(Setup.SURVEYS,[]): if Assembly.rect(survey.region).intersects(area): say.call(Kind.LEFT_OUT,"fieldwork",survey.label,"Surveys belong to the map.")
 	if wb.applied.get("source",[]).size() == 3 and Rect2i(int(wb.applied.source[0]),int(wb.applied.source[1]),4,24).intersects(area): say.call(Kind.LEFT_OUT,"source","Powder source","A map has one. It stays with this map.")

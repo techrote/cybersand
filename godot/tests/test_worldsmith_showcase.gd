@@ -8,8 +8,8 @@ func exercise() -> bool:
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))
 	take(host)
 	if not host.paused: ui.toggle_pause()
-	var part: String = (CasePart.of(["ties","slabs","sluice","wood","labyrinth","shaft","mere","revise"])+[""])[0]
-	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
+	var part := CasePart.named(["ties","slabs","sluice","wood","labyrinth","shaft","mere","revise"])
+	if not check(part in ["ties","slabs","sluice","wood","labyrinth","shaft","mere","revise"],"there is a part “%s”" % part): return false
 	if part == "wood": return await wood()
 	if part == "labyrinth": return await labyrinth()
 	if part == "shaft": return await shaft()

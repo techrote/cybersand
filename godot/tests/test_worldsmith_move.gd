@@ -6,6 +6,8 @@ const HOME := Rect2i(496,210,128,89)
 
 
 func exercise() -> bool:
+	var part := part_of(["move","refuse","late"])
+	if part not in ["move","refuse","late"]: return false
 	current_scene = host
 	take(host)
 	if not host.paused: ui.toggle_pause()
@@ -16,21 +18,17 @@ func exercise() -> bool:
 	show(Rect2i(440,190,420,236))
 	await frames(6)
 	if not await stroke(Vector2i(700,440)): return false
-	var part: String = (CasePart.of(["move","refuse","late"])+[""])[0]
-	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
 	match part:
+		"move": return await moved()
 		"refuse": return await refused()
-		"late": return await late()
-	return await moved()
+	return await late()
 
 
-static func part_of(all: Array) -> String:
-	for argument: String in OS.get_cmdline_user_args():
-		if not argument.begins_with("--part="): continue
-		# A name that is not there would otherwise run some other part, and pass.
-		if argument.trim_prefix("--part=") not in all: push_error("PIXELBOATS: no part "+argument)
-		return argument.trim_prefix("--part=")
-	return (CasePart.of(all)+[""])[0]
+## A name that is not there fails the case, whatever runs after it.
+func part_of(all: Array) -> String:
+	var part := CasePart.named(all)
+	check(part.is_empty() or part in all,"there is a part “%s”" % part)
+	return part
 
 
 func select(area: Rect2i) -> void:
@@ -262,6 +260,7 @@ func refused() -> bool:
 
 
 func late() -> bool:
+	check(CasePart.named(["move","late"],PackedStringArray(["--part=moved"])) == "moved" and CasePart.named(["move","late"],PackedStringArray(["--part=late"])) == "late","a part that is not there is not taken for another")
 	var to := Vector2i(580,436)
 	var before := whole()
 	var then := history()

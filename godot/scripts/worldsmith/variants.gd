@@ -11,7 +11,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Witness = preload("res://scripts/worldsmith/witness.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
-const OWNERS := ["play","background","scripted","effects","lights","structures","crew"]
+const OWNERS := ["play","background","scripted","effects","lights","structures","crew","gear"]
 
 var smith: Control
 var slots := {"A":{},"B":{}}
@@ -145,6 +145,7 @@ static func cells(a: Image, b: Image) -> Dictionary:
 	return out
 
 
+static func _gear(record: Dictionary) -> Dictionary: return record.setup.get("equipment",{})
 static func _lamps(record: Dictionary) -> Array: return record.document.get("presentation",{}).get("lights",[])
 static func _ties(record: Dictionary) -> Dictionary: return record.setup.get("structures",Structures.fresh())
 
@@ -181,6 +182,10 @@ static func differences(a: Dictionary, b: Dictionary) -> Dictionary:
 	if not told.is_empty(): out.structures = "; ".join(told)
 	var crew := _rows(a.setup.get("actors",[]),b.setup.get("actors",[]),func(r: Dictionary) -> String: return "%s #%d" % [Assembly.Crew.title_of(r.model),int(r.id)])
 	if not crew.is_empty(): out["crew"] = crew
+	var circuits := [_gear(a),_gear(b)]
+	if circuits[0] != circuits[1]:
+		var line := _rows(Assembly.Gear.rows(circuits[0]),Assembly.Gear.rows(circuits[1]),func(r: Dictionary) -> String: return Assembly.Gear.TITLES[r.kind]+(" %d" % (r.index+1) if r.kind == "valve" else ""))
+		out["gear"] = line if not line.is_empty() else "set otherwise"
 	return out
 
 
@@ -535,6 +540,7 @@ func adoption(slot: String) -> Dictionary:
 			if not why.is_empty(): return {"error":"%s #%d stays: %s" % [Assembly.Crew.title_of(actor.model),actor.id,why]}
 		out["crew"] = {"cast":cast,"anew":cast.actors.filter(func(a: Dictionary) -> bool: return a not in now.setup.actors).map(func(a: Dictionary) -> int: return int(a.id))}
 	if wanted.structures and _ties(now) != _ties(record): out.structures = {"before":_ties(now),"after":_ties(record).duplicate(true)}
+	if wanted.gear and _gear(now) != _gear(record): out["gear"] = {"before":_gear(now),"after":_gear(record).duplicate(true)}
 	# What the map remembers of its pieces follows the drawing they are made of.
 	var held: Array = now.setup.get("assemblies",[])
 	if wanted.play and held != record.setup.get("assemblies",[]): out.pieces = {"before":held,"after":record.setup.get("assemblies",[]).duplicate(true)}
@@ -545,7 +551,7 @@ func adopt(slot: String) -> void:
 	if slots[slot].is_empty(): return
 	var plan := adoption(slot)
 	if plan.has("error"): smith.say(plan.error,true); return
-	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty() and plan.pieces.is_empty() and not plan.has("crew"): smith.say("The map already has this."); return
+	if plan.play.expected.is_empty() and plan.rear.is_empty() and plan.lights.is_empty() and plan.structures.is_empty() and plan.pieces.is_empty() and not plan.has("crew") and not plan.has("gear"): smith.say("The map already has this."); return
 	var parts := Transaction.new()
 	parts.wb = smith.wb
 	parts.token = Crypto.new().generate_random_bytes(12).hex_encode()
@@ -554,6 +560,7 @@ func adopt(slot: String) -> void:
 	parts.lights = plan.lights
 	parts.structures = plan.structures
 	parts.pieces = plan.pieces
+	parts.gear = plan.get("gear",{}).duplicate(true)
 	parts.fence = smith.placement.fence()
 	parts.check = smith.placement.fence
 	if smith.placement.crew().commit(parts,plan.play.cells,plan.play.expected,parts.label,plan.crew,0) if plan.has("crew") else smith.wb.paint_editor.commit_assembly(parts,plan.play.cells,plan.play.expected,parts.label): smith.say("Taking over version %s…" % slot)

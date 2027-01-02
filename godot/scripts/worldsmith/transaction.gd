@@ -18,7 +18,9 @@ var label := ""
 var rear := {}                    # plane -> {cells, expected}
 var structures := {}              # {before, after}: whole documents
 var lights := {}                  # {before, after}: whole lists
+var change := {}                  # what a plan does to the circuit, so that several can be done as one
 var surfaces := {}
+var gear := {}                    # {before, after}: the whole circuit of liquid devices, {} for none
 var pieces := {}                  # {before, after}: what the map remembers of its pieces
 var identities := {}              # the piece's own name for a part -> its name in this map
 var fence := {}
@@ -73,6 +75,8 @@ static func from_plan(bench: Control, plan: Dictionary, fence_now: Callable, sam
 	if not plan.get("groups",[]).is_empty():
 		var held: Array = bench.applied.get(Groups.KEY,[]).duplicate(true)
 		out.pieces = {"before":held,"after":held.duplicate(true)+Groups.renamed(plan.groups,out.identities,same.get("ids",{}))}
+	if plan.has("gear"): out.gear = {"before":bench.applied.get("equipment",{}).duplicate(true),"after":plan.gear.after.duplicate(true)}
+	out.change = plan.get("gear",{})
 	if not plan.surfaces.is_empty():
 		var before: Dictionary = bench.strata.surfaces().duplicate(true)
 		out.surfaces = {"before":before,"after":before.merged(plan.surfaces,true)}
@@ -138,6 +142,10 @@ static func relocating(bench: Control, plan: Dictionary, lifted: Dictionary, gon
 				var is_it: bool = now.id == after[i].id or (now.id == "whole" and after[i].id == lifted.get("whole",""))
 				if not is_it: continue
 				for key: String in ["area","masks","lamps","sockets"]: after[i][key] = now[key].duplicate(true)
+				if now.has("gear"):
+					var called := Groups.Gear.naming({"valves":[],"drain":[],"nozzle":[]})
+					for n: int in now.gear.size(): called.append(now.gear[n].merged({"name":after[i].gear[n].name} if n < after[i].get("gear",[]).size() else {},true))
+					after[i]["gear"] = called
 				if now.has("crew"): after[i]["crew"] = now.crew.map(func(id: int) -> int: return plan.crew.names.get(id,id))
 				# A recipe that no longer says how this was made is dropped. One that turned along stays.
 				if after[i].has("recipe") and not now.has("recipe"): after[i].erase("recipe")
@@ -257,6 +265,11 @@ static func merged(bench: Control, name: String, parts: Array) -> RefCounted:
 			if out.structures.is_empty(): out.structures = {"before":part.structures.before,"after":part.structures.before.duplicate(true)}
 			for table: String in ["regions","joins","foreground"]: out.structures.after[table] = _folded(out.structures.after[table],part.structures.before[table],part.structures.after[table])
 			for rule: Dictionary in part.structures.after.materials: if not out.structures.after.materials.any(func(r: Dictionary) -> bool: return int(r.material) == int(rule.material)): out.structures.after.materials.append(rule.duplicate(true))
+		if not part.gear.is_empty():
+			if out.gear.is_empty(): out.gear = {"before":part.gear.before,"after":part.gear.before.duplicate(true)}
+			var made := Groups.Gear.planned(out.gear.after,Groups.Gear.found(out.gear.after,part.change.gone),part.change.arriving,Groups.Setup.extent_of(bench.applied))
+			if made.has("error"): out.refusal = made.error
+			else: out.gear.after = made.after
 		if not part.lights.is_empty():
 			if out.lights.is_empty(): out.lights = {"before":part.lights.before,"after":part.lights.before.duplicate(true)}
 			var left: Array = part.lights.after.duplicate(true)
@@ -347,6 +360,7 @@ static func done(bench: Control, name: String, what: String, before: Variant, af
 ## The authored record as PAINT has to weigh it: with this structure document in place.
 func dress(setup: Dictionary, forward: bool) -> void:
 	if not pieces.is_empty(): _remember(setup,forward)
+	if not gear.is_empty(): _circuit(setup,forward)
 	if structures.is_empty(): return
 	var doc: Dictionary = structures.after if forward else structures.before
 	if doc == Structures.fresh(): setup.erase("structures")
@@ -366,10 +380,17 @@ func _remember(setup: Dictionary, forward: bool) -> void:
 	else: setup[Groups.KEY] = rows.duplicate(true)
 
 
+func _circuit(setup: Dictionary, forward: bool) -> void:
+	var config: Dictionary = gear.after if forward else gear.before
+	if config.is_empty(): setup.erase("equipment")
+	else: setup.equipment = config.duplicate(true)
+
+
 func _stands(forward: bool) -> String:
 	var side := "before" if forward else "after"
 	if not pieces.is_empty() and wb.applied.get(Groups.KEY,[]) != pieces[side]: return "The map's pieces changed since. Undo that first."
 	if not structures.is_empty() and wb.applied.get("structures",Structures.fresh()) != structures[side]: return "Ties changed since. Undo that first."
+	if not gear.is_empty() and wb.applied.get("equipment",{}) != gear[side]: return "Liquid devices changed since. Undo that first."
 	if not lights.is_empty() and wb.strata.placed_lights() != lights[side]: return "Lamps changed since. Undo that first."
 	if not surfaces.is_empty() and wb.strata.surfaces() != surfaces[side]: return "Surface tuning changed since. Undo that first."
 	return ""
@@ -403,6 +424,13 @@ func apply(forward: bool) -> String:
 		_undo.append(func() -> bool:
 			_remember(wb.applied,not forward)
 			return true)
+	if not gear.is_empty():
+		why = wb.equipment.check(gear.after if forward else gear.before)
+		if not why.is_empty(): return _back(why)
+		_circuit(wb.applied,forward)
+		_undo.append(func() -> bool:
+			_circuit(wb.applied,not forward)
+			return true)
 	var patch := {}
 	var old := {}
 	for what: String in ["lights","surfaces"]:
@@ -435,3 +463,5 @@ func revert() -> bool:
 func settle() -> void:
 	_undo.clear()
 	if not rear.is_empty(): wb.strata.publish_assembly(rear.keys())
+	# The World is told only now: until Play has answered it may take no other command.
+	if not gear.is_empty(): wb.equipment.adopted()

@@ -8,10 +8,11 @@ extends RefCounted
 ## Optional key of a start, `assemblies`. The same rows, in a piece's own coordinates, are the
 ## `groups` of an assembly, so a piece made of pieces comes apart again wherever it is put.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Gear = preload("res://scripts/worldsmith/gear.gd")
 const KEY := "assemblies"
 const MOST := 512
 const KEYS := ["id","title","parent","area","masks","ties","hung","zones","lamps","sockets"]
-const OPTIONAL := ["piece","recipe","knobs","link","crew"]     # crew: the map's own numbers of the machines in it
+const OPTIONAL := ["piece","recipe","knobs","link","crew","gear"]     # crew: the map's own numbers of the machines in it. gear: its liquid devices, by what and where they are
 const LAYERS := ["play","background","scripted","effects"]
 const MASK_BYTES := 262144
 const RECIPE_BYTES := 524288
@@ -87,6 +88,7 @@ static func problem(rows: Variant, extent: Vector2i) -> String:
 		if row.has("link") and (not row.link is Dictionary or not row.link.get("title") is String or not row.link.get("digest") is String or JSON.stringify(row.link).length() > 16384): return "A piece has an unreadable link to the shelf."
 		if row.has("piece") and (not row.piece is String or row.piece.length() > 64): return "A piece has an unreadable origin."
 		if row.has("crew") and (not row.crew is Array or row.crew.is_empty() or row.crew.size() > 64 or not row.crew.all(func(n: Variant) -> bool: return Setup._integer(n,1,2147483646))): return "A piece has unreadable machines."
+		if row.has("gear") and not Gear.sound(row.gear): return "A piece has unreadable liquid devices."
 		if row.has("knobs") and (not row.knobs is Array or row.knobs.size() > 16): return "A piece has unreadable settings."
 	for row: Dictionary in rows:
 		var up: String = row.parent
@@ -115,6 +117,7 @@ static func canonical(rows: Array) -> void:
 		for knob: Dictionary in row.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 		row.area = Array(PackedInt32Array(row.area))
 		if row.has("crew"): row.crew = Array(PackedInt32Array(row.crew))
+		for device: Dictionary in row.get("gear",[]): device.box = Array(PackedInt32Array(device.box))
 		for i: int in row.lamps.size(): row.lamps[i] = Array(PackedInt32Array(row.lamps[i]))
 		for socket: Dictionary in row.sockets:
 			socket.at = Array(PackedInt32Array(socket.at))
@@ -177,6 +180,7 @@ static func together(rows: Array) -> Dictionary:
 		for id: String in row.ties+row.hung: out.named["tie:"+id] = true
 		for id: String in row.zones: out.named["zone:"+id] = true
 		for id: int in row.get("crew",[]): out.named["crew:%d" % id] = true
+		for device: Dictionary in row.get("gear",[]): out.named[Gear.key_of(device)] = true
 		for p: Array in row.lamps: out.named["lamp:%d,%d" % [p[0],p[1]]] = true
 	return out
 
@@ -185,6 +189,9 @@ static func moved(row: Dictionary, by: Vector2i) -> Dictionary:
 	var out := row.duplicate(true)
 	out.area[0] += by.x
 	out.area[1] += by.y
+	for device: Dictionary in out.get("gear",[]):
+		device.box[0] += by.x
+		device.box[1] += by.y
 	for p: Array in out.lamps:
 		p[0] += by.x
 		p[1] += by.y

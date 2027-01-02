@@ -605,7 +605,7 @@ static func tether(relations: Array, blocked: Array) -> String:
 		if row.kind == Capture.Kind.SOCKET: return "%s hangs from outside the selection. Select its support too, or place a copy." % row.id
 		if row.kind != Capture.Kind.LEFT_OUT or row.why == "Left out by you.": continue
 		if row.owner == "structures": return "%s holds something outside the selection. Select that too, or place a copy." % row.id
-		if row.id == "Valve": return "A valve here belongs to the map's liquid circuit and cannot move with the piece."
+		if row.owner == "gear" and str(row.id).begins_with("Link"): return "%s watches a place outside the selection. Select that too, or place a copy." % row.id
 	return ""
 
 
@@ -669,7 +669,7 @@ func _sync_piece() -> void:
 		_ui.parts.remove_child(child)
 		child.queue_free()
 	var shown: Array = Assembly.owners(draft)
-	for id: String in ["play"]+Assembly.REAR+["lights","structures","surfaces","crew"]:
+	for id: String in ["play"]+Assembly.REAR+["lights","structures","surfaces","crew","gear"]:
 		if id not in shown and id not in skip: continue
 		var line := CheckBox.new()
 		line.focus_mode = FOCUS_NONE
