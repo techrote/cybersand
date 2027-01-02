@@ -184,6 +184,7 @@ static func canonical(asset: Dictionary) -> Dictionary:
 		socket.at = Array(PackedInt32Array(socket.at))
 		for key: String in ["material","span","give"]: if socket.has(key): socket[key] = int(socket[key])
 	if out.has("groups"): Groups.canonical(out.groups)
+	if out.has("recipe"): out.recipe = Groups.plain(out.recipe)
 	for knob: Dictionary in out.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 	for key: String in ["extent","region"]: if out.provenance.get(key) is Array: out.provenance[key] = Array(PackedInt32Array(out.provenance[key]))
 	out.lights = Lights.canonical(out.lights)
@@ -667,7 +668,7 @@ static func as_group(asset: Dictionary, id: String, parent := "") -> Dictionary:
 	var ids := func(rows: Array) -> Array: return rows.map(func(r: Dictionary) -> String: return r.id)
 	var out := {"id":id,"title":asset.title,"parent":parent,"area":[0,0,size.x,size.y],"masks":masks,"ties":ids.call(s.joins),"hung":ids.call(s.foreground),"zones":ids.call(s.regions),
 		"lamps":asset.lights.map(func(l: Dictionary) -> Array: return l.at.duplicate()),"sockets":asset.sockets.filter(func(x: Dictionary) -> bool: return not x.has("join")).duplicate(true)}
-	for key: String in ["knobs","recipe"]: if asset.has(key): out[key] = asset[key].duplicate(true)
+	for key: String in ["knobs","recipe"]: if asset.has(key): out[key] = Groups.plain(asset[key]) if key == "recipe" else asset[key].duplicate(true)
 	return out
 
 

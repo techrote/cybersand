@@ -1,0 +1,864 @@
+extends RefCounted
+
+## Strokes that grow or are fitted where they are drawn. A recipe (which brush, its numbers, a
+## seed and the path) and the ground it is drawn on give the same cells every time; nothing is
+## asked of any service. What comes out is an ordinary piece: previewed, refused, placed and
+## undone like one.
+##
+## Three kinds, never mixed up: a brush that *bears* draws real solids on Play; one that *dresses*
+## draws behind Play, where nothing stands on it; one that *tones* only changes the finish of what
+## is already there, and never what it is.
+const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Groups = preload("res://scripts/worldsmith/groups.gd")
+const Foundry = preload("res://scripts/workbench_art_foundry.gd")
+const TAR := 46 | 3 << 16
+const BARK := 46 | 37 << 16
+const SILVER := 46 | 11 << 16
+const MOSS := 97 | 22 << 16
+const LEAF := 97 | 38 << 16
+const BLOOM := 97 | 23 << 16
+const DRY := 97 | 24 << 16
+const ROCK := 40 | 17 << 16
+const FACET := 40 | 16 << 16
+const CUT := 40 | 18 << 16
+const EARTH := 109 | 36 << 16
+const LOAM := 214 | 58 << 16
+const MATTE := 62 | 5 << 16
+const SCORED := 62 | 6 << 16
+const PALE := 62 | 7 << 16
+const GREASE := 62 | 119 << 16
+const STUDS := 62 | 114 << 16
+const BURNT := 62 | 121 << 16
+const TEAL := 62 | 120 << 16
+const OXIDE := 63 | 19 << 16
+const CHIPPED := 63 | 124 << 16
+const SHEET := 64 | 105 << 16
+const RUSTED := 64 | 106 << 16
+const SOOT := 57 | 8 << 16
+const GRIME := 57 | 125 << 16
+const FLEMISH := 43 | 50 << 16
+const SOAKED := 43 | 51 << 16
+const MESH := 311 | 93 << 16
+const CABLE := 314 | 100 << 16
+const AMBER := 314 | 99 << 16
+
+const MOST_PATH := 400
+const MOST_AREA := 786432
+const REACH := 200                  # how far a brush may look for ground
+
+## id: [name, family, kind, what it says]. Parameters have a name, a range, a start and a step.
+const KINDS := {
+	"roots":["Roots","Organic","bear","Limbs that part and come together again, thick to thin. Real wood."],
+	"arch":["Root arch","Organic","bear","From one end to the other over a bow, with feet that find the ground."],
+	"curtain":["Hanging roots","Organic","dress","Strands from whatever hangs over the stroke."],
+	"canopy":["Canopy edge","Organic","dress","Leaves in open clusters. Light comes through the gaps."],
+	"moss":["Moss","Organic","dress","Sparse, and only on what faces up."],
+	"ferns":["Crevice ferns","Organic","dress","Where something shelters the ground, and not in the open."],
+	"rocks":["Broken rock","Organic","bear","Faceted stone bedded in the ground, with real cracks."],
+	"sediment":["Sediment","Organic","bear","Earth in beds, as steep as it would lie."],
+	"veins":["Veins","Organic","tone","Mineral or bark running through what is there."],
+	"cladding":["Corrugated skin","Industrial","dress","Sheets on a grid, some missing, rust under the joints."],
+	"ribs":["Ribs","Industrial","bear","Frames at even steps across the stroke, tied by a flange."],
+	"cables":["Cable bundle","Industrial","dress","Lines side by side that sag between their clips."],
+	"plates":["Riveted plates","Industrial","bear","Plates with seams and rivets. Solid."],
+	"masonry":["Broken masonry","Industrial","bear","Courses that end where a brick ends, bars showing at the break."],
+	"cutaway":["Cutaway","Industrial","open","Opens what is there with a torn edge, and shows what is behind."],
+	"wear":["Wear","Industrial","tone","Rust, soot and damp on what is there, heavier under edges."],
+}
+const WIDTH := ["width","Width",2.0,96.0,18.0,1.0]
+const TAPER := ["taper","Thins to",0.0,1.0,0.25,0.05]
+const DENSITY := ["density","Density",0.05,1.0,0.6,0.05]
+const VARY := ["vary","Variation",0.0,1.0,0.5,0.05]
+const SPACE := ["space","Spacing",4.0,96.0,24.0,1.0]
+const LEAN := ["lean","Leans",-60.0,60.0,0.0,1.0]
+const FALL := ["fall","Fades out",0.0,1.0,0.5,0.05]
+const LONG := ["long","Length",4.0,180.0,60.0,1.0]
+
+
+static func params(id: String) -> Array:
+	var set_ := func(row: Array, start: float) -> Array:
+		var out := row.duplicate()
+		out[4] = start
+		return out
+	match id:
+		"roots": return [WIDTH,TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
+		"arch": return [WIDTH,["bow","Bow",0.0,2.0,0.7,0.05],["foot","Feet",1.0,3.0,1.8,0.1],VARY]
+		"curtain": return [set_.call(LONG,80.0),set_.call(DENSITY,0.5),set_.call(SPACE,9.0),["thick","Thickest",1.0,8.0,3.0,0.5],VARY,LEAN]
+		"canopy": return [set_.call(WIDTH,46.0),DENSITY,["leaf","Leaf",3.0,14.0,7.0,1.0],VARY,LEAN]
+		"moss": return [set_.call(WIDTH,20.0),set_.call(DENSITY,0.45),["tall","Tallest",1.0,7.0,3.0,1.0],VARY]
+		"ferns": return [["tall","Tallest",6.0,60.0,24.0,1.0],set_.call(DENSITY,0.5),set_.call(SPACE,16.0),["roof","Shelter within",10.0,180.0,90.0,5.0],VARY,LEAN]
+		"rocks": return [set_.call(WIDTH,34.0),set_.call(SPACE,26.0),["crack","Cracks",0.0,1.0,0.5,0.05],VARY]
+		"sediment": return [set_.call(WIDTH,26.0),["steep","Steepest",5.0,45.0,24.0,1.0],["beds","Bed",2.0,12.0,5.0,1.0],VARY]
+		"veins": return [set_.call(WIDTH,40.0),set_.call(SPACE,18.0),["thick","Thickness",1.0,6.0,2.0,0.5],VARY,LEAN]
+		"cladding": return [set_.call(WIDTH,64.0),set_.call(SPACE,32.0),set_.call(DENSITY,0.85),["rust","Rust",0.0,1.0,0.4,0.05]]
+		"ribs": return [set_.call(WIDTH,40.0),set_.call(SPACE,32.0),["thick","Thickness",3.0,12.0,5.0,1.0],TAPER]
+		"cables": return [["lines","Lines",1.0,8.0,4.0,1.0],set_.call(SPACE,48.0),["sag","Sag",0.0,40.0,9.0,1.0],VARY]
+		"plates": return [set_.call(WIDTH,16.0),set_.call(SPACE,32.0),["rust","Rust",0.0,1.0,0.25,0.05]]
+		"masonry": return [set_.call(WIDTH,30.0),["torn","Torn edge",0.0,1.0,0.5,0.05],["bars","Bars",0.0,1.0,0.5,0.05],VARY]
+		"cutaway": return [set_.call(WIDTH,40.0),["torn","Torn edge",0.0,1.0,0.5,0.05],["bars","Bars",0.0,1.0,0.5,0.05]]
+		"wear": return [set_.call(WIDTH,50.0),DENSITY,FALL,["runs","Runs down",0.0,80.0,24.0,2.0]]
+	return []
+
+
+static func fresh(id: String) -> Dictionary:
+	var out := {"kind":"brush","brush":id,"version":1,"seed":1,"params":{},"path":[]}
+	for row: Array in params(id): out.params[row[0]] = row[4]
+	return out
+
+
+static func problem(recipe: Variant) -> String:
+	if not recipe is Dictionary or recipe.get("kind") != "brush" or not KINDS.has(recipe.get("brush")) or int(recipe.get("version",0)) != 1: return "This recipe is not one this build knows."
+	if not recipe.get("params") is Dictionary or not recipe.get("path") is Array or recipe.path.size() > MOST_PATH: return "The stroke cannot be read."
+	for row: Array in params(recipe.brush):
+		var v: Variant = recipe.params.get(row[0])
+		if not (v is float or v is int) or not is_finite(v) or v < row[2] or v > row[3]: return "%s is out of range." % row[1]
+	for p: Variant in recipe.path: if not p is Array or p.size() != 3 or not p.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)): return "The stroke cannot be read."
+	return ""
+
+
+# ---- the ground ------------------------------------------------------------------------------
+
+var area := Rect2i()
+var size := Vector2i()
+var layers := {}                    # layer -> values written, -1 for none
+var ground := {}                    # layer -> bytes as they stand, three a cell
+var shut := {}                      # layer -> cells an author protected
+var noise := FastNoiseLite.new()
+var dice := RandomNumberGenerator.new()
+var at := {}                        # the recipe's numbers
+var line: Array = []                # the path, evenly stepped: [Vector2, pressure 0–1, how far 0–1, direction]
+var far := 0.0                      # its length
+
+
+func _solid(x: int, y: int) -> bool:
+	if x < 0 or y < 0 or x >= size.x or y >= size.y: return true
+	var i := (y*size.x+x)*3
+	return ground.play[i] != 0 or ground.play[i+1] != 0
+
+
+func _there(layer: String, i: int) -> int: return ground[layer][i*3] | ground[layer][i*3+1] << 8 | ground[layer][i*3+2] << 16
+
+
+func _put(layer: String, x: int, y: int, value: int) -> void:
+	if x < 0 or y < 0 or x >= size.x or y >= size.y: return
+	var i := y*size.x+x
+	if shut.has(layer) and shut[layer][i]: return
+	layers[layer][i] = value
+
+
+func _rough(x: float, y: float, scale: float) -> float: return noise.get_noise_2d(x/scale*10.0,y/scale*10.0)*1.6
+
+
+## The open cell against a surface, going `way` from `p`. null when there is none in reach.
+func _surface(p: Vector2, way: Vector2i, reach: int) -> Variant:
+	var c := Vector2i(p.floor())
+	if _solid(c.x,c.y):
+		for i: int in reach:
+			c -= way
+			if c.x < 0 or c.y < 0 or c.x >= size.x or c.y >= size.y: return null
+			if not _solid(c.x,c.y): return c
+		return null
+	for i: int in reach:
+		var next := c+way
+		if next.x < 0 or next.y < 0 or next.x >= size.x or next.y >= size.y: return null
+		if _solid(next.x,next.y): return c
+		c = next
+	return null
+
+
+# ---- making ----------------------------------------------------------------------------------
+
+## The stroke as a piece. `sheets` are the authored layers, `locks` layer -> protected rectangles.
+## {"asset","at"} or {"error"}.
+static func make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
+	var why := problem(recipe)
+	if not why.is_empty(): return {"error":why}
+	if recipe.path.is_empty(): return {"error":"Draw a stroke."}
+	return load("res://scripts/worldsmith/brush.gd").new()._make(recipe,sheets,locks)
+
+
+func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
+	at = recipe.params
+	var extent: Vector2i = sheets.call("play").get_size()
+	var low := Vector2(1e9,1e9)
+	var high := Vector2(-1e9,-1e9)
+	for p: Array in recipe.path:
+		low = low.min(Vector2(p[0],p[1]))
+		high = high.max(Vector2(p[0],p[1]))
+	var room := int(maxf(float(at.get("width",20.0))*1.6,float(at.get("long",0.0))*1.3)+24.0)
+	if recipe.brush in ["curtain","moss","ferns","rocks","sediment","arch"]: room = maxi(room,REACH if recipe.brush != "moss" else 60)
+	if recipe.brush == "arch": room = maxi(room,int(low.distance_to(high)*float(at.bow)*0.6)+40)
+	if recipe.brush in ["cables","wear"]: room += int(at.get("sag",0.0)+at.get("runs",0.0))
+	area = Rect2i(Vector2i(low.floor()),Vector2i((high-low).ceil())+Vector2i.ONE).grow(room).intersection(Rect2i(Vector2i.ZERO,extent))
+	if not area.has_area(): return {"error":"Draw inside the map."}
+	if area.get_area() > MOST_AREA: return {"error":"That stroke covers too much at once. Draw it in parts."}
+	size = area.size
+	for id: String in ["play","scripted"]:
+		ground[id] = sheets.call(id).get_region(area).get_data()
+		var mine := PackedInt32Array()
+		mine.resize(size.x*size.y)
+		mine.fill(-1)
+		layers[id] = mine
+		for box: Rect2i in locks.call(id):
+			var cut := box.intersection(area)
+			if not cut.has_area(): continue
+			if not shut.has(id):
+				var held := PackedByteArray()
+				held.resize(size.x*size.y)
+				shut[id] = held
+			for y: int in range(cut.position.y-area.position.y,cut.end.y-area.position.y): for x: int in range(cut.position.x-area.position.x,cut.end.x-area.position.x): shut[id][y*size.x+x] = 1
+	noise.seed = int(recipe.seed)*7919
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = 0.1
+	noise.fractal_octaves = 2
+	dice.seed = int(recipe.seed)*104729+KINDS.keys().find(recipe.brush)
+	_steps(recipe.path)
+	call("_"+str(recipe.brush))
+	return _finish(recipe)
+
+
+# The path as the hand meant it: evenly stepped, without the hand's tremor.
+func _steps(path: Array) -> void:
+	var raw: Array = path.map(func(p: Array) -> Vector3: return Vector3(p[0]-area.position.x+0.5,p[1]-area.position.y+0.5,clampf(p[2],0.0,1.0)))
+	for turn: int in 2:
+		if raw.size() < 5: break
+		var soft: Array = raw.duplicate()
+		for i: int in range(1,raw.size()-1): soft[i] = (raw[i-1]+raw[i]*2.0+raw[i+1])/4.0
+		raw = soft
+	var points: Array = [raw[0]]
+	for i: int in range(1,raw.size()):
+		var gone := Vector2(raw[i].x-raw[i-1].x,raw[i].y-raw[i-1].y).length()
+		for n: int in range(1,maxi(1,ceili(gone))+1): points.append(raw[i-1].lerp(raw[i],n/maxf(1.0,ceilf(gone))))
+	far = points.size()-1.0
+	for i: int in points.size():
+		var a: Vector3 = points[maxi(0,i-3)]
+		var b: Vector3 = points[mini(points.size()-1,i+3)]
+		var way := Vector2(b.x-a.x,b.y-a.y)
+		line.append([Vector2(points[i].x,points[i].y),points[i].z,i/maxf(1.0,far),way.normalized() if way.length() > 0.01 else Vector2.RIGHT])
+
+
+func _finish(recipe: Dictionary) -> Dictionary:
+	var low := Vector2i(1 << 20,1 << 20)
+	var high := Vector2i(-1,-1)
+	for id: String in layers:
+		var mine: PackedInt32Array = layers[id]
+		for y: int in size.y:
+			if mine.slice(y*size.x,(y+1)*size.x).count(-1) == size.x: continue
+			for x: int in size.x:
+				if mine[y*size.x+x] < 0: continue
+				low = low.min(Vector2i(x,y))
+				high = high.max(Vector2i(x,y))
+	if high.x < 0: return {"error":{"dress":"Nothing here to hold on to.","tone":"Nothing here that this changes.","open":"Nothing here to open."}.get(KINDS[recipe.brush][2],"No room here.")}
+	var box := Rect2i(low,high-low+Vector2i.ONE)
+	var asset := Assembly.fresh(KINDS[recipe.brush][0],box.size)
+	for id: String in layers:
+		var drawn := PackedInt32Array()
+		var open := PackedInt32Array()
+		drawn.resize(box.get_area())
+		open.resize(box.get_area())
+		for y: int in box.size.y:
+			for x: int in box.size.x:
+				var v: int = layers[id][(y+low.y)*size.x+x+low.x]
+				if v > 0: drawn[y*box.size.x+x] = v
+				elif v == 0: open[y*box.size.x+x] = 1
+		var rows: Array = Foundry.pack(drawn,box.size)
+		var gaps: Array = Foundry.pack(open,box.size).map(func(r: Array) -> Array: return r.slice(0,4)) if open.count(1) else []
+		if id == "play": asset.play = {"cells":rows,"carve":gaps}
+		elif not rows.is_empty(): asset.rear[id] = {"cells":rows,"carve":[],"depth":0.0,"opacity":1.0}
+	asset.category = KINDS[recipe.brush][1]
+	asset.tags = ["brush",recipe.brush]
+	asset.origin = [box.size.x/2,box.size.y/2]
+	asset.provenance = {"map":"Drawn with "+KINDS[recipe.brush][0],"seed":int(recipe.seed)}
+	asset.recipe = recipe.duplicate(true)
+	var why := Assembly.problem(asset)
+	return {"error":why} if not why.is_empty() else {"asset":Assembly.canonical(asset),"at":area.position+low}
+
+
+# ---- wood ------------------------------------------------------------------------------------
+
+func _bark(v: float, along: float, free: float) -> int:
+	# Strands that cross over each other as they go. Dark between them, and a few worn pale.
+	var lane := v*3.6+sin(along*0.07+free)*0.8+_rough(along,free*40.0,40.0)*0.7
+	var inside := fposmod(lane,1.0)
+	if v > 0.86 or inside < 0.22: return TAR
+	if inside > 0.74 and _rough(along,floorf(lane)*31.0+free,26.0) > 0.35: return SILVER
+	return BARK
+
+
+## One limb through points of [place, half width].
+func _limb(points: Array, layer: String, free: float) -> void:
+	var along := 0.0
+	for i: int in range(1,points.size()):
+		var a: Vector2 = points[i-1][0]
+		var b: Vector2 = points[i][0]
+		var long := a.distance_to(b)
+		if long < 0.01: continue
+		var way := (b-a)/long
+		var half: float = maxf(points[i-1][1],points[i][1])
+		for y: int in range(floori(minf(a.y,b.y)-half-1),ceili(maxf(a.y,b.y)+half)+1):
+			for x: int in range(floori(minf(a.x,b.x)-half-1),ceili(maxf(a.x,b.x)+half)+1):
+				var p := Vector2(x+0.5,y+0.5)
+				var t := clampf((p-a).dot(way)/long,0.0,1.0)
+				var wide: float = lerpf(points[i-1][1],points[i][1],t)
+				var off := p-(a+way*long*t)
+				if off.length() > wide: continue
+				var side := way.cross(off)/maxf(wide,0.5)
+				# The side that faces the sky is the near one in every direction a limb may run.
+				if way.x < 0.0 or (absf(way.x) < 0.01 and way.y < 0.0): side = -side
+				_put(layer,x,y,_bark(side*0.5+0.5,along+t*long,free) if wide > 1.2 else BARK if (x+y)%5 else TAR)
+		along += long
+
+
+func _wander(from: Vector2, way: Vector2, long: float, wide: float, thin: float, free: float) -> Array:
+	var out := [[from,wide]]
+	var p := from
+	var turn := way.angle()
+	var steps := maxi(2,int(long/5.0))
+	for i: int in steps:
+		turn += _rough(free*50.0+i*9.0,free*17.0,30.0)*0.42*float(at.vary)+deg_to_rad(float(at.get("lean",0.0)))*0.04
+		# Wood that grows down seeks down, and follows the ground rather than boring through it.
+		turn += angle_difference(turn,PI*0.5)*0.03
+		p += Vector2.from_angle(turn)*5.0
+		if _solid(int(p.x),int(p.y)) and not _solid(int(p.x),int(p.y)-6): p.y -= 2.0
+		var t := (i+1.0)/steps
+		out.append([p,maxf(0.5,lerpf(wide,thin,pow(t,1.25))*(1.0+_rough(free*90.0+i*6.0,3.0,20.0)*0.22*float(at.vary)))])
+	return out
+
+
+func _roots() -> void:
+	var half := float(at.width)*0.5
+	var main := []
+	for i: int in range(0,line.size(),4):
+		var row: Array = line[i]
+		var swell := 1.0+_rough(i,11.0,60.0)*0.3*float(at.vary)
+		var side: Vector2 = row[3].orthogonal()
+		main.append([row[0]+side*_rough(i,70.0,90.0)*half*0.9*float(at.vary),maxf(0.7,half*lerpf(1.0,float(at.taper),row[2])*swell*lerpf(0.35,1.0,row[1]))])
+	# Branches first, so the limb they leave lies over them.
+	var n := 0
+	var next := 20.0+dice.randf()*20.0
+	for i: int in range(1,main.size()-1):
+		if i*4.0 < next: continue
+		next = i*4.0+lerpf(110.0,26.0,float(at.branch))*dice.randf_range(0.7,1.35)
+		if float(at.branch) <= 0.0: break
+		n += 1
+		var way: Vector2 = (main[i+1][0]-main[i][0]).normalized()
+		var side := 1.0 if dice.randf() < 0.62 else -1.0
+		if way.x < 0.0: side = -side
+		var wide: float = main[i][1]*dice.randf_range(0.34,0.6)
+		var long := float(at.long)*dice.randf_range(0.5,1.25)*lerpf(1.0,0.6,float(i)/main.size())
+		if main.size()-i > 24 and dice.randf() < 0.32:
+			# It leaves and comes back, and something can be seen between.
+			var back := mini(main.size()-2,i+int(dice.randf_range(12,24)))
+			var bow: float = dice.randf_range(0.8,1.6)*(half+10.0)*side
+			var loop := []
+			for k: int in 15:
+				var t := k/14.0
+				var on: int = roundi(lerpf(i,back,t))
+				loop.append([main[on][0]+way.orthogonal()*sin(t*PI)*bow,wide*(1.0-0.25*sin(t*PI))])
+			_limb(loop,"play",n*3.7)
+			continue
+		var twig := _wander(main[i][0],way.rotated(side*dice.randf_range(0.5,1.0)),long,wide,0.5,n*5.3)
+		if twig.size() > 6 and dice.randf() < 0.7:
+			var k := int(twig.size()*dice.randf_range(0.35,0.6))
+			_limb(_wander(twig[k][0],way.rotated(side*dice.randf_range(-0.2,1.5)),long*0.5,twig[k][1]*0.7,0.5,n*8.1),"play",n*6.0)
+		_limb(twig,"play",n*2.9)
+	_limb(main,"play",1.0)
+
+
+func _arch() -> void:
+	var a: Vector2 = line[0][0]
+	var b: Vector2 = line[-1][0]
+	# Feet on the ground, when there is any under them.
+	for side: int in 2:
+		var p: Vector2 = [a,b][side]
+		var foot: Variant = _surface(p,Vector2i.DOWN,REACH)
+		if foot != null: p.y = foot.y+2.0
+		if side == 0: a = p
+		else: b = p
+	var half := float(at.width)*0.5
+	var rise := a.distance_to(b)*float(at.bow)
+	for strand: int in 3:
+		var out := []
+		var off := (strand-1)*half*1.15
+		for i: int in 41:
+			var t := i/40.0
+			var p := a.lerp(b,t)+Vector2(0,-rise*pow(sin(t*PI),0.72))
+			p += Vector2(_rough(i*4.0,strand*50.0,60.0),_rough(i*4.0,strand*50.0+900.0,60.0))*half*float(at.vary)
+			p += Vector2(off*(1.0-sin(t*PI)*0.55),off*sin(t*PI)*0.5)
+			var wide := half*(0.72 if strand != 1 else 0.95)*lerpf(float(at.foot),0.75,pow(sin(t*PI),0.6))
+			out.append([p,maxf(0.7,wide*(1.0+_rough(i*7.0,strand*9.0,30.0)*0.2*float(at.vary)))])
+		_limb(out,"play",strand*4.1+1.0)
+	# Toes that run out over the ground.
+	for side: int in 2:
+		for k: int in 3:
+			var from: Vector2 = [a,b][side]+Vector2(dice.randf_range(-half,half),-dice.randf_range(0.0,half))
+			_limb(_wander(from,Vector2(-1.0 if side == 0 else 1.0,0.35).rotated(dice.randf_range(-0.3,0.3)),half*dice.randf_range(2.0,4.5),half*0.5,0.5,side*9.0+k),"play",k+side*3.0)
+
+
+func _curtain() -> void:
+	var next := 0.0
+	var n := 0
+	for row: Array in line:
+		if row[2]*far < next: continue
+		next = row[2]*far+maxf(1.5,float(at.space)*dice.randf_range(0.3,1.5))
+		n += 1
+		# Strands come in groves, with real gaps between.
+		if _rough(row[2]*far,500.0,90.0)*0.5+0.5 > float(at.density)+dice.randf()*0.25: continue
+		var top: Variant = _surface(row[0]+Vector2(dice.randf_range(-3,3),0),Vector2i.UP,REACH)
+		if top == null: continue
+		var long := float(at.long)*lerpf(1.0,dice.randf_range(0.2,1.3),float(at.vary))*(0.72+0.5*_rough(row[2]*far,900.0,140.0))*lerpf(0.4,1.0,row[1])
+		var wide := float(at.thick)*dice.randf_range(0.35,1.0)
+		var phase := dice.randf()*TAU
+		for y: int in int(long):
+			var t := y/long
+			var w := maxf(0.5,wide*(1.0-t*0.85))
+			var x: float = top.x+0.5+tan(deg_to_rad(float(at.lean)))*y*0.5+sin(phase+y*0.05)*3.0*t*float(at.vary)+sin(phase*2.0+y*0.16)*0.9
+			if _solid(int(x),top.y+y) : break
+			for dx: int in range(floori(x-w*0.5),floori(x+w*0.5)+1): _put("scripted",dx,top.y+y,TAR if dx == floori(x-w*0.5) else BARK)
+			if (t > 0.86 or sin(phase+y*0.12) > 0.94) and dice.randf() < 0.5: for s: int in [-1,0,1]: _put("scripted",floori(x)+s*dice.randi_range(1,2),top.y+y+dice.randi_range(0,2),[MOSS,LEAF,LEAF,DRY][dice.randi_range(0,3)])
+
+
+# ---- leaves ----------------------------------------------------------------------------------
+
+func _leaf(p: Vector2, turn: float, long: float, ink: int, rib: int) -> void:
+	var way := Vector2.from_angle(turn)
+	var wide := maxf(0.9,long*0.24)
+	for y: int in range(-ceili(long)-1,ceili(long)+2):
+		for x: int in range(-ceili(long)-1,ceili(long)+2):
+			var q := Vector2(x,y)
+			var t := q.dot(way)/long
+			if t < 0.0 or t > 1.0: continue
+			var s := absf(way.cross(q))
+			if s <= wide*sin(pow(t,0.7)*PI): _put("scripted",int(p.x)+x,int(p.y)+y,rib if s < 0.5 and long > 5.0 else ink)
+
+
+func _canopy() -> void:
+	# A few boughs run through it; leaves hang from them in clusters, and the clusters keep apart.
+	for bough: int in 2:
+		var out := []
+		for i: int in range(0,line.size(),6):
+			var row: Array = line[i]
+			out.append([row[0]+row[3].orthogonal()*(_rough(i,bough*300.0,80.0)*0.45)*float(at.width),maxf(0.6,lerpf(2.6,0.7,row[2]))])
+		if out.size() > 1: _limb(out,"scripted",bough*3.0)
+	var half := float(at.width)*0.5
+	var count := int(far/maxf(4.0,half*0.34))+2
+	for n: int in count:
+		var row: Array = line[clampi(int((n+dice.randf_range(-0.4,0.4))/count*line.size()),0,line.size()-1)]
+		if dice.randf() > float(at.density)+0.25: continue
+		var reach := half*lerpf(0.5,dice.randf_range(0.2,1.0),float(at.vary))*lerpf(0.4,1.0,row[1])
+		var middle: Vector2 = row[0]+Vector2(dice.randf_range(-half,half)*0.5,dice.randf_range(-0.55,0.75)*half)
+		var leaves := int(reach*2.1*float(at.density))+3
+		var tone: int = [LEAF,LEAF,MOSS,BLOOM][0 if _rough(middle.x,middle.y,70.0) < 0.25 else dice.randi_range(1,3)]
+		for k: int in leaves:
+			var a := dice.randf()*TAU
+			var p := middle+Vector2(cos(a),sin(a)*0.62)*reach*sqrt(dice.randf())
+			if _solid(int(p.x),int(p.y)): continue
+			var droop := PI*0.5+(p.x-middle.x)/maxf(reach,1.0)*-1.05+dice.randf_range(-0.5,0.5)+deg_to_rad(float(at.lean))
+			_leaf(p,droop,float(at.leaf)*dice.randf_range(0.6,1.25),tone if dice.randf() < 0.82 else MOSS if tone != MOSS else LEAF,MOSS if tone != MOSS else LEAF)
+
+
+func _moss() -> void:
+	var half := float(at.width)*0.5
+	var seen := {}
+	for row: Array in line:
+		for side: int in [0,-1,1]:
+			var x: int = int(row[0].x)+roundi(side*half*dice.randf())
+			if seen.has(x): continue
+			seen[x] = true
+			var foot: Variant = _surface(Vector2(x+0.5,row[0].y),Vector2i.DOWN,int(half)+24)
+			if foot == null: continue
+			var thick := _rough(x,foot.y,34.0)*0.5+0.5-(1.0-float(at.density))
+			if thick <= 0.0: continue
+			var tall := clampi(roundi(float(at.tall)*thick*2.0*lerpf(1.0,dice.randf_range(0.5,1.4),float(at.vary))),1,int(at.tall))
+			for y: int in tall: if not _solid(x,foot.y-y): _put("scripted",x,foot.y-y,MOSS if y < tall-1 or tall == 1 else LEAF if dice.randf() < 0.85 else BLOOM)
+			# It hangs a little over an edge.
+			for way: int in [-1,1]:
+				if _solid(x+way,foot.y+1): continue
+				for y: int in range(1,1+dice.randi_range(1,int(at.tall)+2)): if not _solid(x+way,foot.y+y): _put("scripted",x+way,foot.y+y,MOSS)
+
+
+func _ferns() -> void:
+	var next := 0.0
+	for row: Array in line:
+		if row[2]*far < next: continue
+		next = row[2]*far+float(at.space)*dice.randf_range(0.5,1.6)
+		if dice.randf() > float(at.density)+0.2: continue
+		var foot: Variant = _surface(row[0],Vector2i.DOWN,REACH/2)
+		if foot == null: continue
+		# Nothing overhead, nothing here. The closer the roof, the better it grows.
+		var roof := -1
+		for y: int in range(1,int(at.roof)): if foot.y-y >= 0 and _solid(foot.x,foot.y-y): roof = y; break
+		if roof < 6: continue
+		var tall := minf(float(at.tall)*lerpf(1.0,dice.randf_range(0.45,1.2),float(at.vary))*(1.15-float(roof)/float(at.roof)*0.6),roof*0.8)*lerpf(0.4,1.0,row[1])
+		var fronds := dice.randi_range(4,7)
+		for f: int in fronds:
+			var lean := lerpf(-1.15,1.15,(f+dice.randf_range(0.2,0.8))/fronds)+deg_to_rad(float(at.lean))
+			var long := tall*dice.randf_range(0.75,1.1)
+			var ink: int = [MOSS,LEAF,LEAF,LEAF,BLOOM][dice.randi_range(0,4)] if f%3 == 0 else LEAF
+			for s: int in int(long):
+				var t := s/long
+				var bend := lean*(0.35+t*1.05)
+				var p := Vector2(foot.x+0.5+sin(bend)*s*0.9,foot.y+0.5-cos(bend)*s*0.92)
+				if _solid(int(p.x),int(p.y)): break
+				_put("scripted",int(p.x),int(p.y),TAR if t < 0.25 else MOSS)
+				if s%3 != 0 or t < 0.15: continue
+				var leaf := (1.0-t)*long*0.28*sin(minf(1.0,t*4.0)*PI*0.5)+1.0
+				for way: int in [-1,1]:
+					for k: int in range(1,ceili(leaf)+1):
+						var q := p+Vector2(cos(bend)*way*k,sin(bend)*way*k+k*0.45)
+						if not _solid(int(q.x),int(q.y)): _put("scripted",int(q.x),int(q.y),ink)
+
+
+# ---- stone and earth -------------------------------------------------------------------------
+
+func _rocks() -> void:
+	var next := 0.0
+	var half := float(at.width)*0.5
+	while next <= far:
+		var row: Array = line[mini(line.size()-1,int(next))]
+		next += float(at.space)*dice.randf_range(0.6,1.5)
+		var foot: Variant = _surface(row[0]+Vector2(0,dice.randf_range(-4,4)),Vector2i.DOWN,REACH)
+		var r := half*lerpf(1.0,dice.randf_range(0.3,1.25),float(at.vary))*lerpf(0.4,1.0,row[1])
+		var middle: Vector2 = Vector2(foot.x,foot.y+1.0-r*dice.randf_range(0.25,0.6)) if foot != null else row[0]
+		var sides := dice.randi_range(5,8)
+		var shape := PackedVector2Array()
+		var spin := dice.randf()*TAU
+		for k: int in sides:
+			var a := spin+TAU*(k+dice.randf_range(-0.28,0.28))/sides
+			shape.append(middle+Vector2(cos(a),sin(a)*dice.randf_range(0.6,0.85))*r*dice.randf_range(0.78,1.12))
+		# Planes of light and dark from one struck point, as stone breaks.
+		var struck := middle+Vector2(dice.randf_range(-0.3,0.3),dice.randf_range(-0.35,0.05))*r
+		var cracks := []
+		if dice.randf() < float(at.crack):
+			for k: int in dice.randi_range(1,2):
+				var a := dice.randf()*TAU
+				var path := PackedVector2Array([struck+Vector2.from_angle(a)*r*1.2])
+				for j: int in 7: path.append(struck+Vector2.from_angle(a)*r*(1.2-j*0.38)+Vector2.from_angle(a+PI*0.5)*dice.randf_range(-0.14,0.14)*r)
+				cracks.append(path)
+		for y: int in range(floori(middle.y-r*1.2),ceili(middle.y+r*1.2)):
+			for x: int in range(floori(middle.x-r*1.2),ceili(middle.x+r*1.2)):
+				var p := Vector2(x+0.5,y+0.5)
+				if not Geometry2D.is_point_in_polygon(p,shape) or _solid(x,y): continue
+				var open := false
+				for path: PackedVector2Array in cracks:
+					for j: int in range(1,path.size()): if Geometry2D.get_closest_point_to_segment(p,path[j-1],path[j]).distance_to(p) < 0.75: open = true; break
+				if open: layers.play[y*size.x+x] = -1; continue
+				var way := (p-struck).angle()
+				var plane := 0
+				for k: int in sides: if Geometry2D.point_is_inside_triangle(p,struck,shape[k],shape[(k+1)%sides]): plane = k
+				var out := ((shape[plane]+shape[(plane+1)%sides])*0.5-struck).normalized()
+				var lit := out.dot(Vector2(-0.35,-0.94))
+				_put("play",x,y,FACET if lit > 0.05 else ROCK if lit < -0.45 or way > 0.0 else FACET)
+				if lit > 0.4 and Geometry2D.get_closest_point_to_segment(p,shape[plane],shape[(plane+1)%sides]).distance_to(p) < 1.3: _put("play",x,y,CUT if dice.randf() < 0.75 else MOSS)
+
+
+func _sediment() -> void:
+	# A heap as high as the stroke is above its ground, and no steeper than it would lie.
+	var tops := {}
+	var feet := {}
+	var limit := tan(deg_to_rad(float(at.steep)))
+	for row: Array in line:
+		var x := int(row[0].x)
+		if tops.has(x): continue
+		var foot: Variant = _surface(row[0],Vector2i.DOWN,REACH)
+		if foot == null: continue
+		feet[x] = foot.y+1
+		tops[x] = maxf(foot.y+1-float(at.width)*lerpf(0.4,1.0,row[1]),row[0].y-float(at.width)*0.5)+_rough(x,40.0,60.0)*3.0*float(at.vary)
+	if tops.is_empty(): return
+	var keys := tops.keys()
+	keys.sort()
+	# Out at both ends until the slope meets the ground.
+	for way: int in [-1,1]:
+		var x: int = keys[0] if way < 0 else keys[-1]
+		var top: float = tops[x]
+		var y: int = feet[x]
+		for i: int in int(float(at.width)/maxf(limit,0.08))+4:
+			x += way
+			top += limit*(0.75+0.5*(_rough(x,90.0,24.0)*0.5+0.5))
+			var foot: Variant = _surface(Vector2(x+0.5,minf(top,y)),Vector2i.DOWN,int(at.width)+48)
+			if foot == null or top > foot.y: break
+			y = foot.y+1
+			feet[x] = y
+			tops[x] = top
+	keys = tops.keys()
+	keys.sort()
+	for turn: int in 2:
+		for i: int in range(1,keys.size()): tops[keys[i]] = maxf(tops[keys[i]],tops[keys[i-1]]-limit)
+		for i: int in range(keys.size()-2,-1,-1): tops[keys[i]] = maxf(tops[keys[i]],tops[keys[i+1]]-limit)
+	var bed := float(at.beds)
+	for x: int in keys:
+		for y: int in range(floori(tops[x]),feet[x]):
+			if _solid(x,y): continue
+			var depth: float = y-tops[x]
+			var lie: float = (y+_rough(x,7.0,110.0)*9.0*float(at.vary)+_rough(x,y*0.3,24.0)*1.5)/bed
+			var which := posmod(floori(lie),5)
+			var value: int = [EARTH,LOAM,EARTH,109,LOAM][which]
+			if depth < 1.5 and _rough(x,200.0,26.0) > 0.1: value = MOSS
+			elif _rough(x*2.0,y*2.0,9.0) > 0.78: value = ROCK
+			_put("play",x,y,value)
+
+
+## Changes the finish of what is there, never the stock. Rock and wood have faces of their own.
+const VEIN := {40:[18,16],46:[11,37],58:[39,101],38:[],49:[53],57:[9,50],83:[56],109:[57,36],97:[23,24],62:[40,6],63:[20,124]}
+
+func _veins() -> void:
+	var half := float(at.width)*0.5
+	var mark := {}
+	var n := 0
+	var offs := maxi(1,int(float(at.width)/float(at.space)))
+	for lane: int in range(-offs/2,offs/2+1):
+		n += 1
+		var go := dice.randf_range(0.0,0.3)
+		var stop := dice.randf_range(0.65,1.0)
+		for row: Array in line:
+			if row[2] < go or row[2] > stop: continue
+			var side: Vector2 = row[3].rotated(deg_to_rad(float(at.lean))).orthogonal()
+			var p: Vector2 = row[0]+side*(lane*float(at.space)+_rough(row[2]*far,n*140.0,46.0)*half*0.5*float(at.vary))
+			var wide := float(at.thick)*0.5*(0.55+0.6*absf(_rough(row[2]*far,n*60.0,30.0)))*smoothstep(0.0,0.12,minf(row[2]-go,stop-row[2])+0.01)
+			for y: int in range(floori(p.y-wide),ceili(p.y+wide)+1): for x: int in range(floori(p.x-wide),ceili(p.x+wide)+1): if Vector2(x+0.5,y+0.5).distance_to(p) <= wide+0.4: mark[Vector2i(x,y)] = n
+			# Now and then a thread leaves it.
+			if dice.randf() < 0.02:
+				var q := p
+				var a: float = row[3].angle()+dice.randf_range(0.5,1.1)*(1 if dice.randf() < 0.5 else -1)
+				for i: int in dice.randi_range(8,26):
+					q += Vector2.from_angle(a+_rough(i*5.0,n*9.0,20.0)*0.6)
+					mark[Vector2i(q.floor())] = n
+	for c: Vector2i in mark: _tone(c,VEIN,mark[c])
+
+
+func _tone(c: Vector2i, table: Dictionary, which: int) -> void:
+	if c.x < 0 or c.y < 0 or c.x >= size.x or c.y >= size.y: return
+	var i := c.y*size.x+c.x
+	# What is in front is what is seen.
+	for id: String in ["play","scripted"]:
+		var was := _there(id,i)
+		if was == 0: continue
+		var looks: Array = table.get(was & 65535,[])
+		if looks.is_empty(): return
+		var now: int = (was & 65535) | int(looks[which%looks.size()]) << 16
+		if now == was and looks.size() > 1: now = (was & 65535) | int(looks[(which+1)%looks.size()]) << 16
+		if now != was: _put(id,c.x,c.y,now)
+		return
+
+
+# ---- steel and brick -------------------------------------------------------------------------
+
+func _cladding() -> void:
+	# A grid that does not follow the hand: sheets were hung level.
+	var half := float(at.width)*0.5
+	var wide := int(at.space)
+	var tall := maxi(16,int(float(at.width)*0.5))
+	var done := {}
+	for row: Array in line:
+		for off: float in [-0.5,-0.25,0.0,0.25,0.5]:
+			var p: Vector2 = row[0]+row[3].orthogonal()*off*float(at.width)
+			var tile := Vector2i((p+Vector2(area.position)).floor())
+			tile = Vector2i(floori(float(tile.x)/wide),floori(float(tile.y)/tall))
+			done[tile] = true
+	for tile: Vector2i in done:
+		var fate := RandomNumberGenerator.new()
+		fate.seed = hash([tile,dice.seed])
+		if fate.randf() > float(at.density): continue
+		var from := Vector2i(tile.x*wide,tile.y*tall)-area.position
+		var old := fate.randf() < float(at.rust)
+		var short := fate.randi_range(3,tall/2) if fate.randf() < 0.16 else 0
+		for y: int in tall-short:
+			for x: int in wide-1:
+				var value := MATTE
+				var rib := posmod(x,8)
+				if y == 0: value = SCORED
+				elif y >= tall-short-2: value = GREASE
+				elif rib < 4: value = RUSTED if old and y > tall*0.45+_rough(x+from.x,tile.y*50.0,14.0)*tall*0.4 else SHEET
+				elif rib == 4: value = PALE if y%tall < 3 else SCORED
+				if y in [2,tall-short-4] and rib == 2: value = PALE
+				_put("scripted",from.x+x,from.y+y,value)
+
+
+func _ribs() -> void:
+	var half := float(at.width)*0.5
+	var thick := float(at.thick)
+	var spine := []
+	for i: int in range(0,line.size(),3): spine.append([line[i][0],thick*0.5])
+	var next := float(at.space)*0.5
+	while next < far or next == float(at.space)*0.5:
+		var row: Array = line[mini(line.size()-1,int(next))]
+		next += float(at.space)
+		var side: Vector2 = row[3].orthogonal()
+		var reach := half*lerpf(1.0,float(at.taper),absf(row[2]*2.0-1.0))*lerpf(0.5,1.0,row[1])
+		for y: int in range(floori(row[0].y-reach-thick),ceili(row[0].y+reach+thick)):
+			for x: int in range(floori(row[0].x-reach-thick),ceili(row[0].x+reach+thick)):
+				var q: Vector2 = Vector2(x+0.5,y+0.5)-row[0]
+				var a := absf(q.dot(side))
+				var b := absf(q.dot(row[3]))
+				if a > reach or b > thick*0.5+(2.5 if a > reach-3.0 else 0.0) or _solid(x,y): continue
+				var value := OXIDE
+				if b > thick*0.5-1.0: value = SCORED if q.dot(row[3]) < 0.0 else GREASE
+				if a > reach-3.0: value = STUDS
+				# Holes that lighten it, all the way through.
+				if thick >= 5.0 and b < thick*0.5-1.5 and a < reach-7.0 and fposmod(a,10.0) < 4.5 and a > thick: continue
+				_put("play",x,y,value)
+	for i: int in range(1,spine.size()):
+		var a: Vector2 = spine[i-1][0]
+		var b: Vector2 = spine[i][0]
+		for y: int in range(floori(minf(a.y,b.y)-thick),ceili(maxf(a.y,b.y)+thick)):
+			for x: int in range(floori(minf(a.x,b.x)-thick),ceili(maxf(a.x,b.x)+thick)):
+				var p := Vector2(x+0.5,y+0.5)
+				var q: Vector2 = Geometry2D.get_closest_point_to_segment(p,a,b)
+				if q.distance_to(p) > thick*0.5 or _solid(x,y): continue
+				_put("play",x,y,PALE if p.y < q.y-thick*0.5+1.2 else GREASE if p.y > q.y+thick*0.5-1.2 else MATTE)
+
+
+func _cables() -> void:
+	var lanes := int(at.lines)
+	var inks := [CABLE,CABLE,AMBER,69 | 48 << 16,CABLE,GREASE,CABLE,AMBER]
+	var step := maxf(8.0,float(at.space))
+	for lane: int in lanes:
+		var loose := lerpf(1.0,dice.randf_range(0.5,1.7),float(at.vary))
+		var was := Vector2.INF
+		for row: Array in line:
+			var along: float = row[2]*far
+			var hang := sin(fposmod(along,step)/step*PI)
+			var p: Vector2 = row[0]+row[3].orthogonal()*((lane-(lanes-1)*0.5)*3.0)*(1.0-hang*0.25)+Vector2(0,hang*float(at.sag)*loose*absf(row[3].x))
+			if was != Vector2.INF:
+				for i: int in ceili(p.distance_to(was))+1:
+					var q: Vector2 = was.move_toward(p,i).floor()
+					_put("scripted",int(q.x),int(q.y),inks[lane])
+					_put("scripted",int(q.x),int(q.y)+1,GREASE if inks[lane] != GREASE else TAR)
+			was = p
+	var next := 0.0
+	while next <= far+0.5:
+		var row: Array = line[mini(line.size()-1,int(next))]
+		next += step
+		var side: Vector2 = row[3].orthogonal()
+		for a: int in range(-ceili(lanes*1.5)-2,ceili(lanes*1.5)+3): for b: int in range(-2,3):
+			var q: Vector2 = row[0]+side*a+row[3]*b
+			_put("scripted",int(q.x),int(q.y),PALE if b == -2 else STUDS if absi(a) > lanes*1.5 else SCORED)
+
+
+func _plates() -> void:
+	var half := float(at.width)*0.5
+	var wide := float(at.space)
+	_band(half,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+		var cell := fposmod(along,wide)
+		var edge := half-absf(off)
+		if cell < 1.0 or edge < 1.0: return GREASE if off > 0.0 or cell < 1.0 else PALE
+		if edge < 4.0 and edge >= 2.0 and fposmod(along-3.0,6.0) < 2.0: return PALE
+		if (cell < 5.0 and cell >= 3.0) and fposmod(off+half-3.0,6.0) < 2.0: return PALE
+		if edge < 5.0 or cell < 6.0: return STUDS
+		var old := _rough(p.x,p.y,30.0)*0.5+0.5+off/half*0.22
+		return OXIDE if old > 1.05-float(at.rust) else BURNT if old > 0.9-float(at.rust) else [MATTE,TEAL,MATTE][posmod(floori(along/wide),3)])
+
+
+# Everything within `half` of the stroke, asked once. Solid ground is left out.
+func _band(half: float, ink: Callable, over := false) -> void:
+	var best := {}
+	for i: int in line.size():
+		var row: Array = line[i]
+		var wide := half*lerpf(0.45,1.0,row[1])
+		var side: Vector2 = row[3].orthogonal()
+		for k: int in range(-ceili(wide*1.5),ceili(wide*1.5)+1):
+			var q: Vector2 = row[0]+side*k/1.5
+			if absf(k/1.5) > wide: continue
+			for dx: int in [0,1]:
+				var c := Vector2i(floori(q.x)+dx,floori(q.y))
+				var d := absf(k/1.5)
+				if not best.has(c) or best[c][0] > d: best[c] = [d,i]
+	for c: Vector2i in best:
+		if c.x < 0 or c.y < 0 or c.x >= size.x or c.y >= size.y or (_solid(c.x,c.y) and not over): continue
+		var row: Array = line[best[c][1]]
+		var p := Vector2(c)+Vector2(0.5,0.5)
+		var off: float = row[3].cross(p-row[0])
+		if absf(off) > half*lerpf(0.45,1.0,row[1]): continue
+		var value: int = ink.call(p,off,row[2]*far+(p-row[0]).dot(row[3]),row)
+		if value >= 0: _put("play",c.x,c.y,value)
+
+
+func _masonry() -> void:
+	var half := float(at.width)*0.5
+	var torn := float(at.torn)
+	_band(half*1.15,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+		# Courses are level in the world, so two strokes of the same wall are one wall.
+		var w := p+Vector2(area.position)
+		var course := floori(w.y/6.0)
+		var brick := floori((w.x+(7.0 if course%2 else 0.0))/14.0)
+		# A brick is there or not as a whole.
+		var middle := (brick+0.5)*14.0-(7.0 if course%2 else 0.0)-w.x
+		var edge := minf(half-absf(off),minf(along+middle,far-along-middle))
+		if edge < torn*half*0.7*(noise.get_noise_2d(brick*37.0,course*53.0)*0.9+0.55): return -1
+		var x := fposmod(w.x+(7.0 if course%2 else 0.0),14.0)
+		var y := fposmod(w.y,6.0)
+		if y < 1.0 or x < 1.0: return GRIME
+		var tone := noise.get_noise_2d(brick*91.0+5.0,course*17.0)
+		return SOAKED if tone > 0.3 else SOOT if tone < -0.32 else FLEMISH)
+	# Bars stand out of the break.
+	if float(at.bars) <= 0.0: return
+	for end: int in 2:
+		var row: Array = line[0] if end == 0 else line[-1]
+		var way: Vector2 = -row[3] if end == 0 else row[3]
+		for k: int in range(-int(half/7.0),int(half/7.0)+1):
+			if dice.randf() > float(at.bars): continue
+			_bar(row[0]+row[3].orthogonal()*(k*7.0)-way*half*0.5,way,half*dice.randf_range(0.8,1.3))
+
+
+func _bar(p: Vector2, way: Vector2, long: float) -> void:
+	var bend := dice.randf_range(-0.02,0.02)
+	for i: int in int(long):
+		p += way.rotated(bend*maxf(0.0,i-long*0.5))
+		if _solid(int(p.x),int(p.y)) or layers.play[clampi(int(p.y),0,size.y-1)*size.x+clampi(int(p.x),0,size.x-1)] > 0: continue
+		_put("play",int(p.x),int(p.y),OXIDE if i%5 else BURNT)
+		_put("play",int(p.x),int(p.y)+1,BURNT)
+
+
+func _cutaway() -> void:
+	var half := float(at.width)*0.5
+	var rim := {}
+	_band(half,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+		if not _solid(int(p.x),int(p.y)): return -1
+		var edge := minf(half-absf(off),minf(along,far-along))
+		var bite := float(at.torn)*half*0.55*(_rough(p.x,p.y,18.0)*0.5+0.5)
+		if edge < bite: return -1
+		if edge < bite+2.0: rim[Vector2i(p)] = true
+		return 0,true)
+	for c: Vector2i in rim:
+		var was := _there("play",c.y*size.x+c.x)
+		layers.play[c.y*size.x+c.x] = -1
+		_tone(c,WEAR,c.x/3)
+		if was == 0: layers.play[c.y*size.x+c.x] = -1
+	if float(at.bars) <= 0.0 or rim.is_empty(): return
+	var edges := rim.keys()
+	edges.sort()
+	for i: int in range(0,edges.size(),9):
+		if dice.randf() > float(at.bars)*0.5: continue
+		var c: Vector2i = edges[i]
+		var middle: Vector2 = line[clampi(int((c.x-line[0][0].x)*signf(line[-1][0].x-line[0][0].x+0.01)),0,line.size()-1)][0]
+		_bar(Vector2(c),(middle-Vector2(c)).normalized(),half*dice.randf_range(0.2,0.55))
+
+
+const WEAR := {62:[121,119],63:[124,19],58:[39,117,101],57:[125,8],64:[106],43:[51],40:[17],46:[3,11],53:[48],69:[48],119:[49],114:[46],319:[126],311:[92,93],72:[107],81:[55],38:[],49:[53]}
+
+func _wear() -> void:
+	var half := float(at.width)*0.5
+	var mark := {}
+	for i: int in range(0,line.size(),maxi(2,int(half/5.0))):
+		var row: Array = line[i]
+		for y: int in range(floori(row[0].y-half),ceili(row[0].y+half)+1):
+			for x: int in range(floori(row[0].x-half),ceili(row[0].x+half)+1):
+				var c := Vector2i(x,y)
+				var d: float = Vector2(x+0.5,y+0.5).distance_to(row[0])/half
+				if d > 1.0: continue
+				var much := (1.0-pow(d,2.0)*float(at.fall))*lerpf(0.4,1.0,row[1])
+				if not mark.has(c) or mark[c] < much: mark[c] = much
+	for c: Vector2i in mark:
+		if c.x < 0 or c.y < 1 or c.x >= size.x or c.y >= size.y: continue
+		var i := c.y*size.x+c.x
+		var own := _there("play",i) if _solid(c.x,c.y) else _there("scripted",i)
+		if own == 0: continue
+		# Water gathers under an edge and under a change of stock.
+		var above := _there("play",i-size.x) if _solid(c.x,c.y-1) else _there("scripted",i-size.x)
+		var n := _rough(c.x,c.y,22.0)*0.5+0.5+_rough(c.x*3.0,c.y*3.0,16.0)*0.12
+		var here: bool = n < float(at.density)*mark[c]*0.62
+		if here: _tone(c,WEAR,0 if n < float(at.density)*mark[c]*0.5 else 1)
+		if (above & 65535) == (own & 65535) or float(at.runs) < 1.0 or _rough(c.x,c.y*0.1,5.0) < 1.1-float(at.density)*mark[c]: continue
+		for k: int in int(float(at.runs)*(0.4+0.8*(_rough(c.x*2.0,7.0,6.0)*0.5+0.5))):
+			if c.y+k >= size.y or mark.get(Vector2i(c.x,c.y+k),0.0) <= 0.0: break
+			_tone(Vector2i(c.x,c.y+k),WEAR,0)

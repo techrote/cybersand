@@ -148,6 +148,18 @@ func mark(entry: Dictionary, on: bool) -> void:
 	_marks.save(INDEX)
 
 
+## Brush numbers, by name.
+func recipes() -> Dictionary: return _marks.get_value("recipes","kept",{}).duplicate(true)
+
+
+func keep_recipe(name_: String, recipe: Dictionary) -> void:
+	var all := recipes()
+	if all.size() < 64 or all.has(name_.left(40)): all[name_.left(40)] = recipe
+	_marks.set_value("recipes","kept",all)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## Ways to place, by name. An empty name forgets them.
 func ways() -> Dictionary: return _marks.get_value("ways","kept",{}).duplicate(true)
 

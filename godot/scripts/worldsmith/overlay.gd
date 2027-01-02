@@ -84,6 +84,7 @@ func _draw() -> void:
 	match smith.page:
 		"piece": _marks(smith.draft,smith.selection.area.position if not smith.draft.is_empty() else Vector2i.ZERO,true)
 		"place": _ghost()
+		"brush": _stroke()
 
 
 func _selection() -> void:
@@ -160,8 +161,18 @@ func _laying() -> void:
 	if laid.has("parts"): _label(to_screen(Vector2(smith.layout._last))+Vector2(12,-8),"%d pieces" % laid.parts.size(),MINT)
 
 
+func _stroke() -> void:
+	var page: RefCounted = smith.brushes
+	if smith.pinned: _ghost()
+	if page.dragging or not smith.pinned:
+		var line := PackedVector2Array()
+		for p: Array in page.recipe.path: line.append(to_screen(Vector2(p[0],p[1])))
+		if line.size() > 1: draw_polyline(line,Color(MINT,0.5),1.0)
+	for c: Vector2i in page.pins: draw_rect(_box(Rect2i(c,Vector2i.ONE)),Color(GOLD,0.22))
+
+
 func _ghost() -> void:
-	if smith.layout.dragging: _laying(); return
+	if smith.page == "place" and smith.layout.dragging: _laying(); return
 	var asset: Dictionary = smith.piece
 	if asset.is_empty() or smith.corner == smith.NOWHERE: return
 	var size_ := Assembly.size_of(asset)

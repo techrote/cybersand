@@ -369,7 +369,7 @@ func fittings() -> void:
 	lamp.box("scripted",3,10,1,6,GREASE)
 	lamp.box("scripted",14,10,1,6,GREASE)
 	var made := finished("Cage lamp",lamp,[socket("bracket",8,0,"up","mount","",4)])
-	made.lights = [Lights.fresh("panel",Vector2(9,15)).merged({"name":"Cage lamp","aim":90.0,"spread":150.0,"reach":230.0,"length":14.0,"width":8.0,"strength":1.25,"soft":0.7,"falloff":1.0,"colour":"ffb060"},true)]
+	made.lights = [Lights.fresh("spot",Vector2(9,15)).merged({"name":"Cage lamp","aim":90.0,"spread":128.0,"reach":270.0,"strength":3.0,"soft":0.4,"falloff":0.5,"colour":"ffb060"},true)]
 	add(made,"Fittings",["lamp","light","mount"],"Hangs under something solid.")
 	var wall := Sheet.new(20,16)
 	wall.box("scripted",0,4,3,9,STUDS)
@@ -377,7 +377,7 @@ func fittings() -> void:
 	wall.box("scripted",8,3,10,10,MATTE)
 	wall.box("scripted",9,5,9,7,CAGE)
 	made = finished("Bulkhead lamp",wall,[socket("plate",0,8,"left","mount","",5)])
-	made.lights = [Lights.fresh("panel",Vector2(14,8)).merged({"name":"Bulkhead lamp","aim":25.0,"spread":165.0,"reach":200.0,"length":12.0,"width":8.0,"strength":1.1,"soft":0.7,"falloff":1.0,"colour":"ffc080"},true)]
+	made.lights = [Lights.fresh("spot",Vector2(14,8)).merged({"name":"Bulkhead lamp","aim":28.0,"spread":150.0,"reach":230.0,"strength":2.8,"soft":0.45,"falloff":0.5,"colour":"ffc080"},true)]
 	add(made,"Fittings",["lamp","light","mount"],"Sits against a wall.")
 
 
@@ -459,7 +459,7 @@ func growths() -> void:
 			for x: int in range(0,ceili(half)):
 				s.put("scripted",cap[0]-10+x,cap[1]+y,CAP if y > -2 else BARK if y > -cap[3]+1 else SILVER)
 	var made := finished("Shelf fungus",s,[socket("foot",0,13,"left","mount","",7)])
-	made.lights = [Lights.fresh("panel",Vector2(14,16)).merged({"name":"Fungus","aim":60.0,"spread":300.0,"reach":120.0,"length":22.0,"width":14.0,"strength":0.8,"soft":1.0,"falloff":1.1,"colour":"ffcf7a"},true)]
+	made.lights = [Lights.fresh("panel",Vector2(14,16)).merged({"name":"Fungus","aim":60.0,"spread":300.0,"reach":170.0,"length":34.0,"width":26.0,"strength":1.0,"soft":1.0,"falloff":1.1,"colour":"ffcf7a"},true)]
 	add(made,"Growths",["fungus","light","mount","organic"],"Grows out of a wall.")
 	s = Sheet.new(34,30)
 	for stalk: Array in [[9,13,6,2.0],[18,22,9,2.6],[27,10,5,1.6]]:
@@ -471,5 +471,5 @@ func growths() -> void:
 			var half: float = sqrt(maxf(0.0,1.0-pow(y/5.0,2)))*stalk[2]
 			for x: int in range(-floori(half),ceili(half)): s.put("scripted",stalk[0]+1+x,top+y,CAP if y >= -1 else 249)
 	made = finished("Lantern caps",s,[socket("foot",16,29,"down","mount","",8)])
-	made.lights = [Lights.fresh("panel",Vector2(18,12)).merged({"name":"Caps","aim":270.0,"spread":360.0,"reach":130.0,"length":18.0,"width":12.0,"strength":0.85,"soft":1.0,"falloff":1.1,"colour":"ffd488"},true)]
+	made.lights = [Lights.fresh("panel",Vector2(18,12)).merged({"name":"Caps","aim":270.0,"spread":360.0,"reach":180.0,"length":30.0,"width":24.0,"strength":1.05,"soft":1.0,"falloff":1.1,"colour":"ffd488"},true)]
 	add(made,"Growths",["fungus","light","mount","organic"],"Stands on something solid.")

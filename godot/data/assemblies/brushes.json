@@ -1,0 +1,16 @@
+{
+"Great root": {"brush":"roots","seed":2,"params":{"width":34,"taper":0.2,"branch":0.7,"long":150,"vary":0.6}},
+"Creeping rootlets": {"brush":"roots","seed":5,"params":{"width":7,"taper":0.1,"branch":0.9,"long":70,"vary":0.9}},
+"Gate of roots": {"brush":"arch","seed":4,"params":{"width":26,"bow":0.6,"foot":2.0,"vary":0.5}},
+"Thin curtain": {"brush":"curtain","seed":3,"params":{"long":60,"density":0.35,"space":8,"thick":2,"vary":0.8}},
+"Heavy curtain": {"brush":"curtain","seed":8,"params":{"long":130,"density":0.7,"space":7,"thick":5,"vary":0.6}},
+"Broken canopy": {"brush":"canopy","seed":5,"params":{"width":58,"density":0.5,"leaf":8,"vary":0.7}},
+"Seepage moss": {"brush":"moss","seed":2,"params":{"width":24,"density":0.55,"tall":4,"vary":0.5}},
+"Sheltered ferns": {"brush":"ferns","seed":3,"params":{"tall":28,"density":0.6,"space":18,"roof":120,"vary":0.6}},
+"Fallen stone": {"brush":"rocks","seed":3,"params":{"width":46,"space":30,"crack":0.6,"vary":0.8}},
+"Pale veins": {"brush":"veins","seed":5,"params":{"width":50,"space":22,"thick":2,"vary":0.6}},
+"Old sheeting": {"brush":"cladding","seed":5,"params":{"width":96,"space":32,"density":0.75,"rust":0.7}},
+"Service bundle": {"brush":"cables","seed":5,"params":{"lines":5,"space":56,"sag":10,"vary":0.5}},
+"Broken wall": {"brush":"masonry","seed":5,"params":{"width":60,"torn":0.7,"bars":0.6,"vary":0.5}},
+"Damp and rust": {"brush":"wear","seed":5,"params":{"width":70,"density":0.55,"fall":0.6,"runs":36}}
+}

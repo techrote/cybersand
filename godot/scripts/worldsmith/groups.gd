@@ -96,8 +96,21 @@ static func problem(rows: Variant, extent: Vector2i) -> String:
 	return ""
 
 
+## Whole numbers as whole numbers, whether they came from a hand or from a file.
+static func plain(v: Variant) -> Variant:
+	if v is float and floorf(v) == v and absf(v) < 1e9: return int(v)
+	if v is Array: return v.map(plain)
+	if v is Dictionary:
+		var out := {}
+		for key: Variant in v: out[key] = plain(v[key])
+		return out
+	return v
+
+
 static func canonical(rows: Array) -> void:
 	for row: Dictionary in rows:
+		if row.has("recipe"): row.recipe = plain(row.recipe)
+		for knob: Dictionary in row.get("knobs",[]): for key: String in ["least","most","value"]: knob[key] = float(knob[key])
 		row.area = Array(PackedInt32Array(row.area))
 		for i: int in row.lamps.size(): row.lamps[i] = Array(PackedInt32Array(row.lamps[i]))
 		for socket: Dictionary in row.sockets:
