@@ -143,6 +143,9 @@ var last_image := ""
 var full_image := CheckBox.new()
 var last_result := ""
 var request_scanline := false
+var ascii_text := ""
+var ascii_prompt := ""
+const ASCII = preload("res://scripts/art_ascii_stencil.gd")
 var run_epoch := 0
 var next_request_ms := 0
 var provider_wait_ms := 0
@@ -218,6 +221,7 @@ func _ready() -> void:
 	draw.text = "Draw"
 	draw.pressed.connect(func() -> void:
 		if input_mode.selected==0: submit_text()
+		elif input_mode.selected==3: stage_ascii()
 		else: send_prompt())
 	actions.add_child(draw)
 	stop.text = "Stop"
@@ -226,10 +230,14 @@ func _ready() -> void:
 	input_mode.add_item("Direct JSON")
 	input_mode.add_item("Model prompt")
 	input_mode.add_item("Scanline")
+	input_mode.add_item("ASCII stencil")
+	input_mode.add_item("ASCII model prompt")
 	input_mode.select(0 if OS.has_feature("web") else 1)
 	if OS.has_feature("web"):
 		input_mode.set_item_disabled(1,true)
 		input_mode.set_item_disabled(2,true)
+		input_mode.set_item_disabled(3,true)
+		input_mode.set_item_disabled(4,true)
 		input_mode.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	input_mode.item_selected.connect(change_mode)
 	actions.add_child(input_mode)
@@ -798,8 +806,8 @@ func _stage_identity() -> Dictionary:
 		"guard":rectangle(protected_fields) if protect.button_pressed else Rect2i()}
 
 
-func _stage_block() -> String:
-	if input_mode.selected != 0 or collaboration_page: return "Choose Direct JSON to stage a proposal."
+func _stage_block(ascii_mode := false) -> String:
+	if input_mode.selected != (3 if ascii_mode else 0) or collaboration_page: return "Choose Direct JSON or ASCII stencil to stage a proposal."
 	if native_authoring_pending() or conversation_apply_pending() or provider.resume_active or provider.export_active:
 		return "Finish or Stop the active Art operation first."
 	if wb == null or wb.busy() or wb.applied.is_empty() or wb.paint_editor == null or not wb.host.paused:
@@ -828,6 +836,40 @@ func open_local_batch() -> void:
 		return
 	var review: Control = wb.paint_editor.review
 	if review.focus_batch(area,guards): hide()
+	else: input_error = review.status.text
+
+
+func stage_ascii() -> void:
+	if _stage != null: return
+	input_error = _stage_block(true)
+	if not input_error.is_empty(): return
+	if input_mode.selected != 3: return
+	var area := rectangle(fields)
+	if not Rect2i(Vector2i.ZERO,wb.paint_editor.extent()).encloses(area):
+		input_error = "ASCII Focus must lie inside Play."
+		return
+	var guard := rectangle(protected_fields) if protect.button_pressed else Rect2i()
+	var parsed := ASCII.parse(input.text,paint_material.get_selected_id(),area,guard)
+	input_error = parsed.error
+	if not input_error.is_empty(): return
+	var epoch := ui_epoch
+	var identity := _stage_identity()
+	_register_provider_keys_for_redaction()
+	if not provider.log_event("ascii_stage",{"raw_text":input.text,"focus":[area.position.x,area.position.y,area.size.x,area.size.y],"asset_id":parsed.asset.id}):
+		input_error = "Could not save ASCII audit."
+		return
+	if epoch != ui_epoch: return
+	if not _stage_block(true).is_empty() or _stage_identity() != identity:
+		input_error = "Canvas or ASCII settings changed. Preview again."
+		return
+	if not is_instance_valid(wb.paint_editor.review) and not wb.workspace_layout.apply_preset("Studio"):
+		input_error = "Finish the active tool before reviewing."
+		return
+	var review: Control = wb.paint_editor.review
+	if review.target_plane() != "play":
+		input_error = "Select Play before staging ASCII."
+		return
+	if review.stage_asset(parsed.asset,area,parsed.locks): hide()
 	else: input_error = review.status.text
 
 
@@ -879,6 +921,9 @@ func _poll_stage() -> void:
 
 
 func submit_text() -> void:
+	if input_mode.selected == 3:
+		stage_ascii()
+		return
 	if _stage != null:
 		input_error = "Finish or Stop the review preview first."
 		return
@@ -981,15 +1026,15 @@ func _process(_delta: float) -> void:
 	redo_button.disabled = history_blocked or not wb.paint_editor.history_available("redo")
 	var history_notice: String = str(wb.paint_editor.history_notice) if wb.paint_editor != null else ""
 	undo_button.tooltip_text = "Undo the latest paused Workbench edit, including agent drawing. Stop active agent runs first. " + history_notice
-	tools_button.visible = input_mode.selected != 2
-	draw.text = "Draw" if input_mode.selected==0 else "Send"
-	for row: Control in rows: row.visible = input_mode.selected!=0
-	for control: Control in model_controls: control.visible = input_mode.selected!=0
+	tools_button.visible = input_mode.selected not in [2,3,4]
+	draw.text = "Draw" if input_mode.selected==0 else ("Preview" if input_mode.selected==3 else "Send")
+	for row: Control in rows: row.visible = input_mode.selected not in [0,3]
+	for control: Control in model_controls: control.visible = input_mode.selected not in [0,3]
 	if collaboration_page:
 		for control: Control in _direct_controls: control.hide()
 		tools_button.hide()
 	key_button.text = "Key ✓" if not str(keys.get(current_provider,"")).is_empty() else "Key…"
-	input_mode.tooltip_text = "Turns limits requests per Send. Image attaches a canvas crop. Select a vision model to use it." if input_mode.selected!=0 else "Ordered JSON: see enabled shapes under Tools. Use the selected material ID. 0 erases when enabled. Large drawings stream in native-sized chunks."
+	input_mode.tooltip_text = "160 x 80 literal ASCII. Spaces preserve, printable non-spaces paint one material. Preview then Adopt; one request per ASCII Send." if input_mode.selected in [3,4] else ("Turns limits requests per Send. Image attaches a canvas crop. Select a vision model to use it." if input_mode.selected!=0 else "Ordered JSON: see enabled shapes under Tools. Use the selected material ID. 0 erases when enabled. Large drawings stream in native-sized chunks.")
 	var status_text := "Idle"
 	if provider.active:
 		match str(provider.last_request_timing.get("status","")):
@@ -1403,10 +1448,17 @@ func change_mode(index: int) -> void:
 		0: json_text = input.text
 		1: prompt_text = input.text
 		2: stencil_prompt = input.text
+		3: ascii_text = input.text
+		4: ascii_prompt = input.text
 	match index:
 		0: input.text = json_text
 		1: input.text = prompt_text
 		2: input.text = stencil_prompt
+		3: input.text = ascii_text
+		4: input.text = ascii_prompt
+	if index in [3,4]:
+		fields[2].value = 160
+		fields[3].value = 80
 	previous_mode = index
 	input_error = ""
 
@@ -1978,6 +2030,10 @@ func persist_traffic_path() -> bool:
 	return provider.last_event_stored and not provider.log_path.is_empty()
 
 func send_prompt() -> void:
+	if input_mode.selected == 3: return
+	if input_mode.selected == 4 and (rectangle(fields).size != ASCII.SIZE or not ASCII.Record.paint_ok(paint_material.get_selected_id())):
+		input_error = "Choose a 160 x 80 Focus and one non-erasing material."
+		return
 	if conversation_apply_pending():
 		input_error = "Wait for conversation Apply, or Cancel it, before sending."
 		return
@@ -1990,6 +2046,9 @@ func send_prompt() -> void:
 		return
 	if wb.busy() or wb.applied.is_empty():
 		input_error = "Canvas is not ready."
+		return
+	if input_mode.selected == 4 and (not wb.host.paused or wb.paint_editor == null or not Rect2i(Vector2i.ZERO,wb.paint_editor.extent()).encloses(rectangle(fields))):
+		input_error = "Pause and set an in-canvas 160 x 80 Focus before generating ASCII."
 		return
 	# A spending estimate alone cannot bound requests or elapsed time.
 	# Keep direct authoring convenient while refusing indefinite automatic turns.
@@ -2008,7 +2067,7 @@ func send_prompt() -> void:
 	last_send_epoch_usec = 0
 	run_epoch = _send_request_epoch()
 	last_image = ""
-	remaining_turns = int(turn_limit.value) if turn_limit.value > 0 else -1
+	remaining_turns = 1 if run_mode == 4 else (int(turn_limit.value) if turn_limit.value > 0 else -1)
 	run_deadline_ms = Time.get_ticks_msec()+int(run_seconds.value*1000) if run_seconds.value > 0 else 0
 	send_next(ui_epoch)
 
@@ -2050,7 +2109,7 @@ func send_next(expected_epoch: int) -> void:
 	request_pixel_limit = int(pixel_limit.value)
 	request_material = paint_material.get_selected_id()
 	request_materials = [request_material]
-	if erase.button_pressed: request_materials.append(0)
+	if erase.button_pressed and run_mode != 4: request_materials.append(0)
 	var png := ""
 	var observation := ""
 	if image_input.button_pressed:
@@ -2111,11 +2170,13 @@ func send_next(expected_epoch: int) -> void:
 		if request_pixel_limit > 0:
 			instructions += " Maximum %d points per pixels operation." % request_pixel_limit
 	instructions += "\nUse only the current work area above, even when previous turns used a different area.\nSelected drawing material: %d. Use it for drawing. Return [] when finished." % request_material
+	if run_mode == 4:
+		instructions = ASCII.instructions()
 	var context_begin_usec := Time.get_ticks_usec()
-	var context := model_context()
+	var context := [] if run_mode == 4 else model_context()
 	send_timing.context_usec = Time.get_ticks_usec() - context_begin_usec
 	var prompt := task_prompt
-	if not observation.is_empty(): prompt += "\n"+observation
+	if not observation.is_empty() and run_mode != 4: prompt += "\n"+observation
 	if sent_turns > 0:
 		prompt += "\nContinue revising the current artwork. Latest confirmed result: "+last_result+"\nReturn [] when finished."
 	var image_hash := png.sha256_text()
@@ -2225,6 +2286,24 @@ func _apply_provider_response(id: int, text: String, error: String, timing: Dict
 	if id != provider.serial: return
 	remember_turn("assistant",text)
 	if id != provider.serial: return
+	if run_mode == 4:
+		remaining_turns = 0
+		if input_mode.selected != 4 or rectangle(fields) != request_area or paint_material.get_selected_id() != request_material or ([rectangle(protected_fields)] if protect.button_pressed else []) != request_guards:
+			input_error = "ASCII request settings changed. Resend to review."
+			return
+		var guard := Rect2i() if request_guards.is_empty() else Rect2i(request_guards[0])
+		var parsed := ASCII.parse(text,request_material,request_area,guard)
+		if not parsed.error.is_empty():
+			input_error = parsed.error
+			return
+		# Exact decoded response, including leading/trailing spaces. The
+		# existing provider audit retains the response before this branch.
+		input_mode.select(3)
+		change_mode(3)
+		input.text = text
+		ascii_text = text
+		input_error = "ASCII returned. Preview, then explicitly Adopt."
+		return
 	var operations_begin_usec := Time.get_ticks_usec()
 	var operations: Variant = Provider.operations(text,request_material)
 	timing.operations_parse_usec = Time.get_ticks_usec() - operations_begin_usec

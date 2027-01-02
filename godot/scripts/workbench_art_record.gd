@@ -37,6 +37,15 @@ static func _boxes(rects: Variant, extent: Vector2i, values := false) -> bool:
 	return true
 
 
+static func ascii_stencil(asset: Dictionary) -> bool:
+	var brief: Dictionary = asset.get("brief",{})
+	var dimensions: Variant = brief.get("size",[])
+	return asset.get("run","").begins_with("direct-json/ascii-v1/") and brief.get("role","") == "ASCII stencil" \
+		and brief.get("plane","") == "play" and dimensions is Array and dimensions.size() == 2 \
+		and _number(dimensions[0],160,160) and _number(dimensions[1],80,80) \
+		and asset.get("parts",{}) is Dictionary and asset.parts.keys() == ["Stencil"]
+
+
 static func asset_ok(asset: Variant) -> bool:
 	if not asset is Dictionary: return false
 	var names := ["id","parent","run","model","brief","settings","parts"]
@@ -47,7 +56,7 @@ static func asset_ok(asset: Variant) -> bool:
 	for v: Variant in [asset.id,asset.run,asset.model,asset.settings,brief.role,brief.orientation,brief.clearance,brief.vary]:
 		if not v is String or v.strip_edges().is_empty(): return false
 	if not asset.parent is String or asset.id == asset.parent or brief.plane not in ["play","scripted","effects","background"]: return false
-	if not _point(brief.size,Vector2i(129,129)) or brief.size.min() == 0: return false
+	if not ascii_stencil(asset) and (not _point(brief.size,Vector2i(129,129)) or brief.size.min() == 0): return false
 	var size := Vector2i(brief.size[0],brief.size[1])
 	if not brief.sockets is Array or not _boxes(brief.protect,size): return false
 	for point: Variant in brief.sockets:

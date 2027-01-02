@@ -170,10 +170,10 @@ func area() -> Rect2i:
 	return editor.selection if target_plane() == "play" else editor.bench.strata.selection
 
 
-func focus_area(rect: Rect2i) -> bool:
+func focus_area(rect: Rect2i, ascii_stencil := false) -> bool:
 	if editor.busy() or not editor.host.paused or editor.dragging or capture_key().is_empty():
 		return _say("Pause and select a visible, unlocked layer.")
-	if not rect.has_area() or rect.size.x > 128 or rect.size.y > 128 or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(rect):
+	if not rect.has_area() or ((rect.size.x > 128 or rect.size.y > 128) and not (ascii_stencil and rect.size == Vector2i(160,80) and target_plane() == "play")) or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(rect):
 		return _say("Choose a footprint inside this layer up to 128 × 128.")
 	invalidate()
 	if target_plane() == "play": editor.selection = rect
@@ -282,7 +282,7 @@ func find_part() -> bool:
 		var index := _register(row.asset)
 		if index<0: return _say("Source identity conflicts with a different geometry.")
 		if row.has("sources"): _sources[Foundry.key(row.asset)] = row.sources.duplicate(true)
-		if not focus_area(Rect2i(at,size)): return false
+		if not focus_area(Rect2i(at,size),Record.ascii_stencil(row.asset)): return false
 		for box: Array in row.locks:
 			if box not in _locks: _locks.append(box.duplicate())
 		_reload(index)
@@ -318,7 +318,7 @@ func stage_asset(asset: Dictionary, area: Rect2i, locks: Array) -> bool:
 	layout.studio.set_scene_mode(false)
 	layout.studio.show_palette(false)
 	if not visible: open()
-	if not focus_area(area): return false
+	if not focus_area(area,Record.ascii_stencil(asset)): return false
 	for box: Array in locks:
 		if box not in _locks: _locks.append(box.duplicate())
 	_reload(idx)
