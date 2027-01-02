@@ -1,0 +1,107 @@
+name: Rapier 0.36.1 mechanical and semantic replay
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/rapier-0361-mechanical-001/**'
+      - '.github/workflows/rapier-0361-mechanical.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  mechanical-linux:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Source and provider admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-mechanical
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-mechanical/provider.json
+          python -m compileall -q research/rapier-0361-mechanical-001
+      - name: Download immutable ordinary candidate artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15556776039'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/rapier-mechanical-input/ordinary
+      - name: Materialize unchanged selected control
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --output build/rapier-mechanical/lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+      - name: Replay selected adversarial machinery and flight reductions and semantic state
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-mechanical-001/replay.py --ordinary build/rapier-mechanical-input/ordinary --work "$RUNNER_TEMP/mechanical-work" --output build/rapier-mechanical/results
+      - name: Retain raw physical evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-mechanical-ubuntu-24.04-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-mechanical/
+          if-no-files-found: error
+          retention-days: 90
+
+  mechanical-windows:
+    if: github.head_ref == 'research/rapier-0361-migration-lab-001' || github.ref == 'refs/heads/research/rapier-0361-migration-lab-001'
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Source and provider admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-mechanical
+          python tools/ci/check_ci_provider_policy.py | tee build/rapier-mechanical/provider.json
+          python -m compileall -q research/rapier-0361-mechanical-001
+      - name: Download immutable ordinary candidate artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '15557735522'
+          github-token: ${{ github.token }}
+          run-id: '46779690450'
+          merge-multiple: true
+          path: build/rapier-mechanical-input/ordinary
+      - name: Materialize unchanged selected control
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" --output build/rapier-mechanical/lfs --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll
+      - name: Replay selected adversarial machinery and flight reductions and semantic state
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/rapier-0361-mechanical-001/replay.py --ordinary build/rapier-mechanical-input/ordinary --work "$RUNNER_TEMP/mechanical-work" --output build/rapier-mechanical/results
+      - name: Retain raw physical evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-0361-mechanical-windows-2022-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/rapier-mechanical/
+          if-no-files-found: error
+          retention-days: 90

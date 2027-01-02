@@ -1,0 +1,10 @@
+--- a/src/pipeline/physics_pipeline/substep.rs
++++ b/src/pipeline/physics_pipeline/substep.rs
+@@ -470,6 +470,7 @@
+         // A zero-length step only applies the user changes and updates the contacts: no time
+         // passes, so the dynamics (solver, integration, CCD, soft-body tears) are skipped.
+         if integration_parameters.dt <= 0.0 {
++            self.join_deferred_bvh_optimize(broad_phase);
+             // The solver graph consumes this step's contact updates, as the solve would have.
+             narrow_phase.maintain_solver_contact_graph(
+                 islands,

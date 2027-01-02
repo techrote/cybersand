@@ -1,0 +1,68 @@
+--- a/src/bodies/rapier_collision_object_impl.rs
++++ b/src/bodies/rapier_collision_object_impl.rs
+@@ -31,6 +31,12 @@
+                     collision_object
+                         .get_mut_base()
+                         .update_compound_collider(physics_engine);
++                    Self::recreate_standalone_shapes(
++                        collision_object,
++                        physics_engine,
++                        physics_spaces,
++                        physics_ids,
++                    );
+                     return;
+                 }
+                 // Falling back to one collider per shape: tear the compound down completely
+@@ -59,8 +65,27 @@
+                 // own collider, rather than leave the object with none.
+             }
+         }
++        Self::recreate_standalone_shapes(
++            collision_object,
++            physics_engine,
++            physics_spaces,
++            physics_ids,
++        );
++    }
++
++    // Refresh the shapes the compound does not represent, using the existing
++    // per-shape lifetime and transform path. Compound members keep their handle.
++    fn recreate_standalone_shapes(
++        collision_object: &mut dyn IRapierCollisionObject,
++        physics_engine: &mut PhysicsEngine,
++        physics_spaces: &mut PhysicsSpaces,
++        physics_ids: &PhysicsIds,
++    ) {
+         for i in 0..collision_object.get_base().get_shape_count() as usize {
+-            if collision_object.get_base().state.shapes[i].disabled {
++            if collision_object.get_base().state.shapes[i].disabled
++                || (collision_object.get_base().is_compound()
++                    && collision_object.get_base().is_compound_member(i))
++            {
+                 continue;
+             }
+             if collision_object.get_base().state.shapes[i].collider_handle
+@@ -135,6 +160,7 @@
+             }
+             let own = collision_object.create_shape(shape, i, physics_engine);
+             collision_object.get_mut_base().state.shapes[i].collider_handle = own;
++            let shape = collision_object.get_base().state.shapes[i];
+             collision_object
+                 .get_mut_base()
+                 .update_shape_transform(i, shape, physics_engine);
+@@ -254,6 +280,15 @@
+         }
+         if collision_object.get_base().is_compound() {
+             let shape = collision_object.get_base().state.shapes[p_index];
++            // Destroy the removed record's collider before discarding the only handle.
++            // It may own the compound anchor or an excluded standalone collider.
++            collision_object.get_base().destroy_shape(
++                shape,
++                p_index,
++                physics_spaces,
++                physics_engine,
++                physics_ids,
++            );
+             if let Some(shape) = physics_shapes.get_mut(&get_id_rid(shape.id, physics_ids)) {
+                 shape
+                     .get_mut_base()
