@@ -42,7 +42,8 @@ const MESH := 311 | 93 << 16
 const CABLE := 314 | 100 << 16
 const AMBER := 314 | 99 << 16
 
-const PLANES := ["play","scripted","background"]
+const PLANES := ["play","scripted","background","effects"]
+const FAR := {"background":0.45,"effects":0.05,"scripted":0.0}
 const RAMPED := ["width","density","long","space"]
 const MOST_ALSO := 4
 # Numbers a brush was given later. A recipe from before has none, and means the start value.
@@ -589,7 +590,7 @@ func _finish(recipe: Dictionary, extent_: Vector2i) -> Dictionary:
 		var gaps: Array = Foundry.pack(open,box.size).map(func(r: Array) -> Array: return r.slice(0,4)) if open.count(1) else []
 		var to: String = recipe.plane if recipe.has("plane") and not rows.is_empty() else id
 		if to == "play": if not rows.is_empty() or not gaps.is_empty() or id == "play": asset.play = {"cells":rows,"carve":gaps}
-		if to != "play" and not rows.is_empty(): asset.rear[to] = {"cells":rows,"carve":[],"depth":0.45 if to == "background" else 0.0,"opacity":1.0}
+		if to != "play" and not rows.is_empty(): asset.rear[to] = {"cells":rows,"carve":[],"depth":FAR[to],"opacity":1.0}
 	asset.category = KINDS[recipe.brush][1]
 	asset.tags = ["brush",recipe.brush]
 	asset.origin = [box.size.x/2,box.size.y/2]

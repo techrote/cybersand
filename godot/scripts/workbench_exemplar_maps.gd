@@ -25,6 +25,7 @@ const DEMOLITION := ["rainworks","lumen-hollow","light-bench","depth-lab","night
 const MAPS := [
 	["rootlight-labyrinth","Rootlight Labyrinth","Caves joined by living roots. Every passage is a run and every root a stroke: open Worldsmith, pick one and take it up again."],
 	["verdigris-shaft","Verdigris Shaft","An old vertical works: galleries, a header tank over a falling main, and twin carriers that differ by one link. Open Worldsmith to set them, or Breakable to cut them."],
+	["heartwood-mere","Heartwood Mere","A drowned forest about one tree older than its ground, hollow from its crown to the chambers under its roots. Sap is held over the lowest water by one plug, and a pod hangs in the hollow by one tie."],
 	["tailrace-yard","Tailrace Yard","Built from Worldsmith pieces: sluices over basins, carriers on ties, a weight over a slab. Open Worldsmith to take any of it along, or Breakable to cut it."],
 	["rustleaf-hollow","Rustleaf Hollow","A wood built from Worldsmith pieces: trunks, crowns, hanging roots, crags and seedpods. Take it apart and grow another."],
 	["rainworks","Rainworks · Pump Nine","A flooded pumping station on a wet night. Take the torch. Blast the amber pin at 706,372 with radius 5 and the lit room shows in the water."],

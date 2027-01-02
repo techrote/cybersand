@@ -49,7 +49,7 @@ func build(box: VBoxContainer) -> void:
 			if Brush.KINDS[id][1] != family: continue
 			_ui.kind.add_item(Brush.KINDS[id][0])
 			_ui.kind.set_item_metadata(_ui.kind.item_count-1,id)
-	_ui.plane = smith._choice(box,["Solid, on Play","Behind, rear architecture","Far behind, background"],func(i: int) -> void:
+	_ui.plane = smith._choice(box,["Solid, on Play","Behind, rear architecture","Far behind, background","In between, middle distance"],func(i: int) -> void:
 		recipe.plane = Brush.PLANES[i]
 		redraw(),"Only what is on Play can be stood on, or break")
 	_ui.about = smith._text(box,3)
@@ -569,7 +569,7 @@ func _with_hand(next: Dictionary) -> Dictionary:
 			cells[(key[1].y-area.position.y)*area.size.x+key[1].x-area.position.x] = keep[key]
 		var rows: Array = Brush.Foundry.pack(cells,area.size)
 		if id == "play": out.play = {"cells":rows,"carve":was.carve.map(func(b: Array) -> Array: return [b[0]+by.x,b[1]+by.y,b[2],b[3]])}
-		elif not rows.is_empty(): out.rear[id] = {"cells":rows,"carve":[],"depth":0.45 if id == "background" else 0.0,"opacity":1.0}
+		elif not rows.is_empty(): out.rear[id] = {"cells":rows,"carve":[],"depth":Brush.FAR[id],"opacity":1.0}
 	if out.play.cells.is_empty() and out.rear.is_empty(): return {"error":"Nothing is left of it."}
 	return {"asset":Assembly.canonical(out),"at":area.position}
 

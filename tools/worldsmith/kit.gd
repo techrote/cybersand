@@ -16,6 +16,9 @@ const Library = preload("res://scripts/worldsmith/library.gd")
 const Runs = preload("res://scripts/worldsmith/runs.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Brush = preload("res://scripts/worldsmith/brush.gd")
+const Marks = preload("res://scripts/worldsmith/marks.gd")
+const Pieces = preload("res://scripts/worldsmith/pieces.gd")
+const Palettes = preload("res://scripts/worldsmith/palettes.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
 const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 var host: Control
@@ -153,6 +156,29 @@ func put(title: String, at: Vector2i, how: Dictionary = {}) -> Dictionary:
 	return await put_asset(made.asset,at,how)
 
 
+## A copy that knows its piece, as "Linked" on the Place page makes one. `look`: a palette by name.
+func linked(title: String, at: Vector2i, how: Dictionary = {}) -> Dictionary:
+	var source := piece(title)
+	if source.is_empty(): return {}
+	var swaps: Dictionary = Palettes.swaps_for(source,Palettes.bundled()[how.look]) if how.has("look") else {}
+	var made := Assembly.modules(Assembly.repainted(source,swaps),how.get("modules",1))
+	if made.has("asset"): made = Assembly.turned(made.asset,how.get("turns",0),how.get("mirror",false))
+	if made.has("error"):
+		bad("%s: %s" % [title,made.error])
+		return {}
+	var link := Pieces.link_of({"title":title,"digest":Assembly.digest(source)},source,made.asset,{"turns":how.get("turns",0),"mirror":how.get("mirror",false),"modules":how.get("modules",1),"swaps":swaps,"left_out":[]})
+	link["source"] = "bundled:"+Library.slug(title)
+	return await put_asset(made.asset,at,how.merged({"policy":how.get("policy",{}).merged({"link":link})},true))
+
+
+## A mechanism in another stock: what it is made of changes, and what its ties hold by.
+static func grown(asset: Dictionary, look: String) -> Dictionary:
+	var swaps := Palettes.swaps_for(asset,Palettes.bundled()[look])
+	var out := Assembly.repainted(asset,swaps)
+	if out.has("recipe"): Palettes.paint_recipe(out.recipe,swaps)
+	return out
+
+
 ## Every shelf piece with a socket of this family.
 func family(name_: String) -> Runs:
 	var out := []
@@ -189,7 +215,7 @@ func stroke(kept: String, path: Array, params := {}, seed_ := 0, more := {}) -> 
 	var tone: bool = Brush.KINDS[recipe.brush][2] in ["tone","open"]
 	if not tone: BrushPage.lay(made.asset,made.at)
 	var bore: bool = Brush.KINDS[recipe.brush][2] == "bore"
-	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone or bore else "keep","rear":"replace","any_support":true,"group":not tone}})
+	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone or bore else "keep","rear":"replace","any_support":true,"group":not tone},"mark":tone})
 
 
 ## Where a stroke has to begin to carry on from an open socket, as the Brush page finds it.
@@ -227,6 +253,7 @@ func mech(id: String, at: Vector2i, params := {}, set_ := {}, how := {}) -> Dict
 	var values := {}
 	for i: int in made.asset.knobs.size(): if set_.has(made.asset.knobs[i].label): values[i] = set_[made.asset.knobs[i].label]
 	var asset := Assembly.tuned(made.asset,values)
+	if how.has("look"): asset = grown(asset,how.look)
 	if how.has("change"): how.change.call(asset)
 	return await put_asset(asset,at,how)
 
@@ -244,7 +271,7 @@ func put_asset(asset: Dictionary, at: Vector2i, how: Dictionary = {}) -> Diction
 	var heard := [{}]
 	var hear := func(token: int, receipt: Dictionary) -> void: if token == 9: heard[0] = receipt
 	wb.paint_editor.cells_operation_finished.connect(hear)
-	wb.paint_editor.commit_assembly(Transaction.from_plan(wb,plan,placement.fence),plan.play.cells,plan.play.expected,title,9)
+	wb.paint_editor.commit_assembly(Transaction.marking(wb,plan,Marks.row_of(asset,at),"",placement.fence) if how.get("mark",false) else Transaction.from_plan(wb,plan,placement.fence),plan.play.cells,plan.play.expected,title,9)
 	while heard[0].is_empty() or wb.paint_editor.busy(): await process_frame
 	wb.paint_editor.cells_operation_finished.disconnect(hear)
 	if heard[0].status != "completed":
@@ -290,7 +317,7 @@ func finish(id: String, title: String, about: String, view: Array, lighting: Dic
 	var row := {"format":"cybersand-exemplar-map","version":2,"id":id,"title":title,"about":about,"extent":[extent.x,extent.y],"looks":CyberMaterialFinish.VERSION,"view":view,
 		"play":{"bytes":cells.size(),"sha256":preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)},"actors":[],"route":[],"fog":doc.presentation.fog_strength,"parallax":doc.presentation.parallax_strength,
 		"planes":{},"depths":{},"atmosphere":doc.atmosphere.effects,"lighting":lighting,"rides":[],"lights":doc.presentation.get("lights",[])}
-	if doc.presentation.has("air"): row.air = doc.presentation.air
+	for key: String in ["air","backdrops"]: if doc.presentation.has(key): row[key] = doc.presentation[key]
 	for plane: Dictionary in doc.planes:
 		if plane.id == "play": continue
 		# The same picture from fewer rectangles: what was drawn over is no longer listed.

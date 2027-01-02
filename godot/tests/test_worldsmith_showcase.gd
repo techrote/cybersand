@@ -1,6 +1,6 @@
 extends "res://tests/test_worldsmith_slice.gd"
 ## Tailrace Yard in native play: pieces that were cut from other maps still do what they did, and
-## the versions that were changed do something else. -- --part=ties|slabs|sluice|wood|labyrinth|shaft
+## the versions that were changed do something else. -- --part=ties|slabs|sluice|wood|labyrinth|shaft|mere|revise
 
 
 func exercise() -> bool:
@@ -8,11 +8,13 @@ func exercise() -> bool:
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))
 	take(host)
 	if not host.paused: ui.toggle_pause()
-	var part: String = (CasePart.of(["ties","slabs","sluice","wood","labyrinth","shaft"])+[""])[0]
+	var part: String = (CasePart.of(["ties","slabs","sluice","wood","labyrinth","shaft","mere","revise"])+[""])[0]
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--part="): part = argument.trim_prefix("--part=")
 	if part == "wood": return await wood()
 	if part == "labyrinth": return await labyrinth()
 	if part == "shaft": return await shaft()
+	if part == "mere": return await mere()
+	if part == "revise": return await revise()
 	if not await open(Maps.make(Maps.read("tailrace-yard"),ui._liquids.bridge.default_liquid_policy()),"Tailrace Yard"): return false
 	planes = Planes.new(ui)
 	var doc: Dictionary = ui.applied.structures
@@ -168,3 +170,99 @@ func shaft() -> bool:
 	var went := carriers.map(func(c: Dictionary) -> String: return ui.foreground.state(c.hung[0]).get("phase","attached"))
 	check((went[0] == "attached") != (went[1] == "attached"),"of two carriers alike but for one link, one falls and one stays / %s" % [went])
 	return check(ctl.fault.is_empty(),"no fault / "+ctl.fault)
+
+
+## Heartwood Mere, played: its tree stands by itself, its water waits for one plug, and its pod for
+## one tie. Then changed, saved, opened, and changed again.
+func mere() -> bool:
+	if not await open(Maps.make(Maps.read("heartwood-mere"),ui._liquids.bridge.default_liquid_policy()),"Heartwood Mere"): return false
+	planes = Planes.new(ui)
+	var rows := made_of(140)
+	var marks := rows.filter(func(r: Dictionary) -> bool: return r.get("recipe",{}).has("under")).size()
+	var linked := rows.filter(func(r: Dictionary) -> bool: return r.has("link"))
+	check(marks >= 3 and linked.size() >= 10 and linked.any(func(r: Dictionary) -> bool: return not r.link.swaps.is_empty()) and rows.filter(func(r: Dictionary) -> bool: return r.get("recipe",{}).has("curves")).size() >= 12,"marks, linked pieces in the colours of their place, and strokes with curves / %d %d" % [marks,linked.size()])
+	var pod: Dictionary = rows.filter(func(r: Dictionary) -> bool: return r.title == "Hanging carrier")[0]
+	var sap: Dictionary = rows.filter(func(r: Dictionary) -> bool: return r.title == "Drainage chamber")[0]
+	ui.breakable.want(true)
+	if not await until(func() -> bool: return ui.breakable.awake,"Breakable / "+str(ui.message)): return false
+	ctl = host.workbench_mechanics
+	if host.paused: ui.toggle_pause()
+	await spend(60)
+	var fallen: int = ctl.material._frame.get("shards",[]).filter(func(s: Dictionary) -> bool: return s.get("has_body",false)).size()
+	print("WS  loose by itself ",fallen)
+	var lake := Rect2i(690,1180,440,60)
+	var tub := Rect2i(sap.area[0]+8,sap.area[1],int(sap.area[2])-16,int(sap.area[3])-40)
+	var before := [water(tub),water(lake)]
+	var box: Array = ui.applied.structures.regions.filter(func(r: Dictionary) -> bool: return r.id in sap.zones and str(r.id).begins_with("plug"))[0].box
+	for y: int in range(box[1]-1,box[1]+box[3]+2,3): for x: int in range(box[0]-1,box[0]+box[2]+2,3): if int(ctl.material.inspect(Vector2i(x,y)).get("material",0)) == 46: ctl.cut(Vector2i(x,y))
+	check(ctl.structures.cut_join(pod.ties[0]),"the pod's one tie")
+	await spend(360)
+	var after := [water(tub),water(lake)]
+	var body := int(ui.foreground.state(pod.hung[0]).get("body_id",0))
+	var at: Dictionary = ctl.material.body_summary(body) if body > 0 else {}
+	var hung: Dictionary = ui.applied.structures.foreground.filter(func(f: Dictionary) -> bool: return f.id == pod.hung[0])[0]
+	print("WS  by height ",range(930,1230,12).map(func(y: int) -> Array: return [y,water(Rect2i(700,y,300,12))]))
+	print("WS  sap and under-mere ",before," -> ",after," pod ",hung.box," now ",at.get("position_y",-1))
+	check(after[0] < before[0]*0.5 and after[1] > before[1]+200,"the sap goes down to the water under the tree / %s %s" % [before,after])
+	check(at.get("position_y",0.0) > hung.box[1]+300,"and the pod falls down the hollow / %s" % [at.get("position_y")])
+	return check(ctl.fault.is_empty(),"no fault / "+ctl.fault)
+
+
+## The same map changed by its author: a limb and a mark taken up, a linked tree in another form of
+## itself, saved under another name, opened, and taken up once more.
+func revise() -> bool:
+	if not await open(Maps.make(Maps.read("heartwood-mere"),ui._liquids.bridge.default_liquid_policy()),"Heartwood Mere"): return false
+	ui.actions.invoke("studio.worldsmith")
+	var smith: Control = ui.worldsmith
+	planes = smith.planes
+	await process_frame
+	var find := func(title: String) -> Dictionary: return ui.applied.assemblies.filter(func(r: Dictionary) -> bool: return r.title == title)[0]
+	var took := {}
+	var timed := func(what: String, from: int) -> void: took[what] = (Time.get_ticks_usec()-from)/1000
+	var settle := func(what: String) -> bool: return await until(func() -> bool: return not ui.paint_editor.busy() and not ui.busy(),what)
+	# A limb: its curve is another, and the leaves that were drawn over it stay.
+	var limb: Dictionary = find.call("Upper east limb")
+	var t := Time.get_ticks_usec()
+	smith.parts_list.choose([limb.id])
+	timed.call("choose",t)
+	t = Time.get_ticks_usec()
+	smith.parts_list.rework()
+	timed.call("take up",t)
+	if not check(smith.brushes.editing == limb.id and smith.brushes.made.has("asset"),"the limb is taken up / %s %s" % [smith._note.text,smith.brushes.made.get("error","")]): return false
+	smith.brushes.shape("width","Swells")
+	t = Time.get_ticks_usec()
+	smith.brushes.redraw()
+	timed.call("redraw",t)
+	t = Time.get_ticks_usec()
+	smith._process(0.01)
+	check(smith.place_now(),"changed / %s %s" % [smith._note.text,smith.found.get("conflicts",[]).slice(0,2)])
+	if not await settle.call("limb"): return false
+	timed.call("place",t)
+	check(find.call("Upper east limb").recipe.curves.width.size() == 3,"and it keeps its new curve")
+	# A mark: the veins in the rock, off and on again.
+	var vein: Dictionary = find.call("Veins")
+	var before := planes.image("play").get_data()
+	smith.parts_list.choose([vein.id])
+	check(smith.parts_list.take_off(),"the veins off / "+smith._note.text)
+	if not await settle.call("off"): return false
+	check(planes.image("play").get_data() != before,"gone from the rock")
+	ui.paint_editor.undo()
+	if not await settle.call("undo"): return false
+	check(planes.image("play").get_data() == before,"and back with one Undo")
+	# Saved as one's own, opened, taken up again.
+	while not ui._save_block_reason().is_empty(): await process_frame
+	ui._name.text = "my-mere"
+	t = Time.get_ticks_usec()
+	check(ui.save_setup(),"saved / "+str(ui.message))
+	timed.call("save",t)
+	var rows: Array = ui.applied.assemblies.duplicate(true)
+	if not await open(Document_.read_named("my-mere"),"my-mere"): return false
+	check(ui.applied.assemblies == rows,"opened with every piece it had")
+	ui.actions.invoke("studio.worldsmith")
+	planes = smith.planes
+	await process_frame
+	smith.parts_list.choose([limb.id])
+	smith.parts_list.rework()
+	check(smith.brushes.editing == limb.id and smith.brushes.recipe.curves.width.size() == 3,"and the limb can be taken up with the curve it was given / "+smith._note.text)
+	print("WS  took, ms ",took)
+	return failures.is_empty()
