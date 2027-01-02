@@ -266,6 +266,8 @@ func recipes() -> Dictionary: return _marks.get_value("recipes","kept",{}).dupli
 
 func keep_recipe(name_: String, recipe: Dictionary) -> void:
 	var all := recipes()
+	# The one it takes the place of stays at hand, to compare with or go back to.
+	if all.has(name_.left(40)) and all[name_.left(40)] != recipe: all[name_.left(31)+" · before"] = all[name_.left(40)]
 	if all.size() < 64 or all.has(name_.left(40)): all[name_.left(40)] = recipe
 	_marks.set_value("recipes","kept",all)
 	DirAccess.make_dir_recursive_absolute(FOLDER)

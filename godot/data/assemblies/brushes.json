@@ -1,16 +1,473 @@
 {
-"Great root": {"brush":"roots","seed":2,"params":{"width":34,"taper":0.2,"branch":0.7,"long":150,"vary":0.6}},
-"Creeping rootlets": {"brush":"roots","seed":5,"params":{"width":7,"taper":0.1,"branch":0.9,"long":70,"vary":0.9}},
-"Gate of roots": {"brush":"arch","seed":4,"params":{"width":26,"bow":0.6,"foot":2.0,"vary":0.5}},
-"Thin curtain": {"brush":"curtain","seed":3,"params":{"long":60,"density":0.35,"space":8,"thick":2,"vary":0.8}},
-"Heavy curtain": {"brush":"curtain","seed":8,"params":{"long":130,"density":0.7,"space":7,"thick":5,"vary":0.6}},
-"Broken canopy": {"brush":"canopy","seed":5,"params":{"width":58,"density":0.5,"leaf":8,"vary":0.7}},
-"Seepage moss": {"brush":"moss","seed":2,"params":{"width":24,"density":0.55,"tall":4,"vary":0.5}},
-"Sheltered ferns": {"brush":"ferns","seed":3,"params":{"tall":28,"density":0.6,"space":18,"roof":120,"vary":0.6}},
-"Fallen stone": {"brush":"rocks","seed":3,"params":{"width":46,"space":30,"crack":0.6,"vary":0.8}},
-"Pale veins": {"brush":"veins","seed":5,"params":{"width":50,"space":22,"thick":2,"vary":0.6}},
-"Old sheeting": {"brush":"cladding","seed":5,"params":{"width":96,"space":32,"density":0.75,"rust":0.7}},
-"Service bundle": {"brush":"cables","seed":5,"params":{"lines":5,"space":56,"sag":10,"vary":0.5}},
-"Broken wall": {"brush":"masonry","seed":5,"params":{"width":60,"torn":0.7,"bars":0.6,"vary":0.5}},
-"Damp and rust": {"brush":"wear","seed":5,"params":{"width":70,"density":0.55,"fall":0.6,"runs":36}}
+ "Great root": {
+  "brush": "roots",
+  "seed": 2,
+  "params": {
+   "width": 34,
+   "taper": 0.2,
+   "branch": 0.7,
+   "long": 150,
+   "vary": 0.6
+  }
+ },
+ "Creeping rootlets": {
+  "brush": "roots",
+  "seed": 5,
+  "params": {
+   "width": 7,
+   "taper": 0.1,
+   "branch": 0.9,
+   "long": 70,
+   "vary": 0.9
+  }
+ },
+ "Gate of roots": {
+  "brush": "arch",
+  "seed": 4,
+  "params": {
+   "width": 26,
+   "bow": 0.6,
+   "foot": 2.0,
+   "vary": 0.5
+  }
+ },
+ "Thin curtain": {
+  "brush": "curtain",
+  "seed": 3,
+  "params": {
+   "long": 60,
+   "density": 0.35,
+   "space": 8,
+   "thick": 2,
+   "vary": 0.8
+  }
+ },
+ "Heavy curtain": {
+  "brush": "curtain",
+  "seed": 8,
+  "params": {
+   "long": 130,
+   "density": 0.7,
+   "space": 7,
+   "thick": 5,
+   "vary": 0.6
+  }
+ },
+ "Broken canopy": {
+  "brush": "canopy",
+  "seed": 5,
+  "params": {
+   "width": 58,
+   "density": 0.5,
+   "leaf": 8,
+   "vary": 0.7
+  }
+ },
+ "Seepage moss": {
+  "brush": "moss",
+  "seed": 2,
+  "params": {
+   "width": 24,
+   "density": 0.55,
+   "tall": 4,
+   "vary": 0.5
+  }
+ },
+ "Sheltered ferns": {
+  "brush": "ferns",
+  "seed": 3,
+  "params": {
+   "tall": 28,
+   "density": 0.6,
+   "space": 18,
+   "roof": 120,
+   "vary": 0.6
+  }
+ },
+ "Fallen stone": {
+  "brush": "rocks",
+  "seed": 3,
+  "params": {
+   "width": 46,
+   "space": 30,
+   "crack": 0.6,
+   "vary": 0.8
+  }
+ },
+ "Pale veins": {
+  "brush": "veins",
+  "seed": 5,
+  "params": {
+   "width": 50,
+   "space": 22,
+   "thick": 2,
+   "vary": 0.6
+  }
+ },
+ "Old sheeting": {
+  "brush": "cladding",
+  "seed": 5,
+  "params": {
+   "width": 96,
+   "space": 32,
+   "density": 0.75,
+   "rust": 0.7
+  }
+ },
+ "Service bundle": {
+  "brush": "cables",
+  "seed": 5,
+  "params": {
+   "lines": 5,
+   "space": 56,
+   "sag": 10,
+   "vary": 0.5
+  }
+ },
+ "Broken wall": {
+  "brush": "masonry",
+  "seed": 5,
+  "params": {
+   "width": 60,
+   "torn": 0.7,
+   "bars": 0.6,
+   "vary": 0.5
+  }
+ },
+ "Damp and rust": {
+  "brush": "wear",
+  "seed": 5,
+  "params": {
+   "width": 70,
+   "density": 0.55,
+   "fall": 0.6,
+   "runs": 36
+  }
+ },
+ "Overgrown limb": {
+  "brush": "roots",
+  "seed": 5,
+  "params": {
+   "width": 34.0,
+   "braid": 0.5,
+   "branch": 0.5,
+   "long": 110.0,
+   "taper": 0.3,
+   "vary": 0.6
+  },
+  "curves": {
+   "width": [
+    [
+     0,
+     1.25
+    ],
+    [
+     0.35,
+     0.8
+    ],
+    [
+     0.6,
+     1.05
+    ],
+    [
+     1,
+     0.5
+    ]
+   ]
+  },
+  "also": [
+   {
+    "brush": "lichen",
+    "params": {
+     "width": 52.0,
+     "density": 0.35,
+     "ring": 13.0,
+     "air": 14.0,
+     "vary": 0.5
+    },
+    "seed": 4
+   },
+   {
+    "brush": "cover",
+    "params": {
+     "width": 30.0,
+     "density": 0.55,
+     "tall": 10.0,
+     "bloom": 0.25,
+     "vary": 0.5,
+     "lean": 0.0
+    },
+    "seed": 3
+   },
+   {
+    "brush": "tendrils",
+    "params": {
+     "long": 80.0,
+     "density": 0.6,
+     "space": 16.0,
+     "thick": 1.5,
+     "curl": 0.7,
+     "leaf": 0.8,
+     "vary": 0.5
+    },
+    "seed": 2
+   }
+  ]
+ },
+ "Strangler": {
+  "brush": "roots",
+  "seed": 8,
+  "params": {
+   "width": 26.0,
+   "hug": 0.8,
+   "braid": 0.85,
+   "branch": 0.8,
+   "long": 70.0,
+   "taper": 0.15,
+   "vary": 0.8
+  },
+  "curves": {
+   "branch": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1,
+     1.5
+    ]
+   ]
+  },
+  "also": [
+   {
+    "brush": "moss",
+    "params": {
+     "width": 26.0,
+     "density": 0.45,
+     "tall": 4.0,
+     "vary": 0.5
+    },
+    "seed": 3
+   }
+  ]
+ },
+ "Sunlit canopy": {
+  "brush": "canopy",
+  "seed": 6,
+  "params": {
+   "width": 84.0,
+   "density": 0.85,
+   "leaf": 8.0,
+   "sun": 0.9,
+   "vary": 0.6
+  },
+  "curves": {
+   "width": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.3,
+     1.2
+    ],
+    [
+     0.55,
+     0.8
+    ],
+    [
+     0.8,
+     1.3
+    ],
+    [
+     1,
+     0.35
+    ]
+   ]
+  },
+  "also": [
+   {
+    "brush": "curtain",
+    "params": {
+     "long": 50.0,
+     "density": 0.25,
+     "space": 9.0,
+     "thick": 1.5,
+     "vary": 0.5,
+     "lean": 0.0
+    },
+    "seed": 2
+   }
+  ]
+ },
+ "Forest floor": {
+  "brush": "cover",
+  "seed": 4,
+  "params": {
+   "width": 36.0,
+   "density": 0.7,
+   "tall": 12.0,
+   "bloom": 0.3,
+   "vary": 0.7
+  },
+  "curves": {
+   "tall": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.4,
+     1.4
+    ],
+    [
+     0.7,
+     0.7
+    ],
+    [
+     1,
+     1.2
+    ]
+   ]
+  }
+ },
+ "Climbing tendrils": {
+  "brush": "tendrils",
+  "seed": 3,
+  "params": {
+   "long": 110.0,
+   "density": 0.8,
+   "space": 18.0,
+   "thick": 2.0,
+   "curl": 0.8,
+   "leaf": 0.8,
+   "vary": 0.6
+  }
+ },
+ "Root chamber": {
+  "brush": "cavity",
+  "seed": 5,
+  "params": {
+   "width": 110.0,
+   "flat": 0.72,
+   "wall": 13.0,
+   "rough": 0.6,
+   "bare": 0.6
+  },
+  "also": [
+   {
+    "brush": "cover",
+    "params": {
+     "width": 90.0,
+     "density": 0.45,
+     "tall": 7.0,
+     "bloom": 0.1,
+     "vary": 0.5,
+     "lean": 0.0
+    },
+    "seed": 6
+   },
+   {
+    "brush": "lichen",
+    "params": {
+     "width": 96.0,
+     "density": 0.4,
+     "ring": 13.0,
+     "air": 14.0,
+     "vary": 0.5
+    },
+    "seed": 7
+   }
+  ]
+ },
+ "Druse": {
+  "brush": "crystals",
+  "seed": 7,
+  "params": {
+   "long": 40.0,
+   "space": 11.0,
+   "thick": 9.0,
+   "vary": 0.9
+  },
+  "curves": {
+   "long": [
+    [
+     0,
+     0.5
+    ],
+    [
+     0.5,
+     1.5
+    ],
+    [
+     1,
+     0.4
+    ]
+   ]
+  }
+ },
+ "Old lichen": {
+  "brush": "lichen",
+  "seed": 5,
+  "params": {
+   "width": 60.0,
+   "density": 0.6,
+   "ring": 17.0,
+   "air": 18.0,
+   "vary": 0.8
+  }
+ },
+ "Plant-room duct": {
+  "brush": "duct",
+  "seed": 3,
+  "params": {
+   "width": 26.0,
+   "space": 44.0,
+   "rust": 0.25,
+   "hang": 90.0
+  },
+  "also": [
+   {
+    "brush": "cables",
+    "params": {
+     "lines": 3.0,
+     "space": 44.0,
+     "sag": 5.0,
+     "vary": 0.5
+    },
+    "seed": 2
+   }
+  ]
+ },
+ "Roof truss": {
+  "brush": "truss",
+  "seed": 2,
+  "params": {
+   "width": 34.0,
+   "space": 30.0,
+   "thick": 4.0,
+   "rust": 0.3
+  },
+  "also": [
+   {
+    "brush": "wear",
+    "params": {
+     "width": 44.0,
+     "density": 0.35,
+     "fall": 0.5,
+     "runs": 10.0
+    },
+    "seed": 5
+   }
+  ]
+ },
+ "Worked edges": {
+  "brush": "trim",
+  "seed": 1,
+  "params": {
+   "width": 70.0,
+   "deep": 4.0,
+   "band": 1.0
+  }
+ }
 }

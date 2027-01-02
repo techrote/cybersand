@@ -21,7 +21,40 @@ static func drawn(id: String, path: Array, params := {}, seed_ := 3) -> Dictiona
 static func between(a: Vector2i, b: Vector2i) -> Array: return range(0,21).map(func(i: int) -> Vector2i: return Vector2i(Vector2(a).lerp(b,i/20.0)))
 
 
+const FIRST := {"arch":"8c476491263d39d8","cables":"ce37306e90886189","canopy":"87dfadc68a3307d7","cladding":"8cf6394f1f26d57a","curtain":"8691411462938f85","cutaway":"a306340f3a52ede3","ferns":"c52c6bf3db3810f9","masonry":"ced9d1d87e417ca7","moss":"b2af8524c363209b","passage":"c8cf1969081e469b",
+	"pipe":"091839445afc398f","plates":"e221278c4d1bd95f","ribs":"0396d0f0e6903a44","rocks":"e02a196dcc306f93","roots":"28159d9cd2cd1181","sediment":"0e12271801337f9a","tiles":"06b35db9af8b2729","veins":"64dae4179bf232be","wear":"2594d9cef1750bab"}
+
+## What each of the first nineteen brushes drew when they were first given out, with every number
+## that could then change along a stroke. Recipes kept since must go on giving just that.
+static func golden(make: Callable) -> Dictionary:
+	var flat := Flat.new(Vector2i(560,330))
+	for r: Array in [[0,0,560,46],[180,46,120,26],[0,290,560,40],[0,0,26,330],[30,200,130,22]]: flat.sheets.play.fill_rect(Rect2i(r[0],r[1],r[2],r[3]),Color8(40,0,17))
+	flat.sheets.play.fill_rect(Rect2i(400,200,130,90),Color8(46,0,37))
+	flat.sheets.scripted.fill_rect(Rect2i(330,60,150,80),Color8(62,0,0))
+	var sheets := func(id: String) -> Image: return flat.image(id)
+	var none := func(_i: String) -> Array: return []
+	var out := {}
+	for id: String in Brush.KINDS.keys().slice(0,19):
+		var all := []
+		for path: Array in [between(Vector2i(60,150),Vector2i(480,170)),between(Vector2i(40,280),Vector2i(500,300)),between(Vector2i(60,60),Vector2i(460,90)),between(Vector2i(50,210),Vector2i(150,214))]:
+			var r := Brush.fresh(id)
+			for later: String in Brush.LATER.get(id,[]): r.params.erase(later)
+			r.seed = 7
+			r.path = path.map(func(p: Vector2i) -> Array: return [p.x,p.y,1.0])
+			for key: String in Brush.RAMPED: if r.params.has(key): r.merge({"ramps":{}})
+			for key: String in Brush.RAMPED: if r.params.has(key): r.ramps[key] = [0.6,1.0,1.3]
+			if Brush.KINDS[id][2] in ["bear","dress"]: r.also = [{"brush":"moss","params":Brush.fresh("moss").params,"seed":3}]
+			var got: Dictionary = make.call(r,sheets,none)
+			all.append([got.get("error",""),got.asset.play.cells,got.asset.play.carve,got.asset.rear.keys(),got.asset.rear.values().map(func(l: Dictionary) -> Array: return l.cells),got.asset.sockets.size(),[got.at.x,got.at.y]] if got.has("asset") else got.error)
+		out[id] = JSON.stringify(all).sha256_text().left(16)
+	return out
+
+
 func recipes() -> bool:
+	# The last bit of a sine is the platform's own, so the record is for the one it was made on.
+	if OS.get_name() == "Windows":
+		var now_ := golden(func(r: Dictionary, s: Callable, n: Callable) -> Dictionary: return Brush.make(r,s,n))
+		check(now_ == FIRST,"old recipes draw what they always drew / %s" % [now_.keys().filter(func(k: String) -> bool: return now_[k] != FIRST[k])])
 	# A cave: a roof with a step in it, a ledge that shelters one side, a slope, a steel wall.
 	var size := Vector2i(640,384)
 	var flat := Flat.new(size)
@@ -40,7 +73,9 @@ func recipes() -> bool:
 		"rocks":between(Vector2i(40,330),Vector2i(380,330)),"sediment":between(Vector2i(230,320),Vector2i(330,325)),"veins":between(Vector2i(30,360),Vector2i(400,362)),
 		"cladding":between(Vector2i(420,100),Vector2i(600,100)),"ribs":between(Vector2i(220,140),Vector2i(390,150)),"cables":between(Vector2i(350,80),Vector2i(600,90)),
 		"plates":between(Vector2i(200,240),Vector2i(400,240)),"masonry":between(Vector2i(210,280),Vector2i(390,280)),"cutaway":between(Vector2i(60,212),Vector2i(140,212)),"wear":between(Vector2i(430,90),Vector2i(570,110)),
-		"passage":between(Vector2i(30,360),Vector2i(400,362)),"pipe":between(Vector2i(210,120),Vector2i(400,122)),"tiles":between(Vector2i(220,200),Vector2i(400,210))}
+		"passage":between(Vector2i(30,360),Vector2i(400,362)),"pipe":between(Vector2i(210,120),Vector2i(400,122)),"tiles":between(Vector2i(220,200),Vector2i(400,210)),
+		"tendrils":between(Vector2i(40,60),Vector2i(400,90)),"lichen":between(Vector2i(40,350),Vector2i(380,350)),"cover":between(Vector2i(30,320),Vector2i(400,320)),"cavity":between(Vector2i(120,362),Vector2i(220,362)),
+		"crystals":between(Vector2i(40,330),Vector2i(380,330)),"duct":between(Vector2i(210,120),Vector2i(400,122)),"trim":between(Vector2i(30,206),Vector2i(170,206)),"truss":between(Vector2i(210,160),Vector2i(400,160))}
 	for id: String in Brush.KINDS:
 		var recipe := drawn(id,strokes[id],{"roof":130.0} if id == "ferns" else {})
 		var started := Time.get_ticks_usec()
@@ -65,7 +100,7 @@ func recipes() -> bool:
 					var was: Color = flat.image(row[0]).get_pixelv(c)
 					if (was.r8 | was.g8 << 8) != CyberMaterialFinish.material_of(row[1][i]) and what == "tone": turned += 1
 		if what == "tone": check(turned == 0,"%s never changes what a thing is / %d" % [id,turned])
-		if what == "bore": check(not got.asset.play.carve.is_empty() and not got.asset.play.cells.is_empty() and got.asset.sockets.size() == 2,id+" has a wall, a way through it and two open ends / %d" % got.asset.sockets.size())
+		if what == "bore": check(not got.asset.play.carve.is_empty() and not got.asset.play.cells.is_empty() and got.asset.sockets.size() == (0 if id == "cavity" else 2),id+" has a wall, a way through it and its open ends / %d" % got.asset.sockets.size())
 		if what == "dress": check(got.asset.play.cells.is_empty(),id+" puts nothing on Play")
 		if what == "bear": check(got.asset.rear.is_empty() and not got.asset.play.cells.is_empty(),id+" is solid")
 		if id in ["rocks","sediment","plates","masonry","ribs"]: check(into == 0,"%s stops at what is there / %d" % [id,into])
@@ -306,10 +341,23 @@ func page_() -> bool:
 	draw([Vector2i(200,362),Vector2i(204,362)])
 	check(page.recipe.get("avoid",[]).size() > 0 and not page.bending,"a place kept open")
 	smith.set_expert(true)
-	check(page._ui.has("r_width_0"),"ramps are there for those who want them")
-	page._ui.r_width_2.value = 1.6
+	check(page._ui.curve.is_visible_in_tree() and page.curved().has("width"),"a curve is there for those who want one")
+	await frames(3)
+	# By hand: a point put in the middle, and the far end pulled up.
+	var view: Control = page._ui.curve
+	var poke := func(at: Vector2, to: Vector2) -> void:
+		for n: int in 3:
+			var event: InputEventMouse = InputEventMouseButton.new() if n != 1 else InputEventMouseMotion.new()
+			event.position = at if n == 0 else to
+			if n != 1:
+				event.button_index = MOUSE_BUTTON_LEFT
+				event.pressed = n == 0
+			view._gui_input(event)
+	poke.call(view._place([0.5,1.0]),view._place([0.5,0.5]))
+	poke.call(view._place([1.0,1.0]),view._place([1.0,1.6]))
 	page.process(0.3)
-	check(page.recipe.ramps.width == [1.0,1.0,1.6],"a ramp is set / %s" % [page.recipe.get("ramps")])
+	var bent: Array = page.recipe.get("curves",{}).get("width",[])
+	check(bent.size() == 3 and absf(bent[1][1]-0.5) < 0.06 and absf(bent[2][1]-1.6) < 0.06 and not page.recipe.has("ramps"),"a curve is drawn / %s" % [bent])
 	check(page.add_layer("moss") and page.made.asset.rear.has("scripted"),"and moss grows on it")
 	smith.set_expert(false)
 	page.axis = "width"

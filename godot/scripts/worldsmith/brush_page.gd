@@ -7,6 +7,7 @@ const Brush = preload("res://scripts/worldsmith/brush.gd")
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
 const Groups = preload("res://scripts/worldsmith/groups.gd")
 const Marks = preload("res://scripts/worldsmith/marks.gd")
+const CurveView = preload("res://scripts/worldsmith/curve_view.gd")
 const PRESETS := "res://data/assemblies/brushes.json"
 const QUICK := 45.0                 # ms: a stroke that took longer is redrawn when the hand rests
 
@@ -33,6 +34,7 @@ var _waited := 0.0
 var _stale := false
 var _ui := {}
 var _filling := false
+var _along := "width"               # which number the curve on the page is for
 
 
 func _init(owner: Control) -> void: smith = owner
@@ -53,6 +55,9 @@ func build(box: VBoxContainer) -> void:
 	_ui.about = smith._text(box,3)
 	_ui.params = VBoxContainer.new()
 	box.add_child(_ui.params)
+	_ui.quick = smith._choice(box,["Even along it"]+Brush.SHAPES.keys().slice(1),func(i: int) -> void:
+		var mine := curved()
+		if not mine.is_empty(): shape(mine[0],Brush.SHAPES.keys()[i]),"How it goes from one end to the other. Expert shows the curve itself, for every number that can have one.")
 	_ui.deep = VBoxContainer.new()
 	box.add_child(_ui.deep)
 	var line: HBoxContainer = smith._row(box)
@@ -154,26 +159,22 @@ func _deep() -> void:
 		_ui.deep.remove_child(child)
 		child.queue_free()
 	if not smith.expert: return
-	var mine: Array = Brush.params(recipe.brush).filter(func(r: Array) -> bool: return r[0] in Brush.RAMPED)
-	if not mine.is_empty(): smith.studio._title(_ui.deep,"Along the stroke: start, middle, end")
-	for row: Array in mine:
+	var mine := curved()
+	if not mine.is_empty():
+		smith.studio._title(_ui.deep,"Along the stroke")
 		var line: HBoxContainer = smith._row(_ui.deep)
-		var label: Label = smith.studio._label(line)
-		label.text = row[1]
-		label.custom_minimum_size.x = 60
-		for k: int in 3:
-			var slide := HSlider.new()
-			slide.min_value = 0.0
-			slide.max_value = 2.0
-			slide.step = 0.05
-			slide.value = recipe.get("ramps",{}).get(row[0],[1.0,1.0,1.0])[k]
-			slide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			slide.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			slide.focus_mode = Control.FOCUS_NONE
-			slide.tooltip_text = "%s at the %s, as a share of its number. The middle of the slider is the number itself." % [row[1],["start","middle","end"][k]]
-			slide.value_changed.connect(func(v: float) -> void: if not _filling: ramp(row[0],k,v))
-			line.add_child(slide)
-			_ui["r_%s_%d" % [row[0],k]] = slide
+		if _along not in mine: _along = mine[0]
+		_ui.along = smith._choice(line,mine.map(func(k: String) -> String: return label_of(k)+(" •" if has_curve(k) else "")),func(i: int) -> void:
+			_along = mine[i]
+			_deep(),"Which number the curve is for. A dot marks those that have one.")
+		_ui.along.select(mine.find(_along))
+		_ui.shape = smith._choice(line,["Shape…"]+Brush.SHAPES.keys(),func(i: int) -> void:
+			if i > 0: shape(_along,Brush.SHAPES.keys()[i-1])
+			_deep(),"Begin from one of these, and pull its points")
+		_ui.curve = CurveView.new()
+		_ui.curve.put(curve_of(_along))
+		_ui.curve.changed.connect(func(points: Array) -> void: bend_curve(_along,points))
+		_ui.deep.add_child(_ui.curve)
 	if Brush.KINDS[recipe.brush][2] in ["tone","open"]: return
 	smith.studio._title(_ui.deep,"On top of it")
 	var also: Array = recipe.get("also",[])
@@ -193,6 +194,41 @@ func _deep() -> void:
 	if also.size() < Brush.MOST_ALSO:
 		var ids: Array = Brush.KINDS.keys().filter(func(id: String) -> bool: return Brush.KINDS[id][2] in ["bear","dress","tone"] and id != recipe.brush)
 		smith._choice(_ui.deep,["Add a layer…"]+ids.map(func(id: String) -> String: return Brush.KINDS[id][0]),func(i: int) -> void: if i > 0: add_layer(ids[i-1]),"It finds what this stroke draws as its ground: moss on it, strands under it, rust over it")
+
+
+## The numbers of this brush that may change along it, and its finish.
+func curved() -> Array: return Brush.CURVED.get(recipe.brush,[])+([] if Brush.KINDS[recipe.brush][2] in ["tone","open"] else [Brush.SHADE])
+
+
+func label_of(key: String) -> String:
+	if key == Brush.SHADE: return "Light and dark"
+	for row: Array in Brush.params(recipe.brush): if row[0] == key: return row[1]
+	return key.capitalize()
+
+
+func has_curve(key: String) -> bool: return recipe.get("curves",{}).has(key) or recipe.get("ramps",{}).has(key)
+
+
+## The curve of a number. An older ramp reads as the three points it is.
+func curve_of(key: String) -> Array:
+	if recipe.get("curves",{}).has(key): return recipe.curves[key]
+	if recipe.get("ramps",{}).has(key): return [[0.0,recipe.ramps[key][0]],[0.5,recipe.ramps[key][1]],[1.0,recipe.ramps[key][2]]]
+	return [[0.0,1.0],[1.0,1.0]]
+
+
+func bend_curve(key: String, points: Array) -> void:
+	if not recipe.has("curves"): recipe["curves"] = {}
+	recipe.curves[key] = points
+	# What was a ramp is a curve from now on, and only since a hand touched it.
+	if recipe.has("ramps"):
+		recipe.ramps.erase(key)
+		if recipe.ramps.is_empty(): recipe.erase("ramps")
+	if points.all(func(p: Array) -> bool: return is_equal_approx(p[1],1.0)): recipe.curves.erase(key)
+	if recipe.curves.is_empty(): recipe.erase("curves")
+	_later()
+
+
+func shape(key: String, name_: String) -> void: bend_curve(key,Brush.SHAPES[name_].duplicate(true))
 
 
 func ramp(key: String, k: int, v: float) -> void:
@@ -223,6 +259,9 @@ func sync() -> void:
 	var plane := Brush.plane_of(recipe)
 	_ui.plane.visible = kind[2] in ["bear","dress"]
 	_ui.plane.select(Brush.PLANES.find(plane))
+	_ui.quick.visible = not smith.expert and not curved().is_empty()
+	var now_ := curve_of(curved()[0]) if not curved().is_empty() else []
+	_ui.quick.select(maxi(0,Brush.SHAPES.values().find(now_)))
 	_ui.about.text = {"tone":"Changes only the finish. ","open":"Opens what is there. "}.get(kind[2],"Solid. " if plane == "play" else "Behind Play, holds nothing. ")+kind[3]
 	_ui.seed.text = "seed %d" % recipe.seed
 	_ui.pin.set_pressed_no_signal(pinning)
@@ -398,7 +437,7 @@ func take_up() -> bool:
 	editing = row.id
 	pins = {}
 	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path}
-	for key: String in ["plane","ramps","also","paint","avoid","map"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
+	for key: String in ["plane","ramps","curves","also","paint","avoid","map","joint"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
 	_params()
@@ -433,7 +472,7 @@ func regrow() -> void:
 		return [q.x,q.y,p[2]]
 	recipe.path = recipe.path.map(turned)
 	if recipe.has("avoid"): recipe.avoid = recipe.avoid.map(turned)
-	recipe.erase("map")
+	for key: String in ["map","joint"]: recipe.erase(key)
 	stance = {}
 	_old.other = 0
 	redraw()
@@ -566,7 +605,9 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 		if not editing.is_empty(): clear()
 		smith.pinned = false
 		pins = {}
+		recipe.erase("joint")
 		_path = [_met(cell)]
+		_join("start")
 		recipe.path = _path.duplicate()
 		return true
 	if not dragging: return true
@@ -575,7 +616,10 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 		_node = -1
 		redraw()
 		return true
-	if _path.size() > 2: recipe.path[-1] = _met(Vector2i(int(_path[-1][0]),int(_path[-1][1])))
+	if _path.size() > 2:
+		_path[-1] = _met(Vector2i(int(_path[-1][0]),int(_path[-1][1])))
+		_join("end")
+		recipe.path = _path.duplicate()
 	redraw()
 	return true
 
@@ -597,6 +641,40 @@ func _met(cell: Vector2i) -> Array:
 	var across := Vector2(absi(step.y),absi(step.x))
 	var p := Vector2(int(best.at[0]),int(best.at[1]))+across*0.5+(Vector2(step)*0.5)
 	return [p.x,p.y,1.0]
+
+
+# What a stroke may lead out of, or into, and what of it is open.
+const INTO := {"roots":["roots","arch"],"passage":["passage","cavity"],"pipe":["pipe"],"cavity":["passage"]}
+
+## The stroke already there that this end of the new one is on: it then begins in the middle of
+## that one, as a branch does, and no wall is built across an open way.
+func _join(end: String) -> void:
+	if not INTO.has(recipe.brush) or not smith.joining: return
+	var tip: Array = _path[0 if end == "start" else -1]
+	var here := Vector2(tip[0],tip[1])
+	var best := {}
+	var near := 1e9
+	for row: Dictionary in Groups.of(smith.wb.applied):
+		var other: Dictionary = row.get("recipe",{})
+		if other.get("kind","") != "brush" or other.brush not in INTO[recipe.brush] or row.id == editing or not Groups.rect(row).grow(10).has_point(Vector2i(here)): continue
+		var stands := Brush.stance_of(other,Groups.rect(row).position+(Vector2i(int(other.off[0]),int(other.off[1])) if other.has("off") else Vector2i.ZERO))
+		for i: int in other.path.size():
+			var p := Brush.outward(stands,Vector2(other.path[i][0],other.path[i][1]))
+			var half := float(other.params.get("width",20.0))*0.5
+			var far := p.distance_to(here)
+			if far > half+9.0 or far-half >= near: continue
+			near = far-half
+			var a := Brush.outward(stands,Vector2(other.path[maxi(0,i-2)][0],other.path[maxi(0,i-2)][1]))
+			var b := Brush.outward(stands,Vector2(other.path[mini(other.path.size()-1,i+2)][0],other.path[mini(other.path.size()-1,i+2)][1]))
+			var hollow: bool = other.brush == "cavity"
+			best = {"at":[p.x,p.y],"way":[0.0,0.0] if hollow else [(b-a).normalized().x,(b-a).normalized().y],"half":half*(float(other.params.get("flat",1.0))*0.85 if hollow else 1.0),"bore":other.brush in ["passage","pipe","cavity"],"title":row.title}
+	if best.is_empty(): return
+	var title: String = best.title
+	best.erase("title")
+	if best.bore and recipe.brush != "cavity" or not best.bore: _path[0 if end == "start" else -1] = [best.at[0],best.at[1],1.0]
+	if not recipe.has("joint"): recipe["joint"] = {}
+	recipe.joint[end] = best
+	smith.say("%s in “%s”." % ["Begins" if end == "start" else "Ends",title])
 
 
 # ---- the line --------------------------------------------------------------------------------
@@ -744,20 +822,80 @@ func _use_kept(i: int) -> void:
 	if i == 0:
 		smith._name_dialog("",func(title: String) -> void: if not title.is_empty(): smith.library.keep_recipe(title,{"brush":recipe.brush,"seed":recipe.seed,"params":recipe.params.duplicate()}.merged(_more(recipe))))
 		return
-	use(smith.library.recipes().get(name_,bundled().get(name_,{})))
+	var got: Dictionary = smith.library.recipes().get(name_,bundled().get(name_,{}))
+	# On another brush, or with nothing in hand, it is simply taken.
+	if got.get("brush","") != recipe.brush or made.is_empty(): use(got)
+	else: compare(name_,got)
 
 
 static func _more(r: Dictionary) -> Dictionary:
 	var out := {}
-	for key: String in ["plane","ramps","also"]: if r.has(key): out[key] = r[key].duplicate(true) if not r[key] is String else r[key]
+	for key: String in ["plane","ramps","curves","also"]: if r.has(key): out[key] = r[key].duplicate(true) if not r[key] is String else r[key]
 	return out
+
+
+## What a kept recipe has otherwise than the stroke in hand: [[key, name, here, there], …].
+func apart(kept: Dictionary) -> Array:
+	var out := []
+	for row: Array in Brush.params(recipe.brush):
+		var there: float = kept.get("params",{}).get(row[0],row[4])
+		if not is_equal_approx(there,float(recipe.params.get(row[0],row[4]))): out.append([row[0],row[1],str(snappedf(recipe.params.get(row[0],row[4]),0.01)),str(snappedf(there,0.01))])
+	if int(kept.get("seed",1)) != int(recipe.seed): out.append(["seed","Seed",str(recipe.seed),str(int(kept.get("seed",1)))])
+	var theirs := _more(kept)
+	var mine := _more(recipe)
+	for key: String in ["plane","curves","ramps","also"]:
+		if theirs.get(key) == mine.get(key): continue
+		var told := func(v: Variant) -> String: return "none" if v == null else str(v) if v is String else ", ".join(v.keys().map(label_of)) if v is Dictionary else ", ".join(v.map(func(r: Dictionary) -> String: return Brush.KINDS[r.brush][0]))
+		out.append([key,{"plane":"Layer","curves":"Curves","ramps":"Ramps","also":"On top of it"}[key],told.call(mine.get(key)),told.call(theirs.get(key))])
+	return out
+
+
+## Only these of it. The line, the seed and what was done by hand stay unless they are asked for.
+func adopt(kept: Dictionary, keys: Array) -> bool:
+	var next := recipe.duplicate(true)
+	for key: String in keys:
+		if key == "seed": next.seed = int(kept.get("seed",1))
+		elif key in ["plane","curves","ramps","also"]:
+			next.erase(key)
+			if kept.has(key): next[key] = _more(kept)[key]
+		else: next.params[key] = kept.get("params",{}).get(key,Brush.fresh(recipe.brush).params[key])
+	var why := Brush.problem(next)
+	if not why.is_empty(): return smith.say(why,true)
+	recipe = next
+	_params()
+	redraw()
+	return true
+
+
+func compare(name_: String, kept: Dictionary) -> void:
+	var rows := apart(kept)
+	if rows.is_empty(): smith.say("The stroke in hand is “%s” already." % name_); return
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "Take from “%s”" % name_
+	dialog.ok_button_text = "Take the ticked"
+	var box := VBoxContainer.new()
+	dialog.add_child(box)
+	var ticks := {}
+	for row: Array in rows:
+		var tick := CheckBox.new()
+		tick.text = "%s: %s  →  %s" % [row[1],row[2],row[3]]
+		tick.button_pressed = row[0] != "seed"
+		tick.focus_mode = Control.FOCUS_NONE
+		box.add_child(tick)
+		ticks[row[0]] = tick
+	dialog.confirmed.connect(func() -> void:
+		adopt(kept,ticks.keys().filter(func(k: String) -> bool: return ticks[k].button_pressed))
+		dialog.queue_free())
+	dialog.canceled.connect(dialog.queue_free)
+	smith.add_child(dialog)
+	dialog.popup_centered()
 
 
 func use(kept: Dictionary) -> bool:
 	var next := recipe.duplicate(true)
 	next.merge({"brush":kept.get("brush",""),"seed":int(kept.get("seed",1)),"params":{}},true)
 	if not Brush.KINDS.has(next.brush): return smith.say("That recipe is not one this build knows.",true)
-	for key: String in ["plane","ramps","also"]: next.erase(key)
+	for key: String in ["plane","ramps","curves","also"]: next.erase(key)
 	next.merge(_more(kept),true)
 	next.params = Brush.fresh(next.brush).params
 	next.params.merge(kept.get("params",{}),true)

@@ -46,7 +46,16 @@ const PLANES := ["play","scripted","background"]
 const RAMPED := ["width","density","long","space"]
 const MOST_ALSO := 4
 # Numbers a brush was given later. A recipe from before has none, and means the start value.
-const LATER := {"roots":["hug"]}
+const LATER := {"roots":["hug","braid"],"canopy":["sun"]}
+# What may change along a stroke, by brush. The finish can along any that draws something.
+const CURVED := {"roots":["width","long","branch","vary"],"arch":["width"],"curtain":["long","density","space","thick","lean"],"canopy":["width","density","leaf","lean"],"moss":["density","tall"],
+	"ferns":["tall","density","space","lean"],"rocks":["width","space","crack"],"sediment":["width"],"veins":["thick","lean"],"cladding":["density","rust"],"ribs":["width","thick"],"cables":["sag"],"plates":["width","rust"],
+	"masonry":["width","torn"],"cutaway":["width","torn"],"wear":["width","density"],"passage":["width","wall","vary"],"pipe":["width","rust"],"tiles":["width","density"],
+	"tendrils":["long","density","space","curl","leaf"],"lichen":["width","density"],"cover":["density","tall","bloom","lean"],"cavity":["width","wall","rough"],"crystals":["long","space","thick","lean"],"duct":["width","rust"],"trim":["deep"],"truss":["width","space"]}
+const SHADE := "shade"
+const MOST_POINTS := 8
+## Shapes to begin a curve from, as shares of the number itself.
+const SHAPES := {"Even":[[0.0,1.0],[1.0,1.0]],"Thins out":[[0.0,1.0],[1.0,0.2]],"Builds up":[[0.0,0.2],[1.0,1.0]],"Swells":[[0.0,0.35],[0.5,1.4],[1.0,0.35]],"Waist":[[0.0,1.2],[0.5,0.45],[1.0,1.2]],"Fades at the end":[[0.0,1.0],[0.65,1.0],[1.0,0.0]],"Two knots":[[0.0,0.7],[0.25,1.5],[0.5,0.6],[0.75,1.5],[1.0,0.7]],"Flares":[[0.0,1.9],[0.18,1.0],[1.0,0.8]]}
 const MOST_AVOID := 200
 const MOST_PATH := 400
 const MOST_AREA := 786432
@@ -73,6 +82,14 @@ const KINDS := {
 	"passage":["Drawn passage","Organic","bore","An open way with woven walls, as wide as you like and along any line. Level ends join Root passages."],
 	"pipe":["Drawn pipe","Industrial","bore","An open pipe along any line, strapped to the wall behind. Level ends of its size join a water main."],
 	"tiles":["Tiled panel","Industrial","dress","Glazed tiles on a grid. Some are gone, and the mesh shows."],
+	"tendrils":["Tendrils","Organic","dress","They creep along whatever surface is near, leave it at last, and curl."],
+	"lichen":["Lichen","Organic","tone","Pale rings on bark and stone, where air and light can reach."],
+	"cover":["Ground cover","Organic","dress","Low leaves over what faces up, in drifts, with a few blossoms."],
+	"cavity":["Cavity","Organic","bore","A chamber hollowed out of solid ground, with woven walls. Ways that lead in stay open."],
+	"crystals":["Mineral growth","Organic","bear","Faceted prisms that grow out of the surface they are on. Solid."],
+	"duct":["Air duct","Industrial","dress","Square sheet duct with flanges, hung from what is above it."],
+	"trim":["Edge trim","Industrial","tone","The edges of what is solid picked out: bright lip, bolt strip, hazard band."],
+	"truss":["Lattice truss","Industrial","bear","Two chords and a web between them. Solid, and one sees through it."],
 }
 const WIDTH := ["width","Width",2.0,96.0,18.0,1.0]
 const TAPER := ["taper","Thins to",0.0,1.0,0.25,0.05]
@@ -90,10 +107,10 @@ static func params(id: String) -> Array:
 		out[4] = start
 		return out
 	match id:
-		"roots": return [WIDTH,["hug","Hugs",0.0,1.0,0.0,0.05],TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
+		"roots": return [WIDTH,["hug","Hugs",0.0,1.0,0.0,0.05],["braid","Braided",0.0,1.0,0.0,0.05],TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
 		"arch": return [WIDTH,["bow","Bow",0.0,2.0,0.7,0.05],["foot","Feet",1.0,3.0,1.8,0.1],VARY]
 		"curtain": return [set_.call(LONG,80.0),set_.call(DENSITY,0.5),set_.call(SPACE,9.0),["thick","Thickest",1.0,8.0,3.0,0.5],VARY,LEAN]
-		"canopy": return [set_.call(WIDTH,46.0),DENSITY,["leaf","Leaf",3.0,14.0,7.0,1.0],VARY,LEAN]
+		"canopy": return [set_.call(WIDTH,46.0),DENSITY,["leaf","Leaf",3.0,14.0,7.0,1.0],["sun","Lit from above",0.0,1.0,0.0,0.05],VARY,LEAN]
 		"moss": return [set_.call(WIDTH,20.0),set_.call(DENSITY,0.45),["tall","Tallest",1.0,7.0,3.0,1.0],VARY]
 		"ferns": return [["tall","Tallest",6.0,60.0,24.0,1.0],set_.call(DENSITY,0.5),set_.call(SPACE,16.0),["roof","Shelter within",10.0,180.0,90.0,5.0],VARY,LEAN]
 		"rocks": return [set_.call(WIDTH,34.0),set_.call(SPACE,26.0),["crack","Cracks",0.0,1.0,0.5,0.05],VARY]
@@ -108,6 +125,14 @@ static func params(id: String) -> Array:
 		"passage": return [set_.call(WIDTH,44.0),["wall","Wall",5.0,24.0,11.0,1.0],VARY,["bare","Hanging roots",0.0,1.0,0.5,0.05]]
 		"pipe": return [["width","Bore",4.0,48.0,12.0,2.0],["wall","Wall",2.0,8.0,4.0,1.0],set_.call(SPACE,48.0),["rust","Rust",0.0,1.0,0.3,0.05]]
 		"tiles": return [set_.call(WIDTH,48.0),["tile","Tile",6.0,20.0,10.0,1.0],set_.call(DENSITY,0.8),VARY]
+		"tendrils": return [set_.call(LONG,60.0),DENSITY,set_.call(SPACE,16.0),["thick","Thickest",1.0,4.0,1.5,0.5],["curl","Curls",0.0,1.0,0.5,0.05],["leaf","Leaves",0.0,1.0,0.5,0.05],VARY]
+		"lichen": return [set_.call(WIDTH,46.0),set_.call(DENSITY,0.5),["ring","Ring size",5.0,40.0,13.0,1.0],["air","Within reach of air",2.0,60.0,14.0,1.0],VARY]
+		"cover": return [set_.call(WIDTH,30.0),DENSITY,["tall","Tallest",3.0,24.0,9.0,1.0],["bloom","Blossom",0.0,1.0,0.25,0.05],VARY,LEAN]
+		"cavity": return [["width","Across",24.0,220.0,90.0,2.0],["flat","Flattened",0.3,1.0,0.7,0.05],["wall","Wall",4.0,28.0,11.0,1.0],["rough","Uneven",0.0,1.0,0.5,0.05],["bare","Hanging roots",0.0,1.0,0.5,0.05]]
+		"crystals": return [set_.call(LONG,26.0),set_.call(SPACE,12.0),["thick","Thickest",3.0,16.0,7.0,0.5],VARY,LEAN]
+		"duct": return [set_.call(WIDTH,22.0),set_.call(SPACE,40.0),["rust","Rust",0.0,1.0,0.2,0.05],["hang","Hangers reach",0.0,160.0,60.0,4.0]]
+		"trim": return [set_.call(WIDTH,60.0),["deep","Deep",1.0,8.0,3.0,1.0],["band","Banded",0.0,1.0,0.0,1.0]]
+		"truss": return [set_.call(WIDTH,26.0),set_.call(SPACE,26.0),["thick","Thickness",2.0,8.0,3.0,1.0],["rust","Rust",0.0,1.0,0.2,0.05]]
 		"wear": return [set_.call(WIDTH,50.0),DENSITY,FALL,["runs","Runs down",0.0,80.0,24.0,2.0]]
 	return []
 
@@ -122,6 +147,33 @@ static func fresh(id: String) -> Dictionary:
 	return out
 
 
+static func curve_ok(points: Variant) -> bool:
+	if not points is Array or points.size() < 2 or points.size() > MOST_POINTS: return false
+	for i: int in points.size():
+		var p: Variant = points[i]
+		if not p is Array or p.size() != 2 or not p.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)) or p[0] < 0.0 or p[0] > 1.0 or p[1] < 0.0 or p[1] > 2.0 or (i > 0 and p[0] <= points[i-1][0]): return false
+	return true
+
+
+## The value of a curve at one place along the stroke. It passes through its points and goes
+## nowhere between two of them that neither is at.
+static func curve_at(points: Array, t: float) -> float:
+	if t <= points[0][0]: return points[0][1]
+	if t >= points[-1][0]: return points[-1][1]
+	var i := 0
+	while points[i+1][0] < t: i += 1
+	var slope := func(k: int) -> float: return (points[k+1][1]-points[k][1])/(points[k+1][0]-points[k][0])
+	var d: float = slope.call(i)
+	var tangent := func(k: int) -> float:
+		if k == 0 or k == points.size()-1: return d
+		var a: float = slope.call(k-1)
+		var b: float = slope.call(k)
+		return 0.0 if a*b <= 0.0 else 2.0*a*b/(a+b)
+	var h: float = points[i+1][0]-points[i][0]
+	var s: float = (t-points[i][0])/h
+	return clampf(points[i][1]*(2*s*s*s-3*s*s+1)+h*tangent.call(i)*(s*s*s-2*s*s+s)+points[i+1][1]*(3*s*s-2*s*s*s)+h*tangent.call(i+1)*(s*s*s-s*s),0.0,2.0)
+
+
 static func problem(recipe: Variant) -> String:
 	if not recipe is Dictionary or recipe.get("kind") != "brush" or not KINDS.has(recipe.get("brush")) or int(recipe.get("version",0)) not in [1,2] or not Assembly.frame_ok(recipe): return "This recipe is not one this build knows."
 	if not recipe.get("params") is Dictionary or not recipe.get("path") is Array or recipe.path.size() > MOST_PATH: return "The stroke cannot be read."
@@ -132,6 +184,10 @@ static func problem(recipe: Variant) -> String:
 	var ramps: Variant = recipe.get("ramps",{})
 	if not ramps is Dictionary: return "The ramps cannot be read."
 	for key: Variant in ramps: if key not in RAMPED or not ramps[key] is Array or ramps[key].size() != 3 or not ramps[key].all(func(n: Variant) -> bool: return (n is float or n is int) and n >= 0.0 and n <= 2.0): return "The ramps cannot be read."
+	var curves: Variant = recipe.get("curves",{})
+	if not curves is Dictionary or curves.size() > 12: return "The curves cannot be read."
+	for key: Variant in curves:
+		if (key != SHADE and key not in CURVED.get(recipe.brush,[])) or not curve_ok(curves[key]): return "The curves cannot be read."
 	var also: Variant = recipe.get("also",[])
 	if not also is Array or also.size() > MOST_ALSO: return "A stroke carries up to %d more layers." % MOST_ALSO
 	for row: Variant in also:
@@ -139,6 +195,8 @@ static func problem(recipe: Variant) -> String:
 		for one: Array in params(row.brush):
 			var v: Variant = row.params.get(one[0],one[4] if one[0] in LATER.get(row.brush,[]) else null)
 			if not (v is float or v is int) or not is_finite(v) or v < one[2] or v > one[3]: return "%s is out of range." % one[1]
+	var joint: Variant = recipe.get("joint",{})
+	if not joint is Dictionary or not joint.keys().all(func(k: Variant) -> bool: return k in ["start","end"] and joint[k] is Dictionary and ["at","way"].all(func(v: String) -> bool: return joint[k].get(v) is Array and joint[k][v].size() == 2 and joint[k][v].all(func(n: Variant) -> bool: return (n is int or n is float) and is_finite(n))) and (joint[k].get("half") is float or joint[k].get("half") is int) and joint[k].half > 0.0 and joint[k].half < 400.0 and joint[k].get("bore") is bool): return "Where this stroke joins cannot be read."
 	var avoid: Variant = recipe.get("avoid",[])
 	if not avoid is Array or avoid.size() > MOST_AVOID or not avoid.all(func(c: Variant) -> bool: return c is Array and c.size() == 3 and c.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n))): return "What is kept clear cannot be read."
 	for p: Variant in recipe.path: if not p is Array or p.size() != 3 or not p.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)): return "The stroke cannot be read."
@@ -159,8 +217,31 @@ var at := {}                        # the recipe's numbers
 var line: Array = []                # the path, evenly stepped: [Vector2, pressure 0–1, how far 0–1, direction, width factor]
 var far := 0.0                      # its length
 var ramps := {}                     # a number's factor at the start, the middle and the end
+var curves := {}                    # the same by any points along it, where there is one
 var zones: Array = []               # where what is drawn is fixed to the wall behind
 var ends: Array = []                # openings or faces another piece may join
+
+
+## Where the stroke begins or ends in another one: {"at","way","half"} each, on the map it was drawn on.
+var joints: Array = []
+
+
+# In the open way that the stroke leads into. Nothing is built across it.
+func _open_way(p: Vector2) -> bool:
+	for j: Dictionary in joints:
+		var off: Vector2 = p-j.at
+		if not j.bore: continue
+		if off.length() < j.half if j.way == Vector2.ZERO else absf(j.way.cross(off)) < j.half and absf(j.way.dot(off)) < j.half*4.0+20.0: return true
+	return false
+
+
+# Wood that leaves other wood is thickest where it leaves it.
+func _collar(along: float, half: float) -> float:
+	var out := 1.0
+	for j: Dictionary in joints:
+		if j.bore: continue
+		out = maxf(out,lerpf(clampf(j.half/maxf(half,0.5)*0.9,1.0,2.4),1.0,smoothstep(0.0,half*3.0+8.0,along if j.end == "start" else far-along)))
+	return out
 
 
 ## A number of the recipe as it is at this point of the stroke.
@@ -169,9 +250,14 @@ func _v(key: String, t: float) -> float:
 
 
 func _ramp(key: String, t: float) -> float:
+	if curves.has(key): return curve_at(curves[key],t)
 	if not ramps.has(key): return 1.0
 	var r: Array = ramps[key]
 	return lerpf(r[0],r[1],smoothstep(0.0,0.5,t)) if t < 0.5 else lerpf(r[1],r[2],smoothstep(0.5,1.0,t))
+
+
+# Only where a curve was drawn. A ramp that was there before this brush followed any stays without effect.
+func _curve(key: String, t: float) -> float: return curve_at(curves[key],t) if curves.has(key) else 1.0
 
 
 func _solid(x: int, y: int) -> bool:
@@ -220,7 +306,7 @@ static func make(recipe: Dictionary, sheets: Callable, locks: Callable, stance_ 
 	var why := problem(recipe)
 	if not why.is_empty(): return {"error":why}
 	if recipe.path.is_empty(): return {"error":"Draw a stroke."}
-	var one: RefCounted = load("res://scripts/worldsmith/brush.gd").new()
+	var one: RefCounted = load("res://scripts/worldsmith/growth.gd").new()
 	one.stance = stance_
 	return one._make(recipe,sheets,locks)
 
@@ -282,10 +368,14 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 		low = low.min(Vector2(p[0],p[1]))
 		high = high.max(Vector2(p[0],p[1]))
 	ramps = recipe.get("ramps",{})
+	curves = recipe.get("curves",{})
 	var most := 1.0
 	for key: String in ramps: most = maxf(most,ramps[key].max())
+	for key: String in curves: if key != SHADE: for p: Array in curves[key]: most = maxf(most,p[1])
 	var room := int(most*maxf(float(at.get("width",20.0))*1.6,float(at.get("long",0.0))*1.3)+24.0)
 	if recipe.brush in ["passage","pipe"]: room += int(at.wall)+8
+	if recipe.brush in ["tendrils","cover","crystals","cavity"]: room += 60
+	if recipe.brush == "duct": room += int(at.hang)
 	if recipe.brush in ["curtain","moss","ferns","rocks","sediment","arch"]: room = maxi(room,REACH if recipe.brush != "moss" else 60)
 	if recipe.brush == "arch": room = maxi(room,int(low.distance_to(high)*float(at.bow)*0.6)+40)
 	if recipe.brush in ["cables","wear"]: room += int(at.get("sag",0.0)+at.get("runs",0.0))
@@ -323,8 +413,12 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 	noise.fractal_octaves = 2
 	dice.seed = int(recipe.seed)*104729+KINDS.keys().find(recipe.brush)
 	_steps(recipe.path)
+	for end: String in recipe.get("joint",{}):
+		var j: Dictionary = recipe.joint[end]
+		joints.append({"end":end,"at":Vector2(j.at[0],j.at[1])+Vector2(0.5,0.5)-Vector2(area.position),"way":Vector2(j.way[0],j.way[1]).normalized(),"half":float(j.half),"bore":bool(j.bore)})
 	if recipe.brush in ["passage","pipe"]: _true_ends()
 	call("_"+str(recipe.brush))
+	if curves.has(SHADE): _shaded()
 	for row: Dictionary in recipe.get("also",[]): _with(row)
 	return _finish(recipe,extent)
 
@@ -359,12 +453,14 @@ func _edge(extent: Vector2i) -> void:
 ## Another brush over the same stroke, which finds what was just drawn as its ground. It grows on
 ## it, hangs from it, or wears it. A layer that only tones keeps to this stroke's own cells.
 func _with(row: Dictionary) -> void:
-	var next: RefCounted = load("res://scripts/worldsmith/brush.gd").new()
+	var next: RefCounted = load("res://scripts/worldsmith/growth.gd").new()
 	next.at = row.params
 	next.area = area
 	next.size = size
 	next.shut = shut
 	next.ramps = ramps
+	# The layer follows the stroke, and its own numbers their own curves.
+	next.curves = row.get("curves",{})
 	next.far = far
 	next.line = line
 	next.noise.noise_type = noise.noise_type
@@ -390,12 +486,46 @@ func _with(row: Dictionary) -> void:
 		for i: int in size.x*size.y: if next.layers[id][i] >= 0 and (not tone or layers[id][i] > 0): layers[id][i] = next.layers[id][i]
 
 
+# Lighter or darker along the stroke, by the faces each stock has. Never another stock.
+const LADDER := {46:[3,37,11],97:[22,38,24,23],40:[17,16,18],62:[119,5,6,7],63:[30,19,124,20],64:[106,105],57:[8,125,9],58:[1,101,3,2],109:[36,57],214:[58],311:[92,93,94],314:[100,99],43:[51,50],68:[109,108]}
+
+func _shaded() -> void:
+	# Which place along the stroke a part of the area belongs to, eight cells at a time.
+	var wide := ceili(size.x/8.0)
+	var near := PackedFloat32Array()
+	near.resize(wide*ceili(size.y/8.0))
+	for y: int in ceili(size.y/8.0): for x: int in wide:
+		var p := Vector2(x*8+4,y*8+4)
+		var best := 1e12
+		for i: int in range(0,line.size(),6):
+			var d: float = line[i][0].distance_squared_to(p)
+			if d < best:
+				best = d
+				near[y*wide+x] = line[i][2]
+	var shift := PackedFloat32Array()
+	for i: int in 101: shift.append(curve_at(curves[SHADE],i/100.0)-1.0)
+	for id: String in layers:
+		var mine: PackedInt32Array = layers[id]
+		for i: int in mine.size():
+			if mine[i] <= 0: continue
+			var by := shift[int(near[(i/size.x/8)*wide+(i%size.x)/8]*100.0)]
+			if absf(by) < 0.05: continue
+			var steps: Array = LADDER.get(mine[i] & 65535,[])
+			var at_ := steps.find(mine[i] >> 16)
+			if at_ < 0: continue
+			# In drifts and not in bands.
+			var go := int(floorf(absf(by)*1.7+_rough(i%size.x,i/size.x,11.0)*0.45+0.4))
+			mine[i] = (mine[i] & 65535) | int(steps[clampi(at_+(go if by > 0.0 else -go),0,steps.size()-1)]) << 16
+		layers[id] = mine
+
+
 ## The last cells at each end run level or plumb, when the hand nearly did, so that the face there
 ## is the exact section and another piece can meet it.
 func _true_ends() -> void:
 	var straight := mini(18,line.size()/3)
 	if straight < 6: return
 	for side: int in 2:
+		if joints.any(func(j: Dictionary) -> bool: return j.end == ["start","end"][side]): continue
 		var tip: Vector2 = line[0][0] if side == 0 else line[-1][0]
 		var inner: Vector2 = line[straight*2][0] if side == 0 else line[-1-straight*2][0]
 		var way := (tip-inner).normalized()
@@ -466,6 +596,7 @@ func _finish(recipe: Dictionary, extent_: Vector2i) -> Dictionary:
 	asset.provenance = {"map":"Drawn with "+KINDS[recipe.brush][0],"seed":int(recipe.seed)}
 	asset.recipe = recipe.duplicate(true)
 	asset.recipe.erase("frame")
+	asset.recipe.version = 2 if recipe.has("curves") or recipe.has("joint") or recipe.get("also",[]).any(func(r: Dictionary) -> bool: return r.has("curves")) else 1
 	for key: String in ["at","size","off","laid","under"]: asset.recipe.erase(key)
 	if stance.is_empty():
 		var whole: Vector2i = extent_
@@ -562,9 +693,9 @@ func _roots() -> void:
 	var main := []
 	for i: int in range(0,line.size(),4):
 		var row: Array = line[i]
-		var swell := 1.0+_rough(i,11.0,60.0)*0.3*float(at.vary)
+		var swell := 1.0+_rough(i,11.0,60.0)*0.3*_v("vary",row[2])
 		var side: Vector2 = row[3].orthogonal()
-		main.append([_hugged(row[0],half)+side*_rough(i,70.0,90.0)*half*0.9*float(at.vary),maxf(0.7,half*lerpf(1.0,float(at.taper),row[2])*swell*lerpf(0.35,1.0,row[1])*float(row[4]))])
+		main.append([_hugged(row[0],half)+side*_rough(i,70.0,90.0)*half*0.9*float(at.vary),maxf(0.7,half*lerpf(1.0,float(at.taper),row[2])*swell*lerpf(0.35,1.0,row[1])*float(row[4])*(_collar(i,half) if not joints.is_empty() else 1.0))])
 	# Wood does not turn a corner in one step.
 	if float(at.get("hug",0.0)) > 0.0:
 		for turn: int in 5:
@@ -575,8 +706,9 @@ func _roots() -> void:
 	var next := 20.0+dice.randf()*20.0
 	for i: int in range(1,main.size()-1):
 		if i*4.0 < next: continue
-		next = i*4.0+lerpf(110.0,26.0,float(at.branch))*dice.randf_range(0.7,1.35)
+		next = i*4.0+lerpf(110.0,26.0,_v("branch",float(i)/main.size()))*dice.randf_range(0.7,1.35)
 		if float(at.branch) <= 0.0: break
+		if curves.has("branch") and _v("branch",float(i)/main.size()) < 0.02: continue
 		n += 1
 		var way: Vector2 = (main[i+1][0]-main[i][0]).normalized()
 		var side := 1.0 if dice.randf() < 0.62 else -1.0
@@ -599,7 +731,22 @@ func _roots() -> void:
 			var k := int(twig.size()*dice.randf_range(0.35,0.6))
 			_limb(_wander(twig[k][0],way.rotated(side*dice.randf_range(-0.2,1.5)),long*0.5,twig[k][1]*0.7,0.5,n*8.1),"play",n*6.0)
 		_limb(twig,"play",n*2.9)
-	_limb(main,"play",1.0)
+	if float(at.get("braid",0.0)) <= 0.0: _limb(main,"play",1.0); return
+	# Several strands that wind about each other. Between them one sees through.
+	var strands := 2+int(float(at.braid)*3.0)
+	for pass_: int in 2:
+		for k: int in strands:
+			var out := []
+			for i: int in main.size():
+				var turn := i*4.0/maxf(18.0,half*3.2)+TAU*k/strands+_rough(i*3.0,k*80.0,60.0)*0.8
+				# The near half of each turn is drawn last.
+				if (cos(turn) > -0.15) != (pass_ == 1):
+					if out.size() > 1: _limb(out,"play",k*5.1+1.0)
+					out = []
+					continue
+				var way: Vector2 = (main[mini(main.size()-1,i+1)][0]-main[maxi(0,i-1)][0]).normalized()
+				out.append([main[i][0]+way.orthogonal()*sin(turn)*main[i][1]*lerpf(0.5,1.15,float(at.braid)),maxf(0.6,main[i][1]*lerpf(0.72,0.42,float(at.braid)))])
+			if out.size() > 1: _limb(out,"play",k*5.1+1.0)
 
 
 # Towards the nearest ground within reach, by as much as the recipe says, and lying on it.
@@ -635,7 +782,7 @@ func _arch() -> void:
 			var p := a.lerp(b,t)+Vector2(0,-rise*pow(sin(t*PI),0.72))
 			p += Vector2(_rough(i*4.0,strand*50.0,60.0),_rough(i*4.0,strand*50.0+900.0,60.0))*half*float(at.vary)
 			p += Vector2(off*(1.0-sin(t*PI)*0.55),off*sin(t*PI)*0.5)
-			var wide := half*(0.72 if strand != 1 else 0.95)*lerpf(float(at.foot),0.75,pow(sin(t*PI),0.6))
+			var wide := half*_curve("width",t)*(0.72 if strand != 1 else 0.95)*lerpf(float(at.foot),0.75,pow(sin(t*PI),0.6))
 			out.append([p,maxf(0.7,wide*(1.0+_rough(i*7.0,strand*9.0,30.0)*0.2*float(at.vary)))])
 		_limb(out,"play",strand*4.1+1.0)
 	# Toes that run out over the ground.
@@ -657,12 +804,12 @@ func _curtain() -> void:
 		var top: Variant = _surface(row[0]+Vector2(dice.randf_range(-3,3),0),Vector2i.UP,REACH)
 		if top == null: continue
 		var long := _v("long",row[2])*lerpf(1.0,dice.randf_range(0.2,1.3),float(at.vary))*(0.72+0.5*_rough(row[2]*far,900.0,140.0))*lerpf(0.4,1.0,row[1])*float(row[4])
-		var wide := float(at.thick)*dice.randf_range(0.35,1.0)
+		var wide := _v("thick",row[2])*dice.randf_range(0.35,1.0)
 		var phase := dice.randf()*TAU
 		for y: int in int(long):
 			var t := y/long
 			var w := maxf(0.5,wide*(1.0-t*0.85))
-			var x: float = top.x+0.5+tan(deg_to_rad(float(at.lean)))*y*0.5+sin(phase+y*0.05)*3.0*t*float(at.vary)+sin(phase*2.0+y*0.16)*0.9
+			var x: float = top.x+0.5+tan(deg_to_rad(_v("lean",row[2])))*y*0.5+sin(phase+y*0.05)*3.0*t*float(at.vary)+sin(phase*2.0+y*0.16)*0.9
 			if _solid(int(x),top.y+y) : break
 			for dx: int in range(floori(x-w*0.5),floori(x+w*0.5)+1): _put("scripted",dx,top.y+y,TAR if dx == floori(x-w*0.5) else BARK)
 			if (t > 0.86 or sin(phase+y*0.12) > 0.94) and dice.randf() < 0.5: for s: int in [-1,0,1]: _put("scripted",floori(x)+s*dice.randi_range(1,2),top.y+y+dice.randi_range(0,2),[MOSS,LEAF,LEAF,DRY][dice.randi_range(0,3)])
@@ -703,11 +850,12 @@ func _canopy() -> void:
 			var a := dice.randf()*TAU
 			var p := middle+Vector2(cos(a),sin(a)*0.62)*reach*sqrt(dice.randf())
 			if _solid(int(p.x),int(p.y)): continue
-			var droop := PI*0.5+(p.x-middle.x)/maxf(reach,1.0)*-1.05+dice.randf_range(-0.5,0.5)+deg_to_rad(float(at.lean))
+			var droop := PI*0.5+(p.x-middle.x)/maxf(reach,1.0)*-1.05+dice.randf_range(-0.5,0.5)+deg_to_rad(_v("lean",row[2]))
 			var high := clampf((middle.y-p.y)/maxf(reach*0.62,1.0)*0.5+0.5,0.0,1.0)
 			var front := float(k)/leaves
 			var ink: int = MOSS if front < 0.42 else tone if front < 0.9 or high < 0.55 else BLOOM if dice.randf() < 0.45 else LEAF
-			_leaf(p,droop,float(at.leaf)*dice.randf_range(0.6,1.25)*(1.1 if front < 0.42 else 0.9),ink,LEAF if ink == MOSS else MOSS)
+			if float(at.get("sun",0.0)) > 0.0: ink = [MOSS,MOSS,LEAF,LEAF,BLOOM][clampi(int((high*0.75+_rough(p.x,p.y,26.0)*0.22+front*0.3)*5.0),0,4)] if dice.randf() < float(at.sun) else ink
+			_leaf(p,droop,_v("leaf",row[2])*dice.randf_range(0.6,1.25)*(1.1 if front < 0.42 else 0.9),ink,LEAF if ink == MOSS else MOSS)
 
 
 func _moss() -> void:
@@ -722,7 +870,7 @@ func _moss() -> void:
 			if foot == null: continue
 			var thick := _rough(x,foot.y,34.0)*0.5+0.5-(1.0-_v("density",row[2]))
 			if thick <= 0.0: continue
-			var tall := clampi(roundi(float(at.tall)*thick*2.0*lerpf(1.0,dice.randf_range(0.5,1.4),float(at.vary))),1,int(at.tall))
+			var tall := clampi(roundi(_v("tall",row[2])*thick*2.0*lerpf(1.0,dice.randf_range(0.5,1.4),float(at.vary))),1,int(at.tall))
 			for y: int in tall: if not _solid(x,foot.y-y): _put("scripted",x,foot.y-y,MOSS if y < tall-1 or tall == 1 else LEAF if dice.randf() < 0.85 else BLOOM)
 			# It hangs a little over an edge.
 			for way: int in [-1,1]:
@@ -742,10 +890,10 @@ func _ferns() -> void:
 		var roof := -1
 		for y: int in range(1,int(at.roof)): if foot.y-y >= 0 and _solid(foot.x,foot.y-y): roof = y; break
 		if roof < 6: continue
-		var tall := minf(float(at.tall)*lerpf(1.0,dice.randf_range(0.45,1.2),float(at.vary))*(1.15-float(roof)/float(at.roof)*0.6),roof*0.8)*lerpf(0.4,1.0,row[1])*float(row[4])
+		var tall := minf(_v("tall",row[2])*lerpf(1.0,dice.randf_range(0.45,1.2),float(at.vary))*(1.15-float(roof)/float(at.roof)*0.6),roof*0.8)*lerpf(0.4,1.0,row[1])*float(row[4])
 		var fronds := dice.randi_range(4,7)
 		for f: int in fronds:
-			var lean := lerpf(-1.15,1.15,(f+dice.randf_range(0.2,0.8))/fronds)+deg_to_rad(float(at.lean))
+			var lean := lerpf(-1.15,1.15,(f+dice.randf_range(0.2,0.8))/fronds)+deg_to_rad(_v("lean",row[2]))
 			var long := tall*dice.randf_range(0.75,1.1)
 			var ink: int = [MOSS,LEAF,LEAF,LEAF,BLOOM][dice.randi_range(0,4)] if f%3 == 0 else LEAF
 			for s: int in int(long):
@@ -782,7 +930,7 @@ func _rocks() -> void:
 		# Planes of light and dark from one struck point, as stone breaks.
 		var struck := middle+Vector2(dice.randf_range(-0.3,0.3),dice.randf_range(-0.35,0.05))*r
 		var cracks := []
-		if dice.randf() < float(at.crack):
+		if dice.randf() < _v("crack",row[2]):
 			for k: int in dice.randi_range(1,2):
 				var a := dice.randf()*TAU
 				var path := PackedVector2Array([struck+Vector2.from_angle(a)*r*1.2])
@@ -865,9 +1013,9 @@ func _veins() -> void:
 		var stop := dice.randf_range(0.65,1.0)
 		for row: Array in line:
 			if row[2] < go or row[2] > stop: continue
-			var side: Vector2 = row[3].rotated(deg_to_rad(float(at.lean))).orthogonal()
+			var side: Vector2 = row[3].rotated(deg_to_rad(_v("lean",row[2]))).orthogonal()
 			var p: Vector2 = row[0]+side*(lane*float(at.space)+_rough(row[2]*far,n*140.0,46.0)*half*0.5*float(at.vary))
-			var wide := float(at.thick)*0.5*(0.55+0.6*absf(_rough(row[2]*far,n*60.0,30.0)))*smoothstep(0.0,0.12,minf(row[2]-go,stop-row[2])+0.01)
+			var wide := _v("thick",row[2])*0.5*(0.55+0.6*absf(_rough(row[2]*far,n*60.0,30.0)))*smoothstep(0.0,0.12,minf(row[2]-go,stop-row[2])+0.01)
 			for y: int in range(floori(p.y-wide),ceili(p.y+wide)+1): for x: int in range(floori(p.x-wide),ceili(p.x+wide)+1): if Vector2(x+0.5,y+0.5).distance_to(p) <= wide+0.4: mark[Vector2i(x,y)] = n
 			# Now and then a thread leaves it.
 			if dice.randf() < 0.02:
@@ -907,13 +1055,13 @@ func _cladding() -> void:
 			var p: Vector2 = row[0]+row[3].orthogonal()*off*float(at.width)
 			var tile := Vector2i((p+Vector2(area.position)).floor())
 			tile = Vector2i(floori(float(tile.x)/wide),floori(float(tile.y)/tall))
-			done[tile] = true
+			done[tile] = row[2]
 	for tile: Vector2i in done:
 		var fate := RandomNumberGenerator.new()
 		fate.seed = hash([tile,dice.seed])
-		if fate.randf() > float(at.density): continue
+		if fate.randf() > float(at.density)*_curve("density",done[tile]): continue
 		var from := Vector2i(tile.x*wide,tile.y*tall)-area.position
-		var old := fate.randf() < float(at.rust)
+		var old := fate.randf() < _v("rust",done[tile])
 		var short := fate.randi_range(3,tall/2) if fate.randf() < 0.16 else 0
 		for y: int in tall-short:
 			for x: int in wide-1:
@@ -936,6 +1084,7 @@ func _ribs() -> void:
 	while next < far or next == float(at.space)*0.5:
 		var row: Array = line[mini(line.size()-1,int(next))]
 		next += float(at.space)
+		if curves.has("thick"): thick = maxf(1.0,_v("thick",row[2]))
 		var side: Vector2 = row[3].orthogonal()
 		var reach := half*lerpf(1.0,float(at.taper),absf(row[2]*2.0-1.0))*lerpf(0.5,1.0,row[1])*float(row[4])
 		for y: int in range(floori(row[0].y-reach-thick),ceili(row[0].y+reach+thick)):
@@ -950,6 +1099,7 @@ func _ribs() -> void:
 				# Holes that lighten it, all the way through.
 				if thick >= 5.0 and b < thick*0.5-1.5 and a < reach-7.0 and fposmod(a,10.0) < 4.5 and a > thick: continue
 				_put("play",x,y,value)
+	thick = float(at.thick)
 	for i: int in range(1,spine.size()):
 		var a: Vector2 = spine[i-1][0]
 		var b: Vector2 = spine[i][0]
@@ -971,7 +1121,7 @@ func _cables() -> void:
 		for row: Array in line:
 			var along: float = row[2]*far
 			var hang := sin(fposmod(along,step)/step*PI)
-			var p: Vector2 = row[0]+row[3].orthogonal()*((lane-(lanes-1)*0.5)*3.0)*(1.0-hang*0.25)+Vector2(0,hang*float(at.sag)*loose*absf(row[3].x))
+			var p: Vector2 = row[0]+row[3].orthogonal()*((lane-(lanes-1)*0.5)*3.0)*(1.0-hang*0.25)+Vector2(0,hang*_v("sag",row[2])*loose*absf(row[3].x))
 			if was != Vector2.INF:
 				for i: int in ceili(p.distance_to(was))+1:
 					var q: Vector2 = was.move_toward(p,i).floor()
@@ -991,7 +1141,8 @@ func _cables() -> void:
 func _plates() -> void:
 	var half := float(at.width)*0.5
 	var wide := float(at.space)
-	_band(half,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+	_band(half,func(p: Vector2, off: float, along: float, row: Array) -> int:
+		var rust := _v("rust",row[2])
 		var cell := fposmod(along,wide)
 		var edge := half-absf(off)
 		if cell < 1.0 or edge < 1.0: return GREASE if off > 0.0 or cell < 1.0 else PALE
@@ -999,7 +1150,7 @@ func _plates() -> void:
 		if (cell < 5.0 and cell >= 3.0) and fposmod(off+half-3.0,6.0) < 2.0: return PALE
 		if edge < 5.0 or cell < 6.0: return STUDS
 		var old := _rough(p.x,p.y,30.0)*0.5+0.5+off/half*0.22
-		return OXIDE if old > 1.05-float(at.rust) else BURNT if old > 0.9-float(at.rust) else [MATTE,TEAL,MATTE][posmod(floori(along/wide),3)])
+		return OXIDE if old > 1.05-rust else BURNT if old > 0.9-rust else [MATTE,TEAL,MATTE][posmod(floori(along/wide),3)])
 
 
 # Everything within `half` of the stroke, asked once. Solid ground is left out.
@@ -1029,7 +1180,7 @@ func _band(half: float, ink: Callable, over := false) -> void:
 func _masonry() -> void:
 	var half := float(at.width)*0.5
 	var torn := float(at.torn)
-	_band(half*1.15,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+	_band(half*1.15,func(p: Vector2, off: float, along: float, row: Array) -> int:
 		# Courses are level in the world, so two strokes of the same wall are one wall.
 		var w := p+Vector2(area.position)
 		var course := floori(w.y/6.0)
@@ -1037,7 +1188,7 @@ func _masonry() -> void:
 		# A brick is there or not as a whole.
 		var middle := (brick+0.5)*14.0-(7.0 if course%2 else 0.0)-w.x
 		var edge := minf(half-absf(off),minf(along+middle,far-along-middle))
-		if edge < torn*half*0.7*(noise.get_noise_2d(brick*37.0,course*53.0)*0.9+0.55): return -1
+		if edge < torn*_ramp("torn",row[2])*half*0.7*(noise.get_noise_2d(brick*37.0,course*53.0)*0.9+0.55): return -1
 		var x := fposmod(w.x+(7.0 if course%2 else 0.0),14.0)
 		var y := fposmod(w.y,6.0)
 		if y < 1.0 or x < 1.0: return GRIME
@@ -1065,10 +1216,10 @@ func _bar(p: Vector2, way: Vector2, long: float) -> void:
 func _cutaway() -> void:
 	var half := float(at.width)*0.5
 	var rim := {}
-	_band(half,func(p: Vector2, off: float, along: float, _row: Array) -> int:
+	_band(half,func(p: Vector2, off: float, along: float, row: Array) -> int:
 		if not _solid(int(p.x),int(p.y)): return -1
 		var edge := minf(half-absf(off),minf(along,far-along))
-		var bite := float(at.torn)*half*0.55*(_rough(p.x,p.y,18.0)*0.5+0.5)
+		var bite := _v("torn",row[2])*half*0.55*(_rough(p.x,p.y,18.0)*0.5+0.5)
 		if edge < bite: return -1
 		if edge < bite+2.0: rim[Vector2i(p)] = true
 		return 0,true)
@@ -1099,7 +1250,7 @@ func _wear() -> void:
 				var c := Vector2i(x,y)
 				var d: float = Vector2(x+0.5,y+0.5).distance_to(row[0])/half
 				if d > 1.0: continue
-				var much := (1.0-pow(d,2.0)*float(at.fall))*lerpf(0.4,1.0,row[1])*float(row[4])
+				var much := (1.0-pow(d,2.0)*float(at.fall))*lerpf(0.4,1.0,row[1])*float(row[4])*_curve("density",row[2])
 				if not mark.has(c) or mark[c] < much: mark[c] = much
 	for c: Vector2i in mark:
 		if c.x < 0 or c.y < 1 or c.x >= size.x or c.y >= size.y: continue
@@ -1124,7 +1275,7 @@ func _near(half: float) -> Dictionary:
 	var best := {}
 	for i: int in line.size():
 		var row: Array = line[i]
-		var wide: float = half*maxf(float(row[4]),0.05)+float(at.wall)+3.0
+		var wide: float = half*maxf(float(row[4]),0.05)+_v("wall",row[2])+3.0
 		# Where the line turns, the cells outside the turn lie between two of its steps.
 		var turn: float = line[i-1][3].angle_to(row[3]) if i > 0 else 0.0
 		var fans := 1+ceili(absf(turn)*wide*0.9)
@@ -1159,10 +1310,11 @@ func _passage() -> void:
 	for c: Vector2i in near:
 		var row: Array = line[near[c][1]]
 		var p := Vector2(c)+Vector2(0.5,0.5)
-		if _past(p): continue
+		if _past(p) or _open_way(p): continue
 		var t: float = row[2]
 		var along := t*far
-		var free := _free(t)*float(at.vary)*2.0
+		var free := _free(t)*_v("vary",t)*2.0
+		if curves.has("wall"): wall = _v("wall",t)
 		var off: float = row[3].cross(p-row[0])
 		var d: float = near[c][0]
 		var bore: float = maxf(2.0,roundi(half*float(row[4])*lerpf(0.5,1.0,row[1])))
@@ -1195,7 +1347,7 @@ func _pipe() -> void:
 	for c: Vector2i in near:
 		var row: Array = line[near[c][1]]
 		var p := Vector2(c)+Vector2(0.5,0.5)
-		if _past(p): continue
+		if _past(p) or _open_way(p): continue
 		var d: float = near[c][0]
 		var along: float = row[2]*far
 		var bore: float = maxf(1.0,roundi(half*float(row[4])))
@@ -1208,7 +1360,7 @@ func _pipe() -> void:
 		var lit: bool = (p-row[0]).y < 0.0 or ((p-row[0]).x < 0.0 and absf(row[3].y) > 0.8)
 		var value := TEAL if d > bore+1.0 else MATTE
 		if d >= bore+wall-1.0: value = PALE if lit else GREASE
-		elif _rough(along,signf(row[3].cross(p-row[0]))*50.0,26.0)*0.5+0.5 > 1.0-float(at.rust)*0.7: value = BURNT if lit else TEAL
+		elif _rough(along,signf(row[3].cross(p-row[0]))*50.0,26.0)*0.5+0.5 > 1.0-_v("rust",row[2])*0.7: value = BURNT if lit else TEAL
 		if collar: value = STUDS if d < bore+wall+1.0 else SCORED
 		_put("play",c.x,c.y,value)
 	# Every other collar is a strap, bolted to the wall behind.

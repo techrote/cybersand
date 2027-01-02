@@ -36,11 +36,15 @@ func paper_() -> bool:
 	put.call("play",[500,0,20,330],62 | 5 << 16)
 	put.call("scripted",[330,60,150,80],62)
 	var strokes := {"veins":between(Vector2i(30,305),Vector2i(300,307)),"cutaway":between(Vector2i(50,192),Vector2i(120,192)),"wear":between(Vector2i(340,80),Vector2i(470,100)),"curtain":between(Vector2i(40,60),Vector2i(300,90)),
-		"moss":between(Vector2i(30,275),Vector2i(470,260)),"ferns":between(Vector2i(30,170),Vector2i(140,170)),"arch":between(Vector2i(200,280),Vector2i(330,280))}
+		"moss":between(Vector2i(30,275),Vector2i(470,260)),"ferns":between(Vector2i(30,170),Vector2i(140,170)),"arch":between(Vector2i(200,280),Vector2i(330,280)),
+		"lichen":between(Vector2i(30,298),Vector2i(300,298)),"cavity":between(Vector2i(160,62),Vector2i(280,62)),"trim":between(Vector2i(30,186),Vector2i(130,186)),
+		"tendrils":between(Vector2i(40,60),Vector2i(300,90)),"cover":between(Vector2i(30,275),Vector2i(470,260)),"crystals":between(Vector2i(60,280),Vector2i(300,280))}
 	var lock := Rect2i(260,120,16,20)
 	for id: String in Brush.KINDS:
 		var recipe := drawn(id,strokes.get(id,between(Vector2i(180,150),Vector2i(330,160))),{"roof":180.0} if id == "ferns" else {})
 		recipe.avoid = [[240,155,8]]
+		if id in ["roots","truss","canopy"]: recipe.curves = {"width":[[0.0,0.4],[0.3,1.5],[1.0,0.7]],"shade":[[0.0,0.2],[1.0,1.8]]}
+		if id == "roots": recipe.joint = {"start":{"at":[180,150],"way":[0,1],"half":20,"bore":false}}
 		if id in Brush.RAMPED or Brush.fresh(id).params.has("width"): recipe.ramps = {"width":[0.6,1.0,1.4]}
 		var sheets := func(layer: String) -> Image: return flat.image(layer)
 		var first := Brush.make(recipe,sheets,func(_l: String) -> Array: return [lock])
@@ -51,7 +55,7 @@ func paper_() -> bool:
 		for how: Array in WAYS:
 			var world := {"play":turned_image(flat.image("play"),how[0],how[1]),"scripted":turned_image(flat.image("scripted"),how[0],how[1])}
 			var piece: Dictionary = Assembly.turned(first.asset,how[0],how[1]).asset
-			if how != [0,false] and not (piece.recipe.get("frame") == {"turns":how[0],"mirror":how[1]} and int(piece.recipe.version) == 2): wrong.append([how,"frame"])
+			if how != [0,false] and not (piece.recipe.get("frame") == {"turns":how[0],"mirror":how[1]} and int(piece.recipe.version) >= 2): wrong.append([how,"frame"])
 			var moved := func(r: Rect2i) -> Rect2i:
 				var b := Assembly.map_box([r.position.x,r.position.y,r.size.x,r.size.y],size,how[0],how[1])
 				return Rect2i(b[0]+SHIFT.x,b[1]+SHIFT.y,b[2],b[3])
