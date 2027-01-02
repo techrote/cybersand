@@ -160,6 +160,15 @@ func mark(entry: Dictionary, on: bool) -> void:
 	_marks.save(INDEX)
 
 
+func choice(name_: String, otherwise: Variant) -> Variant: return _marks.get_value("choices",name_,otherwise)
+
+
+func keep_choice(name_: String, value: Variant) -> void:
+	_marks.set_value("choices",name_,value)
+	DirAccess.make_dir_recursive_absolute(FOLDER)
+	_marks.save(INDEX)
+
+
 ## Brush numbers, by name.
 func recipes() -> Dictionary: return _marks.get_value("recipes","kept",{}).duplicate(true)
 

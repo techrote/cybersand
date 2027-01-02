@@ -68,6 +68,7 @@ var left_out: Array = []
 var swaps := {}                     # stock painted over, "layer:value" -> value
 var policy: Dictionary = Placement.POLICY.duplicate()
 var shelf := {}                     # where the piece in hand came from: {title, digest}
+var expert := false                 # every number and the detail of every page
 var linked := false                 # placed copies remember that
 var corner := NOWHERE
 var nudge := Vector2i.ZERO
@@ -172,6 +173,7 @@ func mount(s: Control, bench: Control) -> void:
 	overlay.hide()
 	var head := _row(self)
 	studio._title(head,"Worldsmith").size_flags_horizontal = SIZE_EXPAND_FILL
+	_ui.expert = _button(head,"Expert",func() -> void: set_expert(_ui.expert.button_pressed),"Show every number, ramps, layers and the detail of each page",true)
 	_button(head,"← Draw",close,"Back to the drawing tools. The selection is kept.")
 	var bar := GridContainer.new()
 	bar.columns = 4
@@ -192,6 +194,16 @@ func mount(s: Control, bench: Control) -> void:
 	checks.build(_pages.check)
 	variants.build(_pages.try)
 	wb.paint_editor.cells_operation_finished.connect(_answered)
+	if library.choice("expert",false): set_expert(true)
+
+
+func set_expert(on: bool) -> void:
+	expert = on
+	library.keep_choice("expert",on)
+	_ui.expert.set_pressed_no_signal(on)
+	_shape_key = 0
+	brushes._params()
+	_sync()
 
 
 func active() -> bool: return opened and is_visible_in_tree() and not studio.scene_mode

@@ -43,6 +43,9 @@ const CABLE := 314 | 100 << 16
 const AMBER := 314 | 99 << 16
 
 const PLANES := ["play","scripted","background"]
+const RAMPED := ["width","density","long","space"]
+const MOST_ALSO := 4
+const MOST_AVOID := 200
 const MOST_PATH := 400
 const MOST_AREA := 786432
 const REACH := 200                  # how far a brush may look for ground
@@ -65,6 +68,9 @@ const KINDS := {
 	"masonry":["Broken masonry","Industrial","bear","Courses that end where a brick ends, bars showing at the break."],
 	"cutaway":["Cutaway","Industrial","open","Opens what is there with a torn edge, and shows what is behind."],
 	"wear":["Wear","Industrial","tone","Rust, soot and damp on what is there, heavier under edges."],
+	"passage":["Drawn passage","Organic","bore","An open way with woven walls, as wide as you like and along any line. Level ends join Root passages."],
+	"pipe":["Drawn pipe","Industrial","bore","An open pipe along any line, strapped to the wall behind. Level ends of its size join a water main."],
+	"tiles":["Tiled panel","Industrial","dress","Glazed tiles on a grid. Some are gone, and the mesh shows."],
 }
 const WIDTH := ["width","Width",2.0,96.0,18.0,1.0]
 const TAPER := ["taper","Thins to",0.0,1.0,0.25,0.05]
@@ -82,7 +88,7 @@ static func params(id: String) -> Array:
 		out[4] = start
 		return out
 	match id:
-		"roots": return [WIDTH,TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
+		"roots": return [WIDTH,["hug","Follows the ground",0.0,1.0,0.0,0.05],TAPER,["branch","Branches",0.0,1.0,0.55,0.05],set_.call(LONG,100.0),VARY,LEAN]
 		"arch": return [WIDTH,["bow","Bow",0.0,2.0,0.7,0.05],["foot","Feet",1.0,3.0,1.8,0.1],VARY]
 		"curtain": return [set_.call(LONG,80.0),set_.call(DENSITY,0.5),set_.call(SPACE,9.0),["thick","Thickest",1.0,8.0,3.0,0.5],VARY,LEAN]
 		"canopy": return [set_.call(WIDTH,46.0),DENSITY,["leaf","Leaf",3.0,14.0,7.0,1.0],VARY,LEAN]
@@ -97,12 +103,15 @@ static func params(id: String) -> Array:
 		"plates": return [set_.call(WIDTH,16.0),set_.call(SPACE,32.0),["rust","Rust",0.0,1.0,0.25,0.05]]
 		"masonry": return [set_.call(WIDTH,30.0),["torn","Torn edge",0.0,1.0,0.5,0.05],["bars","Bars",0.0,1.0,0.5,0.05],VARY]
 		"cutaway": return [set_.call(WIDTH,40.0),["torn","Torn edge",0.0,1.0,0.5,0.05],["bars","Bars",0.0,1.0,0.5,0.05]]
+		"passage": return [set_.call(WIDTH,44.0),["wall","Wall",5.0,24.0,11.0,1.0],VARY,["bare","Hanging roots",0.0,1.0,0.5,0.05]]
+		"pipe": return [["width","Bore",4.0,48.0,12.0,2.0],["wall","Wall",2.0,8.0,4.0,1.0],set_.call(SPACE,48.0),["rust","Rust",0.0,1.0,0.3,0.05]]
+		"tiles": return [set_.call(WIDTH,48.0),["tile","Tile",6.0,20.0,10.0,1.0],set_.call(DENSITY,0.8),VARY]
 		"wear": return [set_.call(WIDTH,50.0),DENSITY,FALL,["runs","Runs down",0.0,80.0,24.0,2.0]]
 	return []
 
 
 ## The layer a recipe draws on. Roots may stand on Play, or only show behind it.
-static func plane_of(recipe: Dictionary) -> String: return recipe.get("plane","play" if KINDS[recipe.brush][2] in ["bear","open","tone"] else "scripted")
+static func plane_of(recipe: Dictionary) -> String: return recipe.get("plane","play" if KINDS[recipe.brush][2] in ["bear","open","tone","bore"] else "scripted")
 
 
 static func fresh(id: String) -> Dictionary:
@@ -118,6 +127,18 @@ static func problem(recipe: Variant) -> String:
 		var v: Variant = recipe.params.get(row[0])
 		if not (v is float or v is int) or not is_finite(v) or v < row[2] or v > row[3]: return "%s is out of range." % row[1]
 	if recipe.has("plane") and (KINDS[recipe.brush][2] not in ["bear","dress"] or recipe.plane not in PLANES): return "It cannot be drawn on that layer."
+	var ramps: Variant = recipe.get("ramps",{})
+	if not ramps is Dictionary: return "The ramps cannot be read."
+	for key: Variant in ramps: if key not in RAMPED or not ramps[key] is Array or ramps[key].size() != 3 or not ramps[key].all(func(n: Variant) -> bool: return (n is float or n is int) and n >= 0.0 and n <= 2.0): return "The ramps cannot be read."
+	var also: Variant = recipe.get("also",[])
+	if not also is Array or also.size() > MOST_ALSO: return "A stroke carries up to %d more layers." % MOST_ALSO
+	for row: Variant in also:
+		if not row is Dictionary or not row.get("params") is Dictionary or row.get("brush") not in KINDS or KINDS[row.brush][2] not in ["bear","dress","tone"] or not (row.get("seed",0) is int or row.get("seed",0) is float): return "A layer of this stroke cannot be read."
+		for one: Array in params(row.brush):
+			var v: Variant = row.params.get(one[0])
+			if not (v is float or v is int) or not is_finite(v) or v < one[2] or v > one[3]: return "%s is out of range." % one[1]
+	var avoid: Variant = recipe.get("avoid",[])
+	if not avoid is Array or avoid.size() > MOST_AVOID or not avoid.all(func(c: Variant) -> bool: return c is Array and c.size() == 3 and c.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n))): return "What is kept clear cannot be read."
 	for p: Variant in recipe.path: if not p is Array or p.size() != 3 or not p.all(func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)): return "The stroke cannot be read."
 	return ""
 
@@ -132,8 +153,22 @@ var shut := {}                      # layer -> cells an author protected
 var noise := FastNoiseLite.new()
 var dice := RandomNumberGenerator.new()
 var at := {}                        # the recipe's numbers
-var line: Array = []                # the path, evenly stepped: [Vector2, pressure 0–1, how far 0–1, direction]
+var line: Array = []                # the path, evenly stepped: [Vector2, pressure 0–1, how far 0–1, direction, width factor]
 var far := 0.0                      # its length
+var ramps := {}                     # a number's factor at the start, the middle and the end
+var zones: Array = []               # where what is drawn is fixed to the wall behind
+var ends: Array = []                # openings or faces another piece may join
+
+
+## A number of the recipe as it is at this point of the stroke.
+func _v(key: String, t: float) -> float:
+	return float(at[key])*_ramp(key,t)
+
+
+func _ramp(key: String, t: float) -> float:
+	if not ramps.has(key): return 1.0
+	var r: Array = ramps[key]
+	return lerpf(r[0],r[1],smoothstep(0.0,0.5,t)) if t < 0.5 else lerpf(r[1],r[2],smoothstep(0.5,1.0,t))
 
 
 func _solid(x: int, y: int) -> bool:
@@ -191,7 +226,11 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 	for p: Array in recipe.path:
 		low = low.min(Vector2(p[0],p[1]))
 		high = high.max(Vector2(p[0],p[1]))
-	var room := int(maxf(float(at.get("width",20.0))*1.6,float(at.get("long",0.0))*1.3)+24.0)
+	ramps = recipe.get("ramps",{})
+	var most := 1.0
+	for key: String in ramps: most = maxf(most,ramps[key].max())
+	var room := int(most*maxf(float(at.get("width",20.0))*1.6,float(at.get("long",0.0))*1.3)+24.0)
+	if recipe.brush in ["passage","pipe"]: room += int(at.wall)+8
 	if recipe.brush in ["curtain","moss","ferns","rocks","sediment","arch"]: room = maxi(room,REACH if recipe.brush != "moss" else 60)
 	if recipe.brush == "arch": room = maxi(room,int(low.distance_to(high)*float(at.bow)*0.6)+40)
 	if recipe.brush in ["cables","wear"]: room += int(at.get("sag",0.0)+at.get("runs",0.0))
@@ -213,14 +252,80 @@ func _make(recipe: Dictionary, sheets: Callable, locks: Callable) -> Dictionary:
 				held.resize(size.x*size.y)
 				shut[id] = held
 			for y: int in range(cut.position.y-area.position.y,cut.end.y-area.position.y): for x: int in range(cut.position.x-area.position.x,cut.end.x-area.position.x): shut[id][y*size.x+x] = 1
+	for spot: Array in recipe.get("avoid",[]):
+		for id: String in ["play","scripted"]:
+			if not shut.has(id):
+				var held := PackedByteArray()
+				held.resize(size.x*size.y)
+				shut[id] = held
+			var c := Vector2(spot[0],spot[1])-Vector2(area.position)
+			var r := float(spot[2])
+			for y: int in range(maxi(0,int(c.y-r)),mini(size.y,int(c.y+r)+1)): for x: int in range(maxi(0,int(c.x-r)),mini(size.x,int(c.x+r)+1)): if Vector2(x,y).distance_to(c) <= r: shut[id][y*size.x+x] = 1
 	noise.seed = int(recipe.seed)*7919
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = 0.1
 	noise.fractal_octaves = 2
 	dice.seed = int(recipe.seed)*104729+KINDS.keys().find(recipe.brush)
 	_steps(recipe.path)
+	if recipe.brush in ["passage","pipe"]: _true_ends()
 	call("_"+str(recipe.brush))
+	for row: Dictionary in recipe.get("also",[]): _with(row)
 	return _finish(recipe)
+
+
+## Another brush over the same stroke, which finds what was just drawn as its ground. It grows on
+## it, hangs from it, or wears it. A layer that only tones keeps to this stroke's own cells.
+func _with(row: Dictionary) -> void:
+	var next: RefCounted = load("res://scripts/worldsmith/brush.gd").new()
+	next.at = row.params
+	next.area = area
+	next.size = size
+	next.shut = shut
+	next.ramps = ramps
+	next.far = far
+	next.line = line
+	next.noise.noise_type = noise.noise_type
+	next.noise.frequency = noise.frequency
+	next.noise.fractal_octaves = noise.fractal_octaves
+	next.noise.seed = int(row.get("seed",1))*7919+13
+	next.dice.seed = int(row.get("seed",1))*104729+KINDS.keys().find(row.brush)
+	for id: String in layers:
+		next.ground[id] = ground[id].duplicate()
+		for i: int in size.x*size.y:
+			var v: int = layers[id][i]
+			if v < 0: continue
+			next.ground[id][i*3] = v & 255
+			next.ground[id][i*3+1] = v >> 8 & 255
+			next.ground[id][i*3+2] = v >> 16 & 255
+		var mine := PackedInt32Array()
+		mine.resize(size.x*size.y)
+		mine.fill(-1)
+		next.layers[id] = mine
+	next.call("_"+str(row.brush))
+	var tone: bool = KINDS[row.brush][2] == "tone"
+	for id: String in layers:
+		for i: int in size.x*size.y: if next.layers[id][i] >= 0 and (not tone or layers[id][i] > 0): layers[id][i] = next.layers[id][i]
+
+
+## The last cells at each end run level or plumb, when the hand nearly did, so that the face there
+## is the exact section and another piece can meet it.
+func _true_ends() -> void:
+	var straight := mini(18,line.size()/3)
+	if straight < 6: return
+	for side: int in 2:
+		var tip: Vector2 = line[0][0] if side == 0 else line[-1][0]
+		var inner: Vector2 = line[straight*2][0] if side == 0 else line[-1-straight*2][0]
+		var way := (tip-inner).normalized()
+		var axis := Vector2(signf(way.x),0) if absf(way.x) > absf(way.y) else Vector2(0,signf(way.y))
+		if way.dot(axis) < 0.9: continue
+		tip = tip.round()
+		for i: int in straight*2:
+			var n: int = i if side == 0 else line.size()-1-i
+			var on := tip-axis*i
+			line[n][0] = on if i < straight else on.lerp(line[n][0],smoothstep(0.0,1.0,float(i-straight)/straight))
+			line[n][3] = (-axis if side == 0 else axis) if i < straight else line[n][3]
+			line[n][4] = lerpf(line[0 if side == 0 else -1][4],line[n][4],smoothstep(0.0,1.0,clampf(float(i-straight)/straight,0.0,1.0)))
+		ends.append([tip,axis,line[0 if side == 0 else -1][4]])
 
 
 # The path as the hand meant it: evenly stepped, without the hand's tremor.
@@ -240,7 +345,7 @@ func _steps(path: Array) -> void:
 		var a: Vector3 = points[maxi(0,i-3)]
 		var b: Vector3 = points[mini(points.size()-1,i+3)]
 		var way := Vector2(b.x-a.x,b.y-a.y)
-		line.append([Vector2(points[i].x,points[i].y),points[i].z,i/maxf(1.0,far),way.normalized() if way.length() > 0.01 else Vector2.RIGHT])
+		line.append([Vector2(points[i].x,points[i].y),points[i].z,i/maxf(1.0,far),way.normalized() if way.length() > 0.01 else Vector2.RIGHT,_ramp("width",i/maxf(1.0,far))])
 
 
 func _finish(recipe: Dictionary) -> Dictionary:
@@ -277,8 +382,29 @@ func _finish(recipe: Dictionary) -> Dictionary:
 	asset.origin = [box.size.x/2,box.size.y/2]
 	asset.provenance = {"map":"Drawn with "+KINDS[recipe.brush][0],"seed":int(recipe.seed)}
 	asset.recipe = recipe.duplicate(true)
+	_join(asset,recipe,box)
 	var why := Assembly.problem(asset)
 	return {"error":why} if not why.is_empty() else {"asset":Assembly.canonical(asset),"at":area.position+low}
+
+
+# What a drawn run is to others: its open ends, and what holds it up.
+func _join(asset: Dictionary, recipe: Dictionary, box: Rect2i) -> void:
+	for n: int in zones.size():
+		var cut: Rect2i = zones[n].intersection(box)
+		if not cut.has_area() or asset.structures.regions.size() >= 64: continue
+		asset.structures.regions.append({"id":"strap %d" % (n+1),"box":[cut.position.x-box.position.x,cut.position.y-box.position.y,cut.size.x,cut.size.y],"fixed":true})
+	for n: int in ends.size():
+		var tip: Vector2 = ends[n][0]-Vector2(box.position)
+		var axis: Vector2 = ends[n][1]
+		var facing: String = Assembly.FACINGS[[Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP].find(axis)]
+		var bore := maxi(2,roundi(float(at.width)*ends[n][2]/2.0)*2)
+		# The middle is the line between two cells. A socket names the nearer one.
+		var spot := Vector2i((tip+axis*0.5).floor())-(Vector2i.DOWN if axis.x != 0.0 else Vector2i.RIGHT)
+		if axis.x < 0.0 or axis.y < 0.0: spot -= Vector2i(axis)
+		if axis.x > 0.0 or axis.y > 0.0: spot -= Vector2i(axis)
+		if not Rect2i(Vector2i.ZERO,box.size).has_point(spot): continue
+		var family := "root passage" if recipe.brush == "passage" and bore == 44 else "main" if recipe.brush == "pipe" and bore == 12 else "%s %d" % [recipe.brush,bore]
+		asset.sockets.append({"id":"end %d" % (n+1),"at":[spot.x,spot.y],"facing":facing,"kind":"pipe","family":family,"span":bore,"stock":"any"})
 
 
 # ---- wood ------------------------------------------------------------------------------------
@@ -339,7 +465,12 @@ func _roots() -> void:
 		var row: Array = line[i]
 		var swell := 1.0+_rough(i,11.0,60.0)*0.3*float(at.vary)
 		var side: Vector2 = row[3].orthogonal()
-		main.append([row[0]+side*_rough(i,70.0,90.0)*half*0.9*float(at.vary),maxf(0.7,half*lerpf(1.0,float(at.taper),row[2])*swell*lerpf(0.35,1.0,row[1]))])
+		main.append([_hugged(row[0],half)+side*_rough(i,70.0,90.0)*half*0.9*float(at.vary),maxf(0.7,half*lerpf(1.0,float(at.taper),row[2])*swell*lerpf(0.35,1.0,row[1])*float(row[4]))])
+	# Wood does not turn a corner in one step.
+	if float(at.get("hug",0.0)) > 0.0:
+		for turn: int in 5:
+			var soft := main.map(func(m: Array) -> Vector2: return m[0]) as Array
+			for i: int in range(1,main.size()-1): main[i][0] = (soft[i-1]+soft[i]*2.0+soft[i+1])/4.0
 	# Branches first, so the limb they leave lies over them.
 	var n := 0
 	var next := 20.0+dice.randf()*20.0
@@ -352,7 +483,7 @@ func _roots() -> void:
 		var side := 1.0 if dice.randf() < 0.62 else -1.0
 		if way.x < 0.0: side = -side
 		var wide: float = main[i][1]*dice.randf_range(0.34,0.6)
-		var long := float(at.long)*dice.randf_range(0.5,1.25)*lerpf(1.0,0.6,float(i)/main.size())
+		var long := _v("long",float(i)/main.size())*dice.randf_range(0.5,1.25)*lerpf(1.0,0.6,float(i)/main.size())
 		if main.size()-i > 24 and dice.randf() < 0.32:
 			# It leaves and comes back, and something can be seen between.
 			var back := mini(main.size()-2,i+int(dice.randf_range(12,24)))
@@ -370,6 +501,19 @@ func _roots() -> void:
 			_limb(_wander(twig[k][0],way.rotated(side*dice.randf_range(-0.2,1.5)),long*0.5,twig[k][1]*0.7,0.5,n*8.1),"play",n*6.0)
 		_limb(twig,"play",n*2.9)
 	_limb(main,"play",1.0)
+
+
+# Towards the nearest ground within reach, by as much as the recipe says, and lying on it.
+func _hugged(p: Vector2, half: float) -> Vector2:
+	var much := float(at.get("hug",0.0))
+	if much <= 0.0: return p
+	var best := Vector2.INF
+	for way: Vector2i in [Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP]:
+		var got: Variant = _surface(p,way,72)
+		if got == null: continue
+		var on := Vector2(got)+Vector2(0.5,0.5)-Vector2(way)*half*0.45
+		if best == Vector2.INF or on.distance_to(p) < best.distance_to(p): best = on
+	return p if best == Vector2.INF else p.lerp(best,much*(1.0-smoothstep(28.0,70.0,best.distance_to(p))))
 
 
 func _arch() -> void:
@@ -407,13 +551,13 @@ func _curtain() -> void:
 	var n := 0
 	for row: Array in line:
 		if row[2]*far < next: continue
-		next = row[2]*far+maxf(1.5,float(at.space)*dice.randf_range(0.3,1.5))
+		next = row[2]*far+maxf(1.5,_v("space",row[2])*dice.randf_range(0.3,1.5))
 		n += 1
 		# Strands come in groves, with real gaps between.
-		if _rough(row[2]*far,500.0,90.0)*0.5+0.5 > float(at.density)+dice.randf()*0.25: continue
+		if _rough(row[2]*far,500.0,90.0)*0.5+0.5 > _v("density",row[2])+dice.randf()*0.25: continue
 		var top: Variant = _surface(row[0]+Vector2(dice.randf_range(-3,3),0),Vector2i.UP,REACH)
 		if top == null: continue
-		var long := float(at.long)*lerpf(1.0,dice.randf_range(0.2,1.3),float(at.vary))*(0.72+0.5*_rough(row[2]*far,900.0,140.0))*lerpf(0.4,1.0,row[1])
+		var long := _v("long",row[2])*lerpf(1.0,dice.randf_range(0.2,1.3),float(at.vary))*(0.72+0.5*_rough(row[2]*far,900.0,140.0))*lerpf(0.4,1.0,row[1])*float(row[4])
 		var wide := float(at.thick)*dice.randf_range(0.35,1.0)
 		var phase := dice.randf()*TAU
 		for y: int in int(long):
@@ -451,17 +595,20 @@ func _canopy() -> void:
 	var count := int(far/maxf(4.0,half*0.34))+2
 	for n: int in count:
 		var row: Array = line[clampi(int((n+dice.randf_range(-0.4,0.4))/count*line.size()),0,line.size()-1)]
-		if dice.randf() > float(at.density)+0.25: continue
-		var reach := half*lerpf(0.5,dice.randf_range(0.2,1.0),float(at.vary))*lerpf(0.4,1.0,row[1])
+		if dice.randf() > _v("density",row[2])+0.25: continue
+		var reach := half*lerpf(0.5,dice.randf_range(0.2,1.0),float(at.vary))*lerpf(0.4,1.0,row[1])*float(row[4])
 		var middle: Vector2 = row[0]+Vector2(dice.randf_range(-half,half)*0.5,dice.randf_range(-0.55,0.75)*half)
-		var leaves := int(reach*2.1*float(at.density))+3
+		var leaves := int(reach*2.1*_v("density",row[2]))+3
 		var tone: int = [LEAF,LEAF,MOSS,BLOOM][0 if _rough(middle.x,middle.y,70.0) < 0.25 else dice.randi_range(1,3)]
 		for k: int in leaves:
 			var a := dice.randf()*TAU
 			var p := middle+Vector2(cos(a),sin(a)*0.62)*reach*sqrt(dice.randf())
 			if _solid(int(p.x),int(p.y)): continue
 			var droop := PI*0.5+(p.x-middle.x)/maxf(reach,1.0)*-1.05+dice.randf_range(-0.5,0.5)+deg_to_rad(float(at.lean))
-			_leaf(p,droop,float(at.leaf)*dice.randf_range(0.6,1.25),tone if dice.randf() < 0.82 else MOSS if tone != MOSS else LEAF,MOSS if tone != MOSS else LEAF)
+			var high := clampf((middle.y-p.y)/maxf(reach*0.62,1.0)*0.5+0.5,0.0,1.0)
+			var front := float(k)/leaves
+			var ink: int = MOSS if front < 0.42 else tone if front < 0.9 or high < 0.55 else BLOOM if dice.randf() < 0.45 else LEAF
+			_leaf(p,droop,float(at.leaf)*dice.randf_range(0.6,1.25)*(1.1 if front < 0.42 else 0.9),ink,LEAF if ink == MOSS else MOSS)
 
 
 func _moss() -> void:
@@ -474,7 +621,7 @@ func _moss() -> void:
 			seen[x] = true
 			var foot: Variant = _surface(Vector2(x+0.5,row[0].y),Vector2i.DOWN,int(half)+24)
 			if foot == null: continue
-			var thick := _rough(x,foot.y,34.0)*0.5+0.5-(1.0-float(at.density))
+			var thick := _rough(x,foot.y,34.0)*0.5+0.5-(1.0-_v("density",row[2]))
 			if thick <= 0.0: continue
 			var tall := clampi(roundi(float(at.tall)*thick*2.0*lerpf(1.0,dice.randf_range(0.5,1.4),float(at.vary))),1,int(at.tall))
 			for y: int in tall: if not _solid(x,foot.y-y): _put("scripted",x,foot.y-y,MOSS if y < tall-1 or tall == 1 else LEAF if dice.randf() < 0.85 else BLOOM)
@@ -488,15 +635,15 @@ func _ferns() -> void:
 	var next := 0.0
 	for row: Array in line:
 		if row[2]*far < next: continue
-		next = row[2]*far+float(at.space)*dice.randf_range(0.5,1.6)
-		if dice.randf() > float(at.density)+0.2: continue
+		next = row[2]*far+maxf(2.0,_v("space",row[2]))*dice.randf_range(0.5,1.6)
+		if dice.randf() > _v("density",row[2])+0.2: continue
 		var foot: Variant = _surface(row[0],Vector2i.DOWN,REACH/2)
 		if foot == null: continue
 		# Nothing overhead, nothing here. The closer the roof, the better it grows.
 		var roof := -1
 		for y: int in range(1,int(at.roof)): if foot.y-y >= 0 and _solid(foot.x,foot.y-y): roof = y; break
 		if roof < 6: continue
-		var tall := minf(float(at.tall)*lerpf(1.0,dice.randf_range(0.45,1.2),float(at.vary))*(1.15-float(roof)/float(at.roof)*0.6),roof*0.8)*lerpf(0.4,1.0,row[1])
+		var tall := minf(float(at.tall)*lerpf(1.0,dice.randf_range(0.45,1.2),float(at.vary))*(1.15-float(roof)/float(at.roof)*0.6),roof*0.8)*lerpf(0.4,1.0,row[1])*float(row[4])
 		var fronds := dice.randi_range(4,7)
 		for f: int in fronds:
 			var lean := lerpf(-1.15,1.15,(f+dice.randf_range(0.2,0.8))/fronds)+deg_to_rad(float(at.lean))
@@ -523,9 +670,9 @@ func _rocks() -> void:
 	var half := float(at.width)*0.5
 	while next <= far:
 		var row: Array = line[mini(line.size()-1,int(next))]
-		next += float(at.space)*dice.randf_range(0.6,1.5)
+		next += maxf(3.0,_v("space",row[2]))*dice.randf_range(0.6,1.5)
 		var foot: Variant = _surface(row[0]+Vector2(0,dice.randf_range(-4,4)),Vector2i.DOWN,REACH)
-		var r := half*lerpf(1.0,dice.randf_range(0.3,1.25),float(at.vary))*lerpf(0.4,1.0,row[1])
+		var r := half*lerpf(1.0,dice.randf_range(0.3,1.25),float(at.vary))*lerpf(0.4,1.0,row[1])*float(row[4])
 		var middle: Vector2 = Vector2(foot.x,foot.y+1.0-r*dice.randf_range(0.25,0.6)) if foot != null else row[0]
 		var sides := dice.randi_range(5,8)
 		var shape := PackedVector2Array()
@@ -570,7 +717,7 @@ func _sediment() -> void:
 		var foot: Variant = _surface(row[0],Vector2i.DOWN,REACH)
 		if foot == null: continue
 		feet[x] = foot.y+1
-		tops[x] = maxf(foot.y+1-float(at.width)*lerpf(0.4,1.0,row[1]),row[0].y-float(at.width)*0.5)+_rough(x,40.0,60.0)*3.0*float(at.vary)
+		tops[x] = maxf(foot.y+1-float(at.width)*lerpf(0.4,1.0,row[1])*float(row[4]),row[0].y-float(at.width)*0.5)+_rough(x,40.0,60.0)*3.0*float(at.vary)
 	if tops.is_empty(): return
 	var keys := tops.keys()
 	keys.sort()
@@ -691,7 +838,7 @@ func _ribs() -> void:
 		var row: Array = line[mini(line.size()-1,int(next))]
 		next += float(at.space)
 		var side: Vector2 = row[3].orthogonal()
-		var reach := half*lerpf(1.0,float(at.taper),absf(row[2]*2.0-1.0))*lerpf(0.5,1.0,row[1])
+		var reach := half*lerpf(1.0,float(at.taper),absf(row[2]*2.0-1.0))*lerpf(0.5,1.0,row[1])*float(row[4])
 		for y: int in range(floori(row[0].y-reach-thick),ceili(row[0].y+reach+thick)):
 			for x: int in range(floori(row[0].x-reach-thick),ceili(row[0].x+reach+thick)):
 				var q: Vector2 = Vector2(x+0.5,y+0.5)-row[0]
@@ -761,7 +908,7 @@ func _band(half: float, ink: Callable, over := false) -> void:
 	var best := {}
 	for i: int in line.size():
 		var row: Array = line[i]
-		var wide := half*lerpf(0.45,1.0,row[1])
+		var wide := half*lerpf(0.45,1.0,row[1])*float(row[4])
 		var side: Vector2 = row[3].orthogonal()
 		for k: int in range(-ceili(wide*1.5),ceili(wide*1.5)+1):
 			var q: Vector2 = row[0]+side*k/1.5
@@ -775,7 +922,7 @@ func _band(half: float, ink: Callable, over := false) -> void:
 		var row: Array = line[best[c][1]]
 		var p := Vector2(c)+Vector2(0.5,0.5)
 		var off: float = row[3].cross(p-row[0])
-		if absf(off) > half*lerpf(0.45,1.0,row[1]): continue
+		if absf(off) > half*lerpf(0.45,1.0,row[1])*float(row[4]): continue
 		var value: int = ink.call(p,off,row[2]*far+(p-row[0]).dot(row[3]),row)
 		if value >= 0: _put("play",c.x,c.y,value)
 
@@ -853,7 +1000,7 @@ func _wear() -> void:
 				var c := Vector2i(x,y)
 				var d: float = Vector2(x+0.5,y+0.5).distance_to(row[0])/half
 				if d > 1.0: continue
-				var much := (1.0-pow(d,2.0)*float(at.fall))*lerpf(0.4,1.0,row[1])
+				var much := (1.0-pow(d,2.0)*float(at.fall))*lerpf(0.4,1.0,row[1])*float(row[4])
 				if not mark.has(c) or mark[c] < much: mark[c] = much
 	for c: Vector2i in mark:
 		if c.x < 0 or c.y < 1 or c.x >= size.x or c.y >= size.y: continue
@@ -869,3 +1016,142 @@ func _wear() -> void:
 		for k: int in int(float(at.runs)*(0.4+0.8*(_rough(c.x*2.0,7.0,6.0)*0.5+0.5))):
 			if c.y+k >= size.y or mark.get(Vector2i(c.x,c.y+k),0.0) <= 0.0: break
 			_tone(Vector2i(c.x,c.y+k),WEAR,0)
+
+
+# ---- runs along any line ---------------------------------------------------------------------
+
+## For every cell within `half` of the line: how far off it is, and where along. The nearest wins.
+func _near(half: float) -> Dictionary:
+	var best := {}
+	for i: int in line.size():
+		var row: Array = line[i]
+		var wide: float = half*maxf(float(row[4]),0.05)+float(at.wall)+3.0
+		# Where the line turns, the cells outside the turn lie between two of its steps.
+		var turn: float = line[i-1][3].angle_to(row[3]) if i > 0 else 0.0
+		var fans := 1+ceili(absf(turn)*wide*0.9)
+		for fan: int in fans:
+			var side: Vector2 = row[3].rotated(-turn*fan/fans).orthogonal()
+			for k: int in range(-ceili(wide*1.5),ceili(wide*1.5)+1):
+				var q: Vector2 = row[0]+side*(k/1.5)
+				for dx: int in [0,1]:
+					var c := Vector2i(floori(q.x)+dx,floori(q.y))
+					if c.x < 0 or c.y < 0 or c.x >= size.x or c.y >= size.y: continue
+					var d: float = (Vector2(c)+Vector2(0.5,0.5)).distance_to(row[0])
+					if not best.has(c) or best[c][0] > d: best[c] = [d,i]
+	return best
+
+
+# Nothing of a run reaches past the plane of a true end.
+func _past(p: Vector2) -> bool:
+	for e: Array in ends: if (p-e[0]).dot(e[1]) > 0.0 and (p-e[0]).length() < 120.0: return true
+	return false
+
+
+func _free(t: float) -> float:
+	var out := 1.0
+	for e: Array in ends: out = minf(out,smoothstep(0.0,16.0,(t if e[0].distance_to(line[0][0]) < 1.0 else 1.0-t)*far))
+	return out
+
+
+func _passage() -> void:
+	var half := float(at.width)*0.5
+	var wall := float(at.wall)
+	var near := _near(half)
+	for c: Vector2i in near:
+		var row: Array = line[near[c][1]]
+		var p := Vector2(c)+Vector2(0.5,0.5)
+		if _past(p): continue
+		var t: float = row[2]
+		var along := t*far
+		var free := _free(t)*float(at.vary)*2.0
+		var off: float = row[3].cross(p-row[0])
+		var d: float = near[c][0]
+		var bore: float = maxf(2.0,roundi(half*float(row[4])*lerpf(0.5,1.0,row[1])))
+		var inner := bore+free*(_rough(along,signf(off)*90.0,34.0)*3.4+_rough(along,signf(off)*300.0,13.0)*1.4)
+		var outer := bore+wall-free*absf(_rough(along,signf(off)*170.0,40.0))*wall*0.3
+		if d < inner: layers.play[c.y*size.x+c.x] = 0 if not (shut.has("play") and shut.play[c.y*size.x+c.x]) else -1; continue
+		if d >= outer: continue
+		var value := _bark((d-inner)/maxf(3.0,outer-inner),along,signf(off)*3.0+5.0)
+		# Moss where it can lie: under the way, in patches.
+		if (p-row[0]).y > d*0.72 and d < inner+2.6 and _rough(c.x,40.0,30.0) > 0.0: value = MOSS
+		_put("play",c.x,c.y,value)
+	if float(at.bare) <= 0.0: return
+	var next := 14.0
+	while next < far-14.0:
+		var row: Array = line[int(next)]
+		next += lerpf(70.0,12.0,float(at.bare))*dice.randf_range(0.5,1.5)
+		var top: Vector2 = row[0]-Vector2(0,half*float(row[4]))
+		var long: float = half*float(row[4])*dice.randf_range(0.3,1.1)
+		var lean := dice.randf_range(-0.25,0.25)
+		for y: int in int(long):
+			var x := top.x+lean*y+sin(y*0.16+next)*1.6
+			for dx: int in (2 if y < long*0.4 else 1): _put("scripted",int(x)+dx,int(top.y)+y-2,BARK if dx == 0 else TAR)
+
+
+func _pipe() -> void:
+	var half := float(at.width)*0.5
+	var wall := float(at.wall)
+	var step := maxf(16.0,float(at.space))
+	var near := _near(half)
+	for c: Vector2i in near:
+		var row: Array = line[near[c][1]]
+		var p := Vector2(c)+Vector2(0.5,0.5)
+		if _past(p): continue
+		var d: float = near[c][0]
+		var along: float = row[2]*far
+		var bore: float = maxf(1.0,roundi(half*float(row[4])))
+		var collar: bool = fposmod(along+step*0.5,step) < 5.0 or along < 3.0 or along > far-3.0
+		if d < bore:
+			if not (shut.has("play") and shut.play[c.y*size.x+c.x]): layers.play[c.y*size.x+c.x] = 0
+			_put("scripted",c.x,c.y,GREASE)
+			continue
+		if d >= bore+wall+(2.0 if collar else 0.0): continue
+		var lit: bool = (p-row[0]).y < 0.0 or ((p-row[0]).x < 0.0 and absf(row[3].y) > 0.8)
+		var value := TEAL if d > bore+1.0 else MATTE
+		if d >= bore+wall-1.0: value = PALE if lit else GREASE
+		elif _rough(along,signf(row[3].cross(p-row[0]))*50.0,26.0)*0.5+0.5 > 1.0-float(at.rust)*0.7: value = BURNT if lit else TEAL
+		if collar: value = STUDS if d < bore+wall+1.0 else SCORED
+		_put("play",c.x,c.y,value)
+	# Every other collar is a strap, bolted to the wall behind.
+	var n := 0
+	var on := step*0.5
+	while on < far:
+		n += 1
+		if n%2 == 1:
+			var row: Array = line[mini(line.size()-1,int(on)+2)]
+			var r := int(half*float(row[4])+wall)+2
+			zones.append(Rect2i(Vector2i(row[0])-Vector2i(r,r) if absf(row[3].x) < 0.9 and absf(row[3].y) < 0.9 else Vector2i(row[0])-(Vector2i(3,r) if absf(row[3].x) >= 0.9 else Vector2i(r,3)),Vector2i(r*2,r*2) if absf(row[3].x) < 0.9 and absf(row[3].y) < 0.9 else Vector2i(6,r*2) if absf(row[3].x) >= 0.9 else Vector2i(r*2,6)))
+		on += step
+
+
+func _tiles() -> void:
+	var half := float(at.width)*0.5
+	var tile := int(at.tile)
+	var done := {}
+	for row: Array in line:
+		for k: int in range(-ceili(half/tile*2.0),ceili(half/tile*2.0)+1):
+			var off := k*tile*0.5
+			if absf(off) > half*lerpf(0.45,1.0,row[1])*float(row[4]): continue
+			var w := Vector2i((row[0]+row[3].orthogonal()*off+Vector2(area.position)).floor())
+			done[Vector2i(floori(float(w.x)/tile),floori(float(w.y)/tile))] = row[2]
+	for cell: Vector2i in done:
+		var fate := RandomNumberGenerator.new()
+		fate.seed = hash([cell,dice.seed])
+		# They go in patches, and most from the edge.
+		var rim := 0
+		for way: Vector2i in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]: if not done.has(cell+way): rim += 1
+		var gone: bool = _rough(cell.x*tile,cell.y*tile,70.0)*0.5+0.5+rim*0.13+fate.randf()*0.2 > 0.35+_v("density",done[cell])*0.85
+		var from := cell*tile-area.position
+		# One glaze, going dark in patches where damp has been, and now and then a tile from another batch.
+		var damp := _rough(cell.x*tile,cell.y*tile+900.0,110.0)*0.5+0.5+fate.randf_range(-0.08,0.08)
+		var tone: int = 57 | 10 << 16 if damp < 1.0-float(at.vary)*0.55 else 57 | 125 << 16
+		if fate.randf() < float(at.vary)*0.05: tone = 57 | 9 << 16
+		for y: int in tile:
+			for x: int in tile:
+				var value := tone
+				if x == 0 or y == 0: value = GRIME
+				if gone:
+					if rim >= 2: continue
+					value = MESH if (x+cell.x*tile)%8 > 1 and (y+cell.y*tile)%8 > 1 else OXIDE
+				_put("scripted",from.x+x,from.y+y,value)
+

@@ -39,7 +39,8 @@ func recipes() -> bool:
 		"canopy":between(Vector2i(220,180),Vector2i(400,170)),"moss":between(Vector2i(30,320),Vector2i(600,290)),"ferns":between(Vector2i(30,320),Vector2i(400,320)),
 		"rocks":between(Vector2i(40,330),Vector2i(380,330)),"sediment":between(Vector2i(230,320),Vector2i(330,325)),"veins":between(Vector2i(30,360),Vector2i(400,362)),
 		"cladding":between(Vector2i(420,100),Vector2i(600,100)),"ribs":between(Vector2i(220,140),Vector2i(390,150)),"cables":between(Vector2i(350,80),Vector2i(600,90)),
-		"plates":between(Vector2i(200,240),Vector2i(400,240)),"masonry":between(Vector2i(210,280),Vector2i(390,280)),"cutaway":between(Vector2i(60,212),Vector2i(140,212)),"wear":between(Vector2i(430,90),Vector2i(570,110))}
+		"plates":between(Vector2i(200,240),Vector2i(400,240)),"masonry":between(Vector2i(210,280),Vector2i(390,280)),"cutaway":between(Vector2i(60,212),Vector2i(140,212)),"wear":between(Vector2i(430,90),Vector2i(570,110)),
+		"passage":between(Vector2i(30,360),Vector2i(400,362)),"pipe":between(Vector2i(210,120),Vector2i(400,122)),"tiles":between(Vector2i(220,200),Vector2i(400,210))}
 	for id: String in Brush.KINDS:
 		var recipe := drawn(id,strokes[id],{"roof":130.0} if id == "ferns" else {})
 		var started := Time.get_ticks_usec()
@@ -64,6 +65,7 @@ func recipes() -> bool:
 					var was: Color = flat.image(row[0]).get_pixelv(c)
 					if (was.r8 | was.g8 << 8) != CyberMaterialFinish.material_of(row[1][i]) and what == "tone": turned += 1
 		if what == "tone": check(turned == 0,"%s never changes what a thing is / %d" % [id,turned])
+		if what == "bore": check(not got.asset.play.carve.is_empty() and not got.asset.play.cells.is_empty() and got.asset.sockets.size() == 2,id+" has a wall, a way through it and two open ends / %d" % got.asset.sockets.size())
 		if what == "dress": check(got.asset.play.cells.is_empty(),id+" puts nothing on Play")
 		if what == "bear": check(got.asset.rear.is_empty() and not got.asset.play.cells.is_empty(),id+" is solid")
 		if id in ["rocks","sediment","plates","masonry","ribs"]: check(into == 0,"%s stops at what is there / %d" % [id,into])
@@ -118,6 +120,7 @@ func recipes() -> bool:
 	check(thick.call({"width":16.0},level) == [16,16,16] or thick.call({"width":16.0},level) == [17,17,17],"sixteen wide is sixteen wide / %s" % [thick.call({"width":16.0},level)])
 	var ramp: Array = thick.call({"width":30.0},[[210,240,0.0],[300,240,0.5],[390,240,1.0]])
 	check(ramp[0] < ramp[1] and ramp[1] < ramp[2],"pressure ramps smoothly / %s" % [ramp])
+	deeper(flat,sheets,none)
 	# Every kept recipe works, and bad ones are refused.
 	for name_: String in BrushPageOf.bundled():
 		var row: Dictionary = BrushPageOf.bundled()[name_]
@@ -130,6 +133,66 @@ func recipes() -> bool:
 		check(Brush.make(wrong,sheets,none).has("error"),"refused: a strange "+bad[0])
 	check(Brush.make(drawn("roots",strokes.roots,{"width":4000.0}),sheets,none).has("error"),"refused: out of range")
 	return failures.is_empty()
+
+
+## Ramps, layers, places kept clear, lines that follow the ground, and ends that meet a kit.
+func deeper(flat: Flat, sheets: Callable, none: Callable) -> void:
+	var tall := func(got: Dictionary, part: float) -> int:
+		var s := Assembly.size_of(got.asset)
+		var raw := Assembly.raster(got.asset.play,s)
+		return range(0,s.y).filter(func(y: int) -> bool: return raw[y*s.x+int(part*(s.x-1))] >= 0).size()
+	var line := between(Vector2i(200,240),Vector2i(400,240))
+	var even := Brush.make(drawn("plates",line,{"width":20.0}),sheets,none)
+	var ramped := Brush.make(drawn("plates",line,{"width":20.0}).merged({"ramps":{"width":[0.5,1.0,1.5]}}),sheets,none)
+	check(tall.call(even,0.1) == tall.call(even,0.9) and tall.call(ramped,0.06) < tall.call(ramped,0.5) and tall.call(ramped,0.5) < tall.call(ramped,0.94),"a ramp goes from thin to thick / %d %d %d" % [tall.call(ramped,0.06),tall.call(ramped,0.5),tall.call(ramped,0.94)])
+	# Layers: moss lies on this limb, strands hang under it, rust stays on its own cells.
+	var limb := drawn("roots",between(Vector2i(200,150),Vector2i(400,150)),{"branch":0.0,"vary":0.1,"width":20.0})
+	var plain := Brush.make(limb,sheets,none)
+	var rich := Brush.make(limb.merged({"also":[{"brush":"moss","params":Brush.fresh("moss").params.merged({"density":1.0,"width":40.0},true),"seed":2},{"brush":"curtain","params":Brush.fresh("curtain").params.merged({"density":1.0,"long":30.0},true),"seed":2}]}),sheets,none)
+	check(plain.asset.rear.is_empty() and rich.asset.rear.has("scripted") and count_of(plain.asset.play.cells) == count_of(rich.asset.play.cells),"layers go on top and leave the limb as it was")
+	var over := 0
+	var under := 0
+	for box: Array in rich.asset.rear.scripted.cells:
+		if rich.at.y+box[1] < 145: over += box[2]*box[3]
+		if rich.at.y+box[1] > 160: under += box[2]*box[3]
+	check(over > 60 and under > 60,"moss over it and strands under it / %d %d" % [over,under])
+	var steel := drawn("plates",line,{"width":20.0,"rust":0.0}).merged({"also":[{"brush":"wear","params":Brush.fresh("wear").params.merged({"density":1.0,"width":90.0},true),"seed":2}]})
+	var worn := Brush.make(steel,sheets,none)
+	check(worn.at == even.at and worn.asset.size == even.asset.size and Assembly.digest(worn.asset) != Assembly.digest(Brush.make(drawn("plates",line,{"width":20.0,"rust":0.0}),sheets,none).asset),"rust on a stroke is only on that stroke")
+	# Kept clear.
+	var open := Brush.make(limb.merged({"avoid":[[300,150,16]]}),sheets,none)
+	var hole := 0
+	for box: Array in open.asset.play.cells: for y: int in box[3]: for x: int in box[2]: if Vector2(open.at.x+box[0]+x-300,open.at.y+box[1]+y-150).length() <= 15.0: hole += 1
+	check(hole == 0 and count_of(open.asset.play.cells) < count_of(plain.asset.play.cells),"what is to stay open stays open / %d" % hole)
+	# Along the ground.
+	var high := between(Vector2i(210,318),Vector2i(400,318))
+	var free := Brush.make(drawn("roots",high,{"branch":0.0,"vary":0.0,"width":10.0}),sheets,none)
+	var laid := Brush.make(drawn("roots",high,{"branch":0.0,"vary":0.0,"width":10.0,"hug":1.0}),sheets,none)
+	check(free.at.y+int(free.asset.size[1]) < 330 and laid.at.y+int(laid.asset.size[1]) >= 339,"it lies down on the ground when told to / %d %d" % [free.at.y+int(free.asset.size[1]),laid.at.y+int(laid.asset.size[1])])
+	# A drawn way of the kit's own width ends in the kit's own socket, cell for cell.
+	for pair: Array in [["passage","root-passage.assembly.json",Vector2i(150,230),44],["pipe","water-main.assembly.json",Vector2i(260,120),12]]:
+		var kit: Dictionary = Library.read("res://data/assemblies/"+pair[1]).asset
+		var size := Assembly.size_of(kit)
+		var at: Vector2i = pair[2]
+		var out: Dictionary = kit.sockets.filter(func(s: Dictionary) -> bool: return s.facing == "right")[0]
+		var tip := Vector2(at.x+int(out.at[0])+0.5,at.y+int(out.at[1])+0.5)
+		var way := [[tip.x,tip.y,1.0]]
+		for i: int in range(1,16): way.append([tip.x+i*8.0,tip.y+sin(i*0.3)*8.0,1.0])
+		var made := Brush.make({"kind":"brush","brush":pair[0],"version":1,"seed":2,"params":Brush.fresh(pair[0]).params.merged({"width":float(pair[3])},true),"path":way},sheets,none)
+		if not check(made.has("asset"),"%s from a socket / %s" % [pair[0],made.get("error","")]): continue
+		var mine: Array = made.asset.sockets.filter(func(s: Dictionary) -> bool: return s.facing == "left")
+		if not check(mine.size() == 1,"%s opens to the left / %s" % [pair[0],made.asset.sockets]): continue
+		var a := out.merged({"at":[out.at[0]+at.x,out.at[1]+at.y]},true)
+		var b: Dictionary = mine[0].merged({"at":[mine[0].at[0]+made.at.x,mine[0].at[1]+made.at.y]},true)
+		check(Assembly.mates(a,b),"%s meets %s / %s %s, %s" % [pair[0],kit.title,a.at,b.at,Assembly.misfit(a,b)])
+		var cells := {}
+		for part: Array in [[kit,at],[made.asset,made.at]]: for box: Array in part[0].play.cells: for y: int in box[3]: for x: int in box[2]: cells[part[1]+Vector2i(box[0]+x,box[1]+y)] = 1
+		var met := preload("res://scripts/worldsmith/placement.gd").contact(a,b,func(c: Vector2i) -> int: return cells.get(c,0))
+		check(met.touch == pair[3] and met.of == pair[3],"over its whole bore / %s" % [met])
+	check(Brush.make(limb.merged({"ramps":{"width":[9.0,1.0,1.0]}}),sheets,none).has("error") and Brush.make(limb.merged({"also":[{"brush":"cutaway","params":{},"seed":1}]}),sheets,none).has("error"),"strange ramps and layers are refused")
+
+
+static func count_of(cells: Array) -> int: return cells.reduce(func(n: int, b: Array) -> int: return n+b[2]*b[3],0)
 
 
 const BrushPageOf := preload("res://scripts/worldsmith/brush_page.gd")
@@ -166,7 +229,7 @@ func page_() -> bool:
 	page.process(0.2)
 	check(Assembly.digest(page.made.asset) == first,"and change it back exactly")
 	var four: Array = page.others()
-	check(four.size() == 4 and four.all(func(r: Array) -> bool: return r[1].has("asset") and Assembly.digest(r[1].asset) != first),"four others to choose from")
+	check(four.size() == 6 and four.all(func(r: Array) -> bool: return r[1].has("asset") and Assembly.digest(r[1].asset) != first),"six others to choose from")
 	page.reseed(2)
 	check(Assembly.digest(page.made.asset) == digest_of(four[1][1].asset,page),"the one that was shown is the one you get")
 	smith._process(0.01)
@@ -222,6 +285,35 @@ func page_() -> bool:
 	ui.paint_editor.undo()
 	if not await settled_edit("change undone"): return false
 	check(state() == before and ui.applied.assemblies[-1].id == row.id,"one Undo brings the old stroke back")
+	# Its line bent, a way kept open, a layer added, and two variants blended: all before anything is drawn.
+	page.choose("roots")
+	draw(between(Vector2i(120,360),Vector2i(520,360)))
+	var flat_: String = Assembly.digest(page.made.asset)
+	page._ui.bend.button_pressed = true
+	page._ui.bend.pressed.emit()
+	var node: int = page.nodes()[page.nodes().size()/2]
+	var on := Vector2i(int(page.recipe.path[node][0]),int(page.recipe.path[node][1]))
+	draw([on,on+Vector2i(0,30),on+Vector2i(0,60)])
+	check(absf(page.recipe.path[node][1]-on.y-60) < 2.0 and page.recipe.path[0][1] == 360 and Assembly.digest(page.made.asset) != flat_,"its line bends where it is pulled, and only there / %s" % [page.recipe.path[node]])
+	page._ui.clear.button_pressed = true
+	page._ui.clear.pressed.emit()
+	draw([Vector2i(200,362),Vector2i(204,362)])
+	check(page.recipe.get("avoid",[]).size() > 0 and not page.bending,"a place kept open")
+	smith.set_expert(true)
+	check(page._ui.has("r_width_0"),"ramps are there for those who want them")
+	page._ui.r_width_2.value = 1.6
+	page.process(0.3)
+	check(page.recipe.ramps.width == [1.0,1.0,1.6],"a ramp is set / %s" % [page.recipe.get("ramps")])
+	check(page.add_layer("moss") and page.made.asset.rear.has("scripted"),"and moss grows on it")
+	smith.set_expert(false)
+	page.axis = "width"
+	var along: Array = page.others()
+	check(along.size() == 6 and range(1,6).all(func(i: int) -> bool: return along[i][0] > along[i-1][0]),"variants along one number / %s" % [along.map(func(r: Array) -> float: return r[0])])
+	page.keep_beside(along[0][2],null)
+	page.keep_beside(along[4][2],null)
+	page.blend(0.5)
+	check(absf(page.recipe.params.width-(along[0][0]+along[4][0])/2.0) <= 1.0,"two kept variants blend / %s" % page.recipe.params.width)
+	check(state() == before,"and still nothing is drawn")
 	# Dropped, and refused.
 	page.choose("curtain")
 	draw(between(Vector2i(100,60),Vector2i(400,60)))

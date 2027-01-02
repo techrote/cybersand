@@ -188,8 +188,9 @@ func stroke(kept: String, path: Array, params := {}, seed_ := 0, more := {}) -> 
 		return {}
 	var tone: bool = Brush.KINDS[recipe.brush][2] in ["tone","open"]
 	if not tone: BrushPage.new(null)._lay(made.asset)
+	var bore: bool = Brush.KINDS[recipe.brush][2] == "bore"
 	if made.asset.has("recipe"): made.asset.recipe.at = [made.at.x,made.at.y]
-	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone else "keep","rear":"replace","any_support":true,"group":not tone}})
+	return await put_asset(made.asset,made.at,{"policy":{"overlap":"replace" if tone or bore else "keep","rear":"replace","any_support":true,"group":not tone}})
 
 
 ## A smooth line through a few points, for a stroke.

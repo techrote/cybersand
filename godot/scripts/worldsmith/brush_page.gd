@@ -14,6 +14,13 @@ var recipe := Brush.fresh("roots")
 var made := {}                      # {"asset","at"} or {"error"}
 var editing := ""                   # the piece being taken up again
 var pinning := false
+var clearing := false                # painting places to keep clear
+var bending := false                 # the line itself in hand
+var axis := ""                       # what the studio varies: "" the seed, else a number
+var kept: Array = []                 # variants kept beside each other, up to two: [recipe, thumbnail]
+var _node := -1
+var _nodes: Array = []
+var _bent: Array = []
 var pins := {}                      # cells that stay as they were drawn
 var dragging := false
 var _old := {}                      # the piece as it stood, with what the recipe laid
@@ -43,18 +50,37 @@ func build(box: VBoxContainer) -> void:
 	_ui.about = smith._text(box,3)
 	_ui.params = VBoxContainer.new()
 	box.add_child(_ui.params)
+	_ui.deep = VBoxContainer.new()
+	box.add_child(_ui.deep)
 	var line: HBoxContainer = smith._row(box)
 	smith._button(line,"◂",func() -> void: reseed(-1),"The seed before. The same seed always grows the same.")
 	_ui.seed = smith._value(line)
 	smith._button(line,"▸",func() -> void: reseed(1),"The next seed")
-	_ui.more = smith._button(line,"Show four",show_four,"Four other seeds side by side. Click one to take it.")
+	_ui.more = smith._button(line,"Variants",show_four,"Six others side by side, by seed or along one number. Click one to take it, right-click to keep it beside.")
+	_ui.axis = smith._choice(box,["Vary the seed"],func(i: int) -> void:
+		axis = "" if i == 0 else Brush.params(recipe.brush)[i-1][0]
+		if _ui.four.get_child_count() > 0: show_four(),"What the variants differ in")
 	_ui.four = GridContainer.new()
-	_ui.four.columns = 2
+	_ui.four.columns = 3
 	box.add_child(_ui.four)
+	_ui.kept_row = smith._row(box)
+	_ui.blend = HSlider.new()
+	_ui.blend.min_value = 0.0
+	_ui.blend.max_value = 1.0
+	_ui.blend.step = 0.05
+	_ui.blend.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_ui.blend.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_ui.blend.focus_mode = Control.FOCUS_NONE
+	_ui.blend.tooltip_text = "From the first kept variant to the second, number by number"
+	_ui.blend.value_changed.connect(func(v: float) -> void: if not _filling: blend(v))
+	line = smith._row(box)
+	_ui.bend = smith._button(line,"Bend line",func() -> void:
+		_mode("bending",_ui.bend.button_pressed),"Pull the line of the stroke. What is near the handle comes along.",true)
+	_ui.clear = smith._button(line,"Keep clear",func() -> void:
+		_mode("clearing",_ui.clear.button_pressed),"Paint places this stroke must leave open, such as a way through. Ctrl takes them off again.",true)
 	line = smith._row(box)
 	_ui.pin = smith._button(line,"Pin parts",func() -> void:
-		pinning = _ui.pin.button_pressed
-		sync(),"Paint over what must stay as it is now. Everything else follows the seed and the numbers. Ctrl unpins.",true)
+		_mode("pinning",_ui.pin.button_pressed),"Paint over what must stay as it is now. Everything else follows the seed and the numbers. Ctrl unpins.",true)
 	_ui.again = smith._button(line,"Take up again",take_up,"Change the selected stroke. What you drew into it by hand stays.")
 	line = smith._row(box)
 	_ui.go = smith._button(line,"Place",smith.place_now,"Enter")
@@ -106,7 +132,82 @@ func _params() -> void:
 			recipe.params[row[0]] = v
 			_later())
 		_ui["p_"+row[0]] = slide
+	_ui.axis.clear()
+	_ui.axis.add_item("Vary the seed")
+	for row: Array in Brush.params(recipe.brush): _ui.axis.add_item("Vary "+str(row[1]).to_lower())
+	axis = ""
+	_deep()
 	_filling = false
+
+
+# For those who want more: numbers that change along the stroke, and further layers on it.
+func _deep() -> void:
+	for child: Node in _ui.deep.get_children():
+		_ui.deep.remove_child(child)
+		child.queue_free()
+	if not smith.expert: return
+	var mine: Array = Brush.params(recipe.brush).filter(func(r: Array) -> bool: return r[0] in Brush.RAMPED)
+	if not mine.is_empty(): smith.studio._title(_ui.deep,"Along the stroke: start, middle, end")
+	for row: Array in mine:
+		var line: HBoxContainer = smith._row(_ui.deep)
+		var label: Label = smith.studio._label(line)
+		label.text = row[1]
+		label.custom_minimum_size.x = 60
+		for k: int in 3:
+			var slide := HSlider.new()
+			slide.min_value = 0.0
+			slide.max_value = 2.0
+			slide.step = 0.05
+			slide.value = recipe.get("ramps",{}).get(row[0],[1.0,1.0,1.0])[k]
+			slide.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			slide.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			slide.focus_mode = Control.FOCUS_NONE
+			slide.tooltip_text = "%s at the %s, as a share of its number. The middle of the slider is the number itself." % [row[1],["start","middle","end"][k]]
+			slide.value_changed.connect(func(v: float) -> void: if not _filling: ramp(row[0],k,v))
+			line.add_child(slide)
+			_ui["r_%s_%d" % [row[0],k]] = slide
+	if Brush.KINDS[recipe.brush][2] in ["tone","open"]: return
+	smith.studio._title(_ui.deep,"On top of it")
+	var also: Array = recipe.get("also",[])
+	for i: int in also.size():
+		var line: HBoxContainer = smith._row(_ui.deep)
+		var label: Label = smith.studio._label(line)
+		label.text = Brush.KINDS[also[i].brush][0]
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.size_flags_stretch_ratio = 3.0
+		smith._button(line,"▸",func() -> void:
+			recipe.also[i].seed = int(recipe.also[i].seed)+1
+			redraw(),"Another seed for this layer")
+		smith._button(line,"✕",func() -> void:
+			recipe.also.remove_at(i)
+			_deep()
+			redraw(),"Leave this layer out")
+	if also.size() < Brush.MOST_ALSO:
+		var ids: Array = Brush.KINDS.keys().filter(func(id: String) -> bool: return Brush.KINDS[id][2] in ["bear","dress","tone"] and id != recipe.brush)
+		smith._choice(_ui.deep,["Add a layer…"]+ids.map(func(id: String) -> String: return Brush.KINDS[id][0]),func(i: int) -> void: if i > 0: add_layer(ids[i-1]),"It finds what this stroke draws as its ground: moss on it, strands under it, rust over it")
+
+
+func ramp(key: String, k: int, v: float) -> void:
+	if not recipe.has("ramps"): recipe.ramps = {}
+	if not recipe.ramps.has(key): recipe.ramps[key] = [1.0,1.0,1.0]
+	recipe.ramps[key][k] = v
+	if recipe.ramps[key] == [1.0,1.0,1.0]: recipe.ramps.erase(key)
+	if recipe.ramps.is_empty(): recipe.erase("ramps")
+	_later()
+
+
+func add_layer(id: String) -> bool:
+	if not recipe.has("also"): recipe.also = []
+	if recipe.also.size() >= Brush.MOST_ALSO: return false
+	recipe.also.append({"brush":id,"params":Brush.fresh(id).params,"seed":int(recipe.seed)})
+	_deep()
+	redraw()
+	return true
+
+
+func _mode(name_: String, on: bool) -> void:
+	for other: String in ["pinning","clearing","bending"]: set(other,on and other == name_)
+	sync()
 
 
 func sync() -> void:
@@ -118,6 +219,12 @@ func sync() -> void:
 	_ui.seed.text = "seed %d" % recipe.seed
 	_ui.pin.set_pressed_no_signal(pinning)
 	_ui.pin.disabled = made.is_empty() or made.has("error")
+	_ui.bend.set_pressed_no_signal(bending)
+	_ui.clear.set_pressed_no_signal(clearing)
+	_ui.bend.disabled = recipe.path.size() < 3
+	_ui.clear.disabled = recipe.path.is_empty()
+	_ui.axis.visible = not recipe.path.is_empty()
+	_ui.kept_row.visible = not kept.is_empty()
 	_ui.more.disabled = recipe.path.is_empty()
 	var row := _stroke_row()
 	_ui.again.disabled = row.is_empty() or not editing.is_empty()
@@ -129,6 +236,8 @@ func sync() -> void:
 	_ui.trouble.text = "\n".join(told)
 	if made.is_empty(): smith.say("Draw a stroke. It is only looked at until you place it.")
 	elif pinning: smith.say("Paint over what must stay. Ctrl unpins.")
+	elif clearing: smith.say("Paint what it must leave open. Ctrl takes that off.")
+	elif bending: smith.say("Pull a handle. What is near it comes along.")
 	elif told.is_empty() and smith.pinned: smith.say("Change the numbers or the seed, or place it with Enter." if editing.is_empty() else "%d cells you changed by hand stay. Enter changes the rest." % _old.get("hand",0))
 
 
@@ -143,6 +252,9 @@ func clear() -> void:
 	_path = []
 	pins = {}
 	pinning = false
+	clearing = false
+	bending = false
+	_node = -1
 	dragging = false
 	_stale = false
 	editing = ""
@@ -169,7 +281,7 @@ func process(delta: float) -> void:
 func policy() -> Dictionary:
 	var what: String = Brush.KINDS[recipe.brush][2]
 	# A stroke that only tones or opens makes no thing of its own to carry away later.
-	return {"overlap":"replace" if what in ["tone","open"] or not editing.is_empty() else "keep","rear":"replace","openings":true,"any_support":true,"surfaces":"keep","group":what in ["bear","dress"]}
+	return {"overlap":"replace" if what in ["tone","open","bore"] or not editing.is_empty() else "keep","rear":"replace","openings":true,"any_support":true,"surfaces":"keep","group":what in ["bear","dress","bore"]}
 
 
 func _sheets(id: String) -> Image: return smith.placement._image(id)
@@ -250,7 +362,8 @@ func take_up() -> bool:
 	editing = row.id
 	pins = {}
 	recipe = {"kind":"brush","brush":was.brush,"version":1,"seed":int(was.seed),"params":was.params,"path":was.path.map(func(p: Array) -> Array: return [p[0]+by.x,p[1]+by.y,p[2]])}
-	if was.has("plane"): recipe.plane = was.plane
+	for key: String in ["plane","ramps","also"]: if was.has(key): recipe[key] = was[key].duplicate(true) if was[key] is Array or was[key] is Dictionary else was[key]
+	if was.has("avoid"): recipe.avoid = was.avoid.map(func(c: Array) -> Array: return [c[0]+by.x,c[1]+by.y,c[2]])
 	smith.placement.lift(smith.lifted.asset,area,smith.lifted.pieces)
 	for i: int in _ui.kind.item_count: if _ui.kind.get_item_metadata(i) == recipe.brush: _ui.kind.select(i)
 	_params()
@@ -295,6 +408,10 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 	if event is InputEventMouseMotion:
 		if not dragging or cell.x < 0: return true
 		if pinning: _pin(cell,event.ctrl_pressed); return true
+		if clearing: _keep_clear(cell,event.ctrl_pressed); return true
+		if bending:
+			if _node >= 0: _pull(cell)
+			return true
 		var last: Array = _path[-1]
 		if Vector2(last[0]-cell.x,last[1]-cell.y).length() < 3.0: return true
 		# A pen presses. A mouse does not, and then the numbers say how thick it is.
@@ -310,17 +427,84 @@ func input(event: InputEventMouse, cell: Vector2i) -> bool:
 		if cell.x < 0: return true
 		dragging = true
 		if pinning: _pin(cell,event.ctrl_pressed); return true
+		if clearing: _keep_clear(cell,event.ctrl_pressed); return true
+		if bending:
+			_node = node_at(cell)
+			_bent = recipe.path.duplicate(true)
+			return true
 		if not editing.is_empty(): clear()
 		smith.pinned = false
 		pins = {}
-		_path = [[cell.x,cell.y,1.0]]
+		_path = [_met(cell)]
 		recipe.path = _path.duplicate()
 		return true
 	if not dragging: return true
 	dragging = false
-	if pinning: redraw(); return true
+	if pinning or clearing or bending:
+		_node = -1
+		redraw()
+		return true
+	if _path.size() > 2: recipe.path[-1] = _met(Vector2i(int(_path[-1][0]),int(_path[-1][1])))
 	redraw()
 	return true
+
+
+# A drawn run that begins or ends by an open socket is drawn to it exactly, and takes its width.
+func _met(cell: Vector2i) -> Array:
+	if Brush.KINDS[recipe.brush][2] != "bore" or not smith.joining: return [cell.x,cell.y,1.0]
+	var best := {}
+	var near := 20.0
+	for socket: Dictionary in smith.placement.sockets_here():
+		var far := Vector2(int(socket.at[0])-cell.x,int(socket.at[1])-cell.y).length()
+		if socket.kind != "pipe" or socket.has("join") or far >= near: continue
+		near = far
+		best = socket
+	if best.is_empty(): return [cell.x,cell.y,1.0]
+	var span := float(best.get("span",recipe.params.width))
+	if recipe.path.size() < 2 and _ui.has("p_width"): _ui.p_width.value = span
+	var step := Assembly.step(best.facing)
+	var across := Vector2(absi(step.y),absi(step.x))
+	var p := Vector2(int(best.at[0]),int(best.at[1]))+across*0.5+(Vector2(step)*0.5)
+	return [p.x,p.y,1.0]
+
+
+# ---- the line --------------------------------------------------------------------------------
+
+## Handles along the stroke, as indices of its path.
+func nodes() -> Array:
+	var n: int = recipe.path.size()
+	if n < 3: return []
+	var count := clampi(n/10+2,3,9)
+	return range(0,count).map(func(i: int) -> int: return roundi(float(i)*(n-1)/(count-1)))
+
+
+func node_at(cell: Vector2i) -> int:
+	var best := -1
+	var near := 16.0
+	for i: int in nodes():
+		var far := Vector2(recipe.path[i][0]-cell.x,recipe.path[i][1]-cell.y).length()
+		if far < near:
+			near = far
+			best = i
+	return best
+
+
+func _pull(cell: Vector2i) -> void:
+	var by := Vector2(cell)-Vector2(_bent[_node][0],_bent[_node][1])
+	var reach := maxf(4.0,_bent.size()/4.5)
+	for i: int in _bent.size():
+		var much := 1.0-smoothstep(0.0,1.0,absf(i-_node)/reach)
+		recipe.path[i] = [_bent[i][0]+by.x*much,_bent[i][1]+by.y*much,_bent[i][2]]
+	if _cost < QUICK: redraw()
+
+
+func _keep_clear(cell: Vector2i, off: bool) -> void:
+	var r: int = smith.mask_size
+	var list: Array = recipe.get("avoid",[])
+	if off: list = list.filter(func(c: Array) -> bool: return Vector2(c[0]-cell.x,c[1]-cell.y).length() > r)
+	elif list.size() < Brush.MOST_AVOID and not list.any(func(c: Array) -> bool: return Vector2(c[0]-cell.x,c[1]-cell.y).length() < r*0.4): list.append([cell.x,cell.y,r])
+	if list.is_empty(): recipe.erase("avoid")
+	else: recipe.avoid = list
 
 
 func _pin(cell: Vector2i, off: bool) -> void:
@@ -339,13 +523,54 @@ func sealed() -> void:
 
 # ---- others ----------------------------------------------------------------------------------
 
+## Six more of the same stroke on the same ground: further seeds, or one number from least to most.
 func others() -> Array:
 	var out := []
-	for n: int in 4:
+	for n: int in 6:
 		var other := recipe.duplicate(true)
-		other.seed = int(recipe.seed)+n+1
-		out.append([other.seed,Brush.make(other,_sheets,_locks)])
+		if axis.is_empty(): other.seed = int(recipe.seed)+n+1
+		else:
+			var row: Array = Brush.params(recipe.brush).filter(func(r: Array) -> bool: return r[0] == axis)[0]
+			other.params[axis] = snappedf(lerpf(row[2]+(row[3]-row[2])*0.04,lerpf(row[2],row[3],0.9),n/5.0),row[5])
+		out.append([other.seed if axis.is_empty() else other.params[axis],Brush.make(other,_sheets,_locks),other])
 	return out
+
+
+func keep_beside(other: Dictionary, icon: Texture2D) -> void:
+	kept.append([{"params":other.params.duplicate(),"seed":other.seed,"brush":other.brush},icon])
+	if kept.size() > 2: kept.pop_front()
+	_show_kept()
+
+
+func _show_kept() -> void:
+	for child: Node in _ui.kept_row.get_children():
+		_ui.kept_row.remove_child(child)
+		if child != _ui.blend: child.queue_free()
+	for n: int in kept.size():
+		if n == 1: _ui.kept_row.add_child(_ui.blend)
+		var button := Button.new()
+		button.focus_mode = Control.FOCUS_NONE
+		button.icon = kept[n][1]
+		button.expand_icon = true
+		button.custom_minimum_size = Vector2(56,40)
+		button.tooltip_text = "Kept. Click to take its numbers."
+		button.pressed.connect(func() -> void:
+			if kept[n][0].brush != recipe.brush: return
+			recipe.params = kept[n][0].params.duplicate()
+			recipe.seed = kept[n][0].seed
+			_params()
+			redraw())
+		_ui.kept_row.add_child(button)
+	_ui.kept_row.visible = not kept.is_empty()
+
+
+## Between the two kept variants. Seeds do not blend, so the nearer one's is used.
+func blend(t: float) -> void:
+	if kept.size() < 2 or kept[0][0].brush != recipe.brush or kept[1][0].brush != recipe.brush: return
+	for row: Array in Brush.params(recipe.brush): recipe.params[row[0]] = snappedf(lerpf(kept[0][0].params[row[0]],kept[1][0].params[row[0]],t),row[5])
+	recipe.seed = kept[0 if t < 0.5 else 1][0].seed
+	_params()
+	_later()
 
 
 func show_four() -> void:
@@ -358,11 +583,14 @@ func show_four() -> void:
 		button.focus_mode = Control.FOCUS_NONE
 		button.icon = ImageTexture.create_from_image(Assembly.picture(row[1].asset,120))
 		button.expand_icon = true
-		button.custom_minimum_size = Vector2(118,72)
-		button.tooltip_text = "Seed %d" % row[0]
+		button.custom_minimum_size = Vector2(78,60)
+		button.tooltip_text = ("Seed %d" % row[0] if axis.is_empty() else "%s %s" % [Brush.params(recipe.brush).filter(func(r: Array) -> bool: return r[0] == axis)[0][1],row[0]])+". Right-click keeps it beside."
 		button.pressed.connect(func() -> void:
-			recipe.seed = row[0]
+			recipe.seed = row[2].seed
+			recipe.params = row[2].params.duplicate()
+			_params()
 			redraw())
+		button.gui_input.connect(func(event: InputEvent) -> void: if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT: keep_beside(row[2],button.icon))
 		_ui.four.add_child(button)
 
 
@@ -385,17 +613,23 @@ func _fill_kept() -> void:
 func _use_kept(i: int) -> void:
 	var name_: String = _ui.kept.get_popup().get_item_text(i)
 	if i == 0:
-		smith._name_dialog("",func(title: String) -> void: if not title.is_empty(): smith.library.keep_recipe(title,{"brush":recipe.brush,"seed":recipe.seed,"params":recipe.params.duplicate()}.merged({"plane":recipe.plane} if recipe.has("plane") else {})))
+		smith._name_dialog("",func(title: String) -> void: if not title.is_empty(): smith.library.keep_recipe(title,{"brush":recipe.brush,"seed":recipe.seed,"params":recipe.params.duplicate()}.merged(_more(recipe))))
 		return
 	use(smith.library.recipes().get(name_,bundled().get(name_,{})))
+
+
+static func _more(r: Dictionary) -> Dictionary:
+	var out := {}
+	for key: String in ["plane","ramps","also"]: if r.has(key): out[key] = r[key].duplicate(true) if not r[key] is String else r[key]
+	return out
 
 
 func use(kept: Dictionary) -> bool:
 	var next := recipe.duplicate(true)
 	next.merge({"brush":kept.get("brush",""),"seed":int(kept.get("seed",1)),"params":{}},true)
 	if not Brush.KINDS.has(next.brush): return smith.say("That recipe is not one this build knows.",true)
-	next.erase("plane")
-	if kept.has("plane"): next.plane = kept.plane
+	for key: String in ["plane","ramps","also"]: next.erase(key)
+	next.merge(_more(kept),true)
 	next.params = Brush.fresh(next.brush).params
 	next.params.merge(kept.get("params",{}),true)
 	var why := Brush.problem(next)
