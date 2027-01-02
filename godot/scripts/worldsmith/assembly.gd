@@ -734,7 +734,9 @@ static func compose(title: String, parts: Array) -> Dictionary:
 			return copy)
 		for group: Dictionary in [whole]+inner:
 			for key: String in ["ties","hung","zones"]: group[key] = group[key].map(func(id: String) -> String: return names.get(id,id))
-			for knob: Dictionary in group.get("knobs",[]): if knob.part != "lights": knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+			for knob: Dictionary in group.get("knobs",[]):
+				if knob.part != "lights": knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+				if knob.has("with"): knob.with = names.get(knob.with,knob.with)
 			out.groups.append(group)
 		for socket: Dictionary in asset.sockets:
 			var copy := socket.duplicate(true)

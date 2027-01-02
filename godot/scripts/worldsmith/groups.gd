@@ -199,7 +199,9 @@ static func renamed(rows: Array, names: Dictionary) -> Array:
 		out.id = own[row.id]
 		out.parent = own.get(row.parent,"")
 		for key: String in ["ties","hung","zones"]: out[key] = row[key].map(func(id: String) -> String: return names.get(id,id))
-		for knob: Dictionary in out.get("knobs",[]): knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+		for knob: Dictionary in out.get("knobs",[]):
+			knob.ids = knob.ids.map(func(id: String) -> String: return names.get(id,id))
+			if knob.has("with"): knob.with = names.get(knob.with,knob.with)
 		return out)
 
 

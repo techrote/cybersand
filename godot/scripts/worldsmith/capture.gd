@@ -140,6 +140,29 @@ static func _settings(knobs: Array, group: Dictionary, asset: Dictionary, from: 
 	return out
 
 
+## What in a captured part does something, and what becomes of each. {part, n, goes, why}: `goes`
+## is "along", "stays" or "refused". Only what an owner can really carry is said to go along.
+static func works(asset: Dictionary, relations: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var say := func(part: String, n: int, goes: String, why: String) -> void: if n > 0: out.append({"part":part,"n":n,"goes":goes,"why":why})
+	var s: Dictionary = asset.structures
+	var outside: int = asset.sockets.filter(func(x: Dictionary) -> bool: return x.has("join")).size()
+	say.call("Ties",s.joins.size()-outside,"along","Cut one in play and what hangs on it alone comes down.")
+	say.call("Ties from outside",outside,"along","Each needs something of its stock to hold on to where it goes.")
+	say.call("Hung loads and gates",s.foreground.filter(func(f: Dictionary) -> bool: return f.physical).size(),"along","Fall as one body when their last linked tie goes.")
+	say.call("Decks and ladders",s.foreground.filter(func(f: Dictionary) -> bool: return f.has("traversal")).size(),"along","Afterimage and Cableworks use them.")
+	say.call("Support zones",s.regions.size(),"along","Hold, or break, as their numbers say.")
+	say.call("Lamps",asset.lights.size(),"along","Aim, colour and reach turn with the piece.")
+	say.call("Mounts",asset.sockets.filter(func(x: Dictionary) -> bool: return x.kind == "mount").size(),"along","Need something solid behind them.")
+	var wet := 0
+	for box: Array in asset.play.cells: if CyberMaterialFinish.material_of(int(box[4])) in [3,4,5,6,9,10]: wet += int(box[2])*int(box[3])
+	say.call("Liquid and loose cells",wet,"along","As drawn. They run as soon as the World does.")
+	say.call("Machines",asset.get("cast",{}).get("actors",[]).size(),"refused","They rebuild the physical session, which cannot share one Undo with drawing. Place them from Kits.")
+	for kind: Array in [["equipment","Valves, drain and nozzle","One circuit a map, set up under Liquids."],["course","Course steps","They name the map's own machines."],["fieldwork","Surveys","They measure this map."],["source","Powder source","A map has one."]]:
+		say.call(kind[1],relations.filter(func(r: Dictionary) -> bool: return r.owner == kind[0]).size(),"stays",kind[2])
+	return out
+
+
 static func _dropped(drop: Dictionary, layer: String) -> Dictionary:
 	var out := {0:true}
 	for key: String in drop: if key.get_slice(":",0) == layer: out[int(key.get_slice(":",1))] = true

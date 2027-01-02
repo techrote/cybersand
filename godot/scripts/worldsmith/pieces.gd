@@ -39,6 +39,7 @@ func build(box: VBoxContainer) -> void:
 	_ui.apart = smith._button(line,"Ungroup",ungroup,"Take it apart into its parts. Nothing drawn changes. Ctrl+Shift+G")
 	_ui.name = smith._button(line,"Rename…",func() -> void:
 		if held().size() == 1: smith._name_dialog(held()[0].title,rename),"Another name for it")
+	_ui.shape = smith._button(line,"Shape…",reshape,"Make this mechanism another size, in its place")
 	_ui.knobs = VBoxContainer.new()
 	box.add_child(_ui.knobs)
 
@@ -52,6 +53,7 @@ func sync() -> void:
 	_ui.group.disabled = not smith.selection.area.has_area() or (picked.size() == 1 and smith.pieces.whole == picked[0].id)
 	_ui.apart.disabled = picked.is_empty()
 	_ui.name.disabled = picked.size() != 1
+	_ui.shape.visible = picked.size() == 1 and picked[0].get("recipe",{}).get("kind","") == "mechanism"
 	_settings()
 
 
@@ -166,6 +168,23 @@ func rename(title: String) -> bool:
 	var after := rows().duplicate(true)
 	Groups.find(after,chosen[0]).title = title.left(64)
 	return _commit("Rename "+title,after,"Called “%s”." % title)
+
+
+## The chosen mechanism in hand, to be drawn in another size where it stands.
+func reshape() -> bool:
+	var row: Dictionary = held()[0]
+	var made: Dictionary = smith.Mechanisms.make(row.recipe)
+	if made.has("error"): return smith.say(made.error,true)
+	var now := {}
+	for i: int in row.get("knobs",[]).size():
+		var v: Variant = reads(row.knobs[i],row)
+		now[i] = v if v != null else row.knobs[i].value
+	if not smith.pick_up(): return false
+	var drawn: Dictionary = made.asset.play
+	var mine: bool = Assembly.raster(smith.draft.play,Assembly.size_of(smith.draft)) != Assembly.raster({"cells":drawn.cells,"carve":[]},Assembly.size_of(made.asset))
+	if not smith.put_instead(Assembly.tuned(made.asset,now),Groups.rect(row).position): return false
+	if mine: smith.say("You have drawn in this one. Putting another in its place replaces that too.",true)
+	return true
 
 
 # ---- settings --------------------------------------------------------------------------------

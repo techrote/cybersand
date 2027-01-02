@@ -424,6 +424,40 @@ func _outside(join: Dictionary) -> bool: return not Rect2i(Vector2i.ZERO,Assembl
 func _stock(id: int) -> String: return "open space" if id == 0 else str(wb.host.material_name(id)).capitalize()
 
 
+## A tie that hangs from outside, made to hold on to the first solid thing in its line here.
+## {"asset","line"} or {"error"}. Only the author asks for this; nothing is reconnected unasked.
+func reach_support(corner: Vector2i) -> Dictionary:
+	var out := _asset.duplicate(true)
+	var canvas := Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied))
+	var held := _standing()
+	var told := PackedStringArray()
+	for join: Dictionary in out.structures.joins:
+		if not _outside(join): continue
+		var from := corner+Structures.point(join.b)
+		var way := Vector2(Structures.point(join.a)-Structures.point(join.b)).normalized()
+		var got := Vector2i(-1,-1)
+		for far: int in range(4,Assembly.MARGIN):
+			var c := Vector2i((Vector2(from)+way*far).round())
+			if not canvas.has_point(c): break
+			if Rect2i(corner,Assembly.size_of(_asset)).has_point(c) or Planes.value(_image("play"),c) == 0: continue
+			got = c
+			break
+		var name := str(join.get("name",join.id)).get_slice("~",0)
+		if got.x < 0: return {"error":"Nothing solid lies in the line of tie %s." % name}
+		var stock := CyberMaterialFinish.material_of(Planes.value(_image("play"),got))
+		if not Structures.effective(held,got,stock).fixed: return {"error":"%s above tie %s is not fixed to the hull. Mark it in Structures first." % [_stock(stock),name]}
+		join.a = [got.x-corner.x,got.y-corner.y]
+		join.ma = stock
+		for socket: Dictionary in out.sockets:
+			if socket.get("join","") == join.id:
+				socket.at = join.a.duplicate()
+				socket.material = stock
+		told.append("%s holds on to %s, %d cells up" % [name,_stock(stock),roundi(Vector2(got-from).length())])
+	if told.is_empty(): return {"error":"Every tie of this piece has its support with it."}
+	var why := Assembly.problem(out)
+	return {"error":why} if not why.is_empty() else {"asset":out,"line":". ".join(told)+"."}
+
+
 static func _moved(rows: Array, by: Vector2i) -> Array:
 	return rows.map(func(row: Dictionary) -> Dictionary:
 		var copy := row.duplicate(true)

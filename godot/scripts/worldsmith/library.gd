@@ -4,6 +4,7 @@ extends RefCounted
 ## whole or not at all, with a picture beside it. Older shelves (lifted art, cast kits) are shown
 ## here too but stay in their own formats and folders: nothing is converted behind anyone's back.
 const Assembly = preload("res://scripts/worldsmith/assembly.gd")
+const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 const Files = preload("res://scripts/workbench_file_transaction.gd")
 const CastKit = preload("res://scripts/workbench_cast_kit.gd")
 const FOLDER := "user://workbench-assemblies"
@@ -38,6 +39,9 @@ func refresh() -> Array[Dictionary]:
 		if not DirAccess.dir_exists_absolute(root): continue
 		for name: String in DirAccess.get_files_at(root):
 			if name.ends_with(EXTENSION) and entries.size() < MOST: entries.append(_entry(root.path_join(name),root == BUNDLED))
+	for id: String in Mechanisms.KINDS:
+		var key := "mechanism:"+id
+		entries.append({"kind":"mechanism","mechanism":id,"title":Mechanisms.KINDS[id][0],"path":"","category":"Mechanisms","tags":["mechanism",id,"made to measure"],"bundled":true,"error":"","line":Mechanisms.KINDS[id][1],"size":Vector2i.ZERO,"owners":["play","structures"],"favourite":favourite(key),"key":key})
 	for name: String in CastKit.names():
 		entries.append({"kind":"cast","title":name,"path":"","category":"Cast kits","tags":["machines"],"bundled":false,"error":"","line":"Machines · placed from Kits","size":Vector2i.ZERO,"owners":["cast"],"favourite":favourite("cast:"+name),"key":"cast:"+name})
 	var donors := "user://workbench/art-donors-v1"
@@ -106,6 +110,7 @@ static func picture_path(path: String) -> String: return path.trim_suffix(EXTENS
 
 
 static func picture(entry: Dictionary) -> Image:
+	if entry.kind == "mechanism": return Assembly.picture(Mechanisms.make(Mechanisms.fresh(entry.mechanism)).asset)
 	if entry.kind != "piece" or not entry.error.is_empty(): return null
 	var path := picture_path(entry.path)
 	if FileAccess.file_exists(path):

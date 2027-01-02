@@ -16,6 +16,7 @@ const Variants = preload("res://scripts/worldsmith/variants.gd")
 const Layout = preload("res://scripts/worldsmith/layout.gd")
 const Pieces = preload("res://scripts/worldsmith/pieces.gd")
 const BrushPage = preload("res://scripts/worldsmith/brush_page.gd")
+const Mechanisms = preload("res://scripts/worldsmith/mechanisms.gd")
 const NOWHERE := Vector2i(-99999,-99999)
 const PAGES := {"select":"Select","piece":"Piece","shelf":"Shelf","place":"Place","brush":"Brush","try":"Try"}
 const TOOLS := {"box":"Drag a box.","lasso":"Draw round it.","mask":"Paint over what you want. It adds; Ctrl takes away.","touch":"Click something solid. Takes all that is joined to it, ties too.",
@@ -72,6 +73,7 @@ var found := {}                     # the last survey
 var meeting := {}                   # the nearest two sockets, and why not if they would not join
 var joining := true
 var pinned := false                 # laid out where it was drawn; the pointer does not carry it
+var _shape_key := 0
 var _refusal := ""                  # the map's last no, and the place it was said about
 var _refused_at := NOWHERE
 var last := {}                      # the last placed piece and where
@@ -580,8 +582,9 @@ func _sync_piece() -> void:
 	for row: Dictionary in relations:
 		if row.kind == Capture.Kind.SOCKET: told.append("↗ %s: %s" % [row.id,row.why])
 		elif row.kind == Capture.Kind.LEFT_OUT and row.why != "Left out by you.": told.append("– %s: %s" % [row.id,row.why])
-	_ui.story.text = "\n".join(told.slice(0,5)) if not told.is_empty() else "Complete in itself."
-	_ui.story.tooltip_text = "\n".join(told)
+	for row: Dictionary in Capture.works(draft,relations): told.append("%s %s · %d · %s" % [{"along":"●","stays":"○","refused":"✕"}[row.goes],row.part,row.n,{"along":"goes along","stays":"stays here","refused":"not in one step"}[row.goes]])
+	_ui.story.text = "\n".join(told.slice(0,8)) if not told.is_empty() else "Complete in itself."
+	_ui.story.tooltip_text = "\n".join(told+PackedStringArray(Capture.works(draft,relations).map(func(r: Dictionary) -> String: return "%s: %s" % [r.part,r.why])))
 	for id: String in MARKS: _ui["mark_"+id].set_pressed_no_signal(mark == id)
 	var open: int = draft.sockets.filter(func(s: Dictionary) -> bool: return not s.has("join")).size()
 	_ui.rules.text = "%d sockets · %d supports\n%s" % [open,draft.sockets.size()-open,"Repeats 1–%d times" % int(draft.fit.most) if draft.has("fit") else "One size"]
@@ -758,8 +761,8 @@ func _build_shelf(box: VBoxContainer) -> void:
 	_ui.use.modulate = Overlay.MINT
 	_ui.instead = _button(line,"Swap in",func() -> void:
 		var entry := entry_now()
-		if entry.is_empty() or entry.kind != "piece": return
-		var got := Library.read(entry.path)
+		if entry.is_empty() or entry.kind not in ["piece","mechanism"]: return
+		var got := Library.read(entry.path) if entry.kind == "piece" else Mechanisms.make(Mechanisms.fresh(entry.mechanism))
 		if got.has("error"): say(got.error,true)
 		else: put_instead(got.asset),"Put it where the selection stands, in one step. Sockets are lined up where both have them.")
 	_ui.star = _button(line,"★",func() -> void:
@@ -829,13 +832,17 @@ func _describe_entry() -> void:
 	var entry := entry_now()
 	_ui.use.disabled = entry.is_empty() or not entry.error.is_empty()
 	_ui.star.disabled = entry.is_empty()
-	_ui.instead.disabled = entry.is_empty() or entry.kind != "piece" or not entry.error.is_empty() or not selection.area.has_area()
+	_ui.instead.disabled = entry.is_empty() or entry.kind not in ["piece","mechanism"] or not entry.error.is_empty() or not selection.area.has_area()
 	_ui.star.set_pressed_no_signal(entry.get("favourite",false))
 	if entry.is_empty():
 		_ui.about.text = "%d on the shelf." % library.entries.size()
 		say("Select a part of a map and keep it, or pick a piece here.")
 		return
 	_ui.about.text = entry.line if entry.error.is_empty() else entry.error
+	if entry.kind == "mechanism":
+		_ui.use.text = "Place"
+		say("Made to measure. Take it in hand and set its size.")
+		return
 	_ui.use.text = {"piece":"Place","cast":"Open Kits","art":"Open Parts"}[entry.kind]
 	if entry.kind != "piece" or not entry.error.is_empty():
 		say("Kept in its own format. This opens the panel it belongs to." if entry.error.is_empty() else "This piece cannot be used as it is.",not entry.error.is_empty())
@@ -856,6 +863,7 @@ func place_entry() -> void:
 	match entry.kind:
 		"cast": wb.actions.invoke("nav.kits")
 		"art": wb.paint_editor.review.open()
+		"mechanism": take_in_hand(Mechanisms.make(Mechanisms.fresh(entry.mechanism)).asset)
 		_:
 			var got := Library.read(entry.path)
 			if got.has("error"): say(got.error,true); return
@@ -952,6 +960,8 @@ func _build_place(box: VBoxContainer) -> void:
 	_button(_ui.fit_row,"−",fit.bind(-1),"One fewer. [")
 	_ui.fit_count = studio._label(_ui.fit_row)
 	_button(_ui.fit_row,"+",fit.bind(1),"One more. ]")
+	_ui.shape = VBoxContainer.new()
+	box.add_child(_ui.shape)
 	_ui.hold = VBoxContainer.new()
 	box.add_child(_ui.hold)
 	_ui.paint = _choice(box,["Repaint"],func(i: int) -> void:
@@ -975,6 +985,15 @@ func _build_place(box: VBoxContainer) -> void:
 	_ui.any = _button(line,"Any support",func() -> void:
 		policy.any_support = _ui.any.button_pressed
 		_stale(),"Let a hanging tie hold on to a different solid than it was made for, and let a fitting hang on nothing",true)
+	_ui.reach = _button(line,"Find support",func() -> void:
+		if corner == NOWHERE: say("Hold it where it should hang first.",true); return
+		var got := placement.reach_support(corner)
+		if got.has("error"): say(got.error,true); return
+		piece = got.asset
+		placement.use(piece)
+		pinned = true
+		_stale()
+		say(got.line),"Hang its ties from the first fixed thing in their line, here. Moving it on lets go of that again.")
 	line = _row(box)
 	_ui.snap = _choice(line,SNAPS.map(func(n: int) -> String: return "Free" if n == 1 else "Grid %d" % n),func(i: int) -> void: snap = SNAPS[i],"Where its corner may stand")
 	_ui.joining = _button(line,"Snap",func() -> void:
@@ -1078,6 +1097,7 @@ func _sync_place() -> void:
 	_ui.go.text = "Place" if lifted.is_empty() else "Put it there" if lifted.get("instead",false) else "Move here"
 	_ui.flip.set_pressed_no_signal(mirror)
 	layout.sync()
+	_sync_shape()
 	_ui.joining.set_pressed_no_signal(joining)
 	_ui.fit_row.visible = source.has("fit") and (lifted.is_empty() or lifted.get("instead",false))
 	_ui.fit_count.text = "%d of %d" % [modules,int(source.fit.most)] if source.has("fit") else ""
@@ -1108,10 +1128,65 @@ func _sync_place() -> void:
 	_ui.openings.visible = not source.play.carve.is_empty() or source.rear.values().any(func(r: Dictionary) -> bool: return not r.carve.is_empty())
 	_ui.any.set_pressed_no_signal(policy.any_support)
 	_ui.any.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join") or s.kind == "mount")
+	_ui.reach.visible = source.sockets.any(func(s: Dictionary) -> bool: return s.has("join"))
 	_ui.again.set_pressed_no_signal(again)
 	_ui.again.visible = lifted.is_empty()
 	_ui.layers.visible = (not source.rear.is_empty() or not source.lights.is_empty()) and not (is_instance_valid(wb.strata) and wb.strata.enabled())
 	_report()
+
+
+# What the piece in hand can be told: the numbers a mechanism is drawn from, and its settings.
+func _sync_shape() -> void:
+	var key := hash([source.get("recipe",{}).get("mechanism",""),source.title,source.get("knobs",[]).map(func(k: Dictionary) -> String: return k.label),layout.mode])
+	if key == _shape_key: return
+	_shape_key = key
+	for child: Node in _ui.shape.get_children():
+		_ui.shape.remove_child(child)
+		child.queue_free()
+	var line := func(label: String, least: float, most: float, step: float, value: float, done: Callable) -> void:
+		var row := _row(_ui.shape)
+		var text := studio._label(row) as Label
+		text.text = label
+		text.custom_minimum_size.x = 84
+		var slide := HSlider.new()
+		slide.min_value = least
+		slide.max_value = most
+		slide.step = step
+		slide.size_flags_horizontal = SIZE_EXPAND_FILL
+		slide.size_flags_vertical = SIZE_SHRINK_CENTER
+		slide.focus_mode = FOCUS_NONE
+		row.add_child(slide)
+		var exact := SpinBox.new()
+		exact.custom_minimum_size.x = 74
+		row.add_child(exact)
+		slide.share(exact)
+		slide.value = value
+		slide.value_changed.connect(done)
+	if layout.mode == "one" and source.get("recipe",{}).get("kind","") == "mechanism":
+		for row: Array in Mechanisms.KINDS[source.recipe.mechanism][2]:
+			line.call(row[1],row[2],row[3],row[5],source.recipe.params[row[0]],func(v: float) -> void: reshape(row[0],v))
+	for i: int in source.get("knobs",[]).size():
+		var knob: Dictionary = source.knobs[i]
+		line.call(knob.label,knob.least,knob.most,1.0 if knob.field == "linked" else (knob.most-knob.least)/200.0,knob.value,func(v: float) -> void: tune(i,v))
+
+
+## Another size of the mechanism in hand. Its settings are kept.
+func reshape(key: String, value: float) -> bool:
+	var recipe: Dictionary = source.recipe.duplicate(true)
+	recipe.params[key] = value
+	var made := Mechanisms.make(recipe)
+	if made.has("error"): return say(made.error,true)
+	var kept := {}
+	for i: int in source.get("knobs",[]).size(): kept[i] = source.knobs[i].value
+	source = Assembly.tuned(made.asset,kept)
+	layout.base = source
+	return _make()
+
+
+func tune(i: int, value: float) -> bool:
+	source = Assembly.tuned(source,{i:value})
+	if layout.mode == "one": layout.base = source
+	return _make()
 
 
 func _look() -> void:
