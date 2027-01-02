@@ -112,11 +112,17 @@ func _solid(box: Rect2i) -> int:
 	return n
 
 
+## With a display the next step is already being worked out while this one is shown, and until it is
+## in, no cell can be read or cut: every one would look empty. So it is taken in first.
+func _at_rest(ctl: Node) -> bool: return ctl.settle_for_pause() and ctl.material._boundary()
+
+
 ## Once a frame while the copy plays. True when it has seen what it was asked to.
 func step() -> bool:
 	var ctl: Node = wb.host.workbench_mechanics
 	if done or not wb.breakable.awake or not is_instance_valid(ctl) or not ctl.active(): return done
 	if _from < 0:
+		if not _at_rest(ctl): return false
 		_from = ctl.completed_intervals
 		for row: Dictionary in wb.applied.structures.joins if wb.applied.has("structures") else []: _ties[row.id] = true
 		for i: int in plan.watch.size():
@@ -133,6 +139,9 @@ func step() -> bool:
 			for y: int in range(box.position.y,box.end.y,3): for x: int in range(box.position.x,box.end.x,3): _cuts.append(Vector2i(x,y))
 	if wb.host.paused: wb.toggle_pause(); return false
 	var turn: int = ctl.completed_intervals-_from
+	if turn >= _next or turn >= START and _acted < plan.acts.size():
+		if not _at_rest(ctl): return false
+		turn = ctl.completed_intervals-_from
 	turns = turn
 	if turn >= START and _acted < plan.acts.size():
 		var act: Dictionary = plan.acts[_acted]

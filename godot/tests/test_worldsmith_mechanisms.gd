@@ -29,6 +29,14 @@ func exercise() -> bool:
 	return await hand()
 
 
+# With a display the World is often in the middle of a step, and then neither reads nor takes a cut.
+func spend(turns: int) -> void:
+	if host.paused: ui.toggle_pause()
+	await super(turns)
+	if not host.paused: ui.toggle_pause()
+	await until(func() -> bool: return not ctl.fault.is_empty() or ctl.material._boundary(),"the World at rest")
+
+
 static func of(id: String, params := {}, knobs := {}) -> Dictionary:
 	var recipe := Mechanisms.fresh(id)
 	recipe.params.merge(params,true)

@@ -99,7 +99,53 @@ func looking() -> bool:
 	return failures.is_empty()
 
 
+# A World whose next step is always under way, as it is with a display. Until that is in, it gives
+# no cell and takes no cut.
+class Steel extends RefCounted:
+	var out := true
+	var cells := {}
+	func _boundary() -> bool: return not out
+	func inspect(c: Vector2i) -> Dictionary: return {"material":cells.get(c,0)} if not out else {"accepted":false}
+
+
+class Hurried extends Node:
+	var completed_intervals := 0
+	var material := Steel.new()
+	func active() -> bool: return true
+	func settle_for_pause() -> bool:
+		if material.out: completed_intervals += 1
+		material.out = false
+		return true
+	func cut(c: Vector2i) -> Dictionary:
+		if material.out: return {"accepted":false}
+		for y: int in 3: for x: int in 3: material.cells.erase(c+Vector2i(x,y))
+		return {"accepted":true}
+
+
+class Copy extends Control:
+	var host := {"paused":false,"workbench_mechanics":null}
+	var breakable := {"awake":true}
+	var applied := {}
+
+
+func hurried() -> void:
+	var ctl := Hurried.new()
+	var copy := Copy.new()
+	copy.host.workbench_mechanics = ctl
+	for y: int in range(10,22): for x: int in range(10,22): ctl.material.cells[Vector2i(x,y)] = 76
+	var seen: RefCounted = preload("res://scripts/worldsmith/witness.gd").new(copy,{"acts":[{"kind":"open","box":[10,10,12,12]}],"watch":[{"label":"plug","box":[10,10,12,12]}],"after":60,"back":true})
+	for i: int in 400:
+		ctl.material.out = true
+		if seen.step(): break
+		if ctl.material.out: ctl.completed_intervals += 1
+	check(seen.done and seen.acts[0].get("what") == "done" and ctl.material.cells.is_empty(),"a place is opened while the World goes on / %s" % [seen.acts])
+	check(seen.watch[0].solid == [144,0],"and what was there is counted, before and after / %s" % [seen.watch])
+	ctl.free()
+	copy.free()
+
+
 func measuring() -> bool:
+	hurried()
 	var carrier := await put(of("carrier"),Vector2i(60,40))
 	var drain_ := await put(of("drain"),Vector2i(560,60))
 	if carrier.is_empty() or drain_.is_empty(): return false

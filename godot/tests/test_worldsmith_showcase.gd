@@ -66,6 +66,14 @@ func exercise() -> bool:
 
 
 # One sample in sixteen.
+# With a display the World is often in the middle of a step, and then neither reads nor takes a cut.
+func spend(turns: int) -> void:
+	if host.paused: ui.toggle_pause()
+	await super(turns)
+	if not host.paused: ui.toggle_pause()
+	await until(func() -> bool: return not ctl.fault.is_empty() or ctl.material._boundary(),"the World at rest")
+
+
 func water(area: Rect2i) -> int:
 	var n := 0
 	for y: int in range(area.position.y,area.end.y,4): for x: int in range(area.position.x,area.end.x,4): if int(ctl.material.inspect(Vector2i(x,y)).get("material",0)) == 3: n += 1

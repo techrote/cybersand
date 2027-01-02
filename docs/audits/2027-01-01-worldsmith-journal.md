@@ -153,6 +153,7 @@ Renaissance II map is read.
 **Three faults that stood at the start.**
 
 * *"Both came out alike" when they had not.* Names of ties differ between two versions, and a plan that missed its tie in one counted as nothing happening. Acts now report whether they were done, and parts are matched by the piece they belong to.
+* *The same words, for a second reason.* Found only when the packaged copy was tested with a display. There the next step is worked out while this one is shown, and until it is in no cell can be read or cut. A planned opening was then reported as "nothing there", and watched places read empty, in both versions alike. Ties were not affected. This was so in the earlier evaluators too. The step is now taken in first, and a headless test with a World that is always mid-step fails on the old code.
 * *The piece list after Undo.* It was only drawn again when Worldsmith itself had changed something. It now follows the history.
 * *Shard 11.* Not the runner. The spray's acknowledgement was read on a 150 ms timer, and only while nothing was being drawn, so Save could be refused for as long as the work went on. It is read each frame. The new test fails on the old code.
 
@@ -182,8 +183,8 @@ of Tailrace Yard ran some 315 steps: 11 of 11 ties and 10 of 10 held, 6 of 6 loa
 
 A limb with both layers took 972 ms to draw when first written and 480 after, with the same cells.
 
-**What is which evidence.** The figures and nearly all tests are headless with the real native World.
-The versions test and every picture ran in Vulkan on a TITAN RTX. Pages were photographed at
+**What is which evidence.** The figures, and the hosted tests, are headless with the real native World.
+The maps, the mechanisms, the planned tries and every picture also ran in Vulkan on a TITAN RTX. Pages were photographed at
 1920 × 1080 after being driven by the same buttons, by script. No person has played it, and no
 traversal was tried. Linux is covered by the hosted run only, and the web not at all.
 
