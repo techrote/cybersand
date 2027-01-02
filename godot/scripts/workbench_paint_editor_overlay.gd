@@ -74,8 +74,9 @@ func _true_picture() -> bool:
 	var at := cursor
 	var skip := false
 	var art := false
-	if is_instance_valid(editor.bench.worldsmith) and editor.bench.worldsmith.active():
-		clip = editor.bench.worldsmith.clip()
+	var smith: Variant = editor.bench.get("worldsmith")
+	if is_instance_valid(smith) and smith.active():
+		clip = smith.clip()
 		at = clip.get("at",cursor)
 	elif is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
 		clip = editor.shelf.clip()
@@ -125,8 +126,11 @@ func invalidate() -> void:
 
 
 func _draw() -> void:
-	if editor == null or not is_instance_valid(editor) or not editor.paint_mode_active() \
-			or (is_instance_valid(editor.bench.worldsmith) and editor.bench.worldsmith.active()):
+	if editor == null or not is_instance_valid(editor) or not editor.paint_mode_active():
+		_reset_stroke()
+		return
+	var smith: Variant = editor.bench.get("worldsmith")
+	if is_instance_valid(smith) and smith.active():
 		_reset_stroke()
 		return
 	var host: Control = editor.host

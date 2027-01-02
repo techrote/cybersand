@@ -688,7 +688,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	layouts.mount(self)
 	navigator = preload("res://scripts/workbench_navigator.gd").new()
 	navigator.mount(self,recovery_sources.get("compact",_default_desk or "--desk" in OS.get_cmdline_user_args()))
-	actions.register_action("studio.worldsmith","Worldsmith · build with pieces","Save part of a map as a working piece. Place it, fit it, test it and use it again anywhere.",open_worldsmith)
+	actions.register_action("studio.worldsmith","Worldsmith · build with pieces","Save part of a map as a working piece. Place it, try it and use it again anywhere.",open_worldsmith)
 	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
 
 
