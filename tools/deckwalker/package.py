@@ -45,9 +45,9 @@ def stage(out, engine, industry=False, pressure=False, evidence=None, depth=Fals
                   ("07 Depth Laboratory", "--map=depth-lab"), ("08 Rainworks Coarse", "--map=rainworks --picture=performance"),
                   ("09 Workbench", "--workbench"), ("10 Plain picture", "--map=depth-lab --plain")]
     if worldsmith:
-        starts = [("01 Rootlight Labyrinth", "--map=rootlight-labyrinth --worldsmith"), ("02 Verdigris Shaft", "--map=verdigris-shaft --worldsmith"),
-                  ("03 Tailrace Yard", "--map=tailrace-yard --worldsmith"), ("04 Rustleaf Hollow", "--map=rustleaf-hollow --worldsmith"),
-                  ("05 Workbench", "--workbench --worldsmith")]
+        starts = [("01 Heartwood Mere", "--map=heartwood-mere --worldsmith"), ("02 Rootlight Labyrinth", "--map=rootlight-labyrinth --worldsmith"),
+                  ("03 Verdigris Shaft", "--map=verdigris-shaft --worldsmith"), ("04 Tailrace Yard", "--map=tailrace-yard --worldsmith"),
+                  ("05 Rustleaf Hollow", "--map=rustleaf-hollow --worldsmith"), ("06 Workbench", "--workbench --worldsmith")]
     for name, target in starts:
         launcher = (
             '@echo off\nsetlocal DisableDelayedExpansion\ncd /d "%~dp0"\n'
@@ -116,7 +116,7 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, help="Private Pressure signoff and source-bound viewport captures")
     starts.add_argument("--industry", action="store_true", help="Include both Industry starts and the original Annex")
     starts.add_argument("--depth", action="store_true", help="Include the lighting maps, the two nights, the Depth Laboratory and Pressure District")
-    starts.add_argument("--worldsmith", action="store_true", help="Include the four maps built with Worldsmith, with the Worldsmith open")
+    starts.add_argument("--worldsmith", action="store_true", help="Include the five maps built with Worldsmith, with the Worldsmith open")
     options = parser.parse_args()
     if options.evidence and not (options.pressure or options.depth or options.worldsmith):
         parser.error("--evidence requires --pressure, --depth or --worldsmith")

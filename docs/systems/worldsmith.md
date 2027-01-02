@@ -23,15 +23,15 @@ moment it lands, and saves in the map's own format.
 | Rear layers | `workbench_layer_owner.gd` | `assembly_apply`, whole planes at once | At once | One entry in each plane, tied to the piece |
 | Lamps, surface tuning | The Strata scene document | `set_scenery` | At once | PAINT's stack, while paused |
 | Ties, hung pieces, support zones | The start's `structures` | `adopt_structures` | At once | PAINT's stack, while paused |
-| Machines | The physical session | Kits, as before | A new session | Not grouped. See Limits |
+| Machines | The physical session | `crew.gd`, a changed cast for the same cells | A new session, later | PAINT's stack, while paused |
 
 `worldsmith/transaction.gd` joins them. Nothing in Worldsmith writes to a World, a layer image or
 a runtime table itself.
 
 ## What a piece is
 
-`worldsmith/assembly.gd` owns `cybersand-assembly`, version 2: one JSON document, up to 4 MiB,
-4,096 cells a side and 262,144 cells a layer. Version 1 files read as before. It uses the native forms: rectangles
+`worldsmith/assembly.gd` owns `cybersand-assembly`, version 2, or 3 with machines: one JSON document, up to 4 MiB,
+4,096 cells a side and 262,144 cells a layer. Version 1 files read as before. An older build refuses version 3. It uses the native forms: rectangles
 `[x, y, w, h, id | finish << 16]`, lamp rows and Structures rows, each checked by the validator
 that already owns it. Coordinates count from the piece's top left corner.
 
@@ -78,13 +78,31 @@ It stays the same piece. Parts that did not change keep their names, and so do t
 zones and whatever was set on them. Only new parts get new names. The old route and the new one are
 one step in Undo.
 
+### Turned recipes
+
+A run, stroke or mechanism that is turned or mirrored keeps its recipe. The recipe is never rewritten:
+it gains a `frame`, how it stands now, and is always built in its own coordinates and then turned. A
+stroke reads the ground as it would look from there, so its cells come out as they stand. **Grow for
+here** drops the frame and lets it grow for its new position, with down as down again. A piece
+with machines may stand upright only, and a mechanism that has a right way up says so.
+
 ### Copies linked to the shelf
 
 A copy placed with **Linked** on remembers which shelf piece it is, in which form, and how it was
 turned, sized and painted. Changing the shelf piece touches no map. The list then says how many
 copies here are older, and **Update** puts the new form in hand in place of the old one. Settings
 changed on that copy stay; settings left as they came take the new default. A copy with hand-drawn
-changes says that they would go. **Unlink** makes it its own.
+changes says that they would go. **Unlink** makes it its own, and **Pin** keeps it as it is when
+others are updated.
+
+The shelf keeps every form a piece has had, by what is in it. **Now ▾** lists them, to look at, to
+place, or to make the present one again. An update can be taken in parts: shape, finish, what is
+behind, lamps, settings. Parts need the older form on this computer and the same size.
+
+**Copies…** lists every linked copy on the map, what each would take and what it would lose. Nothing
+that would lose something is ticked. Any number are updated in one step with one Undo, or none of them
+if one cannot be. A piece whose shelf entry is gone, or whose form this computer does not have, is
+named so and keeps working. Copies with machines are updated one at a time.
 
 ## Pieces the map remembers
 
@@ -97,7 +115,7 @@ with the same Undo.
 
 ## Brushes
 
-`worldsmith/brush.gd` has nineteen. Each reads the ground it is drawn on and makes a piece from a
+`worldsmith/brush.gd` and `growth.gd` have twenty-seven. Each reads the ground it is drawn on and makes a piece from a
 recipe: the brush, its numbers, a seed and the path. Same recipe, same ground, same cells. No
 service is asked for anything.
 
@@ -111,34 +129,57 @@ service is asked for anything.
 
 A recipe may also hold, and all of it is optional:
 
-* `ramps`: width, density, length or spacing at the start, middle and end, as shares of the number.
+* `curves`: a number along the stroke, as two to eight points, each a share of it from 0 to 2. Any
+  number the brush can vary has one, and so has its shade. `ramps`, from before, still read exactly as they did.
 * `also`: up to four more brushes over the same stroke. Each finds what is already drawn as its
   ground. One that tones keeps to this stroke's own cells.
 * `avoid`: places it leaves open.
 * `plane`: the layer, for brushes that may stand on Play or only show behind it.
 * `paint`: what it was repainted in later, so that it comes back in its own colours.
 
+Roots, passages and pipes that begin or end on one already there lead out of it: a root thickens into
+the limb, and a passage opens the wall. **Snap** turns this off.
+
 The line can be bent by handles before or after it is placed. **Six…** shows six more of the same
-stroke, by seed or along one number. Two can be kept beside each other and blended.
+stroke, by seed or along one number. Two can be kept beside each other and blended. **Recipes ▾** has
+twenty-five that came with the program and your own; picking one shows what it has otherwise, and takes what you tick.
 
 A stroke that bears or dresses is remembered with its recipe and can be taken up again. What a hand
 has changed in it since stays, and so does what is pinned. Protected cells stay out of every brush.
-Toning and opening belong to what they were done to, so they have Undo but are not pieces.
+
+A stroke that tones or opens owns no cells. `worldsmith/marks.gd` remembers what it changed and what
+was there, so it is listed, taken up again, or **taken off**, which gives the old cells back wherever
+nobody has changed them since. It belongs to the piece most of it is on, and goes along when that is
+moved, turned, copied or kept on the shelf.
 
 ## Palettes
 
 A palette names paints and what each becomes: `62:5` is stock 62 in finish 5. It is applied to a
 piece in hand, or to a placed one with **Restyle**. Changes of finish only and changes of stock are
 counted apart, because another stock burns, breaks and holds differently. A palette that would leave
-a tie holding on to something that runs is refused. `data/assemblies/palettes.json` has eleven.
+a tie holding on to something that runs is refused. `data/assemblies/palettes.json` has twelve.
+A shelf piece can be looked at, and placed, in any of them.
 
 ## Mechanisms
 
-`worldsmith/mechanisms.gd` draws six working assemblies from a few sizes: a carrier, a drop gate, a
-slung deck, a drainage chamber, a weight over a slab and a light bank. Their settings are fields
+`worldsmith/mechanisms.gd` draws eight working assemblies from a few sizes: a carrier, a drop gate, a
+slung deck, a drainage chamber, a weight over a slab, a light bank, a deck of barrels and a berth with a machine in it. Their settings are fields
 the owners already have: a tie's strength, a zone's, a load's mass, whether a spare is linked, a
 lamp's brightness. Changing one on a placed piece is one step in Undo and draws nothing. From a
 group, the settings of the mechanisms inside it can be reached too.
+
+## Machines in a piece
+
+Barrels, crates, crawlers, diggers and the like may be part of a piece. `worldsmith/crew.gd` writes them
+into the map's own cast, under numbers the map gives. Any change of the cast is a new machine session
+holding the same cells, so it is a stage of its own: the drawing goes in, the cast changes, and only
+when the new session stands is it one step of Undo. If either is refused, both are taken back. PAINT's
+history is set aside for that moment and given back, and Undo still checks every cell it writes.
+
+It takes about a third of a second and works paused, before the machine has moved. It is refused when
+a machine would stand in something, when there is no room in the cast, when the map starts with that
+machine as its pilot or a route names it, and while Breakable runs. Aircraft, boats and riders stay
+with the panels that look after them, and a map that has any of them takes no machines from a piece.
 
 ## Checking and trying
 
@@ -151,7 +192,9 @@ told first.
 disposable copy does it, watches, and comes back. Its receipt lists what the World did, by step.
 Both versions can be measured under the same plan, and what came out otherwise is put in words. Hung
 pieces are followed: whether each came down, how far its middle is from where it hung, and whether it
-lies still. Plans can be kept by name. A finding on the Check page can be turned into a plan with one
+lies still. Ties, loads and lamps are
+matched by which piece they belong to, not by place in a list, and when the plan did not reach both versions
+alike the comparison says that instead of calling them equal. Plans can be kept by name. A finding on the Check page can be turned into a plan with one
 click. `worldsmith/witness.gd` runs only in the copy, and only what was drawn can be taken over.
 
 ## Several pieces at once
@@ -187,7 +230,7 @@ source and a sky key stay with their map.
 | Cells and finishes, all layers | Yes | Yes | Yes | By module |
 | Lamps | Yes | Aim and drift follow | Aim follows | One for each module |
 | Ties, zones, hung pieces | Yes | Ends and balance follow | Yes, but no deck or ladder | Whole, never stretched |
-| Machines | Kits | No | Kits | No |
+| Machines | Yes, in a piece | No, they have a left and a right | No | No |
 
 Nothing is ever scaled. A piece that may grow says so in `fit`: which cells along one axis are a
 module, and how often it may stand. `step` takes that many cells from one edge of each further
@@ -273,15 +316,15 @@ newer version are refused. A file is data: nothing in it is run. No network is u
 
 ## Limits
 
-* Machines need a new physical session, which ends PAINT's history. A piece may carry a cast, and
-  Worldsmith says to place it from Kits.
+* Aircraft, boats and riders cannot be part of a piece, and a map with any of them takes no machines from one.
+* Machines are not mirrored or turned, and copies that have them are not updated together.
+* **Export map** writes no machines.
 * The finished picture under the pointer is drawn up to 65,536 cells. Larger pieces show flat colours.
 * Surface tuning is map-wide. The map keeps its own.
 * Valves, drains, nozzles, course steps and surveys belong to the map and stay with it.
 * A branch, corner or end needs a piece of the family that has it. Decks have no corner.
 * A solid arch stands across the way in a side view. Draw it behind Play to walk past it.
-* Taking up a toning or opening stroke again is not possible. Undo is.
 * A kept run is laid again from the shelf as it is now. If a piece it used has changed there, those parts show as new.
-* A stroke or mechanism that was turned or mirrored keeps its drawing and loses its recipe. A run keeps both.
-* Shares of a number along a stroke are smooth between three points, not free curves.
+* A stroke that was turned by an older build lost its recipe then, and has none now.
+* Recessed air zones drew odd colours over rear layers in Vulkan, so no map here uses them. Why is not known.
 * A preview checks what is drawn. It cannot say how a mechanism will behave once it runs.

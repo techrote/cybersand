@@ -135,3 +135,61 @@ cut, 24 cells, and lay still by step 50. In B it hung. The chamber ran dry in bo
 kept before the brush learned to hug the ground, and lacked that number. Rebuilding the map had hidden
 it here. A recipe from before a number was added now means its start value, and every stroke of the
 Renaissance II map is read.
+
+## Renaissance IV, 2 January
+
+| Commit | What it holds |
+| --- | --- |
+| `1419466ea` | A comparison that knows which piece is which, a piece list that follows Undo, spray acknowledged while drawing |
+| `3c43a5522` | Recipes that outlive a turn; tones and openings that can be taken up again and taken off |
+| `eb99a441b` | A shelf with a memory: forms, parts of an update, pins, many copies at once |
+| `0f8f629db` | Machines as part of a piece |
+| `6f804e37a` | Curves, strokes that lead out of others, eight more brushes, recipes with layers |
+| `40dd3206f` | Hollow trunks and galleries, 22 pieces in two families |
+| `190098b0b` | Heartwood Mere |
+| `0cc744734` | Machines and marks shown on the map; details in Verdigris Shaft and Rootlight Labyrinth |
+| `a20ad27b5` | Tests corrected, see below |
+
+**Three faults that stood at the start.**
+
+* *"Both came out alike" when they had not.* Names of ties differ between two versions, and a plan that missed its tie in one counted as nothing happening. Acts now report whether they were done, and parts are matched by the piece they belong to.
+* *The piece list after Undo.* It was only drawn again when Worldsmith itself had changed something. It now follows the history.
+* *Shard 11.* Not the runner. The spray's acknowledgement was read on a 150 ms timer, and only while nothing was being drawn, so Save could be refused for as long as the work went on. It is read each frame. The new test fails on the old code.
+
+**Turned up by the tests.**
+
+* A second rework dropped what a hand had changed before the first.
+* A reworked pipe lost its sockets and straps.
+* Two of the older brushes would have drawn otherwise once curves came in. Nineteen kept digests now hold the old drawings fixed.
+* A machine moved a short way crossed cells its old body still filled. It is lifted out first.
+* A test named with a part that does not exist ran another part and passed. Found when the hosted run failed on a case that had "passed" here: machines do not mirror, and the old check asked every mechanism to. Both are corrected.
+
+**Measured under one plan, native.** Verdigris Shaft: the load at 208, 328 came down 24 cells in A and hung in B.
+Barrels fell with their deck when its ties were cut, and stayed in B. Heartwood Mere, left alone,
+drops nothing. With the plug cut, the cistern goes from 340 to 4 and the mere below from 294 to 619,
+counted one cell in sixteen. The carrier in the bole falls about 575 cells. In Vulkan, two versions
+of Tailrace Yard ran some 315 steps: 11 of 11 ties and 10 of 10 held, 6 of 6 loads hung in both.
+
+**Costs on Heartwood Mere, without a display.** 152 pieces, one limb with two layers on it.
+
+| Step | ms |
+| --- | --- |
+| Choosing the limb | 179 |
+| Taking it up | 459 |
+| Drawing it again with another curve | 281 |
+| Putting it down, to the receipt | 747 |
+| Saving the map | 409 |
+
+A limb with both layers took 972 ms to draw when first written and 480 after, with the same cells.
+
+**What is which evidence.** The figures and nearly all tests are headless with the real native World.
+The versions test and every picture ran in Vulkan on a TITAN RTX. Pages were photographed at
+1920 × 1080 after being driven by the same buttons, by script. No person has played it, and no
+traversal was tried. Linux is covered by the hosted run only, and the web not at all.
+
+**Left open.**
+
+* Recessed air zones drew magenta over rear layers in Vulkan. The maps do without. Not looked into.
+* Aircraft, boats, riders, and maps that hold them, take no machine pieces.
+* Exported maps carry no machines.
+* Part of an update needs the older form on this computer and the same size.
