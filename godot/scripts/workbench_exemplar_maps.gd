@@ -250,6 +250,15 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 		setup.start_pilot = runner.id
 	setup.next_id = setup.actors.size()+1
 	setup.selected = 1 if not setup.actors.is_empty() else 0
+	if row.has("cast"):
+		# A map built with pieces that have machines: the whole cast as it was authored, under the
+		# numbers those pieces know it by. Definitions are this build's own.
+		setup.actors = row.cast.actors.duplicate(true)
+		for actor: Dictionary in setup.actors:
+			actor["hash"] = ActorCatalog.definition_hash(str(actor.model))
+			Setup.canonical_actor_numbers(actor)
+		setup.next_id = int(row.cast.next_id)
+		setup.selected = int(row.cast.selected)
 	Setup.stamp_looks(setup,true)
 	if row.has("equipment"): setup[Setup.EQUIPMENT_KEY] = Setup.Equipment.canonical(row.equipment)
 	if row.get("id","")=="pressure": preload("res://scripts/pressure_campaign.gd").build(setup)

@@ -324,7 +324,9 @@ func finish(id: String, title: String, about: String, view: Array, lighting: Dic
 		var flat: Array = Capture.Foundry.pack(Planes.values(planes.image(plane.id).get_data()),extent)
 		row.planes[plane.id] = plane.rectangles if plane.rectangles.size() < flat.size() else flat
 		row.depths[plane.id] = plane.depth
-	for key: String in ["structures","assemblies"]: if record.setup.has(key): row[key] = record.setup[key]
+	for key: String in ["structures","assemblies","equipment"]: if record.setup.has(key): row[key] = record.setup[key]
+	if not record.setup.actors.is_empty(): row["cast"] = {"actors":record.setup.actors,"next_id":record.setup.next_id,"selected":record.setup.selected}
+	if doc.presentation.has("surfaces"): row["surfaces"] = doc.presentation.surfaces
 	var base := ProjectSettings.globalize_path("res://data/exemplar_maps").path_join(id)
 	var file := FileAccess.open(base+".play",FileAccess.WRITE)
 	file.store_buffer(cells.compress(FileAccess.COMPRESSION_DEFLATE))

@@ -22,6 +22,7 @@ var taken := 0                      # what those looked like when they were take
 var _ui := {}
 var _shown := -1
 var _filling := false
+var _take: Array = []               # which parts the copies were last weighed for
 var _knob_note := {}
 
 
@@ -288,6 +289,9 @@ func parted(id: String, asset: Dictionary, corner: Vector2i) -> Array:
 ## {"ready":[{"id","title","says","warn","parts","plan"}],"refused":[{"id","title","why"}]}.
 func weigh(ids: Array, take: Array = Revisions.PARTS.keys()) -> Dictionary:
 	var out := {"ready":[],"refused":[]}
+	_take = take
+	# Machines are one cast. Each copy is weighed on the cast as the ones before it leave it.
+	var cast := {}
 	var taken := {}
 	smith._let_go()
 	for id: String in ids:
@@ -305,19 +309,24 @@ func weigh(ids: Array, take: Array = Revisions.PARTS.keys()) -> Dictionary:
 		var why: String = smith.tether(cut.relations,cut.blocked)
 		if not why.is_empty(): no.call(why); continue
 		var lifted := {"asset":cut.asset,"area":held_.area,"pieces":cut.pieces.ids,"whole":cut.pieces.whole}
-		if not cut.pieces.get("crew",[]).is_empty() or made.asset.has("crew"): no.call("It has machines. Update it by itself."); continue
 		if str(lifted.whole) != id: no.call("It no longer stands by itself as one piece."); continue
 		var corner := Groups.instead(cut.asset,made.asset,held_.area.position)
 		var marks: Array = rows().filter(func(r: Dictionary) -> bool: return r.id in lifted.pieces and Marks.is_mark(r))
-		smith.placement.lift(cut.asset,held_.area,lifted.pieces)
+		var crew_: Array = cut.pieces.get("crew",[])
+		smith.placement.lift(cut.asset,held_.area,lifted.pieces,crew_)
 		smith.placement.use(Marks.laid_on(made.asset,corner,marks) if not marks.is_empty() else made.asset)
-		var plan: Dictionary = smith.placement.prepare(corner,smith.Placement.POLICY.merged({"overlap":"keep","link":made.link},true))
+		var plan: Dictionary = smith.placement.prepare(corner,smith.Placement.POLICY.merged({"overlap":"keep","link":made.link,"keep":smith.placement.crew().same(crew_,made.asset.get("crew",[]))},true))
 		if not plan.ok: no.call(plan.conflicts[0].why); continue
 		var clash := ""
 		for i: int in plan.play.expected.size():
 			var c := Vector2i(plan.play.cells[i*3],plan.play.cells[i*3+1])
 			if taken.has(c): clash = taken[c]; break
 		if not clash.is_empty(): no.call("It would stand in “%s”, which changes too." % clash); continue
+		if plan.has("crew"):
+			var next: Dictionary = smith.placement.crew().planned(crew_,made.asset.get("crew",[]),corner,smith.placement.crew().same(crew_,made.asset.get("crew",[])),cast)
+			if next.has("error"): no.call(next.error); continue
+			plan.crew = next
+			cast = next.cast
 		for i: int in plan.play.expected.size(): taken[Vector2i(plan.play.cells[i*3],plan.play.cells[i*3+1])] = row.title
 		var parts := Transaction.replacing(smith.wb,plan,lifted,smith.placement.going(),smith.placement.fence,true)
 		var warn := PackedStringArray()
@@ -332,6 +341,14 @@ func weigh(ids: Array, take: Array = Revisions.PARTS.keys()) -> Dictionary:
 ## Those that were weighed and ticked, in one step. All of them go in, or none does.
 func renew(ready: Array) -> bool:
 	if ready.is_empty(): return smith.say("Tick the copies that should change.",true)
+	var crew := {}
+	if ready.any(func(r: Dictionary) -> bool: return r.plan.has("crew")):
+		# Some were left out, and the cast is counted anew without them.
+		var again := weigh(ready.map(func(r: Dictionary) -> String: return r.id),_take)
+		if again.ready.size() != ready.size(): return smith.say("%s: %s" % [again.refused[0].title,again.refused[0].why] if not again.refused.is_empty() else "The map has changed. Look again.",true)
+		ready = again.ready
+		for row: Dictionary in ready: if row.plan.has("crew"): crew = row.plan.crew
+		crew = {"cast":crew.cast,"anew":smith.placement.Crew._news(smith.wb.applied,crew.cast)}
 	var cells := PackedInt32Array()
 	var expected := PackedInt32Array()
 	for row: Dictionary in ready:
@@ -344,7 +361,7 @@ func renew(ready: Array) -> bool:
 	smith._waiting = {"what":"names","said":"%d %s in the new form. Ctrl+Z puts the old one back." % [ready.size(),"copy" if ready.size() == 1 else "copies"]}
 	smith._serial += 1
 	var all := Transaction.ordered(cells,expected)
-	if smith.wb.paint_editor.commit_assembly(parts,all.cells,all.expected,name_,smith._serial): return true
+	if smith.placement.crew().commit(parts,all.cells,all.expected,name_,crew,smith._serial) if not crew.is_empty() else smith.wb.paint_editor.commit_assembly(parts,all.cells,all.expected,name_,smith._serial): return true
 	smith._waiting = {}
 	return smith.say(str(smith.wb.paint_editor._message),true)
 

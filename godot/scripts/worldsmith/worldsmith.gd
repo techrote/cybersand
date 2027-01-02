@@ -1646,14 +1646,7 @@ func _same_crew() -> Dictionary:
 		for i: int in lifted.crew.size(): out[i+1] = lifted.crew[i]
 		return out
 	if not lifted.get("same",false): return out
-	var left: Array = lifted.crew.duplicate()
-	for actor: Dictionary in piece.get("crew",[]):
-		for id: int in left:
-			if wb.actor(wb.applied,id).get("model","") != actor.model: continue
-			out[int(actor.id)] = id
-			left.erase(id)
-			break
-	return out
+	return placement.crew().same(lifted.crew,piece.get("crew",[]))
 
 
 func place_now() -> bool:

@@ -40,12 +40,25 @@ func busy() -> bool: return active and not stepping
 
 # ---- which machines, and why not -------------------------------------------------------------
 
-## "" for a model that can be part of a piece. The others keep to the panel that looks after them.
+## Who stands where, for telling one cast from another. An aircraft's owner fills in and keeps up
+## its flight state by itself, so that says nothing about whether it is the same one.
+static func still(rows: Array) -> Array:
+	return rows.map(func(a: Dictionary) -> Dictionary:
+		if not a.has("pixelflyers") and not a.has("pixelflyers_motion"): return a
+		var out := a.duplicate()
+		for key: String in ["pixelflyers","pixelflyers_motion"]: out.erase(key)
+		return out)
+
+
+## Why an actor cannot be taken as it was authored. "" when it can.
+static func lived(actor: Dictionary) -> String:
+	return "It has flown, and what it has now is not how it was made. Restore the start first." if float(actor.get("pixelflyers",{}).get("elapsed",0.0)) > 0.0 else ""
+
+
+## "" for a model that can be part of a piece. Aircraft, boats and riders can: each is a row of the
+## same cast, judged by the same rules. What they carry while they run is never part of one.
 static func refusal(model: String) -> String:
 	if not Catalog.has_model(model): return "This build has no “%s”." % model
-	if Catalog.PixelFlyers.has_model(model): return "Aircraft carry their own flight state. Place them from Aircraft."
-	if StringName(model) in Catalog.Boats.IDS: return "Boats own the water inside them. Place them from Boats."
-	if model.begins_with("cw_"): return "Cableworks riders belong to their course. Place them from Cableworks."
 	return ""
 
 
@@ -78,8 +91,10 @@ static func taken(setup: Dictionary, ids: Array, area: Rect2i) -> Dictionary:
 		for actor: Dictionary in setup.actors:
 			if int(actor.id) != id: continue
 			var why := refusal(actor.model)
+			if why.is_empty(): why = lived(actor)
 			if not why.is_empty(): return {"error":"%s #%d: %s" % [title_of(actor.model),id,why]}
 			var copy: Dictionary = actor.duplicate(true)
+			copy.erase("pixelflyers_motion")
 			copy.id = out.size()+1
 			copy.spawn = [float(actor.spawn[0])-area.position.x,float(actor.spawn[1])-area.position.y]
 			var links: Dictionary = copy.get("control",{}).get("ambient",{}).get("relations",{})
@@ -146,8 +161,9 @@ static func cells(actor: Dictionary, by := Vector2.ZERO) -> Array:
 
 ## The cast with some of it gone, and these put in. `keep`: local number -> the map's own, for
 ## those that stay who they are. {"cast","anew","names"} or {"error"}; the map is not touched.
-func planned(gone: Array, arriving: Array, corner: Vector2i, keep := {}) -> Dictionary:
-	var now: Dictionary = wb.applied
+func planned(gone: Array, arriving: Array, corner: Vector2i, keep := {}, from := {}) -> Dictionary:
+	# `from`: a cast that is already planned, when several changes are to be one.
+	var now: Dictionary = wb.applied if from.is_empty() else wb.applied.merged(from,true)
 	var next := {"actors":[],"next_id":int(now.next_id),"selected":int(now.selected)}
 	var names := {}
 	for actor: Dictionary in arriving:
@@ -183,14 +199,28 @@ func planned(gone: Array, arriving: Array, corner: Vector2i, keep := {}) -> Dict
 	return {"cast":next,"anew":names.values(),"names":names}
 
 
+## Which of the machines that stood there the new ones are: by model and turn. {local: the map's own}
+func same(ids: Array, arriving: Array) -> Dictionary:
+	var out := {}
+	var left := ids.duplicate()
+	for actor: Dictionary in arriving:
+		for id: int in left:
+			if wb.actor(wb.applied,id).get("model","") != actor.model: continue
+			out[int(actor.id)] = id
+			left.erase(id)
+			break
+	return out
+
+
 ## Why no machine can come or go now. "" when one can.
 func obstacle() -> String:
 	if not wb.host.paused: return "Pause the World first."
 	if active or wb.busy(): return "Wait for the edit that is under way."
 	if wb.host.has_method("workbench_mechanical_active") and wb.host.workbench_mechanical_active(): return "End Breakable first. It holds the World this would rebuild."
-	for actor: Dictionary in wb.applied.actors:
-		if Catalog.PixelFlyers.has_model(actor.model): return "This map has aircraft, which change the cast in their own way. Place machines from Kits here."
-		if StringName(actor.model) in Catalog.Boats.IDS: return "This map has boats, which hold water of their own. Place machines from Kits here."
+	if not wb.pixel_flight.pending.is_empty(): return "Wait for the aircraft edit that is under way."
+	# Water in a hull is in no cell of the World, and a new session would lose it.
+	var session: Node = wb.host.physical_actor_session
+	if session != null: for rig: Variant in session._rigs: if rig != null and rig.has_method("pixelboat_owns_water") and rig.pixelboat_owns_water(): return "A boat has water in its hull, which a new machine session would lose. Bilge it, or restore the start."
 	return ""
 
 
@@ -221,7 +251,13 @@ func _change(cast: Dictionary, anew: Array) -> String:
 	next.merge(cast,true)
 	stepping = true
 	wb.apply_anew = anew
+	var before: int = wb._pending_request_serial
 	var ok: bool = wb.apply(next,true,0,false,false,{},{},false)
+	# With aircraft on the map the change waits until their flight has been noted, and is made then.
+	var flew: bool = ok and not wb.pixel_flight.pending.is_empty()
+	if flew:
+		await _settled(func() -> bool: return wb.pixel_flight.pending.is_empty() and not wb.pixel_flight.applying)
+		ok = wb._pending_request_serial != before or still(wb.applied.actors) == still(cast.actors)
 	wb.apply_anew = []
 	stepping = false
 	if not ok:
@@ -229,7 +265,7 @@ func _change(cast: Dictionary, anew: Array) -> String:
 		return str(wb.message).trim_prefix("Refused · ")
 	var serial: int = wb._pending_request_serial
 	var came: bool = await _settled(func() -> bool: return wb._pending_request_serial != serial and wb.host.pending_microscenario_apply.is_empty())
-	var stands: bool = came and wb.applied.actors == cast.actors and int(wb.applied.next_id) == int(cast.next_id)
+	var stands: bool = came and still(wb.applied.actors) == still(cast.actors) and int(wb.applied.next_id) == int(cast.next_id)
 	var why := "" if stands else str(wb.message).trim_prefix("Refused · ") if came else "The machines did not come up in time."
 	# The worker lets go of the replacement a little after it is shown.
 	await _settled(func() -> bool:
@@ -257,7 +293,8 @@ func _drawn(go: Callable, token: int) -> String:
 # leaves or moves is out of the way while the drawing changes. {} when nobody has to be, or when
 # the map cannot do without them for a moment; then it is tried as it stands.
 func _between(now: Dictionary, after: Dictionary) -> Dictionary:
-	var stay: Array = now.actors.filter(func(a: Dictionary) -> bool: return a in after.actors)
+	var then := still(after.actors)
+	var stay: Array = now.actors.filter(func(a: Dictionary) -> bool: return still([a])[0] in then)
 	if stay.size() == now.actors.size(): return {}
 	var out := {"actors":stay.duplicate(true),"next_id":maxi(now.next_id,after.next_id),"selected":0 if stay.is_empty() else int(stay[0].id)}
 	var whole: Dictionary = wb.applied.duplicate()
@@ -266,7 +303,8 @@ func _between(now: Dictionary, after: Dictionary) -> Dictionary:
 
 
 static func _news(now: Dictionary, after: Dictionary) -> Array:
-	return after.actors.filter(func(a: Dictionary) -> bool: return a not in now.actors).map(func(a: Dictionary) -> int: return int(a.id))
+	var then := still(now.actors)
+	return after.actors.filter(func(a: Dictionary) -> bool: return still([a])[0] not in then).map(func(a: Dictionary) -> int: return int(a.id))
 
 
 ## The drawing, then the machines: one step, or nothing. `token` is answered like any other edit.
@@ -350,7 +388,7 @@ func _go_back(action: String, record: Dictionary) -> void:
 	var why := await _change(out,[]) if not out.is_empty() else ""
 	if why.is_empty():
 		why = await _reversed(action)
-		if why.is_empty() and (out.is_empty() or out.actors != to.actors or out.next_id != to.next_id or out.selected != to.selected):
+		if why.is_empty() and (out.is_empty() or still(out.actors) != still(to.actors) or out.next_id != to.next_id or out.selected != to.selected):
 			why = await _change(to,_news(from if out.is_empty() else out,to))
 			if not why.is_empty():
 				var again := await _reversed(other)

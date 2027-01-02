@@ -20,8 +20,10 @@ func exercise() -> bool:
 	doc.presentation.enabled = true
 	if not await open({"setup":setup,"document":Layers.canonical(doc)},"Crew"): return false
 	await opened_()
-	match part_of(["place","refuse","play"]):
+	match part_of(["place","refuse","play","mixed","batch"]):
 		"place": return await placing()
+		"mixed": return await mixing()
+		"batch": return await batching()
 		"refuse": return await refusing()
 	return await playing()
 
@@ -172,10 +174,135 @@ func placing() -> bool:
 	return failures.is_empty()
 
 
+class Hull extends RefCounted:
+	func pixelboat_owns_water() -> bool: return true
+
+
+func flat(rows: Array) -> Array: return Crew.still(rows.duplicate(true))
+
+
+## Aircraft, boats and riders among the machines: on the map a piece is put on, and in the piece.
+func mixing() -> bool:
+	var Setup := preload("res://scripts/workbench_setup.gd")
+	var all_models := ["pxf_wisp",str(Crew.Catalog.Boats.IDS[0]),str(Crew.Catalog.Cableworks.NAMES.keys()[0]),"reference_barrel"]
+	var at := 120.0
+	for model: String in all_models:
+		if not check(Crew.Catalog.has_model(model),"this build has "+model): continue
+		# One of each, alone in a piece, on its own floor.
+		var asset := Assembly.fresh("Berth of "+model,Vector2i(200,160))
+		asset.play.cells = [[0,150,200,10,62]]
+		var actor: Dictionary = Setup.instance(model,1,Vector2(100,90))
+		asset["crew"] = [actor]
+		Assembly.stamp(asset)
+		var why := Assembly.problem(asset)
+		if not check(why.is_empty(),"%s can be part of a piece / %s" % [model,why]): continue
+		asset = Assembly.canonical(asset)
+		var before := all_()
+		if not check(hold_(asset,Vector2i(int(at)-60,60)),"%s goes in / %s %s" % [model,smith._note.text,smith.found.get("conflicts",[]).slice(0,2)]): continue
+		if not await settle(model): return false
+		print("WS  ",model," ",smith._note.text," | ",ui.message," | ",ui.applied.actors.size())
+		if not ui.applied.has("assemblies"): return check(false,"placed "+model)
+		check(flat(ui.applied.actors).size() == flat(before.cast).size()+1 and ui.applied.actors[-1].model == model and ui.applied.assemblies[-1].get("crew",[]) == [int(ui.applied.actors[-1].id)],"%s is there, and its piece knows it / %s" % [model,ui.message])
+		check(bodies_stand(),"%s: everybody is where the map has them / %s" % [model,all_().bodies])
+		var after := all_()
+		ui.paint_editor.undo()
+		if not await settle("undo "+model): return false
+		var now := all_()
+		check(flat(now.cast) == flat(before.cast) and now.rows == before.rows and now.images == before.images and bodies_stand(),"%s: one Undo / %s" % [model,ui.message])
+		ui.paint_editor.redo()
+		if not await settle("redo "+model): return false
+		now = all_()
+		check(flat(now.cast) == flat(after.cast) and now.rows == after.rows and now.images == after.images and bodies_stand(),"%s: one Redo / %s" % [model,ui.message])
+		at += 215.0
+	check(ui.applied.actors.size() == all_models.size(),"all of them on one map / %s" % [ui.applied.actors.map(func(a: Dictionary) -> String: return a.model)])
+	# Barrels on the same map, moved about among them.
+	check(hold_(made("rack",{"barrels":2}),Vector2i(80,300)),"barrels too / %s %s" % [smith._note.text,smith.found.get("conflicts",[]).slice(0,2)])
+	if not await settle("barrels"): return false
+	var rack: Dictionary = ui.applied.assemblies[-1]
+	smith.parts_list.choose([rack.id])
+	smith.move_selected()
+	smith.corner = Vector2i(400,300)
+	smith._stale()
+	smith._process(0.01)
+	check(smith.place_now(),"moved / %s %s" % [smith._note.text,smith.found.get("conflicts",[]).slice(0,2)])
+	if not await settle("moved"): return false
+	check(bodies_stand() and ui.applied.actors.size() == all_models.size()+2,"and nobody else went anywhere / %s" % [all_().bodies])
+	# A piece with the aircraft in it is taken without what it was doing.
+	var berth: Dictionary = ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.title == "Berth of pxf_wisp")[0]
+	smith.parts_list.choose([berth.id])
+	check(smith.draft.get("crew",[]).size() == 1 and not JSON.stringify(smith.draft).contains("pixelflyers_motion"),"its flight is not in the piece")
+	smith.show_page("select")
+	# Water in a hull would be lost with the session that has it.
+	var session: Node = host.physical_actor_session
+	session._rigs.append(Hull.new())
+	check("water in its hull" in smith.placement.crew().obstacle(),"a boat with water aboard keeps the cast as it is / "+smith.placement.crew().obstacle())
+	session._rigs.pop_back()
+	while not ui._save_block_reason().is_empty(): await process_frame
+	ui._name.text = "MixedKept"
+	check(ui.save_setup(),"saved / "+str(ui.message))
+	return check(not ui.applied.assemblies.is_empty(),"kept")
+
+
+## Several linked copies with machines, as one step; and a map of them in the form the map shelf reads.
+func batching() -> bool:
+	# Three linked decks of barrels, and one more barrel on the shelf's: all of them in one step.
+	var deck := made("rack",{"barrels":1})
+	deck.title = "Barrel shelf"
+	check(smith.library.save(deck,null).has("path"),"on the shelf")
+	var entry: Dictionary = smith.library.refresh().filter(func(e: Dictionary) -> bool: return e.title == "Barrel shelf")[0]
+	smith.linked = true
+	var size_ := Assembly.size_of(deck)
+	for i: int in 3:
+		smith.show_page("shelf")
+		smith.take_in_hand(deck,false,{"title":deck.title,"digest":smith.library.digest_of(entry),"source":smith.library.id_of(entry)})
+		smith.corner = Vector2i(60+i*(size_.x+70),440-size_.y+60)
+		smith._stale()
+		smith._process(0.01)
+		if not check(smith.place_now(),"deck %d / %s %s" % [i,smith._note.text,smith.found.get("conflicts",[]).slice(0,2)]): return false
+		if not await settle("deck"): return false
+	var copies_: Array = ui.applied.assemblies.filter(func(g: Dictionary) -> bool: return g.title == "Barrel shelf")
+	var crews: Array = copies_.map(func(g: Dictionary) -> Array: return g.crew)
+	var more := made("rack",{"barrels":2})
+	more.title = "Barrel shelf"
+	smith.library.save(more,null,true)
+	smith.library.refresh()
+	var ids: Array = copies_.map(func(g: Dictionary) -> String: return g.id)
+	var got: Dictionary = smith.parts_list.weigh(ids)
+	check(got.ready.size() == 3,"all three can be updated / %s" % [got.refused])
+	var before := all_()
+	# One is left out: the numbers of the others do not count it.
+	if not check(smith.parts_list.renew([got.ready[0],got.ready[2]]),"two of them / "+smith._note.text): return false
+	if not await settle("batch"): return false
+	var now := ids.map(func(id: String) -> Array: return row(id).get("crew",[]))
+	check(now[0].size() == 2 and now[1] == crews[1] and now[2].size() == 2 and now[0].slice(0,1) == crews[0] and now[2].slice(0,1) == crews[2],"one barrel more each, the others the same ones, and the one left out as it was / %s %s" % [crews,now])
+	check(ui.applied.actors.size() == before.cast.size()+2 and bodies_stand(),"two bodies more, and everybody in place / %s" % [all_().bodies])
+	ui.paint_editor.undo()
+	if not await settle("undo batch"): return false
+	var back_ := all_()
+	check(flat(back_.cast) == flat(before.cast) and back_.rows == before.rows and back_.images == before.images and bodies_stand(),"one Undo for both / "+ui.message)
+	ui.paint_editor.redo()
+	if not await settle("redo batch"): return false
+	# Written as a map of the shelf, and made into a start again.
+	var Maps := preload("res://scripts/workbench_exemplar_maps.gd")
+	var held: Dictionary = ui.applied
+	var extent := Vector2i(held.extent[0],held.extent[1])
+	var cells: PackedByteArray = planes_now().image("play").get_data()
+	var base := preload("res://scripts/workbench_material_baseline.gd").restore_plane(2,extent,cells,preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells))
+	var row_ := {"id":"x","extent":held.extent,"actors":[],"route":[],"fog":0.0,"parallax":0.0,"planes":{"background":[],"scripted":[],"effects":[]},"atmosphere":{},"baseline":base,
+		"cast":{"actors":held.actors.duplicate(true),"next_id":held.next_id,"selected":held.selected},"assemblies":held.assemblies.duplicate(true),"structures":held.structures.duplicate(true)}
+	var start: Dictionary = Maps.make(JSON.parse_string(JSON.stringify(row_.merged({"baseline":0},true))).merged({"baseline":base},true),ui._liquids.bridge.default_liquid_policy())
+	check(Groups.plain(flat(start.setup.actors)) == Groups.plain(flat(held.actors)) and start.setup.next_id == held.next_id and start.setup.assemblies.filter(func(g: Dictionary) -> bool: return g.has("crew")).size() == 3,"its machines are in it, under the numbers its pieces know / %d" % start.setup.actors.size())
+	if not await open(start,"Exported"): return false
+	await opened_()
+	check(ui.applied.actors.size() == held.actors.size() and bodies_stand(),"and it opens with them where they were / %s" % [all_().bodies])
+	return true
+
+
 func refusing() -> bool:
 	var start := all_()
 	# Not every machine can be part of a piece, and each says why.
-	for id: String in ["pxf_wisp","pixelboat_motor","cw_pure","no_such"]: check(not Crew.refusal(id).is_empty(),"%s: %s" % [id,Crew.refusal(id)])
+	check("no “no_such”" in Crew.refusal("no_such"),"what this build does not have / "+Crew.refusal("no_such"))
+	check("has flown" in Crew.lived({"model":"pxf_wisp","pixelflyers":{"elapsed":4.0}}) and Crew.lived({"model":"pxf_wisp","pixelflyers":{"elapsed":0.0}}).is_empty(),"an aircraft that has flown is not as it was made")
 	for id: String in ["reference_barrel"]+Mechanisms.MACHINES: check(Crew.refusal(id).is_empty(),id+" can")
 	# No room for the machine, though there is room for the deck.
 	var rack := made("rack",{"barrels":3})

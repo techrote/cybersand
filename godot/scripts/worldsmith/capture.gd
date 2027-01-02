@@ -307,6 +307,7 @@ static func _crew(asset: Dictionary, wb: Control, area: Rect2i, taken: Callable,
 		var name_ := "%s #%d" % [Crew.title_of(actor.model),id]
 		if skip: say.call(Kind.LEFT_OUT,"crew",name_,"Left out by you."); continue
 		var why := Crew.refusal(actor.model)
+		if why.is_empty(): why = Crew.lived(actor)
 		if why.is_empty() and not Rect2(area).encloses(Crew.bounds(actor)): why = "It reaches out of the selection."
 		if why.is_empty(): ids.append(id)
 		else: say.call(Kind.BLOCKED if mine else Kind.LEFT_OUT,"crew",name_,why)
